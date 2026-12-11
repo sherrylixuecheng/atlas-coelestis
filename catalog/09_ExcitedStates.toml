@@ -1,0 +1,19 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 9
+phase = 1
+title = "Excited states and nonadiabatic dynamics"
+namespace = "Coelestis.ExcitedStates"
+theory = [
+  {id="ES-01", name="Configuration interaction singles and its relation to the Brillouin theorem", who="Foresman et al.", year=1992, setting="finite-dim", status="todo", depends=["MF-04"], approximates=["RS-09"], ref=["foresman1992toward"]},
+  {id="ES-02", name="Equation-of-motion coupled cluster as an eigenproblem of the similarity-transformed Hamiltonian", who="Stanton, Bartlett", year=1993, setting="finite-dim", status="todo", depends=["CR-08"], ref=["stanton1993equation"]},
+  {id="ES-03", name="Linear-response TDDFT excitation energies (Casida equations)", who="Casida", year=1995, setting="finite-dim", status="todo", depends=["DF-15","RS-09"], ref=["casida1995time"]},
+  {id="ES-04", name="Born-Huang expansion and nonadiabatic coupling terms", who="Born, Huang", year=1954, setting="continuum", status="todo", ref=["born1996dynamical"]},
+  {id="ES-05", name="von Neumann-Wigner non-crossing rule (codimension 2 for real symmetric, 3 for Hermitian)", who="von Neumann, Wigner", year=1929, setting="finite-dim", status="todo", ref=["vonneumann1993verhalten"]},
+  {id="ES-06", name="Two-state conical intersection: crossing condition and eigenvector sign change", who="Teller; Longuet-Higgins", year=1937, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.ConicalIntersection"], depends=["ES-05"], ref=["teller1937crossing", "herzberg1963intersection"]},
+  {id="ES-07", name="Berry phase", who="Berry", year=1984, setting="finite-dim", status="imported-partial", from=["lean_dft:QM.Finite.Topology.DiscreteBerryPhase"], note="Discrete (Pancharatnam) form only.", depends=["ES-08"], ref=["berry1984quantal"]},
+  {id="ES-08", name="Adiabatic theorem", who="Born, Fock; Kato", year=1950, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.Adiabatic"], depends=["QD-01"], ref=["born1928beweis", "kato1950adiabatic"]},
+  {id="ES-09", name="Landau-Zener transition probability", who="Landau; Zener", year=1932, setting="assumption-based", status="todo", depends=["ES-08"], ref=["zener1932non"]},
+]

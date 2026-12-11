@@ -1,0 +1,23 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 13
+phase = 1
+title = "Symmetry and group theory"
+namespace = "Coelestis.Symmetry"
+theory = [
+  {id="SY-01", name="Classification of crystallographic and molecular point groups", who="Hessel", year=1830, setting="finite-dim", status="todo", depends=["SS-02"], ref=["hahn2006international"]},
+  {id="SY-02", name="Great orthogonality theorem and character orthogonality", who="Schur", year=1905, setting="finite-dim", status="todo", ref=["serre1977linear"]},
+  {id="SY-03", name="Projection operators onto irreducible representations", who="Wigner", year=1931, setting="finite-dim", status="todo", depends=["SY-02"], ref=["wigner1931gruppentheorie"]},
+  {id="SY-04", name="Symmetry-adapted block diagonalization of the Hamiltonian", who="Wigner", year=1931, setting="finite-dim", status="todo", depends=["SY-03"], ref=["wigner1931gruppentheorie"]},
+  {id="SY-05", name="Wigner-Eckart theorem", who="Wigner; Eckart", year=1930, setting="finite-dim", status="todo", depends=["QM-11"], ref=["eckart1930application", "wigner1931gruppentheorie"]},
+  {id="SY-06", name="Parity (inversion) selection rules", who="Laporte", year=1924, setting="finite-dim", status="imported", from=["FormalChem:M3-SelectionRules"], ref=["laporte1924struktur"]},
+  {id="SY-07", name="Burnside counting of substitution isomers", who="Burnside", year=1897, setting="discrete", status="imported", from=["FormalChem:M4-W2-BurnsideOrbits"], ref=["burnside2012theory"]},
+  {id="SY-08", name="Polya enumeration of isomers", who="Polya", year=1937, setting="discrete", status="todo", depends=["SY-07"], ref=["polya1937kombinatorische"]},
+  {id="SY-09", name="Chirality, tetrahedral orientation and point-group orbits", who="van 't Hoff; Le Bel", year=1874, setting="discrete", status="imported", from=["FormalChem:M3-Stereochemistry"], depends=["SY-01"], ref=["vanthoff2014arrangement"]},
+  {id="SY-10", name="Jahn-Teller theorem", who="Jahn, Teller", year=1937, setting="finite-dim", status="todo", depends=["SY-04","QM-07"], ref=["jahn1937stability"]},
+  {id="SY-11", name="Kramers degeneracy", who="Kramers", year=1930, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.Kramers"], depends=["QM-10"]},
+  {id="SY-12", name="Crystal-field splitting", who="Bethe", year=1929, setting="finite-dim", status="imported-partial", from=["FormalChem:M3-CoordinationChemistry"], depends=["SY-04"], ref=["bethe1929termaufspaltung"]},
+  {id="SY-13", name="Woodward-Hoffmann conservation of orbital symmetry", who="Woodward, Hoffmann", year=1965, setting="finite-dim", status="imported-partial", from=["FormalChem:M3-AromaticityAndPericyclic"], depends=["SY-04","ES-05"], ref=["woodward1965stereochemistry"]},
+]

@@ -1,0 +1,24 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 15
+phase = 1
+title = "Statistical mechanics"
+namespace = "Coelestis.StatMech"
+theory = [
+  {id="SM-01", name="Finite canonical ensemble and Gibbs inequality", who="Gibbs", year=1902, setting="finite-dim", status="imported", from=["FormalChem:M3-BoltzmannGibbs"], ref=["gibbs1902elementary"]},
+  {id="SM-02", name="Gibbs variational principle / maximum entropy", who="Gibbs; Jaynes", year=1957, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.GibbsVariational"], depends=["SM-01"], ref=["jaynes1957information", "gibbs1902elementary"]},
+  {id="SM-03", name="Static fluctuation-dissipation identities", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M3-BoltzmannGibbs","lean_dft:QM.Finite.FluctuationDissipation"], depends=["SM-01"]},
+  {id="SM-04", name="Ideal gas, Sackur-Tetrode entropy, grand ensemble", who="Sackur; Tetrode", year=1912, setting="continuum", status="imported", from=["FormalChem:M3-IdealGasAndEnsembles"], depends=["SM-01"], ref=["tetrode1912chemische", "sackur1913universelle"]},
+  {id="SM-05", name="Equipartition theorem", who="Boltzmann", year=1876, setting="continuum", status="imported", from=["FormalChem:M4-W1-Equipartition"], depends=["SM-01"], ref=["boltzmann1877natur"]},
+  {id="SM-06", name="Rigid-rotor partition function and symmetry number", who="", year=0, setting="discrete", status="imported", from=["FormalChem:M4-W3-RigidRotor"], depends=["SM-01","VR-05"]},
+  {id="SM-07", name="Harmonic-oscillator partition function, Einstein solid", who="Einstein", year=1907, setting="discrete", status="todo", depends=["SM-01","VR-03"], ref=["einstein1907plancksche"]},
+  {id="SM-08", name="Debye heat capacity", who="Debye", year=1912, setting="continuum", status="todo", depends=["SM-07"], ref=["debye1912theorie"]},
+  {id="SM-09", name="Exact 1D Ising chain", who="Ising", year=1925, setting="discrete", status="imported-statement", from=["FormalChem:CMP-OneDIsingCorrelation"], depends=["SM-01"], ref=["ising1925beitrag"]},
+  {id="SM-10", name="Peierls-Bogoliubov inequality", who="Peierls; Bogoliubov", year=1938, setting="finite-dim", status="todo", depends=["SM-02"], ref=["peierls1938minimum"]},
+  {id="SM-11", name="Discrete H-theorem for master equations", who="Boltzmann", year=1872, setting="discrete", status="todo", ref=["boltzmann1966further"]},
+  {id="SM-12", name="Jarzynski equality", who="Jarzynski", year=1997, setting="discrete", status="todo", depends=["SM-01"], ref=["jarzynski1997nonequilibrium"]},
+  {id="SM-13", name="Crooks fluctuation theorem", who="Crooks", year=1999, setting="discrete", status="todo", generalizes=["SM-12"], ref=["crooks1999entropy"]},
+  {id="SM-14", name="Boltzmann averaging over conformers", who="", year=0, setting="discrete", status="imported", from=["FormalChem:M4-W2-ConformationalAveraging"], depends=["SM-01"]},
+]

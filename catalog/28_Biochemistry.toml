@@ -1,0 +1,17 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 28
+phase = 2
+title = "Biochemical networks"
+namespace = "Coelestis.Biochemistry"
+theory = [
+  {id="BC-01", name="Elementary flux modes and steady-state cone decomposition", who="Schuster, Hilgetag", year=1994, setting="finite-dim", status="imported", from=["FormalChem:M2-FluxCone"], depends=["KN-02"], ref=["schuster1994elementary"]},
+  {id="BC-02", name="Flux balance analysis duality", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M2-FBA"], depends=["BC-01"]},
+  {id="BC-03", name="Two-state protein folding", who="", year=0, setting="assumption-based", status="imported", from=["FormalChem:M4-W3-TwoStateProteinFolding"], depends=["SM-01"]},
+  {id="BC-04", name="Hill equation and cooperativity", who="Hill", year=1910, setting="assumption-based", status="todo", depends=["KN-01"]},
+  {id="BC-05", name="Monod-Wyman-Changeux allosteric model", who="Monod, Wyman, Changeux", year=1965, setting="assumption-based", status="todo", depends=["BC-04"], ref=["monod1965nature"]},
+  {id="BC-06", name="Metabolic control analysis summation theorems", who="Kacser, Burns; Heinrich, Rapoport", year=1973, setting="finite-dim", status="todo", depends=["KN-01"], ref=["kacser1995control","heinrich1974linear"]},
+  {id="BC-07", name="Kinetic proofreading", who="Hopfield; Ninio", year=1974, setting="finite-dim", status="todo", depends=["KN-01"], ref=["hopfield1974kinetic","ninio1975kinetic"]},
+]

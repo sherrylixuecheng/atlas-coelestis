@@ -1,0 +1,21 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 8
+phase = 1
+title = "Response theory and molecular properties"
+namespace = "Coelestis.Response"
+theory = [
+  {id="RS-01", name="Kubo linear-response formula", who="Kubo", year=1957, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.Kubo"], depends=["QD-01","SM-01"], generalizes=["RS-02"], ref=["kubo1957statistical"]},
+  {id="RS-02", name="Sum-over-states expression for the static polarizability", who="", year=0, setting="finite-dim", status="todo", depends=["QM-06"]},
+  {id="RS-03", name="Static ground-state polarizability is positive semidefinite", who="", year=0, setting="finite-dim", status="todo", depends=["RS-02"]},
+  {id="RS-04", name="Properties as energy derivatives (finite-field dipole moment and polarizability)", who="", year=0, setting="finite-dim", status="todo", depends=["QM-04"], equivalent=["RS-02"], note="Equivalence with RS-02 holds for exact eigenstates (finite-dim); fails for non-variational approximate methods."},
+  {id="RS-05", name="Fluctuation-dissipation theorem (dynamic)", who="Callen, Welton", year=1951, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.FluctuationDissipation"], depends=["RS-01","RS-06"], ref=["callen1951irreversibility"]},
+  {id="RS-06", name="KMS condition for thermal correlation functions", who="Kubo; Martin, Schwinger", year=1959, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.KMS"], depends=["QD-01","SM-01"], ref=["kubo1957statistical", "martin1959many"]},
+  {id="RS-07", name="Thermal f-sum rule and retarded susceptibility as a sum over gaps", who="", year=0, setting="finite-dim", status="imported-partial", from=["lean_dft:QM.Finite.ThermalSpectrum"], depends=["RS-01"], generalizes=["SP-06"]},
+  {id="RS-08", name="Coupled-perturbed Hartree-Fock equations", who="Gerratt, Mills", year=1968, setting="finite-dim", status="todo", depends=["MF-02","RS-04"], ref=["gerratt1968force"]},
+  {id="RS-09", name="TDHF/RPA response equations and their stability (Casida form)", who="McLachlan, Ball; Casida", year=1964, setting="finite-dim", status="todo", depends=["MF-07","QD-06"], generalizes=["RS-08"], ref=["mclachlan1964time", "casida1995time"]},
+  {id="RS-10", name="Hyperpolarizabilities from higher-order perturbation theory", who="Orr, Ward", year=1971, setting="finite-dim", status="todo", depends=["RS-02"], ref=["orr1971perturbation"]},
+  {id="RS-11", name="Gauge-origin dependence of magnetic properties and gauge-including atomic orbitals", who="London; Ditchfield", year=1974, setting="continuum", status="todo", depends=["RS-04"], ref=["london1937theorie", "ditchfield1974self"]},
+]

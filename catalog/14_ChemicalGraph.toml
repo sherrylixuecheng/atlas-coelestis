@@ -1,0 +1,22 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 14
+phase = 1
+title = "Chemical graph theory"
+namespace = "Coelestis.ChemicalGraph"
+theory = [
+  {id="CG-01", name="Molecular graphs: cycle rank, alkane formula, alternant parity", who="", year=0, setting="discrete", status="imported", from=["FormalChem:M3-MolecularGraph"]},
+  {id="CG-02", name="Hueckel MO theory: spectra of chains and rings", who="Hueckel", year=1931, setting="finite-dim", status="imported-partial", from=["FormalChem:M3-HohenbergKohnAndHuckel"], depends=["CG-01"], ref=["huckel1931quantentheoretische"]},
+  {id="CG-03", name="Hueckel 4n+2 rule", who="Hueckel", year=1931, setting="finite-dim", status="imported", from=["FormalChem:M3-AromaticityAndPericyclic"], depends=["CG-02"], ref=["huckel1931quantentheoretische"]},
+  {id="CG-04", name="Coulson-Rushbrooke pairing theorem", who="Coulson, Rushbrooke", year=1940, setting="finite-dim", status="imported-statement", from=["FormalChem:CMP-CoulsonRushbrooke"], depends=["CG-02"], ref=["coulson1940method"]},
+  {id="CG-05", name="Sachs theorem for the characteristic polynomial", who="Sachs", year=1964, setting="discrete", status="todo", depends=["CG-02"]},
+  {id="CG-06", name="Kekule structure count from the adjacency determinant", who="Dewar, Longuet-Higgins", year=1952, setting="discrete", status="todo", depends=["CG-05"], ref=["dewar1952correspondence"]},
+  {id="CG-07", name="Coulson bond orders and charges", who="Coulson", year=1939, setting="finite-dim", status="todo", depends=["CG-02"], ref=["coulson1939electronic"]},
+  {id="CG-08", name="Clar sextets and the Clar (ZZ) polynomial", who="Clar; Zhang, Zhang", year=1964, setting="discrete", status="imported", from=["FormalChem:Conjecture-Clar-ZZ-Unimodality"], ref=["clar1964polycyclic", "zhang1996clar"]},
+  {id="CG-09", name="Wiener index", who="Wiener", year=1947, setting="discrete", status="todo", ref=["wiener1947structural"]},
+  {id="CG-10", name="Hosoya index", who="Hosoya", year=1971, setting="discrete", status="todo", ref=["hosoya1971topological"]},
+  {id="CG-11", name="Cayley enumeration of alkanes", who="Cayley", year=1875, setting="discrete", status="todo", depends=["CG-01"], ref=["cayley1874mathematical"]},
+  {id="CG-12", name="Median eigenvalues (HOMO-LUMO) of graphs", who="Fowler, Pisanski; Mohar", year=2010, setting="discrete", status="imported", from=["FormalChem:Conjecture-Mohar-MedianEigenvalues"], depends=["CG-02"], ref=["mohar2015median"]},
+]

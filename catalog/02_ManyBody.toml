@@ -1,0 +1,24 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 2
+phase = 1
+title = "Second quantization and many-body foundations"
+namespace = "Coelestis.ManyBody"
+theory = [
+  {id="MB-01", name="Finite-mode fermionic Fock space", who="Fock", year=1932, setting="finite-dim", status="imported", from=["lean_dft:QM.ManyBody.Fock"], depends=["QM-13"], ref=["fock1932konfigurationsraum"]},
+  {id="MB-02", name="Canonical anticommutation relations, Jordan-Wigner representation", who="Jordan, Wigner", year=1928, setting="finite-dim", status="todo", depends=["MB-01"], ref=["jordan1928paulische"]},
+  {id="MB-03", name="Slater determinants and their algebra", who="Slater", year=1929, setting="finite-dim", status="imported", from=["FormalChem:M4-W3-DeterminantExpansion","lean_dft:QM.ManyBody.Slater"], depends=["MB-01"], ref=["slater1929complex"]},
+  {id="MB-04", name="Wick theorem", who="Wick", year=1950, setting="finite-dim", status="imported-partial", from=["lean_dft:QM.ManyBody.QuasiFree","lean_dft:QM.Green.Wick.Ordered"], depends=["MB-02"], ref=["wick1950evaluation"]},
+  {id="MB-05", name="Reduced density matrices (k-RDM) and their basic properties", who="Husimi; Loewdin", year=1955, setting="finite-dim", status="imported", from=["lean_dft:QM.ManyBody.RDM","lean_dft:QM.ManyBody.RDM2"], depends=["MB-02"], ref=["lowdin1955many"]},
+  {id="MB-06", name="Natural orbitals and occupation numbers", who="Loewdin", year=1955, setting="finite-dim", status="imported", from=["lean_dft:QM.ManyBody.NaturalOrbitals"], depends=["MB-05"], ref=["lowdin1955many"]},
+  {id="MB-07", name="Single determinant iff idempotent 1-RDM", who="Loewdin", year=1955, setting="finite-dim", status="todo", depends=["MB-03","MB-05"], ref=["lowdin1955many"]},
+  {id="MB-08", name="Ensemble N-representability of the 1-RDM (0 <= n_i <= 1)", who="Coleman", year=1963, setting="finite-dim", status="imported", from=["lean_dft:DFT.Lattice.RDMFT.Coleman"], depends=["MB-06"], ref=["coleman1963structure"]},
+  {id="MB-09", name="P, Q, G positivity conditions for the 2-RDM", who="Garrod, Percus", year=1964, setting="finite-dim", status="todo", depends=["MB-05"], ref=["garrod1964reduction"]},
+  {id="MB-10", name="Generalized Pauli constraints", who="Klyachko; Altunbulak, Klyachko", year=2008, setting="finite-dim", status="imported-partial", from=["lean_dft:QM.ManyBody.Klyachko.Criterion"], depends=["MB-06"], ref=["klyachko2006marginal", "altunbulak2008pauli"]},
+  {id="MB-11", name="Schmidt decomposition", who="Schmidt", year=1907, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.Schmidt"], ref=["schmidt1907theorie"]},
+  {id="MB-12", name="Particle-hole transformation and symmetry", who="", year=0, setting="finite-dim", status="imported", from=["lean_dft:QM.ManyBody.ParticleHole"], depends=["MB-02"]},
+  {id="MB-13", name="Lieb theorem for the half-filled Hubbard model", who="Lieb", year=1989, setting="finite-dim", status="imported", from=["lean_dft:QM.ManyBody.Lattice.Lieb"], depends=["MB-02"], ref=["lieb1989theorems"]},
+  {id="MB-14", name="Marshall sign rule", who="Marshall", year=1955, setting="finite-dim", status="imported", from=["lean_dft:QM.ManyBody.Lattice.Marshall"], depends=["QM-10"], ref=["marshall1955antiferromagnetism"]},
+]

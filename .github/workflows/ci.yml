@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Catalogue and generated data
+        run: bash scripts/check.sh
+      - uses: leanprover/lean-action@v1
+      - name: No sorry or admit (Lean warns "declaration uses `sorry`" for both; cached modules replay warnings)
+        run: |
+          lake build 2>&1 | tee build.log
+          # `! cmd` never stops a `bash -e` step, so each check exits explicitly.
+          if grep -qE "declaration uses .sorry." build.log; then echo "sorry found"; exit 1; fi
+          if grep -rnE "^\s*axiom\s" Coelestis CoelestisStatements CoelestisTest; then echo "axiom declared"; exit 1; fi
+      - name: Statements elaborate (sorry expected here only)
+        run: |
+          lake build CoelestisStatements 2>&1 | tee statements.log
+          if grep -qE '^(✖|error)' statements.log; then exit 1; fi
+
+  # Admission: every proved entry must prove exactly its reviewed statement. `lake comparator` builds the
+  # solution inside a bubblewrap sandbox (Linux only). It runs in its own job from a fresh checkout, so no
+  # build products from the job above can influence it; Mathlib comes from the official cache.
+  comparator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+      - name: lake comparator on every proved entry
+        run: python3 scripts/comparator.py --run

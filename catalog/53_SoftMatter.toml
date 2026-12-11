@@ -1,0 +1,19 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 53
+phase = 4
+title = "Polymers and soft matter"
+namespace = "Coelestis.SoftMatter"
+theory = [
+  {id="PS-01", name="Carothers equation, Schulz-Flory dispersity, Flory-Stockmayer gelation", who="Carothers; Flory; Stockmayer", year=1936, setting="discrete", status="imported", from=["FormalChem:M3-StepGrowth"], ref=["carothers1936polymers","flory1941molecular","stockmayer1943theory"]},
+  {id="PS-02", name="Flory-Huggins theory", who="Flory; Huggins", year=1941, setting="assumption-based", status="imported", from=["FormalChem:M3-FloryHuggins"], generalizes=["TH-12"], ref=["flory1941thermodynamics","huggins1941solutions"]},
+  {id="PS-03", name="Multi-component Flory-Huggins spinodal criterion", who="", year=0, setting="assumption-based", status="imported-statement", from=["FormalChem:CMP-FloryHugginsSpinodal"], depends=["PS-02","TH-02"]},
+  {id="PS-04", name="Self-avoiding walk scaling on the square lattice", who="Nienhuis", year=1982, setting="discrete", status="imported-statement", from=["FormalChem:CONJ-SquareLatticeSAW"], ref=["nienhuis1982exact"]},
+  {id="PS-05", name="Einstein and Stokes-Einstein relations", who="Einstein; Sutherland", year=1905, setting="continuum", status="imported", from=["FormalChem:M4-W1-StokesEinstein"], depends=["CE-06","SM-01"], ref=["einstein1905bewegung","sutherland1905dynamical"]},
+  {id="PS-06", name="Sedimentation equilibrium", who="Perrin", year=1909, setting="continuum", status="imported", from=["FormalChem:M4-W2-SedimentationEquilibrium"], depends=["SM-01"], ref=["perrin1909mouvement"]},
+  {id="PS-07", name="Ideal (freely jointed / Gaussian) chain statistics", who="Kuhn", year=1934, setting="discrete", status="todo", ref=["kuhn1934gestalt"]},
+  {id="PS-08", name="Rouse model", who="Rouse", year=1953, setting="finite-dim", status="todo", depends=["PS-07"], ref=["rouse1953theory"]},
+  {id="PS-09", name="DLVO theory of colloid stability", who="Derjaguin, Landau; Verwey, Overbeek", year=1948, setting="assumption-based", status="todo", depends=["EC-08","IM-03"], ref=["derjaguin1993theory","verwey1947theory"]},
+]

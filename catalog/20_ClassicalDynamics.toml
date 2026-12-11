@@ -1,0 +1,20 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 20
+phase = 1
+title = "Molecular simulation and classical dynamics"
+namespace = "Coelestis.ClassicalDynamics"
+theory = [
+  {id="MD-01", name="Liouville theorem", who="Liouville", year=1838, setting="finite-dim", status="imported", from=["FormalChem:M3-MolecularDynamics"], ref=["arnold1989mathematical"]},
+  {id="MD-02", name="Velocity Verlet: symplecticity and time reversibility", who="Verlet", year=1967, setting="finite-dim", status="imported", from=["FormalChem:M3-MolecularDynamics"], ref=["verlet1967computer"]},
+  {id="MD-03", name="Rigid-motion invariance: zero net force and torque", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M3-Equivariance"]},
+  {id="MD-04", name="Shadow Hamiltonian / backward error analysis", who="Hairer, Lubich, Wanner", year=2006, setting="finite-dim", status="todo", depends=["MD-02"], ref=["hairer2006geometric"]},
+  {id="MD-05", name="Metropolis Monte Carlo: detailed balance and Boltzmann stationarity", who="Metropolis et al.", year=1953, setting="discrete", status="todo", depends=["SM-01"], ref=["metropolis1953equation"]},
+  {id="MD-06", name="Langevin dynamics has the Gibbs invariant measure", who="", year=0, setting="continuum", status="todo", depends=["SM-01"]},
+  {id="MD-07", name="Nose-Hoover thermostat samples the canonical ensemble (under ergodicity)", who="Nose; Hoover", year=1985, setting="assumption-based", status="todo", depends=["MD-01"], ref=["nose1984unified", "hoover1985canonical"]},
+  {id="MD-08", name="Clausius virial theorem and pressure", who="Clausius", year=1870, setting="finite-dim", status="todo", depends=["SM-05"], ref=["clausius1870einen"]},
+  {id="MD-09", name="Ewald summation identity", who="Ewald", year=1921, setting="continuum", status="todo", ref=["ewald1921berechnung"]},
+  {id="MD-10", name="Lennard-Jones cluster global optimality (LJ8, planar 5-7)", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:Conjecture-LJ8-GlobalOptimality","FormalChem:Conjecture-2DLJ5to7-GlobalOptimality"], depends=["IM-05"]},
+]

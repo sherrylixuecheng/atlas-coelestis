@@ -1,0 +1,20 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 10
+phase = 1
+title = "Quantum dynamics"
+namespace = "Coelestis.QuantumDynamics"
+theory = [
+  {id="QD-01", name="Existence and unitarity of the propagator for a Hermitian Hamiltonian", who="Stone", year=1932, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.Propagator"], ref=["stone1932one"]},
+  {id="QD-02", name="Equivalence of the Schroedinger and Heisenberg pictures", who="Schroedinger; Dirac", year=1926, setting="finite-dim", status="imported", from=["lean_dft:QM.Finite.Evolution"], depends=["QD-01"], ref=["schrodinger1926verhaltnis", "dirac1927physical"]},
+  {id="QD-03", name="Mandelstam-Tamm quantum speed limit", who="Mandelstam, Tamm", year=1945, setting="finite-dim", status="todo", depends=["QD-01"], ref=["mandelstam1991uncertainty"]},
+  {id="QD-04", name="Dirac-Frenkel time-dependent variational principle", who="Dirac; Frenkel", year=1934, setting="finite-dim", status="todo", depends=["QD-01"], ref=["dirac1930exchange"]},
+  {id="QD-05", name="McLachlan variational principle and its equivalence with Dirac-Frenkel on complex manifolds", who="McLachlan", year=1964, setting="finite-dim", status="todo", depends=["QD-04"], ref=["mclachlan1964variational"]},
+  {id="QD-06", name="Time-dependent Hartree-Fock as Dirac-Frenkel on the Slater manifold", who="Dirac", year=1930, setting="finite-dim", status="todo", depends=["QD-04","MB-03"], ref=["dirac1930exchange"]},
+  {id="QD-07", name="MCTDH equations of motion", who="Meyer, Manthe, Cederbaum", year=1990, setting="finite-dim", status="todo", depends=["QD-04"], ref=["meyer1990multi"]},
+  {id="QD-08", name="Lie-Trotter product formula and split-operator error bounds", who="Trotter; Suzuki", year=1959, setting="finite-dim", status="todo", depends=["QD-01"], ref=["trotter1959product", "suzuki1976generalized"]},
+  {id="QD-09", name="Feynman path integral", who="Feynman", year=1948, setting="continuum", status="todo", depends=["QD-08"], ref=["feynman1948space"]},
+  {id="QD-10", name="WKB approximation and connection formulas", who="Wentzel; Kramers; Brillouin", year=1926, setting="assumption-based", status="todo", approximates=["QD-09"], ref=["wentzel1926verallgemeinerung", "kramers1926wellenmechanik"]},
+]

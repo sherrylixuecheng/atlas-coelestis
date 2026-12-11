@@ -1,0 +1,19 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 19
+phase = 1
+title = "Molecular vibration and rotation"
+namespace = "Coelestis.VibrationRotation"
+theory = [
+  {id="VR-01", name="Normal-mode analysis (Wilson GF method)", who="Wilson", year=1939, setting="finite-dim", status="todo", depends=["QM-09"], ref=["wilson1939method", "wilson1941mathematical"]},
+  {id="VR-02", name="Eckart conditions", who="Eckart", year=1935, setting="finite-dim", status="todo", depends=["VR-01"], ref=["eckart1935studies"]},
+  {id="VR-03", name="Quantum harmonic oscillator and ladder operators", who="Dirac", year=1930, setting="continuum", status="todo", approximates=["VR-04"]},
+  {id="VR-04", name="Morse oscillator levels", who="Morse", year=1929, setting="continuum", status="imported-partial", from=["FormalChem:M3-SelectionRules"], ref=["morse1929diatomic"]},
+  {id="VR-05", name="Rigid-rotor spectrum", who="", year=0, setting="discrete", status="imported", from=["FormalChem:M4-W2-RotationalSpectrum"], depends=["QM-11"]},
+  {id="VR-06", name="Symmetric-top energy levels", who="", year=0, setting="finite-dim", status="todo", depends=["QM-11"], generalizes=["VR-05"]},
+  {id="VR-07", name="Teller-Redlich product rule", who="Teller; Redlich", year=1935, setting="finite-dim", status="todo", depends=["VR-01"], ref=["redlich1935allgemeine"]},
+  {id="VR-08", name="Franck-Condon principle", who="Franck; Condon", year=1926, setting="assumption-based", status="todo", depends=["QM-09"], ref=["franck1926elementary", "condon1926theory"]},
+  {id="VR-09", name="Dunham expansion", who="Dunham", year=1932, setting="assumption-based", status="todo", depends=["QD-10"], generalizes=["VR-04"], ref=["dunham1932energy"]},
+]

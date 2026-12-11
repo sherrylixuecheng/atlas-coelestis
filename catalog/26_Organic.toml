@@ -1,0 +1,17 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 26
+phase = 2
+title = "Organic chemistry theory"
+namespace = "Coelestis.Organic"
+theory = [
+  {id="OR-01", name="Frontier molecular orbital theory (HOMO-LUMO control) at the Hueckel level", who="Fukui", year=1952, setting="finite-dim", status="todo", depends=["CG-02"], ref=["fukui1952molecular"]},
+  {id="OR-02", name="Hueckel-Moebius aromaticity: spectra of twisted cycles and the 4n rule", who="Heilbronner; Zimmerman", year=1964, setting="finite-dim", status="todo", generalizes=["CG-03"], ref=["heilbronner1964huckel","zimmerman1966molecular"]},
+  {id="OR-03", name="Orbital and state correlation diagrams for pericyclic reactions", who="Longuet-Higgins, Abrahamson", year=1965, setting="finite-dim", status="todo", depends=["SY-13"], ref=["longuethiggins1965electronic"]},
+  {id="OR-04", name="Curtin-Hammett principle", who="Curtin; Hammett", year=1954, setting="assumption-based", status="todo", depends=["RT-05"], ref=["seeman1983effect"]},
+  {id="OR-05", name="Bell-Evans-Polanyi principle and Hammond postulate", who="Bell; Evans, Polanyi; Hammond", year=1936, setting="assumption-based", status="todo", depends=["RT-05","RT-10"], ref=["bell1936theory","evans1938inertia","hammond1955correlation"]},
+  {id="OR-06", name="Bronsted catalysis law", who="Bronsted, Pedersen", year=1924, setting="assumption-based", status="todo", depends=["RT-10"], ref=["bronsted1924katalytische"]},
+  {id="OR-07", name="CIP sequence rules: well-definedness of R/S descriptors", who="Cahn, Ingold, Prelog", year=1966, setting="discrete", status="todo", depends=["SY-09","CG-01"], note="stereolib (Apache-2.0) covers acyclic single-bond cases; see docs/census.md.", ref=["cahn1966specification"]},
+]

@@ -1,0 +1,17 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 23
+phase = 2
+title = "Surface science and catalysis"
+namespace = "Coelestis.Surface"
+theory = [
+  {id="SF-01", name="Langmuir adsorption isotherm", who="Langmuir", year=1918, setting="assumption-based", status="imported", from=["FormalChem:M4-W1-LangmuirIsotherm"], depends=["KN-01"], ref=["langmuir1918adsorption"]},
+  {id="SF-02", name="Competitive Langmuir adsorption", who="Langmuir", year=1918, setting="assumption-based", status="imported", from=["FormalChem:M4-W3-CompetitiveLangmuir"], generalizes=["SF-01"], ref=["langmuir1918adsorption"]},
+  {id="SF-03", name="Surface-coverage simplices", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M1-Simplex"], depends=["KN-03"]},
+  {id="SF-04", name="Frumkin/Temkin lateral interactions: stability and multistationarity", who="Frumkin; Temkin", year=1925, setting="assumption-based", status="imported", from=["FormalChem:M1-A2"], generalizes=["SF-01"], ref=["frumkin1925kapillarkurve"]},
+  {id="SF-05", name="BET multilayer isotherm", who="Brunauer, Emmett, Teller", year=1938, setting="assumption-based", status="todo", depends=["SF-01"], ref=["brunauer1938adsorption"]},
+  {id="SF-06", name="Langmuir-Hinshelwood and Eley-Rideal rate laws", who="Langmuir; Hinshelwood; Eley, Rideal", year=1922, setting="assumption-based", status="todo", depends=["SF-02","KN-01"], ref=["langmuir1922heterogeneous","eley1940parahydrogen"]},
+  {id="SF-07", name="Sabatier principle and volcano plots", who="Sabatier", year=1911, setting="assumption-based", status="todo", depends=["SF-06","RT-10"], ref=["sabatier1911hydrogenations"]},
+]

@@ -1,0 +1,70 @@
+# Imported work
+
+This library is pinned to Lean v4.37.0-rc2 / Mathlib 0c200c9b. FormalChem, lean_dft and Physlib
+(which lean_dft requires) are on v4.36.0 and have no rc2 release, so they cannot be required directly:
+their source is vendored under `vendor/<name>/` with its licence and ported to rc2.
+
+| Library | Status |
+|---|---|
+| FormalChem | vendored in `vendor/FormalChem/`, ported (6 files changed, see its `PORTING.md`); all 720 files build, no `sorry` |
+| lean_dft (+ Physlib) | catalogued only; an rc2 trial port is in progress outside the repository |
+
+A census of all Lean work found in the physical sciences, organized by the 55 directions, is in
+[`census.md`](census.md) (generated from `census/raw/` by `scripts/build_census.py`). This file covers only
+the sources the catalogue already imports.
+
+A proof of ours may be built on an imported result: the catalogue entry is then `proved` and keeps
+`from` (QM-02 uses FormalChem's variational principle this way).
+
+A catalogue entry's `from` names where a theory is already formalized. `imported` means the source
+covers the theory, `imported-partial` covers part of it, and `imported-statement` means the source
+has only a statement with no proof. Before a theorem of ours depends on an imported result, read
+that result's hypotheses.
+
+## lean_dft
+
+- Repository: https://github.com/hyllios/lean_dft, Apache-2.0. Pinned commit
+  `407549a12ba3e35ee5228f88227db08cdcec80d0` (2026-12-10). It contains no `sorry` (checked by grep).
+- Research-level many-body theory and DFT, in three layers (ForMathlib ← QM ← DFT):
+  - Fock space, Slater states, 1- and 2-RDMs, natural orbitals, Coleman N-representability,
+    Klyachko constraints, Hartree–Fock, Koopmans, Bach–Lieb–Loss–Solovej (no unfilled shells);
+  - lattice Hohenberg–Kohn, Kohn–Sham, Lieb duality, Janak, fractional particle number, RDMFT,
+    TDDFT, continuum DFT on the line and the torus;
+  - Lieb's theorem for the Hubbard model, the Marshall sign rule, HVZ, Kato, angular momentum
+    (Clebsch–Gordan, 3j/6j/9j), Schmidt decomposition, Gibbs variational principle.
+- `from = ["lean_dft:<Module.Path>"]` names a module or a directory;
+  `--lean-dft <checkout>` makes the checker verify that every path exists.
+
+## Candidates not yet imported
+
+Every other library found by the census is listed once in [`libraries.md`](libraries.md), with its licence,
+pin, directions, priority tier and import plan (generated from `census/libraries.toml`). Several aggregators
+(DeepMind formal-papers, LeanPool) contain AI-written "megatheorem" axioms, and some repositories claim very
+large results without independent review: audit axioms and statements before depending on any of them.
+
+## FormalChem
+
+- Repository: https://github.com/FormalChem/FormalChem, Apache-2.0.
+- Upstream commit `6a2891c97fc0e9b5d9a153b64e7c3cad4e5c516d` (2026-12-12), vendored in `vendor/FormalChem/`
+  under upstream library names (`ChemPaperLib`, `Papers`, `Conjectures`, `ComparatorChallenges`,
+  `GACPersistence`), so `import ChemPaperLib.Kinetics.MassAction` works as upstream.
+- `from = ["FormalChem:<id>"]` names an entry of its registry (`vendor/FormalChem/formalization.yaml`,
+  which the checker reads by default). Its "proved" entries now build here with no `sorry`; several
+  conjecture entries are conditional, so read their hypotheses before depending on them.
+
+All 102 registry entries except `CORE-META-01` (its own metadata) are mapped to catalogued directions;
+`python3 scripts/check_catalog.py --formalchem <path>/formalization.yaml` checks this. The areas below
+were first outside the theoretical-chemistry directions; they now sit in phases 2 and 4:
+
+| Area | FormalChem entries |
+|---|---|
+| Electrochemistry | M1-A1, M1-ButlerVolmer, M4-A4, M4-W3-TafelKinetics, Electrochemistry-TafelIdentifiability, CMP-NernstPlanckEquilibrium |
+| Surfaces and adsorption | M1-A2, M1-Simplex, M4-W1-LangmuirIsotherm, M4-W3-CompetitiveLangmuir |
+| Polymers and soft matter | M3-StepGrowth, M3-FloryHuggins, CMP-FloryHugginsSpinodal, CONJ-SquareLatticeSAW, M4-W1-StokesEinstein, M4-W2-SedimentationEquilibrium |
+| Solid state | M3-Crystallography, M3-BandTheory, M4-W2-CrystalPacking |
+| Photophysics | M3-Photophysics |
+| Biochemistry / metabolic networks | M2-FluxCone, M2-FBA, M4-W3-TwoStateProteinFolding |
+| Analytical chemistry | M3-AcidBase, M3-BeerLambert, M3-Chromatography, M4-W1-SolubilityProductPrecipitation, M4-W3-UncertaintyPropagation |
+| Chemical engineering | M3-Reactors, M3-Transport, M3-Separations, M4-W1-HeatExchangerLMTD, M4-W3-HagenPoiseuille |
+| Environmental, nuclear | M3-AquaticAndPourbaix, M3-AtmosphericAndBoxModels, M3-IsotopeAndStability, M4-W2-RadiocarbonDating, M4-W2-IsotopeMixing |
+| Infrastructure / general math | CORE-META-01, CORE-FOUND-01, M2-Farkas, M1-Flow, M1-GAC-Comparator, M4-W2-LogisticGrowth |

@@ -1,0 +1,22 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 4
+phase = 1
+title = "Electron-correlation methods"
+namespace = "Coelestis.Correlation"
+theory = [
+  {id="CR-01", name="Full configuration interaction is exact in a finite basis", who="", year=0, setting="finite-dim", status="todo", depends=["MB-03"], ref=["helgaker2000molecular"]},
+  {id="CR-02", name="Size inconsistency of truncated CI", who="Pople et al.", year=1976, setting="finite-dim", status="todo", depends=["CR-01"], ref=["pople1976theoretical"]},
+  {id="CR-03", name="Loewdin partitioning", who="Loewdin", year=1951, setting="finite-dim", status="todo", ref=["lowdin1951mechanical"]},
+  {id="CR-04", name="Moeller-Plesset perturbation theory", who="Moeller, Plesset", year=1934, setting="finite-dim", status="todo", depends=["MF-02","QM-06"], ref=["moller1934approximation"]},
+  {id="CR-05", name="Hylleraas functional and MP2 upper bound", who="Hylleraas", year=1930, setting="finite-dim", status="todo", depends=["CR-04"], ref=["hylleraas1930grundterm"]},
+  {id="CR-06", name="Brillouin-Wigner perturbation theory", who="Brillouin; Wigner", year=1932, setting="finite-dim", status="todo", depends=["CR-03"], ref=["brillouin1932problemes", "wigner1997modification"]},
+  {id="CR-07", name="Linked-cluster theorem", who="Brueckner; Goldstone", year=1957, setting="finite-dim", status="todo", depends=["MB-04","QM-06"], ref=["brueckner1955many", "goldstone1957derivation"]},
+  {id="CR-08", name="Coupled-cluster exponential ansatz", who="Coester; Kuemmel; Cizek", year=1966, setting="finite-dim", status="todo", depends=["MB-02"], ref=["coester1958bound", "coester1960short", "cizek1966correlation"]},
+  {id="CR-09", name="Termination of the BCH expansion in CC equations", who="Cizek", year=1966, setting="finite-dim", status="todo", depends=["CR-08"], ref=["cizek1966correlation"]},
+  {id="CR-10", name="Size extensivity of coupled cluster", who="", year=0, setting="finite-dim", status="todo", depends=["CR-08"], ref=["helgaker2000molecular"]},
+  {id="CR-11", name="MCSCF / CASSCF stationarity", who="Roos et al.", year=1980, setting="finite-dim", status="todo", depends=["CR-01"], generalizes=["MF-02"], ref=["roos1980complete"]},
+  {id="CR-12", name="Spin adaptation and configuration state functions", who="", year=0, setting="finite-dim", status="todo", depends=["QM-11","MB-03"], ref=["helgaker2000molecular"]},
+]

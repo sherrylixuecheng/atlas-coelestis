@@ -1,0 +1,21 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 7
+phase = 1
+title = "Relativistic quantum chemistry"
+namespace = "Coelestis.Relativistic"
+theory = [
+  {id="RQ-01", name="Dirac matrices: Clifford algebra of the gamma matrices and minimal dimension 4", who="Dirac", year=1928, setting="finite-dim", status="todo", ref=["dirac1928electron"]},
+  {id="RQ-02", name="Free Dirac Hamiltonian in momentum space: spectrum +-sqrt(p^2c^2+m^2c^4)", who="Dirac", year=1928, setting="finite-dim", status="todo", depends=["RQ-01"], ref=["dirac1928electron"]},
+  {id="RQ-03", name="Dirac hydrogen atom energy levels (fine structure)", who="Darwin; Gordon", year=1928, setting="continuum", status="todo", depends=["RQ-02"], ref=["darwin1928wave", "gordon1928energieniveaus"]},
+  {id="RQ-04", name="Foldy-Wouthuysen transformation (free particle, exact block diagonalization)", who="Foldy, Wouthuysen", year=1950, setting="finite-dim", status="todo", depends=["RQ-02"], ref=["foldy1950dirac"]},
+  {id="RQ-05", name="Nonrelativistic limit: Pauli equation and electron g = 2", who="Pauli; Dirac", year=1928, setting="assumption-based", status="todo", depends=["RQ-04","QM-10"], approximates=["RQ-02"], ref=["pauli1927quantenmechanik", "dirac1928electron"]},
+  {id="RQ-06", name="Spin-orbit coupling operator and fine-structure splitting j = l +- 1/2", who="Thomas", year=1926, setting="finite-dim", status="todo", depends=["QM-11"], ref=["thomas1926motion"]},
+  {id="RQ-07", name="Breit interaction", who="Breit", year=1929, setting="continuum", status="todo", depends=["RQ-02"], ref=["breit1929effect"]},
+  {id="RQ-08", name="No-pair projection and Brown-Ravenhall continuum dissolution", who="Brown, Ravenhall; Sucher", year=1951, setting="continuum", status="todo", depends=["RQ-02"], ref=["brown1951interaction", "sucher1980foundations"]},
+  {id="RQ-09", name="Douglas-Kroll-Hess decoupling", who="Douglas, Kroll; Hess", year=1974, setting="assumption-based", status="todo", depends=["RQ-04"], approximates=["RQ-10"], ref=["douglas1974electrodynamical", "hess1986relativistic"]},
+  {id="RQ-10", name="Exact two-component (X2C) decoupling of a finite matrix Dirac Hamiltonian", who="Kutzelnigg, Liu; Ilias, Saue", year=2005, setting="finite-dim", status="todo", depends=["RQ-04"], ref=["kutzelnigg2005quasirelativistic", "ilias2007infinite"]},
+  {id="RQ-11", name="Kramers-restricted Dirac-Hartree-Fock (time-reversal symmetry of the Fock matrix)", who="", year=0, setting="finite-dim", status="todo", depends=["SY-11","MF-02"], ref=["dyall2007introduction"]},
+]

@@ -1,0 +1,19 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 22
+phase = 2
+title = "Electrochemistry"
+namespace = "Coelestis.Electrochemistry"
+theory = [
+  {id="EC-01", name="Butler-Volmer equation", who="Butler; Erdey-Gruz, Volmer", year=1930, setting="assumption-based", status="imported", from=["FormalChem:M1-ButlerVolmer"], depends=["RT-05"], approximates=["EC-09"], note="Recovered from EC-09 only with alpha = 1/2, in the limit of reorganization energy much larger than the overpotential.", ref=["erdeygruz1930theorie"]},
+  {id="EC-02", name="Tafel equation and its asymptotics", who="Tafel", year=1905, setting="assumption-based", status="imported", from=["FormalChem:M4-W3-TafelKinetics"], approximates=["EC-01"], ref=["tafel1905polarisation"]},
+  {id="EC-03", name="Mechanistic non-identifiability of Tafel slopes", who="", year=0, setting="assumption-based", status="imported", from=["FormalChem:Electrochemistry-TafelIdentifiability"], depends=["EC-02"]},
+  {id="EC-04", name="Global convergence of HER/OER electrocatalytic kinetics", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M1-A1"], depends=["KN-01"]},
+  {id="EC-05", name="Scaling-relation limit for four-electron OER/ORR", who="Man, Rossmeisl et al.", year=2011, setting="assumption-based", status="imported", from=["FormalChem:M4-A4"], depends=["SF-07"], ref=["man2011universality"]},
+  {id="EC-06", name="Zero-flux Nernst-Planck equilibrium", who="Nernst; Planck", year=1888, setting="continuum", status="imported-statement", from=["FormalChem:CMP-NernstPlanckEquilibrium"], depends=["CE-06"], ref=["nernst1888kinetik","planck1890erregung"]},
+  {id="EC-07", name="Gouy-Chapman diffuse double layer", who="Gouy; Chapman", year=1910, setting="continuum", status="todo", ref=["gouy1910constitution","chapman1913contribution"]},
+  {id="EC-08", name="Poisson-Boltzmann theory", who="", year=0, setting="continuum", status="todo", depends=["EC-06"], generalizes=["EC-07"]},
+  {id="EC-09", name="Marcus-Hush-Chidsey electrode kinetics", who="Marcus; Hush; Chidsey", year=1991, setting="assumption-based", status="todo", depends=["RT-09"], ref=["chidsey1991free"]},
+]

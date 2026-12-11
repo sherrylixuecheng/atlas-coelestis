@@ -1,0 +1,20 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 11
+phase = 1
+title = "Chemical bonding and conceptual theories"
+namespace = "Coelestis.Bonding"
+theory = [
+  {id="CB-01", name="LCAO-MO description of H2+: bonding and antibonding combinations", who="Lennard-Jones", year=1929, setting="finite-dim", status="todo", depends=["QM-02"], ref=["lennardjones1929electronic"]},
+  {id="CB-02", name="Heitler-London valence-bond treatment of H2", who="Heitler, London", year=1927, setting="finite-dim", status="todo", depends=["QM-02","QM-13"], ref=["heitler1927wechselwirkung"]},
+  {id="CB-03", name="Full valence bond and full CI coincide in the same basis", who="Coulson, Fischer", year=1949, setting="finite-dim", status="todo", depends=["CB-02","CR-01"], ref=["coulson1949molecular"]},
+  {id="CB-04", name="Orthonormal sp^n hybrids and the interhybrid angle relation", who="Pauling; Coulson", year=1931, setting="finite-dim", status="todo", ref=["pauling1931nature"]},
+  {id="CB-05", name="Mulliken electronegativity", who="Mulliken", year=1934, setting="assumption-based", status="todo", approximates=["CB-06"], ref=["mulliken1934new"]},
+  {id="CB-06", name="Electronegativity as minus the electronic chemical potential", who="Parr, Donnelly, Levy, Palke", year=1978, setting="assumption-based", status="todo", depends=["DF-11"], ref=["parr1978electronegativity"]},
+  {id="CB-07", name="Chemical hardness and the maximum hardness principle", who="Parr, Pearson; Pearson", year=1983, setting="assumption-based", status="todo", depends=["CB-06"], ref=["parr1983absolute", "pearson1993principle"]},
+  {id="CB-08", name="Fukui functions", who="Parr, Yang", year=1984, setting="assumption-based", status="todo", depends=["DF-11"], ref=["parr1984density"]},
+  {id="CB-09", name="Electronegativity equalization", who="Sanderson", year=1951, setting="assumption-based", status="todo", depends=["CB-06"], ref=["sanderson1951interpretation"]},
+  {id="CB-10", name="QTAIM: zero-flux surfaces and atomic partitioning of the density", who="Bader", year=1990, setting="continuum", status="todo", ref=["bader1990atoms"]},
+]

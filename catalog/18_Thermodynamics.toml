@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 18
+phase = 1
+title = "Thermodynamics and solutions"
+namespace = "Coelestis.Thermodynamics"
+theory = [
+  {id="TH-01", name="Lieb-Yngvason axiomatic entropy", who="Lieb, Yngvason", year=1999, setting="finite-dim", status="imported", from=["FormalChem:M2-LiebYngvason"], ref=["lieb1999physics"]},
+  {id="TH-02", name="Legendre transforms of potentials and thermodynamic stability", who="Gibbs", year=1876, setting="finite-dim", status="imported", from=["FormalChem:M2-LegendreStability","FormalChem:M4-W2-JensenConvexity"], ref=["gibbs1874equilibrium"]},
+  {id="TH-03", name="Euler relation and Gibbs-Duhem equation", who="Gibbs; Duhem", year=1876, setting="finite-dim", status="imported", from=["FormalChem:M2-GibbsDuhem"], ref=["gibbs1874equilibrium"]},
+  {id="TH-04", name="Gibbs phase rule (with reactions)", who="Gibbs", year=1876, setting="finite-dim", status="imported", from=["FormalChem:M2-GibbsPhaseRule"], depends=["TH-03"], ref=["gibbs1874equilibrium"]},
+  {id="TH-05", name="Open-system thermodynamics and conservation", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M1-A3","FormalChem:M2-ThermoBridge"]},
+  {id="TH-06", name="Maxwell relations", who="Maxwell", year=1871, setting="finite-dim", status="todo", depends=["TH-02"], ref=["maxwell2011theory"]},
+  {id="TH-07", name="Clausius-Clapeyron equation", who="Clapeyron; Clausius", year=1850, setting="finite-dim", status="todo", depends=["TH-03"], ref=["clausius1850bewegende"]},
+  {id="TH-08", name="Ideal-solution mixing and Raoult law", who="Raoult", year=1887, setting="finite-dim", status="imported", from=["FormalChem:M4-W1-IdealSolutionMixing"], ref=["raoult1888dampfdrucke"]},
+  {id="TH-09", name="Lever rule", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M4-W3-LeverRule"], depends=["FD-03"]},
+  {id="TH-10", name="Carnot bound", who="Carnot", year=1824, setting="finite-dim", status="imported", from=["FormalChem:M3-IdealGasAndEnsembles"], depends=["TH-01"], ref=["carnot1890reflections"]},
+  {id="TH-11", name="van der Waals equation and Maxwell construction", who="van der Waals; Maxwell", year=1873, setting="finite-dim", status="todo", depends=["TH-02"], ref=["vanderwaals1988continuity", "clerkmaxwell1875dynamical"]},
+  {id="TH-12", name="Regular-solution theory", who="Hildebrand", year=1929, setting="assumption-based", status="todo", generalizes=["TH-08"], ref=["hildebrand1929solubility"]},
+  {id="TH-13", name="Local-composition models (NRTL, Wilson) convexity", who="Renon, Prausnitz; Wilson", year=1968, setting="assumption-based", status="imported", from=["FormalChem:Conjecture-PhaseEq-NRTL-Wilson"], depends=["TH-02"], generalizes=["TH-08"], ref=["renon1968local", "wilson1964vapor"]},
+  {id="TH-14", name="Debye-Hueckel limiting law", who="Debye, Hueckel", year=1923, setting="assumption-based", status="todo", approximates=["EC-08"], ref=["kontogeorgis2018debye"]},
+  {id="TH-15", name="Nernst equation", who="Nernst", year=1889, setting="finite-dim", status="imported", from=["FormalChem:M4-W1-NernstEquation"], ref=["nernst1889elektromotorische"]},
+  {id="TH-16", name="Onsager reciprocal relations", who="Onsager", year=1931, setting="finite-dim", status="imported-statement", from=["FormalChem:CMP-OnsagerReciprocity"], depends=["KN-04"], ref=["onsager1931reciprocal"]},
+]

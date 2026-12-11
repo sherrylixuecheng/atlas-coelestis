@@ -1,0 +1,23 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 16
+phase = 1
+title = "Chemical kinetics and reaction networks"
+namespace = "Coelestis.Kinetics"
+theory = [
+  {id="KN-01", name="Law of mass action", who="Guldberg, Waage", year=1864, setting="finite-dim", status="imported", from=["FormalChem:M1-MassAction"], depends=["KN-02"], ref=["waage1986studies"]},
+  {id="KN-02", name="Reaction networks, stoichiometry, element/charge balance", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M1-Network","FormalChem:M2-Stoichiometry","FormalChem:M2-ReactionBalancing","FormalChem:M4-W3-StoichiometricMonoid"]},
+  {id="KN-03", name="Stoichiometric compatibility classes and conservation laws", who="", year=0, setting="finite-dim", status="imported", from=["FormalChem:M2-KineticsBridge"], depends=["KN-02"]},
+  {id="KN-04", name="Detailed balance and Wegscheider conditions", who="Wegscheider", year=1901, setting="finite-dim", status="todo", depends=["KN-01"], ref=["wegscheider1901simultane"]},
+  {id="KN-05", name="Horn-Jackson complex balancing", who="Horn, Jackson", year=1972, setting="finite-dim", status="imported", from=["FormalChem:M4-A5"], depends=["KN-01"], generalizes=["KN-04"], ref=["horn1972general"]},
+  {id="KN-06", name="Deficiency zero and deficiency one theorems", who="Feinberg", year=1972, setting="finite-dim", status="imported", from=["FormalChem:M1-B1"], depends=["KN-05"], ref=["feinberg1972complex", "feinberg1987chemical"]},
+  {id="KN-07", name="Global attractor conjecture (complex-balanced)", who="Horn", year=1974, setting="finite-dim", status="imported", from=["FormalChem:M1-B2","FormalChem:M1-GAC-Conjecture","FormalChem:M1-GAC-Comparator"], note="Check which hypotheses the FormalChem entry assumes before relying on it.", depends=["KN-05","KN-03"]},
+  {id="KN-08", name="Michaelis-Menten kinetics and QSSA", who="Michaelis, Menten; Segel, Slemrod", year=1913, setting="finite-dim", status="imported", from=["FormalChem:M3-QSSA"], approximates=["KN-01"], ref=["johnson2011original", "segel1989quasi"]},
+  {id="KN-09", name="Haldane relation", who="Haldane", year=1930, setting="finite-dim", status="imported", from=["FormalChem:M4-W1-HaldaneRelationReversibleKinetics"], depends=["KN-08","KN-04"]},
+  {id="KN-10", name="Gale-Nikaido injectivity", who="Gale, Nikaido", year=1965, setting="finite-dim", status="imported-statement", from=["FormalChem:CMP-GaleNikaidoInjectivity"], ref=["gale1965jacobian"]},
+  {id="KN-11", name="Sequential first-order reactions (Bateman solutions)", who="Bateman", year=1910, setting="finite-dim", status="imported", from=["FormalChem:M3-DecayChains"], depends=["KN-01"]},
+  {id="KN-12", name="Hopf bifurcations in catalytic networks (counterexamples)", who="Feliu, Kaihnsa", year=0, setting="finite-dim", status="imported", from=["FormalChem:Conjecture-CatalysisHopf-ERK"], depends=["KN-01"]},
+  {id="KN-13", name="Chemical master equation and product-form stationary distributions", who="Delbrueck; Anderson, Craciun, Kurtz", year=2010, setting="discrete", status="todo", depends=["KN-05"], ref=["delbruck1940statistical", "anderson2010product"]},
+]

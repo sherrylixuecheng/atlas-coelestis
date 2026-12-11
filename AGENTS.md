@@ -1,0 +1,112 @@
+# Working in Atlas Coelestis
+
+Rules for anyone (human or AI) who changes this repository. They adapt Karpathy's four coding
+principles to a library of formalized theories: think before writing, keep it simple, change only
+what the task needs, and finish only when a check passes.
+
+## What lives where
+
+| Path | What it is | Who changes it |
+|---|---|---|
+| `catalog/NN_<Dir>.toml` | The list of theories per direction: id, statement name, setting, status, sources, and links to other theories (`depends`, `generalizes`, `approximates`, `equivalent`; meanings and checks in `scripts/graph.py`) | Any task that adds, proves or imports a theory |
+| `CoelestisStatements/<Dir>/*.lean` | Reviewed statements, proved by `sorry`; not in the default build | Statement tasks, then a person's review |
+| `Coelestis/<Dir>/*.lean` | Our proofs, same file paths and theorem names as the statements, namespace `Coelestis.<Dir>` | Formalization tasks |
+| `CoelestisTest/<Dir>/*.lean` | Tests of statements and definitions: non-vacuity witnesses, known answers | With every statement |
+| `vendor/<lib>/` | Third-party Lean code kept under its own licence | Porting only; every change is recorded in its `PORTING.md` |
+| `census/` | Survey of existing Lean work in the physical sciences (`raw/` per area, merged `sources.json`, import list `libraries.toml`) | Survey tasks |
+| `site/` | The star-map front end; it reads only `site/sky.json` | Front-end tasks |
+| `scripts/` | Python 3.11 standard-library tools (no third-party packages); requirements in `docs/setup.md`, checked by `scripts/doctor.sh` | Tooling tasks |
+| `ROADMAP.md` | The 55 directions grouped as shared foundations, chemistry, physics and materials science, with their fields and numbered subtopics; the single source of direction numbers (phases are kept in the catalogue for compatibility) | Only when the taxonomy itself changes |
+| `docs/` | Design notes, imports, census (generated), visual identity | Matching tasks |
+
+Generated files (`site/sky.json`, `census/sources.json`, `docs/census.md`, `docs/libraries.md`, `comparator/*.json`) are never edited by hand:
+change the input and rerun the script.
+
+## 1. Think before writing
+
+- **Check that it does not already exist.** Before formalizing a theory, search `catalog/`, `vendor/`,
+  `docs/imports.md` and `docs/census.md`. If it is formalized elsewhere under a usable licence, import
+  it (status `imported*`, field `from`) instead of proving it again.
+- **Write the statement before the proof.** State in the catalogue entry, in words, the setting and
+  every assumption. Physical assumptions become explicit hypotheses of the Lean theorem, never hidden
+  in definitions.
+- **Say which version of the theory you mean.** A named theorem often has several versions (finite basis
+  or continuum, exact or approximate). Pick one, say which in the docstring, and add other versions as
+  separate catalogue entries.
+- **Ask when the mathematics is ambiguous.** If two readings of a theorem are plausible, or the
+  source paper's statement is unclear, stop and ask instead of choosing silently.
+- **Never cite from memory.** `who` and `year` in the catalogue are drafts until checked
+  against the paper; only a checked source goes into `ref`. `ref` is a list of keys into
+  `catalog/refs/<same file stem>.bib`, whose entries come from an API record (Crossref, arXiv, OpenAlex)
+  and carry a doi, eprint or isbn; the checker enforces both.
+
+## 2. Simplicity first
+
+- **Finite-dimensional first.** Prove the finite-basis or lattice version before the continuum one.
+- **The smallest statement that is still the theory.** No generality nobody asked for, no type-class
+  hierarchy built for a single theorem, no abstraction before its second user.
+- **Reuse Mathlib.** Use Mathlib's definitions (matrices, inner-product spaces, measures, groups)
+  instead of defining parallel ones. If something is missing in Mathlib, add a small local lemma
+  next to its first use.
+- **`sorry` only in `CoelestisStatements/`, no new `axiom` anywhere.** There `sorry` marks a statement
+  awaiting its proof; `Coelestis/` and `CoelestisTest/` build with none.
+- **Scripts stay small.** Standard library only, one job per script, no configuration options
+  that nothing uses.
+
+## 3. Surgical changes
+
+- Touch only the files the task needs. Do not reformat, rename or "tidy" neighbouring code.
+- Catalogue ids are permanent: never renumber or reuse an id. Retire an entry with a `note`.
+- `vendor/` changes are porting fixes only, each listed in that library's `PORTING.md` with the
+  reason. Do not fix upstream style or deprecation warnings.
+- Remove what your own change made unused; leave pre-existing oddities alone and mention them.
+
+## 4. Done means verified
+
+Every task ends with the check that matches it, and the result is reported as it is.
+
+| Task | Done when |
+|---|---|
+| New statement | the statement file and its tests build; a person has reviewed it (`reviewed`); status `stated` |
+| New or changed Lean proof | `lake build` passes with no `sorry`; `python3 scripts/comparator.py --run` accepts it (in CI, sandboxed); status `proved` with `module` and `lean` |
+| Catalogue edit | `python3 scripts/check_catalog.py` exits 0 |
+| Import or port | the vendored library builds with no `sorry`, `PORTING.md` lists every change, `docs/imports.md` is updated |
+| Census update | `python3 scripts/build_census.py` runs and every direction of the area is either covered or listed as a gap |
+| Star-map change | `python3 scripts/export_sky.py` runs and the page loads with no console errors |
+
+`scripts/check.sh` runs the Python checks and the generators; `scripts/check.sh --lean` adds the full
+Lean build, the `sorry` and `axiom` checks, the statement build and the comparator. CI runs the same
+steps, with the comparator sandboxed.
+
+## Admitting a theorem
+
+Every theorem enters in two steps, modelled on formal-conjectures (statements) and Lean's built-in
+`lake comparator` (proofs). A person's attention goes only to the statement; the proof is checked by
+machine, whoever or whatever wrote it.
+
+1. **Statement.** Add `CoelestisStatements/<Dir>/<File>.lean`: the theorem with proof `sorry`, written
+   with Mathlib definitions where possible, and a module docstring giving the theory, the setting, the
+   assumptions and what is not covered. In the same change add `CoelestisTest/<Dir>/<File>.lean` with at
+   least a witness that the hypotheses can hold together and one known-answer check of the definitions.
+   A person reviews the statement against the source; then the entry gets `status = "stated"` and
+   `reviewed = "<name> YYYY-MM-DD"`. Changing a reviewed statement needs a new review.
+2. **Proof.** Add `Coelestis/<Dir>/<File>.lean` with the same theorem names and real proofs, set
+   `status = "proved"`, `module = "<Dir>.<File>"`, `lean = [...]` and `by`. The comparator must accept it:
+   same statement, only `propext`, `Quot.sound` and `Classical.choice`, accepted by the kernel.
+
+If a statement is suspected to say something other than the theory, set `status = "disputed"` with a
+`note` explaining why; fixing a misformalization is a first-class contribution.
+`python3 scripts/check_catalog.py` lists the entries still awaiting statement review.
+
+## Lean conventions
+
+- Toolchain `leanprover/lean4:v4.37.0-rc2`, Mathlib `v4.37.0-rc2`. Change it only as a separate task.
+- One namespace per direction: `Coelestis.<Dir>`; one file per theory or tightly related group,
+  imported from `Coelestis.lean`.
+- Each file opens with a module docstring: the theory in words, the setting and assumptions, a proof
+  sketch, and the catalogue id(s).
+- `autoImplicit` is off. Name hypotheses after what they say (`hHerm`, `hIdem`), not `h1`, `h2`.
+
+## Git
+
+Commit only when asked. Never commit secrets, `.lake/`, or build logs.

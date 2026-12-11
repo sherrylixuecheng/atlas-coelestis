@@ -1,0 +1,59 @@
+name = "Coelestis"
+defaultTargets = ["Coelestis", "CoelestisTest", "ChemPaperLib", "GACPersistence", "Papers", "Conjectures", "ComparatorChallenges"]
+# Vendored FormalChem files use traditional (non-module) Lean file visibility.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Lean and Mathlib pinned at v4.37.0-rc2 (Mathlib 0c200c9b). FormalChem and lean_dft are
+# on v4.36.0, so they are vendored under vendor/ and ported (see docs/imports.md) instead of required.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Coelestis"
+
+# Statements to be reviewed by people: proofs are `sorry`, never in the default build. Each proved
+# theorem in `Coelestis` has the same name as its statement here, and `lake comparator` checks that
+# it proves exactly that statement (scripts/comparator.py, AGENTS.md "Admitting a theorem").
+[[lean_lib]]
+name = "CoelestisStatements"
+
+# Unit tests for definitions and statements: non-vacuity witnesses and known answers.
+[[lean_lib]]
+name = "CoelestisTest"
+
+# Vendored FormalChem (vendor/FormalChem/PORTING.md). Library names are upstream's, so its
+# modules keep their import paths (`import ChemPaperLib.Kinetics.MassAction`).
+[[lean_lib]]
+name = "ChemPaperLib"
+srcDir = "vendor/FormalChem"
+globs = ["ChemPaperLib", "ChemPaperLib.+"]
+
+[[lean_lib]]
+name = "GACPersistence"
+srcDir = "vendor/FormalChem/vendor/openai-math-persistence/lean"
+roots = ["GAC.Persistence.BoundedPersistence"]
+globs = ["GAC.Persistence.+"]
+
+[[lean_lib]]
+name = "Papers"
+srcDir = "vendor/FormalChem"
+roots = []
+globs = ["Papers.+"]
+
+[[lean_lib]]
+name = "Conjectures"
+srcDir = "vendor/FormalChem"
+roots = []
+globs = ["Conjectures.+"]
+
+[[lean_lib]]
+name = "ComparatorChallenges"
+srcDir = "vendor/FormalChem"
+roots = []
+globs = ["ComparatorChallenges.+"]

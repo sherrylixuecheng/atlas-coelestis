@@ -1,0 +1,27 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 5
+phase = 1
+title = "Density-functional and RDM-functional theory"
+namespace = "Coelestis.DFT"
+theory = [
+  {id="DF-01", name="Thomas-Fermi theory", who="Thomas; Fermi; Lieb, Simon", year=1927, setting="continuum", status="todo", approximates=["DF-04"], ref=["thomas1927calculation", "lieb1977thomas"]},
+  {id="DF-02", name="Hohenberg-Kohn theorems (lattice / finite-dimensional form)", who="Hohenberg, Kohn", year=1964, setting="discrete", status="imported", from=["FormalChem:M3-HohenbergKohnAndHuckel","lean_dft:DFT.Lattice.HK"], depends=["QM-02"], ref=["hohenberg1964inhomogeneous"]},
+  {id="DF-03", name="Kohn-Sham construction", who="Kohn, Sham", year=1965, setting="finite-dim", status="imported", from=["lean_dft:DFT.Lattice.KohnSham.Existence"], depends=["DF-02"], ref=["kohn1965self"]},
+  {id="DF-04", name="Levy-Lieb constrained search", who="Levy; Lieb", year=1979, setting="finite-dim", status="todo", depends=["MB-05","QM-02"], ref=["levy1979universal", "lieb1983density"]},
+  {id="DF-05", name="Lieb functional and convex duality", who="Lieb", year=1983, setting="finite-dim", status="imported", from=["lean_dft:DFT.Lattice.KohnSham.Duality"], depends=["DF-04"], ref=["lieb1983density"]},
+  {id="DF-06", name="Lattice density-functional theory and v-representability", who="Chayes, Chayes, Ruskai", year=1985, setting="discrete", status="imported-partial", from=["lean_dft:DFT.Lattice.KohnSham.Representability"], depends=["DF-05"], ref=["chayes1985density"]},
+  {id="DF-07", name="Lieb-Oxford bound", who="Lieb, Oxford", year=1981, setting="continuum", status="todo", ref=["lieb1979lower", "lieb1981improved"]},
+  {id="DF-08", name="Uniform coordinate-scaling relations for exchange", who="Levy, Perdew", year=1985, setting="continuum", status="imported-partial", from=["lean_dft:QM.ManyBody.CoordinateScaling"], depends=["DF-04"], ref=["levy1985hellmann"]},
+  {id="DF-09", name="Perdew-Sun exact-exchange bound F_x < 1.20", who="Perdew, Sun", year=0, setting="continuum", status="imported", from=["FormalChem:Conjecture-PerdewSun-ExactExchangeBound"]},
+  {id="DF-10", name="Janak theorem", who="Janak", year=1978, setting="finite-dim", status="imported", from=["lean_dft:DFT.Lattice.KohnSham.Janak"], depends=["DF-03"], ref=["janak1978proof"]},
+  {id="DF-11", name="Piecewise linearity in fractional electron number", who="Perdew, Parr, Levy, Balduz", year=1982, setting="finite-dim", status="imported", from=["lean_dft:DFT.Lattice.KohnSham.FractionalNumber"], depends=["DF-05"], ref=["perdew1982density"]},
+  {id="DF-12", name="Gilbert theorem (RDM-functional theory)", who="Gilbert", year=1975, setting="finite-dim", status="imported-partial", from=["lean_dft:DFT.Lattice.RDMFT.Basic"], depends=["MB-08"], ref=["gilbert1975hohenberg"]},
+  {id="DF-13", name="Mueller functional (q=2 counterexample)", who="Mueller", year=1984, setting="continuum", status="imported", from=["FormalChem:Conjecture-Muller-AtomicQ2-PowerThreshold"], approximates=["DF-12"], ref=["muller1984explicit"]},
+  {id="DF-14", name="Finite-temperature (Mermin) DFT", who="Mermin", year=1965, setting="finite-dim", status="imported-partial", from=["lean_dft:DFT.Continuum.Torus.Thermal"], depends=["DF-05","SM-02"], ref=["mermin1965thermal"]},
+  {id="DF-15", name="Runge-Gross theorem / lattice TDDFT", who="Runge, Gross", year=1984, setting="finite-dim", status="imported-partial", from=["lean_dft:DFT.Lattice.TDDFT"], depends=["QD-01"], ref=["runge1984density"]},
+  {id="DF-16", name="Adiabatic connection and ACFD", who="Langreth, Perdew; Gunnarsson, Lundqvist", year=1975, setting="finite-dim", status="imported", from=["lean_dft:DFT.Lattice.KohnSham.AdiabaticConnection"], depends=["DF-03","QM-04","RS-05"], ref=["langreth1975exchange", "gunnarsson1976exchange"]},
+  {id="DF-17", name="Sham-Schlueter equation", who="Sham, Schlueter", year=1983, setting="finite-dim", status="imported", from=["lean_dft:DFT.Lattice.KohnSham.ShamSchluter"], depends=["DF-03"], ref=["sham1983density"]},
+]
