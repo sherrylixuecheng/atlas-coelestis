@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 43
+phase = 3
+title = "Condensed matter physics"
+namespace = "Coelestis.CondensedMatter"
+theory = [
+  {id="CD-01", name="Heisenberg exchange model: SU(2) invariance, total-spin conservation and the ferromagnetic ground-state multiplet", who="Heisenberg", year=1928, setting="finite-dim", status="todo", depends=["QM-11"], ref=["heisenberg1928theorie"]},
+  {id="CD-02", name="Sommerfeld free-electron gas: Sommerfeld expansion and linear heat capacity", who="Sommerfeld", year=1928, setting="assumption-based", status="todo", depends=["SM-04"], ref=["sommerfeld1928elektronentheorie"]},
+  {id="CD-03", name="Kronig-Penney model: band condition and band gaps", who="Kronig, Penney", year=1931, setting="continuum", status="todo", depends=["SS-04"], ref=["kronig1931quantum"]},
+  {id="CD-04", name="Bethe ansatz for the spin-1/2 Heisenberg chain", who="Bethe", year=1931, setting="finite-dim", status="todo", depends=["CD-01"], ref=["bethe1931theorie"]},
+  {id="CD-05", name="Cooper instability: a bound pair for arbitrarily weak attraction above a Fermi sea", who="Cooper", year=1956, setting="assumption-based", status="todo", ref=["cooper1956bound"]},
+  {id="CD-06", name="BCS gap equation: nontrivial solution below T_c and 2 Delta(0) = 3.53 k_B T_c at weak coupling", who="Bardeen, Cooper, Schrieffer", year=1957, setting="assumption-based", status="todo", depends=["CD-05"], note="eliashberg-tc-bounds has a finite core of Eliashberg Tc bounds (census).", ref=["bardeen1957theory"]},
+  {id="CD-07", name="Anderson localization in one dimension", who="Anderson; Kunz, Souillard", year=1958, setting="discrete", status="todo", note="Rigorous 1D result: Kunz-Souillard 1980.", ref=["anderson1958absence", "kunz1980spectre"]},
+  {id="CD-08", name="Superexchange: the large-U Hubbard model gives a Heisenberg antiferromagnet with J = 4t^2/U", who="Anderson", year=1959, setting="finite-dim", status="todo", approximates=["CD-10"], depends=["CR-03"], ref=["anderson1959new"]},
+  {id="CD-09", name="Lieb-Schultz-Mattis theorem: half-odd-integer spin chains are gapless or degenerate", who="Lieb, Schultz, Mattis", year=1961, setting="finite-dim", status="todo", depends=["CD-01"], ref=["lieb1961two"]},
+  {id="CD-10", name="Hubbard model: symmetries and exact two-site (dimer) spectrum", who="Hubbard", year=1963, setting="finite-dim", status="todo", depends=["MB-01"], ref=["hubbard1963electron"]},
+  {id="CD-11", name="Nagaoka theorem: ferromagnetic ground state with one hole at U = infinity", who="Nagaoka", year=1966, setting="finite-dim", status="todo", depends=["CD-10"], ref=["nagaoka1966ferromagnetism"]},
+  {id="CD-12", name="TKNN formula: Hall conductance of a filled band is a Chern number", who="Thouless, Kohmoto, Nightingale, den Nijs", year=1982, setting="finite-dim", status="todo", depends=["ES-07", "RS-01"], note="LeanCondensedMatter: finite-volume Kubo-Bastin/Streda Hall conductivity (census).", ref=["thouless1982quantized"]},
+  {id="CD-13", name="AKLT model: exact valence-bond ground state, unique with a spectral gap", who="Affleck, Kennedy, Lieb, Tasaki", year=1987, setting="finite-dim", status="todo", depends=["CD-01"], note="TNLean: MPS parent Hamiltonians and spectral gaps (census).", ref=["affleck1987rigorous"]},
+  {id="CD-14", name="Haldane model: Chern number +-1 without a net magnetic field", who="Haldane", year=1988, setting="finite-dim", status="todo", depends=["CD-12"], ref=["haldane1988model"]},
+  {id="CD-15", name="Zak phase and two-band Berry phase: half the solid angle swept by d(k)", who="Zak; Berry", year=1989, setting="finite-dim", status="todo", depends=["ES-07"], note="LeanCondensedMatter: two-band lattice models (census).", ref=["zak1989berry", "berry1984quantal"]},
+  {id="CD-16", name="Kitaev chain: unpaired Majorana zero modes in the topological phase", who="Kitaev", year=2001, setting="finite-dim", status="todo", depends=["MB-02"], ref=["kitaev2001unpaired"]},
+]

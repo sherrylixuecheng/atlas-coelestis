@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 41
+phase = 3
+title = "Statistical physics and critical phenomena"
+namespace = "Coelestis.CriticalPhenomena"
+theory = [
+  {id="CP-01", name="Curie-Weiss mean-field model: self-consistency m = tanh(beta(Jm + h)) and critical point beta_c J = 1", who="Weiss", year=1907, setting="discrete", status="todo", approximates=["CP-02"], note="Exact for the Ising model on the complete graph as N -> infinity.", ref=["weiss1907hypothese"]},
+  {id="CP-02", name="Lenz-Ising model on a finite graph: partition function, Gibbs state and spin-flip symmetry", who="Lenz; Ising", year=1925, setting="finite-dim", status="todo", depends=["SM-01"], note="ising-model (phasetr) and Physlib have finite Ising basics per census.", ref=["ising1925beitrag"]},
+  {id="CP-03", name="Peierls argument: spontaneous magnetization of the 2D Ising model at low temperature", who="Peierls", year=1936, setting="discrete", status="todo", depends=["CP-02"], note="ising-model (phasetr): finite-volume Peierls bound; volume-uniform contour count not formalized (census).", ref=["peierls1936ising"]},
+  {id="CP-04", name="Kramers-Wannier duality and the 2D Ising critical point sinh(2 beta_c J) = 1", who="Kramers, Wannier", year=1941, setting="discrete", status="todo", depends=["CP-02"], ref=["kramers1941statistics"]},
+  {id="CP-05", name="Onsager solution of the 2D Ising model free energy", who="Onsager", year=1944, setting="discrete", status="todo", depends=["CP-02"], ref=["onsager1944crystal"]},
+  {id="CP-06", name="Yang spontaneous magnetization M = (1 - sinh^-4(2 beta J))^(1/8)", who="Yang", year=1952, setting="discrete", status="todo", depends=["CP-05"], ref=["yang1952spontaneous"]},
+  {id="CP-07", name="Yang-Lee theorem: phase transitions only where partition-function zeros pinch the real axis", who="Yang, Lee", year=1952, setting="assumption-based", status="todo", depends=["SM-01"], ref=["yang1952statistical"]},
+  {id="CP-08", name="Lee-Yang circle theorem for ferromagnetic Ising partition functions", who="Lee, Yang", year=1952, setting="finite-dim", status="todo", depends=["CP-02"], note="ising-model (phasetr): Lee-Yang circle-theorem chain (LeeYang/*) per census.", ref=["lee1952statistical"]},
+  {id="CP-09", name="Rushbrooke inequality alpha + 2 beta + gamma >= 2", who="Rushbrooke", year=1963, setting="assumption-based", status="todo", depends=["TH-02"], ref=["rushbrooke1963thermodynamics"]},
+  {id="CP-10", name="Widom scaling hypothesis and the scaling relations among critical exponents", who="Widom", year=1965, setting="assumption-based", status="todo", ref=["widom1965equation"]},
+  {id="CP-11", name="Mermin-Wagner theorem: no continuous symmetry breaking in 1D and 2D Heisenberg models", who="Mermin, Wagner", year=1966, setting="discrete", status="todo", depends=["CD-01"], note="Proof via the Bogoliubov inequality.", ref=["mermin1966absence"]},
+  {id="CP-12", name="Griffiths (GKS) correlation inequalities for ferromagnetic Ising models", who="Griffiths; Kelly, Sherman", year=1967, setting="finite-dim", status="todo", depends=["CP-02"], note="ising-model (phasetr): GKS, GHS per census.", ref=["griffiths1967correlations"]},
+  {id="CP-13", name="Dobrushin uniqueness theorem for Gibbs measures", who="Dobrushin", year=1968, setting="discrete", status="todo", note="gibbs-measure (Georgii): specifications and Gibbs measures defined, no construction yet (census).", ref=["dobrushin1968description"]},
+  {id="CP-14", name="FKG inequality on finite distributive lattices", who="Fortuin, Kasteleyn, Ginibre", year=1971, setting="finite-dim", status="imported", from=["Mathlib:Mathlib.Combinatorics.SetFamily.FourFunctions"], note="Mathlib: fkg (also holley, four_functions_theorem); applying it to Ising Gibbs measures needs log-supermodularity.", ref=["fortuin1971correlation"]},
+  {id="CP-15", name="Fortuin-Kasteleyn random-cluster representation of the Potts partition function", who="Fortuin, Kasteleyn", year=1972, setting="finite-dim", status="todo", depends=["CP-02"], ref=["fortuin1972random"]},
+  {id="CP-16", name="Wilson-Fisher fixed point and critical exponents to first order in epsilon = 4 - d", who="Wilson, Fisher", year=1972, setting="assumption-based", status="todo", ref=["wilson1972critical"]},
+]

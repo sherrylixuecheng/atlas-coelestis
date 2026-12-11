@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 52
+phase = 4
+title = "Elasticity and defects in crystals"
+namespace = "Coelestis.Elasticity"
+theory = [
+  {id="EA-01", name="Generalized Hooke law: major and minor symmetries leave 21 independent elastic constants", who="", year=0, setting="finite-dim", status="todo", note="atlas-lean Crystallography/Symmetry proves the triclinic 21 and cubic 3 counts (not imported)."},
+  {id="EA-02", name="Neumann principle for elastic tensors: cubic symmetry leaves 3 constants, isotropy 2", who="", year=0, setting="finite-dim", status="todo", depends=["EA-01","SY-01"]},
+  {id="EA-03", name="Cauchy relations (C12 = C44 for cubic) for central pair forces at centrosymmetric sites", who="Cauchy", year=0, setting="assumption-based", status="todo", depends=["EA-02"]},
+  {id="EA-04", name="Voigt and Reuss averages bound the effective moduli of a polycrystal (Hill)", who="Voigt; Reuss; Hill", year=1889, setting="finite-dim", status="todo", depends=["EA-01"], ref=["voigt1889beziehung","reuss1929berechnung","hill1952elastic"]},
+  {id="EA-05", name="Volterra dislocation fields: screw stress mu b / (2 pi r) and line energy (mu b^2 / 4 pi) ln(R / r_0)", who="Volterra", year=1907, setting="continuum", status="todo", depends=["EA-02"], ref=["volterra1907equilibre"]},
+  {id="EA-06", name="Griffith criterion: crack growth when the released elastic energy exceeds 2 gamma, sigma_f = sqrt(2 E gamma / (pi a))", who="Griffith", year=1921, setting="assumption-based", status="todo", depends=["EA-02"], ref=["griffith1921phenomena"], note="Englib Materials/Fracture has an LEFM crack check (not imported)."},
+  {id="EA-07", name="Schmid law: resolved shear stress sigma cos(phi) cos(lambda), with Schmid factor at most 1/2", who="Schmid; Boas", year=1935, setting="finite-dim", status="todo", ref=["schmid1935kristallplastizitat"]},
+  {id="EA-08", name="Burgers vector: closure failure is a lattice vector, conserved along a line and summing to zero at nodes (Frank rule)", who="Burgers; Frank", year=1939, setting="discrete", status="todo", ref=["burgers1995considerations","frank1951crystal"]},
+  {id="EA-09", name="Born stability criteria for a cubic crystal: C11 - C12 > 0, C11 + 2 C12 > 0, C44 > 0", who="Born", year=1940, setting="finite-dim", status="todo", depends=["EA-02"], ref=["born1940stability"]},
+  {id="EA-10", name="Peierls-Nabarro model: arctan core solves the PN integral equation; Peierls stress exponentially small in w / b", who="Peierls; Nabarro", year=1940, setting="assumption-based", status="todo", depends=["EA-08"], ref=["peierls1940size","nabarro1947dislocations"]},
+  {id="EA-11", name="Peach-Koehler force on a dislocation line: F = (sigma . b) x xi", who="Peach; Koehler", year=1950, setting="continuum", status="todo", depends=["EA-08"], ref=["peach1950forces"]},
+  {id="EA-12", name="Frank-Read source: critical activation stress mu b / L from line tension", who="Frank; Read", year=1950, setting="assumption-based", status="todo", depends=["EA-11"], ref=["frank1950multiplication"]},
+  {id="EA-13", name="Hall-Petch relation sigma_y = sigma_0 + k d^(-1/2) from dislocation pile-ups", who="Hall; Petch; Eshelby, Frank, Nabarro", year=1951, setting="assumption-based", status="todo", depends=["EA-11"], ref=["hall1951deformation","eshelby1951equilibrium"], note="Englib Materials/GrainSize states Hall-Petch as a formula (not imported)."},
+  {id="EA-14", name="Eshelby inclusion: uniform eigenstrain in an ellipsoid gives uniform interior strain", who="Eshelby", year=1957, setting="continuum", status="todo", depends=["EA-02"], ref=["eshelby1957determination"]},
+  {id="EA-15", name="Irwin energy release rate G = K^2 / E' and the K-field near a crack tip", who="Irwin", year=1957, setting="continuum", status="todo", depends=["EA-06"], ref=["irwin1957analysis"]},
+  {id="EA-16", name="Hashin-Shtrikman bounds on the moduli of isotropic two-phase composites", who="Hashin; Shtrikman", year=1963, setting="continuum", status="todo", depends=["EA-02"], ref=["hashin1963variational"]},
+]

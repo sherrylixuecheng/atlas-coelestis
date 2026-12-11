@@ -1,0 +1,25 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 36
+phase = 3
+title = "Quantum mechanics (advanced)"
+namespace = "Coelestis.AdvancedQuantum"
+theory = [
+  {id="QA-01", name="Robertson uncertainty relation", who="Robertson", year=1929, setting="finite-dim", status="todo", depends=["QM-01"], ref=["robertson1929uncertainty"], note="Physlib: Operators/Uncertainty, Robertson and Robertson-Schroedinger (proved)"},
+  {id="QA-02", name="Stone-von Neumann theorem: uniqueness of irreducible Weyl-relation representations", who="von Neumann; Stone", year=1931, setting="continuum", status="todo", depends=["QA-04"], ref=["vonneumann1931eindeutigkeit"]},
+  {id="QA-03", name="Wigner's theorem: symmetries are implemented by unitary or antiunitary operators", who="Wigner", year=1931, setting="finite-dim", status="todo", depends=["QM-01"], ref=["wigner1931gruppentheorie"], note="PhyslibAlpha: unitary implementability of symmetries"},
+  {id="QA-04", name="Stone's theorem on strongly continuous one-parameter unitary groups", who="Stone", year=1932, setting="continuum", status="todo", generalizes=["QD-01"], ref=["stone1932one"], note="hilbert6: Stone's theorem"},
+  {id="QA-05", name="Optical theorem from unitarity of the partial-wave S-matrix", who="Feenberg", year=1932, setting="continuum", status="todo", ref=["feenberg1932scattering"], note="ROADMAP 36.01; quantum-scattering-lean: 1D S-matrix unitarity"},
+  {id="QA-06", name="Spin-statistics theorem", who="Pauli; Burgoyne", year=1940, setting="assumption-based", status="todo", depends=["QF-09", "QF-02"], ref=["pauli1940connection", "burgoyne1958connection"], note="axiomatic-qft-lean (unvetted); PhyslibAlpha: algebraic spin-statistics in QED"},
+  {id="QA-07", name="Levinson's theorem relating zero-energy phase shifts to bound states", who="Levinson", year=1949, setting="continuum", status="todo"},
+  {id="QA-08", name="Lippmann-Schwinger equation and convergence of the Born series for weak potentials", who="Lippmann, Schwinger", year=1950, setting="continuum", status="todo", ref=["lippmann1950variational"]},
+  {id="QA-09", name="Projective measurement: Born probabilities and the Lueders post-measurement state", who="Lueders", year=1950, setting="finite-dim", status="todo", depends=["QM-01"], ref=["luders1950zustandsanderung"], note="ROADMAP 36.03; PhyslibAlpha: Lueders operations"},
+  {id="QA-10", name="Gleason's theorem", who="Gleason", year=1957, setting="finite-dim", status="todo", depends=["QM-01"], ref=["gleason1957measures"], note="gleason-theorem-lean: separable Hilbert spaces, dim >= 3 (per README)"},
+  {id="QA-11", name="Aharonov-Bohm effect: spectra and scattering depend on the enclosed flux modulo the flux quantum", who="Aharonov, Bohm", year=1959, setting="continuum", status="todo", depends=["EL-07"], ref=["aharonov1959significance"]},
+  {id="QA-12", name="Kochen-Specker theorem", who="Kochen, Specker", year=1967, setting="finite-dim", status="todo", depends=["QA-10"], ref=["kochen1967problem"], note="zblore: Kochen-Specker in every dimension d >= 3"},
+  {id="QA-13", name="GKSL theorem: generators of completely positive trace-preserving semigroups (Lindblad form)", who="Gorini, Kossakowski, Sudarshan; Lindblad", year=1976, setting="finite-dim", status="todo", ref=["gorini1976completely", "lindblad1976generators"], note="ROADMAP 36.02; QICLean: kossakowski_iff_lindblad; AxQMLib: amplitude damping"},
+  {id="QA-14", name="Quantum Zeno effect under frequent projective measurement", who="Misra, Sudarshan", year=1977, setting="finite-dim", status="todo", depends=["QA-09"], ref=["misra1977zeno"]},
+  {id="QA-15", name="Asymptotic completeness of wave operators for short-range potentials", who="Enss", year=1978, setting="continuum", status="todo", depends=["QA-04"], ref=["enss1978asymptotic"]},
+]

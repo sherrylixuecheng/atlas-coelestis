@@ -1,0 +1,25 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 38
+phase = 3
+title = "Particle physics"
+namespace = "Coelestis.ParticlePhysics"
+theory = [
+  {id="PP-01", name="Yang-Mills gauge covariance of the non-abelian field strength", who="Yang, Mills", year=1954, setting="finite-dim", status="todo", generalizes=["EL-07"], ref=["yang1954conservation"]},
+  {id="PP-02", name="Gell-Mann-Nishijima relation Q = I3 + Y/2", who="Nishijima; Gell-Mann", year=1955, setting="finite-dim", status="todo", depends=["NP-03"], ref=["nishijima1955charge", "gellmann1956interpretation"]},
+  {id="PP-03", name="Eightfold way: SU(3) flavour multiplets (3 x 3bar = 8 + 1, 3 x 3 x 3 = 10 + 8 + 8 + 1)", who="Gell-Mann; Ne'eman", year=1961, setting="finite-dim", status="todo", ref=["neeman1961derivation", "gellmann1962symmetries"]},
+  {id="PP-04", name="Gell-Mann-Okubo mass formula", who="Gell-Mann; Okubo", year=1962, setting="assumption-based", status="todo", depends=["PP-03"], ref=["gellmann1962symmetries", "okubo1962note"]},
+  {id="PP-05", name="Two-flavour neutrino oscillation probability", who="Maki, Nakagawa, Sakata; Pontecorvo", year=1962, setting="finite-dim", status="todo", depends=["QD-01"], ref=["maki1962remarks"], note="ROADMAP 38.03"},
+  {id="PP-06", name="Quark mixing matrix: unitarity, rephasing and a single CP phase for three generations", who="Cabibbo; Kobayashi, Maskawa", year=1963, setting="finite-dim", status="todo", ref=["cabibbo1963unitary", "kobayashi1973violation"], note="Physlib: CKM matrix"},
+  {id="PP-07", name="Colour-singlet states: SU(3) singlets in q qbar and qqq", who="Gell-Mann; Greenberg", year=1964, setting="finite-dim", status="todo", depends=["PP-03"], ref=["gellmann1964schematic", "greenberg1964spin"], note="ROADMAP 38.02"},
+  {id="PP-08", name="Higgs mechanism: gauge-boson mass in the abelian Higgs model", who="Englert, Brout; Higgs", year=1964, setting="finite-dim", status="todo", depends=["EL-07"], ref=["englert1964broken", "higgs1964broken"], note="Physlib: Higgs boson potential"},
+  {id="PP-09", name="Electroweak symmetry breaking: SU(2) x U(1) -> U(1)em, massless photon, m_W = m_Z cos(theta_W)", who="Glashow; Weinberg; Salam", year=1967, setting="finite-dim", status="todo", depends=["PP-01", "PP-02", "PP-08"], ref=["glashow1961partial", "weinberg1967model"], note="ROADMAP 38.01; Physlib: Standard Model gauge group and unbroken subgroup"},
+  {id="PP-10", name="Adler-Bell-Jackiw axial anomaly", who="Adler; Bell, Jackiw", year=1969, setting="assumption-based", status="todo", ref=["adler1969axial", "bell1969pcac"]},
+  {id="PP-11", name="GIM mechanism: absence of tree-level flavour-changing neutral currents", who="Glashow, Iliopoulos, Maiani", year=1970, setting="finite-dim", status="todo", depends=["PP-06"], ref=["glashow1970weak"]},
+  {id="PP-12", name="Gauge anomaly cancellation in each Standard Model generation", who="Bouchiat, Iliopoulos, Meyer; Gross, Jackiw", year=1972, setting="finite-dim", status="todo", depends=["PP-09", "PP-10"], ref=["bouchiat1972anomaly", "gross1972effect"], note="Physlib: SM anomaly cancellation (proved; Tooby-Smith)"},
+  {id="PP-13", name="Asymptotic freedom: negative one-loop beta function of SU(3) with fewer than 17 flavours", who="Gross, Wilczek; Politzer", year=1973, setting="assumption-based", status="todo", depends=["PP-01", "QF-13"], ref=["gross1973ultraviolet", "politzer1973reliable"]},
+  {id="PP-14", name="Witten SU(2) global anomaly: the number of Weyl doublets must be even", who="Witten", year=1982, setting="assumption-based", status="todo", ref=["witten1982anomaly"]},
+  {id="PP-15", name="Jarlskog invariant: rephasing-invariant measure of CP violation", who="Jarlskog", year=1985, setting="finite-dim", status="todo", depends=["PP-06"], ref=["jarlskog1985commutator"]},
+]

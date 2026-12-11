@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 32
+phase = 3
+title = "Classical mechanics"
+namespace = "Coelestis.ClassicalMechanics"
+theory = [
+  {id="CM-01", name="Kepler problem: conic orbits, Kepler's laws and the Laplace-Runge-Lenz vector", who="Newton", year=1687, setting="finite-dim", status="todo", note="lean-mechanics: Kepler orbits as conics via Laplace-Runge-Lenz, third law"},
+  {id="CM-02", name="Euler's rigid-body equations and instability of rotation about the intermediate axis", who="Euler", year=1765, setting="finite-dim", status="todo", note="lean-mechanics: tennis-racket theorem"},
+  {id="CM-03", name="Euler-Lagrange central configurations: collinear and equilateral-triangle solutions of the three-body problem", who="Euler; Lagrange", year=1772, setting="finite-dim", status="todo"},
+  {id="CM-04", name="Lagrange's equations from d'Alembert's principle for holonomic constraints", who="Lagrange", year=1788, setting="finite-dim", status="todo"},
+  {id="CM-05", name="Poisson brackets: Jacobi identity and Poisson's theorem on integrals of motion", who="Poisson; Jacobi", year=1809, setting="finite-dim", status="todo", depends=["CM-07"], note="Physlib: Hamiltonian systems, Poisson bracket; lean-mechanics: Jacobi identity"},
+  {id="CM-06", name="Hamilton's principle: Euler-Lagrange equations as stationarity of the action", who="Hamilton", year=1834, setting="finite-dim", status="todo", equivalent=["CM-04"], ref=["hamilton1834general"], note="Physlib: isCriticalPoint_iff_eulerLagrange (Lagrangian systems)"},
+  {id="CM-07", name="Hamilton's canonical equations equivalent to Euler-Lagrange for hyperregular Lagrangians (Legendre transform)", who="Hamilton", year=1835, setting="finite-dim", status="todo", equivalent=["CM-06"], ref=["hamilton1835second"], note="ROADMAP 32.02; stat-mech (hxrts): Legendre duality for convex Hamiltonians"},
+  {id="CM-08", name="Hamilton-Jacobi equation and Jacobi's theorem on complete integrals", who="Hamilton; Jacobi", year=1835, setting="finite-dim", status="todo", depends=["CM-07"], ref=["hamilton1835second"]},
+  {id="CM-09", name="Lagrange-Dirichlet stability theorem (strict potential minimum is Lyapunov stable)", who="Lagrange; Dirichlet", year=1846, setting="finite-dim", status="todo", depends=["CM-04"], ref=["dirichlet1846stabilitat"], note="lean-mechanics: Lagrange-Dirichlet stability"},
+  {id="CM-10", name="Liouville-Arnold theorem: action-angle variables for integrable systems", who="Liouville; Arnold", year=1855, setting="finite-dim", status="todo", depends=["CM-05"], generalizes=["CM-16"], ref=["arnold1989mathematical"], note="PhyslibAlpha: central-force systems are Liouville integrable (toHamiltonianSystem_isLiouvilleIntegrableOn)"},
+  {id="CM-11", name="Bertrand's theorem: only inverse-square and harmonic central forces give closed bounded orbits", who="Bertrand", year=1873, setting="finite-dim", status="todo", depends=["CM-01"]},
+  {id="CM-12", name="Rutherford scattering cross section for a repulsive Coulomb potential", who="Rutherford", year=1911, setting="finite-dim", status="todo", depends=["CM-01"], ref=["rutherford1911scattering"], note="lean-mechanics: Rutherford cross section"},
+  {id="CM-13", name="Noether's theorem for Lagrangian systems (finite-dimensional)", who="Noether", year=1918, setting="finite-dim", status="todo", depends=["CM-06"], ref=["noether1971invariant"], note="ROADMAP 32.03; lean-mechanics: Noether's theorem for Lagrangians on R^n"},
+  {id="CM-14", name="Kolmogorov-Arnold-Moser theorem (persistence of Diophantine invariant tori)", who="Kolmogorov; Arnold; Moser", year=1954, setting="finite-dim", status="todo", depends=["CM-10"], ref=["arnold1963proof"]},
+  {id="CM-15", name="Linear canonical transformations form the symplectic group", who="", year=0, setting="finite-dim", status="imported-partial", from=["Mathlib:Mathlib.LinearAlgebra.SymplecticGroup"], depends=["CM-07"], note="Mathlib: Matrix.symplecticGroup, SymplecticGroup.mem_iff (A J A^T = J); the link to Hamilton's equations is ours"},
+  {id="CM-16", name="Action-angle variables for the harmonic oscillator", who="", year=0, setting="finite-dim", status="todo", note="ROADMAP 32.04; Physlib: harmonic oscillator solutions and energy"},
+]

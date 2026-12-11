@@ -1,0 +1,25 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 33
+phase = 3
+title = "Electromagnetism and optics"
+namespace = "Coelestis.Electromagnetism"
+theory = [
+  {id="EL-01", name="Fermat's principle of least time implies Snell's law of refraction", who="Fermat", year=1662, setting="finite-dim", status="todo", note="ROADMAP 33.04"},
+  {id="EL-02", name="Coulomb's law and Gauss's flux theorem for electrostatics", who="Coulomb; Gauss", year=1785, setting="continuum", status="imported-partial", from=["Mathlib:Mathlib.MeasureTheory.Integral.DivergenceTheorem"], note="Mathlib supplies the divergence theorem on boxes (MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable); the point-charge flux 4 pi q is ours"},
+  {id="EL-03", name="Two-beam interference: intensity formula and fringe visibility for coherent waves", who="Young", year=1804, setting="finite-dim", status="todo", depends=["EL-06"], ref=["young1804bakerian"], note="ROADMAP 33.03"},
+  {id="EL-04", name="Fresnel equations and Snell's law from electromagnetic boundary conditions", who="Fresnel", year=1823, setting="finite-dim", status="todo", depends=["EL-06"]},
+  {id="EL-05", name="Maxwell's equations and charge conservation (continuity equation)", who="Maxwell", year=1865, setting="continuum", status="todo", ref=["maxwell1865dynamical"], note="ROADMAP 33.01; Physlib: Maxwell's equations in 3D; PhyslibAlpha: continuityEquation on a box (proved)"},
+  {id="EL-06", name="Vacuum wave equation and transverse plane waves with c = 1/sqrt(eps0 mu0)", who="Maxwell", year=1865, setting="continuum", status="todo", depends=["EL-05"], ref=["maxwell1865dynamical"], note="Physlib: plane waves"},
+  {id="EL-07", name="Gauge invariance of E and B and existence of the Lorenz gauge", who="Lorenz", year=1867, setting="continuum", status="todo", depends=["EL-05"], ref=["lorenz1867identity"], note="Physlib: EM potential, gauge transformations"},
+  {id="EL-08", name="Retarded potentials solve the inhomogeneous wave equations in the Lorenz gauge", who="Lorenz", year=1867, setting="continuum", status="todo", depends=["EL-07"], ref=["lorenz1867identity"], note="PhyslibAlpha: Klein-Gordon retarded kernel, Kirchhoff formula for the wave equation"},
+  {id="EL-09", name="Maxwell stress tensor and conservation of field momentum", who="Maxwell", year=1873, setting="continuum", status="todo", depends=["EL-05"]},
+  {id="EL-10", name="Kirchhoff diffraction integral and Fraunhofer diffraction as a Fourier transform of the aperture", who="Kirchhoff", year=1883, setting="continuum", status="todo", depends=["EL-06"], ref=["kirchhoff1883theorie"]},
+  {id="EL-11", name="Poynting theorem (electromagnetic energy conservation)", who="Poynting", year=1884, setting="continuum", status="todo", depends=["EL-05"], ref=["poynting1884transfer"]},
+  {id="EL-12", name="Radiated power of an oscillating electric dipole", who="Hertz", year=1889, setting="continuum", status="todo", depends=["EL-08"], ref=["hertz1889krafte"], note="ROADMAP 33.02"},
+  {id="EL-13", name="Larmor formula for the power radiated by a slowly moving accelerated charge", who="Larmor", year=1897, setting="continuum", status="todo", approximates=["EL-14"], ref=["larmor1897theory"]},
+  {id="EL-14", name="Lienard-Wiechert potentials of a moving point charge", who="Lienard; Wiechert", year=1898, setting="continuum", status="todo", depends=["EL-08"], ref=["wiechert1901elektrodynamische"]},
+  {id="EL-15", name="Eikonal equation as the short-wavelength limit of wave optics", who="Sommerfeld, Runge", year=1911, setting="continuum", status="todo", approximates=["EL-06"], equivalent=["EL-01"], ref=["sommerfeld1911anwendung"]},
+]

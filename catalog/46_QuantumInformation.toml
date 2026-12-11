@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 46
+phase = 3
+title = "Quantum information and computation"
+namespace = "Coelestis.QuantumInformation"
+theory = [
+  {id="QI-01", name="von Neumann entropy: 0 <= S(rho) <= log d, concavity and unitary invariance", who="von Neumann", year=1927, setting="finite-dim", status="todo", depends=["QM-01"], note="Physlib QuantumInfo and QICLean: von Neumann entropy (census).", ref=["vonneumann1996mathematische"]},
+  {id="QI-02", name="Klein inequality: nonnegativity of quantum relative entropy", who="Klein", year=1931, setting="finite-dim", status="todo", depends=["QI-01"], ref=["klein1931quantenmechanischen"]},
+  {id="QI-03", name="Stinespring dilation theorem", who="Stinespring", year=1955, setting="finite-dim", status="todo", note="QICLean: Stinespring (census).", ref=["stinespring1955positive"]},
+  {id="QI-04", name="Bell-CHSH inequality: local hidden-variable correlations obey |S| <= 2", who="Bell; Clauser, Horne, Shimony, Holt", year=1964, setting="finite-dim", status="todo", note="Lean-QIT: Bell nonlocality (census).", ref=["bell1964einstein", "clauser1969proposed"]},
+  {id="QI-05", name="Choi-Kraus theorem: complete positivity iff positive Choi matrix iff Kraus form", who="Kraus; Choi", year=1971, setting="finite-dim", status="todo", equivalent=["QI-03"], note="QICLean: Choi-Jamiolkowski, Kraus freedom; Physlib QuantumInfo: CPTP maps, Choi matrix (census).", ref=["kraus1971general", "choi1975completely"]},
+  {id="QI-06", name="Lieb-Robinson bound on the group velocity of local quantum spin systems", who="Lieb, Robinson", year=1972, setting="finite-dim", status="todo", depends=["QD-01"], note="QICLean: Lieb-Robinson bounds (census).", ref=["lieb1972finite"]},
+  {id="QI-07", name="Lieb concavity theorem", who="Lieb", year=1973, setting="finite-dim", status="todo", note="QICLean: Lieb concavity (census).", ref=["lieb1973convex"]},
+  {id="QI-08", name="Strong subadditivity of von Neumann entropy", who="Lieb, Ruskai", year=1973, setting="finite-dim", status="todo", depends=["QI-07", "QI-01"], note="Physlib QuantumInfo: Sᵥₙ_strong_subadditivity; QICLean: strongSubadditivity (census).", ref=["lieb1973proof"]},
+  {id="QI-09", name="Holevo bound on accessible information", who="Holevo", year=1973, setting="finite-dim", status="todo", depends=["QI-01"]},
+  {id="QI-10", name="Uhlmann theorem: fidelity is the maximal overlap of purifications", who="Uhlmann", year=1976, setting="finite-dim", status="todo", depends=["MB-11"], note="Physlib QuantumInfo: fidelity; QICLean: purification (census).", ref=["uhlmann1976transition"]},
+  {id="QI-11", name="Tsirelson bound: quantum CHSH value at most 2 sqrt 2", who="Tsirelson", year=1980, setting="finite-dim", status="todo", depends=["QI-04"], ref=["cirelson1980quantum"]},
+  {id="QI-12", name="No-cloning theorem", who="Wootters, Zurek; Dieks", year=1982, setting="finite-dim", status="todo", depends=["QM-01"], ref=["wootters1982single", "dieks1982communication"]},
+  {id="QI-13", name="Optimality of Grover search: Theta(sqrt N) queries for unstructured search", who="Grover; Bennett, Bernstein, Brassard, Vazirani", year=1996, setting="finite-dim", status="todo", ref=["grover1996fast", "bennett1997strengths"]},
+  {id="QI-14", name="Peres-Horodecki PPT criterion (necessary; sufficient for 2x2 and 2x3)", who="Peres; Horodecki, Horodecki, Horodecki", year=1996, setting="finite-dim", status="todo", note="QICLean: PPT and reduction criteria (census).", ref=["peres1996separability", "horodecki1996separability"]},
+  {id="QI-15", name="Knill-Laflamme quantum error-correction conditions", who="Knill, Laflamme", year=1997, setting="finite-dim", status="todo", depends=["QI-05"], note="QECLean, Lean-QEC, Lean-QECert: stabilizer codes and QEC semantics (census).", ref=["knill1997theory"]},
+  {id="QI-16", name="Nielsen majorization theorem for LOCC transformations of pure states", who="Nielsen", year=1999, setting="finite-dim", status="todo", depends=["MB-11"], ref=["nielsen1999conditions"]},
+]

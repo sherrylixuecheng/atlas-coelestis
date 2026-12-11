@@ -1,0 +1,24 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 39
+phase = 3
+title = "Nuclear physics"
+namespace = "Coelestis.NuclearPhysics"
+theory = [
+  {id="NP-01", name="Exponential decay law for a constant decay rate", who="Rutherford, Soddy", year=1902, setting="finite-dim", status="todo", ref=["rutherford1902cause"], note="ROADMAP 39.03; Mathlib Analysis.ODE.ExistUnique (ODE_solution_unique) gives uniqueness of the solution"},
+  {id="NP-02", name="Gamow theory of alpha decay: barrier tunnelling and the Geiger-Nuttall law", who="Gamow; Gurney, Condon", year=1928, setting="assumption-based", status="todo", depends=["QD-10"], ref=["gamow1928quantentheorie", "gurney1928wave"]},
+  {id="NP-03", name="Isospin: SU(2) symmetry of the nucleon doublet", who="Heisenberg", year=1932, setting="finite-dim", status="todo", depends=["QM-10"], ref=["heisenberg1932bau"], note="EpsilonEridani: nuclear isospin"},
+  {id="NP-04", name="Fermi theory of beta decay: allowed spectrum shape and Sargent rule", who="Fermi", year=1934, setting="assumption-based", status="todo", depends=["SP-05"], ref=["fermi1934versuch"]},
+  {id="NP-05", name="Yukawa potential from static exchange of a massive boson", who="Yukawa", year=1935, setting="continuum", status="todo", ref=["yukawa1955interaction"]},
+  {id="NP-06", name="Breit-Wigner resonance formula", who="Breit, Wigner", year=1936, setting="assumption-based", status="todo", ref=["breit1936capture"]},
+  {id="NP-07", name="Wigner SU(4) supermultiplet theory", who="Wigner", year=1937, setting="finite-dim", status="todo", depends=["NP-03"], ref=["wigner1937consequences"]},
+  {id="NP-08", name="Schmidt lines: single-particle magnetic moments for j = l +- 1/2", who="Schmidt", year=1937, setting="finite-dim", status="todo", depends=["QM-11"], ref=["schmidt1937magnetischen"]},
+  {id="NP-09", name="Shell model with spin-orbit coupling reproduces the magic numbers", who="Mayer; Haxel, Jensen, Suess", year=1949, setting="finite-dim", status="todo", depends=["QM-11"], ref=["mayer1949closed", "haxel1949magic"], note="ROADMAP 39.01"},
+  {id="NP-10", name="Effective-range expansion of the s-wave phase shift", who="Bethe", year=1949, setting="continuum", status="todo", ref=["bethe1949theory"]},
+  {id="NP-11", name="Multipole selection rules and Weisskopf single-particle estimates for gamma transitions", who="Weisskopf", year=1951, setting="finite-dim", status="todo", depends=["SY-05", "SY-06"], ref=["weisskopf1951radiative"], note="PhyslibAlpha: multipole transition selection rules (triangle rule, E/M parity)"},
+  {id="NP-12", name="Generalized Pauli principle for two nucleons: (-1)^(L+S+T) = -1", who="", year=0, setting="finite-dim", status="todo", depends=["NP-03", "QM-13"]},
+  {id="NP-13", name="Fermi-gas model of the nucleus: Fermi momentum and kinetic symmetry energy", who="", year=0, setting="assumption-based", status="todo"},
+  {id="NP-14", name="Reaction Q-value and nonrelativistic threshold energy", who="", year=0, setting="finite-dim", status="todo", approximates=["SR-13"], note="ROADMAP 39.02"},
+]

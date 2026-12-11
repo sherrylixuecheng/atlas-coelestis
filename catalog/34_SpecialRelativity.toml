@@ -1,0 +1,24 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 34
+phase = 3
+title = "Special relativity"
+namespace = "Coelestis.SpecialRelativity"
+theory = [
+  {id="SR-01", name="Lorentz transformations preserve the Minkowski interval; the Lorentz group O(1,3)", who="Lorentz; Poincare; Einstein", year=1905, setting="finite-dim", status="todo", ref=["einstein1905elektrodynamik", "poincare1906dynamique"], note="ROADMAP 34.01; Physlib: Relativity/LorentzGroup (proper, orthochronous, restricted, boosts)"},
+  {id="SR-02", name="Relativistic velocity addition and additivity of rapidity", who="Einstein", year=1905, setting="finite-dim", status="todo", depends=["SR-01"], ref=["einstein1905elektrodynamik"], note="ROADMAP 34.02; lean-mechanics: Relativistic.lean"},
+  {id="SR-03", name="Time dilation, proper time and the twin paradox (reverse triangle inequality)", who="Einstein", year=1905, setting="finite-dim", status="todo", depends=["SR-01"], ref=["einstein1905elektrodynamik"], note="Physlib: ageGap_nonneg, ageGap_eq_zero_iff (proved)"},
+  {id="SR-04", name="Relativistic Doppler shift and aberration of light", who="Einstein", year=1905, setting="finite-dim", status="todo", depends=["SR-01"], ref=["einstein1905elektrodynamik"]},
+  {id="SR-05", name="Lorentz covariance of Maxwell's equations (field-strength tensor)", who="Lorentz; Einstein; Poincare", year=1905, setting="continuum", status="todo", depends=["SR-01", "EL-05"], ref=["einstein1905elektrodynamik", "poincare1906dynamique"], note="Physlib: field strength tensor, boosts of E/B, Lorentz covariance"},
+  {id="SR-06", name="Energy-momentum relation E^2 = p^2 c^2 + m^2 c^4 and mass-energy equivalence", who="Einstein", year=1905, setting="finite-dim", status="todo", depends=["SR-01"], ref=["einstein1905tragheit"], note="ROADMAP 34.03; lean-mechanics: Relativistic.lean"},
+  {id="SR-07", name="Relativistic equation of motion under the Lorentz force preserves the mass shell", who="Planck", year=1906, setting="finite-dim", status="todo", depends=["SR-06"]},
+  {id="SR-08", name="Poincare group: semidirect-product structure and Lie-algebra commutators", who="Poincare", year=1906, setting="finite-dim", status="todo", depends=["SR-01"], ref=["poincare1906dynamique"], note="PhyslibAlpha: Poincare group and invariance of causal structure"},
+  {id="SR-09", name="Lorentz transformations from the relativity principle without the light postulate", who="von Ignatowsky", year=1910, setting="finite-dim", status="todo"},
+  {id="SR-10", name="Compton wavelength shift from four-momentum conservation", who="Compton", year=1923, setting="finite-dim", status="todo", depends=["SR-06"], ref=["compton1923quantum"]},
+  {id="SR-11", name="Thomas precession from the composition of non-collinear boosts", who="Thomas", year=1926, setting="finite-dim", status="todo", depends=["SR-02"], ref=["thomas1926motion"]},
+  {id="SR-12", name="Alexandrov-Zeeman theorem: causal automorphisms of Minkowski space are Lorentz maps, dilations and translations", who="Alexandrov; Zeeman", year=1964, setting="finite-dim", status="todo", depends=["SR-01"], ref=["zeeman1964causality"]},
+  {id="SR-13", name="Two-body kinematics and threshold energies from four-momentum conservation", who="", year=0, setting="finite-dim", status="todo", depends=["SR-06"]},
+  {id="SR-14", name="SL(2,C) is the double cover of the restricted Lorentz group", who="", year=0, setting="finite-dim", status="todo", depends=["SR-01"], note="Physlib: SL(2,C) -> Lorentz group covering map via the Pauli basis"},
+]

@@ -1,0 +1,24 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 47
+phase = 3
+title = "Astrophysics and cosmology"
+namespace = "Coelestis.Astrophysics"
+theory = [
+  {id="AC-01", name="Lane-Emden equation for polytropic stars and its exact solutions (n = 0, 1, 5)", who="Lane; Emden", year=1870, setting="continuum", status="todo", depends=["AC-13"], ref=["lane1870theoretical"]},
+  {id="AC-02", name="Jeans instability criterion for a self-gravitating gas", who="Jeans", year=1902, setting="continuum", status="todo", ref=["jeans1902stability"]},
+  {id="AC-03", name="Exact Friedmann solutions: de Sitter, Einstein-de Sitter and radiation-dominated", who="de Sitter; Einstein, de Sitter", year=1917, setting="finite-dim", status="todo", depends=["AC-05"], ref=["desitter1917einsteins", "einstein1932relation"], note="Physlib: Cosmology/FLRW exact solutions (de Sitter, Einstein-de Sitter, radiation, Milne)"},
+  {id="AC-04", name="Saha ionization equation", who="Saha", year=1920, setting="assumption-based", status="todo", ref=["saha1920ionization"]},
+  {id="AC-05", name="Friedmann equations for a homogeneous isotropic perfect fluid", who="Friedmann", year=1922, setting="assumption-based", status="todo", depends=["AC-09", "GR-02"], ref=["friedmann1922krummung"], note="ROADMAP 47.03; Physlib: Friedmann equations; Lightlike: FLRW perfect fluid <-> Friedmann (LL-0228, LL-0241)"},
+  {id="AC-06", name="Eddington luminosity limit", who="Eddington", year=1926, setting="assumption-based", status="todo"},
+  {id="AC-07", name="Cosmological redshift 1+z = a0/a and the Hubble-Lemaitre law to first order", who="Lemaitre; Hubble", year=1927, setting="assumption-based", status="todo", depends=["AC-09"], ref=["hubble1929relation"], note="Physlib: distances and redshift"},
+  {id="AC-08", name="Chandrasekhar mass limit for white dwarfs", who="Chandrasekhar", year=1931, setting="assumption-based", status="todo", depends=["AC-01"], ref=["chandrasekhar1931maximum"]},
+  {id="AC-09", name="Robertson-Walker theorem: homogeneity and isotropy force the FLRW metric", who="Robertson; Walker", year=1935, setting="continuum", status="todo", ref=["robertson1935kinematics", "walker1937milnes"], note="Lightlike: FLRW form from Killing symmetries (LL-0221..0225)"},
+  {id="AC-10", name="Tolman-Oppenheimer-Volkoff equation for relativistic stellar equilibrium", who="Tolman; Oppenheimer, Volkoff", year=1939, setting="continuum", status="todo", depends=["GR-02"], ref=["tolman1939static", "oppenheimer1939massive"], note="ROADMAP 47.02; PhyslibAlpha: Schwarzschild interior/exterior junction"},
+  {id="AC-11", name="Buchdahl bound 2GM/(Rc^2) <= 8/9 for static fluid spheres", who="Buchdahl", year=1959, setting="assumption-based", status="todo", depends=["AC-10"], ref=["buchdahl1959general"]},
+  {id="AC-12", name="Borde-Guth-Vilenkin theorem: average-expanding spacetimes are past-incomplete", who="Borde, Guth, Vilenkin", year=2003, setting="assumption-based", status="todo", ref=["borde2003inflationary"], note="bgv-lean"},
+  {id="AC-13", name="Newtonian hydrostatic equilibrium and the virial theorem for a self-gravitating star", who="", year=0, setting="continuum", status="todo", depends=["MD-08"], approximates=["AC-10"], note="ROADMAP 47.01"},
+  {id="AC-14", name="Big-bang singularity: under the strong energy condition a(t) -> 0 in finite time, age < 1/H0", who="", year=0, setting="assumption-based", status="todo", depends=["AC-05"], note="Lightlike: big-bang singularity at a = 0 under SEC (LL-0226/0227)"},
+]

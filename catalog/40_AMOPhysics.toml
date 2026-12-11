@@ -1,0 +1,25 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 40
+phase = 3
+title = "Atomic, molecular and optical physics"
+namespace = "Coelestis.AMOPhysics"
+theory = [
+  {id="AM-01", name="Lande g-factor from the projection theorem", who="Lande", year=1923, setting="finite-dim", status="todo", depends=["SY-05"], ref=["lande1923termstruktur"]},
+  {id="AM-02", name="Hydrogen spectrum E_n = -Z^2 Ry/n^2 with n^2-fold degeneracy", who="Schroedinger", year=1926, setting="continuum", status="todo", note="Physlib: QuantumMechanics/Hydrogen (regularized Laplace-Runge-Lenz vector, Rydberg formula) per census.", ref=["schrodinger1926quantisierungI"]},
+  {id="AM-03", name="Pauli algebraic solution of hydrogen via the Runge-Lenz vector and so(4)", who="Pauli", year=1926, setting="assumption-based", status="todo", depends=["QM-11"], note="Bound-state subspace assumed; Physlib proves the LRL commutators and the A^2 relation per census.", ref=["pauli1926wasserstoffspektrum"]},
+  {id="AM-04", name="Linear Stark effect of the hydrogen n = 2 level", who="Schroedinger", year=1926, setting="finite-dim", status="todo", depends=["QM-07", "AM-02"], ref=["schrodinger1926quantisierung"]},
+  {id="AM-05", name="Electric-dipole selection rules for one-electron atoms (Delta l = +-1, Delta m = 0, +-1)", who="", year=0, setting="finite-dim", status="todo", depends=["SY-05", "SY-06"]},
+  {id="AM-06", name="Rotational selection rule Delta J = +-1 for a linear rotor", who="", year=0, setting="finite-dim", status="todo", depends=["VR-05", "SY-05"]},
+  {id="AM-07", name="Weisskopf-Wigner exponential decay and natural (Lorentzian) linewidth", who="Weisskopf, Wigner", year=1930, setting="assumption-based", status="todo", depends=["SP-05"], ref=["weisskopf1930berechnung"]},
+  {id="AM-08", name="Breit-Rabi formula for hyperfine levels in a magnetic field (J = 1/2)", who="Breit, Rabi", year=1931, setting="finite-dim", status="todo", depends=["QM-11"], ref=["breit1931measurement"]},
+  {id="AM-09", name="Rabi formula for a driven two-level system", who="Rabi", year=1937, setting="finite-dim", status="todo", depends=["QD-01", "QM-10"], ref=["rabi1937space"]},
+  {id="AM-10", name="Bloch equations: precession and relaxation of the Bloch vector", who="Bloch", year=1946, setting="finite-dim", status="todo", depends=["QM-10"], generalizes=["AM-09"], ref=["bloch1946nuclear"]},
+  {id="AM-11", name="Jaynes-Cummings model: dressed-state spectrum and vacuum Rabi oscillations", who="Jaynes, Cummings", year=1963, setting="finite-dim", status="todo", depends=["VR-03", "QM-10"], note="Exact diagonalization in each fixed-excitation 2x2 block.", ref=["jaynes1963comparison"]},
+  {id="AM-12", name="Coherent states: eigenvectors of the annihilation operator with Poissonian photon statistics", who="Glauber", year=1963, setting="continuum", status="todo", depends=["VR-03"], note="BosonicLean: displacement operators and Gaussian states per census.", ref=["glauber1963coherent"]},
+  {id="AM-13", name="Optical equivalence theorem: P-representation and g2(0) >= 1 for classical light", who="Sudarshan; Glauber", year=1963, setting="continuum", status="todo", depends=["AM-12"], note="Fock states n >= 1 give g2(0) = 1 - 1/n < 1 (nonclassical).", ref=["sudarshan1963equivalence"]},
+  {id="AM-14", name="Doppler cooling: optical-molasses friction force and the Doppler limit k_B T = hbar Gamma / 2", who="Haensch, Schawlow", year=1975, setting="assumption-based", status="todo", depends=["AM-07"], ref=["hansch1975cooling"]},
+  {id="AM-15", name="Hong-Ou-Mandel effect: zero coincidences for two identical photons on a 50:50 beam splitter", who="Hong, Ou, Mandel", year=1987, setting="finite-dim", status="todo", ref=["hong1987measurement"]},
+]

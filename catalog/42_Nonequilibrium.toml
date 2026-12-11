@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 42
+phase = 3
+title = "Nonequilibrium and stochastic physics"
+namespace = "Coelestis.Nonequilibrium"
+theory = [
+  {id="NE-01", name="Poincare recurrence theorem", who="Poincare", year=1890, setting="continuum", status="imported", from=["Mathlib:Mathlib.Dynamics.Ergodic.Conservative"], depends=["MD-01"], note="Mathlib: MeasureTheory.MeasurePreserving.conservative and MeasureTheory.Conservative.ae_mem_imp_frequently_image_mem (discrete-time maps preserving a finite measure)."},
+  {id="NE-02", name="Einstein theory of Brownian motion: mean-square displacement <x^2> = 2Dt", who="Einstein", year=1905, setting="continuum", status="todo", depends=["CE-06"], ref=["einstein1905bewegung"]},
+  {id="NE-03", name="Fokker-Planck equation: the Gibbs density exp(-beta U) is stationary for gradient drift", who="Fokker; Planck", year=1914, setting="continuum", status="todo", ref=["fokker1914mittlere"]},
+  {id="NE-04", name="Central limit theorem: diffusive scaling of sums of i.i.d. steps", who="Lindeberg", year=1922, setting="continuum", status="imported", from=["Mathlib:Mathlib.Probability.CentralLimitTheorem"], note="Mathlib: ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum (i.i.d., centered, unit variance).", ref=["lindeberg1922neue"]},
+  {id="NE-05", name="Wiener process: Gaussian independent increments, Brownian scaling and time inversion", who="Wiener", year=1923, setting="continuum", status="imported-partial", from=["Mathlib:Mathlib.Probability.BrownianMotion.Basic"], note="Mathlib: IsPreBrownianReal / IsBrownianReal, IsPreBrownianReal.hasIndepIncrements, .smul, .inv; no existence theorem found in this module.", ref=["wiener1923differential"]},
+  {id="NE-06", name="Johnson-Nyquist noise S_V = 4 k_B T R", who="Nyquist", year=1928, setting="assumption-based", status="todo", approximates=["RS-05"], note="Classical (hbar omega << k_B T) limit of the quantum fluctuation-dissipation theorem.", ref=["nyquist1928thermal"]},
+  {id="NE-07", name="Ornstein-Uhlenbeck process: Gaussian stationary law and exponential velocity correlation", who="Uhlenbeck, Ornstein", year=1930, setting="continuum", status="todo", depends=["NE-05"], ref=["uhlenbeck1930theory"]},
+  {id="NE-08", name="Kolmogorov forward and backward equations for finite-state Markov jump processes", who="Kolmogorov", year=1931, setting="finite-dim", status="todo", note="CrooksJarzynskiLean: CTMC path laws with marginals exp(tQ), Chapman-Kolmogorov (census).", ref=["kolmogoroff1931analytischen"]},
+  {id="NE-09", name="von Neumann mean ergodic theorem", who="von Neumann", year=1932, setting="continuum", status="imported", from=["Mathlib:Mathlib.Analysis.InnerProductSpace.MeanErgodic"], note="Mathlib: ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection (contractions of a Hilbert space).", ref=["neumann1932proof"]},
+  {id="NE-10", name="Kolmogorov criterion: reversibility iff cycle products of rates are equal in both directions", who="Kolmogorov", year=1937, setting="finite-dim", status="todo", depends=["NE-08"], ref=["kolmogoroff1937umkehrbarkeit"]},
+  {id="NE-11", name="Green-Kubo relation for the diffusion coefficient D = int_0^inf <v(0)v(t)> dt", who="Green; Kubo", year=1954, setting="assumption-based", status="todo", depends=["NE-02"], ref=["green1954markoff", "kubo1957statistical"]},
+  {id="NE-12", name="Zwanzig-Mori projection-operator identity (generalized Langevin equation)", who="Zwanzig; Mori", year=1960, setting="finite-dim", status="todo", note="Exact operator identity; finite-dimensional linear version first.", ref=["zwanzig1960ensemble", "mori1965transport"]},
+  {id="NE-13", name="Landauer bound: erasing one bit dissipates at least k_B T ln 2", who="Landauer", year=1961, setting="finite-dim", status="todo", depends=["SM-02"], ref=["landauer1961irreversibility"]},
+  {id="NE-14", name="Schnakenberg entropy production of master equations: nonnegative, zero iff detailed balance", who="Schnakenberg", year=1976, setting="finite-dim", status="todo", depends=["NE-10"], ref=["schnakenberg1976network"]},
+  {id="NE-15", name="Steady-state fluctuation theorem (Gallavotti-Cohen symmetry) for Markov jump processes", who="Evans, Cohen, Morriss; Gallavotti, Cohen; Lebowitz, Spohn", year=1993, setting="finite-dim", status="todo", depends=["NE-14"], ref=["evans1993probability", "gallavotti1995dynamical", "lebowitz1999gallavotti"]},
+  {id="NE-16", name="Thermodynamic uncertainty relation Var(J)/<J>^2 >= 2/Sigma", who="Barato, Seifert; Gingrich, Horowitz, Perunov, England", year=2015, setting="finite-dim", status="todo", depends=["NE-14"], note="Conjectured by Barato-Seifert 2015, proved for steady-state Markov jump processes by Gingrich et al. 2016.", ref=["barato2015thermodynamic", "gingrich2016dissipation"]},
+]

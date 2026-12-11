@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 54
+phase = 4
+title = "Electronic and optical response of materials"
+namespace = "Coelestis.MaterialsResponse"
+theory = [
+  {id="MR-01", name="Clausius-Mossotti (Lorentz-Lorenz) relation (eps - 1)/(eps + 2) = N alpha / (3 eps_0) from the Lorentz local field", who="Mossotti; Clausius; Lorenz, Lorentz", year=1850, setting="assumption-based", status="todo", ref=["clausius1879mechanische","lorentz1880beziehung"]},
+  {id="MR-02", name="Hall coefficient R_H = -1/(n e) in the Drude model", who="Hall; Drude", year=1879, setting="finite-dim", status="todo", depends=["MR-03"], ref=["hall1879new"]},
+  {id="MR-03", name="Drude conductivity: sigma = n e^2 tau / m and sigma(omega) = sigma_0 / (1 - i omega tau)", who="Drude", year=1900, setting="finite-dim", status="todo", ref=["drude1900elektronentheorie"]},
+  {id="MR-04", name="Weiss molecular field: Curie law, self-consistent magnetization, Curie temperature and Curie-Weiss susceptibility", who="Curie; Weiss", year=1907, setting="assumption-based", status="todo", depends=["SM-01"], ref=["weiss1907hypothese"]},
+  {id="MR-05", name="Debye relaxation eps(omega) = eps_inf + (eps_s - eps_inf)/(1 + i omega tau): causal, Kramers-Kronig consistent, Cole-Cole semicircle", who="Debye", year=1912, setting="finite-dim", status="todo"},
+  {id="MR-06", name="Lorentz oscillator dielectric function and its optical f-sum rule", who="Lorentz", year=0, setting="finite-dim", status="todo"},
+  {id="MR-07", name="Heisenberg exchange: on two spins the exchange operator is (1 + sigma_1 . sigma_2)/2, so singlet-triplet splitting maps to -J S_1 . S_2", who="Heisenberg; Dirac", year=1928, setting="finite-dim", status="todo", depends=["QM-10"], ref=["heisenberg1928theorie"]},
+  {id="MR-08", name="Wiedemann-Franz law with the Sommerfeld Lorenz number pi^2 k^2 / (3 e^2)", who="Sommerfeld", year=1928, setting="assumption-based", status="todo", depends=["BS-02","MR-03"], ref=["sommerfeld1928elektronentheorie"]},
+  {id="MR-09", name="Spin waves: ferromagnetic magnon dispersion and the Bloch T^(3/2) law", who="Bloch; Holstein, Primakoff", year=1930, setting="assumption-based", status="todo", depends=["MR-07"], ref=["bloch1930theorie","holstein1940field"]},
+  {id="MR-10", name="Wannier-Mott exciton: hydrogenic binding energies mu e^4 / (2 hbar^2 eps^2 n^2) in the effective-mass model", who="Wannier; Mott", year=1937, setting="assumption-based", status="todo", depends=["BS-09"], ref=["wannier1937structure","mott1938conduction"]},
+  {id="MR-11", name="Lyddane-Sachs-Teller relation omega_L^2 / omega_T^2 = eps(0) / eps(inf)", who="Lyddane; Sachs; Teller", year=1941, setting="finite-dim", status="todo", depends=["MR-06"], ref=["lyddane1941polar"]},
+  {id="MR-12", name="Law of mass action for carriers n p = n_i^2 = N_c N_v exp(-E_g / kT) (non-degenerate statistics)", who="", year=0, setting="assumption-based", status="todo", depends=["BS-02"]},
+  {id="MR-13", name="Charge neutrality fixes a unique Fermi level; n = (N + sqrt(N^2 + 4 n_i^2))/2 for net doping N", who="", year=0, setting="finite-dim", status="todo", depends=["MR-12"], note="Englib Materials/Semiconductor proves the carrier-concentration formula (not imported)."},
+  {id="MR-14", name="Ideal p-n junction: built-in potential (kT/q) ln(N_A N_D / n_i^2) and Shockley diode law J = J_s (exp(qV/kT) - 1)", who="Shockley", year=1949, setting="assumption-based", status="todo", depends=["MR-13","EC-06"], ref=["shockley1949theory"]},
+  {id="MR-15", name="Shockley-Queisser detailed-balance efficiency limit of a single-junction solar cell", who="Shockley; Queisser", year=1961, setting="assumption-based", status="todo", depends=["MR-14"], ref=["shockley1961detailed"]},
+  {id="MR-16", name="Mermin-Wagner theorem: no spontaneous magnetization of the isotropic Heisenberg model at T > 0 in one or two dimensions", who="Mermin; Wagner", year=1966, setting="assumption-based", status="todo", depends=["MR-07"], ref=["mermin1966absence"]},
+]

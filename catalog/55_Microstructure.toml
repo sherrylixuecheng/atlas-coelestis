@@ -1,0 +1,25 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 55
+phase = 4
+title = "Kinetics of microstructure"
+namespace = "Coelestis.Microstructure"
+theory = [
+  {id="MK-01", name="Kolmogorov-Johnson-Mehl-Avrami: transformed fraction 1 - exp(-extended volume) for Poisson nucleation and growth", who="Kolmogorov; Johnson, Mehl; Avrami", year=1937, setting="assumption-based", status="todo", ref=["avrami1939kinetics"]},
+  {id="MK-02", name="Zener pinning: limiting grain radius 4 r / (3 f) for a volume fraction f of particles of radius r", who="Zener; Smith", year=1948, setting="assumption-based", status="todo"},
+  {id="MK-03", name="Diffusion-controlled precipitate growth: radius or thickness proportional to sqrt(D t)", who="Zener", year=1949, setting="continuum", status="todo", depends=["CE-06"], ref=["zener1949theory"]},
+  {id="MK-04", name="Read-Shockley energy of a low-angle grain boundary gamma = E_0 theta (A - ln theta)", who="Read; Shockley", year=1950, setting="assumption-based", status="todo", depends=["EA-05"], ref=["read1950dislocation"]},
+  {id="MK-05", name="Herring triple-junction balance: gamma_i / sin(theta_i) equal; isotropic boundaries meet at 120 degrees", who="Herring", year=1951, setting="finite-dim", status="todo", ref=["herring1999surface"]},
+  {id="MK-06", name="Grain-boundary mobility from rate theory: velocity M P, with M from thermally activated atomic jumps", who="Turnbull", year=1951, setting="assumption-based", status="todo", depends=["RT-05"], ref=["turnbull1951theory"]},
+  {id="MK-07", name="Parabolic grain growth d^2 - d_0^2 = k t from curvature-driven boundary migration", who="Burke; Turnbull", year=1952, setting="assumption-based", status="todo", depends=["MK-09"], ref=["burke1952recrystallization"]},
+  {id="MK-08", name="von Neumann-Mullins law: a 2D grain with n sides changes area at rate (pi M gamma / 3)(n - 6)", who="von Neumann; Mullins", year=1952, setting="finite-dim", status="todo", depends=["MK-05","MK-09"], ref=["mullins1956two"]},
+  {id="MK-09", name="Curvature-driven interface motion v = M gamma kappa; a circular grain shrinks as R^2 = R_0^2 - 2 M gamma t", who="Mullins", year=1956, setting="continuum", status="todo", ref=["mullins1956two"]},
+  {id="MK-10", name="Lifshitz-Slyozov-Wagner coarsening: mean radius cubed grows linearly in time with a universal size distribution", who="Lifshitz; Slyozov; Wagner", year=1961, setting="assumption-based", status="todo", depends=["PT-01","CE-06"], ref=["lifshitz1961kinetics","wagner1961theorie"], note="Wagner's interface-controlled variant gives r^2 proportional to t."},
+  {id="MK-11", name="Lifshitz-Allen-Cahn domain growth: domain size L(t) ~ t^(1/2) for non-conserved order parameters", who="Lifshitz; Allen, Cahn", year=1962, setting="assumption-based", status="todo", depends=["MK-13"], ref=["allen1979microscopic"]},
+  {id="MK-12", name="Mullins-Sekerka instability: a growing sphere becomes unstable to shape perturbations beyond a critical radius", who="Mullins; Sekerka", year=1963, setting="continuum", status="todo", depends=["PT-01","MK-03"], ref=["mullins1963morphological"]},
+  {id="MK-13", name="Allen-Cahn equation as L^2 gradient flow of the Ginzburg-Landau energy: energy decreases, tanh standing wave", who="Allen; Cahn", year=1979, setting="continuum", status="todo", depends=["PT-11"], ref=["allen1979microscopic"]},
+  {id="MK-14", name="Sharp-interface limit: Allen-Cahn interfaces converge to motion by mean curvature", who="Evans, Soner, Souganidis; Chen", year=1992, setting="continuum", status="todo", depends=["MK-13","MK-09"], ref=["evans1992phase","chen1992generation"]},
+  {id="MK-15", name="Kohn-Otto upper bound on Cahn-Hilliard coarsening: time-averaged energy density decays no faster than t^(-1/3)", who="Kohn; Otto", year=2002, setting="continuum", status="todo", depends=["PT-12"], ref=["kohn2002upper"]},
+]

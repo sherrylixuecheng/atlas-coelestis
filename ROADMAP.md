@@ -42,8 +42,8 @@ A **yes** means a [catalogue](catalog/) exists. **Planned** marks an outline. Nu
 | 15 | Statistical mechanics | ensembles, Gibbs variational principle, fluctuation relations, Jarzynski, Crooks | yes |
 | 18 | Thermodynamics and solutions | axiomatic entropy, potentials and stability, Gibbs–Duhem, phase rule, solution models | yes |
 | 23 | Surface science and catalysis | adsorption isotherms, Langmuir–Hinshelwood, Sabatier principle, scaling relations | yes |
-| 49 | Electronic structure of solids | band theory, Wannier functions, k·p theory, periodic DFT | planned |
-| 51 | Phase equilibria and transformations | phase coexistence, order parameters, nucleation theory, spinodal decomposition (Cahn–Hilliard) | planned |
+| 49 | Electronic structure of solids | band theory, Wannier functions, k·p theory, periodic DFT | yes |
+| 51 | Phase equilibria and transformations | phase coexistence, order parameters, nucleation theory, spinodal decomposition (Cahn–Hilliard) | yes |
 | 53 | Polymers and soft matter | Flory–Huggins, chain statistics, Rouse model, scaling, colloids | yes |
 
 | Topic | English / 中文 | Candidate question or result |
@@ -104,7 +104,7 @@ A **yes** means a [catalogue](catalog/) exists. **Planned** marks an outline. Nu
 | 19 | Molecular vibration and rotation | normal modes, Eckart conditions, rotors, anharmonic models, Franck–Condon | yes |
 | 20 | Molecular simulation and classical dynamics | Liouville, symplectic integrators, Monte Carlo, thermostats, free-energy methods | yes |
 | 24 | Spectroscopy and photophysics | Beer–Lambert, Einstein coefficients, Fermi golden rule, sum rules, FRET | yes |
-| 40 | Atomic, molecular and optical physics | atomic structure, quantum optics, light–matter interaction | planned |
+| 40 | Atomic, molecular and optical physics | atomic structure, quantum optics, light–matter interaction | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|
@@ -121,8 +121,8 @@ A **yes** means a [catalogue](catalog/) exists. **Planned** marks an outline. Nu
 
 | # | Direction | Scope and key theories | Catalogue |
 |---|---|---|---|
-| 32 | Classical mechanics | Lagrangian and Hamiltonian mechanics, Noether's theorem, canonical transformations, integrability | planned |
-| 33 | Electromagnetism and optics | Maxwell's equations, gauge invariance, radiation, wave and geometric optics | planned |
+| 32 | Classical mechanics | Lagrangian and Hamiltonian mechanics, Noether's theorem, canonical transformations, integrability | yes |
+| 33 | Electromagnetism and optics | Maxwell's equations, gauge invariance, radiation, wave and geometric optics | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|
@@ -139,9 +139,9 @@ A **yes** means a [catalogue](catalog/) exists. **Planned** marks an outline. Nu
 
 | # | Direction | Scope and key theories | Catalogue |
 |---|---|---|---|
-| 34 | Special relativity | Lorentz group, relativistic kinematics and dynamics | planned |
-| 35 | General relativity and gravitation | Einstein equations, Schwarzschild solution, geodesics, singularity theorems | planned |
-| 47 | Astrophysics and cosmology | FLRW cosmology, stellar structure | planned |
+| 34 | Special relativity | Lorentz group, relativistic kinematics and dynamics | yes |
+| 35 | General relativity and gravitation | Einstein equations, Schwarzschild solution, geodesics, singularity theorems | yes |
+| 47 | Astrophysics and cosmology | FLRW cosmology, stellar structure | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|
@@ -160,11 +160,11 @@ A **yes** means a [catalogue](catalog/) exists. **Planned** marks an outline. Nu
 
 | # | Direction | Scope and key theories | Catalogue |
 |---|---|---|---|
-| 36 | Quantum mechanics (advanced) | scattering theory, open quantum systems, measurement, spin–statistics | planned |
-| 37 | Quantum field theory | free fields, Wick and Feynman rules, axiomatic QFT, renormalization | planned |
-| 38 | Particle physics | Standard Model, anomaly cancellation, flavour physics | planned |
-| 39 | Nuclear physics | nuclear models, isospin, decay theory | planned |
-| 46 | Quantum information and computation | states and channels, entropy inequalities, entanglement, algorithms | planned |
+| 36 | Quantum mechanics (advanced) | scattering theory, open quantum systems, measurement, spin–statistics | yes |
+| 37 | Quantum field theory | free fields, Wick and Feynman rules, axiomatic QFT, renormalization | yes |
+| 38 | Particle physics | Standard Model, anomaly cancellation, flavour physics | yes |
+| 39 | Nuclear physics | nuclear models, isospin, decay theory | yes |
+| 46 | Quantum information and computation | states and channels, entropy inequalities, entanglement, algorithms | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|
@@ -190,10 +190,10 @@ A **yes** means a [catalogue](catalog/) exists. **Planned** marks an outline. Nu
 
 | # | Direction | Scope and key theories | Catalogue |
 |---|---|---|---|
-| 41 | Statistical physics and critical phenomena | phase transitions, Ising and lattice models, Lee–Yang, Peierls argument, renormalization group | planned |
-| 42 | Nonequilibrium and stochastic physics | Langevin and Fokker–Planck equations, linear response, fluctuation theorems | planned |
-| 44 | Fluid dynamics and continuum mechanics | Euler and Navier–Stokes equations, conservation laws, elasticity | planned |
-| 45 | Plasma physics | Vlasov equation, Debye screening, magnetohydrodynamics | planned |
+| 41 | Statistical physics and critical phenomena | phase transitions, Ising and lattice models, Lee–Yang, Peierls argument, renormalization group | yes |
+| 42 | Nonequilibrium and stochastic physics | Langevin and Fokker–Planck equations, linear response, fluctuation theorems | yes |
+| 44 | Fluid dynamics and continuum mechanics | Euler and Navier–Stokes equations, conservation laws, elasticity | yes |
+| 45 | Plasma physics | Vlasov equation, Debye screening, magnetohydrodynamics | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|
@@ -220,10 +220,10 @@ For electronic structure (49), phase equilibria (51) and soft matter (53), see [
 
 | # | Direction | Scope and key theories | Catalogue |
 |---|---|---|---|
-| 43 | Condensed matter physics | Bloch theory, BCS superconductivity, magnetism, topological phases | planned |
+| 43 | Condensed matter physics | Bloch theory, BCS superconductivity, magnetism, topological phases | yes |
 | 48 | Crystallography and solid-state structure | lattices, space groups, crystallographic restriction, diffraction | yes |
-| 52 | Elasticity and defects in crystals | elasticity tensors, dislocations, fracture energetics | planned |
-| 54 | Electronic and optical response of materials | semiconductors, magnetic ordering, dielectric response, optical excitations | planned |
+| 52 | Elasticity and defects in crystals | elasticity tensors, dislocations, fracture energetics | yes |
+| 54 | Electronic and optical response of materials | semiconductors, magnetic ordering, dielectric response, optical excitations | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|
@@ -248,7 +248,7 @@ For electronic structure (49), phase equilibria (51) and soft matter (53), see [
 | # | Direction | Scope and key theories | Catalogue |
 |---|---|---|---|
 | 22 | Electrochemistry | Butler–Volmer, Tafel, Nernst–Planck, double-layer theory, Marcus–Hush–Chidsey | yes |
-| 50 | Defects and diffusion | point-defect thermodynamics, Fick's laws, diffusion mechanisms | planned |
+| 50 | Defects and diffusion | point-defect thermodynamics, Fick's laws, diffusion mechanisms | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|
@@ -261,7 +261,7 @@ For electronic structure (49), phase equilibria (51) and soft matter (53), see [
 
 | # | Direction | Scope and key theories | Catalogue |
 |---|---|---|---|
-| 55 | Kinetics of microstructure | Avrami (JMAK) kinetics, Ostwald ripening (LSW), grain growth, interface dynamics | planned |
+| 55 | Kinetics of microstructure | Avrami (JMAK) kinetics, Ostwald ripening (LSW), grain growth, interface dynamics | yes |
 
 | Topic | English / 中文 | Candidate question or result |
 |---|---|---|

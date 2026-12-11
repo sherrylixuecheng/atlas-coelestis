@@ -1,0 +1,23 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 51
+phase = 4
+title = "Phase equilibria and transformations"
+namespace = "Coelestis.PhaseTransformations"
+theory = [
+  {id="PT-01", name="Gibbs-Thomson (Kelvin) relation: chemical potential and solubility shift 2 gamma Omega / r of a curved particle", who="Thomson (Kelvin); Gibbs", year=1871, setting="finite-dim", status="todo", ref=["thomson1871equilibrium"]},
+  {id="PT-02", name="Common-tangent construction: equilibrium Gibbs energy is the convex envelope of the phase curves; coexistence iff common tangent", who="Gibbs", year=1876, setting="finite-dim", status="todo", depends=["TH-02"], ref=["gibbs1874equilibrium"], note="openmaterials-ai OMAICalphad proves the convex envelope, common tangent and lever rule (not imported). Lever rule is TH-09, phase rule TH-04."},
+  {id="PT-03", name="Classical nucleation: critical radius r* = 2 gamma / Delta g_v and barrier 16 pi gamma^3 / (3 Delta g_v^2)", who="Volmer; Weber", year=1926, setting="finite-dim", status="todo", depends=["PT-01"], ref=["volmer1926keimbildung"]},
+  {id="PT-04", name="Ehrenfest relations for a continuous (second-order) transition: dP/dT = Delta c_p / (T v Delta alpha) = Delta alpha / Delta kappa", who="Ehrenfest", year=1933, setting="assumption-based", status="todo", depends=["TH-07"]},
+  {id="PT-05", name="Bragg-Williams mean-field order-disorder: self-consistency equation, critical temperature and continuous vanishing of long-range order", who="Bragg; Williams", year=1934, setting="assumption-based", status="todo", ref=["bragg1934effect"]},
+  {id="PT-06", name="Becker-Doring steady-state nucleation rate with the Zeldovich factor", who="Becker; Doring; Zeldovich", year=1935, setting="assumption-based", status="todo", depends=["PT-03"], ref=["becker1935kinetische"]},
+  {id="PT-07", name="Landau theory: minima of a + b eta^2 + c eta^4 give a continuous transition; a cubic invariant forces a first-order one", who="Landau", year=1937, setting="finite-dim", status="todo", ref=["landau1965theory"], note="thermodynamics-alpha Models/SolidState has a Landau model (no licence, not imported)."},
+  {id="PT-08", name="Heterogeneous nucleation on a flat substrate: barrier reduced by f(theta) = (2 + cos theta)(1 - cos theta)^2 / 4", who="", year=0, setting="finite-dim", status="todo", depends=["PT-03"]},
+  {id="PT-09", name="Miscibility gap of the regular solution: spinodal f''(c) = 0 and critical point k T_c = Omega / 2", who="", year=0, setting="finite-dim", status="todo", depends=["TH-12","PT-02"]},
+  {id="PT-10", name="Martensite compatibility: a stretch U has a rank-one connection RU - I = a (x) n iff its middle principal stretch is 1", who="Wechsler, Lieberman, Read; Ball, James", year=1953, setting="finite-dim", status="todo", ref=["ball1987fine"]},
+  {id="PT-11", name="Cahn-Hilliard square-gradient free energy: tanh interface profile and interfacial tension 2 int sqrt(kappa Delta f) dc", who="Cahn; Hilliard", year=1958, setting="continuum", status="todo", depends=["PT-02"], ref=["cahn1958free"]},
+  {id="PT-12", name="Cahn-Hilliard equation conserves mass and is an H^-1 gradient flow: free energy is non-increasing", who="Cahn", year=1961, setting="continuum", status="todo", depends=["PT-11"], ref=["cahn1961spinodal"]},
+  {id="PT-13", name="Linear spinodal instability: growth rate R(k) = -M k^2 (f'' + 2 kappa k^2), fastest mode k_m = sqrt(-f''/(4 kappa))", who="Cahn", year=1961, setting="continuum", status="todo", depends=["PT-12","PT-09"], ref=["cahn1961spinodal"]},
+]

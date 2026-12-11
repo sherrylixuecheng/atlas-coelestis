@@ -26,7 +26,7 @@ On the crescent above, a small crystal lattice recalls the matter we study. The 
 
 ## The atlas today
 
-This is an early-stage formalization project, beginning with theoretical chemistry and reaching outward toward general chemistry, physics, and materials science. Every chemistry direction now has a catalogue, 327 theories across 33 of the 55 directions; physics and most of materials science are still to be charted. The [roadmap](ROADMAP.md) describes the intended directions; a direction in the roadmap or catalogue is **not** necessarily a completed formalization.
+This is an early-stage formalization project, beginning with theoretical chemistry and reaching outward toward general chemistry, physics, and materials science. All 55 directions now have a catalogue, 662 theories in all; most are still to be formalized. The [roadmap](ROADMAP.md) describes the intended directions; a direction in the roadmap or catalogue is **not** necessarily a completed formalization.
 
 - [`catalog/`](catalog/) records theories, their mathematical settings, formalization status, and links to other theories. Authors, years and links remain drafts until they are checked.
 - [`scripts/graph.py`](scripts/graph.py) reads those links as a typed knowledge graph. A theory may *depend* on another, *generalize* it, *approximate* it, or be *equivalent* to it. The script checks that the derivation order has no cycles, traces what a theory rests on and what grows from it, and lists the theories whose prerequisites are already formalized.
@@ -41,6 +41,8 @@ The [provenance guide](docs/provenance.md) distinguishes proof coverage, local c
 ## Explore the sky
 
 [Open the map locally](site/README.md), turn the brass rim and zoom into a constellation. Search for `QM-02`, the Rayleigh–Ritz variational principle. From this single star, paths lead into valence bond theory, self-consistent fields and density functional theory.
+
+![The Celestial Almanac, showing branches of the Rayleigh–Ritz variational principle](docs/assets/almanac-en.png)
 
 - **The Celestial Almanac** lays these branches along a winding river of stars. Choose **Branches** to follow another theory or **All entries** to browse by year. Dates mark the earliest publication cited for each entry. Light travels from prerequisites to dependents. Neither establishes historical priority.
 - **Genesis, Chronos and Veritas** let you trace prerequisites one layer at a time, move through the bibliography by year, or find local wrappers, upstream proofs and open work.
