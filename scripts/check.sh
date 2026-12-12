@@ -7,7 +7,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-python3 scripts/check_catalog.py > /dev/null && echo "catalogue: ok"
+# Plain commands only: `set -e` does not stop on a failure on the left of `&&`.
+python3 scripts/check_catalog.py > /dev/null
+echo "catalogue: ok"
 python3 scripts/export_sky.py
 if compgen -G "census/raw/*.json" > /dev/null; then python3 scripts/build_census.py; fi
 
