@@ -7,7 +7,16 @@ their source is vendored under `vendor/<name>/` with its licence and ported to r
 | Library | Status |
 |---|---|
 | FormalChem | vendored in `vendor/FormalChem/`, ported (6 files changed, see its `PORTING.md`); all 720 files build, no `sorry` |
-| lean_dft (+ Physlib) | catalogued only; an rc2 trial port is in progress outside the repository |
+| lean_dft (+ Physlib) | vendored in `vendor/lean_dft/` (1078 files, 35 changed) and `vendor/physlib/` (Physlib, PhyslibAlpha, QuantumInfo; 1650 files, 15 changed); `lake build` compiles the lean_dft libraries and only the Physlib modules they or `CoelestisImports.lean` (the catalogue's Physlib sources) import, no `sorry` |
+| wallpaper-groups | vendored in `vendor/wallpaper-groups/` (1 file changed); 51 of 55 modules build (4 `Prototype/` files are outside the library root, as upstream) |
+| stoodfast-lean | vendored in `vendor/stoodfast-lean/` (0 files changed); 162 modules |
+| fqchem | vendored in `vendor/fqchem/` (11 files changed; `Complexity/AaronsonAmbainis` and `integrations/` left out, they need packages we do not import); 208 modules |
+| Englib | vendored in `vendor/Englib/` (1 file changed); 636 modules. Its one Physlib import is served by `vendor/physlib/` |
+| LeanCondensedMatter | vendored in `vendor/LeanCondensedMatter/` (3 files changed); 733 of 738 modules (5 are outside the library root, as upstream) |
+
+The five libraries above are the first import batch (2026-12-12). Each `PORTING.md` gives the upstream commit,
+every change and the build result; none has `sorry`, `axiom` or `native_decide`. lean-ito (8 upstream `sorry`),
+QICLean and TNLean are not imported yet.
 
 A census of all Lean work found in the physical sciences, organized by the 55 directions, is in
 [`census.md`](census.md) (generated from `census/raw/` by `scripts/build_census.py`). This file covers only
@@ -25,6 +34,8 @@ that result's hypotheses.
 
 - Repository: https://github.com/hyllios/lean_dft, Apache-2.0. Pinned commit
   `407549a12ba3e35ee5228f88227db08cdcec80d0` (2026-12-10). It contains no `sorry` (checked by grep).
+- Vendored in `vendor/lean_dft/` with the Physlib it pins in `vendor/physlib/` (commit `7d983883`), both
+  ported to v4.37.0-rc2: 35 + 15 files changed, each listed in the two `PORTING.md` files.
 - Research-level many-body theory and DFT, in three layers (ForMathlib ← QM ← DFT):
   - Fock space, Slater states, 1- and 2-RDMs, natural orbitals, Coleman N-representability,
     Klyachko constraints, Hartree–Fock, Koopmans, Bach–Lieb–Loss–Solovej (no unfilled shells);
@@ -32,8 +43,8 @@ that result's hypotheses.
     TDDFT, continuum DFT on the line and the torus;
   - Lieb's theorem for the Hubbard model, the Marshall sign rule, HVZ, Kato, angular momentum
     (Clebsch–Gordan, 3j/6j/9j), Schmidt decomposition, Gibbs variational principle.
-- `from = ["lean_dft:<Module.Path>"]` names a module or a directory;
-  `--lean-dft <checkout>` makes the checker verify that every path exists.
+- `from = ["lean_dft:<Module.Path>"]` names a module or a directory; the checker verifies it under
+  `vendor/lean_dft/`.
 
 ## Candidates not yet imported
 

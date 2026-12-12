@@ -14,12 +14,14 @@ what the task needs, and finish only when a check passes.
 | `CoelestisTest/<Dir>/*.lean` | Tests of statements and definitions: non-vacuity witnesses, known answers | With every statement |
 | `vendor/<lib>/` | Third-party Lean code kept under its own licence | Porting only; every change is recorded in its `PORTING.md` |
 | `census/` | Survey of existing Lean work in the physical sciences (`raw/` per area, merged `sources.json`, import list `libraries.toml`) | Survey tasks |
-| `site/` | The star-map front end; it reads only `site/sky.json` | Front-end tasks |
+| `concepts/*.toml` | Bilingual concepts and editorial links to theories and numbered propositions | Concept curation |
+| `site/` | The star-map front end, with scripts in `site/js/`, styles in `site/css/`, and artwork in `site/assets/`; it reads `sky.json`, `concepts.json`, `explain.json`, `collections.json`, `editions.json`, `anatomia.json`, `interior.gz` and on-demand `formalchem.gz`; `excerpts.js` supplies selected declarations | Front-end tasks |
 | `scripts/` | Python 3.11 standard-library tools (no third-party packages); requirements in `docs/setup.md`, checked by `scripts/doctor.sh` | Tooling tasks |
+| `tests/` | Python and JavaScript regression tests for tools and the front end | Matching tasks |
 | `ROADMAP.md` | The 55 directions grouped as shared foundations, chemistry, physics and materials science, with their fields and numbered subtopics; the single source of direction numbers (phases are kept in the catalogue for compatibility) | Only when the taxonomy itself changes |
-| `docs/` | Design notes, imports, census (generated), visual identity | Matching tasks |
+| `docs/` | User manuals, imports, generated census and review notes; `docs/design/` holds visual and navigation specifications | Matching tasks |
 
-Generated files (`site/sky.json`, `census/sources.json`, `docs/census.md`, `docs/libraries.md`, `comparator/*.json`) are never edited by hand:
+Generated files (`site/sky.json`, `site/collections.json`, `site/formalchem.gz`, `site/explain.json`, `site/concepts.json`, `site/editions.json`, `site/anatomia.json`, `site/interior.gz`, `census/sources.json`, `docs/census.md`, `docs/libraries.md`, `comparator/*.json`) are never edited by hand:
 change the input and rerun the script.
 
 ## 1. Think before writing
@@ -56,7 +58,7 @@ change the input and rerun the script.
 ## 3. Surgical changes
 
 - Touch only the files the task needs. Do not reformat, rename or "tidy" neighbouring code.
-- Catalogue ids are permanent: never renumber or reuse an id. Retire an entry with a `note`.
+- Catalogue ids are permanent: never renumber or reuse an id. Retire an entry with a `note`. Optional `propositions` identify independently meaningful statements under a theory with permanent IDs such as `QM-02.1`, names and explicit Lean declarations. Never assign IDs by file order or reuse retired IDs. Imported propositions record the exact existing upstream source and need declaration-by-declaration verification before mapping. Optional `file` selects a Lean file within a directory source. Use `kind="statement"` only for an explicit `def … : Prop :=` under `imported-statement`. Keep these separate from theorems and lemmas. Follow [the survey audit](docs/proposition-candidates/) when reconciling candidate records. Record independent human review in `reviewed = "<name> YYYY-MM-DD"` and explicit prerequisite proposition IDs in `depends`. Do not infer proposition dependencies from theory edges. Retain retired IDs as `{id="QM-02.1", retired=true, note="reason"}` tombstones. Run `python3 scripts/check_proposition_history.py --base HEAD` to compare against the committed catalogue.
 - `vendor/` changes are porting fixes only, each listed in that library's `PORTING.md` with the
   reason. Do not fix upstream style or deprecation warnings.
 - Remove what your own change made unused; leave pre-existing oddities alone and mention them.
@@ -72,11 +74,10 @@ Every task ends with the check that matches it, and the result is reported as it
 | Catalogue edit | `python3 scripts/check_catalog.py` exits 0 |
 | Import or port | the vendored library builds with no `sorry`, `PORTING.md` lists every change, `docs/imports.md` is updated |
 | Census update | `python3 scripts/build_census.py` runs and every direction of the area is either covered or listed as a gap |
-| Star-map change | `python3 scripts/export_sky.py` runs and the page loads with no console errors |
+| Star-map change | `python3 scripts/export_sky.py` runs, `python3 scripts/check_site_data.py` exits 0 (it checks the hand-written Lean references in `concordance.js`, `excerpts.js`, `lexicon.js` and `metamorphosis.js` against the vendored sources), and the page loads with no console errors |
 
 `scripts/check.sh` runs the Python checks and the generators; `scripts/check.sh --lean` adds the full
-Lean build, the `sorry` and `axiom` checks, the statement build and the comparator. CI runs the same
-steps, with the comparator sandboxed.
+Lean build, the `sorry` and `axiom` checks, the statement build and the comparator. CI runs the lightweight checks on pushes and pull requests. The full Lean build and sandboxed comparator are separate opt-in workflow dispatch inputs.
 
 ## Admitting a theorem
 

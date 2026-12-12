@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Export catalog/*.toml and the ROADMAP direction list to site/sky.json for the star map.
+"""Export catalog/*.toml and the ROADMAP direction list to site/sky.json for the star map,
+plus collections.json, concepts.json, formalchem.gz and the explanation drafts in explain.json.
 
 Usage: python3 scripts/export_sky.py [--out site/sky.json]
 """
@@ -11,8 +12,12 @@ import re
 import tomllib
 from pathlib import Path
 
+from collections_data import collections_data
+from export_concepts import write_concepts
 from build_census import ROW
-from check_catalog import formalchem_registry, load_bib
+from check_catalog import (EXPLAIN, EXPLAIN_PARTS, Registry, declaration_line, formalchem_registry,
+                           imported_libraries, lake_packages, load_bib,
+                           proposition_source_file, proposition_declaration_line)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,13 +62,14 @@ def cite(keys, bib):
     return "; ".join(out)
 
 
-# Upstream repository and commit of each imported library, from census/libraries.toml.
-UPSTREAM = {l["id"]: (l["repo"], l["commit"])
-            for l in tomllib.loads((ROOT / "census" / "libraries.toml").read_text())["library"] if "commit" in l}
+# Upstream repository and commit of each imported library: census/libraries.toml for a copied library,
+# lake-manifest.json for a required one (Mathlib).
+LIBRARIES = tomllib.loads((ROOT / "census" / "libraries.toml").read_text())["library"]
+UPSTREAM = {l["id"]: (l["repo"], l["commit"]) for l in LIBRARIES if "commit" in l}
+UPSTREAM.update({l["id"]: (l["repo"], lake_packages()[l["id"].lower()]["rev"])
+                 for l in LIBRARIES if l["plan"] == "require" and l["id"].lower() in lake_packages()})
+FOLDERS = imported_libraries()
 FORMAL_PIN = UPSTREAM["FormalChem"][1]
-# The five lean_dft subtrees have no corresponding .lean file at this revision.
-DFT_DIRS = {"QM.Schrodinger.HVZ", "QM.Schrodinger.Kato", "DFT.Lattice.HK",
-            "DFT.Continuum.Torus.Thermal", "DFT.Lattice.TDDFT"}
 
 
 def formalchem_snapshot():
@@ -101,21 +107,30 @@ def source_links(t, registry, files):
             line = next(i for i, row in enumerate(text.splitlines(), 1)
                         if re.match(rf"^theorem {re.escape(name)}\b", row))
         links.append({"name": path, "text": text, "line": line})
+    # A bare module may back several children alongside a specific parent anchor.
+    # Keep the anchored parent link once in the folio.
+    anchored = {src.split("#", 1)[0] for src in t.get("from", []) if "#" in src}
     for src in t.get("from", []):
+        if src in anchored:
+            continue
         library, _, entry = src.partition(":")
         entry, _, decl = entry.partition("#")
         if library == "FormalChem":
-            path = registry[entry]
-        elif library == "lean_dft":
-            path = entry.replace(".", "/") + ("" if entry in DFT_DIRS else ".lean")
+            path, folder = registry[entry], ROOT / "vendor" / library
+        elif library in UPSTREAM:  # imported libraries keep upstream's layout; an entry is a module or a directory
+            path = entry.replace(".", "/")
+            folder = next((d for d in FOLDERS[library] if (d / path).with_suffix(".lean").is_file()), None)
+            if folder:
+                path += ".lean"
         else:
             continue
         repo, pin = UPSTREAM[library]
         kind = "blob" if path.endswith(".lean") else "tree"
         anchor = ""
         if decl:  # the file holds several catalogue results; point at this one
-            rows = (ROOT / "vendor" / library / path).read_text().splitlines()
-            line = next(i for i, row in enumerate(rows, 1) if row.startswith(f"theorem {decl} "))
+            line = declaration_line(folder / path, decl)
+            if line is None:
+                raise ValueError(f"{src}: {path} declares no theorem or lemma {decl}")
             anchor = f"#L{line}"
         link = {"name": f"{library}:{entry}", "url": f"{repo}/{kind}/{pin}/{path}{anchor}", "state": "external"}
         if library == "FormalChem":
@@ -129,6 +144,47 @@ def source_links(t, registry, files):
                 link["line"] = line
         links.append(link)
     return links
+
+
+
+def explanations():
+    """Collect bilingual explanations and their independent review records."""
+    out = {}
+    for path in sorted(EXPLAIN.glob("*/*.md")):
+        head, _, body = path.read_text().removeprefix("---\n").partition("\n---\n")
+        meta = dict(line.split(": ", 1) for line in head.splitlines())
+        sections = [body.partition(heading)[2].partition("\n## ")[0].strip() for heading in EXPLAIN_PARTS]
+        out[meta["id"]] = {"en": sections[0], "zh": sections[1], "reviewed": meta["reviewed"].strip('"') or None}
+    return out
+
+
+def proposition_links(theory, registry, files):
+    result = []
+    for prop in theory["propositions"]:
+        if prop.get("retired"):
+            continue
+        if "source" not in prop:
+            base = "Coelestis" if theory["status"] == "proved" else "CoelestisStatements"
+            path = ROOT / base / (theory["module"].replace(".", "/") + ".lean")
+            line = proposition_declaration_line(path, prop["lean"])
+            if line is None:
+                raise ValueError(f"Cannot locate {prop['lean']} in {path}")
+            result.append({**prop, "line": line})
+        else:
+            library, _, entry = prop["source"].partition(":")
+            entry, _, anchor = entry.partition("#")
+            source = proposition_source_file(FOLDERS, registry, library, entry, prop.get("file"))
+            if source is None:
+                raise ValueError(f"Cannot resolve proposition source {prop['source']}")
+            line = proposition_declaration_line(source, prop["lean"], anchor=anchor or None,
+                                                kind=prop.get("kind", "theorem"))
+            if line is None:
+                raise ValueError(f"Cannot locate {prop['lean']} in {source}")
+            roots = [registry.folder] if library == "FormalChem" else FOLDERS[library]
+            path = next(source.relative_to(root).as_posix() for root in roots if source.is_relative_to(root))
+            repo, pin = UPSTREAM[library]
+            result.append({**prop, "url": f"{repo}/blob/{pin}/{path}#L{line}"})
+    return result
 
 
 def main():
@@ -167,20 +223,25 @@ def main():
         assert primary in d["fields"] and set(d["fields"]) <= set(fields)
         d["topics"] = topics.get(n, [])
 
-    registry = formalchem_registry()
+    registry = Registry(formalchem_registry())
+    registry.folder = ROOT / "vendor" / "FormalChem"
     snapshot = formalchem_snapshot()
     theories, bib = [], load_bib()[0]
+    references = {}
     for f in sorted((ROOT / "catalog").glob("*.toml")):
         d = tomllib.loads(f.read_text())
         n = d["direction"]
         directions[n]["namespace"] = d.get("namespace")
         directions[n]["catalog"] = f"catalog/{f.name}"
         for t in d["theory"]:
+            for key in t.get("ref", []):
+                references.setdefault(key, []).append(t["id"])
             theories.append({
                 "id": t["id"], "name": t["name"], "dir": n,
                 "who": t.get("who") or None, "year": t.get("year") or None,
                 "setting": t["setting"], "status": t["status"],
                 "sources": source_links(t, registry, snapshot["files"]),
+                **({"propositions": proposition_links(t, registry, snapshot["files"])} if t.get("propositions") else {}),
                 **{k: t[k] for k in ("contribution", "by") if k in t},
                 "depends": t.get("depends", []), "from": t.get("from"),
                 **{rel: t[rel] for rel in ("generalizes", "approximates", "equivalent") if rel in t},
@@ -192,13 +253,31 @@ def main():
             })
 
     assert len(directions) == 55, len(directions)
-    out = {"phases": PHASES, "directions": [directions[k] for k in sorted(directions)],
+    out = {"directions": [directions[k] for k in sorted(directions)],
            "theories": theories}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    notes = explanations()
+    concepts = write_concepts(Path(args.out).with_name("concepts.json"))
+    by_theory = {}
+    for concept in concepts:
+        parents = {pid.split(".")[0] for pid in concept["propositions"]}
+        for tid in parents.union(concept["theories"]):
+            by_theory.setdefault(tid, []).append(concept["id"])
+    for theory in theories:
+        tid = theory["id"]
+        if tid in notes:
+            theory["explained"] = True
+        if tid in by_theory:
+            theory["conceptIds"] = by_theory[tid]
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    Path(args.out).with_name("collections.json").write_text(json.dumps(
+        collections_data(theories, references, bib), ensure_ascii=False, separators=(",", ":")))
     # Load the archive only in the source reader, never on the star map.
     archive = Path(args.out).with_name("formalchem.gz")
-    archive.write_bytes(gzip.compress(json.dumps(snapshot, ensure_ascii=False).encode(), compresslevel=6, mtime=0))
+    packed = bytearray(gzip.compress(json.dumps(snapshot, ensure_ascii=False).encode(), compresslevel=6, mtime=0))
+    packed[9] = 255  # gzip OS byte: Python 3.11 writes the host OS, 3.12+ writes 255 ("unknown"); fix it so output is byte-stable
+    archive.write_bytes(packed)
+    Path(args.out).with_name("explain.json").write_text(json.dumps(notes, ensure_ascii=False, separators=(",", ":")))
     charted = sum(d["charted"] for d in directions.values())
     print(f"{len(theories)} theories, {charted}/55 charted directions -> {args.out}")
 

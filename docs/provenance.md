@@ -1,8 +1,8 @@
 # Proof provenance and releases · 证明来源与版本归档
 
-A star records a mathematical claim. Its status describes coverage. Its Lean files can have different histories. A local wrapper and the upstream result it calls belong on the same page, with separate credits.
+A star records a theory in a specified setting. It may contain several [individually numbered propositions](proposition-candidates/). Its status describes coverage. Its Lean files can have different histories. A local wrapper and the upstream result it calls belong on the same page, with separate credits.
 
-一颗星对应一条数学命题。形式化状态说明覆盖程度，贡献类型说明本项目做了什么，源码比对说明文件是否改过。这三件事分开记录。历史文献的作者、Lean 代码的作者和星图整理者也分别署名。
+一颗星对应特定设定下的一条理论，可以包含多条[独立编号的命题](proposition-candidates/)。形式化状态说明覆盖程度，贡献类型说明本项目做了什么，源码比对说明文件是否改过。这三件事分开记录。历史文献的作者、Lean 代码的作者和星图整理者也分别署名。
 
 ## Local declarations · 本库声明
 
@@ -17,7 +17,7 @@ A star records a mathematical claim. Its status describes coverage. Its Lean fil
 Record the attribution in `by` and the upstream entry in `from` where applicable. Missing contribution metadata is displayed as unclassified. Imported coverage can be complete for the stated scope, partial, or statement-only. A repository link alone conveys no evidence of a local build.
 
 - [QM-02](../Coelestis/QuantumFoundations/Variational.lean) proves that two definitions of ground energy agree. The variational bound and attainment come from [FormalChem](../vendor/FormalChem/ChemPaperLib/QuantumChemistry/VariationalPrinciple.lean), specifically `rayleigh_ge_groundEnergy` and `groundEnergy_attained`. 本库完成基态能量定义的等价转换，上界和取等证明归于 FormalChem。
-- [EM-02](../Coelestis/Embedding/BathDimension.lean) comes from MAS_QAS project E, task T4. 这条证明来自早期项目，目录保留了原任务与编写记录。
+- EM-02's proof, from MAS_QAS project E task T4, is held back for now (git `fa55326`); the catalogue entry stays. 这条证明暂不入库，目录条目保留，日后经命题审核再收入。
 
 ## File comparison · 文件比对
 

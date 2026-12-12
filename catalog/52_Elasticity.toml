@@ -7,9 +7,9 @@ phase = 4
 title = "Elasticity and defects in crystals"
 namespace = "Coelestis.Elasticity"
 theory = [
-  {id="EA-01", name="Generalized Hooke law: major and minor symmetries leave 21 independent elastic constants", who="", year=0, setting="finite-dim", status="todo", note="atlas-lean Crystallography/Symmetry proves the triclinic 21 and cubic 3 counts (not imported)."},
-  {id="EA-02", name="Neumann principle for elastic tensors: cubic symmetry leaves 3 constants, isotropy 2", who="", year=0, setting="finite-dim", status="todo", depends=["EA-01","SY-01"]},
-  {id="EA-03", name="Cauchy relations (C12 = C44 for cubic) for central pair forces at centrosymmetric sites", who="Cauchy", year=0, setting="assumption-based", status="todo", depends=["EA-02"]},
+  {id="EA-01", name="Generalized Hooke law: major and minor symmetries leave 21 independent elastic constants", who="", year=0, setting="finite-dim", status="todo", depends=["FL-04"], note="atlas-lean Crystallography/Symmetry proves the triclinic 21 and cubic 3 counts (not imported).", ref=["love1977treatise"]},
+  {id="EA-02", name="Neumann principle for elastic tensors: cubic symmetry leaves 3 constants, isotropy 2", who="", year=0, setting="finite-dim", status="todo", depends=["EA-01","SY-01"], ref=["nye1984physical"]},
+  {id="EA-03", name="Cauchy relations (C12 = C44 for cubic) for central pair forces at centrosymmetric sites", who="Cauchy", year=0, setting="assumption-based", status="todo", depends=["EA-02"], ref=["born1996dynamical"]},
   {id="EA-04", name="Voigt and Reuss averages bound the effective moduli of a polycrystal (Hill)", who="Voigt; Reuss; Hill", year=1889, setting="finite-dim", status="todo", depends=["EA-01"], ref=["voigt1889beziehung","reuss1929berechnung","hill1952elastic"]},
   {id="EA-05", name="Volterra dislocation fields: screw stress mu b / (2 pi r) and line energy (mu b^2 / 4 pi) ln(R / r_0)", who="Volterra", year=1907, setting="continuum", status="todo", depends=["EA-02"], ref=["volterra1907equilibre"]},
   {id="EA-06", name="Griffith criterion: crack growth when the released elastic energy exceeds 2 gamma, sigma_f = sqrt(2 E gamma / (pi a))", who="Griffith", year=1921, setting="assumption-based", status="todo", depends=["EA-02"], ref=["griffith1921phenomena"], note="Englib Materials/Fracture has an LEFM crack check (not imported)."},

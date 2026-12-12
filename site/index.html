@@ -2,194 +2,45 @@
 <meta charset="utf-8">
 <title>Atlas Coelestis</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="moon.png">
-<link rel="stylesheet" href="design.css">
-<style>
-/* Layout: a planisphere. Shared directions sit along the boundaries of three sectors;
-   each direction is one constellation. Overlays float on the sky; the detail panel docks right
-   (desktop) or rises as a bottom sheet (phone). Single deliberate night look. */
-html, body { height: 100%; }
-body {
-  background: var(--ink); color: var(--starlight); font-family: var(--body);
-  overflow: hidden; -webkit-font-smoothing: antialiased;
-}
-#sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
-#sky.dragging { cursor: grabbing; }
-
-.overlay { position: fixed; z-index: 2; pointer-events: none; }
-.overlay > * { pointer-events: auto; }
-
-body {margin:0}
-.masthead { top:5%; left:3.4%; width:260px; }
-.masthead img { width:112px; display:block; mix-blend-mode:screen; mask-image:radial-gradient(closest-side,#000 90%,transparent); }
-.masthead h1 { font:normal 36px Georgia,serif; margin:12px 0 6px; color:#f7ebd3; }
-#quote { font:italic 15px/1.6 Georgia,"Songti SC",serif; margin:0; color:var(--gold); }
-#tagline { font-size:12px; color:#bbc6d6; margin:16px 0; }
-#phases { margin-top:4vh; width:230px; border-top:1px solid var(--gold-soft); }
-#phases button { display:flex; align-items:center; background:none; border:none; border-bottom:1px solid var(--rule); padding:13px 0; width:100%; color:var(--starlight); font:16px Georgia,"Songti SC",serif; cursor:pointer; text-align:left; }
-#phases span { color:var(--gold); width:40px; font:italic 15px Georgia; }
-#phases button::after { content:"›"; margin-left:auto; color:var(--gold); }
-#phases button:hover { color:var(--gold); background:#d3b5780a; }
-.controls { top:22px; right:3%; display:flex; gap:8px; z-index:5; }
-#zoom { bottom:24px; right:3%; display:flex; gap:6px; }
-#zoom button { font-size:20px; width:38px; height:38px; text-align:center; padding:0; }
-#tip { position:fixed; z-index:1; pointer-events:none; max-width:min(260px,70vw); background:#091528f5; padding:9px 12px; color:#f9e7c6; border:1px solid var(--gold-soft); border-radius:6px; font:14px/1.5 Georgia,"Songti SC",serif; }
-.search { position: relative; }
-.search input {
-  width: min(240px, 46vw); padding: 8px 12px; border-radius: 999px;
-  border: 1px solid var(--rule); background: rgba(10, 18, 34, 0.75); color: var(--starlight);
-  font: 13px var(--body); outline: none;
-}
-.search input::placeholder { color: var(--faint); }
-.search input:focus-visible { border-color: var(--gold); }
-.results {
-  position: absolute; top: calc(100% + 6px); right: 0; width: min(320px, 80vw); margin: 0; padding: 4px;
-  list-style: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
-  max-height: 50vh; overflow-y: auto; backdrop-filter: blur(6px);
-}
-.results button { all: unset; display: block; width: calc(100% - 16px); padding: 7px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; line-height: 1.35; }
-.results button:hover, .results button:focus-visible { background: rgba(201, 174, 120, 0.14); }
-.results .rid { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-right: 6px; }
-.btn {
-  all: unset; pointer-events:auto; cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--rule);
-  background: rgba(10, 18, 34, 0.75); font-size: 13px; color: var(--starlight); white-space: nowrap;
-}
-.btn:hover { border-color: var(--gold-soft); }
-.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-
-.legend { bottom:5%; left:3.4%; display:grid; grid-template-columns:18px auto 18px auto; gap:8px; align-items:center; font-size:12px; color:#c6cede; max-width:264px; }
-.legend canvas { width: 18px; height: 18px; }
-.legend .hint { grid-column: 1 / -1; color: var(--faint); font-size: 11px; margin-top: 2px; }
-
-.panel {
-  position: fixed; z-index: 3; top: 76px;
-  right: max(16px, env(safe-area-inset-right, 0px));
-  width: min(360px, calc(100vw - 32px)); max-height: calc(100% - 190px); overflow-wrap:anywhere;
-  overflow-y: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; border-top:1px solid var(--gold);
-  padding: 18px 18px 16px; backdrop-filter: blur(8px); box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-}
-.panel .close { position: absolute; top: 10px; right: 10px; padding: 4px 10px; font-size: 12px; }
-.eyebrow { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.06em; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-right: 54px; }
-.panel h2 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.15; margin: 8px 0 4px; text-wrap: balance; }
-.panel .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--starlight); font-family: var(--body); letter-spacing: 0; font-size: 11px; }
-.chip canvas { width: 12px; height: 12px; }
-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0 0 12px; font-size: 13px; }
-dt { color: var(--faint); }
-dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-dd code, .mono { font-family: var(--mono); font-size: 12px; }
-.draft { color: var(--faint); font-size: 11px; }
-.links h3 { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin: 14px 0 6px; }
-.links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.links button { all: unset; pointer-events:auto; cursor: pointer; display: block; width: calc(100% - 12px); padding: 5px 6px; border-radius: 6px; font-size: 13px; line-height: 1.35; }
-.links button[aria-pressed="true"] {color:var(--gold); background:#dfbc8420}
-.links button:hover, .links button:focus-visible { background: rgba(201, 174, 120, 0.12); }
-.links .rid { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-right: 6px; }
-.caveat { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 11px; color: var(--faint); line-height: 1.5; }
-.bars { display: grid; gap: 4px; margin: 4px 0 12px; font-size: 12px; color: var(--muted); }
-.bars div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
-
-.loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--display); font-size: 20px; letter-spacing: 0.1em; }
-
-@media (max-height:720px) {
- .masthead img {width:66px} #phases {margin-top:12px} #phases button {padding:8px 0}
-}
-@media (max-width: 900px), (max-height:560px) {
- .masthead {top:14px; left:16px; width:calc(100% - 32px)}
- .masthead img {float:left; width:54px; margin-right:10px}
- .masthead h1 {font-size:24px; margin:0}
- #quote {font-size:12px} #tagline {display:none}
- .controls {top:80px; left:16px;right:16px}
- .search {flex:1;min-width:0} .search input {box-sizing:border-box;width:100%;height:100%}
- .results {left:0;right:auto}
- #phases {display:flex;position:fixed;bottom:12px;left:3%;width:94%;border:0}
- #phases button {display:block;text-align:center;font-size:12px;border:0;padding:7px 0;background:#091528cb}
- #phases span {display:block;width:auto;margin-bottom:4px}
- #phases button::after,.legend {display:none}
- #zoom {bottom:86px}
-  .panel {
-    top: auto; bottom: 0; right: 0; left: 0; width: auto; max-height: min(46%, calc(100% - 160px));
-    border-radius: 16px 16px 0 0; border-bottom: 0;
-    padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-  }
-}
-@media (max-width: 600px) and (min-height: 730px) {
-  .legend { display:grid; bottom:86px; left:16px; font-size:11px; gap:4px; max-width:calc(100vw - 124px); }
-  .legend .hint { display:none; }
-}
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-/* Full-bleed plate, with a quiet margin for reading. */
-body {
-  background:linear-gradient(90deg,#030c19d9, #03132180 18%, transparent 39%),url("nebula.png") center/cover no-repeat #031123;
-  --gold:#ebcc94; --rule:#e1c08b42; --panel:rgba(5,17,32,.95);
-}
-.masthead,.legend {text-shadow:0 1px 5px #000,0 0 14px #030b17}
-.masthead img {mask-image:radial-gradient(closest-side,#000 68%,transparent);width:128px}
-.masthead h1 {letter-spacing:.015em}
-#phases button {text-shadow:inherit;transition:color .25s,background .25s}
-#phases button:is(:hover,:focus-visible,[aria-current=true]) {background:linear-gradient(90deg,transparent,#ffc6681c,transparent);color:#ffe1a8}
-#phases button::after {content:"✧";font-size:17px}
-.search::before {content:"";position:absolute;left:14px;top:11px;width:10px;height:10px;border:1.4px solid var(--gold);border-radius:50%;pointer-events:none}
-.search::after {content:"";position:absolute;left:24px;top:23px;width:6px;height:1px;background:var(--gold);transform:rotate(45deg);pointer-events:none}
-.search input {padding-left:38px}
-.search input,.btn,.results,.panel,#tip {background-color:#051325e8;border-color:#e6c28561;box-shadow:inset 0 0 16px #72b6e409,0 5px 24px #0003}
-.btn:hover,.results button:hover {color:#ffe6b6;border-color:var(--gold)}
-.panel {padding:24px;line-height:1.55;background:linear-gradient(145deg,#11283ced,#051022f7 45%);border-radius:5px;box-shadow:0 16px 60px #0008,inset 0 0 40px #82b9ff08}
-.panel h2 {font:normal 27px/1.22 Georgia,"Songti SC",serif;color:#ffebbf;margin:14px 0}
-.panel .eyebrow {letter-spacing:.1em}
-.panel .links li+li {border-top:1px solid #e5cc941c}
-.panel .links button {padding-block:9px}
-.panel .sub {line-height:1.6}
-#tip {border-radius:3px;line-height:1.5}
-#zoom button {color:var(--gold)}
-#veil {font-size:17px!important}
-body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
-@media(min-width:901px) and (min-height:721px){
- .masthead {top:6%;width:290px}
- .masthead img {margin-left:-9px}
- .masthead h1 {font-size:40px;margin:8px 0}
- #quote {font-size:16px}
- #phases {margin-top:5vh;width:244px}
- #phases button {padding:16px 0;font-size:18px}
- #phases span {width:46px}
- .legend {bottom:6%}
-}
-@media(max-height:720px){.masthead img{width:68px}}
-@media(max-width:900px),(max-height:560px){
- body {background:linear-gradient(#031020aa,transparent 32%,transparent 70%,#030f20cd),url("nebula.png") 20% center/cover #031123}
- .masthead img {width:54px}
- #phases button::after {content:none}
- .panel {padding:18px 18px calc(20px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
- #zoom {gap:4px}
- #zoom button {width:32px;height:32px}
- .legend {max-width:calc(100vw - 142px)}
-}
-@media(prefers-reduced-motion:no-preference){
- .panel:not([hidden]) {animation:appear var(--reveal-time) var(--ease-out)}
- @keyframes appear {from{opacity:0;transform:translateY(10px)}}
-}
-.reading .masthead #phases,.reading .legend {visibility:hidden}
-.reading .masthead {pointer-events:none}
-.reading .masthead>* {pointer-events:none}
-@media(min-width:901px) and (min-height:561px){
-  .reading .masthead {opacity:0;transition:opacity .25s}
-}
-@media(max-width:900px),(max-height:560px){
-  .reading #zoom {display:none}
-}
-</style>
-<link rel="stylesheet" href="folio.css">
-<link rel="stylesheet" href="branches.css">
-<link rel="stylesheet" href="voyage.css">
-<link rel="stylesheet" href="codex.css">
-<link rel="stylesheet" href="modes.css">
+<link rel="icon" sizes="64x64" type="image/webp" href="data:image/webp;base64,UklGRhwDAABXRUJQVlA4IBADAADQDgCdASpAAEAAPi0ShkKhoQ1+iswMAWJZQC2R6/IeRbBtB5t1eeq9Evn/9RhvNzgThylwBbzwggW1Ga/HGET/+6VnH4vlf4aoZYLU+nddglms73zNVr1eb9RcSED+WqtfQBxN8g0ny968MRm/OT0T7jzZgLT7BfCyMI38m7AAAP7//gWAZOq6Uwn6cycebCV1Vx2xIBXvdx/U/ca6q85S+3f56pjAarVT68jkGhZp8NhUxHQQb31HIWD/oa03/s2/FRMzLd28A2xXt0WmrzaE4e0BG4ARirmg0hcgFZLt3taGmA9D6CVoXCUptr6F9ffygw162pqQlbDgBquG1mWU+G/qIIbMsqyU1SCpRecSFF0RHP1X9T5Y5XBIv/1+Z2rWbjgxkl0d031xqN5/1gZuOIGCwBo7gKK4a3hetn7jiSBgyEAnH+1FNlHXo6fDjwe3zL89/FiXpm6+NsQc5dQDrZw3M64r62sEUfcfQV/YS8/WGtADeLGoiE2IW4Ew+a4MdYnM2F7cIfehBKk/SCoWh7du4F38832keCBVljqkLhUKUMB/GQulONJxNUmfYToZ7pkpaKUx9xBM4E98VRSBmP23NXw1jYCoe2yKHxVzNqAI9jU8Jm5byA09fv8CDqt2xGhGpW8emFXFvUJ6G2a89eTdj9BOnUfjZjQNQH0k4V7aLYrAUdK7qTS54aNIfY9YmGrUQKMXDnumJ3AacDEZLNB4tNmDuwwOvSbdYeHszBeNwNfPpgUMvUFt/2wNZOoxirGdDIBs4Nw1uYypp5fceIPmnclmraqNRqV7P3msKwhMjp+5UAlOZ7rgP3zu4YSDk9VvOIhMeLsMF5yR+OzS9MSISGo1wmrHzuWCD5aeu1mZhnbBtyFdZVUHkq7y2LDm4XBw8lEEnMSqctmjDr+f1EZihTVbvrcmPqYcqCyDABgkSBfM368B2IQBl7LmiX9r5LP9wQ3dN74kL+KULLIW0Qwd+BXym6O2wdDdeP0vqEHdNko9PJ9wZYW/XGlagWouMgTC7++617dkSchvVwAA">
+<link rel="stylesheet" href="css/design.css">
+<link rel="stylesheet" href="css/sky.css">
+<link rel="stylesheet" href="css/skyflow.css">
+<link rel="stylesheet" href="css/cosmos.css">
+<link rel="stylesheet" href="css/ivy.css">
+<link rel="stylesheet" href="css/folio.css">
+<link rel="stylesheet" href="css/reading-notes.css">
+<link rel="stylesheet" href="css/branches.css">
+<link rel="stylesheet" href="css/voyage.css">
+<link rel="stylesheet" href="css/codex.css">
+<link rel="stylesheet" href="css/modes.css">
+<link rel="stylesheet" href="css/celestial.css">
+<link rel="stylesheet" href="css/research.css">
+<link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/experimentum.css">
+<link rel="stylesheet" href="css/metamorphosis.css">
+<link rel="stylesheet" href="css/bibliotheca.css">
+<link rel="stylesheet" href="css/nocturne.css">
+<link rel="stylesheet" href="css/artistry.css">
+<link rel="stylesheet" href="css/editions.css">
+<link rel="stylesheet" href="css/lineage.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/anatomia.css">
+<link rel="stylesheet" href="css/foundations.css">
+<link rel="stylesheet" href="css/annals-scene.css">
+<link rel="stylesheet" href="css/stacks-scene.css">
+<link rel="stylesheet" href="css/desk-scene.css">
+<link rel="stylesheet" href="css/instruments.css">
+<link rel="stylesheet" href="css/lexicon.css">
+<link rel="stylesheet" href="css/scholars.css">
+<link rel="stylesheet" href="css/surfaces.css">
+<link rel="stylesheet" href="css/guide.css">
 
 <canvas id="sky" aria-label="Star map of formalized theories"></canvas>
 <div class="loading" id="loading">Atlas Coelestis</div>
 
 <header class="overlay masthead">
-  <img src="moon.png" alt="">
+  <img src="assets/moon.webp" alt="">
   <h1>Atlas Coelestis</h1>
   <p id="quote"></p>
   <p id="tagline"></p>
@@ -209,29 +60,56 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
 
 <div class="overlay legend" id="legend"></div>
 
-<div class="overlay" id="zoom"><button class="btn" id="drift">Ⅱ</button><button class="btn" id="veil" aria-pressed="false">✧</button><button class="btn" id="minus">−</button><button class="btn" id="plus">+</button></div>
+<div class="overlay" id="zoom"><button class="btn" id="instruments" aria-haspopup="dialog"></button><button class="btn" id="drift">Ⅱ</button><button class="btn" id="veil" aria-pressed="false">✧</button><button class="btn" id="minus">−</button><button class="btn" id="plus">+</button></div>
 <div id="tip" hidden></div>
 <aside class="panel" id="panel" hidden aria-live="polite"></aside>
 
-<script src="provenance.js"></script>
-<script src="folio.js"></script>
-<script src="branches.js"></script>
-<script src="voyage.js"></script>
-<script src="plates.js"></script>
-<script src="almanac.js"></script>
-<script src="modes.js"></script>
-<script src="codex.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/spatial.js"></script>
+<script src="js/selection.js"></script>
+<script src="js/provenance.js"></script>
+<script src="js/folio.js"></script>
+<script src="js/reading-notes.js"></script>
+<script src="js/branches.js"></script>
+<script src="js/voyage.js"></script>
+<script src="js/plates.js"></script>
+<script src="js/skyflow.js"></script>
+<script src="js/cosmos.js"></script>
+<script src="js/almanac.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/codex.js"></script>
+<script src="js/celestial.js"></script>
+<script src="js/concordance.js"></script>
+<script src="js/notation.js"></script>
+<script src="js/research.js"></script>
+<script src="js/library.js"></script>
+<script src="js/experimentum.js"></script>
+<script src="js/metamorphosis.js"></script>
+<script src="js/bibliotheca.js"></script>
+<script src="js/nocturne.js"></script>
+<script src="js/artistry.js"></script>
+<script src="js/editions.js"></script>
+<script src="js/lineage.js"></script>
+<script src="js/study.js"></script>
+<script src="js/anatomia.js"></script>
+<script src="js/foundations.js"></script>
+<script src="js/lexicon.js"></script>
+<script src="js/scholars.js"></script>
+<script src="js/annals-scene.js"></script>
+<script src="js/stacks-scene.js"></script>
+<script src="js/desk-scene.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/instruments.js"></script>
 <script>
 (() => {
   // ---------- strings ----------
   const T = {
     zh: {
       search: "搜索定理、人名、编号…", home: "全图", lang: "EN",
-      status: { proved: "本库证明（含封装）", imported: "上游已形式化", "imported-partial": "外部部分覆盖", "imported-statement": "上游仅有陈述", stated: "已陈述", todo: "待形式化" },
-      legendTitle: ["本库证明（含封装）", "上游已形式化", "部分 / 仅陈述", "待形式化"],
       hint: "拖外圈旋转 · 拖盘内平移 · 滚轮或双指缩放",
-      field: "学科", direction: "方向", who: "提出者", year: "年份", setting: "数学设定", source: "来源", note: "备注",
-      draft: "作者与年份为草稿，尚未与原文核对", dependsOn: "前置理论", requiredBy: "以此为基础",
+      field: "学科", who: "提出者", setting: "数学设定", note: "备注",
+      draft: "作者与年份为草稿，尚未与原文核对",
       caveat: "星座连线只是星图的图形；目录中的依赖关系由人工整理，尚未从 Lean 证明中提取。",
       uncharted: "尚未观测：这个方向还没有星表。", stars: "颗星", close: "关闭", scope: "范围",
       setting_v: { "finite-dim": "有限维", discrete: "离散", continuum: "连续", "assumption-based": "基于假设" },
@@ -239,11 +117,9 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     },
     en: {
       search: "Search theorems, people, ids…", home: "Whole sky", lang: "中文",
-      status: { proved: "Local incl. wrappers", imported: "External", "imported-partial": "Partly imported", "imported-statement": "Statement only", stated: "Stated", todo: "To formalize" },
-      legendTitle: ["Local incl. wrappers", "External", "Partial / statement", "To formalize"],
       hint: "Drag rim to rotate · drag inside to pan · scroll or pinch to zoom",
-      field: "Field", direction: "Direction", who: "Who", year: "Year", setting: "Setting", source: "Source", note: "Note",
-      draft: "Names and years are drafts, not yet checked against the papers", dependsOn: "Prerequisites", requiredBy: "Builds on this",
+      field: "Field", who: "Who", setting: "Setting", note: "Note",
+      draft: "Names and years are drafts, not yet checked against the papers",
       caveat: "Constellation lines are only the figure of the chart. Catalogue dependencies are curated by hand, not extracted from Lean proofs.",
       uncharted: "Uncharted: this direction has no star list yet.", stars: "stars", close: "Close", scope: "Scope",
       setting_v: { "finite-dim": "finite-dimensional", discrete: "discrete", continuum: "continuum", "assumption-based": "assumption-based" },
@@ -252,35 +128,33 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
   };
   let lang = "zh";
   try { lang = localStorage.getItem("atlas-lang") || "zh"; } catch (e) {}
+  const query=new URLSearchParams(location.search);
+  if(['en','zh'].includes(query.get('lang')))lang=query.get('lang');
   const t = () => T[lang];
-  // Clockwise from screen right. See docs/visual-identity.md for the scale conventions.
-  const fields = [
-    { numeral:"I", key:"Chemistry", en:"Chemistry", zh:"化学", start:85, end:250 },
-    { numeral:"II", key:"Physics", en:"Physics", zh:"物理", start:250, end:380 },
-    { numeral:"III", key:"Materials", en:"Materials science", zh:"材料科学", start:20, end:85 },
-  ];
+  const {fields,plateRadius,escape:esc}=Atlas;
+  const tr=Atlas.translator(()=>lang);
+  const statusLabel=key=>Atlas.statusLabel(key,tr);
   const fieldNames = d => fields.filter(f=>d.fields.includes(f.key)).map(f=>f[lang]).join(" × ");
   const radians = deg => deg*Math.PI/180;
-  const MAG = { proved: 0, imported: 1, "imported-partial": 2, "imported-statement": 2, stated: 2, todo: 3 };
+  const magnitude = key => Atlas.statuses[key]?.[2] ?? 3;
   const palette=getComputedStyle(document.documentElement);
   const tone=name=>palette.getPropertyValue("--"+name).trim();
-  const COL = {starlight:tone("starlight"),gold:tone("brass"),muted:tone("muted"),ink:tone("ink")};
+  const COL = {starlight:tone("starlight"),gold:tone("brass"),muted:tone("muted")};
 
   function drawGlyph(ctx, x, y, mag, s, alpha) {
     // s: scale factor in screen px; shapes differ so status never depends on colour alone
     ctx.globalAlpha = alpha;
     if (mag === 0) {
-      const r = 3.4 * s;
-      ctx.fillStyle = glowFill(ctx, x, y, r * 4, "rgba(240,226,190,0.55)");
-      ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 7); ctx.fill();
-      ctx.strokeStyle = "#F4E7C8"; ctx.lineWidth = Math.max(1, 0.9 * s);
-      ctx.beginPath(); ctx.moveTo(x - r * 3.2, y); ctx.lineTo(x + r * 3.2, y); ctx.moveTo(x, y - r * 3.2); ctx.lineTo(x, y + r * 3.2); ctx.stroke();
-      ctx.fillStyle = "#FFF8E6"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      const r = 2.65*s;
+      ctx.fillStyle = glowFill(ctx,x,y,r*6,"rgba(221,185,126,.51)");
+      ctx.fillRect(x-r*6,y-r*6,r*12,r*12);
+      drawOpticalRays(ctx,x,y,r*5.6,r*.85,"#fff0cf");
+      ctx.fillStyle="#fff9e8"; ctx.beginPath();ctx.arc(x,y,r,0,fullTurn);ctx.fill();
     } else if (mag === 1) {
-      const r = 2.6 * s;
-      ctx.fillStyle = glowFill(ctx, x, y, r * 4, "rgba(153,210,255,0.75)");
-      ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 7); ctx.fill();
-      ctx.fillStyle = COL.starlight; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      const r=2.25*s;
+      ctx.fillStyle=glowFill(ctx,x,y,r*5,"rgba(153,210,255,.65)");
+      ctx.fillRect(x-r*5,y-r*5,r*10,r*10);
+      ctx.fillStyle=COL.starlight;ctx.beginPath();ctx.arc(x,y,r,0,fullTurn);ctx.fill();
     } else if (mag === 2) {
       const r = 2.5 * s;
       ctx.strokeStyle = COL.starlight; ctx.lineWidth = Math.max(1, 0.9 * s);
@@ -289,7 +163,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     } else {
       const r = 1.8 * s;
       ctx.globalAlpha = alpha * 0.9;
-      ctx.fillStyle = COL.muted; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.fillStyle = COL.muted; ctx.fillRect(x-r,y-r,2*r,2*r);
     }
     ctx.globalAlpha = 1;
   }
@@ -300,97 +174,20 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
   function glyphCanvas(mag, px) {
     const c = document.createElement("canvas"); const d = window.devicePixelRatio || 1;
     c.width = c.height = px * d; const x = c.getContext("2d"); x.scale(d, d);
-    drawGlyph(x, px / 2, px / 2, mag, px / 18 * 1.6, 1); return c;
+    drawGlyph(x, px / 2, px / 2, mag, px / 22, 1); return c;
   }
 
-  // ---------- seeded randomness ----------
-  function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
-
-  // ---------- layout ----------
-  let data, stars = [], byId = new Map(), dirs = [], dust = [];
+  // ---------- seeded randomness and layout ----------
+  const {hash, rng, mst} = AtlasLayout;
+  let data, stars = [], byId, graph, dirs = [], dust = [];
 
   function layout() {
-    dirs = data.directions;
-    const placedDirs = [];
-    function place(d,x,y) {
-      d.cx=x; d.cy=y; d.stars=[]; placedDirs.push(d);
-    }
-    // The central group follows the dust lane. Stable IDs preserve its landmarks.
-    const corePositions={
-      5:[-285,-205],13:[90,-355],15:[-240,160],18:[38,380],
-      23:[-475,300],49:[365,-275],51:[415,56],53:[322,360]
-    };
-    for(const d of dirs.filter(d=>d.fields.length===3)) place(d,...corePositions[d.n]);
-    // Sample the borders first. The sector angles anchor a broad overlap zone.
-    for(const membership of [2,1]){
-      for(const d of dirs.filter(d=>d.fields.length===membership)){
-        const rand=rng(hash("sky"+d.n));
-        const f=fields.find((f,i)=>d.fields.includes(f.key) &&
-          (membership===1 || d.fields.includes(fields[(i+1)%fields.length].key)));
-        let best=-1,x,y;
-        for(let i=0;i<320;i++){
-          const r=Math.sqrt(.12+.88*rand())*1370;
-          const bend=12*Math.sin((r-450)/300);
-          const a=radians(membership===2 ? f.end+bend+rand()*25-12.5 :
-            f.start+bend+9+rand()*(f.end-f.start-18));
-          const u=r*Math.cos(a),v=r*Math.sin(a);
-          const gap=Math.min(...placedDirs.map(o=>Math.hypot(o.cx-u,o.cy-v)));
-          if(gap>best){best=gap;x=u;y=v;}
-          if(gap>330)break;
-        }
-        place(d,x,y);
-      }
-    }
-    const dirByN = new Map(dirs.map(d => [d.n, d]));
-    for (const th of data.theories) { const d = dirByN.get(th.dir); d.stars.push(th); }
-    for (const d of dirs) {
-      const n = d.stars.length;
-      d.rc = n ? 18 * Math.sqrt(n) + 18 : 70;
-      const R = rng(hash("dir" + d.n)); const placed = [];
-      // Vary shape and orientation instead of fitting every figure to a disk.
-      const tilt=R()*Math.PI, stretch=1.12+R()*.44;
-      for (const th of d.stars) {
-        let best = null, bestD = -1;
-        for (let k = 0; k < 40; k++) {
-          const ang = R() * Math.PI * 2, rad = Math.sqrt(R()) * d.rc;
-          const u=Math.cos(ang)*rad*stretch, v=Math.sin(ang)*rad*.86;
-          const x=d.cx+u*Math.cos(tilt)-v*Math.sin(tilt);
-          const y=d.cy+u*Math.sin(tilt)+v*Math.cos(tilt);
-          const md = placed.reduce((m, p) => Math.min(m, Math.hypot(p.x - x, p.y - y)), 1e9);
-          if (md > bestD) { bestD = md; best = { x, y }; }
-          if (md > 26) break;
-        }
-        th.x = best.x; th.y = best.y; th.mag = MAG[th.status] ?? 3; th.phase = d.phase;
-        th.tw = R() * Math.PI * 2; placed.push(th); stars.push(th); byId.set(th.id, th);
-      }
-      d.figure = mst(d.stars);
-      if (!n) { // faint nebula dust for uncharted directions
-        d.haze = Array.from({ length: 26 }, () => { const a = R() * 7, r = Math.sqrt(R()) * d.rc; return { x: d.cx + Math.cos(a) * r, y: d.cy + Math.sin(a) * r, a: 0.15 + R() * 0.25 }; });
-      }
-    }
-    for (const th of stars) th.requiredBy = [];
-    for (const th of stars) for (const dep of th.depends) byId.get(dep)?.requiredBy.push(th.id);
-    const R = rng(7);
-    dust = Array.from({ length: 2600 }, () => { const a = R() * 7, r = Math.pow(R(), 0.7) * 1900; return { x: Math.cos(a) * r, y: Math.sin(a) * r, s: R() < 0.92 ? 0.5 + R() * 0.6 : 1.1 + R() * 0.7, a: 0.12 + R() * 0.4, tw: R() * 7 }; });
-  }
-  function mst(pts) { // Prim on positions: the constellation's stick figure
-    if (pts.length < 2) return [];
-    const inT = new Set([0]), edges = [];
-    while (inT.size < pts.length) {
-      let best = null;
-      for (const i of inT) for (let j = 0; j < pts.length; j++) if (!inT.has(j)) {
-        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-        if (!best || d < best[2]) best = [i, j, d];
-      }
-      inT.add(best[1]); edges.push([pts[best[0]], pts[best[1]]]);
-    }
-    return edges;
+    ({dirs,stars,graph,byId,dust} = AtlasLayout.compute(data));
   }
 
   // ---------- view ----------
   const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
-  const plateRadius = 1580, fullTurn = 2 * Math.PI;
+  const fullTurn = 2 * Math.PI;
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   const view = { x: 0, y: 0, k: 1 };
   let W = 0, H = 0, DPR = 1, target = null;
@@ -430,10 +227,13 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     }
     kick();
   }
+  // Landscape ripples dock beside the sky even on a short viewport.
+  const bottomSheet = () => compact() && panel.offsetTop > 40;
   function frameStar(th, animate) {
-    const freeWidth = compact() ? W : Math.max(120, panel.offsetLeft);
-    const bottom = compact() ? H - panel.offsetHeight : H;
-    const top = compact() ? Math.min(120, bottom * .32) : 0;
+    const sheet = bottomSheet();
+    const freeWidth = sheet ? W : Math.max(120, panel.offsetLeft);
+    const bottom = sheet ? H - panel.offsetHeight : H;
+    const top = sheet ? Math.min(120, bottom * .32) : 0;
     const preferred = Math.max(1.55, Math.min(2.35, freeWidth / 300, (bottom - top) / 185));
     const k = Math.max(preferred, Math.min(view.k, preferred * 1.35));
     const x = freeWidth * (compact() ? .5 : .53);
@@ -451,7 +251,10 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     cos = Math.cos(angle); sin = Math.sin(angle);
   }
   const rotX = (x, y) => cos * x - sin * y, rotY = (x, y) => sin * x + cos * y;
-  const px = p => sx(rotX(p.x, p.y)), py = p => sy(rotY(p.x, p.y));
+  // Use the same dispersed positions for rendering, picking and branch links.
+  let fog=0, lensStar=null;
+  const px = p => sx(rotX(p.x + (p.driftX||0)*fog,p.y + (p.driftY||0)*fog));
+  const py = p => sy(rotY(p.x + (p.driftX||0)*fog,p.y + (p.driftY||0)*fog));
   const bearing = (x, y) => Math.atan2(y - sy(0), x - sx(0));
   function onRim(x, y) {
     const gap = Math.hypot(x - sx(0), y - sy(0)) - plateRadius * view.k;
@@ -480,7 +283,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
   let previewField = null;
   const galaxy = new Image();
   galaxy.onload = kick;
-  galaxy.src = "galactic-dust.png";
+  galaxy.src = "assets/galactic-dust.webp";
 
   function draw(now) {
     frameId = 0;
@@ -530,11 +333,19 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
       const pan = Math.abs(zoom) < .001 ? e : Math.expm1(-e * zoom) / Math.expm1(-zoom);
       view.x = target.from.x + (target.x - target.from.x) * pan;
       view.y = target.from.y + (target.y - target.from.y) * pan;
+      Celestial.arc(target,p);
+      if(target.sweep){
+        const bow=Math.sin(e*Math.PI)/view.k;
+        view.x+=target.sweep.x*bow;view.y+=target.sweep.y*bow;
+      }
       if (p === 1) target = null;
     }
 
+    Artistry.roving(now);
+    Cosmos.tick(now);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    fog=SkyFlow.mist(view.k);
     const tsec = reduce ? 0 : motionTime;
     const cx = sx(0), cy = sy(0), rim = plateRadius * view.k;
     const litField = previewField || activeField;
@@ -567,6 +378,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
       const x = sx(rotX(d.cx, d.cy)), y = sy(rotY(d.cx, d.cy));
       const r = Math.min(250, Math.max(24, d.rc * view.k * 1.95));
       if (x < -r || x > W + r || y < -r || y > H + r) continue;
+      if(fog)SkyFlow.cloud(ctx,d,x,y,r,angle,fog*(litField&&!d.fields.includes(litField.key) ? .3 : 1),rng);
       const glow = d.charted ? "rgba(109,143,198,.17)" : "rgba(112,123,173,.15)";
       ctx.fillStyle = glowFill(ctx, x, y, r, glow);
       ctx.fillRect(x - r, y - r, r * 2, r * 2);
@@ -590,14 +402,16 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     }
 
     ctx.save();
-    window.atlasPlates?.draw(ctx, dirs, view.k, sx, sy, rotX, rotY, hoverDir, selectedDir, selected);
+    const plate=hoverDir||selectedDir||(selected&&dirOf(selected.dir));
+    SkyFlow.etch(plate,animated?elapsed:1,(dir,alpha)=>
+      atlasPlates.draw(ctx, dirs, view.k, sx, sy, rotX, rotY, dir, selectedDir, selected, alpha));
     ctx.restore();
     for (const d of dirs) {
       const emphasis = illumination.get(d.n);
       if (!d.figure.length) continue;
       ctx.strokeStyle = emphasis > .45 ? "#e8c998" : "#c9ae78";
       ctx.lineWidth = .75 + emphasis * .55;
-      ctx.globalAlpha = selected ? .18 + emphasis * .39 : .55 + emphasis * .42;
+      ctx.globalAlpha = selected ? .18 + emphasis * .39 : (.55 + emphasis * .42)*(1-fog*.77);
       ctx.beginPath();
       for (const [a, b] of d.figure) { ctx.moveTo(px(a), py(a)); ctx.lineTo(px(b), py(b)); }
       ctx.stroke();
@@ -605,9 +419,10 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     ctx.globalAlpha = 1;
 
     let branchesDrawn = false;
-    if (selected) {
+    const rippling = Celestial.active();
+    if (selected && !rippling) {
       ctx.save();
-      branchesDrawn = window.atlasBranches?.draw(ctx, selected, px, py, tsec, view.k);
+      branchesDrawn = atlasBranches.draw(ctx, selected, px, py, tsec, view.k);
       if (!branchesDrawn) {
         // Catalogue links remain available if the detailed graph is still loading.
         ctx.setLineDash([4, 6]); ctx.lineDashOffset = -tsec * 8; ctx.lineWidth = 1.5;
@@ -623,17 +438,29 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
       ctx.restore();
     }
 
+    Celestial.draw(ctx,tsec,target,animated);
     const s = Math.max(compact() ? .78 : 1, Math.min(2.2, Math.sqrt(view.k) * 1.15));
     for (const th of stars) {
       const X = px(th), Y = py(th);
       if (X < -37 || Y < -37 || X > W + 37 || Y > H + 37) continue;
       const tw = reduce ? .97 : .93 + .07 * Math.sin(tsec * (1.05 + th.tw * .09) + th.tw);
-      const related = selected && !branchesDrawn && (selected.depends.includes(th.id) || selected.requiredBy.includes(th.id));
-      const lit = related || th === selected || th === hover || window.atlasBranches?.has(th.id);
+      const related = selected && !rippling && !branchesDrawn && (selected.depends.includes(th.id) || selected.requiredBy.includes(th.id));
+      const lit = related || th === selected || th === hover || (rippling ? Celestial.has(th.id) : atlasBranches.has(th.id));
       const dim = selected ? selected.dir !== th.dir : litField && !dirOf(th.dir).fields.includes(litField.key);
       const emphasis = illumination.get(th.dir);
-      const modeAlpha = window.skyModes?.alpha(th) ?? 1;
-      paintStar(th, X, Y, s * (lit ? 1.23 : 1 + emphasis * .09), (lit ? 1 : dim ? tw * .29 : tw) * modeAlpha);
+      const modeAlpha = skyModes.alpha(th);
+      const weight=skyModes.weight(th);
+      const scale=s*(lit?1.23:1+emphasis*.09)*(1+weight*.7);
+      if(lit||weight>.3){
+        const pulse=1+.11*Math.sin(tsec*1.16+th.tw);
+        const halo=(th===selected?28:17)*scale*pulse;
+        ctx.globalAlpha=modeAlpha;
+        ctx.fillStyle=glowFill(ctx,X,Y,halo,th===selected?"#f6c68073":"#91c9fc4c");
+        ctx.fillRect(X-halo,Y-halo,halo*2,halo*2);
+        if(th===selected)drawOpticalRays(ctx,X,Y,halo*1.25,scale*1.65,"#ffecc7d6");
+      }
+      const diffuse=lit||weight?0:fog*(1-emphasis);
+      drawGlyph(ctx,X,Y,th.mag,scale*(1-.33*diffuse),(lit?1:dim?tw*.29:tw)*modeAlpha*(1-.35*diffuse));
       if (related) ring(th, 9, "#e8cf99");
       if (view.k >= 1.5 && (!dim || lit) && th !== selected) {
         ctx.globalAlpha = modeAlpha;
@@ -649,7 +476,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     }
     if (hover && hover !== selected) ring(hover, 9, "rgba(231,234,240,.7)");
     ctx.save();
-    window.skyModes?.draw(ctx, px, py, tsec, view.k);
+    skyModes.draw(ctx, px, py, tsec, view.k);
     ctx.restore();
 
     // Keep labels upright and clear of nearby stars.
@@ -678,6 +505,10 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
       ctx.strokeText(name, X, Y); ctx.fillText(name, X, Y);
     }
     ctx.globalAlpha = 1;
+    if(view.k<=3.6||selected)lensStar=null;
+    const focus=rippling?null:selected||lensStar;
+    SkyFlow.update(focus,focus&&px(focus),focus&&py(focus),view.k,target);
+    Cosmos.update(focus,view.k,target);
     if (animated || target) kick();
   }
 
@@ -880,42 +711,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     return size + 8;
   }
 
-  const spectrum = [
-    ["#deedff", "rgba(117,167,232,.48)"],
-    ["#d8f4ff", "rgba(98,181,215,.48)"],
-    ["#ede8fa", "rgba(162,148,221,.43)"],
-    ["#eee4d1", "rgba(223,182,129,.43)"],
-    ["#f0d7cc", "rgba(216,145,126,.43)"],
-  ];
-  function paintStar(th, x, y, s, alpha) {
-    if (alpha <= .01) return;
-    if (th.mag >= 2) {
-      drawGlyph(ctx, x, y, th.mag, s, alpha);
-      return;
-    }
-    const [core, glow] = th.mag === 0
-      ? ["#eee4d1", "rgba(221,185,126,.51)"]
-      : spectrum[Math.floor(th.tw * 11) % spectrum.length];
-    const r = s * (th.mag === 0 ? 2.63 : 1.76 + th.tw * .10);
-    const halo = r * (th.mag === 0 ? 6.2 : 4.8);
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = glowFill(ctx, x, y, halo, glow);
-    ctx.fillRect(x - halo, y - halo, halo * 2, halo * 2);
-    if (th.mag === 0) {
-      drawOpticalRays(x, y, r * 5.6, r * .65, core);
-    } else if (th.tw < .92 && view.k > .19) {
-      ctx.globalAlpha *= .72;
-      drawOpticalRays(x, y, r * 3.7, r * .39, core);
-      ctx.globalAlpha = alpha;
-    }
-    ctx.fillStyle = core;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, fullTurn); ctx.fill();
-    ctx.fillStyle = "#fffcf2";
-    ctx.beginPath(); ctx.arc(x - r * .12, y - r * .12, r * .42, 0, fullTurn); ctx.fill();
-    ctx.globalAlpha = 1;
-  }
-
-  function drawOpticalRays(x, y, length, width, color) {
+  function drawOpticalRays(ctx, x, y, length, width, color) {
     ctx.save(); ctx.translate(x, y);
     ctx.fillStyle = glowFill(ctx, 0, 0, length, color);
     for (const [rotation, span] of [[0, 1], [Math.PI / 2, .79], [Math.PI / 4, .46], [Math.PI / 2, .46]]) {
@@ -931,11 +727,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
   }
 
   function drawSelectedStar(th, x, y, tsec) {
-    ctx.fillStyle = glowFill(ctx, x, y, 42, "rgba(201,174,120,.54)");
-    ctx.fillRect(x - 42, y - 42, 84, 84);
-    drawOpticalRays(x, y, 26, 2.55, "#eee4d1");
-    ctx.fillStyle = "#fff9e8";
-    ctx.beginPath(); ctx.arc(x, y, 3.5, 0, fullTurn); ctx.fill();
+    // Leave the status glyph visible inside the selection rings.
     ring(th, 10, "#e4c78c");
     ring(th, 16 + 1.4 * Math.sin(tsec * 1.6), "#c9ae787a");
     ctx.font = "bold 12px Menlo,monospace"; ctx.textAlign = "center"; ctx.textBaseline = "top";
@@ -1013,6 +805,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     if (pinch && pointers.size === 2) {
       const [a, b] = pointers.values();
       const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      lockLens(mx,my);
       view.k = boundedZoom(pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d);
       view.x = pinch.x - (mx - W / 2) / view.k; view.y = pinch.y - (my - H / 2) / view.k;
       kick();
@@ -1043,7 +836,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
       kick();
       return;
     }
-    if (e.pointerType === "touch") return;
+    if (e.pointerType === "touch"||SkyFlow.active()) return;
     parallax.aimX = (e.clientX / W - .5) * 14;
     parallax.aimY = (e.clientY / H - .5) * 12;
     rimHover = onRim(e.clientX, e.clientY);
@@ -1090,14 +883,21 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     kick();
   }, { passive: false });
   const boundedZoom = k => Math.max(.075, Math.min(8, k));
+  // A pinch or wheel gesture can enter a star without opening its manuscript.
+  function lockLens(X,Y){
+    if(selected||view.k<1.1||SkyFlow.active()||Cosmos.active())return;
+    const candidate=pick(X,Y,30);
+    lensStar=candidate;
+  }
   function zoomAt(X, Y, f) {
+    lockLens(X,Y);
     angularVelocity = 0;
     rimSettle = null;
     const k = boundedZoom(view.k * f), x0 = wx(X), y0 = wy(Y);
     view.k = k; view.x = x0 - (X - W / 2) / k; view.y = y0 - (Y - H / 2) / k;
   }
-  function pick(X, Y) {
-    let best = null, bd = 14;
+  function pick(X, Y, bd=14) {
+    let best = null;
     for (const th of stars) {
       const d = Math.hypot(px(th) - X, py(th) - Y);
       if (d < bd) { bd = d; best = th; }
@@ -1121,9 +921,11 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     }
     return closest;
   }
+  let scene;
   function click(X, Y) {
+    if(SkyFlow.active()||Cosmos.active())return;
     const th = pick(X, Y);
-    if (th) { selectStar(th, true); return; }
+    if (th) { scene.dispatch("open",th.id); return; }
     const d = pickDir(X, Y);
     if (d) { selectDir(d, true); return; }
     clearSel();
@@ -1134,12 +936,12 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
 
   // ---------- panel ----------
   const panel = document.getElementById("panel");
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
   const dirOf = n => dirs.find(d => d.n === n);
   const dname = d => lang === "zh" ? d.zh : d.en;
-  function chip(status) { return `<span class="chip"><canvas data-mag="${MAG[status]}"></canvas>${esc(t().status[status])}</span>`; }
+  function chip(status) { return `<span class="chip"><canvas data-mag="${magnitude(status)}"></canvas>${esc(statusLabel(status))}</span>`; }
   function hydrateChips(root) {
-    root.querySelectorAll("canvas[data-mag]").forEach(c => { const g = glyphCanvas(+c.dataset.mag, 18); c.replaceWith(Object.assign(g, { style: c.getAttribute("style") || "", className: "" })); g.style.width = g.style.height = c.closest(".legend") ? "18px" : "12px"; });
+    root.querySelectorAll("canvas[data-mag]").forEach(c => { const g = glyphCanvas(+c.dataset.mag, 18); g.setAttribute("aria-hidden","true"); c.replaceWith(g); });
   }
   function linkList(ids) {
     return `<ul>${ids.map(id => { const o = byId.get(id); return `<li><button type="button" data-id="${esc(id)}"><span class="rid">${esc(id)}</span>${esc(o ? o.name : id)}</button></li>`; }).join("")}</ul>`;
@@ -1171,14 +973,17 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     if(!group.length)return;
     panel.classList.remove("expanded");
     if(group.length===1)return frameStar(group[0],true);
-    const width=compact()?W:panel.offsetLeft, top=compact()?120:45;
-    const height=(compact()?H-panel.offsetHeight:H)-top;
+    const sheet=bottomSheet();
+    const width=sheet?W:panel.offsetLeft, top=sheet?120:compact()?0:45;
+    const height=(sheet?H-panel.offsetHeight:H)-top;
     const xs=group.map(s=>rotX(s.x,s.y)), ys=group.map(s=>rotY(s.x,s.y));
     const l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys);
-    const k=Math.max(.075,Math.min(2,(width-64)/(r-l||1),(height-60)/(b-u||1)));
+    const k=Math.max(.015,Math.min(2,(width-64)/(r-l||1),(height-60)/(b-u||1)));
     go({x:(l+r)/2+(W-width)/2/k,y:(u+b)/2+(H-height-2*top)/2/k,k},true);
   }
   function leaveReading(){
+    Library.endTour();
+    Bibliotheca.endRoute();
     atlasBook.close();
     atlasBranches.clear();
     panel.classList.remove("expanded","covered");
@@ -1195,12 +1000,15 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     hover=null;
     const zh=lang==="zh";
     releaseField();
+    Celestial.depart(selected,th,fly);
     selected = th; selectedDir = null;
     const d = dirOf(th.dir), L = t();
     const pos=d.stars.indexOf(th);
     voyage.visit(th);
+    Library.visit(th);
+    Bibliotheca.visit(th);
     panel.classList.remove("covered");
-    const src = leanSources(th,zh,esc);
+    const src = leanSources(th,zh);
     panel.innerHTML = `
       <article class="folio">
         <header>
@@ -1213,14 +1021,15 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
         </header>
         ${th.depends.length?`<button class="marginal" data-id="${esc(th.depends[0])}" title="${zh?"参见前置理论":"See prerequisite"} · ${esc(byId.get(th.depends[0])?.name)}"><i>cf.</i><br>${esc(th.depends[0])}</button>`:""}
         <div class="leaf" tabindex="0">
-          <div class="eyebrow"><span>${esc(th.id)}</span><span>Fol. ${pos+1}</span></div>
+          <div class="eyebrow"><span>${esc(th.id)}</span><span>Fol. ${Artistry.roman(pos+1)}</span></div>
           <h2 class="${th.name.length>42?"long":""}">${esc(th.name).replace(/([a-zA-Z])-(?=[a-zA-Z])/g,"$1&#8288;-&#8288;")}</h2>
           <p class="fields">${fieldNames(d)}</p>
           <div class="ornament" aria-hidden="true">☙ ✧ ❧</div>
-          ${annotation(th.id,zh,esc)}
-          ${src?`<div class="source-list"><div class="coverage">${esc(L.status[th.status])}</div>${src}</div>`:""}
+          ${annotation(th.id,zh)||Notation.plate(th,tr)}
+          <nav class="folio-tools"></nav>
+          ${src?`<div class="source-list"><div class="coverage">${esc(statusLabel(th.status))}</div>${src}</div>`:""}
           <dl>
-            ${!src?`<dt>${zh?"形式化":"Formalization"}</dt><dd>${esc(L.status[th.status])}</dd>`:""}
+            ${!src?`<dt>${zh?"形式化":"Formalization"}</dt><dd>${esc(statusLabel(th.status))}</dd>`:""}
             ${th.who ? `<dt>${L.who}</dt><dd>${esc(th.who)}${th.year ? ", " + th.year : ""}${th.ref ? "" : " *"}</dd>` : ""}
             <dt>${L.setting}</dt><dd>${esc(L.setting_v[th.setting] || th.setting)}</dd>
             ${th.note ? `<dt>${L.note}</dt><dd>${esc(th.note)}</dd>` : ""}
@@ -1238,6 +1047,58 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
       </article>
       <button class="binding" hidden><strong>Atlas Coelestis</strong><small>${esc(th.id)}　·　${zh?"翻开手稿":"Open folio"}</small></button>`;
     openPanel();
+    const nav=panel.querySelector(".folio-tools");
+    const planets=document.createElement("button");
+    planets.textContent=tr("行星系","Planetary system");
+    planets.dataset.planets=th.id;
+    planets.onclick=()=>Cosmos.orbit(th);
+    nav.append(planets);
+    Instruments.mount(nav,th);
+    if(th.explained || th.conceptIds?.length){
+      const notes=document.createElement("div");
+      nav.before(notes);
+      ReadingNotes.mount(notes,th,tr,key=>scene.dispatch("open",key));
+    }
+    if (th.propositions?.length) {
+      const section=document.createElement("section");
+      section.className="proposition-list";
+      const heading=document.createElement("h3");
+      heading.textContent=tr("命题与 Lean 声明","Propositions and Lean declarations");
+      section.append(heading);
+      const list=document.createElement("ul");
+      for(const prop of th.propositions) {
+        const item=document.createElement("li"), link=document.createElement("a");
+        link.dataset.proposition=prop.id;
+        link.href=prop.url || ("source.html?id="+encodeURIComponent(th.id)+"&lang="+(zh?"zh":"en")+(prop.line?"#L"+prop.line:""));
+        link.target="_blank";link.rel="noopener";
+        link.textContent=prop.id+" · "+(zh && th.id==="QM-02" ? (prop.id==="QM-02.1" ? "变分下界" : "下界可达性") : prop.name)+" ↗";
+        item.append(link);
+        const review=document.createElement("small");
+        const kind=prop.kind==="statement" ? tr("仅陈述 · 未提供证明","Statement only · no proof")
+          : tr("已编目","Indexed");
+        review.textContent=" · "+kind+(prop.reviewed
+          ? tr(" · 命题审核："," · Statement review: ")+prop.reviewed
+          : tr(" · 命题待审核"," · Statement review pending"));
+        item.append(review);
+        if(Atlas.hasProof(th,prop)){
+          const refs=document.createElement("button");
+          refs.dataset.proofRoot=prop.id;
+          refs.textContent=tr("查引用","Trace references");
+          refs.setAttribute("aria-label",prop.id+" · "+refs.textContent);
+          refs.setAttribute("aria-haspopup","dialog");
+          refs.onclick=()=>Metamorphosis.open("interior",th,prop.id);
+          item.append(refs);
+        }
+        if(prop.depends?.length){
+          const dependencies=document.createElement("small");
+          dependencies.textContent=tr(" · 前置命题："," · Prerequisites: ")+prop.depends.join(", ");
+          item.append(dependencies);
+        }
+        list.append(item);
+      }
+      section.append(list);nav.after(section);
+    }
+    mountExcerpt(panel.querySelector(".leaf"),th,tr);
     atlasBranches.mount(panel.querySelector(".links"),th);
     const cover=panel.querySelector(".binding"), page=panel.querySelector(".folio");
     const book=panel.querySelector("#coverPage"),favorite=panel.querySelector("#favorite");
@@ -1262,7 +1123,7 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     if(trail.length) panel.querySelector("#backStar").onclick=()=>selectStar(trail.pop(),true,false);
     const step=delta=>selectStar(d.stars[(pos+delta+d.stars.length)%d.stars.length],true);
     atlasBook.mount({panel,th,d,pos,lang,select:s=>selectStar(s,true),prev:()=>step(-1),next:()=>step(1)});
-    if(fly)frameStar(th,true);
+    if(fly){frameStar(th,true);Celestial.fly(target);}
     kick();
   }
   function selectDir(d, fly, item=null) {
@@ -1271,19 +1132,21 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     topic=item;
     releaseField(); selectedDir = d; selected = null; const L = t();
     const counts = {}; for (const th of d.stars) counts[th.status] = (counts[th.status] || 0) + 1;
-    const order = ["proved", "imported", "imported-partial", "imported-statement", "stated", "todo"];
+    const order = Object.keys(Atlas.statuses);
     panel.innerHTML = `
       <button class="btn close" type="button" id="closeP">${L.close}</button>
       <div class="eyebrow"><span>${String(d.n).padStart(2, "0")}</span><span>${fieldNames(d)}</span></div>
       <h2>${esc(dname(d))}</h2>
       <p class="sub">${esc(lang === "zh" ? d.en : d.zh)}${d.namespace ? ` · <span class="mono">${esc(d.namespace)}</span>` : ""}</p>
-      ${window.atlasPlates?`<figure class="plate-figure">${atlasPlates.svg(d.n)}<figcaption>Tab. ${d.n} · ${lang==="zh"?"方向示意":"Schematic"}</figcaption></figure>`:""}
+      <figure class="plate-figure">${atlasPlates.svg(d.n)}<figcaption>Tab. ${d.n} · ${lang==="zh"?"方向示意":"Schematic"}</figcaption></figure>
+      <button class="btn" data-plate-open>${tr("翻阅星座图鉴","Browse the plates")}</button>
       ${topicList(d)}
       <dl><dt>${L.scope}</dt><dd>${esc(d.scope)}</dd></dl>
       ${d.stars.length ? `<div class="bars">${order.filter(s => counts[s]).map(s => `<div><span>${chip(s)}</span><span>${counts[s]}</span></div>`).join("")}</div>
       <div class="links"><h3>${d.stars.length} ${L.stars}</h3>${linkList(d.stars.map(s => s.id))}</div>` : `<p class="sub">${L.uncharted}</p>`}
       <p class="caveat">${L.caveat}</p>`;
     openPanel();
+    panel.querySelector("[data-plate-open]").onclick=()=>Library.open("plates");
     if (fly) {
       const k=Math.min(Math.min(W,H)/(d.rc*3.6),3.2);
       go({x:rotX(d.cx,d.cy),y:rotY(d.cx,d.cy)+(compact()?H*.17/k:0),k},true);
@@ -1310,9 +1173,11 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     leaveReading();
     hover=null; releaseField(); selected = null; selectedDir = null; panel.hidden = true; kick(); }
   addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) {
-    if(!results.hidden) results.hidden=true;
+    if(SkyFlow.exit() || Cosmos.exit() || Celestial.dismiss() || voyage?.dismiss()) return;
+    if(isQuiet()) quiet(false);
+    else if(!results.hidden) results.hidden=true;
     else if(!panel.hidden) clearSel();
-    else if(!isQuiet()) skyModes.reset();
+    else skyModes.reset();
   } });
 
   // ---------- search ----------
@@ -1324,12 +1189,29 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     for (const d of dirs) for(const item of d.topics)
       if ((item.en+" "+item.zh).toLowerCase().includes(s)) hits.push({dir:d,item});
     for (const th of stars) if ((th.id + " " + th.name + " " + (th.who || "") + " " + (th.from || "")).toLowerCase().includes(s)) hits.push({ th });
+    for (const th of stars) for (const prop of th.propositions || []) {
+      if (prop.id.toLowerCase()===s || prop.lean===q.value.trim()) hits.unshift({th,prop});
+      else if ([prop.id,prop.name,prop.lean].some(value=>value.toLowerCase().includes(s))) hits.push({th,prop});
+    }
     results.innerHTML = hits.slice(0, 12).map((h, i) => h.th
-      ? `<li><button type="button" data-i="${i}"><span class="rid">${esc(h.th.id)}</span>${esc(h.th.name)}</button></li>`
+      ? `<li><button type="button" data-i="${i}"><span class="rid">${esc((h.prop || h.th).id)}</span>${esc((h.prop || h.th).name)}</button></li>`
       : `<li><button type="button" data-i="${i}"><span class="rid">${String(h.dir.n).padStart(2, "0")}</span>${esc(h.item?h.item[lang]+" · "+dname(h.dir):dname(h.dir))}</button></li>`).join("")
       || `<li style="padding:8px;color:var(--faint);font-size:13px">${t().noResults}</li>`;
     results.hidden = false;
-    results.querySelectorAll("button").forEach(b => b.onclick = () => { const h = hits[+b.dataset.i]; results.hidden = true; h.th ? selectStar(h.th, true) : selectDir(h.dir, true, h.item); });
+    results.querySelectorAll("button").forEach(b => b.onclick = () => { const h = hits[+b.dataset.i]; results.hidden = true;
+      const to=h.th || {x:h.dir.cx,y:h.dir.cy};
+      const near=h.th&&graph.neighbours.get(h.th.id).map(link=>byId.get(link.id)).find(s=>
+        px(s)>0&&px(s)<W&&py(s)>0&&py(s)<H);
+      const origin=near||{x:view.x*cos+view.y*sin,y:view.y*cos-view.x*sin};
+      h.th ? scene.dispatch("open",h.prop?.id || h.th.id) : selectDir(h.dir, true, h.item);
+      if(target){
+        if(!target.flight){
+          Celestial.depart(origin,to,true);
+          Celestial.fly(target);
+        }
+        const rotate=p=>({x:rotX(p.x,p.y),y:rotY(p.x,p.y)});
+        SkyFlow.bend(target,rotate(to),near&&rotate(near));
+      } });
   });
   q.addEventListener("keydown", e => { if (e.key === "Enter" && !results.hidden) results.querySelector("button")?.click(); });
 
@@ -1354,11 +1236,9 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     target=null; kick();
   }
   veil.onclick=()=>quiet(!document.body.classList.contains("quiet"));
-  document.addEventListener("keydown",e=>{
-    if(e.key==="Escape" && document.body.classList.contains("quiet")) quiet(false);
-  });
   function renderChrome() {
     renderDrift();voyage.refresh();skyModes.refresh();
+    Celestial.refresh();Library.refresh();Bibliotheca.refresh();Nocturne.refresh();Instruments.refresh();
     veil.title=lang==="zh"?"静观星空":"Hide navigation";
     veil.setAttribute("aria-label",veil.title);
     const L = t(); document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -1377,12 +1257,14 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
     for (const [id,f,label] of [["plus",1.5,zh?"放大":"Zoom in"],["minus",1/1.5,zh?"缩小":"Zoom out"]]) {
       const b=document.getElementById(id);
       b.setAttribute("aria-label",label);
-      b.onclick=()=>{ target=null;zoomAt(W/2,H/2,f);kick(); };
+      b.onclick=()=>{ target=null;zoomAt(selected?px(selected):W/2,selected?py(selected):H/2,f);kick(); };
     }
     q.setAttribute("aria-label",L.search);
     q.placeholder = L.search; document.getElementById("lang").textContent = L.lang; document.getElementById("home").textContent = L.home;
     const lg = document.getElementById("legend");
-    lg.innerHTML = [0, 1, 2, 3].map(m => `<canvas data-mag="${m}" style="width:18px;height:18px"></canvas><span>${L.legendTitle[m]}</span>`).join("") + `<span class="hint">${L.hint}</span>`;
+    const partial=stars.some(s=>s.status==='disputed')?tr('部分 / 陈述 / 存疑','Partial / statement / disputed'):tr('部分 / 仅陈述','Partial / statement');
+    const legend=[statusLabel('proved'),statusLabel('imported'),partial,statusLabel('todo')];
+    lg.innerHTML = legend.map((title,m) => `<canvas data-mag="${m}" style="width:18px;height:18px"></canvas><span>${title}</span>`).join("") + `<span class="hint">${L.hint}</span>`;
     hydrateChips(lg);
     if (activeField) showField(activeField); else if (selected) selectStar(selected, false); else if (selectedDir) selectDir(selectedDir, false, topic);
     kick();
@@ -1390,23 +1272,102 @@ body.quiet :is(.masthead,.legend,.controls,#minus,#plus) {display:none}
   document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("atlas-lang", lang); } catch (e) {} renderChrome(); };
   document.getElementById("home").onclick = () => { skyModes.reset(); clearSel(); turn(0); rimHover=false; fitAll(true); kick(); };
 
+  // Keep the reading-room archives off the critical path (readingData: provenance.js).
   // ---------- boot ----------
-  fetch("sky.json").then(r => r.json()).then(j => {
+  fetchSource("sky.json").then(r => r.json()).then(j => {
     data = j; layout();
-    const edges=[];
-    for(const th of stars) for(const type of ["depends","generalizes","approximates","equivalent"]){
-      for(const to of th[type]||[]) if(byId.has(to))edges.push({from:th.id,to,type});
-    }
-    const api={stars,edges,lang:()=>lang,select:th=>selectStar(th,true)};
+    const toSky=fn=>(...args)=>{Instruments.leave();return fn(...args);};
+    const read=fly=>toSky(({theoryId,propositionId})=>{
+      selectStar(byId.get(theoryId),fly);
+      if(propositionId){
+        const link=Array.from(panel.querySelectorAll("[data-proposition]"))
+          .find(a=>a.dataset.proposition===propositionId);
+        link?.focus({preventScroll:true});
+        link?.scrollIntoView({block:"nearest"});
+      }
+    });
+    scene=AtlasSpatial.create({stars,graph,select:read(false),open:read(true),
+      focus:toSky(({theoryId})=>{
+        skyModes.pause();
+        const th=byId.get(theoryId);
+        if(panel.hidden)go({x:rotX(th.x,th.y),y:rotY(th.x,th.y),k:Math.max(view.k,1.55)},true);
+        else frameStar(th,true);
+      })
+    });
+    const api={stars,...graph,tr,lang:()=>lang,select:th=>scene.dispatch("open",th.id)};
     window.skyModes=initSkyModes({...api,redraw:kick,selected:()=>selected,reset:()=>{
       clearSel();results.hidden=true;fitAll(true);
     }});
-    voyage=initVoyage({...api,dirs,quiet});
-    atlasBranches.init({...api,fit:fitBranch,redraw:kick});
+    voyage=initVoyage({...api,dirs,showPath:skyModes.showPath});
+    const tools={...api,dirs,voyage,selected:()=>selected,selectedDir:()=>selectedDir,
+      selectDir:toSky(d=>selectDir(d,true)),setting:key=>t().setting_v[key]||key,
+      showPath:toSky(skyModes.showPath),fit:toSky(fitBranch),redraw:kick,
+      formula:th=>Research.open("formula",th),project:toSky(skyModes.project),
+      historyData:readingData("editions.json"),libraryData:readingData("collections.json"),interiorData:readingData("interior.gz")};
+    AtlasSelection.init(tools);
+    const zoom=(th,k)=>go({x:rotX(th.x,th.y),y:rotY(th.x,th.y),k},true);
+    const frame=th=>selected?frameStar(th,true):zoom(th,2.35);
+    SkyFlow.init({...tools,frame,dive:th=>zoom(th,7)});
+    Cosmos.init({...tools,frame,zoom,figure:mst,reduce:motionPreference,
+      travel:(level,field,dir,th)=>{
+        if(isQuiet())quiet(false);
+        Celestial.dismiss(false);skyModes.reset();
+        if(level==="sky"){clearSel();fitAll(true);}
+        else if(level==="field"){
+          showField(field);
+          const r=radians((field.start+field.end)/2),x=690*Math.cos(r),y=690*Math.sin(r);
+          const k=Math.max(.15,Math.min(W,H)/2100);
+          go({x:rotX(x,y),y:rotY(x,y),k},true);
+        }else if(level==="dir")selectDir(dir,true);
+        else{
+          if(selected!==th)selectStar(th,false);
+          zoom(th,level==="lean"?7:4.7);
+        }
+      }});
+    atlasBranches.init(tools);
+    Celestial.init({...tools,frame:frameStar,px,py,view,parallax});
+    Research.init(tools);
+    Library.init(tools);
+    Experimentum.init(tools);
+    Metamorphosis.init(tools);
+    Bibliotheca.init(tools);
+    Nocturne.init(tools);
+    Artistry.init({...tools,quiet,view,rotX,rotY,drift:setSkyDrift,paused:()=>skyDriftPaused,renderDrift});
+    Editions.init(tools);
+    Lineage.init(tools);
+    tools.openAlmanac=(focus=selected)=>openAlmanac(stars,graph.byId,focus,tr,api.select);
+    Study.init(tools);
+    Anatomia.init({...tools,proofData:readingData("anatomia.json")});
+    Foundations.init(tools);
+    Scholars.init(tools);
+    Lexicon.init(tools);
+    Instruments.init({...tools,selectInRoom:th=>selectStar(th,true)});
     document.getElementById("loading").remove();
     addEventListener("resize", () => { resize(); });
     resize(); renderChrome();
     document.fonts?.ready.then(kick);
-  }).catch(err => { document.getElementById("loading").textContent = "Could not load sky.json: " + err.message; });
+    window.atlasScene=scene;
+    if(query.has('star'))scene.dispatch('open',query.get('star'));
+    const space=query.get('space');
+    const spaces=new Map([['atlas','sky'],['library','stacks'],['study','desk'],['almanac','annals'],['observatory','hall']]);
+    if(spaces.has(space))Instruments.showSpace(spaces.get(space));
+    AtlasGuide.introduce();
+  }, err => { err.loading = true; throw err; }).catch(err => {
+    console.error(err);  // keep the original error; #loading is gone once boot got that far
+    const box = document.getElementById("loading");
+    if (box && err.loading && location.protocol === "file:") {
+      box.textContent = "请通过本地服务器打开星图 · Please open the atlas through a local server";
+      const instructions = document.createElement("p");
+      instructions.textContent = "在仓库根目录运行以下命令，再打开链接。 · Run this command in the repository root, then open the link.";
+      const command = document.createElement("pre");
+      command.textContent = "python3 -m http.server 8731 --bind 127.0.0.1 --directory site";
+      const link = document.createElement("a");
+      link.href = "http://127.0.0.1:8731/?lang=zh";
+      link.textContent = "打开天穹图谱 · Open Atlas Coelestis";
+      box.append(instructions, command, link);
+    } else if (box) {
+      box.textContent = (err.loading ? "Could not load sky.json: " : "Could not start the atlas: ") + err.message;
+    }
+  });
 })();
 </script>

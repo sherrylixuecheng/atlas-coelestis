@@ -5,7 +5,6 @@ import Coelestis.MeanField.Basic
 import Coelestis.Correlation.Basic
 import Coelestis.DFT.Basic
 import Coelestis.Embedding.Basic
-import Coelestis.Embedding.BathDimension
 import Coelestis.Symmetry.Basic
 import Coelestis.ChemicalGraph.Basic
 import Coelestis.StatMech.Basic

@@ -7,7 +7,7 @@ phase = 1
 title = "Chemical bonding and conceptual theories"
 namespace = "Coelestis.Bonding"
 theory = [
-  {id="CB-01", name="LCAO-MO description of H2+: bonding and antibonding combinations", who="Lennard-Jones", year=1929, setting="finite-dim", status="todo", depends=["QM-02"], ref=["lennardjones1929electronic"]},
+  {id="CB-01", name="LCAO-MO description of H2+: bonding and antibonding combinations", who="Pauling; Lennard-Jones", year=1928, setting="finite-dim", status="todo", depends=["QM-02"], ref=["pauling1928application", "lennardjones1929electronic"]},
   {id="CB-02", name="Heitler-London valence-bond treatment of H2", who="Heitler, London", year=1927, setting="finite-dim", status="todo", depends=["QM-02","QM-13"], ref=["heitler1927wechselwirkung"]},
   {id="CB-03", name="Full valence bond and full CI coincide in the same basis", who="Coulson, Fischer", year=1949, setting="finite-dim", status="todo", depends=["CB-02","CR-01"], ref=["coulson1949molecular"]},
   {id="CB-04", name="Orthonormal sp^n hybrids and the interhybrid angle relation", who="Pauling; Coulson", year=1931, setting="finite-dim", status="todo", ref=["pauling1931nature"]},

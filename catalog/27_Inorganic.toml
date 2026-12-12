@@ -9,7 +9,7 @@ namespace = "Coelestis.Inorganic"
 theory = [
   {id="IC-01", name="Russell-Saunders term symbols for equivalent electrons and Hund rules", who="Russell, Saunders; Hund", year=1925, setting="finite-dim", status="todo", depends=["QM-11","QM-13"], ref=["russell1925new","hund1925deutung"]},
   {id="IC-02", name="Racah parameters for d^n term energies", who="Racah", year=1942, setting="finite-dim", status="todo", depends=["QM-16","IC-01"], ref=["racah1942theory"]},
-  {id="IC-03", name="Ligand-field stabilization energy and high-spin/low-spin crossover", who="", year=0, setting="discrete", status="todo", depends=["SY-12"]},
+  {id="IC-03", name="Ligand-field stabilization energy and high-spin/low-spin crossover", who="", year=0, setting="discrete", status="todo", depends=["SY-12"], ref=["figgis2000ligand","cambi1931uber"]},
   {id="IC-04", name="Angular overlap model", who="Schaffer, Jorgensen", year=1965, setting="finite-dim", status="todo", depends=["SY-12"], ref=["schaffer1965angular"]},
   {id="IC-05", name="Tanabe-Sugano diagrams", who="Tanabe, Sugano", year=1954, setting="finite-dim", status="todo", depends=["IC-02","SY-12"], ref=["tanabe1954absorption"]},
   {id="IC-06", name="Orgel diagrams", who="Orgel", year=1955, setting="finite-dim", status="todo", approximates=["IC-05"], ref=["orgel1955spectra"]},

@@ -40,9 +40,9 @@ commit = "407549a12ba3e35ee5228f88227db08cdcec80d0"
 directions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 43, 49]
 covers = "Fock space, RDMs, Hartree–Fock, lattice and continuum DFT, response, Hubbard, angular momentum"
 tier = 0
-plan = "porting"
+plan = "vendored"
 census = "https://github.com/hyllios/lean_dft"
-note = "rc2 trial port in progress outside the repository; needs Physlib."
+note = "Vendored in vendor/lean_dft/ with its Physlib; 35 files changed (vendor/lean_dft/PORTING.md)."
 
 [[library]]
 id = "physlib"
@@ -53,9 +53,10 @@ pin = "v4.36.0"
 directions = [1, 15, 18, 19, 21, 24, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 46, 47, 48, 49, 54]
 covers = "QM foundations, hydrogen, oscillator, ensembles, Lagrangian mechanics, EM, Lorentz, Wick, crystals, Bloch; quantum information"
 tier = 0
-plan = "dependency"
+plan = "vendored"
+commit = "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
 census = "https://github.com/leanprover-community/physlib"
-note = "Comes with lean_dft. PhyslibAlpha is a lower-review tier; QuantumInfo has its own conventions."
+note = "Vendored in vendor/physlib/ at the commit lean_dft pins (tag v4.36.0); 15 files changed (vendor/physlib/PORTING.md). PhyslibAlpha is a lower-review tier; QuantumInfo has its own conventions. Not a default target: only modules lean_dft, Englib and CoelestisImports.lean import are built."
 
 [[library]]
 id = "fqchem"
@@ -63,12 +64,13 @@ name = "fqchem"
 repo = "https://github.com/the-matter-lab/fqchem"
 license = "Apache-2.0"
 pin = "v4.36.0-rc2"
+commit = "fb138c2ac50ad538f02fb5150f73e5e2bf7adf75"
 directions = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 46]
 covers = "Rayleigh–Ritz, Coleman, HK, CC, ONIOM, QMC, real-time propagation"
-tier = 1
-plan = "port"
+tier = 0
+plan = "vendored"
 census = "https://github.com/the-matter-lab/fqchem"
-note = "Breadth over depth; many 1–2 KB single-lemma files."
+note = "Vendored in vendor/fqchem/, ported to rc2 (see its PORTING.md). Breadth over depth; many 1–2 KB single-lemma files."
 
 [[library]]
 id = "crnt-lean"
@@ -76,12 +78,13 @@ name = "crnt-lean"
 repo = "https://github.com/marpaia/crnt-lean"
 license = "MIT"
 pin = "v4.34.0"
+commit = "7386777488a41efd92e6abc2bccf889fb611660e"
 directions = [16, 18, 28]
 covers = "deficiency theory, Wegscheider, detailed balance, flux modes"
 tier = 1
-plan = "port"
+plan = "vendored"
 census = "https://github.com/marpaia/crnt-lean"
-note = "Most complete CRNT library."
+note = "Vendored in vendor/crnt-lean/: the 316-module closure of 19 entry modules; 18 files changed (PORTING.md)."
 
 [[library]]
 id = "CrooksJarzynskiLean"
@@ -89,12 +92,13 @@ name = "CrooksJarzynskiLean"
 repo = "https://github.com/kiyo-e/CrooksJarzynskiLean"
 license = "Apache-2.0"
 pin = "v4.32.0"
+commit = "b415db75eb8189544a90adb55009441d35ab5c04"
 directions = [15, 42]
 covers = "Crooks and Jarzynski for Markov jump processes"
 tier = 1
-plan = "port"
+plan = "vendored"
 census = "https://github.com/kiyo-e/CrooksJarzynskiLean"
-note = "4 sorry per code search."
+note = "Vendored in vendor/CrooksJarzynskiLean/: 82 modules of the umbrella's closure, without PhyslibBridge and two continuous-time modules that do not port; 32 files changed (PORTING.md)."
 
 [[library]]
 id = "LeanCondensedMatter"
@@ -102,11 +106,13 @@ name = "LeanCondensedMatter"
 repo = "https://github.com/naoki-cpp/LeanCondensedMatter"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "9d7183be68f5fed8e0ceeffa65358ca00e460358"
 directions = [2, 15, 41, 42, 43, 48, 49, 54]
 covers = "Wick, linked cluster, Gibbs, Kubo–Středa, magnons, point groups, Bloch"
-tier = 1
-plan = "port"
+tier = 0
+plan = "vendored"
 census = "https://github.com/naoki-cpp/LeanCondensedMatter"
+note = "Vendored in vendor/LeanCondensedMatter/, ported to rc2 (see its PORTING.md)."
 
 [[library]]
 id = "tang-kiang-lean"
@@ -114,12 +120,13 @@ name = "tang-kiang-lean"
 repo = "https://github.com/libinchen-research/tang-kiang-lean"
 license = "Apache-2.0"
 pin = "v4.15.0"
+commit = "442b8ff4cf710d4d11b888bc5b9611f95e4d8aa8"
 directions = [14, 16, 26, 53]
 covers = "Tang–Kiang graph theory of MOs, electrocyclic secular polynomials, polymer kinetics"
 tier = 1
-plan = "port"
+plan = "vendored"
 census = "https://github.com/libinchen-research/tang-kiang-lean"
-note = "Very old pin; large port."
+note = "Vendored in vendor/tang-kiang-lean/: 8 modules supplying CG-02 and PS-01; 8 files changed, from Lean v4.15 (PORTING.md)."
 
 [[library]]
 id = "stereolib"
@@ -142,8 +149,9 @@ pin = "v4.30.0-rc1"
 directions = [14, 26]
 covers = "molecules as graphs, canonical SMILES, aromaticity, kekulization"
 tier = 1
-plan = "port"
+plan = "reference"
 census = "https://github.com/ATOMSLab/LeanSMILES"
+note = "Not imported: no catalogue entry it proves; 65/79 modules of the proof subset built on rc2 (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "stoodfast-lean"
@@ -151,12 +159,13 @@ name = "stoodfast-lean"
 repo = "https://github.com/mark-hallam/stoodfast-lean"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "7b1c15a06b9442f39abb4b79c4e30c23312b3252"
 directions = [15, 16, 17, 18, 21, 22, 23, 25, 28, 29, 31]
 covers = "formula-level kinetics, thermodynamics, electrochemistry, adsorption, units, transport"
-tier = 1
-plan = "port"
+tier = 0
+plan = "vendored"
 census = "https://github.com/mark-hallam/stoodfast-lean"
-note = "Shallow but fills thin chemistry directions (22, 23, 25, 29, 31)."
+note = "Vendored in vendor/stoodfast-lean/, ported to rc2 (see its PORTING.md). Shallow but fills thin chemistry directions (22, 23, 25, 29, 31)."
 
 [[library]]
 id = "openmaterials-ai"
@@ -164,12 +173,13 @@ name = "openmaterials-ai (Lean bridge)"
 repo = "https://github.com/openmaterials-ai/openmaterials-ai"
 license = "Apache-2.0"
 pin = "unknown (no root lean-toolchain; uses Lean module system and Physlib)"
+commit = "2719d7533c38f2c88ba031e9ad2b7dbda4b381cb"
 directions = [49, 51, 52, 53, 54]
 covers = "CALPHAD convex envelope, common tangent, lever rule; phonons, BTE"
 tier = 1
-plan = "port"
+plan = "vendored"
 census = "https://github.com/openmaterials-ai/openmaterials-ai"
-note = "Only OMAICalphad read; uses Physlib."
+note = "Vendored in vendor/openmaterials-ai/: OMAICalphad.lean only (TH-09), unchanged; the Physlib-based modules are not ported (PORTING.md)."
 
 [[library]]
 id = "wallpaper-groups"
@@ -177,12 +187,13 @@ name = "wallpaper-groups"
 repo = "https://github.com/txyyss/wallpaper-groups"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "8c2765f52faf7747fe88093df42649010a439530"
 directions = [48]
 covers = "classification into the 17 plane groups"
-tier = 1
-plan = "port"
+tier = 0
+plan = "vendored"
 census = "https://github.com/txyyss/wallpaper-groups"
-note = "Equivalence is abstract isomorphism, not affine conjugacy."
+note = "Vendored in vendor/wallpaper-groups/, ported to rc2 (see its PORTING.md). Equivalence is abstract isomorphism, not affine conjugacy."
 
 [[library]]
 id = "crystallographic-restriction"
@@ -190,11 +201,13 @@ name = "crystallographic-restriction-lean"
 repo = "https://github.com/JD-Jones-ASES/crystallographic-restriction-lean"
 license = "MIT"
 pin = "v4.35.0-rc2"
+commit = "fc03fa9a8f942031e0c3c59539705c18af5f4409"
 directions = [48]
 covers = "crystallographic restriction in every dimension"
 tier = 1
-plan = "port"
+plan = "vendored"
 census = "https://github.com/JD-Jones-ASES/crystallographic-restriction-lean"
+note = "Vendored in vendor/crystallographic-restriction/ (library and Solution.lean; Challenge.lean left out); 1 file changed (PORTING.md)."
 
 [[library]]
 id = "Englib"
@@ -202,12 +215,13 @@ name = "Englib"
 repo = "https://github.com/englib-community/Englib"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "17a1a27b1352ec2898a5c92a99ef948289605add"
 directions = [31, 48, 52, 53, 54]
 covers = "Hooke, fracture, Hall–Petch, viscoelasticity, semiconductor carriers, Vegard"
-tier = 1
-plan = "port"
+tier = 0
+plan = "vendored"
 census = "https://github.com/englib-community/Englib"
-note = "Textbook formulas; shallow."
+note = "Vendored in vendor/Englib/, ported to rc2 (see its PORTING.md). Textbook formulas; shallow."
 
 [[library]]
 id = "lean-mechanics"
@@ -215,12 +229,13 @@ name = "lean-mechanics"
 repo = "https://github.com/raphos-com/lean-mechanics"
 license = "Apache-2.0"
 pin = "v4.34.1"
+commit = "7e41dfe34f43b0095be77a8ab85a2ae9def7adf2"
 directions = [32, 34, 43, 44, 52, 53]
 covers = "Noether, Kepler, Liouville; Korn, elastostatics, beams, constitutive laws"
 tier = 1
-plan = "port"
+plan = "vendored"
 census = "https://github.com/raphos-com/lean-mechanics"
-note = "Claims from README highlights."
+note = "Vendored in vendor/lean-mechanics/: the 15 modules supplying catalogue entries and their closure; 2 files changed (PORTING.md)."
 
 [[library]]
 id = "ThermodynamicsLean"
@@ -231,9 +246,9 @@ pin = "v4.24.0-rc1"
 directions = [18, 41]
 covers = "Lieb–Yngvason axioms of adiabatic accessibility"
 tier = 1
-plan = "port"
+plan = "reference"
 census = "https://github.com/or4nge19/ThermodynamicsLean"
-note = "Entropy construction partial."
+note = "Not imported: duplicates FormalChem for TH-01."
 
 [[library]]
 id = "BosonicLean"
@@ -241,11 +256,13 @@ name = "BosonicLean"
 repo = "https://github.com/etjoa002/BosonicLean"
 license = "Apache-2.0"
 pin = "v4.36.0-rc1 / rc"
+commit = "fa21a51cf5dc66d1385979a9411e7ebdcb9be242"
 directions = [2, 19, 37, 40, 46]
 covers = "bosonic Fock space, CCR, Gaussian states and channels"
 tier = 1
-plan = "port"
+plan = "vendored"
 census = "https://github.com/etjoa002/BosonicLean"
+note = "Vendored in vendor/BosonicLean/: only Fock/Formal and Fock/Ladder (the CCR lemmas behind VR-03), unchanged (PORTING.md)."
 
 [[library]]
 id = "QICLean"
@@ -282,8 +299,9 @@ pin = "unknown"
 directions = [3]
 covers = "Coulombic disproof of the Hartree–Fock kinetic-energy conjecture"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/ERC-REGAL/mag_hk"
+note = "Not imported: no catalogue entry it proves; could become a new entry in direction 3."
 
 [[library]]
 id = "four-electron-ccd"
@@ -294,9 +312,9 @@ pin = "Lean 4.19.0 (per README)"
 directions = [4]
 covers = "algebraic geometry of four-electron CCD equations (certificates)"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/CXY-one/four-electron-ccd-conjectures"
-note = "Main proof on paper."
+note = "Not imported: CR-08 is already supplied by fqchem."
 
 [[library]]
 id = "many-body-schrodinger"
@@ -307,9 +325,9 @@ pin = "unknown"
 directions = [1]
 covers = "rigorous results on the electronic Hamiltonian, certificates"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/open-many-body-research/many-body-schrodinger"
-note = "Scope not inspected."
+note = "Not imported: duplicates lean_dft for QM-15."
 
 [[library]]
 id = "PhotoLean"
@@ -317,12 +335,13 @@ name = "PhotoLean"
 repo = "https://github.com/JGong-CatenaryGong/photolean"
 license = "MIT"
 pin = "v4.17.0"
+commit = "7594fc2b40f0c0c8b3b60c7ca92487841a41f6b7"
 directions = [9, 24]
 covers = "17 photophysical theories and their pairwise relations"
 tier = 2
-plan = "port"
+plan = "vendored"
 census = "https://github.com/JGong-CatenaryGong/photolean"
-note = "Old pin; theory list not read from source."
+note = "Vendored in vendor/PhotoLean/: Forster and Sabatier modules only (SP-07, SF-07 partial); 1 file changed (PORTING.md)."
 
 [[library]]
 id = "Ripple"
@@ -330,11 +349,13 @@ name = "Ripple"
 repo = "https://github.com/zinan-huang/Ripple"
 license = "Apache-2.0"
 pin = "v4.33.0"
+commit = "f344d588c690fd68f4ca80751e4ad3265610c530"
 directions = [16]
 covers = "CRN computability, Kurtz mean-field limit"
 tier = 2
-plan = "port"
+plan = "vendored"
 census = "https://github.com/zinan-huang/Ripple"
+note = "Vendored in vendor/Ripple/: CTMC.DTMC and CTMC.CTMC only (Kolmogorov equations, NE-08); 1 file changed (PORTING.md)."
 
 [[library]]
 id = "biocore-lean"
@@ -342,12 +363,13 @@ name = "biocore-lean"
 repo = "https://github.com/BogdanDidenko/biocore-lean"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "ac0c389c44e28e9354b333cae6011275fa4ae71b"
 directions = [21, 28]
 covers = "element and charge balance of reactions"
 tier = 2
-plan = "port"
+plan = "vendored"
 census = "https://github.com/BogdanDidenko/biocore-lean"
-note = "11 sorry per code search."
+note = "Vendored in vendor/biocore-lean/: BioCore.Core only (conservation under reactions, FD-03 partial), unchanged (PORTING.md)."
 
 [[library]]
 id = "LeanLJ"
@@ -358,8 +380,9 @@ pin = "v4.16.0-rc2"
 directions = [20]
 covers = "Lennard-Jones, minimum image, long-range correction"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/ATOMSLab/LeanLJ"
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "LeanDimensionalAnalysis"
@@ -370,9 +393,9 @@ pin = "v4.23.0-rc2"
 directions = [32]
 covers = "dimensions as a group, Buckingham pi"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/ATOMSLab/LeanDimensionalAnalysis"
-note = "Overlaps Physlib Units."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "MCMC"
@@ -383,8 +406,9 @@ pin = "4.34.1"
 directions = [20]
 covers = "MCMC, Perron–Frobenius, Krein–Rutman"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/or4nge19/MCMC"
+note = "Not imported: duplicates fqchem for MD-05."
 
 [[library]]
 id = "eliashberg-tc-bounds"
@@ -395,9 +419,9 @@ pin = "unknown (no root lean-toolchain)"
 directions = [43, 54]
 covers = "finite core of sharp Eliashberg Tc bounds"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/davrens101/eliashberg-tc-bounds"
-note = "Only the finite core is in Lean."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "AperiodicMonotiles"
@@ -408,9 +432,9 @@ pin = "v4.37.0-rc1"
 directions = [48]
 covers = "tilings, protosets, isohedral tilings"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/jsm28/AperiodicMonotilesLean"
-note = "Mathematics; being upstreamed to Mathlib."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "SpherePacking"
@@ -421,9 +445,9 @@ pin = "v4.37.0-rc1"
 directions = [48]
 covers = "sphere packings, Cohn–Elkies bound, E8"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean"
-note = "Still has sorry."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "SPG"
@@ -434,9 +458,9 @@ pin = "v4.29.0-rc4"
 directions = [13, 48, 54]
 covers = "magnetic and spin point groups over Q, altermagnetism checks"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/tsurumi-yizhou/SPG"
-note = "Computational; also mirrored at yihtseu/SPG."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "AxQMLib"
@@ -444,11 +468,13 @@ name = "AxQMLib"
 repo = "https://github.com/Axiomatic-AI/AxQMLib"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "1bc3602193961227cad4f5fd3ae794fb584c05b6"
 directions = [36, 40, 46]
 covers = "Nielsen & Chuang items, physical realizations"
 tier = 2
-plan = "port"
+plan = "vendored"
 census = "https://github.com/Axiomatic-AI/AxQMLib"
+note = "Vendored in vendor/AxQMLib/: the closure of the postulate modules and StateMajorization (QM-01, QI-16); CHSH files left out; 1 file changed (PORTING.md)."
 
 [[library]]
 id = "Lean-QIT"
@@ -456,11 +482,13 @@ name = "Lean-QIT"
 repo = "https://github.com/QuAIR/Lean-QIT"
 license = "Apache-2.0"
 pin = "v4.34.0"
+commit = "8a931d4bda61ba503cfc0728704cfef5dedf2cff"
 directions = [46]
 covers = "entropies, capacities, de Finetti, QKD"
 tier = 2
-plan = "port"
+plan = "vendored"
 census = "https://github.com/QuAIR/Lean-QIT"
+note = "Vendored in vendor/Lean-QIT/: the 24-module closure of Bell, Tsirelson and PPT (QI-04, QI-11, QI-14), unchanged (PORTING.md)."
 
 [[library]]
 id = "QECLean"
@@ -471,8 +499,9 @@ pin = "v4.36.0-rc2"
 directions = [46]
 covers = "stabilizer codes with proved parameters"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/QECLean/QECLean"
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "hilbert6"
@@ -480,12 +509,13 @@ name = "hilbert6 / physicslib4"
 repo = "https://github.com/hilbert6/hilbert6"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "55a95a5601becacd418cd8d382593e004fbf8a29"
 directions = [36, 37]
 covers = "Haag–Kastler, GNS, Reeh–Schlieder, unbounded spectral theory"
 tier = 2
-plan = "port"
+plan = "vendored"
 census = "https://github.com/hilbert6/hilbert6"
-note = "Same project as physicslib/physicslib4."
+note = "Vendored in vendor/hilbert6/: the 21-module closure of Stone's theorem (QA-04); 5 files changed (PORTING.md)."
 
 [[library]]
 id = "OSforGFF"
@@ -496,9 +526,9 @@ pin = "OSforGFF 4.33.0-rc1; pphi2 4.30.0; lgt 4.30.0"
 directions = [37]
 covers = "Gaussian free field satisfies the OS axioms"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/mrdouglasny/OSforGFF"
-note = "Companions pphi2, lgt, gaussian-field (Apache-2.0, 4.30.0)."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "PolaronLibrary"
@@ -509,8 +539,9 @@ pin = "v4.36.0-rc2"
 directions = [37]
 covers = "Fröhlich polaron Hamiltonian, Lee–Low–Pines"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/PolaronFormalization/PolaronLibrary"
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "QED-dev"
@@ -523,6 +554,7 @@ covers = "electron g-2 at one and two loops"
 tier = 2
 plan = "port"
 census = "https://github.com/scottnarmstrong/QED-dev"
+note = "Ported in batch 3 (229-module closure) but not imported: QF-03 is partial (Pauli-Villars Wick model); needs a decision."
 
 [[library]]
 id = "gleason-theorem"
@@ -535,6 +567,7 @@ covers = "Gleason's theorem"
 tier = 2
 plan = "port"
 census = "https://github.com/markkasaurus/gleason-theorem-lean"
+note = "Exact for QA-10; not ported yet (291 files, upstream v4.26)."
 
 [[library]]
 id = "pseudo-riemannian"
@@ -545,8 +578,9 @@ pin = "v4.34.1"
 directions = [32, 35]
 covers = "manifold-level Lorentzian geometry, Einstein equations"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/or4nge19/pseudo-riemannian"
+note = "Not imported: duplicates Lightlike for GR-01, GR-02, GR-05; might give a cleaner AC-03."
 
 [[library]]
 id = "Lightlike"
@@ -554,12 +588,13 @@ name = "Lightlike"
 repo = "https://github.com/LightLikeProject/lightlike"
 license = "Apache-2.0"
 pin = "v4.35.0 (depends on Physlib cdfa609)"
+commit = "d1b22247ce335cbf54c73394fb6c0d606ee89295"
 directions = [35, 47]
 covers = "Schwarzschild vacuum, Raychaudhuri, FLRW"
 tier = 2
-plan = "port"
+plan = "vendored"
 census = "https://github.com/LightLikeProject/lightlike"
-note = "Builds on Physlib; agent-written; 45 GB build."
+note = "Vendored in vendor/Lightlike/: the 77-module closure of the GR, cosmology and Raychaudhuri modules (Mathlib only, no Physlib); 13 files changed (PORTING.md)."
 
 [[library]]
 id = "LeanPolar"
@@ -570,8 +605,9 @@ pin = "v4.31.0"
 directions = [33]
 covers = "Jones, Stokes and coherency-matrix optics"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/TongLiu678/LeanPolar-release"
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "gibbs-measure"
@@ -582,9 +618,9 @@ pin = "v4.37.0-rc1"
 directions = [41]
 covers = "Gibbs measures and specifications (Georgii)"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/YaelDillies/gibbs-measure"
-note = "Early; no construction yet."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "Sharpness"
@@ -595,8 +631,9 @@ pin = "v4.32.0-rc1"
 directions = [41]
 covers = "Duminil-Copin–Tassion sharpness of percolation"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/zijie123123/Sharpness"
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "SpinGlass"
@@ -607,8 +644,9 @@ pin = "v4.34.0-rc2"
 directions = [41]
 covers = "SK model, Guerra interpolation, Parisi formula (statements)"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/or4nge19/SpinGlass"
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "brownian-motion"
@@ -619,9 +657,9 @@ pin = "v4.36.0-rc2"
 directions = [42]
 covers = "Brownian motion, Kolmogorov–Chentsov"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/RemyDegenne/brownian-motion"
-note = "Being upstreamed to Mathlib."
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "lean-ito"
@@ -645,8 +683,9 @@ pin = "v4.35.0"
 directions = [42]
 covers = "Feller semigroups, Dynkin, Feynman–Kac"
 tier = 2
-plan = "port"
+plan = "reference"
 census = "https://github.com/scottnarmstrong/MarkovProcess"
+note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
 id = "markov-semigroups"
@@ -659,6 +698,7 @@ covers = "Poincaré and log-Sobolev, Bakry–Émery"
 tier = 2
 plan = "port"
 census = "https://github.com/mrdouglasny/markov-semigroups"
+note = "Ported in batch 3 but not imported: Dobrushin uniqueness (CP-13) assumes strong bridge hypotheses; needs a decision."
 
 [[library]]
 id = "PDEAtlas"
@@ -681,8 +721,9 @@ pin = "v4.31.0-rc2"
 directions = [44]
 covers = "Leray–Hopf weak solutions of 3D Navier–Stokes"
 tier = 2
-plan = "port"
+plan = "blocked"
 census = "https://github.com/uda-lab/leray-hopf"
+note = "Port blocked on rc2: 27/86 modules of the FL-14 closure build; FL-14 would be partial at best."
 
 [[library]]
 id = "subcubic-huckel-nullity"

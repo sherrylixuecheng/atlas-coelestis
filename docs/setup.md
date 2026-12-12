@@ -41,7 +41,6 @@ are incremental. If Mathlib starts compiling from source, stop it and run `lake 
 | `scripts/check.sh` | Python | the catalogue schema; theory links (no cycles, no unknown ids); regenerates `site/sky.json`, the census and the library list |
 | `scripts/check.sh --lean` | Python, Lean, Linux with `bwrap` | the above, plus a full build with no `sorry` or `axiom`, the statement library, and `lake comparator` on every proved entry |
 | `scripts/check.sh --lean --no-sandbox` | Python, Lean | the same on macOS; comparator runs without its sandbox, so its statement, axiom and kernel checks still apply |
-| `python3 scripts/check_catalog.py --lean-dft <checkout>` | a lean_dft checkout | that every `lean_dft:` source in the catalogue names an existing module |
 
 CI (`.github/workflows/ci.yml`) runs on Ubuntu with the same versions. It runs `scripts/check.sh`, the
 build with its `sorry` and `axiom` checks, and comparator in a separate sandboxed job.

@@ -64,7 +64,7 @@ A **yes** means a [catalogue](catalog/) exists. **Planned** marks an outline. Nu
 
 ## Chemistry
 
-**化学** · Begin with finite electronic structure and quantum embedding. The [bath dimension bound](Coelestis/Embedding/BathDimension.lean) is one worked example. The next step is to connect the assumptions of each model to its mathematical consequences.
+**化学** · Begin with finite electronic structure and quantum embedding. The bath dimension bound ([EM-02](catalog/06_Embedding.toml)) is the first embedding target. The next step is to connect the assumptions of each model to its mathematical consequences.
 
 ### Electronic structure and molecular interactions · 电子结构与分子相互作用
 

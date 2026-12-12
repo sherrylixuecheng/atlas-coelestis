@@ -8,7 +8,7 @@ title = "Quantum embedding"
 namespace = "Coelestis.Embedding"
 theory = [
   {id="EM-01", name="Schmidt bath from a mean-field 1-RDM", who="Knizia, Chan", year=2012, setting="finite-dim", status="todo", depends=["MB-07","MB-11"], ref=["knizia2012density"]},
-  {id="EM-02", name="Bath dimension bound: #fractional eigenvalues of P_EE <= |A|", who="", year=0, setting="finite-dim", status="proved", contribution="prior-project", module="Embedding.BathDimension", lean=["Coelestis.Embedding.bath_dimension_le_fragment"], by="Claude Opus 5.5 (MAS_QAS project E, T4)", note="From retired MAS_QAS project E, task T4.", depends=["EM-01"]},
+  {id="EM-02", name="Bath dimension bound: #fractional eigenvalues of P_EE <= |A|", who="", year=0, setting="finite-dim", status="todo", note="Our own proof (retired MAS_QAS project E, task T4) is held back until other libraries' work is imported; it is in git at fa55326 (Coelestis/Embedding/BathDimension.lean) and returns through statement review.", depends=["EM-01"], ref=["knizia2012density", "wouters2016practical"]},
   {id="EM-03", name="DMET is exact for non-interacting systems", who="Knizia, Chan", year=2012, setting="finite-dim", status="todo", depends=["EM-01"], ref=["knizia2012density"]},
   {id="EM-04", name="Interacting-bath embedding Hamiltonian", who="Wouters et al.", year=2016, setting="finite-dim", status="todo", depends=["EM-01"], ref=["wouters2016practical"]},
   {id="EM-05", name="Chemical-potential / correlation-potential matching conditions", who="Knizia, Chan", year=2013, setting="finite-dim", status="todo", depends=["EM-04"], ref=["knizia2013density"]},
@@ -16,5 +16,5 @@ theory = [
   {id="EM-07", name="DMFT self-consistency (finite-bath form)", who="Georges, Kotliar", year=1992, setting="finite-dim", status="todo", depends=["MB-02"], ref=["georges1992hubbard"]},
   {id="EM-08", name="Frozen-density embedding", who="Wesolowski, Warshel", year=1993, setting="continuum", status="todo", depends=["DF-03"], ref=["wesolowski1993frozen"]},
   {id="EM-09", name="Projection-based embedding", who="Manby et al.", year=2012, setting="finite-dim", status="todo", depends=["MF-02"], ref=["manby2012simple"]},
-  {id="EM-10", name="ONIOM energy additivity", who="Svensson et al.", year=1996, setting="assumption-based", status="todo", ref=["svensson1996oniom"]},
+  {id="EM-10", name="ONIOM energy additivity", who="Svensson et al.", year=1996, setting="assumption-based", status="imported-partial", from=["fqchem:FQChem.Multiscale.ChoosingLayers.ClassicalEnvironments"], ref=["svensson1996oniom"], note="fqchem: subtractive ONIOM force is the derivative of the layered energy; no error bounds.", propositions=[{id="EM-10.1", name="Force from subtractive ONIOM energy", lean="FQChem.Multiscale.layeredForce", source="fqchem:FQChem.Multiscale.ChoosingLayers.ClassicalEnvironments"}]},
 ]

@@ -1,0 +1,60 @@
+.masthead h1{position:relative;width:fit-content}
+.masthead .atlas-help,#instrument-desk .hall-bar .atlas-help,.folio-tools .atlas-help{
+  display:inline-grid;place-items:center;box-sizing:border-box;cursor:help;
+  color:inherit;background:none;font:italic 17px Georgia;min-height:var(--touch);width:var(--touch);
+  padding:0;border:0;flex:none;vertical-align:middle;position:relative
+}
+.atlas-help::before{content:"";position:absolute;inset:6px;border:1px solid currentColor;border-radius:50%;opacity:.58;pointer-events:none}
+.atlas-help:is(:hover,:focus-visible)::before{opacity:1}
+.masthead .atlas-help{position:absolute;left:100%;top:50%;transform:translateY(-50%);color:var(--gold)}
+.reading .masthead .atlas-help{visibility:hidden}
+#atlas-gloss{
+  position:fixed;z-index:10000;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));
+  padding:10px 14px;background:var(--ink);border:1px solid var(--brass);border-radius:4px;
+  color:var(--ivory);font:15px/1.55 var(--serif);text-align:left;text-shadow:none;letter-spacing:normal;
+  box-shadow:0 5px 22px #02071382;overflow-wrap:anywhere
+}
+#atlas-guide{
+  width:min(570px,94vw);max-width:none;box-sizing:border-box;max-height:86dvh;
+  padding:8px var(--gutter) 24px;
+}
+#atlas-guide header{margin-bottom:12px}
+#atlas-guide [data-replay]{margin-bottom:16px}
+#atlas-guide summary{cursor:pointer;color:var(--gold);padding:11px 0;border-top:1px solid var(--rule)}
+#atlas-guide p{margin:0 0 15px}
+#atlas-guide dl{margin:0 0 18px;display:grid;grid-template-columns:30% 1fr;gap:12px;font-size:15px}
+#atlas-guide dt{color:var(--gold);overflow-wrap:anywhere}
+#atlas-guide dd{margin:0}
+
+/* The gloss already names the object. Keep the painted labels on touch screens. */
+@media(hover:hover){
+  .stacks-object[data-gloss] em{display:none}
+}
+
+.atlas-route{
+  --accent:var(--rubric);--edge:#70482180;--well:#fff7df54;--wash:#9e612720;
+  box-sizing:border-box;margin:12px 0;padding:8px 12px;border-inline-start:2px solid var(--edge);
+  background:var(--well);color:var(--ink-page);font:15px/1.45 var(--serif);
+}
+.atlas-route h3{margin:0 0 4px;color:var(--accent);font:600 16px/1.3 var(--serif)}
+.atlas-route p{margin:0 0 8px}
+.atlas-route .route-actions{display:flex;flex-wrap:wrap;gap:6px}
+.atlas-route .atlas-action{color:var(--accent);border:1px solid var(--edge);background:var(--well);min-height:var(--touch);padding:5px 9px;font:14px/1.3 var(--serif)}
+.atlas-route .atlas-action:hover{color:var(--accent);background:var(--wash);border-color:var(--accent)}
+.atlas-route [data-route-open]{border-color:var(--accent)}
+#atlas-first-route{
+  --accent:var(--gold);--edge:var(--gold-soft);--well:#03132480;--wash:#dfbd7e26;
+  position:fixed;inset:auto 3% 76px auto;z-index:4;width:min(300px,calc(100vw - 32px));
+  max-height:calc(100dvh - 180px);overflow:auto;margin:0;padding:12px 14px;border:1px solid var(--brass);border-radius:3px;
+  background:var(--night-ground);color:var(--ivory);box-shadow:0 8px 28px #01060db3;
+}
+body:is(.quiet,.reading,:has(#panel:not([hidden]),#results:not([hidden]))) #atlas-first-route{display:none}
+.atlas-route+.folio-tools button[data-tool=formula]{box-shadow:inset 0 -2px var(--rubric);background:#9e61271c}
+@media(max-width:900px),(max-height:560px){
+  .masthead h1{display:flow-root;width:fit-content}
+  .masthead .atlas-help{position:relative;inset:auto;transform:none}
+  #atlas-first-route{inset:124px 16px auto auto;max-height:calc(100dvh - 200px)}
+}
+@media(max-height:410px) and (orientation:landscape){
+  #atlas-first-route{inset:124px auto auto 16px;width:min(330px,45vw);padding:8px 12px;font-size:14px;max-height:calc(100dvh - 190px)}
+}

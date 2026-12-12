@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One command that says whether the repository is in a good state.
-#   scripts/check.sh               catalogue check + regenerate sky.json and the census
+#   scripts/check.sh               catalogue check, regenerate sky.json and the census, check the
+#                                  star map's hand-written Lean references (check_site_data.py)
 #   scripts/check.sh --lean        also: full Lean build with no sorry/axiom, the statement library,
 #                                  and lake comparator on every proved entry (sandboxed: Linux only)
 #   scripts/check.sh --lean --no-sandbox   the same on macOS, comparator without its sandbox
@@ -11,6 +12,8 @@ cd "$(dirname "$0")/.."
 python3 scripts/check_catalog.py > /dev/null
 echo "catalogue: ok"
 python3 scripts/export_sky.py
+python3 scripts/check_site_data.py
+python3 scripts/readme_progress.py
 if compgen -G "census/raw/*.json" > /dev/null; then python3 scripts/build_census.py; fi
 
 if [[ "${1:-}" == "--lean" ]]; then

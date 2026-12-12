@@ -12,6 +12,8 @@ The first three together form the derivation order: a parent comes before its ch
 union must be acyclic. `from` adds source nodes (FormalChem:<id>, lean_dft:<Module>) with
 `formalized_in` edges. Links are curated claims, like `who` and `year`; edges extracted from
 compiled Lean proofs will be added as a separate kind, never mixed into these.
+Propositions can have their own `depends` links to other active propositions. Those links
+form an independent prerequisite graph and are validated by `check`.
 
     python3 scripts/graph.py check            errors (exit 1) and warnings
     python3 scripts/graph.py stats            counts, hubs, unlinked theories
@@ -22,6 +24,7 @@ compiled Lean proofs will be added as a separate kind, never mixed into these.
     python3 scripts/graph.py export OUT       node-link JSON for graph tools
 """
 import json
+import re
 import sys
 import tomllib
 from collections import Counter, deque
@@ -102,6 +105,56 @@ def check_links(theories):
             if rel == "depends" and b in theories and a in reach(kids, b, skip=a, only="depends"):
                 warnings.append(f"{a} depends {b}: already implied through another prerequisite")
     return errors, warnings
+
+
+def is_proposition_id(pid, parent=None):
+    """A permanent proposition id has its theory id followed by a positive integer."""
+    return (isinstance(pid, str) and re.fullmatch(r"[^.\s]+\.[1-9][0-9]*", pid) is not None
+            and (parent is None or pid.rpartition(".")[0] == parent))
+
+
+def check_proposition_links(theories):
+    """Check the spelling, targets, and acyclicity of explicit proposition dependencies."""
+    active, retired = {}, set()
+    for parent, theory in theories.items():
+        propositions = theory.get("propositions", [])
+        if not isinstance(propositions, list):
+            continue  # detected by the catalogue schema checker
+        for prop in propositions:
+            if not isinstance(prop, dict) or not is_proposition_id(prop.get("id"), parent):
+                continue
+            if prop.get("retired") is True:
+                retired.add(prop["id"])
+            else:
+                active[prop["id"]] = prop
+
+    errors = []
+    prerequisites = {pid: {} for pid in active}
+    for pid, prop in active.items():
+        depends = prop.get("depends", [])
+        if not isinstance(depends, list):
+            errors.append(f"{pid}: depends must be a list of proposition IDs")
+            continue
+        seen = set()
+        for target in depends:
+            if not is_proposition_id(target):
+                errors.append(f"{pid}: invalid proposition dependency {target!r}")
+                continue
+            where = f"{pid} depends {target}"
+            if target in seen:
+                errors.append(f"{where}: duplicate proposition dependency")
+            elif target == pid:
+                errors.append(f"{where}: links to itself")
+            elif target in retired:
+                errors.append(f"{where}: retired proposition {target}")
+            elif target not in active:
+                errors.append(f"{where}: unknown proposition {target}")
+            else:
+                prerequisites[pid][target] = "depends"
+            seen.add(target)
+    if cycle := find_cycle(prerequisites):
+        errors.append("proposition dependency cycle: " + " -> ".join(cycle))
+    return errors
 
 
 def reach(kids, start, skip=None, only=None):
@@ -186,6 +239,7 @@ def main(argv):
         return 2
     if cmd == "check":
         errors, warnings = check_links(theories)
+        errors += check_proposition_links(theories)
         for w in warnings:
             print(f"warning {w}")
         for e in errors:
