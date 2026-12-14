@@ -203,8 +203,15 @@ def proposition_declaration_line(file, lean, anchor=None, *, kind="theorem"):
     matches = {}
     for number, row in enumerate(file.read_text().splitlines(), 1):
         if match := pattern.match(row):
-            matches.setdefault(match[1], number)
-    return next((matches[name] for name in spellings if name in matches), None)
+            matches.setdefault(match[1], []).append(number)
+    lines = next((matches[name] for name in spellings if name in matches), [])
+    if len(lines) <= 1:
+        return lines[0] if lines else None
+    # Repeated short names in distinct namespaces need a qualified match.
+    from vendor_declaration_census import scan_file
+    exact = [row["line"] for row in scan_file(file, "")
+             if row["name"] == lean and row["line"] in lines]
+    return exact[0] if len(exact) == 1 else None
 
 
 def valid_proposition_review(value):

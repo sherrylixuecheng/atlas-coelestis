@@ -1,14 +1,14 @@
 # 命题科学预审 · Scientific pre-review
 
-这是 AI 对照 Lean 声明、相关定义与目录设定写成的工作底稿。截至 2026 年 12 月 13 日，当前目录包含 **1,227 条**预审记录，并为每条记录提供了[标题评级](titles.json)。这些记录不是领域专家的独立科学审核，也不表示已逐篇对照原始文献。
+这是 AI 对照 Lean 声明、相关定义与目录设定写成的工作底稿。截至 2026 年 12 月 14 日，当前目录包含 **2,332 条**预审记录，并为每条记录提供了[标题评级](titles.json)。这些记录不是领域专家的独立科学审核，也不表示已逐篇对照原始文献。
 
-As of 13 December 2026, these working notes cover **1,227 propositions**, comparing each indexed Lean declaration with the scope of its catalogue entry. They are preliminary and carry no human sign-off. Only the [selected literature comparisons](comparisons.md) cite external sources. Each proposition title is rated against its own Lean declaration in [titles.json](titles.json).
+As of 14 December 2026, these working notes cover **2,332 propositions**, comparing each indexed Lean declaration with the scope of its catalogue entry. They are preliminary and carry no human sign-off. Only the [selected literature comparisons](comparisons.md) cite external sources. Each proposition title is rated against its own Lean declaration in [titles.json](titles.json).
 
 | 方向 | 子命题 | 工作底稿 |
 |---|---:|---|
-| 01–20 | 485 | [量子基础、多体、电子结构、统计力学与动力学等](directions-01-20.json) |
-| 21–40 | 383 | [化学基础、电化学、光谱、经典与现代物理等](directions-21-40.json) |
-| 41–55 | 359 | [统计物理、量子信息、天体物理与材料等](directions-41-55.json) |
+| 01–20 | 728 | [量子基础、多体、电子结构、统计力学与动力学等](directions-01-20.json) |
+| 21–40 | 721 | [化学基础、电化学、光谱、经典与现代物理等](directions-21-40.json) |
+| 41–55 | 821 | [统计物理、量子信息、天体物理与材料等](directions-41-55.json) |
 
 **建议先读[重点命题的文献对读与反例](comparisons.md)**。其中对 QM-14、DF-15 等条目标明了参考版本。对读分为论文正文、摘要和参照材料。未列出的命题按目录及本地源码预审，涉及一般理论的比较仍须回到相应版本的原始文献核对。
 

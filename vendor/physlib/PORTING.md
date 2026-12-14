@@ -9,11 +9,11 @@
 - Built as workspace libraries `Physlib`, `PhyslibAlpha` and `QuantumInfo`, which are not default targets: `lake
   build` compiles only the modules that lean_dft, Englib and the repository's `CoelestisImports.lean` import. That
   file imports every module a catalogue entry names in `from` (2026-12-12: 37 modules); `scripts/check_catalog.py`
-  fails when one is missing. The 4 files fixed for those modules are marked "(catalogue imports)" below. Englib's `Physlib.Units` import is served
+  fails when one is missing. The 7 files fixed for those modules are marked "(catalogue imports)" below. Englib's `Physlib.Units` import is served
   from here (it was `vendor/physlib-units/` before; those 3 files are identical to this copy).
 - Ported together with lean_dft; see `../lean_dft/PORTING.md` for the build result and the notes.
 
-## Changes against upstream (16 files)
+## Changes against upstream (19 files)
 
 ### Physlib @ `7d983883` (physlib v4.36.0, `Physlib/`): 5 files
 
@@ -39,10 +39,12 @@
 | `QuantumInfo/Entropy/Relative.lean` | `simp` no longer expands `⟪v i, ∑ j, …⟫` for the eigenbasis (see `HermitianMat/CFC.lean`) | add `inner_sum, inner_smul_right, inner_smul_right_eq_smul` to one `simp` set |
 | `QuantumInfo/Entropy/SSA.lean` (catalogue imports) | in `Matrix.opNorm_reindex_proven`, `aesop` no longer closes the reindexed `mulVec` sum, and `simp [Matrix.mulVec, dotProduct]` leaves the inner sum reindexed by `f.symm` | `aesop` → `simp [Matrix.submatrix_mulVec_equiv, Function.comp_def]`; after that `simp` add `congr 1; refine Finset.sum_congr rfl fun x _ => ?_` and `exact congrArg (‖·‖ ^ 2) (Equiv.sum_comp f.symm fun j => A (e.symm x) j * a.ofLp j).symm` |
 
-### PhyslibAlpha @ `7d983883` (physlib v4.36.0, `PhyslibAlpha/`): 2 files
+### PhyslibAlpha @ `7d983883` (physlib v4.36.0, `PhyslibAlpha/`): 5 files
 
 | File | Cause | Change |
 |---|---|---|
 | `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Uniform.lean` (catalogue imports) | `spectralRadius_le_nnNorm` (now an alias of `spectralRadius_le_eNorm`) takes the scalar field explicitly | `spectralRadius_le_nnNorm x` → `spectralRadius_le_nnNorm ℝ x` |
 | `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Spectrum.lean` (catalogue imports) | `spectrum.isCompact` takes the scalar field explicitly; `spectralRadius` is now a supremum of `‖·‖ₑ`, not of `↑‖·‖₊` | `spectrum.isCompact (closedGenerator a)` → `spectrum.isCompact ℝ (closedGenerator a)`; `nnnorm_aeval_closedGenerator`: add `simp only [enorm_eq_nnnorm]` after the last `rw` |
 | `PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/Stinespring/Dilation.lean` (catalogue imports, QI-03) | `simp` no longer rewrites `inner` over sums and scalars without being told, leaving goals such as `inner h (x + y) = inner h x + inner h y` | add `inner_add_right`, `inner_add_left` or `inner_smul_right`/`inner_smul_left` to the six `simp` calls in `baseFunctional` and `sesquiBilinear`; drop the trailing `ring` that `simp` now makes redundant |
+| `PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/Uncertainty.lean` (catalogue imports, QD-03) | `Matrix.rank` is now `A.cRank.toNat`; unfolding it no longer gives `finrank` of the range, so `omega` in `finrank_ker_transpose` fails | `rw [rank, rank] at h3` → `rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin] at h3` |
+| `PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/Basic.lean` (catalogue imports, PP-01) | under the module system, `Module.Finite.tensorProduct` (`Mathlib.RingTheory.TensorProduct.Finite`) is not in the public import closure, so `Module.Finite ℝ (Lorentz.CoVector ⊗[ℝ] 𝔤)` fails to synthesize at the `Module.Finite ℝ (GaugeBoson 𝔤)` instance | add `public import Mathlib.RingTheory.TensorProduct.Finite` |

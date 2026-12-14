@@ -34,19 +34,19 @@
   </g>
   <g transform="translate(710 126)">
     <use xlink:href="#scale"/>
-    <g transform="rotate(-77.6404)" fill="#f6d694">
+    <g transform="rotate(-23.5584)" fill="#f6d694">
       <path d="M-4 -71L0 -94L4 -71L0 -76Z"/>
     </g>
-    <text y="14" font-size="51">140</text>
+    <text y="14" font-size="51">272</text>
     <text y="56" fill="#cfb47e" font-size="18">III</text>
     <text y="137" font-size="23">本库证明</text>
   </g>
   <g transform="translate(990 126)">
     <use xlink:href="#scale"/>
-    <g transform="rotate(-69.0364)" fill="#f6d694">
+    <g transform="rotate(-67.3976)" fill="#f6d694">
       <path d="M-4 -71L0 -94L4 -71L0 -76Z"/>
     </g>
-    <text y="14" font-size="51">161</text>
+    <text y="14" font-size="51">165</text>
     <text y="56" fill="#cfb47e" font-size="18">IV</text>
     <text y="137" font-size="23">上游证明</text>
   </g>

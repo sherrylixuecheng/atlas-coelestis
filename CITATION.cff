@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Atlas Coelestis: A formal knowledge graph for research and education in the physical sciences"
+message: "If you use Atlas Coelestis in your research or teaching, please cite this repository as below. When referencing a specific theorem or imported proof indexed in the atlas, please also cite the original scientific papers and upstream Lean libraries recorded in the catalogue entry and docs/imports.md."
+type: software
+authors:
+  - family-names: Cheng
+    given-names: Lixue
+    alias: Sherry Cheng
+repository-code: "https://github.com/sherrylixuecheng/atlas-coelestis"
+url: "https://atlas-coelestis.stream"
+license: Apache-2.0
+date-released: "2026-12-14"
+keywords:
+  - Lean 4
+  - formal verification
+  - knowledge graph
+  - physical sciences
+  - quantum chemistry
+  - physics
+  - materials science

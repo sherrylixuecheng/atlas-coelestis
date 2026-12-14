@@ -8,6 +8,14 @@ The checked-in sky is ready to browse. From the project root, run the command be
 python3 -m http.server 8731 --bind 127.0.0.1 --directory site
 ```
 
+## Proposition orbits · 命题轨道
+
+Open [AN-02](http://127.0.0.1:8731/?star=AN-02&lang=en) and choose **Planetary system**. Select a gold planet to inspect a worked case and its Lean source. Select the central star for the numbered proposition’s proof references. **Neighbours** returns to theory links. Blue planets in the proposition view use only explicit proposition-level `depends`. The reference snapshot can lag behind the catalogue.
+
+打开 [AN-02](http://127.0.0.1:8731/?star=AN-02&lang=zh) 的「行星系」，点金色行星读特例，再点中央恒星追溯该命题的 Lean 引用。顶部可切换中心命题或返回「相邻理论」。DF-05 另有一个数值基准。其他有明确前置命题的条目从「行星系 → 命题轨道」进入。蓝色行星只表示目录中明确登记的前置命题。没有引用快照时仍可读源码。
+
+Gold companions follow the [editorial triage](../docs/proposition-candidates/vendor-triage.md). Keep them separate from permanent IDs and proof edges. When changing the pinned upstream revision, check the source anchors in `js/cosmos.js` against the vendored declarations and run `python3.11 -m unittest discover -s tests -p test_orbit_sources.py`.
+
 ## Discover and reflect · 探寻与思考
 
 Selected folios offer Read, Explore, Reconstruct and Lean practice with local drafts and prewritten hints. The site does not execute Lean or provide live AI. In the laboratory, **The limits of assumptions** asks for a conjecture before a curated result, while **Uncharted stars** explain gaps in the catalogue. The Almanac offers historical paths. In My Atlas, readers can record reasons between stops and compare them with catalogue relations. The private study keeps research entries locally and supports JSON backup and import. Share links include reasons only when explicitly selected. See the [user manual](../docs/guides/user-manual.md) and [discovery design](../docs/design/discovery-experience.md).

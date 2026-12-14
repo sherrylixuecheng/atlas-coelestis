@@ -6,9 +6,9 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 
 1. **The hypotheses can hold together** (the dynamics statements are not vacuous): for every
    chain length `N`, mode `p` and `ζ ≠ 0`, the pure mode `R(t) = exp(-k λ_p t/ζ) v_p` solves the
-   deterministic Rouse equation `ζ dR/dt = -k L R` (`singleMode_solves`), and it satisfies the
-   hypotheses of `rouse_modeAmplitude`, `rouse_modeDecay` and `rouse_centreOfMass_const`
-   (instantiated for `N = 3`, `p = 1`, `ζ = k = 1`).
+   deterministic Rouse equation `ζ dR/dt = -k L R` (`singleMode_solves`). For `N = 3`, `p = 1`,
+   `ζ = k = 1`, it satisfies the hypotheses of `rouse_modeAmplitude` and `rouse_modeDecay`; the
+   uniform `p = 0` mode satisfies `rouse_centreOfMass_const` with a nonzero bead-coordinate sum.
 2. **Known answers**:
    * the Rouse matrices for `N = 2` and `N = 3`: `!![1, -1; -1, 1]` and
      `!![1, -1, 0; -1, 2, -1; 0, -1, 1]`, and `0` for a single bead;
@@ -129,9 +129,13 @@ example (t : ℝ) :
   rouse_modeDecay (by norm_num) (by norm_num) one_ne_zero one_ne_zero _ _
     (fun s => singleMode_hasDerivAt 3 1 1 1 s) (fun s => singleMode_solves 3 1 one_ne_zero 1 s) t
 
-example (t : ℝ) : ∑ n, singleMode 3 1 1 1 t n = ∑ n, singleMode 3 1 1 1 0 n :=
+example (t : ℝ) : ∑ n, singleMode 3 0 1 1 t n = ∑ n, singleMode 3 0 1 1 0 n :=
   rouse_centreOfMass_const one_ne_zero _ _
-    (fun s => singleMode_hasDerivAt 3 1 1 1 s) (fun s => singleMode_solves 3 1 one_ne_zero 1 s) t
+    (fun s => singleMode_hasDerivAt 3 0 1 1 s) (fun s => singleMode_solves 3 0 one_ne_zero 1 s) t
+
+/-- The uniform solution has a nonzero conserved bead-coordinate sum. -/
+theorem singleMode_zero_sum (t : ℝ) : ∑ n, singleMode 3 0 1 1 t n = 3 := by
+  simp [singleMode, (rouse_zeroMode 3).1, (rouse_zeroMode 3).2]
 
 /-- The mode amplitude of the `N = 2` pure internal mode is nonzero, so the decay statement is
 not about a vanishing quantity. -/

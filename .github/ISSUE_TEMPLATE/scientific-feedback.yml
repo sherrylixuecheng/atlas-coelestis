@@ -1,0 +1,43 @@
+name: "Scientific feedback / counterexample · 科学审阅、缺失假设或反例"
+description: "Report a missing hypothesis, a counterexample, an inaccurate statement, or a literature/explanation fix (no Lean required)."
+title: "[Science] "
+labels: ["science-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping sharpen the atlas. You do **not** need to know Lean to file this issue—pointing out an unstated physical assumption, a boundary counterexample, or a missing citation is a first-class contribution.
+        感谢你的审阅与指正。无需会写 Lean，指出遗漏的物理假设、反例或文献修正都是极有价值的贡献。
+  - type: input
+    id: catalogue_id
+    attributes:
+      label: "Catalogue / Proposition ID · 目录或子命题编号"
+      description: "e.g. QM-02, SS-01.2, NE-13"
+      placeholder: "QM-02.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What kind of issue is this? · 问题类型"
+      options:
+        - "Missing hypothesis / hidden assumption (缺少前提假设)"
+        - "Counterexample to the stated claim (存在反例)"
+        - "Scope / physical setting mismatch (适用范围或物理模型不符)"
+        - "Citation / provenance / attribution fix (文献、出处或署名修正)"
+        - "Bilingual explanation improvement (双语讲解改进)"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details & counterexample · 具体说明与反例"
+      description: "Which sentence or assumption is unclear or missing? What fails if it is dropped?"
+      placeholder: "e.g. In QM-02, if Hermiticity is dropped while eigenvalues stay {0, 1}..."
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: "Reference / source (optional) · 原始文献或依据（可选）"
+      description: "DOI, arXiv ID, textbook page, or URL if applicable."

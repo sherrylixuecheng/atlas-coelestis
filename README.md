@@ -98,9 +98,9 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 <!-- database-summary -->
 
-**55 research directions · 659 entries · 673 catalogue links**<br>
-[**301 entries have Lean proofs for their stated scope**](#evidence). Of these, 161 are credited to upstream libraries and 140 to local declarations (1 wrapped from upstream).<br>
-[**1227 numbered propositions**](docs/proposition-candidates/) across **379 entries**. Independent human reviews recorded for 0.
+**55 research directions · 659 entries · 687 catalogue links**<br>
+[**437 entries have Lean proofs for their stated scope**](#evidence). Of these, 165 are credited to upstream libraries and 272 to local declarations (1 wrapped from upstream).<br>
+[**2433 numbered propositions**](docs/proposition-candidates/) across **537 entries**. Independent human reviews recorded for 0.
 
 <!-- /database-summary -->
 
@@ -288,29 +288,29 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 <!-- catalogue-counts -->
 
-![Catalogued 659, Reviews recorded 0, Local proofs 140, Upstream proofs 161](docs/assets/progress-en.svg)
+![Catalogued 659, Reviews recorded 0, Local proofs 272, Upstream proofs 165](docs/assets/progress-en.svg)
 
 <details>
 <summary>Explore the database counts and how to read them</summary>
 
 | Catalogue entries | Local statement reviews | Local proofs¹ | Upstream proofs² |
 |:---:|:---:|:---:|:---:|
-| **659** | **0** | **140** | **161** |
+| **659** | **0** | **272** | **165** |
 
 | Remaining entries | Count |
 |---|---:|
-| Partial upstream coverage | 74 |
-| Statements only, including upstream | 9 |
-| Awaiting formalization | 275 |
+| Partial upstream coverage | 96 |
+| Statements only, including upstream | 8 |
+| Awaiting formalization | 118 |
 | Disputed | 0 |
 
-Each catalogue ID counts once. Local `proved` entries name **746 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Each catalogue ID counts once. Local `proved` entries name **1600 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
-The catalogue cites **772 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **392 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
+The catalogue cites **777 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **1224 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **2430 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **1224 distinct numbered Lean declarations** and **460 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **2426 distinct numbered Lean declarations** and **1103 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
 
 </details>
 
@@ -352,31 +352,31 @@ The Lean libraries this atlas builds on. Each bar counts the catalogue entries a
 
 | Library | How | proved upstream | partial | statement only | Fields |
 |:--|:--|--:|--:|--:|--:|
-| [FormalChem](https://github.com/FormalChem/FormalChem) | vendored | 92 | 9 | 10 | 24 |
-| [lean_dft](https://github.com/hyllios/lean_dft) | vendored | 40 | 21 | 0 | 18 |
-| [physlib](https://github.com/leanprover-community/physlib) | vendored | 19 | 31 | 0 | 11 |
-| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | vendored | 6 | 10 | 0 | 12 |
-| [Lightlike](https://github.com/LightLikeProject/lightlike) | vendored | 11 | 1 | 0 | 2 |
-| [fqchem](https://github.com/the-matter-lab/fqchem) | vendored | 2 | 5 | 0 | 8 |
-| [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | 4 | 3 | 0 | 8 |
-| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | vendored | 4 | 3 | 0 | 4 |
-| [crnt-lean](https://github.com/marpaia/crnt-lean) | vendored | 3 | 0 | 0 | 1 |
-| [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | vendored | 3 | 0 | 0 | 1 |
-| [hilbert6](https://github.com/hilbert6/hilbert6) | vendored | 1 | 2 | 0 | 2 |
-| [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | vendored | 0 | 2 | 0 | 2 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | vendored | 1 | 1 | 0 | 2 |
+| [FormalChem](https://github.com/FormalChem/FormalChem) | vendored | 92 | 11 | 9 | 26 |
+| [lean_dft](https://github.com/hyllios/lean_dft) | vendored | 51 | 55 | 0 | 18 |
+| [physlib](https://github.com/leanprover-community/physlib) | vendored | 30 | 51 | 0 | 14 |
+| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | vendored | 6 | 14 | 0 | 18 |
+| [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | vendored | 17 | 0 | 0 | 1 |
+| [Lightlike](https://github.com/LightLikeProject/lightlike) | vendored | 15 | 1 | 0 | 2 |
+| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | vendored | 12 | 3 | 0 | 4 |
+| [fqchem](https://github.com/the-matter-lab/fqchem) | vendored | 2 | 10 | 0 | 11 |
+| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | vendored | 0 | 11 | 0 | 2 |
+| [hilbert6](https://github.com/hilbert6/hilbert6) | vendored | 1 | 7 | 0 | 2 |
+| [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | 4 | 4 | 0 | 8 |
+| [crnt-lean](https://github.com/marpaia/crnt-lean) | vendored | 7 | 0 | 0 | 1 |
+| [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | vendored | 6 | 0 | 0 | 1 |
+| [Lean-QECert](https://github.com/QudeLeap/Lean-QECert) | vendored | 6 | 0 | 0 | 1 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | vendored | 3 | 2 | 0 | 2 |
+| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | vendored | 2 | 3 | 0 | 4 |
+| [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | vendored | 0 | 4 | 0 | 1 |
+| [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | vendored | 0 | 3 | 0 | 2 |
+| [biocore-lean](https://github.com/BogdanDidenko/biocore-lean) | vendored | 0 | 3 | 0 | 1 |
+| [BosonicLean](https://github.com/etjoa002/BosonicLean) | vendored | 0 | 3 | 0 | 1 |
+| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | vendored | 0 | 3 | 0 | 5 |
+| [Englib](https://github.com/englib-community/Englib) | vendored | 0 | 2 | 0 | 3 |
 | [gleason-theorem](https://github.com/markkasaurus/gleason-theorem-lean) | vendored | 2 | 0 | 0 | 1 |
 | [GRLab](https://github.com/BrandonMYates/grlab) | vendored | 0 | 2 | 0 | 1 |
-| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | vendored | 0 | 2 | 0 | 2 |
-| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | vendored | 0 | 2 | 0 | 2 |
-| [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | vendored | 0 | 2 | 0 | 1 |
-| [biocore-lean](https://github.com/BogdanDidenko/biocore-lean) | vendored | 0 | 1 | 0 | 1 |
-| [BosonicLean](https://github.com/etjoa002/BosonicLean) | vendored | 0 | 1 | 0 | 1 |
-| [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | vendored | 1 | 0 | 0 | 1 |
-| [Englib](https://github.com/englib-community/Englib) | vendored | 0 | 1 | 0 | 1 |
-| [Lean-QECert](https://github.com/QudeLeap/Lean-QECert) | vendored | 1 | 0 | 0 | 1 |
 | [Lean-QIT](https://github.com/QuAIR/Lean-QIT) | vendored | 0 | 1 | 0 | 1 |
-| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | vendored | 0 | 1 | 0 | 1 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | vendored | 1 | 0 | 0 | 1 |
 | [stereolib](https://github.com/graviterra/stereolib) | vendored | 0 | 1 | 0 | 1 |
 | [wallpaper-groups](https://github.com/txyyss/wallpaper-groups) | vendored | 1 | 0 | 0 | 1 |
@@ -422,6 +422,22 @@ python3 scripts/graph.py ready
 The first Lean build can take considerable time. [contribution guide](CONTRIBUTING.md) describes statement review, proof admission and the checks for each kind of change. The [import notes](docs/imports.md) document third-party work and its licences.
 
 </details>
+
+## Citation
+
+If you use **Atlas Coelestis** in your research or teaching, please cite this repository (also available via GitHub’s **Cite this repository** button from [CITATION.cff](CITATION.cff)):
+
+```bibtex
+@software{cheng2026atlascoelestis,
+  author  = {Cheng, Lixue},
+  title   = {{Atlas Coelestis}: A formal knowledge graph for research and education in the physical sciences},
+  year    = {2026},
+  url     = {https://github.com/sherrylixuecheng/atlas-coelestis},
+  note    = {Interactive star chart at https://atlas-coelestis.stream}
+}
+```
+
+When referencing a specific theory or imported proof indexed in the atlas, please also cite the original scientific papers and upstream Lean libraries recorded in that entry and [docs/imports.md](docs/imports.md).
 
 ## License
 

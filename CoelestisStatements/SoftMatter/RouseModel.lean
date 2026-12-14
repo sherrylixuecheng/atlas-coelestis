@@ -27,9 +27,9 @@ overdamped deterministic dynamics `ζ dR/dt = -k L R` the mode amplitudes decoup
 minus adjacency matrix, the same convention as the Rouse matrix; `rouseMatrix_apply` spells out the
 entries). One Cartesian component of the positions is a vector `R(t) ∈ ℝ^N`; the three components
 obey the same equation independently. Mode amplitudes are the unnormalized projections
-`X_p = v_p · R` (`⬝ᵥ`). The dynamical identities allow nonzero real `ζ` and `k`; physical
-relaxation (rather than growth) requires `ζ > 0` and `k > 0`, which are not assumed in their
-signatures. The statements are:
+`X_p = v_p · R` (`⬝ᵥ`). The mode-amplitude and centre-of-mass identities require only `ζ ≠ 0`; the
+relaxation-time identities also require `k ≠ 0`. Physical relaxation (rather than growth) requires
+`ζ > 0` and `k > 0`, which are not assumed in their signatures. The statements are:
 
 * `rouseMatrix_apply`: entries of `L` (diagonal = number of springs at the bead, `-1` for neighbours).
 * `rouseMatrix_mulVec_rouseMode`: `L v_p = λ_p v_p` (for every natural `p`).

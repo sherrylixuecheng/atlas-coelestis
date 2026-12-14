@@ -6,6 +6,7 @@ Authors: Jinzheng Li, Nathaneal Sajan, Joseph Tooby-Smith
 module
 
 public import PhyslibAlpha.SpaceAndTime.SpaceTime.SpaceTimeDerivAlgebra
+public import Mathlib.RingTheory.TensorProduct.Finite
 /-!
 # The gauge-boson field of a gauge theory
 

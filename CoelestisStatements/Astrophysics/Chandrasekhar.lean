@@ -1,0 +1,125 @@
+import CoelestisStatements.Astrophysics.VirialStar
+
+set_option autoImplicit false
+
+/-!
+# AC-08 · Chandrasekhar mass of an index-3 polytrope (ultra-relativistic white dwarf)
+
+In the ultra-relativistic limit a fully degenerate electron gas has the equation of state
+`P = K ρ^(4/3)`, a polytrope of index `n = 3`. With the Lane–Emden substitution
+`ρ(r) = ρ_c θ(r/α)³` and the length scale
+
+  `α² = (n + 1) K ρ_c^(1/n − 1) / (4π G)`, which for `n = 3` is `α² = K ρ_c^(−2/3) / (π G)`,
+
+the star has radius `R = α ξ₁` (`ξ₁` the first zero of `θ`) and mass
+
+  `M = ∫₀^R 4π r² ρ dr = 4π α³ ρ_c ξ₁² |θ'(ξ₁)| = 4π (K/(πG))^(3/2) ξ₁² |θ'(ξ₁)|`.
+
+Because `α³ ρ_c = (K/(πG))^(3/2)` the central density cancels: every index-3 polytrope with the
+same `K` and `G` has the same mass, the Chandrasekhar mass, while its radius
+`R = √(K/(πG)) ρ_c^(−1/3) ξ₁`; the limit as `ρ_c → ∞` is not separately proved.
+The row's formula was checked against the convention above and is correct as given.
+
+Typical physical hypotheses (each theorem states its own assumptions):
+* `θ` solves the index-3 Lane–Emden equation (AC-01 `IsLaneEmdenSolution 3 θ`) and `ξ₁ > 0` is its
+  first zero: `θ > 0` on `[0, ξ₁)` and `θ(ξ₁) = 0` (AC-08.1 instead covers any index and zero);
+* the density profile `ρ(r) = ρ_c θ(r/α)³` with `ρ_c > 0`, `α > 0`, `α² = K ρ_c^(−2/3)/(π G)`;
+* for the equilibrium statement, the equation of state `P = K ρ^(4/3)` (real power).
+
+Results:
+* AC-08.1 (any index `n`, derived from the Lane–Emden equation in divergence form via AC-13):
+  `∫₀^(a ξ₁) 4π r² ρ_c θ(r/a)^n dr = 4π a³ ρ_c (−ξ₁² θ'(ξ₁))` whenever `θ(ξ₁) = 0`.
+* AC-08.2: at a first zero `θ'(ξ₁) ≤ 0`, so `|θ'(ξ₁)| = −θ'(ξ₁)`.
+* AC-08.3: the index-3 polytrope with the Lane–Emden profile is a Newtonian hydrostatic star
+  (AC-13 `IsHydrostaticStar`) of radius `α ξ₁`, with enclosed mass `m(r) = ∫₀^r 4π s² ρ(s) ds`.
+* AC-08.4 (scaling): `M = 4π α³ ρ_c ξ₁² |θ'(ξ₁)|`.
+* AC-08.5 (Chandrasekhar mass): `M = 4π (K/(πG))^(3/2) ξ₁² |θ'(ξ₁)|`.
+* AC-08.6: `M` is the same for any two central densities.
+* AC-08.7: the radius is `α ξ₁ = √(K/(πG)) ρ_c^(−1/3) ξ₁`.
+
+Proof sketch: AC-13.5 turns the Lane–Emden solution into a hydrostatic star with enclosed mass
+`−4π a³ ρ_c (r/a)² θ'(r/a)`, and AC-13.1 identifies that mass with the integral of `4π r² ρ`.
+The integrand is non-negative up to the first zero, which gives the sign of `θ'(ξ₁)`. The equation
+of state agrees with `P_c θ⁴`, `P_c = K ρ_c^(4/3)`, on `[0, R]` because `θ ≥ 0` there, and
+`4 P_c = 4π G α² ρ_c²` is the `n = 3` case of the AC-13.5 scale condition. Real-power algebra gives
+`α³ ρ_c = (K/(πG))^(3/2)`.
+
+Not covered: the existence of an index-3 Lane–Emden solution with a first zero (no closed form;
+the origin is a singular point), so the numerical value `ξ₁² |θ'(ξ₁)| ≈ 2.018` and hence
+`M_Ch ≈ 5.84 μ_e⁻² M_☉` are not proved; the derivation of `K = (hc/8)(3/π)^(1/3)/(m_u μ_e)^(4/3)`
+from the ultra-relativistic degenerate electron gas (SR-06 energy–momentum relation, Fermi
+statistics); the full Chandrasekhar equation of state interpolating between `n = 3/2` and `n = 3`
+and the statement that `M_Ch` is a maximum mass; general-relativistic, rotating, magnetic and
+finite-temperature corrections. Positivity of `K` and `G` is not assumed separately: `α² > 0`
+with `ρ_c > 0` forces `K/(πG) > 0`, which is all the proofs use; physical models need `K > 0`, `G > 0`.
+-/
+
+namespace Coelestis.Astrophysics
+
+open Real Set intervalIntegral
+
+/-- AC-08.1: for a Lane–Emden solution of any index `n` with a zero at `ξ₁ > 0`, the mass integral
+of the profile `ρ = ρ_c θ(r/a)^n` over the star of radius `a ξ₁` is `4π a³ ρ_c (−ξ₁² θ'(ξ₁))`. -/
+theorem IsLaneEmdenSolution.mass_integral {n : ℕ} {θ : ℝ → ℝ}
+    (hθ : IsLaneEmdenSolution n θ) {a ρc ξ₁ : ℝ} (ha : 0 < a) (hξ₁ : 0 < ξ₁)
+    (hzero : θ ξ₁ = 0) :
+    ∫ r in (0)..(a * ξ₁), 4 * π * r ^ 2 * (ρc * θ (r / a) ^ n) =
+      4 * π * a ^ 3 * ρc * (-(ξ₁ ^ 2 * deriv θ ξ₁)) := by
+  sorry
+
+/-- AC-08.2: at the first zero `ξ₁` of a Lane–Emden solution, `θ'(ξ₁) ≤ 0`. -/
+theorem IsLaneEmdenSolution.deriv_nonpos_of_firstZero {n : ℕ} {θ : ℝ → ℝ}
+    (hθ : IsLaneEmdenSolution n θ) {ξ₁ : ℝ} (hξ₁ : 0 < ξ₁)
+    (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ) (hzero : θ ξ₁ = 0) :
+    deriv θ ξ₁ ≤ 0 := by
+  sorry
+
+/-- AC-08.3: an index-3 polytrope `P = K ρ^(4/3)` with density `ρ = ρ_c θ(r/α)³`, where `θ` is a
+Lane–Emden solution of index 3 with first zero `ξ₁` and `α² = K ρ_c^(−2/3)/(π G)`, is a Newtonian
+hydrostatic star of radius `α ξ₁` whose enclosed mass is `m(r) = ∫₀^r 4π s² ρ(s) ds`. -/
+theorem chandrasekhar_isHydrostaticStar {K G ρc α ξ₁ : ℝ} {θ ρ P : ℝ → ℝ}
+    (hρc : 0 < ρc) (hα : 0 < α) (hαsq : α ^ 2 = K * ρc ^ (-(2 / 3 : ℝ)) / (π * G))
+    (hθ : IsLaneEmdenSolution 3 θ) (hξ₁ : 0 < ξ₁) (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ)
+    (hzero : θ ξ₁ = 0) (hρ : ∀ r, ρ r = ρc * θ (r / α) ^ 3)
+    (hEoS : ∀ r, P r = K * ρ r ^ (4 / 3 : ℝ)) :
+    IsHydrostaticStar G (α * ξ₁) ρ P (fun r => ∫ s in (0)..r, 4 * π * s ^ 2 * ρ s) := by
+  sorry
+
+/-- AC-08.4 (mass scaling): the mass of the index-3 Lane–Emden star is
+`M = ∫₀^(α ξ₁) 4π r² ρ dr = 4π α³ ρ_c ξ₁² |θ'(ξ₁)|`. -/
+theorem chandrasekhar_mass_scaling {ρc α ξ₁ : ℝ} {θ ρ : ℝ → ℝ} (hα : 0 < α)
+    (hθ : IsLaneEmdenSolution 3 θ) (hξ₁ : 0 < ξ₁) (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ)
+    (hzero : θ ξ₁ = 0) (hρ : ∀ r, ρ r = ρc * θ (r / α) ^ 3) :
+    ∫ r in (0)..(α * ξ₁), 4 * π * r ^ 2 * ρ r =
+      4 * π * α ^ 3 * ρc * (ξ₁ ^ 2 * |deriv θ ξ₁|) := by
+  sorry
+
+/-- AC-08.5 (Chandrasekhar mass): `M = 4π (K/(πG))^(3/2) ξ₁² |θ'(ξ₁)|` for the index-3 polytrope
+with `α² = K ρ_c^(−2/3)/(π G)`. -/
+theorem chandrasekhar_mass {K G ρc α ξ₁ : ℝ} {θ ρ : ℝ → ℝ}
+    (hρc : 0 < ρc) (hα : 0 < α) (hαsq : α ^ 2 = K * ρc ^ (-(2 / 3 : ℝ)) / (π * G))
+    (hθ : IsLaneEmdenSolution 3 θ) (hξ₁ : 0 < ξ₁) (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ)
+    (hzero : θ ξ₁ = 0) (hρ : ∀ r, ρ r = ρc * θ (r / α) ^ 3) :
+    ∫ r in (0)..(α * ξ₁), 4 * π * r ^ 2 * ρ r =
+      4 * π * (K / (π * G)) ^ (3 / 2 : ℝ) * (ξ₁ ^ 2 * |deriv θ ξ₁|) := by
+  sorry
+
+/-- AC-08.6: the mass of the index-3 Lane–Emden star does not depend on the central density:
+two stars with the same `K`, `G`, `θ`, `ξ₁` and central densities `ρ_c`, `ρ_c'` (scales `α`, `α'`)
+have equal mass. -/
+theorem chandrasekhar_mass_independent {K G ρc ρc' α α' ξ₁ : ℝ} {θ ρ ρ' : ℝ → ℝ}
+    (hρc : 0 < ρc) (hα : 0 < α) (hαsq : α ^ 2 = K * ρc ^ (-(2 / 3 : ℝ)) / (π * G))
+    (hρc' : 0 < ρc') (hα' : 0 < α') (hαsq' : α' ^ 2 = K * ρc' ^ (-(2 / 3 : ℝ)) / (π * G))
+    (hθ : IsLaneEmdenSolution 3 θ) (hξ₁ : 0 < ξ₁) (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ)
+    (hzero : θ ξ₁ = 0) (hρ : ∀ r, ρ r = ρc * θ (r / α) ^ 3)
+    (hρ' : ∀ r, ρ' r = ρc' * θ (r / α') ^ 3) :
+    ∫ r in (0)..(α * ξ₁), 4 * π * r ^ 2 * ρ r = ∫ r in (0)..(α' * ξ₁), 4 * π * r ^ 2 * ρ' r := by
+  sorry
+
+/-- AC-08.7: the radius of the index-3 Lane–Emden star is `α ξ₁ = √(K/(πG)) ρ_c^(−1/3) ξ₁`. -/
+theorem chandrasekhar_radius {K G ρc α ξ₁ : ℝ} (hρc : 0 < ρc) (hα : 0 < α)
+    (hαsq : α ^ 2 = K * ρc ^ (-(2 / 3 : ℝ)) / (π * G)) :
+    α * ξ₁ = √(K / (π * G)) * ρc ^ (-(1 / 3 : ℝ)) * ξ₁ := by
+  sorry
+
+end Coelestis.Astrophysics

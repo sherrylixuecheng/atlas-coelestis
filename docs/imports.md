@@ -51,10 +51,16 @@ matrices, and the lower bound does not assume Hermiticity.
 - `from = ["lean_dft:<Module.Path>"]` names a module or a directory; the checker verifies it under
   `vendor/lean_dft/`.
 
+- `QM.Finite.Qubit` adds single-qubit Bloch identities to QM-01. `QM.Finite.Gibbs` adds the finite quantum ensemble and normalized ground-projector limit to SM-01 alongside the existing FormalChem results.
+- QA-01 also uses three PhyslibAlpha modules under `ProbabilisticTheory`: `StarAlgebra.StateUncertainty`, `HilbertSpace.State.VectorUncertainty` and `HilbertSpace.State.DensityUncertainty`. The density formulas use the algebraic trace of the underlying linear map.
+- QM-01 uses `QM.Finite.States` for finite-dimensional expectations, variances and pure-state decompositions. The Born weights sum to one in an orthonormal eigenbasis. Their interpretation as measurement probabilities remains a postulate.
+- The finite-mode Lieb principle in `QM.ManyBody.HartreeFock` is indexed once at MF-02.1 and referenced by MF-08. The commutator and occupied–virtual block results in `QM.ManyBody.HartreeFockAufbau` assume global minimization (MF-02.8, MF-04.1). MF-09.1 gives non-strict ordering only.
+
 ## AxQMLib
 
 - The Apache-2.0 [detuned two-level block](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/Concrete/DetunedRabiAbsorption.lean) and its two helper modules come from the same pinned commit as the AxQMLib postulate and majorization subset. All three files build unchanged with Lean v4.37.0-rc2. See [PORTING.md](../vendor/AxQMLib/PORTING.md).
 - AM-09.1 gives the transition probability as one minus the survival probability of a fixed two-level block. AM-09.2 gives the survival amplitude. Both require nonzero generalized Rabi frequency and start from a constant Hamiltonian with real coupling.
+- QI-07.1 and QI-07.2 take Lieb's concavity theorem from `ToMathlib.Analysis.InnerProductSpace.LiebConcavityTrace`, already built in the AxQMToMathlib subset: joint concavity of Re Tr(K† A^q K B^r) on positive semidefinite operators over the whole simplex q, r ≥ 0, q + r ≤ 1, for any K.
 
 ## Candidates not yet imported
 

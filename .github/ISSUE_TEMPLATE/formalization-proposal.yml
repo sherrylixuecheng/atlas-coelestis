@@ -1,0 +1,34 @@
+name: "Formalization or library proposal · 认领证明或推荐开源库"
+description: "Propose a Lean 4 formalization for a catalogue entry, or suggest an existing open-source Lean library to index."
+title: "[Lean] "
+labels: ["formalization"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to coordinate a Lean 4 formalization or suggest an existing open-source Lean repository (see `docs/census.md` and `docs/libraries.md` first).
+        可用此模板认领一条待证条目，或推荐尚未收录的社区开源 Lean 项目。
+  - type: input
+    id: target
+    attributes:
+      label: "Catalogue ID or Direction · 目录编号或研究方向"
+      placeholder: "e.g. QI-09, or Direction 15 (StatMech)"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Proposal type · 提议类型"
+      options:
+        - "New local statement / proof (新增本库命题或证明)"
+        - "Recommend an existing Lean library (推荐已有开源 Lean 库)"
+        - "Map an already-vendored theorem (补充已收录库的映射)"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Proposed setting, scope & source · 拟定范围、设定与来源"
+      description: "State the mathematical setting (e.g. finite-dim), key assumptions, and upstream repo/licence if recommending a library."
+    validations:
+      required: true

@@ -15,7 +15,7 @@ upper two components (positive-energy, "electronic" states) and as `−E_p` on t
 expansion in `1/c` or `1/m`.
 
 **Which form of `U`.** We use the closed algebraic form
-`U = (E_p + m c² + c β α·p) / √(2 E_p (E_p + m c²))`. It equals the exponential
+`U = (E_p + m c² + c β α·p) / √(2 E_p (E_p + m c²))`. For `p ≠ 0`, it equals the exponential
 `exp(β α·p̂ θ/2) = cos(θ/2) + sin(θ/2) β α·p̂` with `tan θ = |p|/(m c)`, because
 `(β α·p̂)² = −1`, `cos(θ/2) = √((E_p + m c²)/(2E_p))` and `sin(θ/2) = c|p|/√(2E_p(E_p + m c²))`;
 that equality is not stated in Lean. The closed form needs no matrix exponential and no case

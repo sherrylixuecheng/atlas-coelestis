@@ -9,6 +9,70 @@ window.Cosmos=(()=>{
     case:['特例','Special case'],broader:['推广','Generalization'],
     target:['近似对象','Target'],model:['近似模型','Approximation'],equal:['等价','Equivalent']
   };
+  // Editorial companions are not catalogue propositions or inferred dependencies.
+  // Source anchors below are relative to the parent's pinned upstream file.
+  const companions={
+    'AN-02.1':[
+      [179,'c = 0',['边界值','Boundary'],['1∶1 盐没有外加同离子时，正溶度积给出 s = √Kₛₚ。','For a 1:1 salt with no added common ion and positive Kₛₚ, s = √Kₛₚ.']]
+    ],
+    'AN-02.2':[
+      [152,'a = b = 1',['特例','Special case'],['Kₛₚ > 0 时，1∶1 盐的溶解度随非负同离子浓度严格递减。证明调用一般定理，并核对正根与离子积。','For positive Kₛₚ, solubility of a 1:1 salt strictly decreases with nonnegative common-ion concentration. The proof applies the general theorem after checking positivity and the ion product.'],
+        [[127,'正根','Positive root'],[135,'离子积','Ion product']]],
+      [182,'s(c) / s(0)',['推论','Corollary'],['对 1∶1 盐，Kₛₚ > 0 且 c > 0 时，剩余比例小于 1。分母为正，分子由严格递减性控制。','For a 1:1 salt with Kₛₚ > 0 and c > 0, the residual fraction is below one by positivity at zero and strict decrease.'],
+        [[127,'正根','Positive root'],[152,'严格递减','Strict decrease']]]
+    ],
+    'DF-05.4':[
+      [218,'x = ¼',['数值基准','Benchmark'],['Hubbard 二聚体取 t = 1、U = 4，占据数为 (5/4, 3/4)。Lieb 泛函严格介于 −0.415961 与 −0.415960 之间。','At t = 1, U = 4 and occupations (5/4, 3/4), the Hubbard dimer Lieb functional lies strictly between −0.415961 and −0.415960.'],
+        [[56,'根的唯一性','Root uniqueness']]]
+    ]
+  };
+  const titles={
+    'AN-02.1':'溶度积方程的正解唯一性',
+    'AN-02.2':'同离子效应 · 溶解度随同离子浓度严格递减',
+    'DF-05.4':'Hubbard 二聚体 · 从驻点方程的物理解求 Lieb 泛函与势'
+  };
+  const indexed=new Map();
+  let root,chosen;
+  function families(th){
+    return (th.propositions||[]).filter(p=>companions[p.id]||p.depends?.length);
+  }
+  function source(prop,line){
+    if(prop.url)return line?prop.url.split('#')[0]+'#L'+line:prop.url;
+    return 'source.html?id='+encodeURIComponent(indexed.get(prop.id).th.id)+'&lang='+api.lang()+(prop.line?'#L'+prop.line:'');
+  }
+  function paintFamily(){
+    const cases=companions[root.id]||[];
+    const items=cases.map(([line,title,kind,description,refs])=>({
+      title,label:tr(...kind),description:tr(...description),href:source(root,line),refs
+    }));
+    for(const id of root.depends||[]){
+      const entry=indexed.get(id);
+      if(entry)items.push({title:id,label:tr('前置命题','Prerequisite'),description:entry.prop.name,href:source(entry.prop),prior:true});
+    }
+    const current=items[chosen];
+    const link=(href,text)=>`<a target="_blank" rel="noopener" href="${esc(href)}">${esc(text)} ↗</a>`;
+    const orbs=items.map((item,i)=>{
+      const angle=2*Math.PI*i/items.length+(items.length===2?Math.PI/2:0);
+      const x=50+34*Math.sin(angle),y=50-36*Math.cos(angle);
+      return `<button data-body="${i}" data-kind="${item.prior?'prior':'case'}" aria-pressed="${i===chosen}" style="left:${x}%;top:${y}%"><i></i>${esc(item.title)}<small>${item.label}</small></button>`;
+    });
+    system.innerHTML=`<header><button class="btn" data-to="back">↙ ${tr('星图','Map')}</button>
+      <button class="btn" data-to="neighbours">${tr('相邻理论','Neighbours')}</button>
+      <select aria-label="${tr('中心命题','Central proposition')}">${families(focus).map(p=>`<option ${root===p?'selected':''}>${esc(p.id)}</option>`).join('')}</select></header>
+      <div class="co-orbit co-family"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="50" cy="50" rx="35" ry="37"/><ellipse cx="50" cy="50" rx="34" ry="36"/>
+      <ellipse cx="50" cy="50" rx="24" ry="25"/></svg>${orbs.join('')}
+      <button class="co-sun" data-to="proof"><i></i>${esc(root.id)}<small>${tr('证明网络','Proof network')}</small></button></div>
+      <footer class="co-caption" aria-live="polite"><h2 id="planet-title">${esc(tr(titles[root.id]||root.name,root.name))}</h2>
+      <div>${current?esc(current.description):tr('选择轨道上的星体查看内容，点中央恒星追溯证明。','Select an orbiting body to read it, or the star to trace its proof.')}</div>
+      <div>${link(source(root),tr('中心命题','Central proposition'))}
+      ${current?' · '+link(current.href,current.label):''}
+      ${current?.refs?' · '+tr('源码引用','Source calls')+' '+current.refs.map(([line,zh,en])=>link(source(root,line),tr(zh,en))).join(' · '):''}</div>
+      ${cases.length?'<small>'+tr('金色为编辑选例，未独立编目或经人工科学审核。','Gold marks editorial examples without separate IDs or human scientific review.')+'</small>':''}</footer>`;
+    system.querySelector('select').onchange=e=>{
+      root=indexed.get(e.target.value).prop;chosen=null;paint();system.querySelector('select').focus();
+    };
+  }
   function capture(){
     return api.dirs.map(d=>({cx:d.cx,cy:d.cy,points:d.stars.map(s=>({x:s.x,y:s.y}))}));
   }
@@ -95,15 +159,37 @@ window.Cosmos=(()=>{
   }
   function init(bindings){
     api=bindings;tr=api.tr;manual=capture();
+    for(const th of api.stars)for(const prop of th.propositions||[])indexed.set(prop.id,{th,prop});
     frame.id='cosmos';frame.className='atlas-instrument';
     frame.setAttribute('aria-labelledby','cosmos-title');
     system.id='planetarium';system.setAttribute('aria-labelledby','planet-title');
     document.body.append(frame,system);
     try{if(localStorage.getItem('atlas-layout')==='organic')setLayout('organic',false);}catch{}
-    system.onclick=e=>{
+    system.onclick=async e=>{
       const button=e.target.closest('button');
       if(!button)return;
-      const {to,step}=button.dataset;
+      const {to,step,body}=button.dataset;
+      if(body!==undefined){
+        chosen=chosen===+body?null:+body;paint();
+        system.querySelector('[data-body="'+body+'"]').focus();return;
+      }
+      if(to==='proof'){
+        const name=root.lean;
+        const data=await api.interiorData().catch(()=>null);
+        if(!button.isConnected||system.hidden)return;
+        if(data?.propositionRoots?.[root.id]===name&&data.nodes[name]&&data.roots[focus.id]?.includes(name)){
+          Metamorphosis.open('interior',focus,root.id);
+        }else{
+          system.querySelector('.co-caption div').textContent=data
+            ?tr('当前快照暂无此命题的引用网络。可从下方中心命题查看 Lean 源码。','No reference network in this snapshot. Open the central proposition below for Lean source.')
+            :tr('引用快照加载失败。可重试或查看下方源码。','Could not load references. Retry or open the source below.');
+        }
+        return;
+      }
+      if(to==='family'||to==='neighbours'){
+        root=to==='family'?families(focus)[0]:null;chosen=null;paint();
+        system.querySelector(root?'select':'[data-to=family]').focus();return;
+      }
       if(step){page+=Number(step);paint();system.querySelector('[data-step]:enabled')?.focus();return;}
       if(to==='back'){exit();return;}
       if(to==='lean'){api.zoom(focus,7);return;}
@@ -160,6 +246,7 @@ window.Cosmos=(()=>{
     frame.showModal();
   }
   function paint(){
+    if(root)return paintFamily();
     const th=focus;
     const planets=api.neighbours.get(th.id).map(({kind,id})=>[id,tr(...labels[kind]),id,api.byId.get(id).name,kind]);
     if(Experimentum.has(th.id))planets.push(['lab',tr('实验','Model'),'✧',tr('数学实验室','Experimentum')]);
@@ -174,6 +261,7 @@ window.Cosmos=(()=>{
     });
     system.innerHTML=`<header><button data-to="back" class="btn">↙ ${tr('退回星图','Zoom out')}</button>
       <button data-to="setting" class="btn">Ⅳ　${tr('行星系','Planetary system')}</button>
+      ${families(th).length?'<button data-to="family" class="btn">'+tr('命题轨道','Propositions')+'</button>':''}
       ${Research.hasFormula(th.id)?'<button data-to="lean" class="btn">Ⅴ　Lean ↗</button>':''}</header>
       <div class="co-orbit"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <ellipse cx="50" cy="50" rx="35" ry="38"/><ellipse cx="50" cy="50" rx="34" ry="37"/>
@@ -191,7 +279,8 @@ window.Cosmos=(()=>{
       focus=null;lastZoom=undefined;return;
     }
     if(focus!==star||language!==api.lang()){
-      focus=star;language=api.lang();page=0;paint();
+      focus=star;language=api.lang();page=0;
+      root=families(star).filter(p=>companions[p.id]).sort((a,b)=>companions[b.id].length-companions[a.id].length)[0];chosen=null;paint();
     }
     if(system.hidden){system.hidden=false;document.body.classList.add('cosmic-depth');}
     if(lastZoom!==k){

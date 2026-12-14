@@ -1,0 +1,113 @@
+import Mathlib.Analysis.Complex.CauchyIntegral
+
+set_option autoImplicit false
+
+/-!
+# FL-12 · Kutta–Joukowski lift theorem (statement)
+
+**Theory.** A two-dimensional body sits in a steady, incompressible, irrotational (potential) flow of
+an inviscid fluid of density `ρ`, with uniform stream `U` along the `x`-axis far away and circulation
+`Γ` around the body. Write `z = x + i y` and let `W(z) = u − i v` be the complex velocity (the
+derivative of the complex potential); it is holomorphic in the fluid. Blasius' theorem gives the
+force per unit span on the body as the contour integral
+`F_x − i F_y = (i ρ / 2) ∮ W(z)² dz` around any circle enclosing the body. Far from the body
+`W(z) = U + Γ / (2π i z) + O(z⁻²)`: the uniform stream, a point vortex of circulation `Γ`, and no
+net source (the body is closed). The Kutta–Joukowski theorem says the force is
+`F_x − i F_y = i ρ U Γ`, i.e. **drag `F_x = 0`** and **lift `F_y = −ρ U Γ`**: the lift has magnitude
+`ρ |U| |Γ|` and is perpendicular to the stream. The sign convention is that `Γ = ∮ (u dx + v dy)` is
+taken counterclockwise, so a clockwise circulation (`Γ < 0`) with a stream from left to right
+(`U > 0`) gives an upward lift `ρ U |Γ|`. With `Γ = 0` this is d'Alembert's paradox (FL-02).
+
+**Setting.** Mathlib's complex analysis. `W : ℂ → ℂ` is holomorphic on the closed exterior
+`{z | R ≤ ‖z‖}` of a circle of radius `R > 0` that encloses the body (`DifferentiableOn ℂ`), and its
+far-field expansion is the explicit hypothesis
+`W z − (U + Γ / (2π i z)) = O(z⁻²)` as `z → ∞` (`=O[Bornology.cobounded ℂ]`). The stream speed `U`,
+circulation `Γ` and density `ρ` are real. Contour integrals are Mathlib's `circleIntegral`
+(`∮ z in C(0, R), f z`, counterclockwise). `blasiusForce ρ W R` is the Blasius integral
+`(i ρ / 2) ∮_{|z|=R} W² dz`, the complex number `F_x − i F_y`.
+
+For the circular cylinder of radius `a` with circulation, `W(z) = U (1 − a²/z²) + Γ / (2π i z)`
+(`cylinderW`), the force is also computed from first principles, without Blasius' formula: the
+pressure on the surface `|z| = a` is given by Bernoulli's law
+`p = p∞ + (ρ/2)(U² − |W|²)`, and `pressureForceOnCircle p a = −∫₀^{2π} p(a e^{iθ}) a e^{iθ} dθ` is
+the complex number `F_x + i F_y` of the force `−∮ p n ds` (outward normal `n = e^{iθ}`, arc length
+`ds = a dθ`).
+
+Four propositions:
+* FL-12.1 `circulation_eq`: the coefficient `Γ` of the far field is the circulation, and there is no
+  net outflow: `∮_{|z|=R} W dz = Γ` (real part: circulation; imaginary part: flux, here `0`).
+* FL-12.2 `kutta_joukowski`: the Blasius force is `F_x − i F_y = i ρ U Γ`.
+* FL-12.3 `kutta_joukowski_drag_lift`: drag `F_x = Re(F_x − i F_y) = 0` and lift
+  `F_y = −Im(F_x − i F_y) = −ρ U Γ`.
+* FL-12.4 `cylinder_pressure_force`: for the circular cylinder with circulation, integrating the
+  Bernoulli pressure over its surface gives `F_x + i F_y = −i ρ U Γ` (drag `0`, lift `−ρ U Γ`).
+
+**Not covered here.** The derivation of Blasius' formula for a general body shape (momentum balance
+between the body surface and the circle `|z| = R`, Bernoulli's law, the body surface being a
+streamline); it is derived only for the circular cylinder (FL-12.4). The Kutta condition that fixes
+`Γ` for an aerofoil with a sharp trailing edge, conformal maps such as the Joukowski map, and lift
+coefficients (the vendored stoodfast `Fields/Fluids/Airfoil.lean` has thin-aerofoil limits of `C_L`,
+not this theorem). Unsteady flow (added mass, vortex shedding), viscous effects and induced drag of
+finite wings, compressible flow, and three-dimensional bodies. That a holomorphic `W` exists with a
+given far field (existence of the potential flow) is not claimed; the field `W` is a hypothesis.
+
+This file is a statement only: the proofs are `sorry` and it is never part of the default build.
+The proofs live in `Coelestis/ContinuumMechanics/KuttaJoukowski.lean` under the same names, and
+`lake comparator` checks that they prove exactly these statements. Catalogue id FL-12 (propositions
+FL-12.1 to FL-12.4).
+-/
+
+open Real Complex Filter Asymptotics Bornology
+
+namespace Coelestis.ContinuumMechanics
+
+/-- The **Blasius force integral** `(i ρ / 2) ∮_{|z|=R} W(z)² dz` for fluid density `ρ`, complex
+velocity `W = u − i v` and a circle of radius `R` around the body. By Blasius' theorem it equals
+`F_x − i F_y`, the force per unit span on the body. -/
+noncomputable def blasiusForce (ρ : ℝ) (W : ℂ → ℂ) (R : ℝ) : ℂ :=
+  I * ρ / 2 * ∮ z in C(0, R), W z ^ 2
+
+/-- Complex velocity `W(z) = U (1 − a²/z²) + Γ / (2π i z)` of the uniform stream `U` past a circular
+cylinder of radius `a` centred at the origin, with counterclockwise circulation `Γ`. -/
+noncomputable def cylinderW (U a Γ : ℝ) (z : ℂ) : ℂ :=
+  U * (1 - (a : ℂ) ^ 2 / z ^ 2) + Γ / (2 * π * I * z)
+
+/-- The pressure force `−∮ p n ds` on the circle `|z| = a`, written as the complex number
+`F_x + i F_y = −∫₀^{2π} p(a e^{iθ}) · a e^{iθ} dθ` (outward normal `e^{iθ}`, arc length `a dθ`). -/
+noncomputable def pressureForceOnCircle (p : ℂ → ℝ) (a : ℝ) : ℂ :=
+  -∫ θ in (0 : ℝ)..2 * π, (p (circleMap 0 a θ) : ℂ) * circleMap 0 a θ
+
+/-- **FL-12.1 · Circulation of the far field.** If `W` is holomorphic outside the circle `|z| = R`
+and `W(z) = U + Γ / (2π i z) + O(z⁻²)` at infinity, then `∮_{|z|=R} W dz = Γ`: the circulation is
+`Γ` and the net outflow is zero. -/
+theorem circulation_eq {W : ℂ → ℂ} {U Γ R : ℝ} (hR : 0 < R)
+    (hW : DifferentiableOn ℂ W {z | R ≤ ‖z‖})
+    (hTail : (fun z => W z - (U + Γ / (2 * π * I * z))) =O[cobounded ℂ] fun z => (z ^ 2)⁻¹) :
+    (∮ z in C(0, R), W z) = Γ := by
+  sorry
+
+/-- **FL-12.2 · Kutta–Joukowski theorem.** If `W` is holomorphic outside the circle `|z| = R` and
+`W(z) = U + Γ / (2π i z) + O(z⁻²)` at infinity, the Blasius force is `F_x − i F_y = i ρ U Γ`. -/
+theorem kutta_joukowski {W : ℂ → ℂ} {ρ U Γ R : ℝ} (hR : 0 < R)
+    (hW : DifferentiableOn ℂ W {z | R ≤ ‖z‖})
+    (hTail : (fun z => W z - (U + Γ / (2 * π * I * z))) =O[cobounded ℂ] fun z => (z ^ 2)⁻¹) :
+    blasiusForce ρ W R = I * (ρ * U * Γ) := by
+  sorry
+
+/-- **FL-12.3 · Zero drag, lift `−ρ U Γ`.** Under the hypotheses of FL-12.2, the drag
+`F_x = Re (blasiusForce)` vanishes and the lift `F_y = −Im (blasiusForce)` equals `−ρ U Γ`. -/
+theorem kutta_joukowski_drag_lift {W : ℂ → ℂ} {ρ U Γ R : ℝ} (hR : 0 < R)
+    (hW : DifferentiableOn ℂ W {z | R ≤ ‖z‖})
+    (hTail : (fun z => W z - (U + Γ / (2 * π * I * z))) =O[cobounded ℂ] fun z => (z ^ 2)⁻¹) :
+    (blasiusForce ρ W R).re = 0 ∧ -(blasiusForce ρ W R).im = -(ρ * U * Γ) := by
+  sorry
+
+/-- **FL-12.4 · Pressure force on a circular cylinder with circulation.** For the flow
+`cylinderW U a Γ` past the cylinder `|z| = a` (`a > 0`), if the surface pressure obeys Bernoulli's law
+`p = p∞ + (ρ/2)(U² − |W|²)`, the pressure force is `F_x + i F_y = −i ρ U Γ`. -/
+theorem cylinder_pressure_force {ρ U a Γ pInf : ℝ} (ha : 0 < a) (p : ℂ → ℝ)
+    (hBern : ∀ z : ℂ, ‖z‖ = a → p z = pInf + ρ / 2 * (U ^ 2 - ‖cylinderW U a Γ z‖ ^ 2)) :
+    pressureForceOnCircle p a = -(I * (ρ * U * Γ)) := by
+  sorry
+
+end Coelestis.ContinuumMechanics

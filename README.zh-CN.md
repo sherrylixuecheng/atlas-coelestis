@@ -98,9 +98,9 @@ https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
 
 <!-- database-summary -->
 
-**55 个研究方向 · 659 条理论 · 673 条目录关系**<br>
-其中 [**301 条在所列范围内已有 Lean 证明**](#evidence)，上游完整覆盖 161 条，本库证明 140 条（含 1 条封装）。<br>
-**379 条理论**下已[编号 1227 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。
+**55 个研究方向 · 659 条理论 · 687 条目录关系**<br>
+其中 [**437 条在所列范围内已有 Lean 证明**](#evidence)，上游完整覆盖 165 条，本库证明 272 条（含 1 条封装）。<br>
+**537 条理论**下已[编号 2433 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。
 
 <!-- /database-summary -->
 
@@ -288,29 +288,29 @@ $$
 
 <!-- catalogue-counts -->
 
-![已编目 659，有审核记录 0，本库证明 140，上游证明 161](docs/assets/progress-zh.svg)
+![已编目 659，有审核记录 0，本库证明 272，上游证明 165](docs/assets/progress-zh.svg)
 
 <details>
 <summary>展开数据库明细与计数方法</summary>
 
 | 已编目条目 | 本库理论陈述已审 | 本库证明¹ | 上游证明² |
 |:---:|:---:|:---:|:---:|
-| **659** | **0** | **140** | **161** |
+| **659** | **0** | **272** | **165** |
 
 | 其余条目的状态 | 条目数 |
 |---|---:|
-| 上游部分覆盖 | 74 |
-| 仅有命题（含上游） | 9 |
-| 待形式化 | 275 |
+| 上游部分覆盖 | 96 |
+| 仅有命题（含上游） | 8 |
+| 待形式化 | 118 |
 | 存疑 | 0 |
 
-每个目录编号只计一次。本库 `proved` 条目列出 **746 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
+每个目录编号只计一次。本库 `proved` 条目列出 **1600 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
 
-目录引用了 **772 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **392 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
+目录引用了 **777 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **458 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
 
-子编号按声明映射计数，含 **1224 条定理或引理**和 **3 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
+子编号按声明映射计数，含 **2430 条定理或引理**和 **3 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
 
-[证明快照](site/README.md#proof-snapshot)收录 **1224 个不同的已编号 Lean 声明**，其中有 **460 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **8 个概念**，其中 **0 个**有独立审核记录。
+[证明快照](site/README.md#proof-snapshot)收录 **2426 个不同的已编号 Lean 声明**，其中有 **1103 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **8 个概念**，其中 **0 个**有独立审核记录。
 
 </details>
 
@@ -352,31 +352,31 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 
 | 库 | 方式 | 上游已证 | 部分 | 仅命题 | 领域 |
 |:--|:--|--:|--:|--:|--:|
-| [FormalChem](https://github.com/FormalChem/FormalChem) | 已收录 | 92 | 9 | 10 | 24 |
-| [lean_dft](https://github.com/hyllios/lean_dft) | 已收录 | 40 | 21 | 0 | 18 |
-| [physlib](https://github.com/leanprover-community/physlib) | 已收录 | 19 | 31 | 0 | 11 |
-| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | 已收录 | 6 | 10 | 0 | 12 |
-| [Lightlike](https://github.com/LightLikeProject/lightlike) | 已收录 | 11 | 1 | 0 | 2 |
-| [fqchem](https://github.com/the-matter-lab/fqchem) | 已收录 | 2 | 5 | 0 | 8 |
-| [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake 依赖 | 4 | 3 | 0 | 8 |
-| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 已收录 | 4 | 3 | 0 | 4 |
-| [crnt-lean](https://github.com/marpaia/crnt-lean) | 已收录 | 3 | 0 | 0 | 1 |
-| [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | 已收录 | 3 | 0 | 0 | 1 |
-| [hilbert6](https://github.com/hilbert6/hilbert6) | 已收录 | 1 | 2 | 0 | 2 |
-| [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | 已收录 | 0 | 2 | 0 | 2 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 已收录 | 1 | 1 | 0 | 2 |
+| [FormalChem](https://github.com/FormalChem/FormalChem) | 已收录 | 92 | 11 | 9 | 26 |
+| [lean_dft](https://github.com/hyllios/lean_dft) | 已收录 | 51 | 55 | 0 | 18 |
+| [physlib](https://github.com/leanprover-community/physlib) | 已收录 | 30 | 51 | 0 | 14 |
+| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | 已收录 | 6 | 14 | 0 | 18 |
+| [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | 已收录 | 17 | 0 | 0 | 1 |
+| [Lightlike](https://github.com/LightLikeProject/lightlike) | 已收录 | 15 | 1 | 0 | 2 |
+| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 已收录 | 12 | 3 | 0 | 4 |
+| [fqchem](https://github.com/the-matter-lab/fqchem) | 已收录 | 2 | 10 | 0 | 11 |
+| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | 已收录 | 0 | 11 | 0 | 2 |
+| [hilbert6](https://github.com/hilbert6/hilbert6) | 已收录 | 1 | 7 | 0 | 2 |
+| [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake 依赖 | 4 | 4 | 0 | 8 |
+| [crnt-lean](https://github.com/marpaia/crnt-lean) | 已收录 | 7 | 0 | 0 | 1 |
+| [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | 已收录 | 6 | 0 | 0 | 1 |
+| [Lean-QECert](https://github.com/QudeLeap/Lean-QECert) | 已收录 | 6 | 0 | 0 | 1 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 已收录 | 3 | 2 | 0 | 2 |
+| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 已收录 | 2 | 3 | 0 | 4 |
+| [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | 已收录 | 0 | 4 | 0 | 1 |
+| [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | 已收录 | 0 | 3 | 0 | 2 |
+| [biocore-lean](https://github.com/BogdanDidenko/biocore-lean) | 已收录 | 0 | 3 | 0 | 1 |
+| [BosonicLean](https://github.com/etjoa002/BosonicLean) | 已收录 | 0 | 3 | 0 | 1 |
+| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | 已收录 | 0 | 3 | 0 | 5 |
+| [Englib](https://github.com/englib-community/Englib) | 已收录 | 0 | 2 | 0 | 3 |
 | [gleason-theorem](https://github.com/markkasaurus/gleason-theorem-lean) | 已收录 | 2 | 0 | 0 | 1 |
 | [GRLab](https://github.com/BrandonMYates/grlab) | 已收录 | 0 | 2 | 0 | 1 |
-| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 已收录 | 0 | 2 | 0 | 2 |
-| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | 已收录 | 0 | 2 | 0 | 2 |
-| [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | 已收录 | 0 | 2 | 0 | 1 |
-| [biocore-lean](https://github.com/BogdanDidenko/biocore-lean) | 已收录 | 0 | 1 | 0 | 1 |
-| [BosonicLean](https://github.com/etjoa002/BosonicLean) | 已收录 | 0 | 1 | 0 | 1 |
-| [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | 已收录 | 1 | 0 | 0 | 1 |
-| [Englib](https://github.com/englib-community/Englib) | 已收录 | 0 | 1 | 0 | 1 |
-| [Lean-QECert](https://github.com/QudeLeap/Lean-QECert) | 已收录 | 1 | 0 | 0 | 1 |
 | [Lean-QIT](https://github.com/QuAIR/Lean-QIT) | 已收录 | 0 | 1 | 0 | 1 |
-| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | 已收录 | 0 | 1 | 0 | 1 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | 已收录 | 1 | 0 | 0 | 1 |
 | [stereolib](https://github.com/graviterra/stereolib) | 已收录 | 0 | 1 | 0 | 1 |
 | [wallpaper-groups](https://github.com/txyyss/wallpaper-groups) | 已收录 | 1 | 0 | 0 | 1 |
@@ -422,6 +422,22 @@ python3 scripts/graph.py ready
 首次构建 Lean 项目可能需要较长时间。[贡献指南](docs/guides/CONTRIBUTING.zh-CN.md)介绍命题审核、证明准入和各类改动所需的检查。[引入说明](docs/imports.md)记录第三方工作的来源及许可证。
 
 </details>
+
+## 引用
+
+如果在科研或教学中使用了 **Atlas Coelestis（天穹图谱）**，欢迎按下方格式引用本仓库（也可直接点击 GitHub 右侧栏由 [CITATION.cff](CITATION.cff) 生成的 **Cite this repository**）：
+
+```bibtex
+@software{cheng2026atlascoelestis,
+  author  = {Cheng, Lixue},
+  title   = {{Atlas Coelestis}: A formal knowledge graph for research and education in the physical sciences},
+  year    = {2026},
+  url     = {https://github.com/sherrylixuecheng/atlas-coelestis},
+  note    = {Interactive star chart at https://atlas-coelestis.stream}
+}
+```
+
+若引用图谱中收录的具体理论或其它开源项目已形式化的证明，请同时引用对应目录条目与[引入说明](docs/imports.md)中所记录的原始科学文献与原作者开源库。
 
 ## 许可证
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Interactive Star Chart · 在线交互星图
+    url: https://atlas-coelestis.stream
+    about: Browse all 55 directions, assumptions, and Lean declarations online.
+  - name: Contributing Guide · 共建指南
+    url: https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/CONTRIBUTING.md
+    about: Read how to contribute (no Lean required for scientific review, citations, or counterexamples).

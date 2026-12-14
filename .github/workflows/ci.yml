@@ -31,6 +31,24 @@ jobs:
           fetch-depth: 0
       - name: Test proposition history checks
         run: python3 -m unittest discover -s tests -p 'test_proposition*.py'
+      - name: Test vendor source census
+        run: python3 -m unittest discover -s tests -p 'test_vendor_declaration_census.py'
+      - name: Inventory upstream declarations on vendor changes
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_REV" =~ ^0+$ ]]; then exit 0; fi
+          if git diff --quiet "$BASE_REV" HEAD -- 'vendor/*.lean'; then exit 0; fi
+          python3 scripts/vendor_declaration_census.py --base "$BASE_REV" --out build/vendor-declarations.json --queue build/vendor-candidates.tsv
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('build/vendor-declarations.json') != ''
+        with:
+          name: vendor-declarations
+          path: |
+            build/vendor-declarations.json
+            build/vendor-candidates.tsv
+          retention-days: 7
       - name: Test comparator selection
         run: python3 -m unittest discover -s tests -p 'test_comparator_selection.py'
       - name: Test check script failure handling
