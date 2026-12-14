@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Seated Observatory · Atlas Coelestis</title>
+<link rel="stylesheet" href="css/design.css">
+<link rel="stylesheet" href="css/xr-preview.css">
+<link rel="stylesheet" href="css/spatial-finish.css">
+<main class="observatory">
+  <header class="masthead">
+    <a class="back" href="./index.html?lang=en">← <span lang="zh">返回二维星图</span> · Return to 2D atlas</a>
+    <p class="eyebrow">ATLAS COELESTIS · WEBXR STUDY</p>
+    <h1><span lang="zh">坐观星图</span><b aria-hidden="true">✧</b>Seated Observatory</h1>
+    <p class="lead"><span lang="zh">请坐下，环顾星空，用控制器指向一颗星。</span><br>Stay seated, look around and point at a star.</p>
+  </header>
+
+  <section class="preview" aria-labelledby="preview-title">
+    <div class="preview-copy">
+      <p class="eyebrow" id="preview-title"><span lang="zh">观星指引</span> · OBSERVER’S GUIDE</p>
+      <p><span lang="zh">选星后，轻点卡片正文即可收起。点「阅读」退出头显，翻开这颗星的二维手稿。星距仅用于布局。</span><br>Select the card to close it, or choose “Read” to leave VR and open the manuscript in 2D. Distances are illustrative.</p>
+    </div>
+    <canvas id="xr-canvas" aria-label="WebXR star field; use a controller to select a theory" aria-describedby="canvas-note"></canvas>
+    <p id="canvas-note" class="canvas-note"><span lang="zh">头显专用渲染区域：仅在 WebXR 会话启动后显示星图；桌面端请使用下方 3D 原型。</span> Headset-only rendering: the star field appears after a WebXR session starts. On desktop, use the 3D preview below.</p>
+  </section>
+
+  <section class="controls" aria-label="WebXR controls">
+    <button id="enter-xr" type="button" disabled><span lang="zh">进入头显</span> · Enter headset</button>
+    <button id="exit-xr" type="button" disabled><span lang="zh">退出头显</span> · Exit headset</button>
+    <p id="xr-status" role="status" aria-live="polite"><span lang="zh">正在检查 WebXR 支持…</span> · Checking WebXR support…</p>
+    <a class="desktop-link" href="./spatial-3d.html"><span lang="zh">打开桌面 3D 原型</span> · Open desktop 3D preview ↗</a>
+  </section>
+
+  <aside class="reading" aria-live="polite">
+    <p class="eyebrow"><span lang="zh">当前选中</span> · SELECTED THEORY</p>
+    <h2 id="selected-title">尚未选星 · No star selected</h2>
+    <p id="selected-meta"><span lang="zh">进入头显并指向一颗星，或返回二维星图阅读。</span> Enter the headset and point at a star, or return to the 2D atlas.</p>
+    <p id="selected-summary" class="selected-summary" hidden></p>
+    <a id="open-entry" href="./" hidden><span lang="zh">在二维星图中打开手稿</span> · Open manuscript in 2D atlas ↗</a>
+  </aside>
+
+  <footer><span lang="zh">本实验不改变稳定版星图，也不要求账号或服务端。</span> This experiment does not alter the stable atlas and requires no account or server.</footer>
+</main>
+<script src="js/atlas.js"></script>
+<script src="js/star-glyphs.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/spatial.js"></script>
+<script src="js/spatial-titles.js"></script>
+<script src="js/webxr.js"></script>
+<script src="js/xr-renderer.js"></script>
+<script src="js/xr-preview.js"></script>
+</html>

@@ -5,6 +5,8 @@ import CoelestisTest.QuantumFoundations.Virial
 import CoelestisTest.QuantumFoundations.WignerTwoNPlusOne
 import CoelestisTest.Intermolecular.CasimirPolder
 import CoelestisTest.Intermolecular.BornSolvation
+import CoelestisTest.Intermolecular.KirkwoodSolvation
+import CoelestisTest.Intermolecular.AxialMultipole
 import CoelestisTest.Intermolecular.LongRangePerturbation
 import CoelestisTest.Intermolecular.SAPT
 import CoelestisTest.Intermolecular.LennardJones
@@ -102,6 +104,7 @@ import CoelestisTest.SolidElectronic.SlaterKoster
 import CoelestisTest.ExcitedStates.ConfigurationInteractionSingles
 import CoelestisTest.ExcitedStates.EOMCC
 import CoelestisTest.ExcitedStates.NonCrossing
+import CoelestisTest.ExcitedStates.LandauZener
 import CoelestisTest.AMOPhysics.HongOuMandel
 import CoelestisTest.MaterialsResponse.DebyeRelaxation
 import CoelestisTest.AMOPhysics.JaynesCummings
@@ -194,6 +197,7 @@ import CoelestisTest.Electromagnetism.Poynting
 import CoelestisTest.Electromagnetism.DipoleRadiation
 import CoelestisTest.Electromagnetism.MaxwellStress
 import CoelestisTest.QuantumDynamics.DiracFrenkel
+import CoelestisTest.QuantumDynamics.FeynmanPathSum
 import CoelestisTest.QuantumDynamics.MCTDH
 import CoelestisTest.QuantumDynamics.McLachlanDiracFrenkel
 import CoelestisTest.QuantumDynamics.TDHartreeFock
@@ -210,6 +214,7 @@ import CoelestisTest.Correlation.MCSCFStationarity
 import CoelestisTest.Symmetry.IsotypicProjector
 import CoelestisTest.Symmetry.HamiltonianBlock
 import CoelestisTest.Symmetry.PolyaEnumeration
+import CoelestisTest.Symmetry.PlanarPointGroups
 import CoelestisTest.NuclearPhysics.BreitWigner
 import CoelestisTest.Organic.FrontierOrbitals
 import CoelestisTest.ParticlePhysics.GIM
@@ -252,6 +257,10 @@ import CoelestisTest.ChemicalEngineering.Danckwerts
 import CoelestisTest.MaterialsResponse.SpinWave
 import CoelestisTest.AMOPhysics.RotorSelection
 import CoelestisTest.QuantumFoundations.BornOppenheimer
+import CoelestisTest.Relativistic.NoPairProjection
+import CoelestisTest.Relativistic.BreitInteraction
+import CoelestisTest.QuantumDynamics.WKB
+import CoelestisTest.Bonding.QTAIM
 import CoelestisTest.MeanField.Hartree
 import CoelestisTest.MeanField.HartreeFockBogoliubov
 import CoelestisTest.Correlation.SpinAdaptation
@@ -276,3 +285,4 @@ import CoelestisTest.SolidElectronic.WannierFunctions
 import CoelestisTest.SolidElectronic.MarzariVanderbilt
 import CoelestisTest.VibrationRotation.EckartConditions
 import CoelestisTest.Relativistic.PauliLimit
+import CoelestisTest.ExcitedStates.BornHuang

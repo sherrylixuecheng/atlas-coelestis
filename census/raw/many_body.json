@@ -1,0 +1,26 @@
+{
+  "area": "Many-body quantum theory (direction 2)",
+  "searched": "2026-12-14. Source repo inspected locally at the pinned commit. Imported the 183-file Lean dependency closure for kinetic Lieb–Thirring, Baxter and two stability statements; ported against Mathlib v4.37.0-rc2. Other upstream results (ionization, thermodynamic limit and Thomas–Fermi theory) are not included in this import.",
+  "entries": [
+    {
+      "name": "LiebThirring",
+      "url": "https://github.com/scottnarmstrong/LiebThirring",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc2 upstream; selected closure ported to v4.37.0-rc2",
+      "last_push": "2026-10-07 (pinned commit)",
+      "size": "183 Lean modules copied from the upstream 866-module repository",
+      "sorry": "0 in the imported 183-module closure",
+      "directions": [
+        {
+          "n": 2,
+          "items": [
+            "Three-dimensional kinetic Lieb–Thirring inequality with Rumin's explicit coefficient (MB-15.1)",
+            "Baxter electrostatic inequality with nearest-nucleus correction (MB-16.1)",
+            "Extended-energy and real quadratic-form stability of Coulomb matter (MB-17.1–MB-17.2)"
+          ]
+        }
+      ]
+    }
+  ]
+}

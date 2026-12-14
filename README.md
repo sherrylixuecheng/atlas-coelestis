@@ -52,7 +52,7 @@ An independent project by [Lixue Cheng](https://github.com/sherrylixuecheng)
 
 <br>
 
-[中文](README.zh-CN.md)　·　[User manual](docs/guides/user-manual.md)　·　[A grain of salt](#first-visit)　·　[Run locally](#launch)　·　[VR plans](#vr)　·　[Read a proof](#proof)　·　[The Almanac](#almanac)　·　[Check the evidence](#evidence)　·　[Contribute](#build)
+[中文](README.zh-CN.md)　·　[User manual](docs/guides/user-manual.md)　·　[A grain of salt](#first-visit)　·　[Run locally](#launch)　·　[VR preview](#vr)　·　[Read a proof](#proof)　·　[The Almanac](#almanac)　·　[Check the evidence](#evidence)　·　[Contribute](#build)
 
 </div>
 
@@ -98,9 +98,9 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 <!-- database-summary -->
 
-**55 research directions · 659 entries · 687 catalogue links**<br>
-[**437 entries have Lean proofs for their stated scope**](#evidence). Of these, 165 are credited to upstream libraries and 272 to local declarations (1 wrapped from upstream).<br>
-[**2433 numbered propositions**](docs/proposition-candidates/) across **537 entries**. Independent human reviews recorded for 0.
+**55 research directions · 662 entries · 689 catalogue links**<br>
+[**450 entries have Lean proofs for their stated scope**](#evidence). Of these, 168 are credited to upstream libraries and 282 to local declarations (1 wrapped from upstream).<br>
+[**2462 numbered propositions**](docs/proposition-candidates/) across **551 entries**. Independent human reviews recorded for 0.
 
 <!-- /database-summary -->
 
@@ -199,13 +199,17 @@ The research journal in the private study keeps conjectures, failed proofs and c
 
 <a id="vr"></a>
 
-### Theatrum Coeleste · A future VR extension
+### Theatrum Coeleste · Experimental VR preview
+
+**[Open the VR preview](https://atlas-coelestis.stream/xr-preview?lang=en)** · Open this link in a compatible headset browser, then select “Enter headset”.
 
 Imagine carrying that grain of salt into an observatory. Diffraction spots scatter across the dome like unfamiliar constellations; reach up to touch one, and the manuscript on the desk turns to Bragg’s law.
 
-The 2D chart already runs atop a [shared scene interface](docs/design/spatial-extension.md). Plans for a desktop 3D chart and a seated WebXR prototype begin with a simple reading test: can you follow a proposition to its Lean source, read its assumptions comfortably, and then look up to find the same star again?
+The 2D chart already runs atop a [shared scene interface](docs/design/spatial-extension.md). In the isolated [WebXR preview](site/xr-preview.html), a controller ray has a visible endpoint; selecting a star adds a focus ring, updates the webpage's metadata panel, and opens a small card inside the headset in the page's language. Clicking the card body closes it. Clicking its “Read” area ends the XR session and opens that theory in the 2D atlas. These interactions are implemented, but have not yet been checked on a physical headset. Star marks remain provisional, and the preview is not linked from stable atlas navigation.
 
-**Headset support is still ahead.** You can try the route on the [2D chart today](#launch).
+The card shows catalogue metadata. It may show a short explanation only for an exact theory-ID match whose `explain.json` record has a non-empty `reviewed` field and both Chinese and English text. No current record meets that condition, so no scientific summary appears yet; the page does not generate summaries with a model.
+
+**Headset validation is still ahead.** The WebXR route requires a compatible device/browser and a secure context; automated tests do not replace a real-headset check. You can still follow the reading route on the [2D chart](#launch).
 
 <a id="proof"></a>
 
@@ -288,29 +292,29 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 <!-- catalogue-counts -->
 
-![Catalogued 659, Reviews recorded 0, Local proofs 272, Upstream proofs 165](docs/assets/progress-en.svg)
+![Catalogued 662, Reviews recorded 0, Local proofs 282, Upstream proofs 168](docs/assets/progress-en.svg)
 
 <details>
 <summary>Explore the database counts and how to read them</summary>
 
 | Catalogue entries | Local statement reviews | Local proofs¹ | Upstream proofs² |
 |:---:|:---:|:---:|:---:|
-| **659** | **0** | **272** | **165** |
+| **662** | **0** | **282** | **168** |
 
 | Remaining entries | Count |
 |---|---:|
-| Partial upstream coverage | 96 |
+| Partial upstream coverage | 97 |
 | Statements only, including upstream | 8 |
-| Awaiting formalization | 118 |
+| Awaiting formalization | 107 |
 | Disputed | 0 |
 
-Each catalogue ID counts once. Local `proved` entries name **1600 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Each catalogue ID counts once. Local `proved` entries name **1624 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
-The catalogue cites **777 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
+The catalogue cites **779 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **2430 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **2459 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **2426 distinct numbered Lean declarations** and **1103 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **2455 distinct numbered Lean declarations** and **1113 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
 
 </details>
 
@@ -348,7 +352,7 @@ The Lean libraries this atlas builds on. Each bar counts the catalogue entries a
 
 <!-- library-shelf -->
 
-![28 libraries imported or being ported; not yet imported: next 4, later 25, selective or reference 40, awaiting licence 26](docs/assets/libraries-en.svg)
+![29 libraries imported or being ported; not yet imported: next 4, later 25, selective or reference 40, awaiting licence 26](docs/assets/libraries-en.svg)
 
 | Library | How | proved upstream | partial | statement only | Fields |
 |:--|:--|--:|--:|--:|--:|
@@ -359,7 +363,7 @@ The Lean libraries this atlas builds on. Each bar counts the catalogue entries a
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | vendored | 17 | 0 | 0 | 1 |
 | [Lightlike](https://github.com/LightLikeProject/lightlike) | vendored | 15 | 1 | 0 | 2 |
 | [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | vendored | 12 | 3 | 0 | 4 |
-| [fqchem](https://github.com/the-matter-lab/fqchem) | vendored | 2 | 10 | 0 | 11 |
+| [fqchem](https://github.com/the-matter-lab/fqchem) | vendored | 2 | 11 | 0 | 11 |
 | [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | vendored | 0 | 11 | 0 | 2 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | vendored | 1 | 7 | 0 | 2 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | 4 | 4 | 0 | 8 |
@@ -368,6 +372,7 @@ The Lean libraries this atlas builds on. Each bar counts the catalogue entries a
 | [Lean-QECert](https://github.com/QudeLeap/Lean-QECert) | vendored | 6 | 0 | 0 | 1 |
 | [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | vendored | 3 | 2 | 0 | 2 |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | vendored | 2 | 3 | 0 | 4 |
+| [LiebThirring](https://github.com/scottnarmstrong/LiebThirring) | vendored | 4 | 0 | 0 | 1 |
 | [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | vendored | 0 | 4 | 0 | 1 |
 | [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | vendored | 0 | 3 | 0 | 2 |
 | [biocore-lean](https://github.com/BogdanDidenko/biocore-lean) | vendored | 0 | 3 | 0 | 1 |

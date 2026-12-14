@@ -1,9 +1,5 @@
 name = "Coelestis"
-defaultTargets = ["Coelestis", "CoelestisTest", "CoelestisImports", "ChemPaperLib", "GACPersistence", "Papers", "Conjectures",
-  "ComparatorChallenges", "ForMathlib", "QM", "DFT", "Englib", "Stoodfast", "WallpaperGroups", "FQChem", "LeanCondensedMatter",
-  "CrystallographicRestriction", "CrooksJarzynski", "BosonicLean", "LeanMechanics", "CRNT", "TangKiang", "OMAIBridge",
-  "Lightlike", "Ripple", "Hilbert6", "BioCore", "PhotoLean", "AxQMToMathlib", "AxQM", "QIT",
-  "GRLab", "AQFTMath", "AQFT", "TetraStereo", "Gleason"]
+defaultTargets = ["Coelestis", "CoelestisTest", "CoelestisImports"]
 # Vendored FormalChem files use traditional (non-module) Lean file visibility.
 allowNonModules = true
 
@@ -313,3 +309,10 @@ leanOptions = { autoImplicit = true }
 moreLeanArgs = ["-Dlinter.unnecessarySimpa=false", "-Dlinter.unusedSectionVars=false", "-Dlinter.unusedVariables=false",
   "-Dlinter.unusedSimpArgs=false", "-Dlinter.unusedTactic=false", "-Dlinter.unreachableTactic=false",
   "-Dlinter.unnecessarySeqFocus=false"]
+
+[[lean_lib]]
+name = "LiebThirring"
+srcDir = "vendor/LiebThirring"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+roots = ["LiebThirring.Theorems.KineticLiebThirring", "LiebThirring.Theorems.Baxter", "LiebThirring.Theorems.StabilityOfMatter", "LiebThirring.Theorems.StabilityOfMatterReal"]
+globs = ["LiebThirring.+"]

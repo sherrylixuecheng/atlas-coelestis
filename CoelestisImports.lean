@@ -28,6 +28,7 @@ import Physlib.Relativity.Causality.CausallyFollows
 import Physlib.Relativity.Fermions.Dirac.GammaMatrices
 import Physlib.Relativity.LorentzGroup.Basic
 import Physlib.Relativity.LorentzGroup.Boosts.Basic
+import FQChem.Multiscale.ChoosingLayers.FrozenMolecularDensity
 import Physlib.Relativity.LorentzGroup.Boosts.Apply
 import Physlib.Relativity.SL2C.Basic
 import Physlib.Relativity.SL2C.Cover
@@ -61,6 +62,11 @@ import QuantumInfo.Channels.Unbundled
 import QuantumInfo.Entropy.Relative
 import QuantumInfo.Entropy.SSA
 import QuantumInfo.Entropy.VonNeumann
+
+import LiebThirring.Theorems.KineticLiebThirring
+import LiebThirring.Theorems.Baxter
+import LiebThirring.Theorems.StabilityOfMatter
+import LiebThirring.Theorems.StabilityOfMatterReal
 import QuantumInfo.Operators.Unitary
 import PhyslibAlpha.QuantumMechanics.Hydrogen.FineStructure
 import PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.Realization.FieldStrength
@@ -68,8 +74,8 @@ import PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.Realization.Fiel
 /-!
 # Catalogue imports from libraries that are not default build targets
 
-Physlib (`vendor/physlib`) is vendored whole but is not a default target, so `lake build` compiles only
-the modules something imports. This file imports every Physlib, PhyslibAlpha and QuantumInfo module that a
-catalogue entry names in `from`, so those modules are built and checked for `sorry` like the rest.
+Vendored libraries are not all default build targets, so `lake build` compiles only modules something
+imports. This file imports every Physlib, PhyslibAlpha, QuantumInfo and selected LiebThirring module that
+a catalogue entry names in `from`, so those modules are built and checked with the rest.
 `scripts/check_catalog.py` fails when an entry names a module missing here. Nothing is declared in this file.
 -/

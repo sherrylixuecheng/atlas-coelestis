@@ -1,0 +1,50 @@
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; padding:clamp(18px,4vw,48px);
+  color:var(--starlight); font:16px/1.65 var(--serif);
+  background:linear-gradient(90deg,#030c19e8,#031321aa 22%,#03112370 65%,#030c19d9),url("../assets/nebula.webp") center/cover fixed no-repeat var(--sky);
+}
+.observatory { width:min(1040px,100%); margin:auto; }
+.masthead { text-align:center; }
+.back { display:inline-flex; padding:7px 12px; border:1px solid var(--gold-soft); color:var(--gold); background:#081525b8; text-decoration:none; font:13px/1.5 var(--body); }
+.back:hover { color:var(--ivory); background:#14243a; }
+.eyebrow { margin:20px 0 6px; color:var(--brass); font:11px/1.4 var(--body); letter-spacing:.14em; }
+h1 { margin:0; color:var(--ivory); font:normal clamp(28px,4vw,46px)/1.2 var(--display); }
+.lead { margin:12px auto 26px; color:var(--muted); }
+.preview { position:relative; border:1px solid var(--gold-soft); box-shadow:var(--brass-frame); }
+.preview-copy .eyebrow { margin-top:10px; }
+.canvas-note { margin:0; text-align:center; color:var(--ivory); font:12px/1.5 var(--body); }
+.controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px 14px; margin:20px auto; }
+.controls button { min-height:42px; padding:8px 15px; border:1px solid var(--gold-soft); color:var(--ivory); background:#0a192bcc; font:13px/1.4 var(--body); cursor:pointer; }
+.controls button:hover:not(:disabled) { background:#182a40; }
+.controls button:disabled { opacity:.48; cursor:not-allowed; }
+.controls button:focus-visible,.back:focus-visible,.desktop-link:focus-visible,#open-entry:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+#xr-status { flex:1 1 100%; margin:0; min-height:1.5em; text-align:center; color:var(--muted); font:13px/1.5 var(--body); }
+.desktop-link { display:inline-flex; align-items:center; min-height:40px; padding:7px 12px; border:1px solid var(--gold-soft); color:var(--gold); background:#081525e8; font:13px/1.5 var(--body); text-decoration:none; text-underline-offset:4px; }
+.desktop-link:hover { color:var(--ivory); background:#182a40; }
+#open-entry { color:var(--gold); font:13px/1.5 var(--body); text-underline-offset:4px; }
+.reading { width:min(650px,100%); min-height:120px; margin:24px auto 0; padding:12px 18px; border-left:1px solid var(--gold); background:#081525c9; }
+.reading .eyebrow { margin-top:0; }
+h2 { margin:0 0 4px; color:var(--ivory); font:normal 23px/1.35 var(--display); }
+#selected-meta { margin:5px 0 10px; color:var(--muted); }
+.selected-summary { margin:8px 0 12px; padding:9px 12px; border-left:1px solid var(--gold-soft); color:var(--ivory); background:#101d2dbd; font-size:14px; white-space:pre-wrap; }
+.selected-summary[hidden] { display:none; }
+footer { margin:24px auto 0; text-align:center; color:var(--muted); font:11px/1.5 var(--body); }
+@media(max-width:600px) {
+  body { padding:16px; }
+  .controls button { flex:1 1 42%; padding-inline:5px; font-size:12px; text-wrap:balance; }
+  #xr-status { order:1; }
+}
+/* The headset owns the XR framebuffer. The browser shows the painted study. */
+.preview {display:grid;align-items:center;min-height:clamp(340px,43vw,500px);background:linear-gradient(90deg,#06112312 34%,#05132666 55%,#041124ed 80%),url("../assets/observatory.webp") center/cover}
+#xr-canvas {position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;pointer-events:none}
+.preview-copy {position:relative;inset:auto;margin:30px 4% 58px auto;max-width:min(34%,330px);font:15px/1.65 var(--serif);color:var(--starlight);background:none;text-shadow:0 1px 5px #000}
+.preview-copy .eyebrow {font:12px/1.6 var(--serif);letter-spacing:.14em;color:var(--gold)}
+.preview-copy br {display:block;content:"";margin-top:10px}
+.canvas-note {position:absolute;bottom:7px;left:7px;right:7px;background:linear-gradient(transparent,#040e1efa);padding:25px 14px 12px}
+.controls button:not(:disabled),.desktop-link {border-color:var(--brass);color:var(--gold);font:15px/1.45 var(--serif)}
+@media(max-width:740px){
+  .preview {display:block;padding:clamp(164px,46vw,318px) 0 10px;background:linear-gradient(transparent 29vw,#081525 47vw),url("../assets/observatory.webp") center top/100% auto no-repeat var(--sky)}
+  .preview-copy {max-width:none;margin:0;padding:0 21px;font-size:14px}
+  .canvas-note {position:static;background:none;border-top:1px solid var(--gold-soft);margin:0 20px;padding:12px 0;color:var(--muted)}
+}

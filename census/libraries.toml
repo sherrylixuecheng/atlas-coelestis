@@ -45,6 +45,20 @@ census = "https://github.com/hyllios/lean_dft"
 note = "Vendored in vendor/lean_dft/ with its Physlib; 35 files changed (vendor/lean_dft/PORTING.md)."
 
 [[library]]
+id = "LiebThirring"
+name = "LiebThirring"
+repo = "https://github.com/scottnarmstrong/LiebThirring"
+license = "Apache-2.0"
+pin = "v1.0.0; Lean/Mathlib v4.35.0-rc2 upstream; selected closure ported to v4.37.0-rc2"
+commit = "8bf4656f07f5aaa227b0b850d77b16976915bbd4"
+directions = [2]
+covers = "kinetic Lieb–Thirring, Baxter inequality, stability of Coulomb matter"
+tier = 0
+plan = "vendored"
+census = "https://github.com/scottnarmstrong/LiebThirring"
+note = "The 183-module closure of four imported theorems; 20 compatibility edits listed in vendor/LiebThirring/PORTING.md. Ionization, thermodynamic-limit and Thomas–Fermi results are not included."
+
+[[library]]
 id = "physlib"
 name = "Physlib (core, QuantumInfo, PhyslibAlpha)"
 repo = "https://github.com/leanprover-community/physlib"

@@ -1,0 +1,38 @@
+/* Shared engraved title and plate furniture for the two spatial studies. */
+body {background-color:#040e1e;background-attachment:scroll}
+main > header {position:relative;text-align:center}
+main > header .back {position:absolute;left:0;top:0;border:0;background:none;color:var(--gold);font:13px/1.5 var(--serif)}
+main > header .eyebrow {margin:0 auto 10px;display:flex;gap:13px;align-items:center;justify-content:center;font:12px/1.6 var(--serif);letter-spacing:.2em}
+main > header .eyebrow::before,main > header .eyebrow::after {content:"";width:clamp(22px,6vw,80px);height:1px;background:linear-gradient(90deg,transparent,var(--brass))}
+main > header .eyebrow::after {transform:rotate(180deg)}
+main h1 {font:normal clamp(36px,4.6vw,62px)/1.2 var(--script);color:var(--ivory);text-shadow:0 3px 12px var(--sky)}
+main h1 span {font:normal .7em var(--display-zh);letter-spacing:.1em;vertical-align:.08em}
+main h1 b {font:normal .34em var(--serif);vertical-align:.5em;color:var(--brass);margin-inline:.6em}
+main .lead {color:#c2cbd9;font-size:15px;line-height:1.5;margin:8px auto 16px;text-wrap:balance}
+main .lead br {display:none}
+main .lead span::after {content:"　"}
+:is(.instrument,.preview)::after {
+  content:"";position:absolute;inset:6px;pointer-events:none;
+  --edge:linear-gradient(var(--brass),var(--brass));
+  background:var(--edge) left top, var(--edge) right top, var(--edge) left bottom, var(--edge) right bottom,
+             var(--edge) left top, var(--edge) right top, var(--edge) left bottom, var(--edge) right bottom;
+  background-size:28px 1px,28px 1px,28px 1px,28px 1px,1px 28px,1px 28px,1px 28px,1px 28px;
+  background-repeat:no-repeat;
+}
+main .reading {position:relative;background:linear-gradient(90deg,#09192de6,#07152991);border-left:1px solid var(--brass);padding:15px 20px 15px 68px;min-height:0}
+main .reading::before {content:"";position:absolute;width:42px;height:42px;border-radius:50%;top:14px;left:14px;background:url(../assets/moon.webp) center/contain no-repeat}
+main .reading h2 {font-size:clamp(19px,2.2vw,26px);overflow-wrap:anywhere}
+main .reading p:not(.eyebrow) {font-size:14px;color:#c0cad9}
+@media(max-width:950px){
+  main > header .back {position:static;padding:0 0 14px}
+  main .lead br {display:block}
+  main .lead span::after {content:none}
+}
+@media(max-width:600px){
+  main h1 span {display:block;margin-bottom:4px}
+  main h1 b {display:none}
+  main > header .eyebrow {font-size:10px;letter-spacing:.14em}
+  main .lead {font-size:13px}
+  main .reading {padding:12px 14px 12px 52px}
+  main .reading::before {width:32px;height:32px;left:10px;top:12px}
+}

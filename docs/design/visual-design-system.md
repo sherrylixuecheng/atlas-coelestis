@@ -120,7 +120,7 @@ Use a single plate per direction ID, including shared directions. Keep one recog
 
 | 图层 | 规则 / Rule |
 |---|---|
-| 星点 | 状态用形状和文字区分。亮度只引导注意，不能代表学术贡献。 / Pair glyphs with status labels. |
+| 星点 | 二维、桌面三维与图例共用 [StarGlyphs](../../site/js/star-glyphs.js)，WebXR 用它生成星点贴图。本库证明用渐隐金色星芒，上游证明用蓝白光晕，部分覆盖或陈述用点心圆环，待形式化用灰方点。存疑状态沿用目录显示等级并以文字说明。亮度只引导注意，不能代表学术贡献。 / Use the same glyphs across Canvas and WebXR. Pair them with status labels. |
 | 星座 | 实线只勾勒轮廓，方向归属参照[路线图](../../ROADMAP.md)。 / Silhouettes follow the map layout. |
 | 目录关系 | 前置冰蓝短虚线，后续金色点划线，推广薄荷实线，近似淡红点线，等价淡紫双线。箭头按推导顺序，等价无向。 / Provide labels and direction in [branches.js](../../site/js/branches.js). |
 | 收藏与寻径 | 收藏连线表示收藏顺序。寻径可双向经过目录关系。 / Neither establishes a proof dependency. |

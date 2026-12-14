@@ -14,6 +14,7 @@ their source is vendored under `vendor/<name>/` with its licence and ported to r
 | Englib | vendored in `vendor/Englib/` (1 file changed); 636 modules. Its one Physlib import is served by `vendor/physlib/` |
 | LeanCondensedMatter | vendored in `vendor/LeanCondensedMatter/` (3 files changed); 733 of 738 modules (5 are outside the library root, as upstream) |
 | Lean-QECert | vendored in `vendor/Lean-QECert/`: the 9-module closure of the Knill–Laflamme recovery theorem (QI-15), 5 files changed (proof repairs only, see its `PORTING.md`); Mathlib only, no `sorry` |
+| LiebThirring | 183 modules from the Apache-2.0 upstream library by Scott Armstrong and Amélie Loher, ported to Lean v4.37.0-rc2. MB-15–MB-17 index the kinetic bound with Rumin’s coefficient, Baxter’s inequality, and two forms of Coulomb stability. See [the port record](../vendor/LiebThirring/PORTING.md). |
 
 The table includes the first import batch (2026-12-12) and subsequent imports. Each `PORTING.md` gives the upstream commit,
 every change and the build result; none has `sorry`, `axiom` or `native_decide`. lean-ito (8 upstream `sorry`),

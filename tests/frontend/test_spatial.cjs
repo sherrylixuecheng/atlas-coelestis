@@ -7,14 +7,15 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '../..');
 const context = vm.createContext({});
-for (const file of ['atlas.js', 'layout.js', 'spatial.js']) {
+for (const file of ['atlas.js', 'layout.js', 'spatial.js', 'webxr.js']) {
   const source = fs.readFileSync(path.join(root, 'site', 'js', file), 'utf8');
   vm.runInContext(source, context, {filename: file});
 }
-const api = vm.runInContext('({Atlas, AtlasLayout, AtlasSpatial})', context);
+const api = vm.runInContext('({Atlas, AtlasLayout, AtlasSpatial, AtlasWebXR})', context);
 assert.ok(api.Atlas, 'atlas.js should load as a classic script');
 assert.ok(api.AtlasLayout && typeof api.AtlasLayout.compute === 'function');
 assert.ok(api.AtlasSpatial && typeof api.AtlasSpatial.create === 'function');
+assert.ok(api.AtlasWebXR && typeof api.AtlasWebXR.enter === 'function');
 
 const fixture = {
   directions: [
@@ -49,8 +50,8 @@ const spatial = api.AtlasSpatial.create({
   focus: value => focusCalls.push(value),
   open: value => openCalls.push(value)
 });
-assert.ok(spatial.nodes.some(node => node.id === 'T-1' && node.z === 0),
-  'spatial nodes should default z to zero');
+assert.ok(spatial.nodes.some(node => node.id === 'T-1' && node.z === api.AtlasSpatial.depthOf(1)),
+  'spatial nodes without z should receive deterministic visual depth');
 assert.ok(spatial.edges.some(edge => edge.from === 'T-2' && edge.to === 'T-1' && edge.type === 'depends'));
 assert.equal(spatial.resolve('T-1').theoryId, 'T-1');
 assert.deepEqual(JSON.parse(JSON.stringify(spatial.resolve('T-1.1'))), {
@@ -73,6 +74,8 @@ assert.equal(openCalls.length, 1);
 
 const zLayout = api.AtlasLayout.compute({...fixture, theories: fixture.theories.map(theory => ({...theory, z: 7}))});
 assert.ok(api.AtlasSpatial.create(zLayout).nodes.every(star => star.z === 7), 'provided z coordinates should be preserved');
+const zeroLayout = api.AtlasLayout.compute({...fixture, theories: fixture.theories.map(theory => ({...theory, z: 0}))});
+assert.ok(api.AtlasSpatial.create(zeroLayout).nodes.every(star => star.z === 0), 'explicit zero depth should be preserved');
 const duplicate = {...fixture, theories: [...fixture.theories, {
   id: 'T-3', name: 'Third', dir: 1, status: 'todo', propositions: [
     {id: 'T-3.1', name: 'Duplicate child', lean: 'Example.first'}
@@ -86,7 +89,15 @@ const real = JSON.parse(fs.readFileSync(path.join(root, 'site', 'sky.json'), 'ut
 const realLayout = api.AtlasLayout.compute(real);
 const realApi = api.AtlasSpatial.create({stars: realLayout.stars, graph: realLayout.graph});
 assert.equal(realApi.nodes.length, real.theories.length);
+assert.ok(new Set(realApi.nodes.map(node => node.z)).size > 1, 'the real spatial chart has depth');
 assert.ok(realApi.nodes.every(n => [n.x,n.y,n.z].every(Number.isFinite)));
+const field = api.AtlasSpatial.create({...realLayout,immersive:true});
+assert.deepEqual(field.edges,realApi.edges);
+assert.deepEqual(field.nodes.map(n=>n.id), realApi.nodes.map(n=>n.id));
+assert.deepEqual(field.nodes,api.AtlasSpatial.create({...realLayout,immersive:true}).nodes);
+assert.equal(new Set(field.nodes.map(n=>[n.x>0,n.y>0,n.z>0].join())).size,8);
+assert.ok(field.nodes.every(n=>Math.hypot(n.x,n.y,n.z)>2.5 && Math.hypot(n.x,n.y,n.z)<=12));
+assert.ok(field.dust.length && !realApi.dust.length);
 const names = real.theories.flatMap(t => t.propositions || []).filter(p => !p.retired).map(p => p.lean);
 assert.ok(names.length);
 for (const theory of real.theories) {
@@ -100,4 +111,19 @@ for (const theory of real.theories) {
   }
 }
 
-console.log('spatial regression checks passed');
+(async () => {
+  const unavailable = {};
+  assert.equal(api.AtlasWebXR.supported(unavailable), false);
+  assert.equal(await api.AtlasWebXR.canEnter(unavailable), false);
+  assert.throws(() => api.AtlasWebXR.enter({nav: unavailable}), /unavailable/);
+  const calls = [];
+  const nav = {xr: {
+    isSessionSupported: async mode => mode === 'immersive-vr',
+    requestSession: async (mode, options) => { calls.push([mode, options]); return {end: async () => {}}; }
+  }};
+  assert.equal(await api.AtlasWebXR.canEnter(nav), true);
+  const session = await api.AtlasWebXR.enter({nav, options: {optionalFeatures: ['local-floor']}});
+  assert.equal(typeof session.end, 'function');
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [['immersive-vr', {optionalFeatures: ['local-floor']}]]);
+  console.log('spatial and WebXR interface checks passed');
+})().catch(error => { console.error(error); process.exitCode = 1; });

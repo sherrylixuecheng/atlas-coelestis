@@ -52,7 +52,7 @@
 
 <br>
 
-[English](README.md)　·　[完整用户手册](docs/guides/user-manual.zh-CN.md)　·　[从一粒盐出发](#first-visit)　·　[本地运行](#launch)　·　[VR 计划](#vr)　·　[读懂证明](#proof)　·　[星河年鉴](#almanac)　·　[核对状态](#evidence)　·　[参与编纂](#build)
+[English](README.md)　·　[完整用户手册](docs/guides/user-manual.zh-CN.md)　·　[从一粒盐出发](#first-visit)　·　[本地运行](#launch)　·　[VR 实验预览](#vr)　·　[读懂证明](#proof)　·　[星河年鉴](#almanac)　·　[核对状态](#evidence)　·　[参与编纂](#build)
 
 </div>
 
@@ -98,9 +98,9 @@ https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
 
 <!-- database-summary -->
 
-**55 个研究方向 · 659 条理论 · 687 条目录关系**<br>
-其中 [**437 条在所列范围内已有 Lean 证明**](#evidence)，上游完整覆盖 165 条，本库证明 272 条（含 1 条封装）。<br>
-**537 条理论**下已[编号 2433 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。
+**55 个研究方向 · 662 条理论 · 689 条目录关系**<br>
+其中 [**450 条在所列范围内已有 Lean 证明**](#evidence)，上游完整覆盖 168 条，本库证明 282 条（含 1 条封装）。<br>
+**551 条理论**下已[编号 2462 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。
 
 <!-- /database-summary -->
 
@@ -199,13 +199,17 @@ python3 -m http.server 8731 --bind 127.0.0.1 --directory site
 
 <a id="vr"></a>
 
-### 天穹剧场 · Theatrum Coeleste · VR 扩展计划
+### 天穹剧场 · Theatrum Coeleste · VR 实验预览
+
+**[进入 VR 预览](https://atlas-coelestis.stream/xr-preview?lang=zh)** · 在兼容的头显浏览器中打开链接，然后选择「进入头显」。
 
 想象一下，把那一粒盐带进观象台。抬起头，晶体的衍射斑点如陌生的星座洒满穹顶；伸手轻触其中一点，低头时，案上的手稿恰好翻到布拉格定律那一页。
 
-二维星图已经接入[共用的空间接口](docs/design/spatial-extension.md)。下一步计划先在桌面端试验三维星图，再制作可坐姿使用的 WebXR 原型。最初的试读从一条简单的检验开始：戴上头显，能否顺畅地翻到它的 Lean 源码、读清每个假设，再抬头寻回方才来时的那颗星？
+二维星图已经接入[共用的空间接口](docs/design/spatial-extension.md)。独立的 [WebXR 预览页](site/xr-preview.html)现在会显示控制器射线及落点；选中星点后，焦点环出现，网页阅读面板更新目录元数据，头显内同时出现一张按页面语言显示的简短卡片。点击卡片正文可收起；点击卡片中的“阅读”区域会结束 XR 会话，并打开该理论对应的二维星图条目。这些交互已经实现，但尚未在真实头显上验收。星点仍是临时标记，预览页没有接入稳定版导航。
 
-**目前尚未开放头显体验。** 现在可以先在[二维星图](#launch)上走一遍这条路。
+卡片显示目录元数据。只有当理论编号精确匹配到 `explain.json` 中 `reviewed` 非空且中英文齐全的记录时，卡片才会附上简短讲解。目前没有满足这些条件的记录，因此暂不显示科学摘要；网页不会临时调用模型生成摘要。
+
+**真实头显验证尚未完成。** WebXR 需要兼容的设备与浏览器，并运行在安全上下文中；自动化测试不能代替真机检查。现在仍可在[二维星图](#launch)上走一遍这条阅读路径。
 
 <a id="proof"></a>
 
@@ -288,29 +292,29 @@ $$
 
 <!-- catalogue-counts -->
 
-![已编目 659，有审核记录 0，本库证明 272，上游证明 165](docs/assets/progress-zh.svg)
+![已编目 662，有审核记录 0，本库证明 282，上游证明 168](docs/assets/progress-zh.svg)
 
 <details>
 <summary>展开数据库明细与计数方法</summary>
 
 | 已编目条目 | 本库理论陈述已审 | 本库证明¹ | 上游证明² |
 |:---:|:---:|:---:|:---:|
-| **659** | **0** | **272** | **165** |
+| **662** | **0** | **282** | **168** |
 
 | 其余条目的状态 | 条目数 |
 |---|---:|
-| 上游部分覆盖 | 96 |
+| 上游部分覆盖 | 97 |
 | 仅有命题（含上游） | 8 |
-| 待形式化 | 118 |
+| 待形式化 | 107 |
 | 存疑 | 0 |
 
-每个目录编号只计一次。本库 `proved` 条目列出 **1600 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
+每个目录编号只计一次。本库 `proved` 条目列出 **1624 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
 
-目录引用了 **777 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **458 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
+目录引用了 **779 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **458 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
 
-子编号按声明映射计数，含 **2430 条定理或引理**和 **3 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
+子编号按声明映射计数，含 **2459 条定理或引理**和 **3 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
 
-[证明快照](site/README.md#proof-snapshot)收录 **2426 个不同的已编号 Lean 声明**，其中有 **1103 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **8 个概念**，其中 **0 个**有独立审核记录。
+[证明快照](site/README.md#proof-snapshot)收录 **2455 个不同的已编号 Lean 声明**，其中有 **1113 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **8 个概念**，其中 **0 个**有独立审核记录。
 
 </details>
 
@@ -348,7 +352,7 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 
 <!-- library-shelf -->
 
-![28 个库已导入或移植中；尚未导入：下一批 4，之后 25，选择性或参考 40，待许可 26](docs/assets/libraries-zh.svg)
+![29 个库已导入或移植中；尚未导入：下一批 4，之后 25，选择性或参考 40，待许可 26](docs/assets/libraries-zh.svg)
 
 | 库 | 方式 | 上游已证 | 部分 | 仅命题 | 领域 |
 |:--|:--|--:|--:|--:|--:|
@@ -359,7 +363,7 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | 已收录 | 17 | 0 | 0 | 1 |
 | [Lightlike](https://github.com/LightLikeProject/lightlike) | 已收录 | 15 | 1 | 0 | 2 |
 | [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 已收录 | 12 | 3 | 0 | 4 |
-| [fqchem](https://github.com/the-matter-lab/fqchem) | 已收录 | 2 | 10 | 0 | 11 |
+| [fqchem](https://github.com/the-matter-lab/fqchem) | 已收录 | 2 | 11 | 0 | 11 |
 | [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | 已收录 | 0 | 11 | 0 | 2 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | 已收录 | 1 | 7 | 0 | 2 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake 依赖 | 4 | 4 | 0 | 8 |
@@ -368,6 +372,7 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 | [Lean-QECert](https://github.com/QudeLeap/Lean-QECert) | 已收录 | 6 | 0 | 0 | 1 |
 | [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 已收录 | 3 | 2 | 0 | 2 |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 已收录 | 2 | 3 | 0 | 4 |
+| [LiebThirring](https://github.com/scottnarmstrong/LiebThirring) | 已收录 | 4 | 0 | 0 | 1 |
 | [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | 已收录 | 0 | 4 | 0 | 1 |
 | [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | 已收录 | 0 | 3 | 0 | 2 |
 | [biocore-lean](https://github.com/BogdanDidenko/biocore-lean) | 已收录 | 0 | 3 | 0 | 1 |

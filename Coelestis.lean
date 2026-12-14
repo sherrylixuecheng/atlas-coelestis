@@ -29,6 +29,7 @@ import Coelestis.Symmetry.Basic
 import Coelestis.Symmetry.IsotypicProjector
 import Coelestis.Symmetry.HamiltonianBlock
 import Coelestis.Symmetry.PolyaEnumeration
+import Coelestis.Symmetry.PlanarPointGroups
 import Coelestis.ChemicalGraph.Basic
 import Coelestis.StatMech.Basic
 import Coelestis.StatMech.MasterEquationHTheorem
@@ -65,16 +66,19 @@ import Coelestis.Response.GaugeOrigin
 import Coelestis.ExcitedStates.Basic
 import Coelestis.QuantumDynamics.Basic
 import Coelestis.QuantumDynamics.DiracFrenkel
+import Coelestis.QuantumDynamics.FeynmanPathSum
 import Coelestis.QuantumDynamics.MCTDH
 import Coelestis.QuantumDynamics.McLachlanDiracFrenkel
 import Coelestis.QuantumDynamics.TDHartreeFock
 import Coelestis.Bonding.Basic
 import Coelestis.Intermolecular.Basic
+import Coelestis.Intermolecular.AxialMultipole
 import Coelestis.Intermolecular.LongRangePerturbation
 import Coelestis.Intermolecular.SAPT
 import Coelestis.Intermolecular.CasimirPolder
 import Coelestis.Intermolecular.LennardJones
 import Coelestis.Intermolecular.BornSolvation
+import Coelestis.Intermolecular.KirkwoodSolvation
 import Coelestis.Organic.Basic
 import Coelestis.Inorganic.AngularOverlap
 import Coelestis.Inorganic.Basic
@@ -143,6 +147,7 @@ import Coelestis.SolidElectronic.SlaterKoster
 import Coelestis.ExcitedStates.ConfigurationInteractionSingles
 import Coelestis.ExcitedStates.EOMCC
 import Coelestis.ExcitedStates.NonCrossing
+import Coelestis.ExcitedStates.LandauZener
 import Coelestis.AMOPhysics.HongOuMandel
 import Coelestis.MaterialsResponse.DebyeRelaxation
 import Coelestis.AMOPhysics.JaynesCummings
@@ -281,6 +286,10 @@ import Coelestis.ChemicalEngineering.Danckwerts
 import Coelestis.MaterialsResponse.SpinWave
 import Coelestis.AMOPhysics.RotorSelection
 import Coelestis.QuantumFoundations.BornOppenheimer
+import Coelestis.Relativistic.NoPairProjection
+import Coelestis.Relativistic.BreitInteraction
+import Coelestis.QuantumDynamics.WKB
+import Coelestis.Bonding.QTAIM
 import Coelestis.MeanField.Hartree
 import Coelestis.MeanField.HartreeFockBogoliubov
 import Coelestis.Correlation.SpinAdaptation
@@ -305,3 +314,4 @@ import Coelestis.SolidElectronic.WannierFunctions
 import Coelestis.SolidElectronic.MarzariVanderbilt
 import Coelestis.VibrationRotation.EckartConditions
 import Coelestis.Relativistic.PauliLimit
+import Coelestis.ExcitedStates.BornHuang

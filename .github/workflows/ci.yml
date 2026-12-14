@@ -39,6 +39,17 @@ jobs:
           BASE_REV: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [[ "$BASE_REV" =~ ^0+$ ]]; then exit 0; fi
+          if ! git cat-file -e "${BASE_REV}^{commit}" 2>/dev/null; then
+            git fetch --no-tags origin "$BASE_REV" || true
+          fi
+          if ! git cat-file -e "${BASE_REV}^{commit}" 2>/dev/null; then
+            if [[ "${{ github.event_name }}" != push ]]; then
+              echo "Cannot retrieve pull request base $BASE_REV" >&2
+              exit 1
+            fi
+            BASE_REV=$(git rev-parse HEAD^)
+            echo "Push base unavailable after history rewrite; comparing with $BASE_REV"
+          fi
           if git diff --quiet "$BASE_REV" HEAD -- 'vendor/*.lean'; then exit 0; fi
           python3 scripts/vendor_declaration_census.py --base "$BASE_REV" --out build/vendor-declarations.json --queue build/vendor-candidates.tsv
       - uses: actions/upload-artifact@v4
@@ -86,8 +97,13 @@ jobs:
         run: for file in site/js/*.js; do node --check "$file"; done
       - name: Test browser storage
         run: node --test tests/frontend/test_library.cjs tests/frontend/test_browser_storage.cjs tests/frontend/test_atomic_storage.cjs tests/frontend/test_manuscript_atomic.cjs tests/frontend/test_journal_atomic.cjs
-      - name: Test spatial navigation
-        run: node tests/frontend/test_spatial.cjs
+      - name: Test spatial and WebXR interfaces
+        run: |
+          node tests/frontend/test_spatial.cjs
+          node tests/frontend/test_desktop_3d.cjs
+          node tests/frontend/test_webxr.cjs
+          node tests/frontend/test_xr_renderer.cjs
+          node tests/frontend/test_xr_preview.cjs
 
   comparator:
     if: github.event_name == 'workflow_dispatch' && inputs.comparator

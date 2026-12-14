@@ -43,7 +43,15 @@ Hover over the crescent, a room, a painted object or a tool to read its gloss. T
 | Check a date · 核对年份 | Almanac → Project history · 星河年鉴 → 项目历史 | Compare publication and catalogue dates. 所引文献出版、理论首创、目录收录可能发生在不同年份。 |
 | Revisit my notes · 找回手记 | Study → quill · 私人书房 → 羽毛笔 | Export Markdown before clearing browser data. 换设备或清空站点数据前先导出 Markdown。 |
 
-**Spatial interface · 空间接口**　[Theatrum Coeleste · 天穹剧场](../docs/design/spatial-extension.md) documents the shared scene API and the proposed 3D and VR extension. 当前二维星图已接入空间接口，三维与 VR 属于后续计划。
+The 2D star chart offers a **3D** button beside the zoom controls. It opens the desktop spatial preview in the current language. The preview links back to the 2D chart and onward to the VR preview.
+
+二维星图的缩放控件旁有 **3D** 按钮，可按当前语言打开桌面三维预览。预览页提供返回二维星图和前往 VR 预览的入口。
+
+**Spatial interface · 空间接口**　[Theatrum Coeleste · 天穹剧场](../docs/design/spatial-extension.md) documents the shared scene API and spatial prototypes. The 2D atlas remains the main experience. A separate [desktop 3D prototype](spatial-3d.html) places catalogue stars around the viewer for first-person navigation; its visual depth is illustrative, not a scientific spatial scale. In the isolated [WebXR preview](xr-preview.html), the controller ray and endpoint are visible; selecting a star adds a focus ring, updates the webpage's metadata panel, and opens a short card in the headset in the page language. Clicking the card body closes it, while clicking “Read” ends the XR session and opens that theory in the 2D atlas. These interactions are implemented but still await physical-headset validation. The card shows catalogue metadata and may include an explanation only for an exact theory-ID match whose `explain.json` record has non-empty `reviewed` plus both `zh` and `en` text. No current record qualifies, so no scientific summary is shown; the page does not generate one with a model. The preview is not linked from stable atlas navigation. 当前二维星图仍是主要体验；独立的桌面 3D 原型将目录星点分布在观察者四周，支持环顾、移动和选星，深度只用于视觉辨识，不代表科学空间尺度。独立的 [WebXR 预览](xr-preview.html)可见控制器射线及落点；选中星点后出现焦点环，网页阅读面板更新目录元数据，头显内同时打开一张按页面语言显示的简短卡片。点击卡片正文可收起，点击“阅读”会结束 XR 会话并打开该理论对应的二维星图条目。这些交互已经实现，仍待真实头显验收。卡片显示目录元数据；只有精确匹配 `explain.json` 中 `reviewed` 非空且中英文齐全的讲解时，才附上摘要。目前没有符合条件的记录，因此不显示科学摘要，也不由模型临时生成。预览页不接入稳定版导航。
+
+Both previews share a 360° field of stars and [Chinese UI titles](js/spatial-titles.js). Open [desktop 3D](spatial-3d.html?lang=zh) or [WebXR](xr-preview.html?lang=zh) in Chinese. New or renamed theories fall back to the original title until translated. Drag to look around, scroll or use W/S to move, and use A/D to strafe. Home restores the initial view. Each controller keeps its own hover target. If leaving VR fails, retry before opening the manuscript.
+
+两个预览共用环绕视点的立体星场。桌面拖动环顾，滚轮或 W/S 前后移动，A/D 侧移，Home 归位。手机拖动环顾，点 ＋/− 前进或后退。头显内选星后，卡片出现在该星下方。悬停环提示控制器即将选中的星点，双手可分别指向不同目标。退出失败时可重试。中文标题按英文原题精确匹配，译名仅作界面导读，不能据此判断命题是否完成人工科学审核。
 
 **Direct links · 直接定位**　[Open the library at SS-01](http://127.0.0.1:8731/?lang=en&space=library&star=SS-01) · [带着 SS-01 进入藏书阁](http://127.0.0.1:8731/?lang=zh&space=library&star=SS-01)。`star` accepts a theory ID, a numbered proposition such as [QM-02.2](http://127.0.0.1:8731/?lang=en&star=QM-02.2), or a unique Lean name recorded for a proposition. 可按理论编号、子命题编号或已登记且唯一的 Lean 声明名定位。 `space` accepts `observatory`, `atlas`, `almanac`, `library` or `study`. Omit it to stay on the chart. `lang=en` or `lang=zh` sets the opening language. 省略 `space` 停留在星盘，省略 `lang` 沿用浏览器内保存的选择。这些参数不会携带私人笔记。
 
@@ -264,9 +272,9 @@ pyftsubset /path/to/full/ma-shan-zheng.woff2 --text-file=/tmp/atlas-characters.t
 
 ### Optional hosting on AI4QC · 可选的 AI4QC 托管方式
 
-The planned custom domain is `atlas-coelestis.stream`. Its deployment and DNS configuration are not yet verified. The AI4QC path below remains an alternative deployment approach.
+The site is available at `atlas-coelestis.stream`, including the experimental [WebXR preview](https://atlas-coelestis.stream/xr-preview?lang=en). The AI4QC path below remains an alternative deployment approach.
 
-计划使用的自定义域名是 `atlas-coelestis.stream`。域名解析和网站部署尚未验证。下文的 AI4QC 路径保留为另一种部署方式。
+网站已通过 `atlas-coelestis.stream` 提供服务，包括实验性的 [WebXR 预览](https://atlas-coelestis.stream/xr-preview?lang=zh)。下文的 AI4QC 路径保留为另一种部署方式。
 
 If hosted on AI4QC, the project would be served at `https://ai4qc.github.io/atlas-coelestis/`. AI4QC’s existing site publishes its entire `build/` directory after `make freeze`. Include the complete atlas bundle as `build/atlas-coelestis/` in that build, keeping the main homepage intact. A separate Pages deployment to the same domain would replace the main site.
 

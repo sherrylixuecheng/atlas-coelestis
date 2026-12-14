@@ -61,7 +61,7 @@ def load_bib(folder=ROOT / "catalog" / "refs"):
 IMPORTED = {"vendored", "require", "porting"}
 # Vendored libraries that are not default build targets (lakefile.toml): `lake build` compiles a module of
 # theirs only if something imports it, so every module the catalogue names must be imported here.
-BUILT_ON_IMPORT = {"physlib"}
+BUILT_ON_IMPORT = {"physlib", "LiebThirring"}
 IMPORTS = ROOT / "CoelestisImports.lean"
 
 

@@ -11,6 +11,11 @@
    "searched": "2026-12-12. Local: full module scan of Physlib v4.36.0 copy (Physlib/ and PhyslibAlpha/, line/theorem/sorry/informal counts by script). GitHub: gh search repos with ~80 queries ('<topic> language:Lean' for navier stokes, euler, maxwell, electromagnetism, relativity, lorentzian, spacetime, schwarzschild, kerr, einstein equations, penrose, hawking, ising, lee-yang, peierls, statistical mechanics, thermodynamics, lieb yngvason, brownian, stochastic, ito, martingale, markov, fokker, langevin, gibbs, percolation, renormalization, spin glass, hubbard, BCS, bloch, condensed matter, plasma, MHD, vlasov, cosmology, astrophysics, optics, mechanics, hamiltonian, symplectic, noether, units...); gh api for licence/push/toolchain/tree size/README; gh search code 'sorry' per repo (partly rate-limited). Papers: arXiv API (via literature skill arxiv_atom.py) for HepLean/PhysLean/Physlib and Lean+{physics, dimensional, Brownian, thermodynamics, relativity, Navier, Ising, Maxwell, percolation, plasma, stochastic}; ids verified by id_list lookup. Mathlib master tree listing. Reservoir/Zulip not consulted."
   },
   {
+   "file": "many_body.json",
+   "area": "Many-body quantum theory (direction 2)",
+   "searched": "2026-12-14. Source repo inspected locally at the pinned commit. Imported the 183-file Lean dependency closure for kinetic Lieb–Thirring, Baxter and two stability statements; ported against Mathlib v4.37.0-rc2. Other upstream results (ionization, thermodynamic limit and Thomas–Fermi theory) are not included in this import."
+  },
+  {
    "file": "materials_sweep.json",
    "area": "Materials science (Atlas directions 48-55) + cross-cutting sweep (Reservoir, GitHub topics, awesome lists, Zulip archive, benchmarks)",
    "searched": "2026-12-12. Local: Physlib v4.36.0 (Physlib/ and PhyslibAlpha/ CondensedMatter, grep sorry), lean_dft, FormalChem. GitHub: gh search repos (~60 queries: lean + crystallography/crystallographic/Bravais/space group/wallpaper/sphere packing/Kepler/E8/quasicrystal/tiling/elasticity/continuum mechanics/Hooke/fracture/dislocation/diffusion/heat equation/Fokker-Planck/random walk/percolation/phase rule/phase diagram/nucleation/Avrami/Ostwald/Cahn-Hilliard/grain growth/Flory/polymer/semiconductor/band theory/Bloch/Wannier/phonon/superconductivity/Chern/topological insulator/magnetism/piezoelectric/condensed matter/materials/thermodynamics/Ising; topic:lean4 + physics/chemistry/quantum/thermodynamics/mechanics; awesome lean4; Lean4PHYS; PhysLean; physics benchmark/dataset), gh code search (language:Lean for Avrami, Cahn Hilliard, Flory, Ostwald, Fick, Gibbs phase rule, nucleation, dislocation, space group, Schmid, Griffith, Shockley Queisser, Wannier, Brillouin zone, elasticity tensor, Bravais lattice, grain growth, Rouse, plus per-repo sorry checks), gh api for metadata/toolchain/tree/README of ~45 repos, Mathlib master file tree. Lean Reservoir: all 991 metadata.json from leanprover/reservoir-index grepped (website search is client-rendered). Zulip public archive stream index and the 'Natural sciences' stream topic list. Awesome lists: 34j/best-of-lean4, DU8866-nice/awesome-ai-lean (almost no science entries). Papers: arXiv API queries (Lean + crystallographic/materials/condensed matter/chemistry/wallpaper/thermodynamics/elasticity/Bloch; autoformalization + physics) and WebSearch; arXiv ids cited were verified through the arXiv API. Some repo searches failed transiently (rate limits) and were retried; 'lean4 physics/chemistry/quantum' plain queries returned nothing (topic: queries used instead). No cloning or building."
@@ -2773,6 +2778,32 @@
    "areas": [
     "classical"
    ]
+  },
+  {
+   "name": "LiebThirring",
+   "url": "https://github.com/scottnarmstrong/LiebThirring",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0-rc2 upstream; selected closure ported to v4.37.0-rc2",
+   "last_push": "2026-10-07 (pinned commit)",
+   "size": "183 Lean modules copied from the upstream 866-module repository",
+   "sorry": "0 in the imported 183-module closure",
+   "directions": [
+    {
+     "n": 2,
+     "items": [
+      "Three-dimensional kinetic Lieb–Thirring inequality with Rumin's explicit coefficient (MB-15.1)",
+      "Baxter electrostatic inequality with nearest-nucleus correction (MB-16.1)",
+      "Extended-energy and real quadratic-form stability of Coulomb matter (MB-17.1–MB-17.2)"
+     ]
+    }
+   ],
+   "areas": [
+    "many_body"
+   ],
+   "paper": null,
+   "notes": null,
+   "evidence": []
   },
   {
    "name": "Lightlike",
