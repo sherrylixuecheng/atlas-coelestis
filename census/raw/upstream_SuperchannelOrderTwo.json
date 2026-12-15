@@ -1,0 +1,30 @@
+{
+  "area": "SuperchannelOrderTwo",
+  "searched": "Pinned release source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "Superchannel amortization",
+      "url": "https://github.com/vimohr/superchannel-amortization",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Reference-stabilized geometric Rényi superchannel divergence collapses at order two"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/vimohr/superchannel-amortization/blob/9d6cfe0792e13e38967901812fc72d63e897ca18/artifact/lean/OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/StabilizedProofOrderTwo.lean"
+      ],
+      "notes": "At geometric Rényi order α=2, for physical superchannels with positive finite slot and system dimensions, the reference-stabilized ordinary and amortized divergences coincide in EReal. Both quantities optimize over positive finite inserted references. The ordinary definition uses one joint CPTP insertion and a joint input density. The amortized definition uses a pair of joint insertions and subtracts a finite real channel-amortized cost, with external state references in channel-amortized terms. Under comb support inclusion, the value y is finite, is the same ordinary supremum restricted to inserted-reference dimension c·a·b, and 2ʸ is the least upper bound of the specified pairing of Tr_D(J₁ J₂⁺ J₁) with feasible testers. The supported case permits a singular second comb. The two selected declarations address α=2. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

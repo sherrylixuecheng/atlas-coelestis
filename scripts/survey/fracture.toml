@@ -1,0 +1,32 @@
+# Narrow continuum theorem; the aggregate Main chain specialization is not imported.
+library = "LatticeFracture"
+commit = "620cd4c8a4c17d8c5655245f9589348d86e3f05c"
+modules = ["LatticeFracture.Prelude", "LatticeFracture.Continuum.Wave", "LatticeFracture.Fracture.Hellan", "LatticeFracture.Fracture.Harmonic"]
+direction = 52
+id = "EA-27"
+name = "Hellan harmonic continuum bar: energy-selected subsonic crack speed and initiation threshold"
+status = "imported"
+setting = "continuum"
+note = "One-dimensional harmonic bar bonded to a rigid substrate ahead of the tip, with Hellan's prescribed steady unloading field, stress E epsilon and energy density E epsilon^2/2. Under c>0, E=ρ c^2, G0=E ε₀^2/2>0 and Γ>0, a speed 0≤v<c satisfying the tip energy criterion exists exactly when Γ≤G0, and equals c(G0-Γ)/(G0+Γ). Equality gives v=0, so the threshold includes the stationary boundary case. This imports the actual continuum-bar declaration, not Main's atomistic chain parameter specialization. Distinct from EA-06's static infinite-plate Griffith energy and EA-26's phase-field instability. No discrete-chain admissibility, bond-snapping derivation, general fracture dynamics or multidimensional claim. Human scientific review remains pending."
+
+[[proposition]]
+id = "EA-27.1"
+module = "LatticeFracture.Fracture.Harmonic"
+lean = "LatticeFracture.harmonic_crack_speed"
+name = "The energy criterion for Hellan's harmonic bar is equivalent to its threshold and unique subsonic-speed formula"
+assumptions = "c>0，E=ρ c^2，G0=E ε₀^2/2>0，Γ>0；采用指定谐弹性本构与 Hellan 稳态卸载场。"
+conclusion = "0≤v<c 且尖端能量释放率等于 Γ，当且仅当 Γ≤G0 且 v=c(G0-Γ)/(G0+Γ)。"
+gap = "Γ=G0 时 v=0；非一般动态断裂定理，不涉及离散链、键断裂或多维模型。尚待人工科学审核。"
+role = "result"
+title = "accurate"
+
+[[proposition]]
+id = "EA-27.2"
+module = "LatticeFracture.Fracture.Harmonic"
+lean = "LatticeFracture.harmonic_initiation"
+name = "A nonnegative subsonic energy-selected speed exists exactly when the static release reaches fracture energy"
+assumptions = "c>0，E=ρ c^2，E ε₀^2/2>0，Γ>0；同一指定连续谐弹性杆场。"
+conclusion = "存在满足尖端能量准则的 0≤v<c，当且仅当 Γ≤E ε₀^2/2。"
+gap = "存在性允许阈值处静止裂纹 v=0；不证明动态演化选择该稳态场。尚待人工科学审核。"
+role = "result"
+title = "accurate"

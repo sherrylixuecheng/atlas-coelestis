@@ -1,0 +1,30 @@
+{
+  "area": "TearFilmOptics",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "p11-tear-bv-stability-odes",
+      "url": "https://github.com/hamiltoneyeinc/p11-tear-bv-stability-odes",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "unknown",
+      "last_push": "2026-12-10",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Linear capillary tear-film relaxation and Maréchal Strehl threshold"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/hamiltoneyeinc/p11-tear-bv-stability-odes/blob/24c2c3aff69090f9de04638014b111321d7d46a3/lean/OptoFormalWave3/TearFilmWavefront.lean"
+      ],
+      "notes": "The selected modules compiled and the mapped declarations passed the kernel axiom check. A linear capillary relaxation model with constant forcing dJ and nonzero relaxation rate k has the exhibited zero-initial-data solution (dJ/k)(1 − exp(−kt)). Positive dJ, k and t give a depth strictly between zero and both dJ t and dJ/k. Separately, for nonnegative RMS optical path difference, positive wavelength and a critical Strehl ratio in (0,1], the defined Maréchal exponential approximation crosses that threshold exactly at the stated RMS bound. Full lubrication PDE derivation, exact wave-optical Strehl and clinical tear-breakup prediction are outside the selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

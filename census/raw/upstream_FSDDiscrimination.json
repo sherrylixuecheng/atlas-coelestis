@@ -1,0 +1,31 @@
+{
+  "area": "FSDDiscrimination",
+  "searched": "Pinned release source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "FSD discrimination-rank formalization",
+      "url": "https://github.com/FSD-roedgaard/fsd-research",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.19.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Finite-ensemble minimum-error discrimination: dual certificate and projectivity threshold"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/FSD-roedgaard/fsd-research/blob/0374dd45f23959222b0469d307cbab23ee851732/papers/discrimination-rank/formal/modules/YKL.lean",
+        "https://github.com/FSD-roedgaard/fsd-research/blob/0374dd45f23959222b0469d307cbab23ee851732/papers/discrimination-rank/formal/modules/ProjectiveStability.lean"
+      ],
+      "notes": "A finite label set and finite Hilbert-space index, a family A of complex positive semidefinite matrices with total trace one, and a complete positive operator valued measurement M assumed to maximize the sum of the real traces of M(x)A(x). The Jordan-symmetrized Lagrange operator Y = (1/2)∑ₓ(M(x)A(x)+A(x)M(x)) dominates each A(x) in positive semidefinite order and its trace equals the attained score. For nonempty label and index types, if the aggregate matrix ∑ₓA(x) lies above λI in positive semidefinite order and twice the error 1−score(M) is strictly below λ, each effect of M is idempotent. Both selected declarations take a supplied global optimum. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

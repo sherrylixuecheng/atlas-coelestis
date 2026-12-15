@@ -13,6 +13,14 @@ import graph
 
 
 class PropositionSources(unittest.TestCase):
+    def test_port_credit_is_file_specific(self):
+        with patch.dict(export_sky.FIXES, {"Lib/A.lean": "GPT-6.2 Sol medium"}, clear=True):
+            self.assertEqual(export_sky.fix_credit("Lib", "A.lean"), {"fixed_by": "GPT-6.2 Sol medium"})
+            self.assertEqual(export_sky.fix_credit("Lib", "B.lean"), {})
+            self.assertEqual(export_sky.fix_credit("Other", "A.lean", "modified"), {"fixed_by": "unknown"})
+            with self.assertRaises(ValueError):
+                export_sky.fix_credit("Lib", "A.lean", "unchanged")
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

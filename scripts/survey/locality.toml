@@ -1,0 +1,26 @@
+library = "LocalityLean"
+commit = "b8018ce318932dd554d3946a0e4662186a8fd403"
+notices = ["NOTICE"]
+modules = ["LocalityLean.Core.Support", "LocalityLean.Qudit.Config", "LocalityLean.Core.Duhamel", "LocalityLean.Core.Generator", "LocalityLean.Core.Path", "LocalityLean.Core.Bound", "LocalityLean.Core.SiteMatrix", "LocalityLean.Core.Decay", "LocalityLean.Core.Reverse", "LocalityLean.Core.Derivation", "LocalityLean.Qudit.Bounds"]
+direction = 46
+id = "QI-06"
+name = "Lieb-Robinson bound on the group velocity of local quantum spin systems"
+status = "imported-partial"
+setting = "finite-dim"
+note = "For finite qudit sites and a finite Hermitian interaction family, the cone bound uses bounded geometry (degree, strength, support size and diameter), a separating step count r ≥ 1 and nonnegative time. The exponential parameter μ is real; μ > 0 gives spatial decay. The result is a finite-system bound, not a thermodynamic-limit theorem or a sharp group velocity."
+
+[upstream]
+repo = "https://github.com/etjoa002/LocalityLean"
+license = "Apache-2.0"
+pin = "v4.35.0-rc3"
+
+[[proposition]]
+id = "QI-06.1"
+module = "LocalityLean.Qudit.Bounds"
+lean = "LocalityLean.Qudit.QuditInteraction.liebRobinson_cone"
+name = "Exponential light cone for a finite qudit interaction with bounded geometry"
+assumptions = "有限格点与有限维非空局域字母表，有限个厄米相互作用项；给定度数、强度、支撑大小和直径界。r≥1，边界与目标格点满足 ((r−1)ρ)<d，观测量局域于相应区域，t≥0。"
+conclusion = "演化后的局域观测量与探针的对易子范数由区域重叠项和含 exp(−μr) 的显式时间因子控制。"
+gap = "仅覆盖有限系统与指定的几何界；未证明热力学极限、最优传播速度或一般无限晶格版本。"
+role = "result"
+title = "accurate"

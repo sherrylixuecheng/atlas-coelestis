@@ -1,0 +1,33 @@
+{
+  "area": "BalabanDimockFiniteLattice",
+  "searched": "Pinned author tag and selected Lean modules",
+  "entries": [
+    {
+      "name": "balaban-dimock-finite-lattice-v2",
+      "url": "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Plaquette gauge invariance and axial tree gauge on a finite additive rectangle"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2/tree/26bf8a67a866cb4f05ae1934de6ba4f58cdbdcec",
+        "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2/blob/26bf8a67a866cb4f05ae1934de6ba4f58cdbdcec/LICENSE",
+        "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2/blob/26bf8a67a866cb4f05ae1934de6ba4f58cdbdcec/lean/SmallLargePolymerPartition.lean",
+        "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2/blob/26bf8a67a866cb4f05ae1934de6ba4f58cdbdcec/lean/DiscreteCubeOscillation.lean",
+        "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2/blob/26bf8a67a866cb4f05ae1934de6ba4f58cdbdcec/lean/AxialGaugeTreeCoercivity.lean"
+      ],
+      "notes": "Author tag v1.0.0. A finite two-dimensional rectangle with oriented scalar link fields over the specified ordered field and gauge transform by the difference of vertex scalars at the link ends. Finite additive gauge algebra only. Continuum gauge theory, non-Abelian dynamics and quantum measures remain outside the selected statements. Targeted Lake and selected declaration axiom checks passed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

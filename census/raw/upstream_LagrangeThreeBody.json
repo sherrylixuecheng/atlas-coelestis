@@ -1,0 +1,39 @@
+{
+  "area": "LagrangeThreeBody",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "lagrange-three-body-lean",
+      "url": "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 32,
+          "items": [
+            "All-time equilateral Newtonian three-body orbit and Kepler period law"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Core.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/CircularMotion.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Candidate.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Planar.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Geometry.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Dynamics.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Periodicity.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Existence.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/Nondegeneracy.lean",
+        "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean/blob/b265d5560ef71e555b9666ff8d9becfb9c7cfd0f/LagrangeThreeBody/PublicStatement.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v0.5.1. Positive gravitational constant, three positive masses and positive prescribed side length yield a nonstationary equilateral planar Newtonian orbit for all real time. The positions and velocities are periodic with some positive period T, the center of mass remains zero, and T²GΣmᵢ=4π²ℓ³. The theorem gives a positive period rather than a least-period claim. Stability and uniqueness are outside the result. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

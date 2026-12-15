@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Hodge-Jacobi Topology Special Series Vol. III - Lean 4.36.0 Formal Verification Archive"
+message: "If you use this formal verification archive, please cite the Volume III preprint, companion software, and this Lean 4.36.0 archive."
+type: software
+authors:
+  - name: "AryaArunachalaAnanda Ghulam-e-Shah-e-Unmani"
+    affiliation: "BhutaDamaraSena R&D Labs / Aghora Abraham Global LLC"
+license: CC-BY-4.0
+version: "v1.5-Quad-Final"
+date-released: "2026-12-12"
+keywords:
+  - Lean 4
+  - Four-Dimensional Hodge Star
+  - Yang-Mills Self-Dual Splitting
+  - BPST Instanton
+  - Non-Abelian Lattice Bianchi
+  - Helmholtz-Hodge Divergence Cleaning
+references:
+  - type: article
+    title: "Four-Dimensional Hodge-Star Gauge Splitting, Non-Abelian 3-Cube Bianchi Holonomy, BPST Instanton Saturation, Fenichel NHIM Contraction, and D106 Solenoidal Maxwell-MHD Divergence Cleaning"
+    doi: 10.5281/zenodo.25086153
+  - type: software
+    title: "Hodge-Jacobi Topology Special Series Vol. III Companion Software"
+    doi: 10.5281/zenodo.25120497
+  - type: software
+    title: "Hodge-Jacobi Topology Special Series Vol. II - Lean 4.36.0 Formal Verification Archive"
+    doi: 10.5281/zenodo.25094684
+  - type: software
+    title: "Hodge-Jacobi Topology Special Series Vol. I - Lean 4.36.0 Formal Verification Archive"
+    doi: 10.5281/zenodo.25046523

@@ -1,0 +1,30 @@
+{
+  "area": "Chemlib",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "chemlib",
+      "url": "https://github.com/FormalChem/chemlib",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 28,
+          "items": [
+            "Wyman linkage relation for ligand binding"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/FormalChem/chemlib/blob/14ec01bb5e322121c1671fba437dd61574e745ad/Chemlib/Biochemistry/WymanLinkage.lean"
+      ],
+      "notes": "Selected declarations only. In a finite binding model, n times the change in log median X activity equals the negative integral of the difference in mean Y uptake (X count n minus X count 0) over log Y activity. Both sectors must have positive support. The theorem does not assume n is the largest X count."
+    }
+  ],
+  "gaps": []
+}

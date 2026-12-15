@@ -12,20 +12,52 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import check_site_data
-from readme_progress import shelf
+from readme_progress import instrument, shelf, source_rows, survey_counts
+
+
+class CatalogueChartTest(unittest.TestCase):
+    def test_segments_use_imported_entries_as_denominator(self):
+        for total in (0, 10):
+            parts = [("Full", total * 0.6), ("Partial", total * 0.3), ("Statement", total * 0.1)]
+            svg = ElementTree.fromstring(instrument((20, 5, total, 15 - total),
+                                                   ["All", "Local", "Imported", "Pending"], parts, False))
+            widths = [float(r.get("width")) for r in svg.findall(".//{*}rect[@y='341']")]
+            self.assertEqual(widths, [618, 309, 103] if total else [0, 0, 0])
 
 
 class LibraryShelfTest(unittest.TestCase):
+    def test_only_screened_repositories_count(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "screen.csv"
+            path.write_text("repository,decision,atlas_import,origin\norg/base,existing-source,indexed,supplement\n"
+                            "Org/One,review,no-library-match\norg/one,review,no-library-match\n"
+                            "org/two,review,indexed\norg/TWO,exclude,indexed\norg/three,hold,registered-only\n")
+            self.assertEqual(survey_counts(path, {"org/one", "org/outside"}), (3, 1, 2, 1))
+
+    def test_rank_by_active_proposition_source(self):
+        libs = [dict(id=name, plan="vendored") for name in ("A", "B", "Unused")]
+        entries = [
+            {"id": "X-01", "from": ["A:M", "Unused:Helper"], "propositions": [
+                {"id": "X-01.1", "source": "A:M"},
+                {"id": "X-01.2", "source": "A:M", "retired": True}]},
+            {"id": "Y-02", "status": "proved", "propositions": [
+                {"id": "Y-02.1", "source": "B:N"},
+                {"id": "Y-02.2", "source": "B:N", "kind": "statement"},
+                {"id": "Y-02.3", "lean": "local"}]},
+        ]
+        self.assertEqual(source_rows(entries, libs),
+                         [("B", "vendored", [1, 1], 1), ("A", "vendored", [1, 0], 1)])
+
     def test_empty_and_zero_count_shelves_render(self):
         queue = (0, 0, 0, 0)
         for language in ("en", "zh"):
             with self.subTest(language=language):
                 ElementTree.fromstring(shelf([], queue, language))
                 svg = ElementTree.fromstring(
-                    shelf([("ZeroLib", "vendored", [0, 0, 0], 0)], queue, language)
+                    shelf([("ZeroLib", "vendored", [0, 0], 0)], queue, language)
                 )
                 self.assertIn("ZeroLib", list(svg.itertext()))
-                self.assertEqual(len(svg.findall(".//{*}rect")), 5)  # Frame and legend only.
+                self.assertEqual(len(svg.findall(".//{*}rect")), 4)  # Frame and legend only.
 
 
 class SiteDataTest(unittest.TestCase):

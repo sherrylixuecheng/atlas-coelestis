@@ -1,0 +1,52 @@
+YangMillsTarget
+Copyright 2026 javadnoorb and contributors.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The statement, Lean code, controls, review notes and documentation in this repository were drafted by AI agents
+(Claude Code, running Anthropic's Claude models) under the maintainer's direction. See TRANSPARENCY.md and
+CREDITS.md.
+
+-------------------------------------------------------------------------------
+Third-party files included
+-------------------------------------------------------------------------------
+
+The following files come from the repository https://github.com/yang-mills-group/OpenAI-YM-20261028 at commit
+3456e5e75cf8d4cd558955a5c7638fba2d68f464 ("Import original October 28 OpenAI Yang-Mills submission"), released
+under the Apache License, Version 2.0:
+
+  YangMillsTarget/Wightman.lean      = its PublicTheory.lean, unchanged
+  YangMillsTarget/WilsonLattice.lean = its PublicWilson.lean, MODIFIED: on 2026-11-27 definitions were added
+                                       after its original text (WilsonFamily.ConvergesVolumeFirst, LimitOrder,
+                                       WilsonFamily.ConvergesIn); the original lines are unchanged
+
+In each, one comment line was added at the top (naming the source file) and the import lines were changed to the
+module names of this package.
+
+  YangMillsTarget/Continuation.lean  = MODIFIED excerpt of its ChallengeSpec.lean: ten definitions copied with
+                                       their bodies unchanged (Hierarchy.timePair, OPEPoint, OPEPoints,
+                                       OPEComplexTimes, OPESpacePoints, orderedTube, complexShift, imaginaryTimes,
+                                       spatialPoints, tensorTest), renamed on 2026-11-28 (timeAxisPair,
+                                       Continuation.EuclideanPoint, ...), with a new header comment
+  Lattice/ChallengeSpec.lean         = its ChallengeSpec.lean, unchanged except the import line (its
+                                       `import PublicWilson` became `import YangMillsTarget.WilsonLattice`);
+                                       imported by the strong-coupling lattice package (added 2026-12-10); one
+                                       comment line was added at the top (naming the source file)
+
+The NOTICE file of that repository states, for these files:
+
+  "Wilson Yang–Mills source distribution
+  Project license: Apache License, Version 2.0 (see LICENSE).
+
+  The public gauge, Wightman and OPE interfaces and portions of the proof adapters
+  in PublicTheory.lean, ChallengeSpec.lean, PublicView.lean, WilsonBridge.lean and
+  HierarchyBridge.lean adapt earlier challenge and solution sources at revision
+  eea94292e31734d46498be7836d7e8fa50ca8cd2. Changes include the explicit
+  Wilson limit, geometric Poincaré action, shared spectator hierarchy and the
+  projection of the detailed construction."
+
+-------------------------------------------------------------------------------
+Build dependencies (fetched by Lake, not redistributed)
+-------------------------------------------------------------------------------
+
+Lean 4 and Lake (Apache-2.0), Mathlib (Apache-2.0) and its dependencies (batteries, aesop, Qq, ProofWidgets4,
+plausible, LeanSearchClient, import-graph: Apache-2.0; lean4-cli: MIT). Their licenses apply to them.

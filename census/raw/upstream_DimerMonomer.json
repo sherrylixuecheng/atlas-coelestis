@@ -1,0 +1,30 @@
+{
+  "area": "DimerMonomer",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "dimer-monomer-bosonization-lean4",
+      "url": "https://github.com/sntntHb/dimer-monomer-bosonization-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Finite bipartite dimer–monomer selection rule and determinant sign covariance"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/sntntHb/dimer-monomer-bosonization-lean4/blob/bf749186ff9ef87f101a42897eca61f224ea2ee3/DimerMonomerBosonization.lean"
+      ],
+      "notes": "In the defined finite exterior-action model, dimer insertions preserve the difference of the two generator counts. An initially imbalanced monomer insertion makes the balanced top-form coefficient vanish after any successful sequence of dimer insertions. The determinant identity assumes common row and column sign factors and yields covariance up to their product. A topological equivalence of geometric string paths, statistical sums over coverings and continuum bosonization are outside the selected statements. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

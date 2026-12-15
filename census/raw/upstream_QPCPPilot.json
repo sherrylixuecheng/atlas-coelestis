@@ -1,0 +1,38 @@
+{
+  "area": "QPCPPilot",
+  "searched": "Pinned public release source and license inspection",
+  "gaps": [],
+  "entries": [
+    {
+      "name": "qpcp-proofs",
+      "url": "https://github.com/qpcpconjecture/qpcp-proofs",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Disjoint qubit supports, local Hamiltonian Hermiticity and finite ground energies"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/1309.7495",
+      "evidence": [
+        "https://github.com/qpcpconjecture/qpcp-proofs/releases/tag/v0.1-pilot",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/LICENSE",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/QPCP/Defs.lean",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/QPCP/Statements.lean",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/QPCP/Proofs/S009.lean",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/QPCP/Proofs/S011.lean",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/QPCP/Proofs/S024.lean",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/QPCP/Proofs/S025.lean",
+        "https://github.com/qpcpconjecture/qpcp-proofs/blob/de41768dcdab3e91e18be6c9757e10aadd122c04/QPCP/Proofs/S027.lean"
+      ],
+      "notes": "Complex matrices are indexed by n-qubit bit strings. The selected pilot declarations cover commutation on disjoint supports, Hermiticity of sums of Hermitian local terms, attainment of the infimum of the real part of the expectation, existence of a unit ground-energy eigenvector for Hermitian matrices, and the classical minimum for a diagonal cost operator. QM-02 gives the Rayleigh–Ritz bound and attainment starting from the least eigenvalue. This selection starts from the variational infimum in an explicit qubit coordinate model. The pilot definitions are draft upstream. Quantum PCP hardness and gap amplification are outside this selection. Human scientific review pending."
+    }
+  ]
+}

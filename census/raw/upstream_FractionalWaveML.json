@@ -1,0 +1,30 @@
+{
+  "area": "FractionalWaveML",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "ML-zeros-lean",
+      "url": "https://github.com/Yanbo-Wang-SH/ML-zeros-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.37.0-rc2",
+      "last_push": "2026-12-13",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Mittag–Leffler propagation and kernel of a fractional-wave mode"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Yanbo-Wang-SH/ML-zeros-lean/blob/30c1ac95d13a8b47d12b39a94161e71bc35ce71a/ML_imaginary_zeros_v2/PaperVerify/MLWaveExample.lean"
+      ],
+      "notes": "The modal spectral model uses a positive Dirichlet eigenvalue and a two-component real datum. Its specified Mittag–Leffler propagator has an explicit two-component formula. Vanishing of one nonzero datum is equivalent to vanishing of the full mode and to a zero of the selected scalar function. The exceptional-order and time classification assumes the explicit finite-cap zero, exhaustiveness, ordering, junction and positivity hypotheses, with the defined tail functions above index 400. Full spatial PDE existence and unconditional finite-cap certification are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,30 @@
+{
+  "area": "MaleyOpticalPreparation",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "spooky-action-at-a-distance-lean",
+      "url": "https://github.com/somamaley-ux/spooky-action-at-a-distance-lean",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.28.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Heralded spin-singlet preparation in a finite time-bin optical model"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/somamaley-ux/spooky-action-at-a-distance-lean/blob/3b19869f0629d9154be45d2eec27b0942cd78f7e/MaleyLean/Papers/QuantumEntanglementBoundaryCompatibility/Preparation.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release v0.9.0. Fixed four-component time-bin and spin model with equal local amplitudes, deterministic early/late emission and spin flip, balanced beam-splitter signs in the calibrated real phase convention, and acceptance of early and late photons in opposite output ports. The unmarked spin density is the singlet projector after removing the stated integer scaling. Two accepted records each have weight 2/16 and give total weight 4/16, with or without the modeled orthogonal emitter marker. Scope limited to this optical preparation model. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -28,16 +28,16 @@ function environment(withLocks = true) {
       if (!nodes.has(selector)) nodes.set(selector,{focus(){},querySelector:this.querySelector});
       return nodes.get(selector);
     }});
-    const listeners = new Map();
+    const listeners = new Map(), downloads = [];
     const window = {addEventListener(type, fn) { listeners.set(type, fn); }};
     const context = vm.createContext({window,navigator:{locks},localStorage:storage,Event,crypto:webcrypto,
-      Atlas:{escape:v=>String(v??''),download(){}},
+      Atlas:{escape:v=>String(v??''),download:(name,content)=>downloads.push({name,content})},
       document:{createElement:tag=>tag==='dialog'?dialog:{},body:{append(){}}}});
-    vm.runInContext(core,context); vm.runInContext(source,context);
+    vm.runInContext(core,context); vm.runInContext(readFileSync('site/js/journal-data.js','utf8'),context); vm.runInContext(source,context);
     const lib=context.window.Library;
     lib.init({stars:[star],dirs:[{n:1}],byId:new Map([[star.id,star]]),selected:()=>star,tr:(_,en)=>en,voyage:{isFavorite:()=>false}});
     lib.open('notes');
-    return {storageEvent(key) { listeners.get('storage')?.({key}); }, async submit(text) { fields.text.value=text; fields.type.value='question'; await form.onsubmit({preventDefault(){}}); return dialog.querySelector('[data-entry-status]').textContent; }};
+    return {downloads, exportRaw() { dialog.onclick({target:{closest:()=>({dataset:{export:'raw'},hasAttribute:()=>false})}}); }, storageEvent(key) { listeners.get('storage')?.({key}); }, async submit(text) { fields.text.value=text; fields.type.value='question'; await form.onsubmit({preventDefault(){}}); return dialog.querySelector('[data-entry-status]').textContent; }};
   }
   return {values,page};
 }
@@ -73,4 +73,17 @@ test('open new page protects an old-tab edit signaled by a storage event', async
   assert.equal(env.values.get(key),oldEdit);
   const saved=JSON.parse(JSON.parse(env.values.get('atlas-atomic-v2:'+key)).value);
   assert.equal(saved.entries.length,1);
+});
+
+test('recovery exports current legacy copy when another tab has migrated it', async () => {
+  const env=environment();
+  const old=JSON.stringify({notes:[['QM-01',{text:'original',question:false}]],trail:[]});
+  const changed=JSON.stringify({notes:[['QM-01',{text:'new legacy edit',question:false}]],trail:[]});
+  env.values.set(key,old);
+  const reader=env.page();
+  env.values.set(key,changed);
+  assert.equal(await env.page().submit('migrated entry'),'Entry saved.');
+  reader.storageEvent('atlas-atomic-v2:'+key);
+  reader.exportRaw();
+  assert.equal(reader.downloads.at(-1).content,changed);
 });

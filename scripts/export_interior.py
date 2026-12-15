@@ -128,11 +128,19 @@ def main():
     entries = [(*row, False) for row in theories] + [(*row, True) for row in propositions]
     roots, nodes = {}, {}
     # AxQMLib and LeanCondensedMatter declare distinct constants named POVM.
-    primary, axqm = [], []
+    # QICLean (also imported by TNLean) and QuantumInfo both define
+    # Equiv.Perm.permMatrix_mem_unitaryGroup.
+    primary, axqm, qic, mvc = [], [], [], []
     for entry in entries:
-        batch = axqm if entry[1].startswith(("AxQM.", "ToMathlib.")) else primary
-        batch.append(entry)
-    for batch in (primary, axqm):
+        if entry[1].startswith(("AxQM.", "ToMathlib.")):
+            axqm.append(entry)
+        elif entry[1].startswith(("QICLean.", "TNLean.")):
+            qic.append(entry)
+        elif entry[1] == "MVCClassification":  # EInt conflicts with Mathlib.Order.WithBotTop.
+            mvc.append(entry)
+        else:
+            primary.append(entry)
+    for batch in (primary, axqm, qic, mvc):
         if batch:
             inspect(batch, roots, nodes)
     for node in nodes.values():

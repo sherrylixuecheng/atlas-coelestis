@@ -1,0 +1,30 @@
+{
+  "area": "ProofMotion",
+  "searched": "Pinned release source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "ProofMotion",
+      "url": "https://github.com/sarveshkapre/ProofMotion",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.15.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 32,
+          "items": [
+            "Galileo isochronous sphere for a finite family of ideal straight guides released from rest in one uniform acceleration field"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/sarveshkapre/ProofMotion/blob/cf6341620d770421f5987b672010bfb508efb27c/ProofMotion/Isochrony.lean"
+      ],
+      "notes": "Rational three-dimensional guide endpoints and uniform field, nonempty System.Valid (nonzero guide displacement, positive field projection along each guide, nonnegative radius), and rational e >= 0. All starting displacements lie on the sphere centered at -e*g/4 through the origin iff every defined arrival time equals sqrt(e). Each guide may have its own translated stop. The motion is the released-from-rest projected-acceleration straight-guide model with a perfectly inelastic catch; friction, collisions between guides, arbitrary constraints and interaction forces are not covered. Human scientific review pending. Three compatibility-only source files are recorded in PORTING.md; all eight selected modules and target axiom audit passed on Atlas Lean4.37."
+    }
+  ],
+  "gaps": []
+}

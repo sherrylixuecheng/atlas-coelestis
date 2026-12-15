@@ -1,0 +1,23 @@
+library = "QPRigidity"
+commit = "c12d112bce9e049ae0ddebcb70cd364241a62f61"
+modules = ["QPRigidity.AMEGraph"]
+direction = 46
+id = "QI-32"
+name = "No canonical four-party cyclic graph AME condition in even local dimension"
+status = "imported-partial"
+setting = "finite-dim"
+note = "Only the explicit combinatorial IsAMEGraph condition for canonical cyclic graph adjacency matrices is selected. No claim about all quantum states or arbitrary stabilizer subgroups. Scientific human review pending. Pinned LICENSE contains Apache 2.0 text but GitHub licence classifier reports NOASSERTION; admit.py cannot accept without manual licence review. Source root is lean/."
+[upstream]
+repo = "https://github.com/0thernes/quantum-phasespace-rigidity"
+license = "Apache-2.0"
+pin = "v4.35.0"
+[[proposition]]
+id = "QI-32.1"
+module = "QPRigidity.AMEGraph"
+lean = "QPRigidity.AMEGraph.no_canonical_graph_ame4_even_d"
+name = "Canonical four-party cyclic graph AME condition impossible in even local dimension"
+assumptions = "Natural local dimension d ≥ 2 divisible by 2; arbitrary GraphAdj 4."
+conclusion = "The adjacency matrix does not satisfy IsAMEGraph d."
+gap = "Combinatorial graph-condition theorem; equivalence to normalized Hilbert-space AME states is not separately imported. Human scientific review pending."
+role = "result"
+title = "accurate"

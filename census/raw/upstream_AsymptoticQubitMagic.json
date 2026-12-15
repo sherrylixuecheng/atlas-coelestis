@@ -1,0 +1,30 @@
+{
+  "area": "AsymptoticQubitMagic",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "asymptotic-multiqubit-magic",
+      "url": "https://github.com/LingyeNBird/asymptotic-multiqubit-magic",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Quantitative gap above the Pauli fourth-moment Welch bound for pure qubit states"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/LingyeNBird/asymptotic-multiqubit-magic/blob/a5ff7acfe7cb9628fb045b8a33023295c35031d4/AsymptoticMagic/GeneralLowerBound.lean"
+      ],
+      "notes": "For arbitrary unit pure n-qubit states with n=2 or n≥4 and d=2ⁿ, the fourth tensor-Pauli moment is at least 2d/(d+1)+16(d−1)/(d⁴(d+1)³), strictly above the Welch expression. It follows that the squared nonidentity tensor-Pauli expectations cannot all equal 1/(d+1). The bound concerns this tensor-Pauli action. It does not classify all SICs or optimize the asymptotic magic rate. The upstream CFF DOI placeholder supplies no bibliographic identifier. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

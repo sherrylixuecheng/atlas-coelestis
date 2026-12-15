@@ -1,0 +1,32 @@
+{
+  "area": "QuantumQueryComplexity",
+  "searched": "Public release metadata, license and pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "quantum-query-complexity",
+      "url": "https://github.com/troyjlee/quantum-query-complexity",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc2",
+      "last_push": "2026-12-14",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Randomized amplitude amplification in a finite quantum query model"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/quant-ph/0005055",
+      "evidence": [
+        "https://github.com/troyjlee/quantum-query-complexity/releases/tag/v0.2.0",
+        "https://github.com/troyjlee/quantum-query-complexity/blob/5a2a60f2d2855a1a5bd178ff56b7c4589179b97b/LICENSE",
+        "https://github.com/troyjlee/quantum-query-complexity/blob/5a2a60f2d2855a1a5bd178ff56b7c4589179b97b/QuantumQueryComplexity/Quantum/Amplitude/Amplification.lean"
+      ],
+      "notes": "Finite quantum registers and inputs with a unitary value oracle, reversible preparation, basis readout and a marking routine that negates the good component and fixes the bad component of the prepared state. On each input the original success probability is at least p₀ > 0. The iteration range m is positive and m√p₀ ≥ 1. Four trials with uniformly randomized iteration counts and first-success selection return a valid candidate with probability at least 2/3 on every input. The same finite quantum setup and marking condition, positive iteration range m, and a candidate y that is invalid on the chosen input. The probability of returning some y is zero. Finite preparation and marking routines of query lengths S and C. Choose 0 < p₀ ≤ 1 and the iteration range m = ⌈1/√p₀⌉. The fixed budget for the amplified algorithm is at most 16(S+C)/√p₀ queries. The inequality counts oracle calls to the query model. It does not bound gate count or runtime. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

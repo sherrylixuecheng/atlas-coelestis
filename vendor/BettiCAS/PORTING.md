@@ -1,0 +1,1 @@
+[SymLean](https://github.com/lean-dojo/SymLean/tree/27d1ee4cf3ecfca6255ab19679a7850be10caa10) at `27d1ee4cf3ecfca6255ab19679a7850be10caa10`, Apache-2.0. Only the 101 dependency modules needed by EA-25 are included. No website fonts or CASOracle files are included. No source edits.

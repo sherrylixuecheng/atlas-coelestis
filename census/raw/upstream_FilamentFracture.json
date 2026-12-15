@@ -1,0 +1,30 @@
+{
+  "area": "FilamentFracture",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "filament-fracture-lean",
+      "url": "https://github.com/dicipler-pixel/filament-fracture-lean",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 52,
+          "items": [
+            "Specified five-dimensional non-normal filament stability matrix: Jordan block and transient gain threshold"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/dicipler-pixel/filament-fracture-lean/blob/3816c66ad6296a182fe3a1e9657d5f3bcc6c593d/FilamentFracture/Basic.lean"
+      ],
+      "notes": "Selected declarations only. Algebra of the explicitly specified five-dimensional K5 matrix and its embedded two-dimensional Jordan block. For b>0 and m>=0 the explicitly defined gain has transient growth iff m>2b. The five-dimensional matrix is posited; its derivation from fracture equations, material calibration, physical interface variables and actual crack onset are not established by this module. This entry covers the specified finite matrix model only. Human scientific review pending; do not interpret as a general filament fracture theorem."
+    }
+  ],
+  "gaps": []
+}

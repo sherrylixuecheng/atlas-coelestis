@@ -1,0 +1,38 @@
+{
+  "area": "TwoQubitMaximalMagic",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "two-qubit-maximal-magic",
+      "url": "https://github.com/LingyeNBird/two-qubit-maximal-magic",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Sharp stabilizer Rényi entropy of pure two-qubit states and classification of maximizers"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/Certificate.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/CertificateData.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/Defs.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/Entanglement.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/MainTheorem.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/Maximizers.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/PolyEngine.lean",
+        "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc7205ebef55cfeb7edf1633d455e6000edef/TwoQubitMaximalMagic/SO6Reduction.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v1.2. For unit vectors in complex dimension four and every real Rényi order α≥2, the tensor-Pauli stabilizer Rényi entropy is bounded by log((1+3·4^(1−α))/4)/(1−α). A supplied mutually unbiased basis fiducial attains the bound. Maximizing states are exactly its two-qubit Clifford orbit up to a unit global phase, giving 480 distinct pure-state density matrices. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

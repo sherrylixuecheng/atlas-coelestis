@@ -29,27 +29,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Resolve comparison base
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ ! "$BASE_REV" =~ ^0+$ ]] && ! git cat-file -e "${BASE_REV}^{commit}" 2>/dev/null; then
+            git fetch --no-tags origin "$BASE_REV"
+            git cat-file -e "${BASE_REV}^{commit}"
+          fi
+          echo "BASE_REV=$BASE_REV" >> "$GITHUB_ENV"
       - name: Test proposition history checks
         run: python3 -m unittest discover -s tests -p 'test_proposition*.py'
       - name: Test vendor source census
         run: python3 -m unittest discover -s tests -p 'test_vendor_declaration_census.py'
       - name: Inventory upstream declarations on vendor changes
         if: github.event_name == 'pull_request' || github.event_name == 'push'
-        env:
-          BASE_REV: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [[ "$BASE_REV" =~ ^0+$ ]]; then exit 0; fi
-          if ! git cat-file -e "${BASE_REV}^{commit}" 2>/dev/null; then
-            git fetch --no-tags origin "$BASE_REV" || true
-          fi
-          if ! git cat-file -e "${BASE_REV}^{commit}" 2>/dev/null; then
-            if [[ "${{ github.event_name }}" != push ]]; then
-              echo "Cannot retrieve pull request base $BASE_REV" >&2
-              exit 1
-            fi
-            BASE_REV=$(git rev-parse HEAD^)
-            echo "Push base unavailable after history rewrite; comparing with $BASE_REV"
-          fi
           if git diff --quiet "$BASE_REV" HEAD -- 'vendor/*.lean'; then exit 0; fi
           python3 scripts/vendor_declaration_census.py --base "$BASE_REV" --out build/vendor-declarations.json --queue build/vendor-candidates.tsv
       - uses: actions/upload-artifact@v4
@@ -62,6 +59,10 @@ jobs:
           retention-days: 7
       - name: Test comparator selection
         run: python3 -m unittest discover -s tests -p 'test_comparator_selection.py'
+      - name: Test physical release and source licence audits
+        run: |
+          python3 -m unittest discover -s tests -p 'test_physical_releases.py'
+          python3 -m unittest discover -s tests -p 'test_source_licenses.py'
       - name: Test check script failure handling
         run: python3 -m unittest discover -s tests -p 'test_check_script.py'
       - name: Test lightweight tooling edge cases
@@ -72,9 +73,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_prepare_archive.py'
           python3 -m unittest discover -s tests -p 'test_build_pages_preflight.py'
       - name: Check permanent proposition IDs
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_REV: ${{ github.event.pull_request.base.sha }}
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
         run: python3 scripts/check_proposition_history.py --base "$BASE_REV" --head HEAD
 
   # Mathlib must be present before catalogue paths are checked.
@@ -96,7 +95,7 @@ jobs:
       - name: Check frontend JavaScript syntax
         run: for file in site/js/*.js; do node --check "$file"; done
       - name: Test browser storage
-        run: node --test tests/frontend/test_library.cjs tests/frontend/test_browser_storage.cjs tests/frontend/test_atomic_storage.cjs tests/frontend/test_manuscript_atomic.cjs tests/frontend/test_journal_atomic.cjs
+        run: node --test tests/frontend/test_library.cjs tests/frontend/test_personal_archive.cjs tests/frontend/test_browser_storage.cjs tests/frontend/test_atomic_storage.cjs tests/frontend/test_manuscript_atomic.cjs tests/frontend/test_journal_atomic.cjs
       - name: Test spatial and WebXR interfaces
         run: |
           node tests/frontend/test_spatial.cjs
@@ -104,6 +103,12 @@ jobs:
           node tests/frontend/test_webxr.cjs
           node tests/frontend/test_xr_renderer.cjs
           node tests/frontend/test_xr_preview.cjs
+          node tests/frontend/test_stellar_orbits.cjs
+          node tests/frontend/test_spatial_rooms.cjs
+          node tests/frontend/test_sky_time.cjs
+          node tests/frontend/test_proof_space.cjs
+          node tests/frontend/test_gallery.cjs
+          python3 -m unittest discover -s tests -p 'test_orbit_sources.py'
 
   comparator:
     if: github.event_name == 'workflow_dispatch' && inputs.comparator

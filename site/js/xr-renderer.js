@@ -12,6 +12,7 @@ const AtlasXRRenderer = (() => {
     uniform mat4 uProjection;
     uniform mat4 uView;
     uniform float uSizeMultiplier;
+    uniform float uPhase;
     uniform mediump float uCatalogue;
     varying vec4 vColor;
     void main() {
@@ -22,6 +23,8 @@ const AtlasXRRenderer = (() => {
         ? 34.0 * clamp(0.35 + 6.0 / distanceToEye, 0.9, 2.2) * uSizeMultiplier
         : clamp(aSize * uSizeMultiplier / distanceToEye, 2.0, 36.0);
       vColor = aColor;
+      if (uCatalogue > 0.5 && uPhase > 0.0)
+        vColor.a *= 0.94 + 0.06 * sin(uPhase + dot(aPosition,vec3(2.1,3.4,5.6)));
     }
   `;
   const fragmentSource = `
@@ -45,7 +48,7 @@ const AtlasXRRenderer = (() => {
         vec2 uv = vec2(vColor.r + gl_PointCoord.x * 0.25, gl_PointCoord.y);
         vec4 glyph = texture2D(uStars, uv);
         if (glyph.a < 0.01) discard;
-        gl_FragColor = glyph;
+        gl_FragColor = vec4(glyph.rgb,glyph.a*vColor.a);
       } else {
         float core = 1.0 - smoothstep(0.04, 0.31, radius);
         gl_FragColor = vec4(mix(vColor.rgb, vec3(1.0, 0.98, 0.91), core * 0.65),
@@ -109,6 +112,7 @@ const AtlasXRRenderer = (() => {
       ring: gl.getUniformLocation(program, 'uRing'),
       catalogue: gl.getUniformLocation(program, 'uCatalogue'),
       stars: gl.getUniformLocation(program, 'uStars'),
+      phase: gl.getUniformLocation(program, 'uPhase'),
       sizeMultiplier: gl.getUniformLocation(program, 'uSizeMultiplier')
     };
   }
@@ -198,6 +202,14 @@ const AtlasXRRenderer = (() => {
     context.fillStyle = '#c4cbd5'; context.font = '16px Georgia, "Songti SC", serif';
     wrapText(context, card.summary || '', width - margin * 2, 2)
       .forEach((line, index) => context.fillText(line, margin, statusY + 29 + index * 22, width - margin * 2));
+    context.textAlign = 'center';
+    context.fillStyle = '#f0d8a8';
+    context.strokeStyle = '#99815b';
+    (card.actions || []).forEach(({label},i,actions) => {
+      const w = (width - 2*margin)/actions.length;
+      context.strokeRect(margin+i*w+1,234,w-2,40);
+      context.fillText(label,margin+(i+.5)*w,260,w-12);
+    });
     context.fillStyle = 'rgba(201, 174, 120, .16)';
     context.fillRect(margin, height - 54, width - margin * 2, 34);
     context.strokeStyle = '#c9ae78'; context.lineWidth = 1;
@@ -207,7 +219,7 @@ const AtlasXRRenderer = (() => {
     context.fillText(card.readLabel || 'Read in the 2D atlas ↗', width / 2, height - 31, width - margin * 2 - 12);
   }
 
-  function mount(canvas, scene, {onSelect, onRead} = {}) {
+  function mount(canvas, scene, {onSelect, onRead, galleryOptions} = {}) {
     const gl = canvas.getContext('webgl', {alpha: false, antialias: true, xrCompatible: true});
     if (!gl) throw new Error('WebGL is unavailable in this browser.');
     if (typeof gl.makeXRCompatible !== 'function') throw new Error('This WebGL context cannot be used with WebXR.');
@@ -264,6 +276,8 @@ const AtlasXRRenderer = (() => {
     const lineBuffer = buffer(lines);
     const floatsPerVertex = 8;
     const stride = floatsPerVertex * Float32Array.BYTES_PER_ELEMENT;
+    let gallery, bay = 1;
+    const offset = () => [(bay-1)*6,0,.85];
     let active = null, referenceSpace = null, layer = null, selectedId = null;
     const hoverBySource = new WeakMap(), rings = new Set();
     let pointerVertices = [], pointerData = new Float32Array(0);
@@ -289,14 +303,25 @@ const AtlasXRRenderer = (() => {
       gl.uniform1f(shader.sizeMultiplier, 1);
     }
 
+    const still = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
     function renderFrame(record, _time, frame) {
       if (active !== record || !referenceSpace || !layer) return;
       record.frame = record.session.requestAnimationFrame(record.render);
-      const pose = frame.getViewerPose(referenceSpace);
+      let pose = frame.getViewerPose(referenceSpace);
+      // local-floor starts at the floor. Capture seated eye height once so
+      // both the renderer and input rays use one stable, eye-relative space.
+      if (record.floor && pose) {
+        const height=pose.transform?.position?.y;
+        if (!Number.isFinite(height)) return;
+        referenceSpace=referenceSpace.getOffsetReferenceSpace(new XRRigidTransform({y:height}));
+        record.floor=false;
+        pose=frame.getViewerPose(referenceSpace);
+      }
       if (!pose) return;
       const count = updatePointers(frame);
       gl.bindFramebuffer(gl.FRAMEBUFFER, layer.framebuffer);
       gl.useProgram(shader.program);
+      gl.uniform1f(shader.phase, still?.matches ? 0 : (_time || 0)*.0012);
       for (const view of pose.views) {
         const viewport = layer.getViewport(view);
         gl.viewport(viewport.x, viewport.y, viewport.width, viewport.height);
@@ -304,14 +329,18 @@ const AtlasXRRenderer = (() => {
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniformMatrix4fv(shader.projection, false, view.projectionMatrix);
         gl.uniformMatrix4fv(shader.view, false, view.transform.inverse.matrix);
-        if (lines.length) {
+        if (gallery) {
+          gallery.draw(view.projectionMatrix,view.transform.inverse.matrix,offset());
+          gl.useProgram(shader.program);
+        }
+        if (!gallery && lines.length) {
           // Keep translucent catalogue edges from writing depth over star centers.
           gl.depthMask(false);
           bindGeometry(lineBuffer, false);
           gl.drawArrays(gl.LINES, 0, lines.length / floatsPerVertex);
           gl.depthMask(true);
         }
-        if (points.length) {
+        if (!gallery && points.length) {
           bindGeometry(pointBuffer, true);
           const n = scene.nodes.length;
           if (scene.dust?.length) gl.drawArrays(gl.POINTS,n,scene.dust.length);
@@ -333,7 +362,11 @@ const AtlasXRRenderer = (() => {
           }
           gl.depthMask(true);
         }
-        if (cardId) paintPanel(view);
+        if (cardId) {
+          if(gallery)gl.disable(gl.DEPTH_TEST);
+          paintPanel(view);
+          if(gallery)gl.enable(gl.DEPTH_TEST);
+        }
         if (count) {
           gl.disable(gl.DEPTH_TEST);
           bindGeometry(pointer,false);
@@ -362,13 +395,15 @@ const AtlasXRRenderer = (() => {
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
     }
     const pointer = gl.createBuffer();
-    let panel, texture, sheet, cardId;
+    let panel, texture, sheet, cardId, actions = [];
 
-    function setCard(card) {
+    function setCard(card,anchorId) {
       if (destroyed) return;
+      actions = card?.actions || [];
       cardId = card?.id;
+      if (cardId) selectedId = cardId;
       if (!cardId) return;
-      positionCard(worldById.get(cardId));
+      positionCard(gallery ? [0,.21,-1] : worldById.get(anchorId || cardId));
       if (!sheet) {
         sheet = document.createElement('canvas');
         sheet.width = 540;
@@ -410,9 +445,27 @@ const AtlasXRRenderer = (() => {
         const x = (.5+dot(end,right)/CARD_WIDTH)*sheet.width;
         const y = (top-dot(end,up))/CARD_HEIGHT*sheet.height;
         if (x >= 0 && x <= sheet.width && y >= 0 && y <= sheet.height) {
+          if (actions.length && y >= 234 && y <= 274 && x >= 28 && x < sheet.width-28) {
+            const i = Math.floor((x-28)*actions.length/(sheet.width-56));
+            return {origin,end,action:'turn',run:actions[i].run};
+          }
           const read = x >= 28 && x <= sheet.width-28 && y >= sheet.height-54 && y <= sheet.height-20;
           return {origin,end,action:read ? 'read' : 'close'};
         }
+      }
+      if (gallery) {
+        const result=gallery.hit(add(origin,offset(),1),dir);
+        const end=add(origin,dir,result?.distance || 4);
+        const action=result?.item.action;
+        if (!action)return {origin,end};
+        return {origin,end,action:'turn',run:()=>{
+          setCard(null);
+          if(action.bay!=null)bay=action.bay;
+          else if(action.step)gallery.pageShelf(action.step);
+          else if(action==='sky'){gallery.dispose();gallery=null;}
+          else if(action==='observatory')bay=1;
+          else galleryOptions.open(action.book,action.book ? null : action);
+        }};
       }
       let hit, best = Infinity, reach = 4, previousError = Infinity, previousReach = 4;
       const previous = hoverBySource.get(source);
@@ -441,7 +494,9 @@ const AtlasXRRenderer = (() => {
     }
 
     function raySelect(event) {
+      if (active?.floor) return;
       const target = aim(event.frame,event.inputSource);
+      if (target?.action === 'turn') return target.run();
       if (target?.action === 'read') return onRead?.(cardId);
       if (target?.action === 'close') return setCard(null);
       if (target?.hit) {
@@ -461,7 +516,7 @@ const AtlasXRRenderer = (() => {
           rings.add(target.hit.id);
         } else hoverBySource.delete(source);
         if (!target) continue;
-        const tint = target.hit || target.action === 'read' ? [1,.82,.46,1] : [.72,.88,1,.8];
+        const tint = target.hit || target.action === 'read' || target.action === 'turn' ? [1,.82,.46,1] : [.72,.88,1,.8];
         packVertex(vertices,target.origin,tint,1);
         packVertex(vertices,target.end,tint,32);
       }
@@ -476,6 +531,7 @@ const AtlasXRRenderer = (() => {
 
     function onSessionEnd(record) {
       if (!record || active !== record) return;
+      gallery?.dispose();gallery=null;
       active = null;
       const {session, endListener, frame} = record;
       if (frame !== null) session.cancelAnimationFrame?.(frame);
@@ -485,11 +541,34 @@ const AtlasXRRenderer = (() => {
       layer = null;
     }
 
-    async function attachSession(session) {
+    // Align the initial sightline once, before rendering. Never steer the viewer during a session.
+    function faceStar(id) {
+      const node = nodeById.get(id);
+      if (!node) return;
+      positionCard(worldById.get(id));
+      function rotate(values) {
+        for (let i=0; i<values.length; i+=floatsPerVertex) {
+          const v = values.slice(i,i+3);
+          values[i] = dot(v,right);
+          values[i+1] = dot(v,up);
+          values[i+2] = -dot(v,forward);
+        }
+      }
+      for (const [values,buf] of [[points,pointBuffer],[lines,lineBuffer]]) {
+        rotate(values);
+        gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);
+      }
+      for (const [key,i] of nodeIndexById) worldById.set(key,points.slice(i*floatsPerVertex,i*floatsPerVertex+3));
+    }
+
+    async function attachSession(session, initialId, inside) {
       if (destroyed) throw new Error('The WebXR renderer has been destroyed.');
       if (!session || typeof session.requestAnimationFrame !== 'function') throw new TypeError('A valid XRSession is required.');
       onSessionEnd(active);
       selectedId = cardId = null;
+      faceStar(initialId);
+      bay=1;
       const record = {session, frame: null, endListener: null};
       record.endListener = () => onSessionEnd(record);
       record.render = renderFrame.bind(null, record);
@@ -505,9 +584,13 @@ const AtlasXRRenderer = (() => {
         // The chart is centered on the seated viewer, so use an eye-relative origin first.
         let acquiredSpace;
         try { acquiredSpace = await session.requestReferenceSpace('local'); }
-        catch { acquiredSpace = await session.requestReferenceSpace('local-floor'); }
+        catch {
+          acquiredSpace = await session.requestReferenceSpace('local-floor');
+          record.floor=true;
+        }
         if (active !== record) return;
         referenceSpace = acquiredSpace;
+        if(inside && galleryOptions) gallery=Gallery.create(gl,galleryOptions.books,galleryOptions.lang);
         session.addEventListener?.('select', raySelect);
         record.frame = session.requestAnimationFrame(record.render);
       } catch (error) {

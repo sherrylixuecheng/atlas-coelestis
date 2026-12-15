@@ -1,0 +1,30 @@
+{
+  "area": "PetzCurvature",
+  "searched": "Pinned release source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "Petz curvature",
+      "url": "https://github.com/Charmooo/PetzCurvature",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Spectral formula for Kubo–Mori scalar curvature of faithful finite-dimensional density matrices"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Charmooo/PetzCurvature/blob/6240ddbef9f35a1aae6c833cb764a3cda4222d4a/PetzCurvature/KuboMori/ScalarCurvature.lean"
+      ],
+      "notes": "Let rho be a complex matrix indexed by a finite type with decidable equality, positive definite and of trace one. The scalar curvature at zero in the Kubo–Mori chart on the traceless Hermitian tangent space equals the sum of bkmHs over all ordered eigenvalue triples minus the sum for triples with the same index, plus (n²−1)(n²−2)/4, where n is the matrix dimension. Repeated eigenvalues are allowed. This selection covers the closed form. Curvature monotonicity under spectral majorization requires additional results. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

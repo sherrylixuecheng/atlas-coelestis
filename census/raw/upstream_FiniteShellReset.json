@@ -1,0 +1,30 @@
+{
+  "area": "FiniteShellReset",
+  "searched": "Pinned upstream release and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "work-price-of-letting-go",
+      "url": "https://github.com/Apsiape/work-price-of-letting-go",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.30.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Energy preservation and injectivity of a finite-shell reset assignment"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Apsiape/work-price-of-letting-go/blob/2e28da68a85cbeb699cd058b4623c04fea492799/verification/parts/law/lean/Reset.lean"
+      ],
+      "notes": "The initialized states have memory x, stock shell j, microstate z and an excited battery. The given assignment resets memory to zero and preserves shell plus battery excitation energy for j ≤ J. For positive K it is injective on valid initialized states. This selection concerns the explicit finite-shell assignment. A full unitary extension and an operational work bound lie outside the result. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

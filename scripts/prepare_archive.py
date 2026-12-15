@@ -22,7 +22,7 @@ CORE = [
     "vendor/openmaterials-ai/THIRD_PARTY_NOTICES",
 ]
 WEB_FILES = {
-    "index.html", "source.html", "nocturne.html", "sky.json", "explain.json", "concepts.json",
+    "index.html", "source.html", "nocturne.html", "spatial-3d.html", "xr-preview.html", "sky.json", "explain.json", "concepts.json",
     "js/atomic-storage.js", "js/layout.js", "js/spatial.js", "js/manuscript.js", "js/reading-notes.js", "css/reading-notes.css",
     "editions.json", "collections.json", "anatomia.json", "formalchem.gz", "interior.gz",
     "assets/moon.webp", "assets/nebula.webp", "assets/galactic-dust.webp", "assets/notebook-calf.webp", "assets/notebook-leaf.webp",
@@ -37,10 +37,22 @@ metamorphosis modes nocturne notation plates provenance reader research scholars
 skyflow study surfaces voyage
 """
 WEB_FILES.update(f"{ext}/{stem}.{ext}" for stem in WEB_MODULES.split() for ext in ("js", "css"))
+WEB_FILES.update("js/" + name + ".js" for name in """desktop-3d gallery gallery-walk journal-data orbit-data
+personal-archive proof-space reading-notes-bridge satchel sky-time spatial-experience spatial-proof
+spatial-rooms spatial-titles star-glyphs stellar-orbits webxr xr-preview xr-reading xr-renderer""".split())
+WEB_FILES.update("css/" + name + ".css" for name in """gallery proof-space satchel sky-time spatial-3d
+spatial-experience spatial-finish spatial-rooms stellar-orbits xr-preview""".split())
 
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def vendor_rights(commit):
+    """Include root-level rights documents from the committed tree only."""
+    paths = git("ls-tree", "-r", "--name-only", commit, "--", "vendor").decode().splitlines()
+    return [path for path in paths if re.fullmatch(
+        r"vendor/[^/]+/(?:LICENSE|LICENCE|COPYING|NOTICE|RIGHTS|THIRD_PARTY)[\w.-]*", path, re.IGNORECASE)]
 
 
 def attachments(site):
@@ -70,7 +82,7 @@ def main():
     parser.add_argument("--site", type=Path, help="Explicit static build directory")
     args = parser.parse_args()
     commit = git("rev-parse", "--verify", "HEAD").decode().strip()
-    content = git("archive", "--format=tar", commit, "--", *CORE)
+    content = git("archive", "--format=tar", commit, "--", *CORE, *vendor_rights(commit))
     files = {}
     with tarfile.open(fileobj=io.BytesIO(content)) as archive:
         for item in archive:

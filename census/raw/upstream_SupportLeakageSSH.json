@@ -1,0 +1,30 @@
+{
+  "area": "SupportLeakageSSH",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "support-leakage-ssh-quantum-maintenance-v2",
+      "url": "https://github.com/lluiseriksson/support-leakage-ssh-quantum-maintenance-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "GKLS instantaneous leakage across a complementary support"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/support-leakage-ssh-quantum-maintenance-v2/blob/1b34698cc8ae7763d76c8e397892b155501ded6a/lean/SupportLeakageSSH.lean"
+      ],
+      "notes": "Selected declarations only. Paper-cited author tag v1.0.1, commit 1b34698cc8ae7763d76c8e397892b155501ded6a, https://airr.science/papers/ARR-2026-2PYSR8HXMA8RD8RV/. No GitHub Release. For finite matrices over a linearly ordered field, Q is symmetric idempotent, rho=R R^T, and Q rho=rho Q=0. The trace of Q times the GKLS generator equals the sum of gamma times the squared entrywise norm of Q L R. Nonnegative rates imply nonnegative instantaneous leakage. If R Rinv=P and P R=R, zero leakage is equivalent to Q L P=0 for every positive-rate channel. This is a real-transpose, instantaneous identity, not a complex-Hermitian or finite-time invariance theorem. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

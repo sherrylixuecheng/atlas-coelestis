@@ -95,33 +95,15 @@ window.Library = (() => {
 
   let api, tr, book, guide, mode, dir, route = 0, stop = 0, noteId, active = false;
   const storage = 'atlas-observationes-v1';
-  const entryTypes = {
-    conjecture: ['猜想','Conjecture'],
-    question: ['未解问题','Open question'],
-    'failed-proof': ['失败的证明尝试','Failed proof attempt'],
-    counterexample: ['反例','Counterexample'],
-    connection: ['理论联系','Connection between theories'],
-    revision: ['改变的想法','Change of mind'],
-    annotation: ['阅读批注','Reading annotation']
-  };
-  const referenceId = /^[A-Z]+-\d+(?:\.\d+)?$/;
+  const {entryTypes, referenceId} = window.JournalData;
   let notes = new Map(), entries = new Map(), trail = [], storedJournal, atomicState, storageProblem = '';
   let pendingSaves = 0, saveChain = Promise.resolve();
-  let journalTab = 'research', draft, original, filter = '', pendingDelete, journalStatus = '', transferStatus = '';
+  let journalTab = 'research', draft, original, draftBaseline, filter = '', pendingDelete, journalStatus = '', transferStatus = '';
   const number = n => String(n).padStart(2, '0');
   const label = s => esc(s.id + ' · ' + s.name);
   const name = d => esc(d[api.lang()]);
   const typeLabel = type => tr(...entryTypes[type]);
-  function readEntry(row) {
-    if (typeof row?.id !== 'string' || !/^[\w-]+$/.test(row.id) ||
-        typeof row.type !== 'string' || !Object.hasOwn(entryTypes,row.type) ||
-        typeof row.title !== 'string' || typeof row.text !== 'string' ||
-        !Array.isArray(row.refs) || !row.refs.every(id=>typeof id==='string' && referenceId.test(id)) ||
-        typeof row.updatedAt !== 'string') return null;
-    return {id:row.id,type:row.type,title:row.title,text:row.text,refs:[...new Set(row.refs)],updatedAt:row.updatedAt};
-  }
-  const validAnnotation = row => Array.isArray(row) && typeof row[0] === 'string' && typeof row[1]?.text === 'string';
-  const hasOtherFields = (record, fields) => Object.keys(record).some(key=>!fields.includes(key));
+  const {readEntry, validAnnotation, hasOtherFields} = window.JournalData;
   function readJournal() {
     if (storageProblem || pendingSaves) return;
     const state = window.AtlasAtomicStorage?.read(storage);
@@ -181,9 +163,10 @@ window.Library = (() => {
       if (!atomicState || storageProblem || (event.key !== null && event.key !== storage &&
           event.key !== window.AtlasAtomicStorage.keyFor(storage))) return;
       const state = window.AtlasAtomicStorage.read(storage);
-      if (state.error) { protectJournal('unavailable'); return; }
-      if (state.legacyChanged || state.version !== atomicState.version || state.legacy !== atomicState.legacy) {
-        try { storedJournal = state.legacyChanged ? localStorage.getItem(storage) : state.value; }
+      const problem = window.AtlasAtomicStorage.compare(state, atomicState);
+      if (problem === 'unavailable') { protectJournal('unavailable'); return; }
+      if (problem) {
+        try { storedJournal = problem === 'legacy-changed' ? localStorage.getItem(storage) : state.value; }
         catch { protectJournal('unavailable'); return; }
         protectJournal('changed');
       }
@@ -203,6 +186,7 @@ window.Library = (() => {
       if (item.stop) travel(+item.stop);
       if (item.note) { noteId = item.note; render('textarea'); }
       if (item.export) download(item.export);
+      if (item.satchel) openSatchel();
       if (item.journalTab) { journalTab = item.journalTab; render(`[data-journal-tab="${journalTab}"]`); }
       if (item.editEntry) editEntry(item.editEntry);
       if (item.cancelEdit) { resetDraft(); render('[name=type]'); }
@@ -255,6 +239,12 @@ window.Library = (() => {
     saveChain = result.finally(() => { pendingSaves--; });
     return result;
   }
+  function openAnnotations(id) {
+    open('notes');
+    if (id && api.byId.has(id)) noteId = id;
+    journalTab = 'annotations';
+    render();
+  }
   function visit(star) {
     if (!api) return;
     readJournal();
@@ -268,7 +258,7 @@ window.Library = (() => {
     if (mode === 'notes') {
       readJournal();
       journalTab = 'research';
-      if (!draft || (!original && !draft.title && !draft.text)) resetDraft();
+      if (!draft || (!original && JSON.stringify(draft) === JSON.stringify(draftBaseline))) resetDraft();
     }
     render();
     if (!book.open) book.showModal();
@@ -304,11 +294,20 @@ window.Library = (() => {
         previous = notes.get(noteId);
         const saved = await save();
         book.dispatchEvent(new Event('journal-change'));
+        if (book.querySelector('textarea') !== text) return;
         book.querySelector('[data-annotation-status]').textContent = saved ? annotationStatus() :
           tr('批注修改已留在此页。','Annotation changes are kept on this page.');
         book.querySelector('[data-journal]').innerHTML = notesList();
       };
       text.oninput = question.onchange = update;
+      const append=book.querySelector('[data-append-spatial]');
+      if (append) append.onclick=()=>{
+        const note=window.ReadingNotesBridge?.spatial(noteId);
+        if (!note || text.value.includes(note) || storageProblem) return;
+        text.value += (text.value ? '\n\n' : '') + note;
+        append.disabled=true;
+        update();
+      };
     }
     if (mode === 'notes' && journalTab === 'research') bindJournal();
     book.querySelector('.lib-sheet').scrollTop = 0;
@@ -414,14 +413,36 @@ window.Library = (() => {
       </div>
     </div>`;
   }
+  // Read the same in-memory records as the journal. Never commit a draft on export.
+  function openSatchel() {
+    if (draft && draftBaseline && JSON.stringify(draft) !== JSON.stringify(draftBaseline))
+      window.alert(tr('研究记录有尚未保存的修改，行囊只包含已保存的记录。草稿仍保留在手记中。',
+        'Your research entry has unsaved changes. The Satchel includes only saved entries; your draft remains in the journal.'));
+    const records = [...entries.values()].map(({id,type,title,text,refs,updatedAt}) =>
+      ({id:'entry:'+id, kind:type, title, text, refs:[...refs], updatedAt}));
+    function add(kind, ref, text='', id=ref) {
+      records.push({id:kind+':'+id, kind, title:api.byId.get(ref)?.name || ref,
+        text, refs:[ref], updatedAt:''});
+    }
+    for (const [ref,note] of notes) add(note.question?'question':'annotation',ref,note.text);
+    for (const star of api.stars) {
+      const note=window.ReadingNotesBridge?.spatial(star.id);
+      if (note) add('spatial',star.id,note);
+      if (api.voyage.isFavorite(star)) add('bookmark',star.id);
+    }
+    trail.forEach((ref,i)=>add('trail',ref,'',String(i)));
+    window.Satchel.open({records,theories:api.stars,lang:api.lang()});
+  }
   function journalTabs() {
     const choices = [['research',tr('研究记录','Research entries')],['annotations',tr('阅读批注与足迹','Reading annotations & trail')]];
     return `<nav class="lib-journal-tabs" aria-label="${tr('手记页面','Journal pages')}">${choices.map(([id,title])=>
-      `<button data-journal-tab="${id}" aria-pressed="${journalTab===id}">${title}</button>`).join('')}</nav>`;
+      `<button data-journal-tab="${id}" aria-pressed="${journalTab===id}">${title}</button>`).join('')}
+      <button data-satchel="1" aria-haspopup="dialog" title="${tr('选择手记与学习偏好，导出个人知识档案','Choose notes and study preferences to export')}">${tr('行囊 · 选择导出','Scholar’s Satchel · Export')}</button></nav>`;
   }
   function resetDraft() {
     original = null;
     draft = {type:'question',title:'',text:'',refs:api.selected()?.id || ''};
+    draftBaseline = {...draft};
   }
   function typeOptions(selected) {
     return Object.keys(entryTypes).map(type=>`<option value="${type}"${type===selected?' selected':''}>${typeLabel(type)}</option>`).join('');
@@ -531,11 +552,11 @@ ${esc(draft.text)}</textarea>
   function editEntry(id) {
     const entry = entries.get(id);
     if (!entry || original?.id===id) return;
-    if ((draft.title!== (original?.title || '') || draft.text!== (original?.text || '') ||
-        (original && (draft.type!==original.type || draft.refs!==original.refs.join(', ')))) &&
+    if (draftBaseline && JSON.stringify(draft) !== JSON.stringify(draftBaseline) &&
         !window.confirm(tr('放弃尚未保存的修改？','Discard unsaved changes?'))) return;
     original = entry;
     draft = {...entry,refs:entry.refs.join(', ')};
+    draftBaseline = {...draft};
     render('[name=text]');
   }
   function confirmDelete(id) {
@@ -613,6 +634,7 @@ ${esc(draft.text)}</textarea>
   }
   function annotations() {
     const entry = notes.get(noteId), star=api.byId.get(noteId);
+    const spatial=window.ReadingNotesBridge?.spatial(noteId);
     const saved=api.voyage.isFavorite(star);
     return `<section>${picker(api.stars.map(s=>[s.id,label(s)]),noteId,tr('批注对象','Annotate a star'))}
       <h3>${label(star)}</h3>
@@ -622,6 +644,9 @@ ${esc(entry?.text)}</textarea>
       <div class="lib-row"><label><input type="checkbox" data-question ${entry?.question?'checked':''}> ${tr('存疑待查','Open question')}</label>
       <button data-favorite="1" aria-pressed="${saved}">${saved?'★ '+tr('已收藏','Saved'):'☆ '+tr('收藏','Save star')}</button>
       <button data-star="${esc(noteId)}">${tr('读手稿','Read folio')}</button></div>
+      ${spatial ? `<details><summary>${tr('对读三维手记','Compare spatial note')}</summary>
+        <p style="white-space:pre-wrap">${esc(spatial)}</p>
+        <button data-append-spatial ${storageProblem || entry?.text?.includes(spatial)?'disabled':''}>${tr('追加到批注，保留原手记','Append to annotation and retain original')}</button></details>` : ''}
       <output data-annotation-status>${annotationStatus()}</output><button data-export="markdown">${tr('导出 Markdown','Export Markdown')}</button></section>
       <section><h3>${tr('页边批注','Marginalia')}</h3><div class="lib-list" data-journal>${notesList()}</div>
       <h4>${tr('阅读足迹 · 最近在前','Reading trail · latest first')}</h4>
@@ -669,5 +694,5 @@ ${esc(entry?.text)}</textarea>
     return {note:preview(id),recent:[...new Set([...trail].reverse())].slice(0,5),
       disconnect:()=>book.removeEventListener('journal-change',update)};
   }
-  return {init,open,visit,refresh,endTour,journalView};
+  return {init,open,openAnnotations,visit,refresh,endTour,journalView};
 })();

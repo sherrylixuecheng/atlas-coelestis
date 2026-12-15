@@ -278,7 +278,7 @@ covers = "bosonic Fock space, CCR, Gaussian states and channels"
 tier = 1
 plan = "vendored"
 census = "https://github.com/etjoa002/BosonicLean"
-note = "Vendored in vendor/BosonicLean/: only Fock/Formal and Fock/Ladder (the CCR lemmas behind VR-03), unchanged (PORTING.md)."
+note = "Vendored in vendor/BosonicLean/: Fock/Formal and Fock/Ladder (VR-03) plus CStar/Primitive (QI-06 dependency), unchanged (PORTING.md)."
 
 [[library]]
 id = "QICLean"
@@ -288,10 +288,11 @@ license = "Apache-2.0"
 pin = "v4.37.0-rc2"
 directions = [36, 46]
 covers = "density matrices, CP maps, Lindblad, Lieb–Robinson, entanglement"
-tier = 1
-plan = "require"
+tier = 0
+plan = "vendored"
+commit = "3dd75e7331b4fd7d5473d3ab213692556afd15a6"
 census = "https://github.com/LionSR/QICLean"
-note = "Same pin as ours; largely agent-written; Matrix API differs from Physlib QuantumInfo."
+note = "Release v4.37.0-rc2; selected unchanged for QI-39. See PORTING.md for the selected modules."
 
 [[library]]
 id = "TNLean"
@@ -301,10 +302,11 @@ license = "Apache-2.0"
 pin = "v4.37.0-rc2"
 directions = [46]
 covers = "MPS fundamental theorem, parent Hamiltonians, area laws, PEPS"
-tier = 1
-plan = "require"
+tier = 0
+plan = "vendored"
+commit = "126585b1865ccc663a41637bc78100e60030497f"
 census = "https://github.com/LionSR/TNLean"
-note = "Same pin as ours; depends on QICLean."
+note = "Release v4.37.0-rc2; selected unchanged for QI-40. See PORTING.md for the selected modules."
 
 [[library]]
 id = "hartree-fock-kinetic-energy"
@@ -514,10 +516,11 @@ license = "Apache-2.0"
 pin = "v4.36.0-rc2"
 directions = [46]
 covers = "stabilizer codes with proved parameters"
-tier = 2
-plan = "reference"
+tier = 0
+plan = "vendored"
+commit = "47876ae4e0e204e850ae30993d12a3c22c6e4511"
 census = "https://github.com/QECLean/QECLean"
-note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
+note = "Release v0.2.0; selected unchanged for QI-38 and QI-92. See PORTING.md for selected modules."
 
 [[library]]
 id = "hilbert6"
@@ -1000,8 +1003,9 @@ license = "Apache-2.0"
 pin = "v4.35.0"
 directions = [36]
 covers = "1D layered scattering, S-matrix unitarity"
-tier = 3
-plan = "reference"
+tier = 0
+plan = "vendored"
+commit = "788952370edac315ecc50179fdbb4b1e1749819e"
 census = "https://github.com/hkjtsgmc79-boop/quantum-scattering-lean"
 note = "Not imported: no catalogue entry (batch-4 screen)."
 
@@ -1079,10 +1083,11 @@ license = "MIT"
 pin = "v4.15.0"
 directions = [35]
 covers = "spherically symmetric Einstein–Yang–Mills"
-tier = 3
-plan = "reference"
+tier = 0
+plan = "vendored"
+commit = "c888322e2af5dbc72b43be39261b3b46d26ce14f"
 census = "https://github.com/Kurokawa-rijio/FieldEquations-Lean"
-note = "Very old pin; claim unchecked."
+note = "Release v1.0.0; selected unchanged for GR-28. See PORTING.md for selected modules."
 
 [[library]]
 id = "maxwell-lean"
@@ -1194,12 +1199,13 @@ name = "PlasmaLean"
 repo = "https://github.com/siddhartha-gadgil/PlasmaLean"
 license = "Apache-2.0"
 pin = "v4.36.0"
+commit = "c782c0dd4a54212a1384501bb7d0f2b91a3871b4"
 directions = [45]
-covers = "MHD and stellarator kernel"
-tier = 3
-plan = "reference"
+covers = "Lawson power-balance threshold for a uniform D-T plasma with fuel dilution and bremsstrahlung"
+tier = 0
+plan = "vendored"
 census = "https://github.com/siddhartha-gadgil/PlasmaLean"
-note = "Not imported: no catalogue entry it proves (batch-4 screen)."
+note = "Unchanged source. Selected from v4.36.0, see PL-19."
 
 [[library]]
 id = "PhysicsLogic"
@@ -1595,14 +1601,16 @@ note = "GitHub reports NOASSERTION; confirm the LICENSE file. Ask the authors fo
 id = "mag_hk"
 name = "mag_hk"
 repo = "https://github.com/ERC-REGAL/mag_hk"
-license = "NOASSERTION"
-pin = "unknown"
+license = "CC0-1.0"
+pin = "v1"
 directions = [5]
-covers = "counterexamples to total-current Hohenberg–Kohn"
-tier = 3
-plan = "blocked"
+covers = "Radial spectral ordering used in noninteracting total-current Hohenberg–Kohn counterexamples"
+tier = 0
+plan = "vendored"
+commit = "ca7e200054aae749910bd7f80c48f6362d152ce7"
 census = "https://github.com/ERC-REGAL/mag_hk"
-note = "GitHub reports NOASSERTION; confirm the LICENSE file. Ask the authors for a licence."
+note = "Author version tag cited by arXiv:2610.27294v1. No GitHub Release. CC0 scope is lean_gpt only. Selected unchanged one-file Appendix A support for DF-25."
+
 
 [[library]]
 id = "PropertyKindCalculus"
@@ -1642,3 +1650,2809 @@ tier = 3
 plan = "blocked"
 census = "https://github.com/choi-hj1/Euler_Nonuniqueness"
 note = "No licence. Ask the authors for a licence."
+
+[[library]]
+id = "EnglundPhysics"
+name = "lean-physics-papers"
+repo = "https://github.com/Englund-Garage/lean-physics-papers"
+license = "Apache-2.0"
+pin = "v4.36.0"
+commit = "f73580215315b1892aac49a08913d805359b35a7"
+directions = [40]
+covers = "Poisson multiphoton probability bound for one detector interval"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Englund-Garage/lean-physics-papers"
+note = "AM-32 only. Selected file compiled on the Atlas pin."
+
+[[library]]
+id = "ZeroOneCRNT"
+name = "zero-one-crnt-3species"
+repo = "https://github.com/chanhopk/zero-one-crnt-3species"
+license = "MIT"
+pin = "v4.36.0"
+directions = [16]
+covers = "Four positive steady states and linear bistability in the three-species cone42M7 reaction system"
+tier = 0
+plan = "vendored"
+commit = "b8a243ac46ff2744e480cd77500ff9a87a63386d"
+census = "https://github.com/chanhopk/zero-one-crnt-3species"
+note = "Related to KN-02. The determinant criterion is network-specific."
+
+[[library]]
+id = "ThermalizingUnitaries"
+name = "IQOQI-Conjecture"
+repo = "https://github.com/anshM123/IQOQI-Conjecture"
+license = "MIT"
+pin = "v4.33.1"
+directions = [18]
+covers = "Thermal marginals of identical finite systems after joint unitary evolution"
+tier = 0
+plan = "vendored"
+commit = "b23f6a651c3e20e5fd00d4dd0d0c6c7514eb676a"
+census = "https://github.com/anshM123/IQOQI-Conjecture"
+note = "Release v1.0.0; selected unchanged for TH-24. The separate stu_exists_all declaration assumes KirwanSymmetricConvexity."
+
+[[library]]
+id = "IsingMatchingCoexistence"
+name = "ising-matching-coexistence-lean4"
+repo = "https://github.com/sntntHb/ising-matching-coexistence-lean4"
+license = "MIT"
+pin = "v4.36.0"
+commit = "b4b270dcac457bf0b9f7ff241696ba95c254d4b2"
+directions = [41]
+covers = "Spin crossing duality in a 3×3 box and a conditional finite weight identity"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/ising-matching-coexistence-lean4"
+note = "CP-23 only. Compiled on the Atlas pin. No infinite-volume claim."
+
+[[library]]
+id = "LeanSolid"
+name = "LeanSolid"
+repo = "https://github.com/AI4Solid/LeanSolid"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [52]
+covers = "Betti reciprocity for elastic states with major symmetry"
+tier = 0
+plan = "vendored"
+commit = "efff140a1685327e0e160a9e72dc2e30692720c3"
+census = "https://github.com/AI4Solid/LeanSolid"
+note = "Compare EA-01. Reciprocity requires additional stress and load hypotheses."
+
+[[library]]
+id = "BlasiusWeyl"
+name = "Blasius-Weyl"
+repo = "https://github.com/Schaffarczyk/Blasius-Weyl"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [44]
+covers = "Uniqueness of the Blasius boundary-layer solution on the nonnegative half-line"
+tier = 0
+plan = "vendored"
+commit = "3d8b55c343d6df81d4e15258c4d5eb350cc3b5c0"
+census = "https://github.com/Schaffarczyk/Blasius-Weyl"
+note = "Distinct from the FL-23 similarity reduction."
+
+[[library]]
+id = "LongRange1D"
+name = "long-range-1d"
+repo = "https://github.com/MatteoScandi/long-range-1d"
+license = "MIT"
+pin = "v4.36.0-rc1"
+commit = "17a873f204ee8987b8b9e042aae150b35f22ae66"
+directions = [15]
+covers = "Imaginary-time norm divergence in an explicit one-dimensional dyadic qubit chain"
+tier = 0
+plan = "vendored"
+census = "https://github.com/MatteoScandi/long-range-1d"
+note = "Proof-only compatibility port. Selected from v1.0.2, see SM-20."
+
+[[library]]
+id = "FiniteLatticeCovariance"
+name = "pphi2-clean-finite-lattice"
+repo = "https://github.com/springoxn/pphi2-clean-finite-lattice"
+license = "Apache-2.0"
+pin = "v4.34.0-rc2"
+directions = [37]
+covers = "Second moments of a massive Gaussian field on a finite periodic lattice"
+tier = 3
+plan = "reference"
+census = "https://github.com/springoxn/pphi2-clean-finite-lattice"
+note = "Positive spacing and mass. No continuum or interacting theory inferred."
+
+[[library]]
+id = "LatticeFracture"
+name = "multiscale-fracture-lean"
+repo = "https://github.com/lamm-mit/multiscale-fracture-lean"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [52]
+covers = "Energy-selected crack speed and threshold in a harmonic continuum bar"
+tier = 0
+plan = "vendored"
+commit = "620cd4c8a4c17d8c5655245f9589348d86e3f05c"
+census = "https://github.com/lamm-mit/multiscale-fracture-lean"
+note = "EA-27 covers the continuum bar. The discrete-chain specialization in Main is not imported."
+
+[[library]]
+id = "FormalChemPDE"
+name = "FormalChem-PDE"
+repo = "https://github.com/FormalChem/FormalChem-PDE"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [5]
+covers = "Continuum density functional theory: stability bounds for potential classes and density differences"
+tier = 0
+plan = "vendored"
+commit = "7941ca941d623989218f189f45ff6bb39ef2216d"
+census = "https://github.com/FormalChem/FormalChem-PDE"
+note = "DF-23 uses normalized continuum ground states for stability and an extra nonvanishing hypothesis for separation."
+
+[[library]]
+id = "LeanPF"
+name = "Lean-PF"
+repo = "https://github.com/dazhizhao/Lean-PF"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [52]
+covers = "Phase-field fracture under dead loading"
+tier = 0
+plan = "vendored"
+commit = "67b22c42891c752ca4025d8f53c72403155008f6"
+census = "https://github.com/dazhizhao/Lean-PF"
+note = "The instability concerns one admissible cosine path under the Band hypotheses."
+
+[[library]]
+id = "HubbardAtomLean"
+name = "HubbardAtoms.jl"
+repo = "https://github.com/tuwien-cms/HubbardAtoms.jl"
+license = "MIT"
+pin = "v4.35.0-rc2"
+directions = [43]
+covers = "Hubbard atom: normalization of the four thermal occupation weights"
+tier = 3
+plan = "reference"
+census = "https://github.com/tuwien-cms/HubbardAtoms.jl"
+note = "Atomic model only. The derivation directory explicitly includes Lean code under MIT."
+
+[[library]]
+id = "FourSpin"
+name = "four-spin-memory-benchmark"
+repo = "https://github.com/eprnn/four-spin-memory-benchmark"
+license = "MIT"
+pin = "v4.24.0"
+directions = [46]
+covers = "Four-spin memory: score bounds for star and triangle pair measurements"
+tier = 3
+plan = "reference"
+census = "https://github.com/eprnn/four-spin-memory-benchmark"
+note = "Finite replacement model. Inspect admissible measurements before import."
+
+[[library]]
+id = "SpinWigner"
+name = "su2-wigner-negativity"
+repo = "https://github.com/vexpaer/su2-wigner-negativity"
+license = "MIT"
+pin = "v4.36.0"
+commit = "ac94e7985878e2c5e51cca02bc1c9120d0c23161"
+directions = [36]
+covers = "Pure-state spherical spin Wigner negativity for a supplied Stratonovich–Weyl system"
+tier = 0
+plan = "vendored"
+census = "https://github.com/vexpaer/su2-wigner-negativity"
+note = "Unchanged source. Selected from v1.1.0, see QA-22."
+
+[[library]]
+id = "FlatbandCLS"
+name = "anisotropic-flatband-cls"
+repo = "https://github.com/Quantum4242/anisotropic-flatband-cls"
+license = "none"
+pin = "v4.37.0-rc1"
+directions = [49]
+covers = "Lattice hopping with a 35-site support and a support-restricted eigenstate condition"
+tier = 3
+plan = "blocked"
+census = "https://github.com/Quantum4242/anisotropic-flatband-cls"
+note = "Check the off-support equation separately. No root licence identified."
+
+[[library]]
+id = "Chemlib"
+name = "chemlib"
+repo = "https://github.com/FormalChem/chemlib"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [28]
+covers = "Wyman linkage relation for ligand binding"
+tier = 0
+plan = "vendored"
+census = "https://github.com/FormalChem/chemlib"
+commit = "14ec01bb5e322121c1671fba437dd61574e745ad"
+
+[[library]]
+id = "HubbardMoments"
+name = "hubbard-spectral-moments"
+repo = "https://github.com/zhineos/hubbard-spectral-moments"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [43]
+covers = "Projected Hubbard hopping: exact fourth spectral moment on a finite square torus"
+tier = 0
+plan = "vendored"
+census = "https://github.com/zhineos/hubbard-spectral-moments"
+commit = "68828a3248f465cd00a88ca6c12a0bf187cb0549"
+
+[[library]]
+id = "FermionicLean"
+name = "FermionicLean"
+repo = "https://github.com/etjoa002/FermionicLean"
+license = "Apache-2.0"
+pin = "v4.35.0-rc3"
+directions = [43]
+covers = "Periodic Kitaev chain at the solvable point: orthogonal-state energy bound and gap attainment"
+tier = 0
+plan = "vendored"
+census = "https://github.com/etjoa002/FermionicLean"
+commit = "f2a5c8696de6d20167e190b46fe94c6e45011427"
+
+[[library]]
+id = "LocalityLean"
+name = "LocalityLean"
+repo = "https://github.com/etjoa002/LocalityLean"
+license = "Apache-2.0"
+pin = "v4.35.0-rc3"
+directions = [46]
+covers = "Lieb-Robinson bound on the group velocity of local quantum spin systems"
+tier = 0
+plan = "vendored"
+census = "https://github.com/etjoa002/LocalityLean"
+commit = "b8018ce318932dd554d3946a0e4662186a8fd403"
+
+[[library]]
+id = "LocalAlgebrasLean"
+name = "LocalAlgebrasLean"
+repo = "https://github.com/etjoa002/LocalAlgebrasLean"
+license = "Apache-2.0"
+pin = "v4.35.0-rc3"
+directions = [46]
+covers = "Local algebras and finite-qudit configurations for the Lieb–Robinson bound"
+tier = 0
+plan = "vendored"
+commit = "060af367814fd7fb05da03322e24890868e26178"
+census = "https://github.com/etjoa002/LocalAlgebrasLean"
+note = "Dependency of QI-06 only."
+
+[[library]]
+id = "LinearAQFT"
+name = "LinearAQFT"
+repo = "https://github.com/etjoa002/LinearAQFT"
+license = "Apache-2.0"
+pin = "v4.35.0-rc3"
+directions = [46]
+covers = "Causal nets for the finite-qudit Lieb–Robinson bound"
+tier = 0
+plan = "vendored"
+commit = "36540a74b0da66efe381d2637e77308cdc3374b8"
+census = "https://github.com/etjoa002/LinearAQFT"
+note = "Dependency of QI-06 only."
+
+[[library]]
+id = "EnzymeOccupancy"
+name = "enzyme-occupancy-stability"
+repo = "https://github.com/chanhopk/enzyme-occupancy-stability"
+license = "MIT"
+pin = "v4.36.0"
+directions = [16]
+covers = "Enzyme occupancy cap stability alternative"
+tier = 0
+plan = "vendored"
+census = "https://github.com/chanhopk/enzyme-occupancy-stability"
+commit = "900dd38544360695346a078bd8723db372c3df31"
+
+[[library]]
+id = "BranchingConvergence"
+name = "branching-threshold-convergence"
+repo = "https://github.com/chanhopk/branching-threshold-convergence"
+license = "MIT"
+pin = "v4.36.0"
+directions = [16]
+covers = "Branching network convergence under a small load condition"
+tier = 0
+plan = "vendored"
+census = "https://github.com/chanhopk/branching-threshold-convergence"
+commit = "22ea76119cb5a0e83ca738964338c49061cdb9a8"
+
+[[library]]
+id = "FormalChemLab"
+name = "FormalChemLab"
+repo = "https://github.com/FormalChem/FormalChemLab"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [16]
+covers = "Interval bounds for Arrhenius log rates"
+tier = 0
+plan = "vendored"
+census = "https://github.com/FormalChem/FormalChemLab"
+commit = "5b95f3899c3a30fd6c370956a37bf3537efeb80d"
+
+[[library]]
+id = "FilamentFracture"
+name = "filament-fracture-lean"
+repo = "https://github.com/dicipler-pixel/filament-fracture-lean"
+license = "MIT"
+pin = "v4.34.1"
+directions = [52]
+covers = "Specified five-dimensional non-normal filament stability matrix: Jordan block and transient gain threshold"
+tier = 0
+plan = "vendored"
+census = "https://github.com/dicipler-pixel/filament-fracture-lean"
+commit = "3816c66ad6296a182fe3a1e9657d5f3bcc6c593d"
+
+[[library]]
+id = "NonlocalMagic"
+name = "nonlocal-magic-spectral-frontier"
+repo = "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Finite-field cubic-phase construction: nondegenerate shift Hessian modulo a prime"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/nonlocal-magic-spectral-frontier"
+commit = "90941a104870f470fd8c8d850681605548191cd4"
+
+[[library]]
+id = "QPRigidity"
+name = "quantum-phasespace-rigidity"
+repo = "https://github.com/0thernes/quantum-phasespace-rigidity"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "No canonical four-party cyclic graph AME condition in even local dimension"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/quantum-phasespace-rigidity"
+commit = "c12d112bce9e049ae0ddebcb70cd364241a62f61"
+
+[[library]]
+id = "QuantumCircuits"
+name = "lean-quantum-circuits"
+repo = "https://github.com/2003230/lean-quantum-circuits"
+license = "Apache-2.0"
+pin = "v4.33.1"
+directions = [33]
+covers = "Lossless finite LC networks: energy normal form and variational Kron reduction"
+tier = 0
+plan = "vendored"
+census = "https://github.com/2003230/lean-quantum-circuits"
+commit = "5e5cb88dcdf15bbffcd825859a9eee184800ebc3"
+
+[[library]]
+id = "PhysicsOpen"
+name = "physics-open-problems-lean"
+repo = "https://github.com/mucoucah/physics-open-problems-lean"
+license = "Apache-2.0"
+pin = "v4.33.1"
+directions = [15]
+covers = "Three-dimensional Lennard-Jones stability and zero-temperature energy-per-particle limit"
+tier = 0
+plan = "vendored"
+census = "https://github.com/mucoucah/physics-open-problems-lean"
+commit = "97cf931a734a37540f209cb96783d1746a835d23"
+
+[[library]]
+id = "FrameBus"
+name = "frame-bus"
+repo = "https://github.com/Apsiape/frame-bus"
+license = "MIT"
+pin = "v4.30.0"
+directions = [46]
+covers = "Four-rebit frame bus mixture and parity-operator identities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Apsiape/frame-bus"
+commit = "a6ed0d1fcdfdd4f1dfc2afea3dab1c35b63bdc42"
+
+[[library]]
+id = "AtomsLean"
+name = "atoms"
+repo = "https://github.com/protortyp/atoms"
+license = "MIT"
+pin = "v4.36.0"
+directions = [12]
+covers = "Untruncated Lennard–Jones force and total force cancellation"
+tier = 0
+plan = "vendored"
+census = "https://github.com/protortyp/atoms"
+commit = "9ffacd8dfa9c64cbe61959a6fc6d97b71f992a3a"
+
+[[library]]
+id = "StatisticalKineticResolution"
+name = "statistical-kinetic-resolution"
+repo = "https://github.com/xarryzero/statistical-kinetic-resolution"
+license = "MIT"
+pin = "v4.19.0"
+directions = [16]
+covers = "Observation distance under compactification of positive exponential mixtures"
+tier = 0
+plan = "vendored"
+commit = "e1d3a0b9eacc7b2ad7474e1935b9733f258e80a2"
+census = "https://github.com/xarryzero/statistical-kinetic-resolution"
+note = "Release v1.1.0. Two Lean modules cover distance preservation for continuous measurements at positive sampling times. TwoReadings adds a quadratic bound on atom mass under two survival-moment bands."
+
+[[library]]
+id = "QuantumStorage"
+name = "undecidable-quantum-storage"
+repo = "https://github.com/Apsiape/undecidable-quantum-storage"
+license = "MIT"
+pin = "v4.35.0"
+directions = [46]
+covers = "Entanglement-fidelity bound for qubit storage with equal-marginal channel extensions"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Apsiape/undecidable-quantum-storage"
+commit = "f3fff60f5a607c58ead1f7d5edbf666a6c7a312a"
+
+[[library]]
+id = "DoubleSlitPhase"
+name = "double-slit-phase-geometry"
+repo = "https://github.com/airoman/double-slit-phase-geometry"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [1]
+covers = "Visibility and path predictability in a scalar two-path interference model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/airoman/double-slit-phase-geometry"
+commit = "a4bf3180f3028ed719007e0efcc1904d67d857fe"
+
+[[library]]
+id = "MaleyOpticalPreparation"
+name = "spooky-action-at-a-distance-lean"
+repo = "https://github.com/somamaley-ux/spooky-action-at-a-distance-lean"
+license = "MIT"
+pin = "v4.28.0"
+directions = [46]
+covers = "Heralded spin-singlet preparation in a finite time-bin optical model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/somamaley-ux/spooky-action-at-a-distance-lean"
+commit = "3b19869f0629d9154be45d2eec27b0942cd78f7e"
+
+[[library]]
+id = "HosomuraFluxTags"
+name = "lattice-yang-mills"
+repo = "https://github.com/yoshikazuhosomura-sys/lattice-yang-mills"
+license = "Apache-2.0"
+pin = "v4.33.1"
+directions = [37]
+covers = "Bianchi identity and six independent uniform flux tags on a finite periodic four-torus"
+tier = 0
+plan = "vendored"
+census = "https://github.com/yoshikazuhosomura-sys/lattice-yang-mills"
+commit = "07bf69758709520bdbc7355f9bf721cc3bdd8897"
+
+[[library]]
+id = "DUnstableCores"
+name = "palomar-p003-d-unstable-cores"
+repo = "https://github.com/mmislan/palomar-p003-d-unstable-cores"
+license = "Apache-2.0"
+pin = "v4.35.0-rc2"
+directions = [16]
+covers = "A consistent four-species five-reaction counterexample to D-unstable-core necessity"
+tier = 0
+plan = "vendored"
+census = "https://github.com/mmislan/palomar-p003-d-unstable-cores"
+commit = "95798cfde0bf77c95f63d211b18c19cb63c9cad8"
+
+[[library]]
+id = "A4BFB"
+name = "A4-3HDM-BFB"
+repo = "https://github.com/YouhangPan/A4-3HDM-BFB"
+license = "MIT"
+pin = "v4.37.0-rc1"
+directions = [38]
+covers = "Sufficient boundedness conditions for the quartic potential of the A4-symmetric three-Higgs-doublet model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/YouhangPan/A4-3HDM-BFB"
+commit = "01fc733632ec557bde1b19a7c2a3e99a37d3af45"
+
+[[library]]
+id = "MVCQuantumCircuits"
+name = "mvc-quantum-circuits-lean4"
+repo = "https://github.com/sntntHb/mvc-quantum-circuits-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Exact qutrit gate identities: scaled unitarity, non-duality and Weyl operator transport"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/mvc-quantum-circuits-lean4"
+commit = "d0f1c258e4414a0d4a948947bd83031168aeeb97"
+
+[[library]]
+id = "SpinWignerPurityBounds"
+name = "spin-wigner-purity-bounds"
+repo = "https://github.com/vexpaer/spin-wigner-purity-bounds"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Sharp spin-1 purity bound for a nonnegative spherical Wigner function"
+tier = 0
+plan = "vendored"
+census = "https://github.com/vexpaer/spin-wigner-purity-bounds"
+commit = "c10cb1e1bc72655b78462f358c652e657afd9f21"
+
+[[library]]
+id = "QuantumTannerCSS"
+name = "quantum-tanner-qldpc-lean"
+repo = "https://github.com/zxcipo753/quantum-tanner-qldpc-lean"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Binary CSS logical quotient dimension and parity-check rank formula"
+tier = 0
+plan = "vendored"
+census = "https://github.com/zxcipo753/quantum-tanner-qldpc-lean"
+commit = "733b0c40c2fb215087cc807627f314e560b089ea"
+
+[[library]]
+id = "BoltzmannGaussian"
+name = "boltzmann-gaussian-lean"
+repo = "https://github.com/xigxmmbc/boltzmann-gaussian-lean"
+license = "Apache-2.0"
+pin = "v4.32.0"
+directions = [42]
+covers = "Conditional cutoff Boltzmann obstruction to an almost-everywhere upper envelope"
+tier = 0
+plan = "vendored"
+census = "https://github.com/xigxmmbc/boltzmann-gaussian-lean"
+commit = "66724b8cf4309b88268433d360937f062f27c16b"
+
+[[library]]
+id = "CSDDamping"
+name = "csd-lean4"
+repo = "https://github.com/zblore/csd-lean4"
+license = "Apache-2.0"
+pin = "v4.33.0"
+directions = [36]
+covers = "Trace preservation, composition and relaxation for a qubit amplitude-damping formula"
+tier = 0
+plan = "vendored"
+census = "https://github.com/zblore/csd-lean4"
+commit = "b958212a9c0a24d51d1e02753477ed8f9d6437e5"
+
+[[library]]
+id = "KleinGordonC19Spectral"
+name = "LeanKleinGordonDerivation"
+repo = "https://github.com/gpartin/LeanKleinGordonDerivation"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Normalized spectral limit for an exact scalar transverse C19 lattice plane wave"
+tier = 0
+plan = "vendored"
+census = "https://github.com/gpartin/LeanKleinGordonDerivation"
+commit = "78a9d00384fa2c3a601a15416bdefb82ebc98084"
+
+[[library]]
+id = "RBMMeanField"
+name = "RBM_MeanField"
+repo = "https://github.com/Ameow66/RBM_MeanField"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [15]
+covers = "Random-batch particle-to-mean-field error probabilities for mollified Coulomb and screened Coulomb forces"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Ameow66/RBM_MeanField"
+commit = "0061bc7fcb3aa8f7b602659d1e972dddb976485d"
+
+[[library]]
+id = "MK1"
+name = "mk1-quantum-kernel"
+repo = "https://github.com/BenFrohman/mk1-quantum-kernel"
+license = "Apache-2.0"
+pin = "v4.30.0-rc1"
+directions = [46]
+covers = "Squared-overlap quantum fidelity kernel and compute–uncompute identity"
+tier = 0
+plan = "vendored"
+census = "https://github.com/BenFrohman/mk1-quantum-kernel"
+commit = "e048afa57b39e50c55865ab995ace6c7e2136fdd"
+
+[[library]]
+id = "ContactLensOptics"
+name = "p01-verified-cl-optics"
+repo = "https://github.com/hamiltoneyeinc/p01-verified-cl-optics"
+license = "Apache-2.0"
+pin = "unknown"
+directions = [33]
+covers = "Paraxial contact-lens optics: toric rotation and thin tear-lens approximation error"
+tier = 0
+plan = "vendored"
+census = "https://github.com/hamiltoneyeinc/p01-verified-cl-optics"
+commit = "d7bfe371abb99a55f1ff2a13b231154ca6d24f5b"
+
+[[library]]
+id = "SSHFiniteWitness"
+name = "ssh-entanglement-asymmetry"
+repo = "https://github.com/Wright-Yu/ssh-entanglement-asymmetry"
+license = "MIT"
+pin = "unknown"
+directions = [48]
+covers = "Finite SSH zero-mode example and five-site Jordan–Wigner correlators"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Wright-Yu/ssh-entanglement-asymmetry"
+commit = "d9fcc7e5ab6f33a2942803117cf22170c8e0063d"
+
+[[library]]
+id = "TearFilmOptics"
+name = "p11-tear-bv-stability-odes"
+repo = "https://github.com/hamiltoneyeinc/p11-tear-bv-stability-odes"
+license = "Apache-2.0"
+pin = "unknown"
+directions = [33]
+covers = "Linear capillary tear-film relaxation and Maréchal Strehl threshold"
+tier = 0
+plan = "vendored"
+census = "https://github.com/hamiltoneyeinc/p11-tear-bv-stability-odes"
+commit = "24c2c3aff69090f9de04638014b111321d7d46a3"
+
+[[library]]
+id = "NewtonianLipschitzOptimality"
+name = "NewtonianLipschitzOptimality"
+repo = "https://github.com/alexodas/NewtonianLipschitzOptimality"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [32]
+covers = "Optimal Cartesian sup-norm secant bound for a unit Newtonian inverse-square field outside the unit cube"
+tier = 0
+plan = "vendored"
+census = "https://github.com/alexodas/NewtonianLipschitzOptimality"
+commit = "74f12a8510a4b0087b56f2b309e6ad99fbd26420"
+
+[[library]]
+id = "WeylMagic"
+name = "Weyl–Heisenberg Magic Obstruction Frontier"
+repo = "https://github.com/0thernes/weyl-magic-obstruction-frontier"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Odd-qubit obstruction for the squared Pauli-spectrum encoding"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/weyl-magic-obstruction-frontier"
+commit = "17f53cb9cee5bf466f89d6fa280752788e21b6db"
+
+[[library]]
+id = "CliffordRadon"
+name = "Clifford Radon Stabilizers"
+repo = "https://github.com/0thernes/clifford-radon-stabilizers"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Same-level single-qudit decomposition of finite-field diagonal Clifford phase functions"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/clifford-radon-stabilizers"
+commit = "cbb2846917db0f586e6204b9fa2381eba870c7c9"
+
+[[library]]
+id = "LeanAsteroidPairs"
+name = "LeanAsteroidPairs"
+repo = "https://github.com/alexodas/LeanAsteroidPairs"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [32]
+covers = "Guarded-window Euclidean separation certificate for a perturbed two-body Newtonian trajectory"
+tier = 0
+plan = "vendored"
+census = "https://github.com/alexodas/LeanAsteroidPairs"
+commit = "051e283bf7132aab4f7254cd6f13d1a9b2c8126d"
+
+[[library]]
+id = "ArrowEncodedRing"
+name = "arrow-of-time-lean"
+repo = "https://github.com/sajadcosmos/arrow-of-time-lean"
+license = "Apache-2.0"
+pin = "v4.28.0"
+directions = [42]
+covers = "Relative entropy and fluctuation identities for finite encoded driven-ring records"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sajadcosmos/arrow-of-time-lean"
+commit = "1196c29d8527caccb118095a081bda2109c1839f"
+
+[[library]]
+id = "MaxwellThreeEqualCharges"
+name = "maxwell-three-equal-charges-lean"
+repo = "https://github.com/yooeonwoo/maxwell-three-equal-charges-lean"
+license = "Apache-2.0"
+pin = "v4.35.0-rc2"
+directions = [33]
+covers = "Maxwell equilibrium bound for three point charges of equal magnitude"
+tier = 0
+plan = "vendored"
+census = "https://github.com/yooeonwoo/maxwell-three-equal-charges-lean"
+commit = "7071d9b92fa329003551f1dbd4ad5365b55b8619"
+
+[[library]]
+id = "MyopiaTolerance"
+name = "p06-myopia-tolerance-benchmark"
+repo = "https://github.com/hamiltoneyeinc/p06-myopia-tolerance-benchmark"
+license = "Apache-2.0"
+pin = "unknown"
+directions = [33]
+covers = "Pupil-area, defocus-dose and asymptotic Strehl bounds in an idealized concentric lens model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/hamiltoneyeinc/p06-myopia-tolerance-benchmark"
+commit = "155af8774a61c3288d541afc5b16d504cde7b47f"
+
+[[library]]
+id = "FourQubitErasure"
+name = "quantum-channel-majorization"
+repo = "https://github.com/jagritvats/quantum-channel-majorization"
+license = "MIT"
+pin = "unknown"
+directions = [46]
+covers = "Four-qubit erasure and spin-flip identities over Gaussian integers"
+tier = 0
+plan = "vendored"
+census = "https://github.com/jagritvats/quantum-channel-majorization"
+commit = "63cc7994bd3b69c6b6f47cb70f8c046d52fc2a43"
+
+[[library]]
+id = "PresbyopiaOptics"
+name = "p10-presbyopia-pharmaco-stack"
+repo = "https://github.com/hamiltoneyeinc/p10-presbyopia-pharmaco-stack"
+license = "Apache-2.0"
+pin = "unknown"
+directions = [33]
+covers = "Bateman compartment solution and concentric presbyopia lens geometry"
+tier = 0
+plan = "vendored"
+census = "https://github.com/hamiltoneyeinc/p10-presbyopia-pharmaco-stack"
+commit = "acaf9c39b01b7822e30981f9bdb133ebb7d6abd0"
+
+[[library]]
+id = "FractionalWaveML"
+name = "ML-zeros-lean"
+repo = "https://github.com/Yanbo-Wang-SH/ML-zeros-lean"
+license = "Apache-2.0"
+pin = "v4.37.0-rc2"
+directions = [44]
+covers = "Mittag–Leffler propagation and kernel of a fractional-wave mode"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Yanbo-Wang-SH/ML-zeros-lean"
+commit = "30c1ac95d13a8b47d12b39a94161e71bc35ce71a"
+
+[[library]]
+id = "UniversalPhysicsTensor"
+name = "Universal-Physics-Tensor"
+repo = "https://github.com/danielsimonjr/Universal-Physics-Tensor"
+license = "MIT"
+pin = "v4.34.1"
+directions = [40]
+covers = "Brillouin light-scattering frequency shift under isotropic equal-wavevector phase matching"
+tier = 0
+plan = "vendored"
+census = "https://github.com/danielsimonjr/Universal-Physics-Tensor"
+commit = "4d59d5bab14faa64378d514fc240124b4ec11241"
+
+[[library]]
+id = "ExactPhysicsThermo"
+name = "exact-mathematics-and-physics"
+repo = "https://github.com/david-vostrak/exact-mathematics-and-physics"
+license = "Apache-2.0"
+pin = "v4.34.1"
+directions = [42]
+covers = "Finite rational stochastic-thermodynamics dispersion margin and coarse reverse-mass contamination certificate"
+tier = 0
+plan = "vendored"
+census = "https://github.com/david-vostrak/exact-mathematics-and-physics"
+commit = "abfb42683943efeef84d4f093e4709782bd792d7"
+
+[[library]]
+id = "QuantumLeanLeap"
+name = "QuantumLeanLeap"
+repo = "https://github.com/FangHean/QuantumLeanLeap"
+license = "Apache-2.0"
+pin = "v4.33.1"
+directions = [46]
+covers = "Exact parallel Grover output for a shared four-item singleton oracle"
+tier = 0
+plan = "vendored"
+census = "https://github.com/FangHean/QuantumLeanLeap"
+commit = "0d8679df92f07a1e6236059660707c7cf161de0d"
+
+[[library]]
+id = "TorusLatticePhysics"
+name = "torus-physics"
+repo = "https://github.com/fiedorowiczsz-eng/torus-physics"
+license = "Apache-2.0"
+pin = "v4.37.0-rc1"
+directions = [33]
+covers = "Preservation of the discrete Gauss-law residual under a matched current update"
+tier = 0
+plan = "vendored"
+census = "https://github.com/fiedorowiczsz-eng/torus-physics"
+commit = "8722eac552b24489784fdd8018d066232da1a41b"
+
+[[library]]
+id = "DimerMonomer"
+name = "dimer-monomer-bosonization-lean4"
+repo = "https://github.com/sntntHb/dimer-monomer-bosonization-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [15]
+covers = "Finite bipartite dimer–monomer selection rule and determinant sign covariance"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/dimer-monomer-bosonization-lean4"
+commit = "bf749186ff9ef87f101a42897eca61f224ea2ee3"
+
+[[library]]
+id = "SphericalHelmholtz"
+name = "spherical-helmholtz-lean4"
+repo = "https://github.com/sntntHb/spherical-helmholtz-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Finite spherical spin constraint and discrete fixed-total versus fixed-density Helmholtz forces"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/spherical-helmholtz-lean4"
+commit = "3a097e9d33263ac8f92b837b4f138196640ceee1"
+
+[[library]]
+id = "MagneticHolonomy"
+name = "magnetic-holonomy-gauge-qms-ricci-collapse"
+repo = "https://github.com/lluiseriksson/magnetic-holonomy-gauge-qms-ricci-collapse"
+license = "MIT"
+pin = "v4.36.0"
+directions = [33]
+covers = "Single-edge gauge-transport identities for 2 × 2 Gaussian-integer matrices"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/magnetic-holonomy-gauge-qms-ricci-collapse"
+commit = "e15c4687fb1bc9a4d6d966932925141afec74206"
+
+[[library]]
+id = "NSKeyEstimate"
+name = "ns-tether-key-estimate-refutation"
+repo = "https://github.com/BenFrohman/ns-tether-key-estimate-refutation"
+license = "Apache-2.0"
+pin = "v4.22.0"
+directions = [44]
+covers = "Explicit trigonometric vorticity data and a scalar Riccati-bound obstruction"
+tier = 0
+plan = "vendored"
+census = "https://github.com/BenFrohman/ns-tether-key-estimate-refutation"
+commit = "ee1ba8fd9745f52a3e2464b72c47f5e97c3ba8a1"
+
+[[library]]
+id = "LagrangeThreeBody"
+name = "lagrange-three-body-lean"
+repo = "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [32]
+covers = "All-time equilateral Newtonian three-body orbit and Kepler period law"
+tier = 0
+plan = "vendored"
+census = "https://github.com/hkjtsgmc79-boop/lagrange-three-body-lean"
+commit = "b265d5560ef71e555b9666ff8d9becfb9c7cfd0f"
+
+[[library]]
+id = "GRConservationCounterexample"
+name = "general-relativity-lean-proofs"
+repo = "https://github.com/ChrisBergstromBeamish/general-relativity-lean-proofs"
+license = "Apache-2.0"
+pin = "v4.37.0-rc1"
+directions = [35]
+covers = "Lorentzian counterexample to deriving Einstein equations from tensor divergence identities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/ChrisBergstromBeamish/general-relativity-lean-proofs"
+commit = "bf37cad2ca363a78f1d5190e7aee0a707c65580c"
+
+[[library]]
+id = "DampedPendulumExactSeries"
+name = "damped-nonlinear-pendulum-exact-series"
+repo = "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series"
+license = "MIT"
+pin = "v4.37.0-rc1"
+directions = [32]
+covers = "Exact convergent angle series in forward and bilateral charts for the damped nonlinear pendulum"
+tier = 0
+plan = "vendored"
+census = "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series"
+commit = "a496674cbde0ddf8895f4439e2ba1b774a637878"
+
+[[library]]
+id = "TwoQubitMaximalMagic"
+name = "two-qubit-maximal-magic"
+repo = "https://github.com/LingyeNBird/two-qubit-maximal-magic"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Sharp stabilizer Rényi entropy of pure two-qubit states and classification of maximizers"
+tier = 0
+plan = "vendored"
+census = "https://github.com/LingyeNBird/two-qubit-maximal-magic"
+commit = "5dabc7205ebef55cfeb7edf1633d455e6000edef"
+
+[[library]]
+id = "SelfDualPottsStrip"
+name = "orb-phys-78-potts-strip-zeros"
+repo = "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Transfer-operator identities for finite self-dual Potts strips"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+commit = "1b039f81b0d1193537bdceb07529c1f20fdf99c4"
+
+[[library]]
+id = "AgoraPhysics"
+name = "SocrateAI-Scientific-Agora-Physique-Cinetique"
+repo = "https://github.com/xaviercallens/SocrateAI-Scientific-Agora-Physique-Cinetique"
+license = "MIT"
+pin = "v4.31.0"
+directions = [43, 42]
+covers = "Bounds on a real zero-sound root of the three-dimensional Landau dispersion kernel and Normalized flat-top cosine mode and its phase-mixing limit"
+tier = 0
+plan = "vendored"
+census = "https://github.com/xaviercallens/SocrateAI-Scientific-Agora-Physique-Cinetique"
+commit = "7f853aba1c4fde51a0125317bd11d6704eff2265"
+
+[[library]]
+id = "DaviesHeisenberg"
+name = "davies-heisenberg-cut-witness-v2"
+repo = "https://github.com/lluiseriksson/davies-heisenberg-cut-witness-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [10]
+covers = "Finite transpose-based Davies block Dirichlet identities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/davies-heisenberg-cut-witness-v2"
+commit = "a1a3296e71cb4175f0bf8c25f44bb6f851a37ba5"
+
+[[library]]
+id = "Potts4CrossingLog"
+name = "potts4-crossing-log-lean4"
+repo = "https://github.com/sntntHb/potts4-crossing-log-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Algebraic modular-matrix and profile identities for four-state Potts boundary CFT"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/potts4-crossing-log-lean4"
+commit = "9d503758e9655480fd78383087212c9636835615"
+
+[[library]]
+id = "EulerPalaisSmale"
+name = "euler-2d-palais-smale-failure-lean4"
+repo = "https://github.com/sntntHb/euler-2d-palais-smale-failure-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [44]
+covers = "Rational oscillatory-shear energy, variation and separation model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/euler-2d-palais-smale-failure-lean4"
+commit = "4dba5489d63b85f6748a7396987ec18a4f7267f2"
+
+[[library]]
+id = "NonAbelianGluing"
+name = "nonabelian-gluing-variety-lean4"
+repo = "https://github.com/sntntHb/nonabelian-gluing-variety-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Equivariant regional gauge gluing by double cosets"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sntntHb/nonabelian-gluing-variety-lean4"
+commit = "4dbf48694b188be79902a0d41e67901fbba7081a"
+
+[[library]]
+id = "QuantumFluids"
+name = "SocrateAI-Scientific-QuantumFluids"
+repo = "https://github.com/xaviercallens/SocrateAI-Scientific-QuantumFluids"
+license = "MIT OR Apache-2.0"
+pin = "v4.34.1"
+directions = [43]
+covers = "Sampled closed-loop phase winding and quantized circulation"
+tier = 0
+plan = "vendored"
+census = "https://github.com/xaviercallens/SocrateAI-Scientific-QuantumFluids"
+commit = "2d02997ac219c857eaed5d0e2c8dd6b90e4b98c7"
+
+[[library]]
+id = "IsingPottsLadder"
+name = "ising-potts-ladder-os-gap-v4"
+repo = "https://github.com/lluiseriksson/ising-potts-ladder-os-gap-v4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [15]
+covers = "Integer-weight Potts chain and two-leg Ising ladder transfer identities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/ising-potts-ladder-os-gap-v4"
+commit = "dac897509aa17dc72dbbd751f26abca47d0d8c66"
+
+[[library]]
+id = "GaussianEOFCert"
+name = "gaussian-eof"
+repo = "https://github.com/gerardo-adesso/gaussian-eof"
+license = "Apache-2.0"
+pin = "v4.35.0-rc4"
+directions = [46]
+covers = "Finite Schmidt-matrix stationary rigidity for paired Gaussian test vectors"
+tier = 0
+plan = "vendored"
+census = "https://github.com/gerardo-adesso/gaussian-eof"
+commit = "1d70fb1a181a9ff1e194363f7a535d68aec9245e"
+
+[[library]]
+id = "AncillaCollapseRicci"
+name = "ancilla-collapse-entropic-bakry-emery"
+repo = "https://github.com/lluiseriksson/ancilla-collapse-entropic-bakry-emery"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Bochner trace identity for a single double-commutator generator on integer 2×2 matrices"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/ancilla-collapse-entropic-bakry-emery"
+commit = "d98d9d63d38b9e0e21b62222756e8530afd07362"
+
+[[library]]
+id = "D4TrialityCert"
+name = "d4-triality-ym-symanzik-dichotomy"
+repo = "https://github.com/lluiseriksson/d4-triality-ym-symanzik-dichotomy"
+license = "MIT"
+pin = "v4.36.0"
+directions = [38]
+covers = "Raw zero-momentum triangle-holonomy coefficient matrix on the 12 positive D4 roots"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/d4-triality-ym-symanzik-dichotomy"
+commit = "0c100b2855bec3e9e2986d2d04fcdf307a5b03a4"
+
+[[library]]
+id = "UndecidablePhaseDiagram"
+name = "undecidable-phase-diagram"
+repo = "https://github.com/Apsiape/undecidable-phase-diagram"
+license = "MIT OR Apache-2.0"
+pin = "v4.35.0"
+directions = [41]
+covers = "Conditional undecidability of translation-invariant Gibbs uniqueness in a classical lattice model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Apsiape/undecidable-phase-diagram"
+commit = "007fbc270ce5769847d70e25733f608e3a82822a"
+
+[[library]]
+id = "MultiQubitMUB"
+name = "multi-qubit-mub-nonexistence"
+repo = "https://github.com/LingyeNBird/multi-qubit-mub-nonexistence"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Nonexistence of Pauli-covariant MUB fiducials for at least three qubits and a two-qubit witness"
+tier = 0
+plan = "vendored"
+census = "https://github.com/LingyeNBird/multi-qubit-mub-nonexistence"
+commit = "737cbc5d6730161586b974215ea5aea95960fe54"
+
+[[library]]
+id = "CertifiedDFTRDMCertificate"
+name = "certified-many-body"
+repo = "https://github.com/ppatrick007/certified-many-body"
+license = "MIT"
+pin = "v4.37.0-rc1"
+directions = [2]
+covers = "Lower-bound certificate for the real two-particle reduced-density-matrix trace program"
+tier = 0
+plan = "vendored"
+census = "https://github.com/ppatrick007/certified-many-body"
+commit = "ac1248f5ce10e69ccb84993e37fbf92f1fedd03e"
+
+[[library]]
+id = "HeavyFermionKondoFlow"
+name = "heavy-fermions"
+repo = "https://github.com/lege-artis/heavy-fermions"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [43]
+covers = "Analytic invariants of one- and two-loop impurity Kondo scaling equations"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lege-artis/heavy-fermions"
+commit = "215a9381b8cf78978b99fede4e7621f0ea5cf787"
+
+[[library]]
+id = "CutCellSymmetry"
+name = "cutcell-symmetry-lean"
+repo = "https://github.com/Fastaxx/cutcell-symmetry-lean"
+license = "Apache-2.0"
+pin = "v4.34.0"
+directions = [44]
+covers = "Discrete two-fluid cut-cell Green identity, elliptic solvability and energy dissipation"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Fastaxx/cutcell-symmetry-lean"
+commit = "b51b19c15ae81e3736f52258106498b65de992f2"
+
+[[library]]
+id = "ParticleOccupation"
+name = "particle-reconstruction-lean-proofs"
+repo = "https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs"
+license = "Apache-2.0"
+pin = "v4.37.0-rc1"
+directions = [10]
+covers = "Finite bipartite occupation matrix and suppression of branch interference by orthonormal tags"
+tier = 0
+plan = "vendored"
+census = "https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs"
+commit = "0de92126cea0d37ea33569319ce513d65c437747"
+
+[[library]]
+id = "FrobPgrsQecc"
+name = "frob-pgrs-qecc-lean4"
+repo = "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Finite-field anti-unitary NSC matrices and Hermitian-orthogonal projective GRS codes"
+tier = 0
+plan = "vendored"
+census = "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4"
+commit = "538790515bf660f6f5b39b55270f706eb34757a0"
+
+[[library]]
+id = "QuantumSubRiemannianCollapse"
+name = "quantum-subriemannian-ricci-collapse"
+repo = "https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Unbounded pointwise carré-du-champ ratio in an explicit integer 4×4 double-commutator model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse"
+commit = "740198e4066e5d0c1a311bfb1c1610b9436ed197"
+
+[[library]]
+id = "LocalFriendlinessPolytope"
+name = "CovariantRecordHorizonsAAE"
+repo = "https://github.com/dispunge/CovariantRecordHorizonsAAE"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Two-Friend Local Friendliness bounds and tight-set ranks on the explicit correlator lists"
+tier = 0
+plan = "vendored"
+census = "https://github.com/dispunge/CovariantRecordHorizonsAAE"
+commit = "8e964152044699807a59df984b34caebeaf16dec"
+
+[[library]]
+id = "StrangNonAcceleration"
+name = "strang-nonacceleration-lean"
+repo = "https://github.com/nawafbourabee/strang-nonacceleration-lean"
+license = "Apache-2.0"
+pin = "v4.34.0-rc2"
+directions = [20]
+covers = "Exact pathwise heavy-ball recurrence for the OBABO splitting"
+tier = 0
+plan = "vendored"
+census = "https://github.com/nawafbourabee/strang-nonacceleration-lean"
+commit = "e0f78bf6cea7337e575521483671c534492b5443"
+
+[[library]]
+id = "TaperedMajoranaWeight"
+name = "tapered-majorana-kraft-lean4"
+repo = "https://github.com/p1us-chh/tapered-majorana-kraft-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Sharp residual Pauli support weights for one or two pinned Majorana parities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/p1us-chh/tapered-majorana-kraft-lean4"
+commit = "70a4e976351e475cd9e70fa5caf8d76a3cb0c7b4"
+
+[[library]]
+id = "QuantyraNullCone"
+name = "quantyra-null-cone-lean"
+repo = "https://github.com/Quantyra/quantyra-null-cone-lean"
+license = "Apache-2.0"
+pin = "v4.30.0"
+directions = [35]
+covers = "Finite causal-order rank rigidity on an occupied null-coordinate grid"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Quantyra/quantyra-null-cone-lean"
+commit = "51846e81eecbc24d004ef0ec6c621c8ad90e8e52"
+
+[[library]]
+id = "QPCPPilot"
+name = "qpcp-proofs"
+repo = "https://github.com/qpcpconjecture/qpcp-proofs"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Disjoint qubit supports, local Hamiltonian Hermiticity and finite ground energies"
+tier = 0
+plan = "vendored"
+census = "https://github.com/qpcpconjecture/qpcp-proofs"
+commit = "de41768dcdab3e91e18be6c9757e10aadd122c04"
+
+[[library]]
+id = "ElasticBB84"
+name = "elastic-opaque-qkd"
+repo = "https://github.com/steve8323/elastic-opaque-qkd"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Exact sifted-bit error probabilities for BB84 intercept–resend"
+tier = 0
+plan = "vendored"
+census = "https://github.com/steve8323/elastic-opaque-qkd"
+commit = "bc23206b4c22849a8e9630fe0a10cd3dd4967779"
+
+[[library]]
+id = "QuarticQueryModel"
+name = "quartic-query-lean"
+repo = "https://github.com/wcook04/quartic-query-lean"
+license = "Apache-2.0"
+pin = "v4.36.0-rc2"
+directions = [46]
+covers = "Norm and measurement-mass conservation in finite adaptive quantum bit queries"
+tier = 0
+plan = "vendored"
+census = "https://github.com/wcook04/quartic-query-lean"
+commit = "f192def14f95a3aff7da5866f35be7b565595e1d"
+
+[[library]]
+id = "NonTracialAncillaCollapse"
+name = "non-tracial-kms-ancilla-collapse-ricci"
+repo = "https://github.com/lluiseriksson/non-tracial-kms-ancilla-collapse-ricci"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Integer block-matrix carré-du-champ identity for the generalized amplitude-damping generator"
+plan = "vendored"
+census = "https://github.com/lluiseriksson/non-tracial-kms-ancilla-collapse-ricci"
+tier = 0
+commit = "f06fcd28fc89d5e0884c28ce008df4cd755e2195"
+
+[[library]]
+id = "SchurClifford"
+name = "schur-clifford-frontier"
+repo = "https://github.com/0thernes/schur-clifford-frontier"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Schur-defect criteria for coset-invariant CSS phase polynomials"
+plan = "vendored"
+census = "https://github.com/0thernes/schur-clifford-frontier"
+tier = 0
+commit = "85ad40a9d20816d917f999f17ecab2fcd3b3ab7b"
+
+[[library]]
+id = "Qrig"
+name = "qrig"
+repo = "https://github.com/ShashiQubit/qrig"
+license = "Apache-2.0"
+pin = "v4.28.0"
+directions = [46]
+covers = "Semantic equations for controlled finite circuits"
+plan = "vendored"
+census = "https://github.com/ShashiQubit/qrig"
+tier = 0
+commit = "954210f7830c8d2911e29ac731b02cd23c5356fe"
+
+[[library]]
+id = "WeylQutritStabilizer"
+name = "weyl-magic-stabilizer-frontier"
+repo = "https://github.com/0thernes/weyl-magic-stabilizer-frontier"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Exact qutrit Weyl equiangularity and stabilizer of a cyclotomic witness"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/weyl-magic-stabilizer-frontier"
+commit = "0cc704bf8af7cbaa0d5005ba72d200dc58d90033"
+
+[[library]]
+id = "NativeFockThermal"
+name = "axiomatic-world-model"
+repo = "https://github.com/Englund-Garage/axiomatic-world-model"
+license = "MIT AND Apache-2.0"
+pin = "v4.36.0"
+directions = [46]
+covers = "Product thermal states and entropy on bosonic occupation-number Fock space"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Englund-Garage/axiomatic-world-model"
+commit = "2ca03b3c88ebaace917268e3790171b2a2bc371a"
+
+[[library]]
+id = "FermionicKernelSign"
+name = "gecp-kernel-structure"
+repo = "https://github.com/tripp-smith/gecp-kernel-structure"
+license = "Apache-2.0"
+pin = "v4.33.0"
+directions = [6]
+covers = "Ordered determinant signs of the fermionic Lehmann kernel and weighted integral error transfer"
+tier = 0
+plan = "vendored"
+census = "https://github.com/tripp-smith/gecp-kernel-structure"
+commit = "6b78379bea00b9f16dba2b9a2c532d5f728542c3"
+
+[[library]]
+id = "AsymptoticQubitMagic"
+name = "asymptotic-multiqubit-magic"
+repo = "https://github.com/LingyeNBird/asymptotic-multiqubit-magic"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Quantitative gap above the Pauli fourth-moment Welch bound for pure qubit states"
+tier = 0
+plan = "vendored"
+census = "https://github.com/LingyeNBird/asymptotic-multiqubit-magic"
+commit = "a5ff7acfe7cb9628fb045b8a33023295c35031d4"
+
+[[library]]
+id = "YangMillsLatticeStrongCoupling"
+name = "yang-mills-lean"
+repo = "https://github.com/javadnoorb/yang-mills-lean"
+license = "Apache-2.0"
+pin = "v4.32.0"
+directions = [37]
+covers = "Strong-coupling Wilson loop area law and correlation decay on periodic four-dimensional lattices"
+tier = 0
+plan = "vendored"
+census = "https://github.com/javadnoorb/yang-mills-lean"
+commit = "9bc1ca18f0670d6d80c020e516c65c34e156b1af"
+
+[[library]]
+id = "MetriplecticBracket"
+name = "metriplectic-world-model"
+repo = "https://github.com/BenFrohman/metriplectic-world-model"
+license = "Apache-2.0"
+pin = "v4.30.0-rc1"
+directions = [42]
+covers = "Energy conservation and entropy production of an abstract metriplectic generator"
+tier = 0
+plan = "vendored"
+census = "https://github.com/BenFrohman/metriplectic-world-model"
+commit = "49e4d8e89451366b8a04b74154a2fbe977557aa5"
+
+[[library]]
+id = "TzapLean"
+name = "tzap"
+repo = "https://github.com/qqq-wisc/tzap"
+license = "Apache-2.0"
+pin = "v4.33.1"
+directions = [46]
+covers = "Total trace under qubit reset and computational-basis measurement with classical memory"
+tier = 0
+plan = "vendored"
+census = "https://github.com/qqq-wisc/tzap"
+commit = "1a0552cb78ed9fb991f96760eef64e37583a7be8"
+
+[[library]]
+id = "SzlVerifiedFrontier"
+name = "szl-verified-frontier"
+repo = "https://github.com/szl-holdings/szl-verified-frontier"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [33]
+covers = "Thickness perturbation bound for a single lossless propagation factor"
+tier = 0
+plan = "vendored"
+census = "https://github.com/szl-holdings/szl-verified-frontier"
+commit = "371acbfc3bcbc2153da935d9977386783fd297f6"
+
+[[library]]
+id = "PositiveGeometryEmergentSpaceTime"
+name = "UOPG-Emergent-Spacetime"
+repo = "https://github.com/savanc/UOPG-Emergent-Spacetime"
+license = "MIT"
+pin = "v4.34.1"
+directions = [37]
+covers = "Finite Legendre expansions of explicit Lovelace–Shapiro residue polynomials"
+tier = 0
+plan = "vendored"
+census = "https://github.com/savanc/UOPG-Emergent-Spacetime"
+commit = "4413eef2db7b080e3e2330944e66a99703c416df"
+
+[[library]]
+id = "TokenThermoSchottky"
+name = "token-thermodynamics"
+repo = "https://github.com/pragyaangaur/token-thermodynamics"
+license = "MIT"
+pin = "v4.36.0"
+directions = [15]
+covers = "Heat-capacity maximum of a degenerate two-level system"
+tier = 0
+plan = "vendored"
+census = "https://github.com/pragyaangaur/token-thermodynamics"
+commit = "433930f55f0e54fe89bc5c6f141c0fd6c3a5aea7"
+
+[[library]]
+id = "RegisterGravity"
+name = "RegisterGravity"
+repo = "https://github.com/AlphaLatitude/RegisterGravity"
+license = "Apache-2.0"
+pin = "v4.35.0-rc2"
+directions = [15]
+covers = "Finite classical Gibbs maximum entropy and entropy additivity for Bernoulli products"
+tier = 0
+plan = "vendored"
+census = "https://github.com/AlphaLatitude/RegisterGravity"
+commit = "40f29151aff4157965ca1fbe83acb2bf915303cd"
+
+[[library]]
+id = "RFFieldMoments"
+name = "rf-heisenberg-lean"
+repo = "https://github.com/yeahplus/rf-heisenberg-lean"
+license = "Apache-2.0"
+pin = "v4.24.0"
+directions = [43]
+covers = "Moments of an independent uniform square random field"
+tier = 0
+plan = "vendored"
+census = "https://github.com/yeahplus/rf-heisenberg-lean"
+commit = "22b235eb69a65223b6bb5b6a887bea3107152666"
+
+[[library]]
+id = "QuantumQueryComplexity"
+name = "quantum-query-complexity"
+repo = "https://github.com/troyjlee/quantum-query-complexity"
+license = "Apache-2.0"
+pin = "v4.35.0-rc2"
+directions = [46]
+covers = "Randomized amplitude amplification in a finite quantum query model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/troyjlee/quantum-query-complexity"
+commit = "5a2a60f2d2855a1a5bd178ff56b7c4589179b97b"
+
+[[library]]
+id = "MonoidProduct"
+name = "monoid-product"
+repo = "https://github.com/troyjlee/monoid-product"
+license = "Apache-2.0"
+pin = "v4.35.0-rc2"
+directions = [46]
+covers = "General adversary bound for capped-counter product queries"
+tier = 0
+plan = "vendored"
+census = "https://github.com/troyjlee/monoid-product"
+commit = "c93c9497a680a8d37fa620b144c827e8b6108537"
+
+[[library]]
+id = "TrineDiscriminationBound"
+name = "obscure-conjectures"
+repo = "https://github.com/study8677/obscure-conjectures"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Abstract trine measurement and discrimination inequalities for self-adjoint involutions"
+tier = 0
+plan = "vendored"
+census = "https://github.com/study8677/obscure-conjectures"
+commit = "82d5c527d0175dc42acdf87b186da31673071e95"
+
+[[library]]
+id = "ModemSchwarzschild"
+name = "The Exceptional Universe"
+repo = "https://github.com/modemuser/physics"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [35]
+covers = "Algebraic identity for the Schwarzschild lapse in isotropic and areal radius"
+tier = 0
+plan = "vendored"
+census = "https://github.com/modemuser/physics"
+commit = "1bd79e3cd0acb384e4d51b016f0d5d5d17dfec57"
+
+[[library]]
+id = "UniverseQubit"
+name = "universe"
+repo = "https://github.com/gianlucamazza/universe"
+license = "MIT"
+pin = "v4.34.1"
+directions = [10]
+covers = "Pauli-axis rotation identities in a formal Gaussian polynomial quotient"
+tier = 0
+plan = "vendored"
+census = "https://github.com/gianlucamazza/universe"
+commit = "97b4efbe3782f19ecffe2cfca61e1930bd3ea3d5"
+
+[[library]]
+id = "FinitumCausality"
+name = "proofs"
+repo = "https://github.com/Scientia-finita/proofs"
+license = "MIT"
+pin = "v4.36.0"
+directions = [32]
+covers = "Finite domain of dependence for radius-one lattice dynamics"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Scientia-finita/proofs"
+commit = "249badd2b28f0a87ee225832bd589f6e644ce4a7"
+
+[[library]]
+id = "CodeTablesPropagation"
+name = "codetables.de-"
+repo = "https://github.com/Mehardeep-Singh-GG/codetables.de-"
+license = "MIT"
+pin = "v4.16.0"
+directions = [46]
+covers = "Puncturing and Type II shortening for finite-field stabilizer codes"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Mehardeep-Singh-GG/codetables.de-"
+commit = "c0113915d92e2525356c44fdca0393d778295fcb"
+
+[[library]]
+id = "PlumbPhotonFlux"
+name = "plumb"
+repo = "https://github.com/plumblang/plumb"
+license = "BSD-3-Clause"
+pin = "unknown (no Lean toolchain for this example)"
+directions = [47]
+covers = "Bolometric redshift dimming and inferred distance with photon loss"
+tier = 0
+plan = "vendored"
+census = "https://github.com/plumblang/plumb"
+commit = "85cec04424108a5e1c891d398969447522a525a4"
+
+[[library]]
+id = "MubDimensionBound"
+name = "solved-conjectures"
+repo = "https://github.com/idirectships/solved-conjectures"
+license = "MIT"
+pin = "unknown (no toolchain for this standalone file)"
+directions = [46]
+covers = "Dimension bound for complex mutually unbiased bases"
+tier = 0
+plan = "vendored"
+census = "https://github.com/idirectships/solved-conjectures"
+commit = "f5dcb32648a390efe22004360e81c51a357929a0"
+
+[[library]]
+id = "CyclicFueterStress"
+name = "Cyclic-Fueter-Theory-Lean"
+repo = "https://github.com/Kurokawa-rijio/Cyclic-Fueter-Theory-Lean"
+license = "MIT"
+pin = "v4.15.0"
+directions = [35]
+covers = "Reduced spherical magnetic Yang–Mills stress identities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Kurokawa-rijio/Cyclic-Fueter-Theory-Lean"
+commit = "f6b68f4abca57e99e2cfc477486b9552be173dc3"
+
+[[library]]
+id = "QleisliQft"
+name = "Qleisli"
+repo = "https://github.com/MGYamada/Qleisli"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Finite Fourier isometry and conditional unitarity of a checked quantum Fourier graph"
+tier = 0
+plan = "vendored"
+census = "https://github.com/MGYamada/Qleisli"
+commit = "c194dfdaf36dbdab44288ec7dcc4bb57a3679150"
+
+[[library]]
+id = "PPTThreeQubit"
+name = "ppt-gme-three-qubit"
+repo = "https://github.com/cmbant/ppt-gme-three-qubit"
+license = "MIT"
+pin = "v4.34.0"
+directions = [46]
+covers = "Genuine multipartite entanglement in an explicit three-qubit matrix family"
+tier = 0
+plan = "vendored"
+census = "https://github.com/cmbant/ppt-gme-three-qubit"
+commit = "28f3b5458d2e8f3928709908a8159c26ea15e1f8"
+
+[[library]]
+id = "LeanBioPassiveRC"
+name = "leanbio"
+repo = "https://github.com/fractastical/leanbio"
+census = "https://github.com/fractastical/leanbio"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [33]
+covers = "Finite passive RC network mean voltage and invariant voltage bounds"
+tier = 0
+plan = "vendored"
+commit = "5735f7de0d5c2889f7ab41642cd344c30dd99993"
+note = "Selected from v0.1.0. Human scientific review pending."
+
+[[library]]
+id = "SelfCorrectingQuantumMemory"
+name = "Self-Correcting-Quantum-Memory"
+repo = "https://github.com/wang-xiangwen/Self-Correcting-Quantum-Memory"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Even-subgraph Gibbs marginal of the finite q=2 random-cluster and uniform-cycle law"
+tier = 0
+plan = "vendored"
+census = "https://github.com/wang-xiangwen/Self-Correcting-Quantum-Memory"
+commit = "c936dbe9e4480339d3e79e51a4b5600ce718849a"
+
+[[library]]
+id = "SingleRowIsingPermanent"
+name = "single-row-ising-permanent"
+repo = "https://github.com/richardcharlesclarke/single-row-ising-permanent"
+license = "CC0-1.0"
+pin = "v4.36.0"
+directions = [15]
+covers = "Five-column cancellation in a complex-weight Ising spin transfer"
+tier = 0
+plan = "vendored"
+census = "https://github.com/richardcharlesclarke/single-row-ising-permanent"
+commit = "c4e761f4b49502c961951c028369bf045aadceae"
+
+[[library]]
+id = "BinaryResetEntropy"
+name = "save-work-by-waiting"
+repo = "https://github.com/Apsiape/save-work-by-waiting"
+license = "MIT"
+pin = "v4.30.0"
+directions = [15]
+covers = "Saturation of a capped binary entropy maximum"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Apsiape/save-work-by-waiting"
+commit = "7399191020f4974e2b06fca3206bd15c97e31812"
+
+[[library]]
+id = "FiniteShellReset"
+name = "work-price-of-letting-go"
+repo = "https://github.com/Apsiape/work-price-of-letting-go"
+license = "MIT"
+pin = "v4.30.0"
+directions = [42]
+covers = "Energy preservation and injectivity of a finite-shell reset assignment"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Apsiape/work-price-of-letting-go"
+commit = "2e28da68a85cbeb699cd058b4623c04fea492799"
+
+[[library]]
+id = "PhysProof"
+name = "PhysProof"
+repo = "https://github.com/mischa-thisness/PhysProof"
+license = "CC0-1.0"
+pin = "v4.36.0-rc2"
+directions = [42]
+covers = "Finite classical Reeb–Wolf identity and exact-erasure obstruction"
+tier = 0
+plan = "vendored"
+census = "https://github.com/mischa-thisness/PhysProof"
+commit = "a79b445f052357aafcf5fd98001ae24ca32c2236"
+
+[[library]]
+id = "GoldstoneMatching"
+name = "single-light-cone"
+repo = "https://github.com/chenjunzhou/single-light-cone"
+license = "MIT"
+pin = "v4.36.0-rc2"
+directions = [37]
+covers = "Pointwise zero-external-momentum kernel cancellation for a two-species Cartesian scalar model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/chenjunzhou/single-light-cone"
+commit = "8d9f8c6f8ff9750d575c5d6709e5aa5535f6bf26"
+
+[[library]]
+id = "FiniteHamiltonianTimeScaling"
+name = "THE-PHYSICAL-CLOCK-UNDER-SPATIAL-BLOCKING-IN-SU-N-LATTICE-YANG-MILLS"
+repo = "https://github.com/teknoquants/THE-PHYSICAL-CLOCK-UNDER-SPATIAL-BLOCKING-IN-SU-N-LATTICE-YANG-MILLS"
+license = "MIT"
+pin = "v4.36.0"
+directions = [10]
+covers = "Positive time-unit rescaling of finite quantum Hamiltonians and their first spectral gap"
+tier = 0
+plan = "vendored"
+census = "https://github.com/teknoquants/THE-PHYSICAL-CLOCK-UNDER-SPATIAL-BLOCKING-IN-SU-N-LATTICE-YANG-MILLS"
+commit = "27859b01a6f3f945883d8226ca6ad1e7e0014f80"
+
+[[library]]
+id = "ComplexnessNetworks"
+name = "complexness-networks"
+repo = "https://github.com/Apsiape/complexness-networks"
+license = "MIT"
+pin = "v4.30.0"
+directions = [46]
+covers = "Real product-vector obstruction in a two-rebit Bell plane"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Apsiape/complexness-networks"
+commit = "c6926bbe2d7b49ecbcd42c69a03b79bfa071a4a7"
+
+[[library]]
+id = "YeeAxialBenchmark"
+name = "vlasov-maxwell-pic-benchmark"
+repo = "https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark"
+license = "MIT"
+pin = "v4.34.1"
+directions = [33]
+covers = "Invariant axial sector of the source-free Yee update on the integer cubic lattice"
+tier = 0
+plan = "vendored"
+census = "https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark"
+commit = "df84b392f55dca98356b462950b86ed63e90e27b"
+
+[[library]]
+id = "UniversalDistillation"
+name = "universal-entanglement-distillation"
+repo = "https://github.com/Ailun-Zhang/universal-entanglement-distillation"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Mean binary Pauli syndrome disagreement under uniform sampling"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Ailun-Zhang/universal-entanglement-distillation"
+commit = "f57098eb1ce92ed0e56a142149439cf7cb122721"
+
+[[library]]
+id = "QEDTransferAnnulus"
+name = "vacuum-relative-stability"
+repo = "https://github.com/aravindkarthigeyan/vacuum-relative-stability"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [37]
+covers = "Centered trace positivity and transfer annulus for finite Dirac–Clifford histories"
+tier = 0
+plan = "vendored"
+census = "https://github.com/aravindkarthigeyan/vacuum-relative-stability"
+commit = "5cc384467baa0157fcd2a494135cbdad32768e8f"
+
+[[library]]
+id = "IsingDfinite"
+name = "ising-overlap-poles"
+repo = "https://github.com/Amoiner/ising-overlap-poles"
+license = "MIT"
+pin = "v4.36.0"
+directions = [15]
+covers = "First simple poles in rational Ising overlap coefficients under sector-sum hypotheses"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Amoiner/ising-overlap-poles"
+commit = "f4227df4964b332df2c206e92f63160f93756357"
+
+[[library]]
+id = "TwoBodyDerivatives"
+name = "two-body-lambert-liouvillian-lean4"
+repo = "https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4"
+license = "MIT"
+pin = "v4.33.0"
+directions = [32]
+covers = "Jerk of a collision-free inverse-square trajectory"
+tier = 0
+plan = "vendored"
+census = "https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4"
+commit = "221dd8aec2e5ab08d512ea7222daeb37944d0b01"
+
+[[library]]
+id = "YangMillsPlaquetteCovariance"
+name = "yang-mills-lean4-phase1"
+repo = "https://github.com/zxpeng2007/yang-mills-lean4-phase1"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Gauge covariance of SU(N) plaquette holonomy on the integer four-lattice"
+tier = 0
+plan = "vendored"
+census = "https://github.com/zxpeng2007/yang-mills-lean4-phase1"
+commit = "5378e562b2586bee5760d6abece4cd9a00c5ad0e"
+
+[[library]]
+id = "IndivisibleStochasticMechanics"
+name = "IndivisibleStochasticMechanics"
+repo = "https://github.com/andresdambrosio/IndivisibleStochasticMechanics"
+license = "Apache-2.0"
+pin = "v4.37.0-rc1"
+directions = [10]
+covers = "Failure of stochastic divisibility at π/4 for a Pauli-X qubit"
+tier = 0
+plan = "vendored"
+census = "https://github.com/andresdambrosio/IndivisibleStochasticMechanics"
+commit = "aaac204dfa52512ec2e56930b056ec7ca69195e8"
+
+[[library]]
+id = "MatrixSplitDSP"
+name = "matrix-split-dsp-canonical-heun"
+repo = "https://github.com/syz51/matrix-split-dsp-canonical-heun"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Amplitude bounds for multichannel Schrödinger Jost solutions on a half-line"
+tier = 0
+plan = "vendored"
+census = "https://github.com/syz51/matrix-split-dsp-canonical-heun"
+commit = "deb0de881fda52356e964c90324b71c03f002a0c"
+
+[[library]]
+id = "AppliedHodgeVol1"
+name = "applied-hodge-vol-i-solenoidal-mhd-helicity-lean_formalization"
+repo = "https://github.com/aghora-abraham-global-llc/applied-hodge-vol-i-solenoidal-mhd-helicity-lean_formalization"
+license = "CC-BY-4.0"
+pin = "v4.36.0"
+directions = [45]
+covers = "Discrete helicity pairs a gauge gradient with a divergence-free field to zero on the periodic 3×3×3 lattice"
+tier = 0
+plan = "vendored"
+census = "https://github.com/aghora-abraham-global-llc/applied-hodge-vol-i-solenoidal-mhd-helicity-lean_formalization"
+commit = "a3cfbe962b36059c0c0627c97e4db516fca3485ac7ff096f23a9b9c5a13a7577"
+
+[[library]]
+id = "QdVol7HodgeStar"
+name = "qd-special-vol7-lean-verification-final"
+repo = "https://github.com/aghora-abraham-global-llc/qd-special-vol7-lean-verification-final"
+license = "CC-BY-4.0"
+pin = "v4.36.0"
+directions = [37]
+covers = "The squared norm of an integer Euclidean two-form bounds the absolute pairing with its Hodge dual"
+tier = 0
+plan = "vendored"
+census = "https://github.com/aghora-abraham-global-llc/qd-special-vol7-lean-verification-final"
+commit = "743d341d430927769e04157d8ad04b9690cf598b6117eb0c535e2d78d8941567"
+
+[[library]]
+id = "TriBodyVol2Midpoint"
+name = "tribody-vol2-lean-verification-final"
+repo = "https://github.com/aghora-abraham-global-llc/tribody-vol2-lean-verification-final"
+license = "CC-BY-4.0"
+pin = "v4.36.0"
+directions = [20]
+covers = "An implicit midpoint step reverses when its endpoints and step sign are exchanged"
+tier = 0
+plan = "vendored"
+census = "https://github.com/aghora-abraham-global-llc/tribody-vol2-lean-verification-final"
+commit = "ad80ca2b36f2732f04b0a6b971502383516dd8e057a36aeb83b25b29cf42803c"
+
+[[library]]
+id = "TriBodyVol3LenseThirring"
+name = "tribody-vol3-lean-verification-final"
+repo = "https://github.com/aghora-abraham-global-llc/tribody-vol3-lean-verification-final"
+license = "CC-BY-4.0"
+pin = "v4.36.0"
+directions = [35]
+covers = "Coordinate identities for the supplied Lense–Thirring acceleration"
+tier = 0
+plan = "vendored"
+census = "https://github.com/aghora-abraham-global-llc/tribody-vol3-lean-verification-final"
+commit = "e93eca767a0e195e81ae282aee6de8d745e9d04edafbd8c3ae7d5783213582c6"
+
+[[library]]
+id = "PauliDoilyBridge"
+name = "pauli-doily-bridge"
+repo = "https://github.com/0thernes/pauli-doily-bridge"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Fixed-assignment contextuality bounds for the two-qubit Pauli square and doily"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/pauli-doily-bridge"
+commit = "47bd84811a8a3a1e840b512aad6d0f34090c1928"
+
+[[library]]
+id = "CertifiedGaps"
+name = "CertifiedGaps"
+repo = "https://github.com/LionSR/CertifiedGaps"
+license = "MIT"
+pin = "v4.36.0-rc1"
+directions = [43]
+covers = "Conditional uniform spectral-gap bounds for periodic spin-one Heisenberg chains"
+tier = 0
+plan = "vendored"
+census = "https://github.com/LionSR/CertifiedGaps"
+commit = "b5791b74b8c585e717561b543e271a38c656eedb"
+
+[[library]]
+id = "PhysicsPRAudit"
+name = "physics-pr-lean-audit"
+repo = "https://github.com/ibarapascal/physics-pr-lean-audit"
+license = "MIT"
+pin = "v4.34.1"
+directions = [22]
+covers = "SI unit conversion for the Ai2020 electrolyte diffusivity fit"
+tier = 0
+plan = "vendored"
+census = "https://github.com/ibarapascal/physics-pr-lean-audit"
+commit = "6ad169cc8b3d4e395cbb0d140307ed7e431e192c"
+
+[[library]]
+id = "YangMillsWilsonDoeblin"
+name = "yang-mills-lean4"
+repo = "https://github.com/umpolungfish/yang-mills-lean4"
+license = "Apache-2.0"
+pin = "v4.28.0"
+directions = [37]
+covers = "Conditional finite-volume L² contraction of the SU(N) Wilson transfer kernel"
+tier = 0
+plan = "vendored"
+census = "https://github.com/umpolungfish/yang-mills-lean4"
+commit = "6275cf107726736268d2aae09993cdc2188b320f"
+
+[[library]]
+id = "QuadBBH"
+name = "quadirectional-topological-conduit"
+repo = "https://github.com/0thernes/quadirectional-topological-conduit"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [43]
+covers = "Exact four-band BBH Hamiltonian identities, squared-dispersion bound and corner recurrences"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/quadirectional-topological-conduit"
+commit = "426bbc8163b52af4887ea00dcc0c686fa2461a45"
+
+[[library]]
+id = "YangMillsLatticeCoulomb"
+name = "math (selected Wilson lattice gauge theory)"
+repo = "https://github.com/agupta/math"
+license = "Apache-2.0"
+pin = "unknown (no toolchain for the selected Lean subtree)"
+directions = [37]
+covers = "Stability of coercive unit-quaternion frames on finite oriented graphs"
+tier = 0
+plan = "vendored"
+census = "https://github.com/agupta/math"
+commit = "e4990d8d62c644e5e11f04219feffe9de1b7c134"
+
+[[library]]
+id = "IncommensurateCut"
+name = "incommensurate-cut"
+repo = "https://github.com/tryggth/incommensurate-cut"
+license = "MIT"
+pin = "v4.33.1"
+directions = [10]
+covers = "Finite quantum continuity and Pauli flux bounds for a Cayley step"
+tier = 0
+plan = "vendored"
+census = "https://github.com/tryggth/incommensurate-cut"
+commit = "eb2802b77a9f27b2275b3022be0b30ef1d95f397"
+
+[[library]]
+id = "QIRMat2"
+name = "Qir-Reversing"
+repo = "https://github.com/Iqumnov/Qir-Reversing"
+license = "Apache-2.0"
+pin = "v4.12.0"
+directions = [46]
+covers = "Commuting-gate cancellation and exact rotation phases in a two-dimensional matrix model"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Iqumnov/Qir-Reversing"
+commit = "46e4d164c2ec3f9e087de54c580bd7a069668849"
+
+[[library]]
+id = "FivePointHeatStencil"
+name = "xiaomi-17t-pro-lab"
+repo = "https://github.com/0thernes/xiaomi-17t-pro-lab"
+license = "MIT"
+pin = "v4.35.0"
+directions = [44]
+covers = "Local discrete bounds for the anisotropic five-point heat-diffusion step"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/xiaomi-17t-pro-lab"
+commit = "1d8a87126258fa7691715ed753ee7a4f0609cc28"
+
+[[library]]
+id = "CertBoundsSingleton"
+name = "certbounds"
+repo = "https://github.com/Brsanch/certbounds"
+license = "MIT"
+pin = "v4.29.0"
+directions = [46]
+covers = "Quantum Singleton bound for additive stabilizer codes of prime-power local dimension"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Brsanch/certbounds"
+commit = "7543a90a2cc796779363c6bdaf73ea38fd247a19"
+
+[[library]]
+id = "HodgeVol3"
+name = "HODGE-SPECIAL-VOL-III-YANG-MILLS-HODGE-STAR-DIVFREE-Lean_Formalization"
+repo = "https://github.com/Aghora-Abraham-Global-LLC/HODGE-SPECIAL-VOL-III-YANG-MILLS-HODGE-STAR-DIVFREE-Lean_Formalization"
+license = "CC-BY-4.0"
+pin = "v4.36.0"
+directions = [37]
+covers = "Eighteen integer numerator identities for regular-gauge BPST curvature"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Aghora-Abraham-Global-LLC/HODGE-SPECIAL-VOL-III-YANG-MILLS-HODGE-STAR-DIVFREE-Lean_Formalization"
+commit = "0d7d60d2215c9d5e7f5666cf41c9c2d4a685fbf32e1d20e7998034519f0afcdf"
+
+[[library]]
+id = "RotorBondCovariance"
+name = "rotor-bond-covariance"
+repo = "https://github.com/eprnn/rotor-bond-covariance"
+license = "Apache-2.0"
+pin = "v4.24.0"
+directions = [15]
+covers = "Finite rational coefficient identities for the two-edge-cut O(n) rotor covariance argument"
+tier = 0
+plan = "vendored"
+census = "https://github.com/eprnn/rotor-bond-covariance"
+commit = "1c2ef6e872c31f3769dc8e6da7e056b8db073afb"
+
+[[library]]
+id = "GarryNS3D"
+name = "garry-ultimate-oss"
+repo = "https://github.com/garrylabs/garry-ultimate-oss"
+license = "MIT"
+pin = "v4.36.0-rc2"
+directions = [44]
+covers = "Smooth periodic incompressible Navier-Stokes kinetic-energy dissipation"
+tier = 0
+plan = "vendored"
+census = "https://github.com/garrylabs/garry-ultimate-oss"
+commit = "55a5c1eee87b348f44a0980009f199b2b4e071ea"
+
+[[library]]
+id = "KineticBalanceDirac"
+name = "kinetic-balance-pollution"
+repo = "https://github.com/Dcrr1717/kinetic-balance-pollution"
+license = "MIT"
+pin = "v4.33.0"
+directions = [7]
+covers = "Kinetic balance and Galerkin gap values of a finite free Dirac matrix"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Dcrr1717/kinetic-balance-pollution"
+commit = "018a10b093f01f330dcaac408fc08d773e21061f"
+note = "v1.0.0. Five Lean files retained byte for byte. DiracMatrix is the selected module. FiberLemmas, SpectralProjector, GlobalDefect and Fiber are its dependency closure. No porting edits."
+
+[[library]]
+id = "WindingRidgeLaw"
+name = "winding-metastability"
+repo = "https://github.com/cvaldepenas/winding-metastability"
+license = "MIT"
+pin = "v4.32.0-rc1"
+directions = [43]
+covers = "Cosine-chain energy envelope at fixed winding and maximal bond angle"
+tier = 0
+plan = "vendored"
+census = "https://github.com/cvaldepenas/winding-metastability"
+commit = "e7fc9f08bdc38e39356c507b7872dd2b352dac31"
+note = "math-v2.0.2. MIT applies to the Lean source under LICENSE-CODE and the pinned README’s allocation of terms. LICENSE covers the documents. CITATION.cff preserves source attribution. The proof port replaces the old Mathlib sine-bound call with the current one and weakens the resulting cubic bound using positivity. Definitions and statements are unchanged. Local proof port by GPT-6.2 Sol medium."
+
+[[library]]
+id = "GeometryAdhesiveContact"
+name = "geometry-resolved-adhesive-contact"
+repo = "https://github.com/renatosocodato/geometry-resolved-adhesive-contact"
+license = "MIT"
+pin = "v4.32.0"
+directions = [44]
+covers = "Closed-form adhesive contact force for a prescribed circular gap"
+tier = 0
+plan = "vendored"
+census = "https://github.com/renatosocodato/geometry-resolved-adhesive-contact"
+commit = "295ecdd44d85e5facd04bfe4585ef381a85ff0cc"
+note = "Fixed public development commit. The pinned README assigns MIT to Lean, Python and R code. Source author Renato Socodato is identified in the pinned README and CITATION.cff. The Contact module is retained at upstream file granularity for its local analysis and antiderivative lemmas. The port supplies a typed positivity proof for 2 in a calculus helper. Definitions and statements are unchanged. The original port’s exact model label is unconfirmed."
+
+[[library]]
+id = "QuantumLatinSpectrum"
+name = "quantum-latin-spectrum-frontier"
+repo = "https://github.com/0thernes/quantum-latin-spectrum-frontier"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Schur construction and structural results for quantum Latin squares"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/quantum-latin-spectrum-frontier"
+commit = "08128d316d8dc82ed840c65ceb394e7d65dc39e5"
+
+[[library]]
+id = "QuantumLatinDesign"
+name = "quantum-latin-design-frontier"
+repo = "https://github.com/0thernes/quantum-latin-design-frontier"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Punctured-array bridge and an exact order-seven family of quantum Latin squares"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/quantum-latin-design-frontier"
+commit = "3a03efcf921bac63f92228a27906c8b7bbaf8f1e"
+
+[[library]]
+id = "YbeCircuitAtlas"
+name = "ybe-perfect-tensor-atlas"
+repo = "https://github.com/0thernes/ybe-perfect-tensor-atlas"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Boolean circuit realization of a four-state Yang–Baxter map"
+tier = 0
+plan = "vendored"
+census = "https://github.com/0thernes/ybe-perfect-tensor-atlas"
+commit = "2ff4c2e2d2236ebb0325e70f7b5040ff16fd29fc"
+
+[[library]]
+id = "RelativisticBounds"
+name = "relativistic-bounds-lean4"
+repo = "https://github.com/iancenco/relativistic-bounds-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [47]
+covers = "Compactness and slow-rotation inertia bounds for piecewise regular isotropic stars"
+tier = 0
+plan = "vendored"
+census = "https://github.com/iancenco/relativistic-bounds-lean4"
+commit = "0d2be787688b7edc46307d5c854954a5ef4aa461"
+note = "Author-published tag v0.1.0-t4a18. No GitHub Release for this version. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "IsingFourthCumulant"
+name = "ising-fourth-cumulant"
+repo = "https://github.com/tzu-chen/ising-fourth-cumulant"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [15]
+covers = "Finite zero-field Ising parity expansion and first Griffiths inequality"
+tier = 0
+plan = "vendored"
+census = "https://github.com/tzu-chen/ising-fourth-cumulant"
+commit = "72fbe71bb82d18f455ee4ce9fcbbd3ae7f3aa9f0"
+note = "Author-published tag v0.1.0. No GitHub Release for this version. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "SemiHamiltonian"
+name = "semi-hamiltonian"
+repo = "https://github.com/siqiliu-tsinghua/semi-hamiltonian"
+license = "MIT"
+pin = "v4.35.0"
+directions = [44]
+covers = "Algebraic Tsarev compatibility for diagonal hydrodynamic-type systems"
+tier = 0
+plan = "vendored"
+census = "https://github.com/siqiliu-tsinghua/semi-hamiltonian"
+commit = "6104ca56a55500bf7ee7bdf4eafa71ad2fdf2c2c"
+note = "Author-published tag v0.1.0. No GitHub Release for this version. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "FisherLorentz"
+name = "fisher-lorentz-formalization"
+repo = "https://github.com/bharathsrivats/fisher-lorentz-formalization"
+license = "Apache-2.0"
+pin = "v4.33.0"
+directions = [46]
+covers = "Binary Fisher information and radial Bures and Beltrami–Klein distance contrast"
+tier = 0
+plan = "vendored"
+census = "https://github.com/bharathsrivats/fisher-lorentz-formalization"
+commit = "4acd3dd6c6a5d8c3bdb406e536eeda0f47a9f353"
+note = "Author-published tag v2.1.0. No GitHub Release for this version. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "BalabanDimockFiniteLattice"
+name = "balaban-dimock-finite-lattice-v2"
+repo = "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Plaquette gauge invariance and axial tree gauge on a finite additive rectangle"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/balaban-dimock-finite-lattice-v2"
+commit = "26bf8a67a866cb4f05ae1934de6ba4f58cdbdcec"
+note = "Author-published tag v1.0.0. No GitHub Release for this version. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "SU2ThreeCube"
+name = "su2-three-cube-spectral-curvature-lean4"
+repo = "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Unit-quaternion three-cube spectral-curvature inequalities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4"
+commit = "844335db6580169d58d30cf666e0ce13ba6ae7c6"
+note = "Author-published tag v1.0.0. No GitHub Release for this version. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "SUNThreeCube"
+name = "sun-qcd-three-cube-constants-lean4"
+repo = "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Unitary-matrix three-cube spectral-curvature inequalities"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4"
+commit = "3dffe75ca6ce83e910742ba7acd473d0de1eabb9"
+note = "Author-published tag v1.0.0. No GitHub Release for this version. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "LgtGaugeIncidence"
+name = "lgt-recoverability-wilson-2d-v2"
+repo = "https://github.com/lluiseriksson/lgt-recoverability-wilson-2d-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Finite Z2 gauge incidence and flux-loop certificates on two explicit tori"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/lgt-recoverability-wilson-2d-v2"
+commit = "76ef37360bb436b67e0b930548168c6221a6da20"
+
+[[library]]
+id = "NestedFlow"
+name = "nested-flow-equations-deposit"
+repo = "https://github.com/davidtswanson903/nested-flow-equations-deposit"
+license = "MIT"
+pin = "v4.34.0"
+directions = [1, 35]
+covers = "Madelung residual identity for a nonvanishing polar wavefunction; Optical null cone of a static conformally flat interval"
+tier = 0
+plan = "vendored"
+census = "https://github.com/davidtswanson903/nested-flow-equations-deposit"
+commit = "83759bef3285c09c97d983b4a5accefa6b6639be"
+note = "Author-published tag v0.1.0. This selection is pinned by the author tag. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "GravBootstrap"
+name = "grav-smatrix-bootstrap-lean"
+repo = "https://github.com/tin0d0/grav-smatrix-bootstrap-lean"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Coefficient inequalities for a finite positive gravitational spectral sum"
+tier = 0
+plan = "vendored"
+census = "https://github.com/tin0d0/grav-smatrix-bootstrap-lean"
+commit = "9eaedea0837ca15074ec2ba0986653f3a56f3671"
+note = "Author-published tag v2.0. This selection is pinned by the author tag. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "CGLMPBounds"
+name = "oqp-batch-2026"
+repo = "https://github.com/physical-superintelligence/oqp-batch-2026"
+license = "Apache-2.0"
+pin = "v4.35.0-rc4"
+directions = [46]
+covers = "CGLMP local bound for finite Bell tables"
+tier = 0
+plan = "vendored"
+census = "https://github.com/physical-superintelligence/oqp-batch-2026"
+commit = "7049357c42a8fe85262da08fdc10d57b4d9e67a0"
+note = "Author-published tag v1.0. This selection is pinned by the author tag. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "DobrushinIsingState"
+name = "dobrushin-ising-quasilocal-state-v2"
+repo = "https://github.com/lluiseriksson/dobrushin-ising-quasilocal-state-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Finite spin Gibbs conditioning and a square Ising witness"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/dobrushin-ising-quasilocal-state-v2"
+commit = "a48b00e7ef8299d687ce68ea98040bc3ab513f58"
+note = "Author-published tag v1.0.0. No GitHub Release was found for this tag. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "IsingSliceOSGap"
+name = "ising-slice-os-gap-lean-v2"
+repo = "https://github.com/lluiseriksson/ising-slice-os-gap-lean-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Finite Ising transfer representation and reflection forms"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/ising-slice-os-gap-lean-v2"
+commit = "9b7ad8e460f444afbc8a335ce5fa021f40812fa5"
+note = "Author-published tag v1.0.1. No GitHub Release was found for this tag. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "IsingStripOSGap"
+name = "ising-strip-os-gap-v2"
+repo = "https://github.com/lluiseriksson/ising-strip-os-gap-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Finite Ising transfer representation and reflection forms"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/ising-strip-os-gap-v2"
+commit = "0db0fb9aac5a031ba635c4c5ef291afbf1c74c49"
+note = "Author-published tag v1.0.0. No GitHub Release was found for this tag. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "LatticeGaugeBlockCoercivity"
+name = "lattice-gauge-block-coercivity-v2"
+repo = "https://github.com/lluiseriksson/lattice-gauge-block-coercivity-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Periodic lattice curl-divergence identity and block-gradient intertwining"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/lattice-gauge-block-coercivity-v2"
+commit = "c54e56433a2395c8d492991b8c303dc3f82f7acf"
+note = "Author-published tag v1.0.1. No GitHub Release was found for this tag. See PORTING.md for exact selected files and licence scope."
+
+[[library]]
+id = "Z2OpenGaugeIncidence"
+name = "z2-lgt-petz-wilson-benchmarks-v2"
+repo = "https://github.com/lluiseriksson/z2-lgt-petz-wilson-benchmarks-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Closed-loop and boundary certificates for two open Z2 lattice patches"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/z2-lgt-petz-wilson-benchmarks-v2"
+commit = "f868891ba3b9b09abac8f2627b6c9cade63cef88"
+
+[[library]]
+id = "PairMotion"
+name = "interaction-controlled-pair-dynamics"
+repo = "https://github.com/zhineos/interaction-controlled-pair-dynamics"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [43]
+covers = "Conditional evolution error in pair dynamics"
+tier = 0
+plan = "vendored"
+census = "https://github.com/zhineos/interaction-controlled-pair-dynamics"
+note = "Paper-cited author tag v1.0.0, archived at https://zenodo.org/records/24863709. No GitHub Release. See PORTING.md."
+commit = "1bf5e3dc775af08cf6ba701c262d127800dba56d"
+
+[[library]]
+id = "DaviesTwoLevelBalance"
+name = "rate-inheritance-davies-tfim-v2"
+repo = "https://github.com/lluiseriksson/rate-inheritance-davies-tfim-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [10]
+covers = "Stationarity and weighted symmetry of a two-level Davies dissipator"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/rate-inheritance-davies-tfim-v2"
+commit = "1a0e79e08753d01b2d7fec4f9b394ae550c7b53f"
+
+[[library]]
+id = "CDFTPlanarNull"
+name = "cDFT_kWDA_release"
+repo = "https://github.com/prttt26/cDFT_kWDA_release"
+license = "Apache-2.0"
+pin = "v4.33.1"
+directions = [15]
+covers = "Planar-null cubic-kernel symbol and compact derivative projection certificates"
+tier = 0
+plan = "vendored"
+census = "https://github.com/prttt26/cDFT_kWDA_release"
+commit = "a155ba812edd67f61c32bf2074c71d707deccb10"
+
+[[library]]
+id = "N2GaugeClassification"
+name = "N2LagrangianGaugeTheoriesClassification"
+repo = "https://github.com/leonardo-rastelli/N2LagrangianGaugeTheoriesClassification"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [38]
+covers = "One-loop index-balance classification for rank-one N=2 gauge matter"
+tier = 0
+plan = "vendored"
+census = "https://github.com/leonardo-rastelli/N2LagrangianGaugeTheoriesClassification"
+commit = "3d638de1772cea16c6c4a9e111aa32e2c72282bf"
+
+[[library]]
+id = "CovariantQECGeometry"
+name = "covariant-qec-geometry"
+repo = "https://github.com/lluiseriksson/covariant-qec-geometry"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Four-qubit constant-weight erasure code in integer coordinates"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/covariant-qec-geometry"
+commit = "243d181dbdc61bae57b35019e44628273eaa3241"
+note = "Author-published tag v1.0.2. GitHub Release status was not independently verified. See PORTING.md for the selected source files."
+
+[[library]]
+id = "BlockDiffusionCore"
+name = "noncommuting-block-quantum-diffusion-v2"
+repo = "https://github.com/lluiseriksson/noncommuting-block-quantum-diffusion-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Block-pinched double commutator and jump generator over Gaussian integers"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/noncommuting-block-quantum-diffusion-v2"
+commit = "34d108f7bf5d2ccc7488daf1058fe457a59069e3"
+note = "Author-published tag v1.0.8. GitHub Release by tag returned HTTP 404. See PORTING.md for the selected source files."
+
+[[library]]
+id = "QuantumWassersteinQEC"
+name = "quantum-wasserstein-qec-geometry"
+repo = "https://github.com/lluiseriksson/quantum-wasserstein-qec-geometry"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Low-weight Pauli syndrome certificates for explicit four- and five-qubit stabilizers"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/quantum-wasserstein-qec-geometry"
+commit = "0a54c20364c1866cbe53352c9222a131b85ce380"
+note = "Author-published tag v1.0.2. GitHub Release by tag returned HTTP 404. See PORTING.md for the selected source files."
+
+[[library]]
+id = "PassiveQuantumFilter"
+name = "passive-quantum-decoherence-architecture-v2"
+repo = "https://github.com/lluiseriksson/passive-quantum-decoherence-architecture-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [40]
+covers = "Calibration obstruction for an explicit symmetric quadratic optical response"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/passive-quantum-decoherence-architecture-v2"
+commit = "d10bc72586882dbcd2d6adc84efa851f197c310b"
+note = "Author-published tag v1.0.0. GitHub Release by tag returned HTTP 404. See PORTING.md for the selected source files."
+
+[[library]]
+id = "YangMillsSpectral"
+name = "yang-mills-math-tools"
+repo = "https://github.com/saigyujikingyo-png/yang-mills-math-tools"
+license = "MIT"
+pin = "v4.32.0"
+directions = [15]
+covers = "Finite rational Gibbs trace interpolation and vacuum-purity bound"
+tier = 0
+plan = "vendored"
+census = "https://github.com/saigyujikingyo-png/yang-mills-math-tools"
+commit = "ef28dbe6e54c48acb3a530d656b5e7e2d7183989"
+
+[[library]]
+id = "CrossedProductKrylovHorizons"
+name = "crossed-product-krylov-horizons"
+repo = "https://github.com/jounih/crossed-product-krylov-horizons"
+license = "MIT"
+pin = "v4.36.0"
+directions = [10]
+covers = "Transposition invariance of finite weighted quantum commutator moments"
+tier = 0
+plan = "vendored"
+census = "https://github.com/jounih/crossed-product-krylov-horizons"
+commit = "9ae4ce2b9e35a801c8f3b95defd28ca85073cd80"
+note = "Author-published tag v1.1.0. GitHub Release by tag returned HTTP 404. See PORTING.md for the selected source files."
+
+[[library]]
+id = "StabRankH3"
+name = "stabrank"
+repo = "https://github.com/unitaryfoundation/stabrank"
+license = "Apache-2.0"
+pin = "v4.29.1"
+directions = [46]
+covers = "Four-term amplitude decomposition of the H₃ qutrit tensor cube"
+tier = 0
+plan = "vendored"
+census = "https://github.com/unitaryfoundation/stabrank"
+commit = "a28d311c203288e0f30ed994900d872fc80ef700"
+note = "Author-published tag v0.1.1. GitHub Release by tag returned HTTP 404. See PORTING.md for the selected source files."
+
+[[library]]
+id = "IrreducibleHealingDaviesPhaseRicci"
+name = "irreducible-healing-davies-phase-ricci"
+repo = "https://github.com/lluiseriksson/irreducible-healing-davies-phase-ricci"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Scalar gauge compensation for a scaled two-by-two GKSL dissipator"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/irreducible-healing-davies-phase-ricci"
+commit = "e557a08ac948c650d0d5ffa80a1f0fd75feb7e58"
+note = "Author-published tag v1.0.2. GitHub Release by tag returned HTTP 404. See PORTING.md for the selected source files."
+
+[[library]]
+id = "GaugeTwistedQMC"
+name = "gauge-twisted-quantum-max-cut"
+repo = "https://github.com/lluiseriksson/gauge-twisted-quantum-max-cut"
+license = "MIT"
+pin = "v4.36.0"
+directions = [43]
+covers = "Encoded six-dimensional flux-block identities on C₄ and K₄"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/gauge-twisted-quantum-max-cut"
+commit = "154f5f773ebb5ba0dd3dfdc2df39bfd9dce0ba21"
+note = "Author-published tag v1.0.1. GitHub Release by tag returned HTTP 404. See PORTING.md for the selected source files."
+
+[[library]]
+id = "LoomSciPhys"
+name = "loomsciformal"
+repo = "https://github.com/jiyanjiang/loomsciformal"
+license = "MIT"
+pin = "v4.12.0"
+directions = [43, 48]
+covers = "Three-spin Heisenberg triangle eigenvectors and dimerized open SSH zero modes"
+tier = 0
+plan = "vendored"
+census = "https://github.com/jiyanjiang/loomsciformal"
+commit = "519d5114d908dc0ef8132442c3ede4a4f055b9b0"
+
+[[library]]
+id = "WeylGauge"
+name = "weyl"
+repo = "https://github.com/weyl-lang/weyl"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Finite-group lattice gauge transformation and trivial-holonomy projector commutation"
+tier = 0
+plan = "vendored"
+census = "https://github.com/weyl-lang/weyl"
+commit = "c6e0d7632c664ba91b89ec7a86df673dc195435a"
+
+[[library]]
+id = "ConstLinkSU2"
+name = "deg4-even-sos-tetrahedral-rank-dichotomy-lean4"
+repo = "https://github.com/lluiseriksson/deg4-even-sos-tetrahedral-rank-dichotomy-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Shifted staple and plaquette–hexagon identities for constant SU(2) links"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/deg4-even-sos-tetrahedral-rank-dichotomy-lean4"
+commit = "2881e55e09ed51ca8f108938aa0010c37f71493a"
+note = "Author-published tag v1.0.5. See PORTING.md for the selected source files."
+
+[[library]]
+id = "ChiralWeylWitness"
+name = "chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi"
+repo = "https://github.com/lluiseriksson/chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi"
+license = "MIT"
+pin = "v4.36.0"
+directions = [10]
+covers = "Exact qutrit Weyl–Heisenberg commutator witness over Eisenstein integers"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi"
+commit = "3a24e6b4f137b151ed8fa6fdab20ebd5e4dbb14e"
+note = "Author-published tag v1.0.2. See PORTING.md for the selected source files."
+
+[[library]]
+id = "FiveQubitPauliWitness"
+name = "klocal-psd-spin-flip-rounding"
+repo = "https://github.com/lluiseriksson/klocal-psd-spin-flip-rounding"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Even-Y Pauli expectation certificate for an explicit five-qubit ket"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/klocal-psd-spin-flip-rounding"
+commit = "595014fce4429f5ad7546ec7d9cb9ea7222d8b15"
+note = "Author-published tag v1.0.0. See PORTING.md for the selected source files."
+
+[[library]]
+id = "ProofMotion"
+name = "ProofMotion"
+repo = "https://github.com/sarveshkapre/ProofMotion"
+license = "MIT"
+pin = "v4.15.0"
+directions = [32]
+covers = "Galileo isochronous sphere for uniform-acceleration straight guides"
+tier = 0
+plan = "vendored"
+census = "https://github.com/sarveshkapre/ProofMotion"
+commit = "cf6341620d770421f5987b672010bfb508efb27c"
+
+[[library]]
+id = "FepStationaryCurrent"
+name = "fep_formal"
+repo = "https://github.com/ActiveInferenceInstitute/fep_formal"
+license = "CC-BY-4.0"
+pin = "v4.35.0"
+directions = [42]
+covers = "Stationary probability currents and circulating steady state in finite rate models"
+tier = 0
+plan = "vendored"
+census = "https://github.com/ActiveInferenceInstitute/fep_formal"
+commit = "96bf714d91c088e79b9dea54af0f9151f70de64f"
+
+[[library]]
+id = "SupportLeakageSSH"
+name = "support-leakage-ssh-quantum-maintenance-v2"
+repo = "https://github.com/lluiseriksson/support-leakage-ssh-quantum-maintenance-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [36]
+covers = "Finite real-matrix GKLS instantaneous support leakage"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/support-leakage-ssh-quantum-maintenance-v2"
+note = "Paper-cited v1.0.1, https://airr.science/papers/ARR-2026-2PYSR8HXMA8RD8RV/ . No GitHub Release. MIT applies to lean/ per LICENSES.json."
+commit = "1b34698cc8ae7763d76c8e397892b155501ded6a"
+
+[[library]]
+id = "PerronSliceVacuum"
+name = "perron-coupled-slice-vacuum-v2"
+repo = "https://github.com/lluiseriksson/perron-coupled-slice-vacuum-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [41]
+covers = "Finite two- and three-spin source-weighted Z2 transfer kernels"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/perron-coupled-slice-vacuum-v2"
+note = "Paper-cited v1.0.0, https://airr.science/papers/ARR-2026-2YDE42KFDY8Y3AA0/. No GitHub Release. MIT."
+commit = "d1223fd7154757a663ab02069a6e8ec5df0b235e"
+
+[[library]]
+id = "EfronSteinPolymerB6"
+name = "efron-stein-polymer-influence-b6-v2"
+repo = "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Variance and single-link conditional variance on one Z₂ Wilson plaquette"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2"
+commit = "49d31c6dd3360c6f69f5710204d8b4cde6742e2e"
+note = "Author-published tag v1.0.0. See PORTING.md for the selected source files."
+
+[[library]]
+id = "SpinAlignment"
+name = "Compatible spin alignment"
+repo = "https://github.com/Steve11ex/compatible-spin-alignment"
+license = "MIT"
+pin = "v4.37.0-rc1"
+directions = [46]
+covers = "Three-qubit symmetric spin alignment spectral majorization"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Steve11ex/compatible-spin-alignment"
+commit = "83ebc86e8da0b02e2aec902b83914976d8cd87f6"
+
+[[library]]
+id = "YangMillsTorusPeriodicity"
+name = "yang-mills-mass-gap"
+repo = "https://github.com/consensusframework/yang-mills-mass-gap"
+license = "Apache-2.0"
+pin = "v4.15.0"
+directions = [37]
+covers = "Periodic translations obstruct all-separation Wilson-loop decay on a fixed torus"
+tier = 0
+plan = "vendored"
+census = "https://github.com/consensusframework/yang-mills-mass-gap"
+commit = "57893cf2d46ef7b8c58b569c0cdc87171638f3fa"
+
+[[library]]
+id = "PaulTrap3D"
+name = "paul-trap-3d-harmonic-lattice"
+repo = "https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice"
+license = "MIT"
+pin = "v4.36.0"
+directions = [33]
+covers = "D4h harmonic RF polynomial and explicit nondegenerate critical sites"
+tier = 0
+plan = "vendored"
+census = "https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice"
+note = "Author-deposited Zenodo v1.0.0, https://doi.org/10.5281/zenodo.24642156. The archive and fixed GitHub commit have identical selected sources and MIT license. Upstream CI uses Lean 4.36.0."
+commit = "128bbf7c1e41916c95986ce5d9046b05de2f0c88"
+
+[[library]]
+id = "PetzCurvature"
+name = "Petz curvature"
+repo = "https://github.com/Charmooo/PetzCurvature"
+license = "Apache-2.0"
+pin = "v4.34.1"
+directions = [46]
+covers = "Spectral formula for Kubo–Mori scalar curvature of faithful finite-dimensional density matrices"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Charmooo/PetzCurvature"
+commit = "6240ddbef9f35a1aae6c833cb764a3cda4222d4a"
+
+[[library]]
+id = "KerrRecoil"
+name = "kerr-recoil"
+repo = "https://github.com/tommac/kerr-recoil"
+license = "MIT"
+pin = "v4.35.0"
+directions = [35]
+covers = "Four-momentum and spin constraints for single-null Kerr recoil"
+tier = 0
+plan = "vendored"
+census = "https://github.com/tommac/kerr-recoil"
+note = "Author-deposited version v1.0.0, https://doi.org/10.5281/zenodo.24726670. MIT applies to Lean via LICENSE-CODE; LICENSE covers the manuscript."
+commit = "db76e8a8b480a573c34985836006141bfeab7c96"
+
+[[library]]
+id = "SemiclassicalBackreaction"
+name = "semiclassical-backreaction"
+repo = "https://github.com/tommac/semiclassical-backreaction"
+license = "MIT"
+pin = "v4.35.0"
+directions = [35]
+covers = "Division-free Kodama–Israel junction identities for a spherical shell"
+tier = 0
+plan = "vendored"
+census = "https://github.com/tommac/semiclassical-backreaction"
+note = "Author-deposited version v1.0.0, https://doi.org/10.5281/zenodo.24734582. MIT applies to Lean via LICENSE-CODE; LICENSE covers the manuscript."
+commit = "ed230aeb97873526e0d52139d1b4ee0f3cd21b53"
+
+[[library]]
+id = "FSDDiscrimination"
+name = "FSD discrimination-rank formalization"
+repo = "https://github.com/FSD-roedgaard/fsd-research"
+license = "MIT"
+pin = "v4.19.0"
+directions = [46]
+covers = "Finite-ensemble minimum-error discrimination: dual certificate and projectivity threshold"
+tier = 0
+plan = "vendored"
+census = "https://github.com/FSD-roedgaard/fsd-research"
+commit = "0374dd45f23959222b0469d307cbab23ee851732"
+
+[[library]]
+id = "KrylovJacobiChain"
+name = "Krylov purification comparisons"
+repo = "https://github.com/LeoLam233/krylov-purification-comparisons"
+license = "MIT"
+pin = "v4.19.0"
+directions = [10]
+covers = "Exact site-index spread and hierarchy for three-site Jacobi quantum evolution"
+tier = 0
+plan = "vendored"
+census = "https://github.com/LeoLam233/krylov-purification-comparisons"
+commit = "3186316e940728b765d468bcd42c7137e64f8d82"
+
+[[library]]
+id = "SuperchannelOrderTwo"
+name = "Superchannel amortization"
+repo = "https://github.com/vimohr/superchannel-amortization"
+license = "MIT"
+pin = "v4.34.1"
+directions = [46]
+covers = "Reference-stabilized geometric Rényi superchannel divergence collapses at order two"
+tier = 0
+plan = "vendored"
+census = "https://github.com/vimohr/superchannel-amortization"
+commit = "9d6cfe0792e13e38967901812fc72d63e897ca18"

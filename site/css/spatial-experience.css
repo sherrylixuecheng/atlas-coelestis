@@ -1,0 +1,20 @@
+#spatial-tools, #star-tools {display:flex;align-items:center;gap:.5rem;min-width:0}
+#star-tools {margin:.7rem 0;flex-wrap:wrap}
+#star-tools:empty {display:none}
+#star-tools select, #star-tools button, #spatial-tools button {
+  font:inherit;font-size:.9rem;color:#ecd4a0;background:#0b1a2dee;border:1px solid #ae8e5677;
+  border-radius:.25rem;padding:.4rem .65rem;cursor:pointer;max-width:100%;min-width:0
+}
+#star-tools select {flex:1 1 9rem;text-overflow:ellipsis}
+#spatial-tools #nocturne, #xr-music #nocturne {display:grid;place-items:center;border:none;background:none;padding:0;width:36px;height:36px;cursor:pointer}
+#nocturne svg {width:34px;height:34px}
+@media (prefers-reduced-motion:no-preference) {
+  #nocturne.spinning svg {animation:spatial-vinyl 16s linear infinite}
+}
+@keyframes spatial-vinyl {to {transform:rotate(360deg)}}
+#spatial-tools {position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:2}
+@media(max-width:940px){#spatial-tools {top:158px;left:3vw;transform:none}}
+@media(max-width:760px){#spatial-tools {top:132px;left:12px}}
+@media(max-width:1030px){#spatial-tools {top:158px;left:3vw;transform:none}}
+@media(max-width:760px){#spatial-tools {top:132px;left:12px;gap:4px}#spatial-tools button {padding:4px 7px;font-size:13px}}
+@media(max-width:380px){.motion {top:185px}}

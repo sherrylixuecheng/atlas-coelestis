@@ -1,0 +1,31 @@
+{
+  "area": "RelativisticBounds",
+  "searched": "Pinned author tag and selected Lean modules",
+  "entries": [
+    {
+      "name": "relativistic-bounds-lean4",
+      "url": "https://github.com/iancenco/relativistic-bounds-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 47,
+          "items": [
+            "Compactness and slow-rotation inertia bounds for piecewise regular isotropic stars"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/iancenco/relativistic-bounds-lean4/tree/0d2be787688b7edc46307d5c854954a5ef4aa461",
+        "https://github.com/iancenco/relativistic-bounds-lean4/blob/0d2be787688b7edc46307d5c854954a5ef4aa461/LICENSE",
+        "https://github.com/iancenco/relativistic-bounds-lean4/blob/0d2be787688b7edc46307d5c854954a5ef4aa461/NaturalMechanics/T4A18_KerrInertia.lean"
+      ],
+      "notes": "Author tag v0.1.0-t4a18. A static, spherically symmetric, horizonless isotropic star of positive radius and total mass with finite density interfaces. The mass, pressure and Hartle dragging variable match continuously across interfaces, and the mass, TOV and first-order Hartle equations hold away from them. Regular center data, zero surface pressure, 0 ≤ pressure ≤ density and nonincreasing density are assumed. The equations and stellar model are supplied. The selected results concern slow-rotation inertia and do not cover rotating-star existence or density profiles outside these hypotheses. Targeted Lake and selected declaration axiom checks passed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

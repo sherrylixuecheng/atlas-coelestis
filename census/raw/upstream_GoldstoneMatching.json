@@ -1,0 +1,30 @@
+{
+  "area": "GoldstoneMatching",
+  "searched": "Pinned release and selected Lean declaration review",
+  "entries": [
+    {
+      "name": "single-light-cone",
+      "url": "https://github.com/chenjunzhou/single-light-cone",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Pointwise zero-external-momentum kernel cancellation for a two-species Cartesian scalar model"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/chenjunzhou/single-light-cone/blob/8d9f8c6f8ff9750d575c5d6709e5aa5535f6bf26/certificates/lean/GoldstoneMatching.lean"
+      ],
+      "notes": "For the specified two-species Cartesian scalar model, real quartic, portal and condensate parameters enter explicit radial inverse and angular denominator formulas in one sector at zero external momentum. The sector condensate, both angular denominators and the radial determinant must be nonzero. The displayed tadpole plus quartic minus bubble expression then vanishes pointwise. Loop integration, analytic continuation, and general Goldstone or common light-cone claims lie outside the result. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

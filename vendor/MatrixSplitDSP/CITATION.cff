@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you cite this paper or its Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Commutativity-Free Determinant-Weighted Matrix Sonin–Pólya Bounds for Canonical Systems, Confluent Heun-Type Equations, and Schrödinger Jost Solutions"
+version: 1.0.0
+date-released: "2026-12-08"
+authors:
+  - family-names: Sun
+    given-names: Yizhe
+    email: syzroy@gmail.com
+    orcid: "https://orcid.org/0009-0005-6505-5461"
+repository-code: "https://github.com/syz51/matrix-split-dsp-canonical-heun"
+# Single SPDX string required by Zenodo InvenioRDM; manuscript text under paper/ is CC-BY-4.0 (see LICENSE).
+license: MIT
+keywords:
+  - Sonin-Polya theorem
+  - matrix canonical systems
+  - matrix Sturm-Liouville equations
+  - matrix confluent Heun-type equations
+  - matrix Schrodinger Jost solutions
+  - Jacobi determinant formula
+  - Schur complement
+  - Lean 4
+  - formal verification
+abstract: >-
+  Classical Sonin–Pólya amplitude bounds break down for matrix-valued differential equations
+  whenever coefficient matrices fail to commute. We prove an exact local Hermitian Lyapunov
+  commutator obstruction and bypass it via positive-semidefinite congruence trace dominance
+  and Jacobi's determinant derivative, obtaining a quadrature-free algebraic integrating factor
+  for smooth non-degenerate canonical Hamiltonian systems J y′ = −(H₋ + H₊) y with zero
+  commutativity assumptions. Applications yield global weighted matrix Sturm–Liouville
+  monotonicity, Schur-complement Frobenius regularity and dimension-free exterior decay for
+  matrix confluent Heun-type equations, and commutativity-free Jost scattering bounds for
+  matrix Schrödinger equations. Every numbered result is formally verified end-to-end in Lean 4
+  directly from standard Mathlib definitions, accompanied by a 60-digit FLINT/SymPy suite.

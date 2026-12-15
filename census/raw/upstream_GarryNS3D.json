@@ -1,0 +1,30 @@
+{
+  "area": "GarryNS3D",
+  "searched": "Pinned release source inspection",
+  "entries": [
+    {
+      "name": "garry-ultimate-oss",
+      "url": "https://github.com/garrylabs/garry-ultimate-oss",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Smooth periodic Navier-Stokes energy dissipation"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/garrylabs/garry-ultimate-oss/blob/55a5c1eee87b348f44a0980009f199b2b4e071ea/formal_proofs_mathlib/LerayEnergyLaw3D.lean#L428"
+      ],
+      "notes": "For a spatially unit-periodic classical incompressible Navier-Stokes solution on R^3 with positive viscosity, the specified global C3 spatial and C2 spacetime regularity gives dE/dt = -nu integral |grad u|^2 at t>=0, E being half the unit-cube kinetic integral. This is an identity conditional on an existing smooth solution; no existence or Millennium claim is imported. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

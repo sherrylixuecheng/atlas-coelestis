@@ -1,0 +1,104 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript; this repository supplies its source and verification artifacts."
+type: software
+title: "The thermodynamics of deadlines: one law for the work cost of acting in time"
+version: 1.1.0
+doi: "10.5281/zenodo.23719179"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A quantum channel specifies what happens, but the work cost also depends on when inputs arrive, outputs leave and hardware must return. For every finite schedule in which carriers return with their Hamiltonians and the controller comes back, we prove that the optimal asymptotic work rate is the least record entropy plus transferred energy against the most demanding observer. Landauer erasure, thermodynamic capacity and the costs of real-time channels and processes are this law on different schedules. For each positive limit-computable ($\\Delta^0_2$) real $\\alpha$, a fixed finite nonlocal game has bounded joint-reset work and local-reset work $2\\alpha\\log_2(1/\\varepsilon)+o(\\log(1/\\varepsilon))$ in units of $k_BT\\ln2$, with hardware allowed to grow as precision improves. The precision-reset bounds are proved directly under a separate contract. Thus a reset deadline can force an uncomputable logarithmic cost coefficient, related to Kolchinsky and Wolpert's noncomputable Turing-machine heat functions. We prove the reset sandwich, the quantum/classical recovery tradeoff, a paired heat gap, the four-unit magic-square floor, and exact sector-allocation and access-obstruction results, using explicitly cited game-demand inputs. Early release adds no cost for classical memoryless channels, but has a quantum surcharge; tasks with memory have a fiber-count price. A returned clock has a single-letter batch cost and a separate size requirement. Freeness is decidable in batch and undecidable in real time, already in fixed dimension. Proofs, finite checks and a two-qubit work certificate connect these results to a proposed three-arm experiment. Lean certifies the schedule law for finite-dilation targets, including its physical compiler. The costs survive arbitrarily slow operation: the order of access and reset sets the price."
+keywords:
+  - "quantum thermodynamics"
+  - "time order"
+  - "Landauer principle"
+  - "thermodynamic capacity"
+  - "quantum channels"
+  - "quantum clocks"
+  - "release rank"
+  - "resource theories"
+authors:
+  - family-names: Douglas
+    given-names: Seth
+  - family-names: Mghirbi
+    given-names: Nidhal
+url: "https://github.com/Apsiape/work-price-of-letting-go"
+repository-code: "https://github.com/Apsiape/work-price-of-letting-go"
+references:
+  - type: generic
+    title: "The price of time order"
+    doi: 10.5281/zenodo.23310622
+    authors:
+      - family-names: Douglas
+        given-names: Seth
+      - family-names: Mghirbi
+        given-names: Nidhal
+    year: 2026
+  - type: generic
+    title: "Only quantum channels save work by waiting"
+    notes: "The title concerns repeated uses of one memoryless channel; classical tasks with memory can pay for early release."
+    doi: 10.5281/zenodo.23310624
+    authors:
+      - family-names: Douglas
+        given-names: Seth
+      - family-names: Mghirbi
+        given-names: Nidhal
+    year: 2026
+  - type: generic
+    title: "The work cost of answering in real time"
+    doi: 10.5281/zenodo.23310628
+    authors:
+      - family-names: Douglas
+        given-names: Seth
+      - family-names: Mghirbi
+        given-names: Nidhal
+    year: 2026
+  - type: generic
+    title: "The price of keeping time"
+    doi: 10.5281/zenodo.23310632
+    authors:
+      - family-names: Douglas
+        given-names: Seth
+      - family-names: Mghirbi
+        given-names: Nidhal
+    year: 2026
+  - type: generic
+    title: "Order, not speed: the work price of letting go (letter)"
+    doi: 10.5281/zenodo.23323808
+    authors:
+      - family-names: Douglas
+        given-names: Seth
+      - family-names: Mghirbi
+        given-names: Nidhal
+    year: 2026
+  - type: generic
+    title: "The heat price of precision"
+    doi: 10.5281/zenodo.23701732
+    authors:
+      - family-names: Douglas
+        given-names: Seth
+      - family-names: Mghirbi
+        given-names: Nidhal
+    year: 2026
+  - type: generic
+    title: "The uncomputable price of precision"
+    version: 3.0.0
+    doi: 10.5281/zenodo.23736188
+    authors:
+      - family-names: Douglas
+        given-names: Seth
+      - family-names: Mghirbi
+        given-names: Nidhal
+    year: 2026
+preferred-citation:
+  doi: "10.5281/zenodo.23719179"
+  version: 1.1.0
+  type: generic
+  title: "The thermodynamics of deadlines: one law for the work cost of acting in time"
+  authors:
+    - family-names: Douglas
+      given-names: Seth
+    - family-names: Mghirbi
+      given-names: Nidhal
+  year: 2026
+  notes: "Preprint with accompanying verification artifacts; see RIGHTS.md for license scope."

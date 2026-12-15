@@ -1,0 +1,30 @@
+{
+  "area": "QuadBBH",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "quadirectional-topological-conduit",
+      "url": "https://github.com/0thernes/quadirectional-topological-conduit",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Exact four-band BBH Hamiltonian identities, squared-dispersion bound and corner recurrences"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/quadirectional-topological-conduit/blob/426bbc8163b52af4887ea00dcc0c686fa2461a45/lean/QuadConduit/BBHQuadrupole.lean"
+      ],
+      "notes": "Selected declarations only. Finite four-band Gaussian-integer BBH model. Verifies the displayed Clifford matrices, chiral anticommutation, H², a squared-dispersion lower bound for two common-scale rational momentum pairs, and a finite rescaled corner-amplitude recurrence. No computed quadrupole invariant, Hilbert-space spectrum, or derivation of scattering from a waveguide is asserted. Pinned v1.0.0; no source changes. Scientific review pending. The selected Lean file carries SPDX-License-Identifier: Apache-2.0. The pinned README and NOTICE explicitly assign Apache-2.0 to the code and Lean proofs, and the grant notice in the pinned LICENSE links to the [standard Apache-2.0 text](https://www.apache.org/licenses/LICENSE-2.0). The body of the pinned LICENSE is abbreviated, including its patent and redistribution sections. The upstream file is preserved verbatim alongside its documentation license and notices."
+    }
+  ],
+  "gaps": []
+}

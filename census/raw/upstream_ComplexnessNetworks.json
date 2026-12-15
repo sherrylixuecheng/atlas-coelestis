@@ -1,0 +1,30 @@
+{
+  "area": "ComplexnessNetworks",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "complexness-networks",
+      "url": "https://github.com/Apsiape/complexness-networks",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.30.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Real product-vector obstruction in a two-rebit Bell plane"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Apsiape/complexness-networks/blob/c6926bbe2d7b49ecbcd42c69a03b79bfa071a4a7/lean/InvisibleSector/ComplexnessNetworks.lean"
+      ],
+      "notes": "Selected from v1.0.4. The Bell component arrays Φ⁻ and Ψ⁺ are unnormalized. If the outer product of two real two-component vectors equals a linear combination of these arrays entry by entry, both coefficients vanish. This gives the real product-vector obstruction in the explicit two-rebit plane. The four-rebit frame-bus identities of QI-33 concern a different construction. Density-operator support identification and finite-copy conversion claims lie outside the selected declaration. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

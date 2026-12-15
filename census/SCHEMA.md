@@ -40,3 +40,17 @@ The first census (2026-12-12) was run as four parallel surveys with the shared b
 copied into `vendor/`, required for `vendored` and `porting` and recorded nowhere else (a `require`d
 library's commit is in `lake-manifest.json`). `scripts/build_census.py` checks it and
 renders `docs/libraries.md`.
+
+## Public release surveys
+
+[The December 2026 release survey](survey/README.md) keeps discovery records apart
+from the curated inputs. A search hit, a static scan and a successful upstream
+job do not authorize a `from` link. Record only the physical statements actually
+checked in a local build. Cite unchanged imports through the original library.
+
+For recurring discovery, the [monitor](../scripts/survey/README.md) checks
+changes in repositories and releases. The [sweep](../scripts/survey/README-sweep.md)
+supports offline `--refresh` and a new public `--full` scan. No schedule is installed. Review shortlisted declarations against
+their sources and existing entries before using the
+[admission workflow](../scripts/survey/ADMISSION.md) to prepare, verify and
+explicitly apply an import. Record scientific review separately.

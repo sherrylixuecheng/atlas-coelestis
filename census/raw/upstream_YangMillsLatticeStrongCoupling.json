@@ -1,0 +1,32 @@
+{
+  "area": "YangMillsLatticeStrongCoupling",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "yang-mills-lean",
+      "url": "https://github.com/javadnoorb/yang-mills-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.32.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Strong-coupling Wilson loop area law and correlation decay on periodic four-dimensional lattices"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/javadnoorb/yang-mills-lean/blob/9bc1ca18f0670d6d80c020e516c65c34e156b1af/Lattice/LatticeAreaLaw.lean",
+        "https://github.com/javadnoorb/yang-mills-lean/blob/9bc1ca18f0670d6d80c020e516c65c34e156b1af/Lattice/LatticeGap.lean",
+        "https://github.com/javadnoorb/yang-mills-lean/blob/9bc1ca18f0670d6d80c020e516c65c34e156b1af/Lattice/YMStrongGap.lean"
+      ],
+      "notes": "Use the Wilson measure on periodic four-dimensional lattice tori at fixed lattice spacing. The area law at small nonnegative inverse coupling β assumes a normalized left-invariant Haar link measure and a nontrivially acting scalar centre, with both doubled rectangle side lengths fitting the torus. Clustering applies to bounded measurable finite-link observables with separated supports and an arbitrary probability single-link law. In particular, Haar plaquette-trace correlations have exponential distance decay. Claims concern fixed-spacing strong coupling and do not establish a transferred spectral gap or continuum existence. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

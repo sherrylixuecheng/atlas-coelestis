@@ -1,5 +1,28 @@
 # Physlib (Physlib, PhyslibAlpha, QuantumInfo), vendored and ported to Lean v4.37.0-rc2
 
+## One-dimensional oscillator compatibility · 2026-12-15
+
+| File | Cause | Change |
+|---|---|---|
+| `Physlib/QuantumMechanics/HilbertSpaces/OneDimension/SchwartzSubmodule.lean` | Mathlib now takes a proof of nonzero exponent in `injective_toLp` and `coeFn_toLp`. | Import `Coelestis.Shared.SchwartzL2` privately and qualify the original `open _root_.SchwartzMap` to preserve notation. The local compatibility lemmas supply the proof via `NeZero` for the exponent 2. |
+| `Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/Completeness.lean` | `CauSeq.tendsto_limit` is no longer transitively available. | Import `Mathlib.Topology.MetricSpace.CauSeqFilter` for the existing proof. |
+
+These changes are confined to imports and namespace resolution. All upstream
+declarations and proof bodies are unchanged. The compatibility module depends
+only on Mathlib. The exact adapter model version was not recorded.
+
+## Atlas selection · 2026-12-15
+
+The current workspace retains 751 Lean files under the original module names.
+Atlas omitted 899 files from the earlier port, including upstream umbrella imports,
+after checking the local and catalogue dependency graph. The retained files include
+support for documented port changes and reference material. No retained proof was
+rewritten. The original licence and notices remain in this directory.
+The omission count includes 319 files previously kept by ambiguous short filenames
+in catalogue notes or by dependencies of those matches. Full source paths and
+retained imports were checked before excluding them.
+The file counts, umbrella targets and build results below describe the initial port.
+
 - Upstream: https://github.com/leanprover-community/physlib, tag `v4.36.0`, commit
   `7d983883c51c3b2519026b9fff4a1d9d6bc44ad2` (2026-11-20), Lean v4.36.0. Apache-2.0 (`LICENSE`). This is the
   commit lean_dft pins in its `lake-manifest.json`.

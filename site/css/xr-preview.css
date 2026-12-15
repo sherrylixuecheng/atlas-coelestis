@@ -48,3 +48,5 @@ footer { margin:24px auto 0; text-align:center; color:var(--muted); font:11px/1.
   .preview-copy {max-width:none;margin:0;padding:0 21px;font-size:14px}
   .canvas-note {position:static;background:none;border-top:1px solid var(--gold-soft);margin:0 20px;padding:12px 0;color:var(--muted)}
 }
+#xr-search {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;grid-column:1/-1;color:#e5cc98}
+#xr-query {font:inherit;padding:.55rem;background:#09192c;color:#f2e6c8;border:1px solid #9e835b;border-radius:.25rem;min-width:0;max-width:100%}

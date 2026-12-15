@@ -1,0 +1,32 @@
+{
+  "area": "FisherLorentz",
+  "searched": "Pinned author tag and selected Lean modules",
+  "entries": [
+    {
+      "name": "fisher-lorentz-formalization",
+      "url": "https://github.com/bharathsrivats/fisher-lorentz-formalization",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.33.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Binary Fisher information and radial Bures and Beltrami–Klein distance contrast"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/bharathsrivats/fisher-lorentz-formalization/tree/4acd3dd6c6a5d8c3bdb406e536eeda0f47a9f353",
+        "https://github.com/bharathsrivats/fisher-lorentz-formalization/blob/4acd3dd6c6a5d8c3bdb406e536eeda0f47a9f353/LICENSE",
+        "https://github.com/bharathsrivats/fisher-lorentz-formalization/blob/4acd3dd6c6a5d8c3bdb406e536eeda0f47a9f353/FisherLorentz/Basic.lean",
+        "https://github.com/bharathsrivats/fisher-lorentz-formalization/blob/4acd3dd6c6a5d8c3bdb406e536eeda0f47a9f353/FisherLorentz/ThirdLaw.lean"
+      ],
+      "notes": "Author tag v2.1.0. The binary family has probabilities (1±V)/2 with −1<V<1. The radial functions in the selected module are artanh(r) and arcsin(r)/2, evaluated at r=1−2ε with 0<ε<1/2. Binary and radial formulas only. The distance bound leaves physical cooling dynamics, resource costs and a third-law unattainability theorem outside the formal statement. Targeted Lake and selected declaration axiom checks passed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

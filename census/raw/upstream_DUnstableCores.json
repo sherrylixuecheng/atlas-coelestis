@@ -1,0 +1,52 @@
+{
+  "area": "DUnstableCores",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "palomar-p003-d-unstable-cores",
+      "url": "https://github.com/mmislan/palomar-p003-d-unstable-cores",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 16,
+          "items": [
+            "A consistent four-species five-reaction counterexample to D-unstable-core necessity"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/AutocatalyticCS/AnchorExchangeDAG.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/AutocatalyticCS/DirectPathPack.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/AutocatalyticCS/Basic.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/AutocatalyticCS/SourceSemantics.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/AutocatalyticCS/MatchingIndex.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/Source.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/DScaling.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/Minimality.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/Certificates.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/CharPoly.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/EigenpairFromRoot.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/CauchyBinet.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/CharacteristicLocalization.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/PositiveRealLocalization.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/SupportedWeightNormalization.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/PositiveRealChild.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/ComplexReduction.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/RouthHurwitzDim3.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/ColumnConeDim3.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/CubicCoefficientsDim3.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/DiagonalDissipative.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/ReindexDNon.lean",
+        "https://github.com/mmislan/palomar-p003-d-unstable-cores/blob/95798cfde0bf77c95f63d211b18c19cb63c9cad8/proofs/DUnstableCores/ParameterRichCounterexample.lean"
+      ],
+      "notes": "Selected declarations only. A consistent four-species, five-reaction network has positive kernel flux and an independently tunable reactant-supported derivative matrix. Its Jacobian has an eigenvalue with positive real part and no supported child selection is a D-unstable core. This is a parameter-rich model; mass-action realization and Hopf bifurcation are outside scope. Conceptually related to KN-01 reaction kinetics and KN-12 reaction-network stability. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,23 @@
+.st-panel {position:fixed;z-index:8;right:24px;top:100px;width:min(330px,calc(100vw - 32px));box-sizing:border-box;padding:20px;color:#efe0bd;background:linear-gradient(145deg,rgba(37,32,27,.97),rgba(13,20,30,.97));border:1px solid #a48753;border-radius:5px;box-shadow:0 12px 42px #000a;font:14px/1.5 Georgia,serif}
+.st-panel[hidden] {display:none}
+.st-header {display:flex;justify-content:space-between;align-items:center;color:#ceb47e;letter-spacing:.16em;font-size:10px}
+.st-header button {font-size:24px;line-height:1}
+.st-panel h2 {font-size:22px;font-weight:normal;margin:9px 0}
+.st-panel p {color:#c8bda6;margin:8px 0 15px}
+.st-panel button {color:#f1d6a0;background:#30291f;border:1px solid #8b744d;border-radius:3px;cursor:pointer;padding:6px 12px}
+.st-panel button:focus-visible,.st-panel input:focus-visible,.st-toggle:focus-visible {outline:2px solid #fff0c4;outline-offset:3px}
+.st-dial {text-align:center;border:1px solid #8b744d;border-radius:50% / 18%;padding:18px;background:radial-gradient(ellipse at center,#55432b,#27231f 75%)}
+.st-dial span {display:block;color:#d2bd90;font-size:12px}
+.st-dial output {display:block;font-size:36px;letter-spacing:.08em;color:#ffe6ad}
+.st-dial input {width:90%;accent-color:#d4b477;cursor:pointer}
+.st-controls {display:flex;justify-content:center;gap:8px;margin-top:12px}
+.st-controls button {min-height:36px}
+.st-undated {display:flex;align-items:center;gap:6px;margin-top:16px}
+.st-undated input {accent-color:#c9a96d;width:18px;height:18px}
+.st-panel .st-note {font-size:12px;margin-bottom:0}
+@media(max-width:760px) {.st-panel {top:auto;bottom:12px;right:12px;max-height:65dvh;overflow:auto}.st-dial {padding:10px}.st-dial output {font-size:28px}}
+@media(prefers-reduced-motion:reduce) {.st-panel * {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.st-panel [data-latest] {display:block;margin:.6rem auto;max-width:100%}
+.st-panel [data-latest][hidden] {display:none}
+.st-panel {max-height:calc(100dvh - 120px);overflow:auto}
+@media(max-width:760px){.st-panel{max-height:53dvh}}

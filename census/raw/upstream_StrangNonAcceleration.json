@@ -1,0 +1,32 @@
+{
+  "area": "StrangNonAcceleration",
+  "searched": "Pinned public release source and license inspection",
+  "gaps": [],
+  "entries": [
+    {
+      "name": "strang-nonacceleration-lean",
+      "url": "https://github.com/nawafbourabee/strang-nonacceleration-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 20,
+          "items": [
+            "Exact pathwise heavy-ball recurrence for the OBABO splitting"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/2608.25279",
+      "evidence": [
+        "https://github.com/nawafbourabee/strang-nonacceleration-lean/releases/tag/v1.2.0",
+        "https://github.com/nawafbourabee/strang-nonacceleration-lean/blob/e0f78bf6cea7337e575521483671c534492b5443/LICENSE",
+        "https://github.com/nawafbourabee/strang-nonacceleration-lean/blob/e0f78bf6cea7337e575521483671c534492b5443/StrangNonAcceleration/Proposition2_1.lean"
+      ],
+      "notes": "A position–velocity sequence over a real module follows the defined O-B-A-B-O update for arbitrary map g, real h, r and σ, and arbitrary noise sequences. The position recurrence has momentum r², step coefficient h²(1+r²)/2 and a specified linear combination of consecutive noise inputs. The first step takes h ≠ 0 and a supplied auxiliary position related explicitly to the initial velocity. The scalar identities assume σ² = 1 − r². The selection covers pathwise algebra from Proposition 2.1. Gaussianity, independence, expectations, mixing and non-acceleration of the Markov chain are beyond this selection. Human scientific review pending."
+    }
+  ]
+}

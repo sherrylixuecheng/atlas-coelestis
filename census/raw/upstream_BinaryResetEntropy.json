@@ -1,0 +1,30 @@
+{
+  "area": "BinaryResetEntropy",
+  "searched": "Pinned upstream release and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "save-work-by-waiting",
+      "url": "https://github.com/Apsiape/save-work-by-waiting",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.30.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Saturation of a capped binary entropy maximum"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Apsiape/save-work-by-waiting/blob/7399191020f4974e2b06fca3206bd15c97e31812/verification/lean/FullReset.lean"
+      ],
+      "notes": "For real c and a cap p between 1/(1 + exp c) and 1, the maximum of the binary entropy h(y) minus c times y over [0,p] is log(1 + exp(−c)). The optimizer is the two-level Gibbs probability. This selection covers the constrained scalar problem. Operational waiting advantage and channel coding are outside the result. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

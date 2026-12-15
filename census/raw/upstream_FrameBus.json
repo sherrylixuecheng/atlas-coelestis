@@ -1,0 +1,30 @@
+{
+  "area": "FrameBus",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "frame-bus",
+      "url": "https://github.com/Apsiape/frame-bus",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.30.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Four-rebit frame bus mixture and parity-operator identities"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Apsiape/frame-bus/blob/a6ed0d1fcdfdd4f1dfc2afea3dab1c35b63bdc42/lean/FrameBus/Cores.lean"
+      ],
+      "notes": "Selected declarations only. Four rebits in a fixed pair ordering, with J=[[0,-1],[1,0]] and K2=J⊗J. Includes the normalization-cleared mixture identity, the parity-operator product, and two commutators with the anchor pair character. Matrix identities only; state positivity, operational conversion rates and arbitrary-size catalysis remain outside this selection. Conceptually related to QI-15 (measurement and recovery operators) and QI-16 (resource convertibility). Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

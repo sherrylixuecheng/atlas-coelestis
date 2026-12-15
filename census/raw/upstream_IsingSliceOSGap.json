@@ -1,0 +1,30 @@
+{
+  "area": "IsingSliceOSGap",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "ising-slice-os-gap-lean-v2",
+      "url": "https://github.com/lluiseriksson/ising-slice-os-gap-lean-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 41,
+          "items": [
+            "Finite Ising transfer representation and reflection forms"
+          ]
+        }
+      ],
+      "paper": "https://airr.science/papers/ARR-2026-1PEAQQ7JWA8X19W4/",
+      "evidence": [
+        "https://github.com/lluiseriksson/ising-slice-os-gap-lean-v2/blob/9b7ad8e460f444afbc8a335ce5fa021f40812fa5/lean/IsingSliceOSGap.lean"
+      ],
+      "notes": "Slice and strip use separate finite algebraic models. For a symmetric slice kernel, nonzero slice weights and nonzero scaling, a bulk Gibbs sum equals a transfer-power expression. The two-state bond form for diagonal a and off-diagonal b has a negative antisymmetric witness when a < b and is positive semidefinite when a + b ≥ 0 and b ≤ a. Separately, the strip site-reflection form with positive central weights vanishes exactly when the weighted half-configuration collapse is zero. No relationship between the model implementations or unconditional transfer gap is established by these declarations. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

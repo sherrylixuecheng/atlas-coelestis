@@ -140,6 +140,10 @@
     "title": "accurate"
   },
   {
+    "id": "AC-07.3",
+    "title": "accurate"
+  },
+  {
     "id": "AC-08.1",
     "title": "accurate"
   },
@@ -169,6 +173,14 @@
   },
   {
     "id": "AC-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-09.3",
     "title": "accurate"
   },
   {
@@ -572,6 +584,46 @@
     "title": "accurate"
   },
   {
+    "id": "AM-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-16.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-16.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.11",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.12",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.13",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.14",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.15",
+    "title": "accurate"
+  },
+  {
     "id": "AN-01.1",
     "title": "accurate"
   },
@@ -666,6 +718,174 @@
   },
   {
     "id": "AN-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.8",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-06.9",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.7",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.8",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.9",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.10",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.11",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.12",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.13",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.14",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.15",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-08.16",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.7",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.8",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.9",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.10",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-09.11",
     "title": "accurate"
   },
   {
@@ -765,6 +985,34 @@
   },
   {
     "id": "BC-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-08.7",
     "title": "accurate"
   },
   {
@@ -1008,6 +1256,18 @@
     "title": "accurate"
   },
   {
+    "id": "BS-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-17.3",
+    "title": "accurate"
+  },
+  {
     "id": "CB-01.1",
     "title": "accurate"
   },
@@ -1176,6 +1436,58 @@
     "title": "accurate"
   },
   {
+    "id": "CB-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-12.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-12.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-13.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-13.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-14.2",
+    "title": "accurate"
+  },
+  {
     "id": "CD-01.1",
     "title": "accurate"
   },
@@ -1193,6 +1505,10 @@
   },
   {
     "id": "CD-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-02.3",
     "title": "accurate"
   },
   {
@@ -1276,6 +1592,18 @@
     "title": "accurate"
   },
   {
+    "id": "CD-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-10.6",
+    "title": "accurate"
+  },
+  {
     "id": "CD-13.1",
     "title": "accurate"
   },
@@ -1312,6 +1640,10 @@
     "title": "accurate"
   },
   {
+    "id": "CD-15.2",
+    "title": "accurate"
+  },
+  {
     "id": "CD-16.1",
     "title": "accurate"
   },
@@ -1321,6 +1653,18 @@
   },
   {
     "id": "CD-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-17.3",
     "title": "accurate"
   },
   {
@@ -1369,6 +1713,14 @@
   },
   {
     "id": "CE-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-03.5",
     "title": "accurate"
   },
   {
@@ -1448,6 +1800,110 @@
     "title": "accurate"
   },
   {
+    "id": "CE-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-09.10",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-11.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-17.3",
+    "title": "accurate"
+  },
+  {
     "id": "CG-01.1",
     "title": "accurate"
   },
@@ -1515,6 +1971,38 @@
     "title": "accurate"
   },
   {
+    "id": "CG-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-06.8",
+    "title": "accurate"
+  },
+  {
     "id": "CG-07.1",
     "title": "accurate"
   },
@@ -1536,6 +2024,14 @@
   },
   {
     "id": "CG-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-08.6",
     "title": "accurate"
   },
   {
@@ -1596,6 +2092,46 @@
   },
   {
     "id": "CG-10.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-14.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-14.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-14.6",
     "title": "accurate"
   },
   {
@@ -1803,6 +2339,22 @@
     "title": "accurate"
   },
   {
+    "id": "CM-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-10.4",
+    "title": "accurate"
+  },
+  {
     "id": "CM-12.1",
     "title": "accurate"
   },
@@ -1843,6 +2395,10 @@
     "title": "accurate"
   },
   {
+    "id": "CM-15.2",
+    "title": "accurate"
+  },
+  {
     "id": "CM-16.1",
     "title": "accurate"
   },
@@ -1864,6 +2420,134 @@
   },
   {
     "id": "CM-16.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-17.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-17.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-17.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-17.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-18.10",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-19.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-19.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-20.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-20.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-20.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-21.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-21.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-21.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-22.3",
     "title": "accurate"
   },
   {
@@ -1904,6 +2588,26 @@
   },
   {
     "id": "CP-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.9",
     "title": "accurate"
   },
   {
@@ -2207,6 +2911,14 @@
     "title": "accurate"
   },
   {
+    "id": "CR-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-07.3",
+    "title": "accurate"
+  },
+  {
     "id": "CR-08.1",
     "title": "accurate"
   },
@@ -2240,6 +2952,14 @@
   },
   {
     "id": "CR-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-13.2",
     "title": "accurate"
   },
   {
@@ -2419,6 +3139,22 @@
     "title": "accurate"
   },
   {
+    "id": "DD-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-15.4",
+    "title": "accurate"
+  },
+  {
     "id": "DF-01.1",
     "title": "accurate"
   },
@@ -2477,6 +3213,22 @@
     "title": "accurate"
   },
   {
+    "id": "DF-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-04.5",
+    "title": "accurate"
+  },
+  {
     "id": "DF-05.1",
     "title": "accurate"
   },
@@ -2524,6 +3276,34 @@
     "title": "accurate"
   },
   {
+    "id": "DF-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.7",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.8",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.9",
+    "title": "accurate"
+  },
+  {
     "id": "DF-09.1",
     "title": "accurate"
   },
@@ -2544,6 +3324,10 @@
   },
   {
     "id": "DF-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-12.2",
     "title": "accurate"
   },
   {
@@ -2580,6 +3364,30 @@
   },
   {
     "id": "DF-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-18.4",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-18.5",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-20.1",
     "title": "accurate"
   },
   {
@@ -2967,7 +3775,67 @@
     "title": "accurate"
   },
   {
+    "id": "EA-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-17.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-19.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-19.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-19.5",
+    "title": "accurate"
+  },
+  {
     "id": "EC-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-01.4",
     "title": "accurate"
   },
   {
@@ -3099,6 +3967,202 @@
     "title": "accurate"
   },
   {
+    "id": "EC-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-10.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-10.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-14.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-14.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-14.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-14.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-16.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-16.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-16.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-18.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-18.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-18.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-18.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-19.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-19.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-19.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-19.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-21.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-21.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-21.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-21.5",
+    "title": "accurate"
+  },
+  {
     "id": "EG-01.1",
     "title": "accurate"
   },
@@ -3182,6 +4246,86 @@
     "title": "accurate"
   },
   {
+    "id": "EG-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-09.10",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-10.3",
+    "title": "accurate"
+  },
+  {
     "id": "EL-01.1",
     "title": "accurate"
   },
@@ -3211,6 +4355,14 @@
   },
   {
     "id": "EL-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-02.3",
     "title": "accurate"
   },
   {
@@ -3429,6 +4581,50 @@
   },
   {
     "id": "EL-13.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-16.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-05.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-05.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-06.6",
     "title": "accurate"
   },
   {
@@ -3655,6 +4851,10 @@
     "title": "accurate"
   },
   {
+    "id": "ES-07.2",
+    "title": "accurate"
+  },
+  {
     "id": "ES-08.1",
     "title": "accurate"
   },
@@ -3770,6 +4970,10 @@
     "title": "accurate"
   },
   {
+    "id": "FL-09.3",
+    "title": "accurate"
+  },
+  {
     "id": "FL-11.1",
     "title": "accurate"
   },
@@ -3827,6 +5031,22 @@
   },
   {
     "id": "FL-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-17.4",
     "title": "accurate"
   },
   {
@@ -3897,6 +5117,86 @@
   },
   {
     "id": "GR-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.4",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.5",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.6",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.7",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.8",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-17.9",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-18.4",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-18.5",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-18.6",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-11.4",
     "title": "accurate"
   },
   {
@@ -4020,6 +5320,22 @@
     "title": "accurate"
   },
   {
+    "id": "IC-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-06.4",
+    "title": "accurate"
+  },
+  {
     "id": "IC-07.1",
     "title": "accurate"
   },
@@ -4029,6 +5345,30 @@
   },
   {
     "id": "IC-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-09.2",
     "title": "accurate"
   },
   {
@@ -4305,6 +5645,26 @@
     "title": "accurate"
   },
   {
+    "id": "KN-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-14.4",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-14.5",
+    "title": "accurate"
+  },
+  {
     "id": "MB-01.1",
     "title": "accurate"
   },
@@ -4334,6 +5694,14 @@
   },
   {
     "id": "MB-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-02.6",
     "title": "accurate"
   },
   {
@@ -4409,6 +5777,18 @@
   },
   {
     "id": "MB-04.16",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-04.17",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-04.18",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-04.19",
     "title": "accurate"
   },
   {
@@ -4564,6 +5944,14 @@
     "title": "accurate"
   },
   {
+    "id": "MB-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-10.6",
+    "title": "accurate"
+  },
+  {
     "id": "MB-11.1",
     "title": "accurate"
   },
@@ -4601,6 +5989,30 @@
   },
   {
     "id": "MB-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-18.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-18.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-18.6",
     "title": "accurate"
   },
   {
@@ -4680,7 +6092,39 @@
     "title": "accurate"
   },
   {
+    "id": "MD-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-07.4",
+    "title": "accurate"
+  },
+  {
     "id": "MD-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-09.3",
     "title": "accurate"
   },
   {
@@ -4704,6 +6148,102 @@
   },
   {
     "id": "MD-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-11.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-11.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-11.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-12.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-12.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-14.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-15.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-15.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-15.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-16.3",
     "title": "accurate"
   },
   {
@@ -4756,6 +6296,14 @@
   },
   {
     "id": "MF-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-04.3",
     "title": "accurate"
   },
   {
@@ -4860,6 +6408,38 @@
   },
   {
     "id": "MF-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-12.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-12.5",
     "title": "accurate"
   },
   {
@@ -5411,6 +6991,22 @@
     "title": "accurate"
   },
   {
+    "id": "MR-09.11",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-09.12",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-09.13",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-09.14",
+    "title": "accurate"
+  },
+  {
     "id": "MR-10.1",
     "title": "accurate"
   },
@@ -5476,6 +7072,34 @@
   },
   {
     "id": "MR-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-17.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-18.3",
     "title": "accurate"
   },
   {
@@ -6035,6 +7659,38 @@
     "title": "accurate"
   },
   {
+    "id": "NP-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-15.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-15.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-15.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-15.7",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-15.8",
+    "title": "accurate"
+  },
+  {
     "id": "NR-01.1",
     "title": "broad",
     "name": "Unique continuous beta-stability minimum in the quadratic mass model",
@@ -6127,6 +7783,102 @@
   },
   {
     "id": "NR-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-05.8",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-06.8",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-07.8",
     "title": "accurate"
   },
   {
@@ -6235,6 +7987,38 @@
   },
   {
     "id": "OR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-10.3",
     "title": "accurate"
   },
   {
@@ -6547,6 +8331,46 @@
   },
   {
     "id": "PP-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-17.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-17.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-17.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-12.4",
     "title": "accurate"
   },
   {
@@ -7337,6 +9161,26 @@
     "title": "accurate"
   },
   {
+    "id": "QA-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-18.1",
+    "title": "accurate"
+  },
+  {
     "id": "QD-01.1",
     "title": "narrow",
     "name": "Existence of a finite-dimensional propagator",
@@ -7499,6 +9343,10 @@
     "title": "accurate"
   },
   {
+    "id": "QD-08.3",
+    "title": "accurate"
+  },
+  {
     "id": "QF-05.1",
     "title": "accurate"
   },
@@ -7539,6 +9387,70 @@
     "title": "accurate"
   },
   {
+    "id": "QF-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-17.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-19.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-19.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-12.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-12.7",
+    "title": "accurate"
+  },
+  {
     "id": "QI-01.1",
     "title": "accurate"
   },
@@ -7548,6 +9460,14 @@
   },
   {
     "id": "QI-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-01.5",
     "title": "accurate"
   },
   {
@@ -7663,6 +9583,14 @@
     "title": "accurate"
   },
   {
+    "id": "QI-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-08.5",
+    "title": "accurate"
+  },
+  {
     "id": "QI-11.1",
     "title": "accurate"
   },
@@ -7719,6 +9647,14 @@
     "title": "accurate"
   },
   {
+    "id": "QI-13.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-13.7",
+    "title": "accurate"
+  },
+  {
     "id": "QI-14.1",
     "title": "accurate"
   },
@@ -7752,6 +9688,30 @@
   },
   {
     "id": "QI-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-19.2",
     "title": "accurate"
   },
   {
@@ -8019,6 +9979,18 @@
     "title": "accurate"
   },
   {
+    "id": "QM-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-14.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-14.5",
+    "title": "accurate"
+  },
+  {
     "id": "QM-15.1",
     "title": "accurate"
   },
@@ -8104,6 +10076,38 @@
   },
   {
     "id": "QM-16.12",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-17.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-17.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-19.1",
     "title": "accurate"
   },
   {
@@ -8295,6 +10299,10 @@
     "title": "accurate"
   },
   {
+    "id": "RS-01.3",
+    "title": "accurate"
+  },
+  {
     "id": "RS-02.1",
     "title": "accurate"
   },
@@ -8387,6 +10395,10 @@
   },
   {
     "id": "RS-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-07.4",
     "title": "accurate"
   },
   {
@@ -8526,6 +10538,22 @@
     "title": "accurate"
   },
   {
+    "id": "RS-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-14.1",
+    "title": "accurate"
+  },
+  {
     "id": "RT-01.1",
     "title": "accurate"
   },
@@ -8559,6 +10587,10 @@
   },
   {
     "id": "RT-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-05.2",
     "title": "accurate"
   },
   {
@@ -8732,6 +10764,50 @@
     "title": "accurate"
   },
   {
+    "id": "SF-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-10.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-10.7",
+    "title": "accurate"
+  },
+  {
     "id": "SM-01.1",
     "title": "accurate"
   },
@@ -8785,6 +10861,14 @@
   },
   {
     "id": "SM-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-02.4",
     "title": "accurate"
   },
   {
@@ -8852,6 +10936,14 @@
     "title": "accurate"
   },
   {
+    "id": "SM-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-10.5",
+    "title": "accurate"
+  },
+  {
     "id": "SM-11.1",
     "title": "accurate"
   },
@@ -8895,6 +10987,10 @@
     "title": "accurate"
   },
   {
+    "id": "SM-12.4",
+    "title": "accurate"
+  },
+  {
     "id": "SM-13.1",
     "title": "accurate"
   },
@@ -8908,6 +11004,38 @@
   },
   {
     "id": "SM-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-15.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-15.5",
     "title": "accurate"
   },
   {
@@ -9039,6 +11167,194 @@
   },
   {
     "id": "SP-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-11.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.9",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.10",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.11",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.12",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.13",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-12.14",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-14.9",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-15.8",
     "title": "accurate"
   },
   {
@@ -9338,6 +11654,38 @@
     "title": "accurate"
   },
   {
+    "id": "SR-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-01.18",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-01.19",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-01.20",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-01.21",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-08.7",
+    "title": "accurate"
+  },
+  {
     "id": "SS-01.1",
     "title": "accurate"
   },
@@ -9430,6 +11778,10 @@
     "title": "accurate"
   },
   {
+    "id": "SS-02.21",
+    "title": "accurate"
+  },
+  {
     "id": "SS-04.1",
     "title": "accurate"
   },
@@ -9467,6 +11819,26 @@
   },
   {
     "id": "SS-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-09.4",
     "title": "accurate"
   },
   {
@@ -9617,6 +11989,26 @@
   },
   {
     "id": "SY-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-14.4",
     "title": "accurate"
   },
   {
@@ -9824,6 +12216,118 @@
     "title": "accurate"
   },
   {
+    "id": "TH-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-18.4",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-19.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.4",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.5",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.6",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.7",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.8",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-20.9",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-21.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-22.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-22.4",
+    "title": "accurate"
+  },
+  {
     "id": "VR-01.1",
     "title": "accurate"
   },
@@ -9920,6 +12424,46 @@
     "title": "accurate"
   },
   {
+    "id": "VR-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-10.4",
+    "title": "accurate"
+  },
+  {
     "id": "QD-09.1",
     "title": "accurate"
   },
@@ -9938,9 +12482,3126 @@
   {
     "id": "QD-10.3",
     "title": "accurate"
-  }
-  ,{
+  },
+  {
+    "id": "QD-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-15.1",
+    "title": "accurate"
+  },
+  {
     "id": "EM-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-20.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-20.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-20.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-13.2",
+    "title": "broad",
+    "name": "Hermiticity of the finite Watson Hamiltonian under adjoint reciprocity",
+    "suggested_name": "Hermiticity of the finite Watson Hamiltonian when mu is adjoint reciprocal and J, pi, and vib are Hermitian",
+    "reason": "The Lean declaration also requires every J_a, pi_a, and vib matrix to be Hermitian."
+  },
+  {
+    "id": "VR-15.1",
+    "title": "broad",
+    "name": "Nonzero coupling moves the two eigenlevels strictly outside the unperturbed interval",
+    "suggested_name": "Nonzero coupling places the defined lower and upper energies strictly beyond the bare interval",
+    "reason": "This declaration proves the interval inequalities for the defined scalar formulas; the companion theorem constructs eigenvectors that identify them as eigenvalues."
+  },
+  {
+    "id": "VR-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.6",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.7",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-10.8",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-09.7",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-11.4",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-11.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-26.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-27.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-27.3",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-27.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-28.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-11.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-25.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-28.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-28.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-28.4",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-31.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.10",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.11",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.12",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-24.13",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.10",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.11",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.12",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.13",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.14",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.15",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.16",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-23.17",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-29.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-33.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-33.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-33.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-33.4",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-21.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-21.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-21.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PL-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PL-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-21.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-21.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-35.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-35.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-34.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-34.3",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-36.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-36.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-36.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-36.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-23.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-23.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-23.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-37.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-37.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-24.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-24.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-24.4",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-38.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-38.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-38.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-35.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-35.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-39.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-40.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-41.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-41.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-32.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-32.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-32.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-33.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-33.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-33.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-42.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-43.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-35.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-35.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-35.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-35.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-44.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-44.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-44.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-36.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-36.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-36.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-27.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-27.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-33.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-33.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-45.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-37.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-24.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-24.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-38.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-38.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-38.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-38.4",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-28.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-28.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-28.4",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-28.5",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-28.6",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-28.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-33.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-46.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-46.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-46.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-46.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-25.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-25.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-25.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-25.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-25.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-25.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-18.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-26.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-29.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-36.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-36.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-30.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-30.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-30.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-30.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-23.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-23.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-23.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-47.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-27.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-27.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-15.4",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-19.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-14.2",
+    "title": "broad",
+    "name": "Positive squared transition moment for a vanishing constant electronic dipole",
+    "suggested_name": "With zero constant dipole, the squared transition moment is positive iff the first-order sum is nonzero",
+    "reason": "标题只列常数电子偶极为零，未点明一阶加权和非零这一正强度的充要条件。"
+  },
+  {
+    "id": "VR-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-48.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-48.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-31.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-31.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-31.4",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.4",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.5",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.6",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.7",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.8",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.9",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.10",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.11",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.12",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.13",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.14",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.15",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.16",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.17",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.18",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.19",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.20",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.21",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.22",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-30.23",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-19.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-19.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-19.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-49.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-49.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-49.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-49.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-49.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-49.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-49.7",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-26.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-27.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-27.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-17.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-17.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-50.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-30.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-51.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-51.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-51.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-51.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-51.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-52.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-52.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-52.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-53.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-53.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-53.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-53.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-54.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-54.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.7",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-55.8",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-56.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-56.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-56.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-57.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-57.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-57.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-57.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-57.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-57.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-57.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-58.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-58.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-58.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-37.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-37.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-37.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-37.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-26.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-26.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-26.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-59.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-59.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-39.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-38.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-38.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-38.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-38.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-38.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-38.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-24.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-24.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-32.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-32.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-32.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-60.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-60.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-60.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-61.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-62.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-62.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-62.3",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-20.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-34.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-63.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-63.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-63.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-63.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-18.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-64.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-32.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-32.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-65.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-65.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-65.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-66.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-66.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-66.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-40.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-40.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-40.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-27.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-27.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-27.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-27.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.8",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.9",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-39.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-67.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-41.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-41.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-68.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-40.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-28.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-04.6",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-04.7",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-04.8",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-04.9",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-13.5",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-21.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-24.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-22.3",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-22.4",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-12.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-12.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-13.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-13.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-13.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-13.8",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-08.24",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-08.25",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-08.26",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-08.27",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-08.28",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-69.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-69.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-69.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-70.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-71.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-71.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-71.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-72.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-73.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-74.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-75.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-76.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-76.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-76.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-77.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-33.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-33.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-33.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-33.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-01.14",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-01.15",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-05.24",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-02.7",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-24.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-11.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-46.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-23.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-19.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-42.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-35.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-35.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-41.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-41.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-41.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-22.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-22.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-29.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PL-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-42.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-42.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-18.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-33.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-33.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-78.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-78.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-34.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-22.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-43.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-35.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-35.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-35.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-35.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-35.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-44.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-23.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-23.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-79.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-79.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-79.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-79.4",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-32.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-32.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-80.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-80.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-45.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-81.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-29.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-29.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-12.4",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-12.5",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-12.6",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-12.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-36.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-36.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-33.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-25.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-82.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-82.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-82.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-83.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-83.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-84.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-84.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-20.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-20.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-30.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-85.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-85.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-46.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-46.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-47.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-47.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-48.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-48.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FL-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.7",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.8",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.9",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.10",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.11",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-52.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-52.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-52.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-37.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-24.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-24.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-29.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-29.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-30.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-30.3",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-50.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-50.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-51.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-51.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-86.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-23.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-23.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-49.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-49.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-31.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-31.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-31.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-31.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-87.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-30.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-30.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-30.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-88.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-88.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-34.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-32.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-25.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-89.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-38.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-38.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-38.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-38.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-38.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-39.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-39.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-39.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-54.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-54.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-26.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-90.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-36.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-53.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-53.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-53.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-28.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-28.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-28.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-32.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-32.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-32.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-31.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-31.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-31.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-31.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-55.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-55.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-55.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-91.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-92.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-56.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-56.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-43.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-43.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-43.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-43.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-93.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-35.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-35.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-35.3",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-35.4",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-36.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-36.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-36.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-94.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-94.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-27.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-27.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-95.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-95.2",
     "title": "accurate"
   }
 ]

@@ -1,0 +1,32 @@
+{
+  "area": "SemiHamiltonian",
+  "searched": "Pinned author tag and selected Lean modules",
+  "entries": [
+    {
+      "name": "semi-hamiltonian",
+      "url": "https://github.com/siqiliu-tsinghua/semi-hamiltonian",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Algebraic Tsarev compatibility for diagonal hydrodynamic-type systems"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/siqiliu-tsinghua/semi-hamiltonian/tree/6104ca56a55500bf7ee7bdf4eafa71ad2fdf2c2c",
+        "https://github.com/siqiliu-tsinghua/semi-hamiltonian/blob/6104ca56a55500bf7ee7bdf4eafa71ad2fdf2c2c/LICENSE",
+        "https://github.com/siqiliu-tsinghua/semi-hamiltonian/blob/6104ca56a55500bf7ee7bdf4eafa71ad2fdf2c2c/SemiHamiltonian/Basic.lean",
+        "https://github.com/siqiliu-tsinghua/semi-hamiltonian/blob/6104ca56a55500bf7ee7bdf4eafa71ad2fdf2c2c/SemiHamiltonian/Tsarev.lean"
+      ],
+      "notes": "Author tag v0.1.0. Commutative rings k and R with Algebra k R, commuting coordinate derivations, a diagonal system with Dⱼ(vᵢ)=aᵢⱼ(vⱼ−vᵢ) and unit off-diagonal speed differences. Formal mixed-derivative compatibility. The result leaves analytic local existence, solvability by the generalized hodograph method and PDE solutions outside its scope. Targeted Lake and selected declaration axiom checks passed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

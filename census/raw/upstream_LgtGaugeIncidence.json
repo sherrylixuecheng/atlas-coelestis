@@ -1,0 +1,30 @@
+{
+  "area": "LgtGaugeIncidence",
+  "searched": "Pinned release source inspection",
+  "entries": [
+    {
+      "name": "lgt-recoverability-wilson-2d-v2",
+      "url": "https://github.com/lluiseriksson/lgt-recoverability-wilson-2d-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Finite Z2 gauge incidence and flux-loop certificates on two explicit tori"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/lgt-recoverability-wilson-2d-v2/blob/76ef37360bb436b67e0b930548168c6221a6da20/lean/LgtRecoverabilityWilsonV2.lean"
+      ],
+      "notes": "Explicit natural-number link bitmasks for 3x2 and 4x2 square tori. Every star/plaquette overlap has even parity, and XORs of all stars or all plaquettes vanish. On the 4x2 torus the two supplied flux masks have even plaquette overlap, and four column masks are pairwise disjoint and cover the 16 links. These are finite F2 incidence certificates. No operator-algebra identification, recovery-length or confinement theorem is asserted. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

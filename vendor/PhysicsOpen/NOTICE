@@ -1,0 +1,33 @@
+physics-open-problems-lean
+Copyright 2026 Thiago Campos (GitHub: mucoucah)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains material copied or adapted from:
+
+  LiebThirring — "Stability of Matter in Lean: Lieb–Thirring, Ionization, the
+  Thermodynamic Limit and Thomas–Fermi Theory"
+  Copyright (c) 2026 Scott Armstrong, Amélie Loher. All rights reserved.
+  Released under the Apache License 2.0.
+  https://github.com/scottnarmstrong/LiebThirring (commit 8bf4656f07f5aaa227b0b850d77b16976915bbd4)
+
+  * PhysicsOpen/Convexity.lean and stage2-liebthirring/PhysicsOpenLT/Convexity.lean:
+    definitions copied from LiebThirringAudit/Challenge/StabilityOfMatter.lean
+    (modified: namespace changed to PhysicsOpen.Coulomb; `@[expose]` attribute removed).
+  * stage2-liebthirring/PhysicsOpenLT/AtomSuperadditivity.lean:
+    the proof of `block_bound` is adapted from
+    LiebThirring.atomicGroundStateEnergy_mul_norm_sq_le_selectedEnergy_of_finite
+    (LiebThirring/Ionization/EscapingSelectedEnergy.lean), modified to stop before its final step
+    and to take the attraction finiteness as a hypothesis; the proof of `rep_eq_pairs` is copied
+    from the private lemma electronRepulsion_eq_sectorIncreasingPairs
+    (LiebThirring/Ionization/EscapingSectorKernels.lean).
+  * stage2-liebthirring/PhysicsOpenLT/MoleculeSuperadditivity.lean:
+    the proof of `mol_block_bound` is adapted from the same LiebThirring lemma
+    (atomicGroundStateEnergy_mul_norm_sq_le_selectedEnergy_of_finite), generalized from one
+    nucleus to M nuclei (keeping the nuclear-repulsion term); `mol_core` follows the structure of
+    `core` in AtomSuperadditivity.lean.
+  * stage2-liebthirring depends on the LiebThirring library (not vendored); AtomLargeN.lean uses
+    its theorems electron_count_lt_of_atomic_binding (Lieb's bound) and
+    atomicGroundStateEnergy_antitone.
+
+All other files are original to this repository.

@@ -1,0 +1,31 @@
+{
+  "area": "PaulTrap3D",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "paul-trap-3d-harmonic-lattice",
+      "url": "https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "D4h harmonic RF potential and explicit nondegenerate critical sites"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice/blob/128bbf7c1e41916c95986ce5d9046b05de2f0c88/lean/PaulTrap3D/EarnshawToPaul.lean",
+        "https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice/blob/128bbf7c1e41916c95986ce5d9046b05de2f0c88/lean/PaulTrap3D/ReconfigurableD4h.lean"
+      ],
+      "notes": "Selected declarations only. Author-deposited Zenodo v1.0.0 (https://doi.org/10.5281/zenodo.24642156), GitHub commit 128bbf7c1e41916c95986ce5d9046b05de2f0c88. The archive and selected GitHub files and MIT license match byte for byte. The specified real quartic D4h RF spatial potential has zero Laplacian. The Cross-5, Octa-7 and Crown-13 parameter choices give the listed nondegenerate critical sites with the stated radius bounds. These are explicit witnesses, not exhaustive counts or a proof of Floquet stability, electrode synthesis, or ion transport. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

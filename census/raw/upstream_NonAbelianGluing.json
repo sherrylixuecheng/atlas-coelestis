@@ -1,0 +1,30 @@
+{
+  "area": "NonAbelianGluing",
+  "searched": "Pinned upstream release and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "nonabelian-gluing-variety-lean4",
+      "url": "https://github.com/sntntHb/nonabelian-gluing-variety-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Equivariant regional gauge gluing by double cosets"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/sntntHb/nonabelian-gluing-variety-lean4/blob/4dbf48694b188be79902a0d41e67901fbba7081a/NonAbelianGluing.lean"
+      ],
+      "notes": "Given the formal groups, actions and compatible restriction maps, matched boundary data yield a bijection between realizable twists modulo left and right stabilizer actions and the defined glued-state space. A finite S3 example covers the group by two specified double cosets. Constructing smooth Yang–Mills jet spaces or establishing global compact-Lie or gauge-fixing results is outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

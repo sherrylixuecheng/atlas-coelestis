@@ -16,6 +16,12 @@ window.AtlasAtomicStorage = (() => {
       return {value: record.value, version, legacy: record.legacy, legacyChanged: legacyNow !== record.legacy};
     } catch (_) { return {error: 'unavailable'}; }
   }
+  function compare(current, baseline) {
+    if (current.error) return 'unavailable';
+    if (current.legacyChanged || (baseline && current.legacy !== baseline.legacy)) return 'legacy-changed';
+    if (baseline && current.version !== baseline.version) return 'changed';
+    return '';
+  }
   async function write(key, state, next) {
     if (!navigator.locks || typeof navigator.locks.request !== 'function' ||
         !state || state.error || typeof next !== 'string') return {status: 'unavailable'};
@@ -29,5 +35,5 @@ window.AtlasAtomicStorage = (() => {
       });
     } catch (_) { return {status: 'unavailable'}; }
   }
-  return {keyFor, read, write};
+  return {keyFor, read, write, compare};
 })();

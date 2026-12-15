@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4.36.0 formal verification archive, please cite it alongside the Volume III Preprint and Companion Software."
+title: "TriBody Special Series Vol. III - Lean 4.36.0 Formal Verification Archive"
+version: "v1.5-Quad-Final"
+date-released: "2026-12-08"
+license: "CC-BY-4.0"
+authors:
+  - family-names: "Ghulam-e-Shah-e-Unmani"
+    given-names: "Arya Arunachala Ananda"
+    affiliation: "BhutaDamaraSena R&D Labs, Aghora Abraham Global LLC"
+references:
+  - type: article
+    title: "Relativistic Chaos Separators: SALI, FTLE, and Frame-Dragging Artin Braids"
+    doi: "10.5281/zenodo.24935391"
+  - type: software
+    title: "TriBody Special Series Vol. III Companion Software"
+    doi: "10.5281/zenodo.24974257"

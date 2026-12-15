@@ -6,6 +6,18 @@ A star records a theory in a specified setting. It may contain several [individu
 
 ## Local declarations · 本库声明
 
+The folio credits each source separately. 本库证明、原库与移植修正分别署名。
+
+| Example · 示例 | Credit · 署名 |
+|---|---|
+| Local declaration · 本库声明 | Proved by GPT-6.2 Sol medium |
+| Upstream source · 原库来源 | Imported from lean_dft |
+| Ported file · 移植修正 | Imported from PhotoLean and fixed by Claude Opus 5.5 medium |
+
+`by` identifies the local proof author. Historical Claude Opus 5.5 credits use the project's “medium” label by convention. Older records do not always preserve the effort setting. [Port credits](../catalog/ports/fixes.toml) map exact vendor-relative paths to `fixed_by`. Check each library's PORTING.md for what changed. A fix may affect only compatibility elsewhere in that file. An absent credit does not establish byte identity.
+
+`by` 记录本库证明作者。历史记录中的 Claude Opus 5.5 按项目约定统一显示为 medium，旧记录未必保存了实际推理档位。`fixed_by` 按文件记录修正模型，已知改过但无法确认模型的记为 `unknown`。具体改动见各库 PORTING.md。文件有改动不代表其中每个定理都被修改。未登记修正者也不能据此认定文件逐字节相同。认领、复验和人工审核均不改变作者署名。
+
 | Catalogue field | Meaning / 含义 |
 |---|---|
 | `status = "proved"` | A local proof declaration, including wrappers. 本库有证明声明，可能调用上游已经证明的同一结果。 |
@@ -18,6 +30,10 @@ Record the attribution in `by` and the upstream entry in `from` where applicable
 
 - [QM-02](../Coelestis/QuantumFoundations/Variational.lean) proves that two definitions of ground energy agree. The variational bound and attainment come from [FormalChem](../vendor/FormalChem/ChemPaperLib/QuantumChemistry/VariationalPrinciple.lean), specifically `rayleigh_ge_groundEnergy` and `groundEnergy_attained`. 本库完成基态能量定义的等价转换，上界和取等证明归于 FormalChem。
 - EM-02's proof, from MAS_QAS project E task T4, was previously held back (git `fa55326`) and has since been provisionally reinstated. Statement review and the sandboxed comparator remain pending. EM-02 证明此前暂缓入库，现已暂时重新收录，命题审核与沙箱比较器仍待完成。
+
+移植署名与本库证明作者分开记录。FermionicLean 的兼容性修正由 GPT-6.1 Sol medium 完成，LocalityLean 的修正由 GPT-6 Luna high 完成。两者的目标定理均保留上游署名。
+
+Port credits are separate from local proof authorship. GPT-6.1 Sol medium adapted FermionicLean dependencies and GPT-6 Luna high adapted LocalityLean dependencies. The selected theorems retain their upstream attribution.
 
 ## File comparison · 文件比对
 

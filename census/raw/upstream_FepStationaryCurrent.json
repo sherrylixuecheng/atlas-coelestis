@@ -1,0 +1,32 @@
+{
+  "area": "FepStationaryCurrent",
+  "searched": "Pinned release and selected Lean declarations",
+  "entries": [
+    {
+      "name": "fep_formal (finite stationary probability currents)",
+      "url": "https://github.com/ActiveInferenceInstitute/fep_formal",
+      "kind": "library",
+      "license": "CC-BY-4.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "3 selected and supporting Lean modules",
+      "sorry": "none in audited declarations",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Stationary probability currents and circulating steady state in finite rate models"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/ActiveInferenceInstitute/fep_formal/blob/96bf714d91c088e79b9dea54af0f9151f70de64f/lean/FepSketches/helmholtz_ao_ness.lean#L188",
+        "https://github.com/ActiveInferenceInstitute/fep_formal/blob/96bf714d91c088e79b9dea54af0f9151f70de64f/lean/FepSketches/helmholtz_ao_ness.lean#L249",
+        "https://github.com/ActiveInferenceInstitute/fep_formal/blob/96bf714d91c088e79b9dea54af0f9151f70de64f/lean/FepSketches/helmholtz_ao_ness.lean#L323"
+      ],
+      "notes": "For finite rate generators, a full-support law gives an exact edge-current expression in terms of its law-weighted circulation component. For every stationary law, the current has zero divergence at each node. The uniform law on an explicitly oriented three-cycle is stationary with nonzero circulation. The identities are for finite continuous-time Markov rate matrices. They do not construct a continuum diffusion, prove a continuum Helmholtz–Ao decomposition, or establish an empirical free-energy principle. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

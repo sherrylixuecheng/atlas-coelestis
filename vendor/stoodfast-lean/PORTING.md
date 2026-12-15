@@ -1,5 +1,14 @@
 # stoodfast-lean, vendored for Lean v4.37.0-rc2
 
+## Atlas selection · 2026-12-15
+
+The current workspace retains 69 Lean files under the original module names.
+Atlas omitted 93 files from the earlier port, including upstream umbrella imports,
+after checking the local and catalogue dependency graph. The retained files include
+support for documented port changes and reference material. No retained proof was
+rewritten. The original licence and notices remain in this directory.
+The file counts, umbrella targets and build results below describe the initial port.
+
 - Upstream: https://github.com/mark-hallam/stoodfast-lean, commit `7b1c15a06b9442f39abb4b79c4e30c23312b3252`
   (2026-12-10), Lean v4.36.0 / Mathlib v4.36.0 (fc4f59e5). Apache-2.0 (`LICENSE`).
 - Copied: `Stoodfast/`, `Stoodfast.lean`, `LICENSE` (162 .lean files).

@@ -1,0 +1,30 @@
+{
+  "area": "QPRigidity",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "quantum-phasespace-rigidity",
+      "url": "https://github.com/0thernes/quantum-phasespace-rigidity",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "No canonical four-party cyclic graph AME condition in even local dimension"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/quantum-phasespace-rigidity/blob/c12d112bce9e049ae0ddebcb70cd364241a62f61/lean/QPRigidity/AMEGraph.lean"
+      ],
+      "notes": "Selected declarations only. Only the explicit combinatorial IsAMEGraph condition for canonical cyclic graph adjacency matrices is selected. No claim about all quantum states or arbitrary stabilizer subgroups. Scientific human review pending. Pinned LICENSE contains Apache 2.0 text but GitHub licence classifier reports NOASSERTION; admit.py cannot accept without manual licence review. Source root is lean/."
+    }
+  ],
+  "gaps": []
+}

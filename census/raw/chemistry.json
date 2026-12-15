@@ -1169,7 +1169,7 @@
     {
      "n": 5,
      "items": [
-      "counterexamples to the total-current Hohenberg-Kohn conjecture (ERC-REGAL/mag_hk, NOASSERTION, 141 files; background operator-theory results entered as hypotheses)",
+      "counterexamples to the total-current Hohenberg–Kohn conjecture (ERC-REGAL/mag_hk, Lean formalization CC0-1.0 at author tag v1; operator-theory results are explicit hypotheses; DF-25 selects only radial ordering support)",
       "QEDFT for the Pauli-Fierz Hamiltonian, unique continuation for Pauli-Fierz, transverse spin-gradient approximation in noncollinear SDFT (xyzw/qedft_pf_pub, xyzw/pf_ucp, xyzw/tsga_sdft; no licence; 300-1300 files)"
      ]
     },

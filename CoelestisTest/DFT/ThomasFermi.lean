@@ -1,4 +1,4 @@
-import CoelestisStatements.DFT.ThomasFermi
+import Coelestis.DFT.ThomasFermi
 
 /-!
 # Checks for atomic Thomas–Fermi scaling

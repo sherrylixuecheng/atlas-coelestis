@@ -4,9 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
 <title>Spatial Atlas · Atlas Coelestis</title>
+<link rel="icon" href="assets/moon.webp">
 <link rel="stylesheet" href="css/design.css">
 <link rel="stylesheet" href="css/spatial-3d.css">
+<link rel="stylesheet" href="css/spatial-experience.css">
+<link rel="stylesheet" href="css/stellar-orbits.css">
+<link rel="stylesheet" href="css/spatial-rooms.css">
 
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/proof-space.css">
+<link rel="stylesheet" href="css/sky-time.css">
 <main class="atlas-room">
   <header>
     <a class="back" href="./index.html?lang=en">← <span lang="zh">返回二维星图</span> · Return to 2D atlas</a>
@@ -31,12 +38,18 @@
     <button id="home">归位 · Home</button>
     <button id="advance" aria-label="前进 · Forward">＋</button>
   </nav>
+  <div class="finder"><label for="search">搜索星图 · Search the atlas</label><input id="search" type="search" autocomplete="off" placeholder="Theory, proposition, direction"><div id="results" role="list" aria-live="polite"></div></div>
+  <div id="spatial-tools"></div>
+  <div id="hover-preview" hidden></div>
+  <div class="compass" aria-hidden="true"><span>▲</span><small>ATLAS<br>COELESTIS</small></div>
+  <button id="motion" class="motion" type="button" aria-pressed="false"></button>
   <p id="guide"></p>
   <aside class="reading" hidden aria-live="polite">
     <button id="dismiss" aria-label="关闭 · Close">×</button>
     <p class="eyebrow"><span lang="zh">当前选中</span> · SELECTED THEORY</p>
     <h2 id="title">选一颗星 · Choose a star</h2>
     <p id="description"><span lang="zh">每颗星代表一条理论。选中后，沿亮起的连线探索相关条目。</span> Each star is a theory. Select one to trace its catalogue links.</p>
+    <div id="star-tools"></div>
     <a id="open-entry" href="./" hidden><span lang="zh">在星图中打开手稿</span> · Open manuscript in the atlas ↗</a>
   </aside>
 </main>
@@ -46,6 +59,20 @@
 <script src="js/spatial.js"></script>
 <script src="js/spatial-titles.js"></script>
 <script src="js/desktop-3d.js"></script>
+<script src="js/orbit-data.js"></script>
+<script src="js/spatial-proof.js"></script>
+<script src="js/stellar-orbits.js"></script>
+<script src="js/concordance.js"></script>
+<script src="js/notation.js"></script>
+<script src="js/nocturne.js"></script>
+<script src="js/atomic-storage.js"></script>
+<script src="js/reading-notes-bridge.js"></script>
+<script src="js/spatial-rooms.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/gallery-walk.js"></script>
+<script src="js/sky-time.js"></script>
+<script src="js/proof-space.js"></script>
+<script src="js/spatial-experience.js"></script>
 <script>
 (() => {
   const lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
@@ -53,9 +80,22 @@
   for (const slot of document.querySelectorAll('.legend [data-mag]')) {
     slot.append(StarGlyphs.glyphCanvas(+slot.dataset.mag, 18));
   }
-  document.querySelector('.back').href = './index.html?lang=' + lang;
-  document.getElementById('vr-entry').href = './xr-preview.html?lang=' + lang;
+  const params = new URLSearchParams(location.search);
+  const initialStar = params.get('star');
+  const back = document.querySelector('.back'), vr = document.getElementById('vr-entry');
+  function syncLinks(id) {
+    const query = new URLSearchParams({lang});
+    if (id) query.set('star', id);
+    back.href = './index.html?' + query;
+    vr.href = './xr-preview.html?' + query;
+    history.replaceState(null, '', location.pathname + '?' + query + location.hash);
+  }
+  syncLinks(initialStar);
   const translate = Atlas.translator(() => lang);
+  back.textContent = translate('← 二维星图','← 2D atlas');
+  vr.textContent = translate('进入 VR ↗','Open VR ↗');
+  document.querySelector('summary').textContent = translate('图例','Key');
+  document.querySelector('.finder label').textContent = translate('搜索星图','Search the atlas');
   document.getElementById('guide').textContent = translate('拖动环顾 · 滚轮前后移动 · A / D 侧移 · 点星阅读','Drag to look around · Scroll to travel · A / D to strafe · Select a star');
   fetch('sky.json').then(r => { if (!r.ok) throw new Error(`sky.json: ${r.status}`); return r.json(); })
     .then(data => {
@@ -70,21 +110,95 @@
       const link = document.getElementById('open-entry');
       const chart = document.getElementById('chart');
       const reading = document.querySelector('.reading');
-      const viewer = AtlasDesktop3D.mount(chart, scene, {onSelect: ({theoryId}) => {
+      const labels = [...directions.keys()].map(dir => {
+        const node = scene.nodes.find(n => n.dir === dir), direction = directions.get(dir);
+        return node && direction ? {...node, text: direction[lang] || direction.en} : null;
+      }).filter(Boolean);
+      const preview = document.getElementById('hover-preview');
+      let experience, currentTheoryId=null;
+      function clear() {
+        currentTheoryId=null; reading.hidden = true; viewer.clear(); experience.show(null); syncLinks(null);
+      }
+      const time = SkyTime.mount({data,scene,lang,host:document.getElementById('spatial-tools'),
+        render:()=>viewer.render(),clear,focus:locate,selected:()=>currentTheoryId});
+      function locate(key) {
+        const target=scene.resolve(key);
+        if (!target) return false;
+        if (!time.visible({id:target.theoryId})) time.close();
+        return viewer.focus(target.theoryId,target.propositionId);
+      }
+      const viewer = AtlasDesktop3D.mount(chart, scene, {labels, theories:data.theories, timeline:time,
+        onPlanet:(id,pid,index)=>{viewer.focus(id,pid);experience.approach(byId.get(id),index);},
+        onCamera: camera => { document.querySelector('.compass span').style.transform = `rotate(${-camera.yaw}rad)`; }, onHover: (node, pos) => {
+        const theory = node && byId.get(node.id || node.theoryId);
+        const example=OrbitData.companions[node?.propositionId]?.[node?.companionIndex];
+        preview.hidden = !theory;
+        if (theory) { preview.textContent = example ? translate(...example[2])+' · '+example[1] :
+          (node.specialCase?translate('特例或极限 · ','Special case or limit · '):'')+theory.id+' · '+spatialTitle(theory,lang); preview.style.left = `${pos.x + 15}px`; preview.style.top = `${pos.y + 15}px`; }
+      }, onApproach: node => { const theory = byId.get(node.id); if (theory) experience?.approach(theory); }, onSelect: ({theoryId,propositionId}) => {
+        currentTheoryId=theoryId;
         reading.hidden = false;
         const theory = byId.get(theoryId);
         if (!theory) return;
         title.textContent = spatialTitle(theory, lang);
         const direction = directions.get(theory.dir);
         const directionName = direction ? (direction[lang] || direction.en) : `Direction ${theory.dir}`;
-        description.textContent = `${theory.id} · ${directionName} · ${Atlas.statusLabel(theory.status, translate)}`;
-        link.href = `./?lang=${lang}&star=${encodeURIComponent(theory.id)}`;
+        description.textContent = `${propositionId || theory.id} · ${directionName} · ${Atlas.statusLabel(theory.status, translate)}`;
+        link.href = `./?lang=${lang}&star=${encodeURIComponent(propositionId || theory.id)}`;
         link.hidden = false;
+        syncLinks(propositionId || theory.id);
+        experience?.show(theory,propositionId);
       }});
+      experience = SpatialExperience.mount({data, scene, graph, lang, time,select:locate,
+        openJournal(id) {
+          const params=new URLSearchParams({lang, journal:'annotations'});
+          if(id)params.set('star',id);
+          location.assign('./?'+params);
+        }});
+      // Stop redrawing the sky behind any of the native reading dialogs.
+      const updateVisibility=()=>{
+        const paused=document.hidden || !!document.querySelector('dialog[open]');
+        viewer.setPaused(paused);
+        if (paused) time.pause();
+      };
+      const dialogs=new MutationObserver(updateVisibility);
+      dialogs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open'],childList:true});
+      document.addEventListener('visibilitychange',updateVisibility);
+      updateVisibility();
+      const search = document.getElementById('search'), results = document.getElementById('results');
+      search.placeholder = translate('理论、命题或领域', 'Theory, proposition, direction');
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLocaleLowerCase();
+        results.replaceChildren();
+        if (!query) return;
+        const matches = data.theories.filter(theory => {
+          const direction = directions.get(theory.dir) || {};
+          return [theory.id, theory.name, spatialTitle(theory, 'zh'), spatialTitle(theory, 'en'), direction.zh, direction.en,
+            ...(theory.propositions || []).flatMap(p => [p.id, p.name, p.lean])].some(value => String(value || '').toLocaleLowerCase().includes(query));
+        }).slice(0, 12);
+        if (!matches.length) { results.textContent = translate('没有匹配结果', 'No matching stars'); return; }
+        for (const theory of matches) {
+          const button = document.createElement('button');
+          button.type = 'button'; button.setAttribute('role', 'listitem');
+          const prop=(theory.propositions || []).find(p=>!p.retired && [p.id,p.name,p.lean].some(v=>v?.toLocaleLowerCase()===query));
+          button.textContent = `${prop?.id || theory.id} · ${spatialTitle(theory, lang)}`;
+          button.addEventListener('click', () => { locate(prop?.id || theory.id); results.replaceChildren(); search.value = ''; chart.focus(); });
+          results.append(button);
+        }
+      });
+      search.addEventListener('keydown', event => { if (event.key === 'Enter' && results.querySelector('button')) { event.preventDefault(); results.querySelector('button').click(); } if (event.key === 'Escape') { results.replaceChildren(); search.value = ''; chart.focus(); } });
+      const motion = document.getElementById('motion');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let animated = !reducedMotion.matches;
+      reducedMotion.addEventListener('change',()=>{animated=!reducedMotion.matches;viewer.setMotion(animated);motionLabel();});
+      function motionLabel() { motion.setAttribute('aria-pressed', String(!animated)); motion.textContent = animated ? translate('静止画面', 'Still sky') : translate('开启动效', 'Animate sky'); }
+      motion.addEventListener('click', () => { animated = !animated; viewer.setMotion(animated); motionLabel(); });
+      motionLabel();
+      if (initialStar && !locate(initialStar)) syncLinks(null);
       document.getElementById('advance').onclick = () => viewer.move(.65);
       document.getElementById('retreat').onclick = () => viewer.move(-.65);
       document.getElementById('home').onclick = () => viewer.reset();
-      document.getElementById('dismiss').onclick = () => { reading.hidden = true; viewer.clear(); chart.focus(); };
+      document.getElementById('dismiss').onclick = () => { clear(); chart.focus(); };
     })
     .catch(error => {
       const state = document.getElementById('load-state');

@@ -1,0 +1,31 @@
+{
+  "area": "ParticleOccupation",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "particle-reconstruction-lean-proofs",
+      "url": "https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.37.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 10,
+          "items": [
+            "Finite bipartite occupation matrix and suppression of branch interference by orthonormal tags"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/0de92126cea0d37ea33569319ce513d65c437747/collapse/collapse-from-observation/CollapseFromObservation/Joint.lean",
+        "https://doi.org/10.5281/zenodo.24695588"
+      ],
+      "notes": "For finite complex amplitudes the occupation matrix contracts over the environmental index. It expands into branch outer products weighted by environmental overlaps. Orthonormal tags eliminate cross terms and yield invariance under independent branch rephasing. If the system branches are pairwise orthogonal and at least two have positive squared norm, the reduced matrix cannot be a single outer product. The selected declarations concern finite, potentially unnormalized amplitudes. The cited DOI identifies the pinned software release. The source claims about particle internal spaces, an outcome-selection law and a dynamical collapse mechanism are outside the selected declarations. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

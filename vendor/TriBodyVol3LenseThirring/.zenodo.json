@@ -1,0 +1,15 @@
+{
+  "title": "TriBody Special Series Vol. III - Lean 4.36.0 Formal Verification Archive",
+  "upload_type": "software",
+  "description": "Mathlib-free Lean 4.36.0 / Lake 5.0 standalone formal verification archive (TriBodyVol3 + TriBodyVol3Audit) for TriBody Celestial Mechanics Special Series Volume III: Relativistic Chaos Separators: SALI, FTLE, and Frame-Dragging Artin Braids (v1.5-Quad-Final). Verifies 100% KERNEL_ONLY theorems (0 sorry, 0 native_decide, 0 SAT_LRAT_CERT).",
+  "creators": [{ "name": "Ghulam-e-Shah-e-Unmani, Arya Arunachala Ananda", "affiliation": "BhutaDamaraSena R&D Labs, Aghora Abraham Global LLC" }],
+  "license": "cc-by-4.0",
+  "keywords": ["Lean 4.36.0", "TriBody", "SALI", "FTLE", "Sp(4,R)", "Poincare Section", "Artin Braid", "Reduced Burau", "Squier Unitarity", "Lense-Thirring", "Celestial Mechanics"],
+  "related_identifiers": [
+    { "identifier": "10.5281/zenodo.24935391", "relation": "isSupplementTo", "resource_type": "publication-preprint" },
+    { "identifier": "10.5281/zenodo.24974257", "relation": "isSupplementTo", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.24915900", "relation": "references", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.24961793", "relation": "references", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.24883898", "relation": "isDerivedFrom", "resource_type": "software" }
+  ]
+}

@@ -20,6 +20,7 @@ python3 scripts/readme_progress.py
 if compgen -G "census/raw/*.json" > /dev/null; then python3 scripts/build_census.py; fi
 
 if [[ "${1:-}" == "--lean" ]]; then
+  python3 scripts/check_vendor_imports.py --report build/vendor-imports.tsv
   log=$(mktemp)
   if lake build 2>&1 | tee "$log" | { grep -E "^(✖|error)" || true; }; then
     :

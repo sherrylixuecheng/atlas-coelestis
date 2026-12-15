@@ -1,0 +1,35 @@
+{
+  "area": "ElasticBB84",
+  "searched": "Pinned public release source and license inspection",
+  "gaps": [],
+  "entries": [
+    {
+      "name": "elastic-opaque-qkd",
+      "url": "https://github.com/steve8323/elastic-opaque-qkd",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Exact sifted-bit error probabilities for BB84 intercept–resend"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/2003.06557",
+      "evidence": [
+        "https://github.com/steve8323/elastic-opaque-qkd/releases/tag/v4.0.1",
+        "https://github.com/steve8323/elastic-opaque-qkd/blob/bc23206b4c22849a8e9630fe0a10cd3dd4967779/LICENSE",
+        "https://github.com/steve8323/elastic-opaque-qkd/blob/bc23206b4c22849a8e9630fe0a10cd3dd4967779/lean/VerifiedQKD/RatQ.lean",
+        "https://github.com/steve8323/elastic-opaque-qkd/blob/bc23206b4c22849a8e9630fe0a10cd3dd4967779/lean/VerifiedQKD/QSqrt2.lean",
+        "https://github.com/steve8323/elastic-opaque-qkd/blob/bc23206b4c22849a8e9630fe0a10cd3dd4967779/lean/VerifiedQKD/Quantum.lean",
+        "https://github.com/steve8323/elastic-opaque-qkd/blob/bc23206b4c22849a8e9630fe0a10cd3dd4967779/lean/VerifiedQKD/BB84Attack.lean"
+      ],
+      "notes": "The four real BB84 states use exact rational square-root-of-two arithmetic. Bob measures in Alice’s preparation basis. Eve measures and resends in either the same or conjugate basis, giving bit error probabilities 0 and 1/2 respectively. Her uniform basis choice gives a sifted-bit error probability of 1/4 for each preparation. Only this single-bit attack model is selected. Human scientific review pending."
+    }
+  ]
+}

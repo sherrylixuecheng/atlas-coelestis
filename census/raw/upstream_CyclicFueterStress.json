@@ -1,0 +1,30 @@
+{
+  "area": "CyclicFueterStress",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "Cyclic-Fueter-Theory-Lean",
+      "url": "https://github.com/Kurokawa-rijio/Cyclic-Fueter-Theory-Lean",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.15.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Reduced spherical magnetic Yang–Mills stress identities"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Kurokawa-rijio/Cyclic-Fueter-Theory-Lean/blob/f6b68f4abca57e99e2cfc477486b9552be173dc3/CFT/AlphaII_EYM.lean"
+      ],
+      "notes": "Selected declarations only. Selected from release v0.6.0. In the defined spherical magnetic SU(2) ansatz, the stress components obey −ρ+p_r+2p_T=0. The cap profile gives an isotropic pressure equal to one third of the energy density. The neck profile gives a radial pressure −ρ and tangential pressure ρ. The theorems use the specified profiles and nonzero denominators. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

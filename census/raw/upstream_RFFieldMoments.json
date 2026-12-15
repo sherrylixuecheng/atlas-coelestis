@@ -1,0 +1,31 @@
+{
+  "area": "RFFieldMoments",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "rf-heisenberg-lean",
+      "url": "https://github.com/yeahplus/rf-heisenberg-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.24.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Moments of an independent uniform square random field"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/yeahplus/rf-heisenberg-lean/blob/22b235eb69a65223b6bb5b6a887bea3107152666/RFHeisenberg/FieldLaw.lean",
+        "https://github.com/yeahplus/rf-heisenberg-lean/blob/22b235eb69a65223b6bb5b6a887bea3107152666/RFHeisenberg/FieldMoments.lean"
+      ],
+      "notes": "Selected declarations only. Each coordinate is uniform on [-t,t] for t>0 and sites are independent under the product law. The second and fourth moments, fourth cumulant and a block sub-Gaussian bound are selected. This does not establish a ground-state or phase-transition theorem for the Heisenberg Hamiltonian. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

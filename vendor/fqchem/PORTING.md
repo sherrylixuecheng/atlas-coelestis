@@ -1,5 +1,14 @@
 # fqchem, vendored and ported to Lean v4.37.0-rc2
 
+## Atlas selection · 2026-12-15
+
+The current workspace retains 89 Lean files under the original module names.
+Atlas omitted 119 files from the earlier port, including upstream umbrella imports,
+after checking the local and catalogue dependency graph. The retained files include
+support for documented port changes and reference material. No retained proof was
+rewritten. The original licence and notices remain in this directory.
+The file counts, umbrella targets and build results below describe the initial port.
+
 - Upstream: https://github.com/the-matter-lab/fqchem, commit `fb138c2ac50ad538f02fb5150f73e5e2bf7adf75`
   (2026-11-26), Lean v4.36.0-rc2 / Mathlib v4.36.0-rc2 (9d581dff). Apache-2.0 (`LICENSE`).
 - Copied: `FQChem/`, `FQChem.lean`, `LICENSE` (208 .lean files after the removal below).
@@ -30,3 +39,5 @@
 The build still prints 29 deprecation warnings (e.g. `Module.End.mul_apply`); they are left as upstream wrote them.
 
 To regenerate the diff: download upstream at the commit above and `diff -ru` its directories against these.
+
+Atlas selection, 2026-12-15. Omitted the import-only umbrella `FQChem/Complexity.lean`. The retained modules build directly. No declaration or proof was edited in this selection.

@@ -1,0 +1,30 @@
+{
+  "area": "SelfDualPottsStrip",
+  "searched": "Pinned upstream release and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "orb-phys-78-potts-strip-zeros",
+      "url": "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 41,
+          "items": [
+            "Transfer-operator identities for finite self-dual Potts strips"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros/blob/1b039f81b0d1193537bdceb07529c1f20fdf99c4/SelfDualPottsStrip.lean"
+      ],
+      "notes": "The integer Temperley–Lieb link-state transfer operator is the square of the reflection half-step, up to equality of link-state coefficients. At v = −2 its (2 Ly + 1)-st power is the identity on these coefficients. The selection is limited to finite-strip operator identities. Locations of partition-function zeros and their accumulation sets are outside its scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

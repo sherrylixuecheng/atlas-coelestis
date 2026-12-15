@@ -1,0 +1,90 @@
+{
+  "area": "LocalityLean",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "LocalityLean",
+      "url": "https://github.com/etjoa002/LocalityLean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc3",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Lieb-Robinson bound on the group velocity of local quantum spin systems"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Support.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Qudit/Config.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Duhamel.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Generator.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Path.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Bound.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/SiteMatrix.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Decay.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Reverse.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Core/Derivation.lean",
+        "https://github.com/etjoa002/LocalityLean/blob/b8018ce318932dd554d3946a0e4662186a8fd403/LocalityLean/Qudit/Bounds.lean"
+      ],
+      "notes": "Selected declarations only. For finite qudit sites and a finite Hermitian interaction family, the cone bound uses bounded geometry (degree, strength, support size and diameter), a separating step count r ≥ 1 and nonnegative time. The exponential parameter μ is real; μ > 0 gives spatial decay. The result is a finite-system bound, not a thermodynamic-limit theorem or a sharp group velocity."
+    },
+    {
+      "name": "LocalAlgebrasLean",
+      "url": "https://github.com/etjoa002/LocalAlgebrasLean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc3",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Local algebras and finite-qudit configurations for the Lieb–Robinson bound"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/etjoa002/LocalAlgebrasLean/blob/060af367814fd7fb05da03322e24890868e26178/LocalAlgebrasLean/Region/Basic.lean",
+        "https://github.com/etjoa002/LocalAlgebrasLean/blob/060af367814fd7fb05da03322e24890868e26178/LocalAlgebrasLean/Lattice/Basic.lean",
+        "https://github.com/etjoa002/LocalAlgebrasLean/blob/060af367814fd7fb05da03322e24890868e26178/LocalAlgebrasLean/Net/Basic.lean",
+        "https://github.com/etjoa002/LocalAlgebrasLean/blob/060af367814fd7fb05da03322e24890868e26178/LocalAlgebrasLean/Qudit/Config.lean"
+      ],
+      "notes": "Dependency of QI-06 only."
+    },
+    {
+      "name": "LinearAQFT",
+      "url": "https://github.com/etjoa002/LinearAQFT",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc3",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Causal nets for the finite-qudit Lieb–Robinson bound"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/etjoa002/LinearAQFT/blob/36540a74b0da66efe381d2637e77308cdc3374b8/LinearAQFT/Causal/Basic.lean",
+        "https://github.com/etjoa002/LinearAQFT/blob/36540a74b0da66efe381d2637e77308cdc3374b8/LinearAQFT/Net/Basic.lean"
+      ],
+      "notes": "Dependency of QI-06 only."
+    }
+  ],
+  "gaps": []
+}

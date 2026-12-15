@@ -1,0 +1,32 @@
+{
+  "area": "TokenThermoSchottky",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "token-thermodynamics",
+      "url": "https://github.com/pragyaangaur/token-thermodynamics",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Heat-capacity maximum of a degenerate two-level system"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/pragyaangaur/token-thermodynamics/blob/433930f55f0e54fe89bc5c6f141c0fd6c3a5aea7/lean/TokenThermo/Basic.lean",
+        "https://github.com/pragyaangaur/token-thermodynamics/blob/433930f55f0e54fe89bc5c6f141c0fd6c3a5aea7/lean/TokenThermo/Deriv.lean",
+        "https://github.com/pragyaangaur/token-thermodynamics/blob/433930f55f0e54fe89bc5c6f141c0fd6c3a5aea7/lean/TokenThermo/TwoLevel.lean"
+      ],
+      "notes": "Selected declarations only. The finite canonical model has one ground level of energy 0 and g excited states of energy Δ>0, with kB=1. The unique positive-temperature heat-capacity maximum is a Schottky peak. It is not a thermodynamic phase transition. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

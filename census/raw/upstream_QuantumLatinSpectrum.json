@@ -1,0 +1,32 @@
+{
+  "area": "QuantumLatinSpectrum",
+  "searched": "Pinned GitHub release and named declarations",
+  "entries": [
+    {
+      "name": "quantum-latin-spectrum-frontier",
+      "url": "https://github.com/0thernes/quantum-latin-spectrum-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "3 selected and dependency modules",
+      "sorry": "none in named proofs",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Schur construction and structural results for quantum Latin squares"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/quantum-latin-spectrum-frontier/blob/08128d316d8dc82ed840c65ceb394e7d65dc39e5/lean/QlsFrontier/TheoremsGeneral.lean#L1351",
+        "https://github.com/0thernes/quantum-latin-spectrum-frontier/blob/08128d316d8dc82ed840c65ceb394e7d65dc39e5/lean/QlsFrontier/TheoremsGeneral.lean#L1660",
+        "https://github.com/0thernes/quantum-latin-spectrum-frontier/blob/08128d316d8dc82ed840c65ceb394e7d65dc39e5/lean/QlsFrontier/TheoremsGeneral.lean#L188"
+      ],
+      "notes": "The entrywise product of a column and the conjugate of a permuted column yields orthonormal rows and columns in the constructed vector array. The specified block construction has orthonormal rows and columns, projective symmetry, the computational-basis diagonal, and pairwise distinct rays in all upper-triangular cells of order nm. Orthonormal rows and columns cannot coexist with projective symmetry and a computational-basis diagonal for this order. The results use the stated exact scalar-ring and positive-definite field structures. No exhaustive classification of cardinality spectra or physical gate realization is established. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

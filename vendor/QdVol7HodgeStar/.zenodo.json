@@ -1,0 +1,38 @@
+{
+  "title": "Quantum Dilaton Special Series Vol. VII Capstone - Lean 4.36.0 Formal Verification Archive",
+  "upload_type": "software",
+  "description": "Mathlib-free Lean 4.36.0 / Lake 5.0.0 standalone formal verification archive for Quantum Dilaton Special Series - Volume VII Grand Capstone (Unitary Information Recovery, Double-Double Backreaction, Lean 4.36.0 Foundry Convergence, and the Topological Hodge-de Rham Bridge, v1.6-Quad-Ratified-Final). All theorems pass dynamic kernel axiom auditing (KERNEL_ONLY, 0 sorry, 0 SAT_LRAT_CERT).",
+  "creators": [
+    {
+      "name": "Ghulam-e-Shah-e-Unmani, Arya Arunachala Ananda",
+      "affiliation": "BhutaDamaraSena R&D Labs, Aghora Abraham Global LLC, Albuquerque, NM, USA"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "keywords": [
+    "Lean 4",
+    "Lean 4.36.0",
+    "Formal Verification",
+    "Quantum Dilaton",
+    "Hodge-de Rham",
+    "Discrete Exterior Calculus",
+    "Symplectic Group Sp(4,Z)",
+    "Yang-Mills Duality",
+    "Double-Double Arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24857493",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24882514",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ]
+}

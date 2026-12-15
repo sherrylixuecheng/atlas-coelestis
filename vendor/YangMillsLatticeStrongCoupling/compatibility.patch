@@ -1,0 +1,157 @@
+--- a/StrongSpec.lean
++++ b/StrongSpec.lean
+@@ -328,7 +328,7 @@
+ 
+ def Multilinear : Prop :=
+   ∀ (s : Option T.Character) (n : ℕ) (d : Fin n → ℕ) (x : Points n),
+-    ∃ M : MultilinearMap ℂ (fun i => T.Field (d i)) ℂ,
++    ∃ M : MultilinearMap (RingHom.id ℂ) (fun i => T.Field (d i)) ℂ,
+       ∀ f : (i : Fin n) → T.Field (d i), T.correlation s (fun i => ⟨d i, f i⟩) x = M f
+ 
+ def TraceHermitian : Prop :=
+--- a/StrongCoupling.lean
++++ b/StrongCoupling.lean
+@@ -651,7 +651,7 @@
+ theorem activity_prod_le {g : GaugeGroup} {l : ℕ+} {β : ℝ} (hβ : 0 ≤ β) (U : Configuration g l)
+     (Q : Finset (Plaq l)) : ∏ p ∈ Q, activity β U p ≤ (Real.exp (2 * β) - 1) ^ Q.card := by
+   rw [← Finset.prod_const]
+-  exact Finset.prod_le_prod (fun p _ => activity_nonneg hβ U p) (fun p _ => activity_le hβ U p)
++  exact Finset.prod_le_prod₀ (fun p _ => activity_nonneg hβ U p) (fun p _ => activity_le hβ U p)
+ 
+ theorem activity_prod_integrable (g : GaugeGroup) (l : ℕ+) {β : ℝ} (hβ : 0 ≤ β) (haar : Measure g.image)
+     [IsProbabilityMeasure haar] (Q : Finset (Plaq l)) :
+--- a/Clustering.lean
++++ b/Clustering.lean
+@@ -27,7 +27,7 @@
+ 
+ set_option autoImplicit false
+ noncomputable section
+-namespace YangMills.Strong
++namespace YangMills.Strong.ClusteringProof
+ open Function Filter Set MeasureTheory TopologicalSpace YangMills.Controls
+ open scoped Topology BigOperators Classical
+ 
+@@ -394,7 +394,7 @@
+     (z : Configuration g l × Configuration g l) (Q : Finset (Plaq l)) :
+     ∏ p ∈ Q, sig β z p ≤ (Real.exp (4 * β) - 1) ^ Q.card := by
+   rw [← Finset.prod_const]
+-  exact Finset.prod_le_prod (fun p _ => sig_nonneg hβ z p) (fun p _ => sig_le hβ z p)
++  exact Finset.prod_le_prod₀ (fun p _ => sig_nonneg hβ z p) (fun p _ => sig_le hβ z p)
+ 
+ theorem sigProd_integrable (g : GaugeGroup) (l : ℕ+) {β : ℝ} (hβ : 0 ≤ β) (haar : Measure g.image)
+     [IsProbabilityMeasure haar] (Q : Finset (Plaq l)) :
+@@ -839,4 +839,4 @@
+           rw [pow_zero, mul_one]
+           nlinarith [mul_nonneg (mul_nonneg ha0 hb0) (by linarith : (0:ℝ) ≤ (SA.card : ℝ) - 1)]
+ 
+-end YangMills.Strong
++end YangMills.Strong.ClusteringProof
+--- a/LatticeGap.lean
++++ b/LatticeGap.lean
+@@ -11,7 +11,7 @@
+ `Configuration` of YangMillsTarget/WilsonLattice.lean and Mathlib remain), as a statement check. -/
+ 
+ namespace YangMills.Strong
+-open MeasureTheory
++open MeasureTheory ClusteringProof
+ 
+ theorem strongCouplingClustering : StrongCouplingClustering :=
+   clustering_of_animals (animalConst 24) fun l =>
+--- a/YMStrongGap.lean
++++ b/YMStrongGap.lean
+@@ -8,10 +8,10 @@
+ (`lattice/LatticeGap.lean`), applied to the two plaquette traces.
+ 
+ * Observables: `A U = Re tr U_p` (as a complex number) for the plaquette `p = (x, i, j)`, supported on its four
+-  links (`Strong.plaqLinks`, for the plaquette with its two axes put in increasing order: the same four links);
++  links (`Strong.ClusteringProof.plaqLinks`, for the plaquette with its two axes put in increasing order: the same four links);
+   measurable (continuous), `‖A‖ ≤ n + 1` (the trace bound `Strong.trace_norm_le`).
+ * Distance: every end site of a link of a plaquette is a corner, at max-distance `≤ 1` from the base site
+-  (`Strong.siteDist_inPlaq`), so `Strong.siteDist x' y' ≥ Strong.siteDist x y - 2`; and the ℓ¹ distance of the
++  (`Strong.ClusteringProof.siteDist_inPlaq`), so `Strong.siteDist x' y' ≥ Strong.siteDist x y - 2`; and the ℓ¹ distance of the
+   target is at most `4 ×` the max distance. Take `d = ℓ¹/4 - 2` (in `ℕ`).
+ * Window: `β ≤ min β₀ (1/(2c))`, so `cβ ≤ 1/2` and `(cβ)^d ≤ 2^{-d} ≤ 8 e^{-(log 2/4) ℓ¹}`.
+ * Rate `m = log 2 / 4`, prefactor `C = 32 K (n+1)²` (`K`, `c`, `β₀` those of the clustering theorem).
+@@ -34,13 +34,13 @@
+ 
+ /-- The trace of the plaquette `(x, i, j)` depends only on the links of `plaqOf x i j`. -/
+ theorem plaqTr_congr {g : GaugeGroup} {l : ℕ+} (x : Site l) (i j : Axis) (hij : i ≠ j)
+-    (U V : Configuration g l) (h : ∀ e ∈ Strong.plaqLinks (plaqOf x i j hij), U e = V e) :
++    (U V : Configuration g l) (h : ∀ e ∈ Strong.ClusteringProof.plaqLinks (plaqOf x i j hij), U e = V e) :
+     plaqTr U x i j = plaqTr V x i j := by
+-  have hm : (x, i) ∈ Strong.plaqLinks (plaqOf x i j hij) ∧
+-      (x + Pi.single i 1, j) ∈ Strong.plaqLinks (plaqOf x i j hij) ∧
+-      (x + Pi.single j 1, i) ∈ Strong.plaqLinks (plaqOf x i j hij) ∧
+-      (x, j) ∈ Strong.plaqLinks (plaqOf x i j hij) := by
+-    unfold plaqOf; split_ifs <;> simp [Strong.plaqLinks]
++  have hm : (x, i) ∈ Strong.ClusteringProof.plaqLinks (plaqOf x i j hij) ∧
++      (x + Pi.single i 1, j) ∈ Strong.ClusteringProof.plaqLinks (plaqOf x i j hij) ∧
++      (x + Pi.single j 1, i) ∈ Strong.ClusteringProof.plaqLinks (plaqOf x i j hij) ∧
++      (x, j) ∈ Strong.ClusteringProof.plaqLinks (plaqOf x i j hij) := by
++    unfold plaqOf; split_ifs <;> simp [Strong.ClusteringProof.plaqLinks]
+   unfold plaqTr plaquette
+   rw [h _ hm.1, h _ hm.2.1, h _ hm.2.2.1, h _ hm.2.2.2]
+ 
+@@ -56,11 +56,11 @@
+ 
+ /-- An end site of a link of the plaquette is within max-distance 1 of its base site. -/
+ theorem siteDist_corner {l : ℕ+} (x : Site l) (i j : Axis) (hij : i ≠ j) {e : Strong.Link l}
+-    (he : e ∈ Strong.plaqLinks (plaqOf x i j hij)) {x' : Site l} (hx' : x' ∈ Strong.linkSites e) :
++    (he : e ∈ Strong.ClusteringProof.plaqLinks (plaqOf x i j hij)) {x' : Site l} (hx' : x' ∈ Strong.linkSites e) :
+     Strong.siteDist x x' ≤ 1 ∧ Strong.siteDist x' x ≤ 1 := by
+-  have h1 : Strong.InPlaq (plaqOf x i j hij) x' := Strong.inPlaq_of_link he x' hx'
+-  have h0 : Strong.InPlaq (plaqOf x i j hij) x := ⟨false, false, by simp [plaqOf_fst]⟩
+-  exact ⟨Strong.siteDist_inPlaq h0 h1, Strong.siteDist_inPlaq h1 h0⟩
++  have h1 : Strong.ClusteringProof.InPlaq (plaqOf x i j hij) x' := Strong.ClusteringProof.inPlaq_of_link he x' hx'
++  have h0 : Strong.ClusteringProof.InPlaq (plaqOf x i j hij) x := ⟨false, false, by simp [plaqOf_fst]⟩
++  exact ⟨Strong.ClusteringProof.siteDist_inPlaq h0 h1, Strong.ClusteringProof.siteDist_inPlaq h1 h0⟩
+ 
+ /-- The ℓ¹ distance is at most 4 times the maximum distance. -/
+ theorem siteDist_le_four_mul {l : ℕ+} (x y : Site l) : siteDist x y ≤ 4 * Strong.siteDist x y := by
+@@ -102,22 +102,22 @@
+   let B : Configuration g l → ℂ := fun U => ((plaqTr U y k m : ℝ) : ℂ)
+   have hAm : Measurable A := (Complex.continuous_ofReal.comp (plaqTr_continuous x i j)).measurable
+   have hBm : Measurable B := (Complex.continuous_ofReal.comp (plaqTr_continuous y k m)).measurable
+-  have hAd : DependsOn A (Strong.plaqLinks (plaqOf x i j hij) : Set (Strong.Link l)) := fun U V h => by
++  have hAd : DependsOn A (Strong.ClusteringProof.plaqLinks (plaqOf x i j hij) : Set (Strong.Link l)) := fun U V h => by
+     simp only [A]; rw [plaqTr_congr x i j hij U V fun e he => h e he]
+-  have hBd : DependsOn B (Strong.plaqLinks (plaqOf y k m hkm) : Set (Strong.Link l)) := fun U V h => by
++  have hBd : DependsOn B (Strong.ClusteringProof.plaqLinks (plaqOf y k m hkm) : Set (Strong.Link l)) := fun U V h => by
+     simp only [B]; rw [plaqTr_congr y k m hkm U V fun e he => h e he]
+   have hcβ : c * β ≤ 1 / 2 := by
+     calc c * β ≤ c * (1 / (2 * c)) := mul_le_mul_of_nonneg_left (hβ₁.trans (min_le_right _ _)) hc.le
+       _ = 1 / 2 := by field_simp
+   have hcβ0 : 0 ≤ c * β := mul_nonneg hc.le hβ
+   set T := siteDist x y with hT
+-  have hd : ∀ e ∈ Strong.plaqLinks (plaqOf x i j hij), ∀ f ∈ Strong.plaqLinks (plaqOf y k m hkm),
++  have hd : ∀ e ∈ Strong.ClusteringProof.plaqLinks (plaqOf x i j hij), ∀ f ∈ Strong.ClusteringProof.plaqLinks (plaqOf y k m hkm),
+       ∀ x' ∈ Strong.linkSites e, ∀ y' ∈ Strong.linkSites f, T / 4 - 2 ≤ Strong.siteDist x' y' := by
+     intro e he f hf x' hx' y' hy'
+     have h1 := (siteDist_corner x i j hij he hx').1
+     have h2 := (siteDist_corner y k m hkm hf hy').2
+-    have h3 := Strong.siteDist_triangle x x' y
+-    have h4 := Strong.siteDist_triangle x' y' y
++    have h3 := Strong.ClusteringProof.siteDist_triangle x x' y
++    have h4 := Strong.ClusteringProof.siteDist_triangle x' y' y
+     have h5 := siteDist_le_four_mul x y
+     omega
+   have hmain := hcl g haar l β hβ (hβ₁.trans (min_le_left _ _)) _ _ A B hAm hBm hAd hBd a a
+@@ -127,14 +127,14 @@
+       ((connected g l β haar x i j y k m : ℝ) : ℂ) := by
+     simp only [A, B, ← Complex.ofReal_mul, integral_complex_ofReal, connected, Complex.ofReal_sub]
+   rw [hconn, Complex.norm_real, Real.norm_eq_abs] at hmain
+-  have hcard : ((Strong.plaqLinks (plaqOf x i j hij)).card : ℝ) ≤ 4 := by
+-    have : (Strong.plaqLinks (plaqOf x i j hij)).card ≤ 4 := by
+-      unfold Strong.plaqLinks; exact Finset.card_le_four
++  have hcard : ((Strong.ClusteringProof.plaqLinks (plaqOf x i j hij)).card : ℝ) ≤ 4 := by
++    have : (Strong.ClusteringProof.plaqLinks (plaqOf x i j hij)).card ≤ 4 := by
++      unfold Strong.ClusteringProof.plaqLinks; exact Finset.card_le_four
+     exact_mod_cast this
+   have hpow : (c * β) ^ (T / 4 - 2) ≤ 8 * Real.exp (-(Real.log 2 / 4) * T) :=
+     (pow_le_pow_left₀ hcβ0 hcβ _).trans (half_pow_le T (T / 4 - 2) (by omega))
+   calc |connected g l β haar x i j y k m|
+-      ≤ K * (Strong.plaqLinks (plaqOf x i j hij)).card * a * a * (c * β) ^ (T / 4 - 2) := hmain
++      ≤ K * (Strong.ClusteringProof.plaqLinks (plaqOf x i j hij)).card * a * a * (c * β) ^ (T / 4 - 2) := hmain
+     _ ≤ K * 4 * a * a * (8 * Real.exp (-(Real.log 2 / 4) * T)) := by
+         have hK0 : 0 ≤ K := hK.le
+         gcongr

@@ -1,0 +1,30 @@
+{
+  "area": "NonTracialAncillaCollapse",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "non-tracial-kms-ancilla-collapse-ricci",
+      "url": "https://github.com/lluiseriksson/non-tracial-kms-ancilla-collapse-ricci",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Integer block-matrix carré-du-champ identity for the generalized amplitude-damping generator"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/non-tracial-kms-ancilla-collapse-ricci/blob/f06fcd28fc89d5e0884c28ce008df4cd755e2195/lean/NonTracialAncillaCollapse.lean#L457"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v1.0.0. Arbitrary integer p and q and a 2×2 block matrix with 2×2 integer blocks. The upstream formulas fix the generator and scaled carré-du-champ operators. The difference between the scaled iterated carré-du-champ and its specified multiple has zero off-diagonal blocks and the same remainder 8pq(D−A)ᵀ(D−A) in both diagonal blocks. The equality does not establish an operator-order bound, a complex KMS semigroup or arbitrary ancilla dimension."
+    }
+  ],
+  "gaps": []
+}

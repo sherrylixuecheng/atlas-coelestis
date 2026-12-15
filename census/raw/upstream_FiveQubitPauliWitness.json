@@ -1,0 +1,29 @@
+{
+  "area": "FiveQubitPauliWitness",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "klocal-psd-spin-flip-rounding",
+      "url": "https://github.com/lluiseriksson/klocal-psd-spin-flip-rounding",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Even-Y Pauli expectation certificate for an explicit five-qubit ket"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/lluiseriksson/klocal-psd-spin-flip-rounding/blob/595014fce4429f5ad7546ec7d9cb9ea7222d8b15/lean/KLocalPsdBreakthrough.lean"
+      ],
+      "notes": "The concrete 32-component integer ket is built from the all-zero basis vector by four unnormalized factors of the form I + P for the specified Pauli strings. The certificate computes squared norm 16 and zero expectations for every enumerated weight-one or weight-two Pauli string with zero or two Y factors. Odd-Y cases, reduced density matrices, an absolutely maximally entangled state and a Hamiltonian rounding guarantee remain outside its scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

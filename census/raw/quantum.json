@@ -226,9 +226,10 @@
    "paper": "arXiv:2607.07857 (Lu, Tjoa, Cirac: Multi-agent Autoformalization of Tensor Network Theory)",
    "evidence": [
     "gh api repos/LionSR/QICLean (README, tree)",
-    "https://sirui-lu.com/QICLean/badges/sorries.json"
+    "https://sirui-lu.com/QICLean/badges/sorries.json",
+    "https://github.com/LionSR/QICLean/blob/3dd75e7331b4fd7d5473d3ab213692556afd15a6/QICLean/Channel/Twirl/WeylTwirl.lean"
    ],
-   "notes": "Same pin as Atlas Coelestis (4.37.0-rc2), easiest to import. Largely agent-written. Statements over Matrix (Fin d) types, different API from Physlib QuantumInfo."
+   "notes": "Same pin as Atlas Coelestis (4.37.0-rc2), easiest to import. Largely agent-written. Statements over Matrix (Fin d) types, different API from Physlib QuantumInfo. Selected unchanged from release v4.37.0-rc2 for QI-39; target declaration built and passed an axiom audit."
   },
   {
    "name": "TNLean",
@@ -251,9 +252,10 @@
    ],
    "paper": "arXiv:2607.07857",
    "evidence": [
-    "gh api repos/LionSR/TNLean (README, tree)"
+    "gh api repos/LionSR/TNLean (README, tree)",
+    "https://github.com/LionSR/TNLean/blob/126585b1865ccc663a41637bc78100e60030497f/TNLean/MPS/Examples/ProductState.lean"
    ],
-   "notes": "Primarily many-body/condensed-matter content (other census area); listed for 46 because MPS/area laws are QI results. Depends on QICLean."
+   "notes": "Primarily many-body/condensed-matter content (other census area); listed for 46 because MPS/area laws are QI results. Depends on QICLean. Selected unchanged from release v4.37.0-rc2 for QI-40; target declaration built and passed an axiom audit."
   },
   {
    "name": "AxQMLib (AxQM)",
@@ -362,9 +364,11 @@
    ],
    "paper": "arXiv:2611.21236",
    "evidence": [
-    "gh api repos/QECLean/QECLean (README)"
+    "gh api repos/QECLean/QECLean (README)",
+    "https://github.com/QECLean/QECLean/blob/47876ae4e0e204e850ae30993d12a3c22c6e4511/QEC/Foundations/Gates.lean",
+    "https://github.com/QECLean/QECLean/blob/47876ae4e0e204e850ae30993d12a3c22c6e4511/QEC/Stabilizer/Codes/Toric/Distance.lean#L43"
    ],
-   "notes": "Downstream: bb-distance-lean, mitten-distance-lean, hyperbolic-color-distance-lean, zblore/quantum-macwilliams-lean, HeywoodGeblomi/qwe-lean."
+   "notes": "Downstream: bb-distance-lean, mitten-distance-lean, hyperbolic-color-distance-lean, zblore/quantum-macwilliams-lean, HeywoodGeblomi/qwe-lean. Selected unchanged from release v0.2.0 for QI-38; target declarations built and passed an axiom audit. A square periodic lattice of integer side L≥2 and the source edge-indexed toric stabilizer code, encoding two logical qubits in 2L² physical qubits. The code has distance L. Every nontrivial logical Pauli of positive weight has weight at least L, and the explicit horizontal X loop attains L. The result concerns distance of the specified stabilizer code. It does not prove Hamiltonian ground-energy degeneracy, dynamical or thermal stability, or a continuum limit. Human scientific review pending."
   },
   {
    "name": "Lean-QEC",
@@ -728,7 +732,8 @@
    ],
    "paper": null,
    "evidence": [
-    "gh api README"
+    "gh api README",
+    "https://github.com/hkjtsgmc79-boop/quantum-scattering-lean/blob/788952370edac315ecc50179fdbb4b1e1749819e/QuantumScattering/Scattering.lean"
    ],
    "notes": "0 stars, anonymous author."
   },
@@ -797,6 +802,30 @@
     "gh api READMEs"
    ],
    "notes": "Shallow 'recorded value' style; low priority."
+  },
+  {
+    "name": "yang-mills-lean4",
+    "url": "https://github.com/umpolungfish/yang-mills-lean4",
+    "kind": "library",
+    "license": "Apache-2.0",
+    "lean_version": "v4.28.0",
+    "last_push": "2026-12-14",
+    "size": "5 selected Lean modules",
+    "sorry": "unchecked",
+    "directions": [
+      {
+        "n": 37,
+        "items": [
+          "Conditional finite-volume L² contraction for the SU(N) Wilson transfer kernel"
+        ]
+      }
+    ],
+    "paper": null,
+    "evidence": [
+      "https://github.com/umpolungfish/yang-mills-lean4/releases/tag/v2.0.0",
+      "https://github.com/umpolungfish/yang-mills-lean4/blob/6275cf107726736268d2aae09993cdc2188b320f/Imscribing/YangMills/WilsonDoeblinGap4D.lean#L31"
+    ],
+    "notes": "Named declaration checked under the Atlas toolchain. The theorem assumes the normalization and positive function bounds. Ground-state existence, an infinite-volume or continuum gap, and a particle mass gap are outside its scope. QF-37 gives strong-coupling Wilson-loop and correlation bounds. Human scientific review pending."
   }
  ],
  "gaps": [

@@ -1,0 +1,30 @@
+{
+  "area": "LatticeGaugeBlockCoercivity",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "lattice-gauge-block-coercivity-v2",
+      "url": "https://github.com/lluiseriksson/lattice-gauge-block-coercivity-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Periodic lattice curl-divergence identity and block-gradient intertwining"
+          ]
+        }
+      ],
+      "paper": "https://airr.science/papers/ARR-2026-627PF1B4KK9VTRYT/",
+      "evidence": [
+        "https://github.com/lluiseriksson/lattice-gauge-block-coercivity-v2/blob/c54e56433a2395c8d492991b8c303dc3f82f7acf/lean/LatticeGaugeBlockCoercivity.lean"
+      ],
+      "notes": "For two components periodic in both lattice coordinates, over the upstream ordered-field interface, the two-dimensional sum of curl and shifted divergence squares equals the total sum of forward component-gradient squares. In one dimension, the specified block average of a forward difference equals the corresponding coarse difference of the gauge function with the supplied normalization. Uniform operator coercivity in other dimensions and resolvent estimates lie outside the selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,32 @@
+{
+  "area": "CertifiedGaps",
+  "searched": "Pinned release and selected Lean modules",
+  "entries": [
+    {
+      "name": "CertifiedGaps",
+      "url": "https://github.com/LionSR/CertifiedGaps",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0-rc1",
+      "last_push": "2026-12-14",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Spin-one Heisenberg spectral gap from thermal-MPO moment and purity bounds",
+            "Conditional log(20)/784 gap bound for even spin-one Heisenberg rings of length at least 2304"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/LionSR/CertifiedGaps/releases/tag/v1.0.0",
+        "https://github.com/LionSR/CertifiedGaps/blob/b5791b74b8c585e717561b543e271a38c656eedb/LICENSE",
+        "https://github.com/LionSR/CertifiedGaps/blob/b5791b74b8c585e717561b543e271a38c656eedb/code/lean/CertifiedGaps/Heisenberg/Gap.lean"
+      ],
+      "notes": "Periodic even-length spin-one Heisenberg chain with Hamiltonian ∑ⱼ Sⱼ·Sⱼ₊₁ and unit exchange coupling. ThermalMPOInputs assumes spatial moment inequalities of the trace partition function at every β>0 for even lengths ≥ n₀, and both Pₛ(n₀,β₀) and Pτ(2n₀,β₀) ≥ 1−ε₀. Parameters satisfy positive even n₀, β₀>0, 0<ε₀≤1/100, and even L≥n₀. The ground level is nondegenerate and every other level lies strictly above it by more than log(1/(5ε₀))/β₀. Periodic even-length spin-one Heisenberg chain with Hamiltonian ∑ⱼ Sⱼ·Sⱼ₊₁ and unit exchange coupling. ThermalMPOInputs assumes spatial moment inequalities of the trace partition function at every β>0 for even lengths ≥ n₀, and both Pₛ(n₀,β₀) and Pτ(2n₀,β₀) ≥ 1−ε₀. Set n₀=2304, β₀=784 and ε₀=1/100 and require even L≥2304. The ground level is nondegenerate and the first gap is strictly greater than log(20)/784. The spatial moment inequalities and both finite seed bounds are explicit premises. Numerical seed certificates, a transfer-operator construction, and a hypothesis-free spin-one Heisenberg gap are outside the selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

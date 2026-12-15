@@ -1,0 +1,30 @@
+{
+  "area": "ExactPhysicsThermo",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "exact-mathematics-and-physics",
+      "url": "https://github.com/david-vostrak/exact-mathematics-and-physics",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected module",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Finite rational stochastic-thermodynamics dispersion margin and coarse reverse-mass contamination certificate"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/david-vostrak/exact-mathematics-and-physics/blob/abfb42683943efeef84d4f093e4709782bd792d7/07-additional-lean4-modules/physics-and-monographs/vol1_g5_unified_thermo_bridge.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release v4.0.0. The standalone module was relocated from 07-additional-lean4-modules/physics-and-monographs/vol1_g5_unified_thermo_bridge.lean. A finite rational partial trajectory protocol with positive forward and reverse normalizations, thermal base 0 < u/v < 1, integer work labels, positive forward row weights, and a supplied rowwise exponential-weight relation. A cap bounds a power of the canonical dispersion certificate by a power of the thermal base. Coarse cells and their integer work parameters are supplied separately. The cap implies D·k ≤ b times the weighted excess work. Pairing the canonical doubled heights maximizes the pairing denominator. For the supplied coarse cells the contaminated total envelope is bounded by the matched envelope. The coarse cells are independent inputs. No reconstruction of the coarse cells from the protocol is asserted. The theorem is a finite rational certificate; continuum fluctuation laws and the derivation of microscopic reversibility are outside its scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

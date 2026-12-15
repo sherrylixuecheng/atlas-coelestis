@@ -1,0 +1,38 @@
+--- a/formalization/Krylov/Qubit.lean
++++ b/formalization/Krylov/Qubit.lean
+@@ -271,7 +271,7 @@
+ explicit diagonalization. `a` and `b` may vanish, so terminated endpoint
+ chains are included. -/
+ theorem jacobi_exp_first_column {a b : ℂ} (h : a ^ 2 + b ^ 2 = 1) (t : ℝ) :
+-    (fun i => NormedSpace.exp ℂ ((-((t : ℂ) * Complex.I)) • jacobi a b) i 0) =
++    (fun i => NormedSpace.exp ((-((t : ℂ) * Complex.I)) • jacobi a b) i 0) =
+       ![b ^ 2 + a ^ 2 * (Real.cos t : ℂ),
+         -Complex.I * a * (Real.sin t : ℂ),
+         a * b * ((Real.cos t : ℂ) - 1)] := by
+@@ -308,7 +308,7 @@
+ /-- The advertised amplitudes are the actual first column of the matrix
+ exponential, rather than only an abstract probability ansatz. -/
+ theorem threeAtom_exp_amplitudes {μ : ℝ} (hμ : μ ∈ Set.Icc (0 : ℝ) 1) (t : ℝ) :
+-    (fun i => NormedSpace.exp ℂ ((-((t : ℂ) * Complex.I)) • threeAtomJacobi μ) i 0) =
++    (fun i => NormedSpace.exp ((-((t : ℂ) * Complex.I)) • threeAtomJacobi μ) i 0) =
+       amplitudes μ t := by
+   have ha : (Real.sqrt μ : ℂ) ^ 2 = (μ : ℂ) := by
+     exact_mod_cast Real.sq_sqrt hμ.1
+@@ -349,7 +349,7 @@
+ coordinates have zero probability, so this equals the terminated-chain value. -/
+ def matrixChainComplexity (μ t : ℝ) : ℝ :=
+   ∑ i : Fin 3, (i.val : ℝ) *
+-    ‖NormedSpace.exp ℂ ((-((t : ℂ) * Complex.I)) • threeAtomJacobi μ) i 0‖ ^ 2
++    ‖NormedSpace.exp ((-((t : ℂ) * Complex.I)) • threeAtomJacobi μ) i 0‖ ^ 2
+ 
+ /-- An actual matrix-exponential-to-formula theorem for the three-atom chain.
+ This still does not replace the separate physical-qubit spectral reduction. -/
+@@ -408,7 +408,7 @@
+ /-- Probability conservation for the genuine matrix exponential. -/
+ theorem matrix_evolution_normalized {μ : ℝ} (hμ : μ ∈ Set.Icc (0 : ℝ) 1) (t : ℝ) :
+     (∑ i : Fin 3,
+-      ‖NormedSpace.exp ℂ ((-((t : ℂ) * Complex.I)) • threeAtomJacobi μ) i 0‖ ^ 2) = 1 := by
++      ‖NormedSpace.exp ((-((t : ℂ) * Complex.I)) • threeAtomJacobi μ) i 0‖ ^ 2) = 1 := by
+   have he := threeAtom_exp_amplitudes hμ t
+   obtain ⟨h0, h1, h2⟩ := amplitudes_normSq hμ t
+   simp_rw [← Complex.normSq_eq_norm_sq, congrFun he]

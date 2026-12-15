@@ -1,0 +1,30 @@
+{
+  "area": "KerrRecoil",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "kerr-recoil",
+      "url": "https://github.com/tommac/kerr-recoil",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Four-momentum and spin constraints for single-null Kerr recoil"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/tommac/kerr-recoil/blob/db76e8a8b480a573c34985836006141bfeab7c96/KerrRecoil/Poincare.lean"
+      ],
+      "notes": "Selected declarations only. The finite component model subtracts a prescribed emitted null momentum and takes zero emitted angular momentum in the selected spin identity. The energy bounds assume the explicit polynomial subextremality condition for the remnant. The selection concerns recoil kinematics and does not construct an emitted spectrum or dynamical spacetime. Author-deposited Zenodo v1.0.0: https://doi.org/10.5281/zenodo.24726670, Git commit db76e8a8b480a573c34985836006141bfeab7c96. Selected Lean source and both licence files match the versioned archive. MIT covers code in LICENSE-CODE, CC BY 4.0 covers the paper in LICENSE. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

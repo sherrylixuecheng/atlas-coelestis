@@ -1,0 +1,33 @@
+{
+  "area": "RegisterGravity",
+  "searched": "Pinned public release and selected Lean entropy module",
+  "entries": [
+    {
+      "name": "RegisterGravity",
+      "url": "https://github.com/AlphaLatitude/RegisterGravity",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Finite classical Gibbs maximum entropy at fixed mean energy",
+            "Entropy additivity for independent Bernoulli products"
+          ]
+        }
+      ],
+      "paper": "",
+      "evidence": [
+        "https://github.com/AlphaLatitude/RegisterGravity/releases/tag/v18-79",
+        "https://github.com/AlphaLatitude/RegisterGravity/blob/40f29151aff4157965ca1fbe83acb2bf915303cd/LICENSE",
+        "https://github.com/AlphaLatitude/RegisterGravity/blob/40f29151aff4157965ca1fbe83acb2bf915303cd/RegisterGravity/Entropy.lean"
+      ],
+      "notes": "Only the isolated Entropy module is selected. Finite Gibbs maximum entropy is at the Gibbs mean with arbitrary real inverse temperature. The Bernoulli identity concerns independent products. Gravity and cosmology claims are outside scope. Targeted builds and named axiom checks passed; human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

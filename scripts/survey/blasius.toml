@@ -1,0 +1,32 @@
+# Replay of the pinned FL-26 import.
+library = "BlasiusWeyl"
+commit = "3d8b55c343d6df81d4e15258c4d5eb350cc3b5c0"
+modules = ["Blasius"]
+direction = 44
+id = "FL-26"
+name = "Blasius boundary layer: existence and uniqueness on the half-line in the scaling f''' + f f'' = 0"
+status = "imported"
+setting = "continuum"
+note = "On η ≥ 0, f(0) = f′(0) = 0 and f′ tends to 1. Uses the coefficient-one convention. This does not derive the similarity equation from the fluid equations in FL-23."
+
+[[proposition]]
+id = "FL-26.1"
+module = "Blasius"
+lean = "Blasius.exists_isBlasiusSol"
+name = "Existence of the normalized half-line Blasius solution"
+assumptions = "采用 f‴ + f f″ = 0 的相似变量标度，定义域为非负半轴。"
+conclusion = "存在函数及其前两阶导数，满足零壁面值、零壁面一阶导数，且一阶导数在无穷远趋于 1。"
+gap = "不涉及从流体方程导出相似方程。尚待人工科学审核。"
+role = "result"
+title = "accurate"
+
+[[proposition]]
+id = "FL-26.2"
+module = "Blasius"
+lean = "Blasius.IsBlasiusSol.unique"
+name = "Uniqueness of the normalized Blasius solution and its first two derivatives on the nonnegative half-line"
+assumptions = "两组三元函数均满足 IsBlasiusSol 的半轴导数关系、壁面条件和远场归一化条件。"
+conclusion = "在每个非负点，两组函数值及其一阶、二阶导数分别相等。"
+gap = "未限制负半轴上的延拓。尚待人工科学审核。"
+role = "result"
+title = "accurate"

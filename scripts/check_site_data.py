@@ -55,6 +55,15 @@ def statement(lines, index):
     return text[:cut].rstrip() if cut >= 0 else None
 
 
+def remote_choices(meta):
+    remote = meta.split("const remoteChoices={", 1)[1].split("\n  };", 1)[0]
+    return re.findall(r"'([\w.]+)': \[(\d+),`([^`]*)`\]", remote)
+
+
+def remote_path(module):
+    return module.replace(".", "/") + ("/Basic.lean" if module == "DFT.Lattice.HK" else ".lean")
+
+
 def main():
     errors, notes = [], []
     try:
@@ -166,12 +175,11 @@ def main():
             declarations[tid] = statement(text.splitlines(), s["line"] - 1) or ""
 
     # Lean declaration excerpts metamorphosis.js quotes from lean_dft.
-    remote = meta.split("const remoteChoices={", 1)[1].split("\n  };", 1)[0]
-    remote_refs = re.findall(r"'([\w.]+)': \[(\d+),`([^`]*)`\]", remote)
+    remote_refs = remote_choices(meta)
     if remote_refs and "lean_dft" not in pins:
         errors.append("metamorphosis: library lean_dft has no pin")
     for module, line, text in remote_refs:
-        path = module.replace(".", "/") + ("/Basic.lean" if module == "DFT.Lattice.HK" else ".lean")
+        path = remote_path(module)
         located(f"metamorphosis {module}", "lean_dft", path, int(line), text)
 
     # lexicon.js: links into a selected declaration and the identifiers it names.

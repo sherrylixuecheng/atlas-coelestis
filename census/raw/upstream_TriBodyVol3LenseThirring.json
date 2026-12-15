@@ -1,0 +1,30 @@
+{
+  "area": "TriBodyVol3LenseThirring",
+  "searched": "Pinned release source and exact declaration inspection",
+  "entries": [
+    {
+      "name": "tribody-vol3-lean-verification-final",
+      "url": "https://github.com/aghora-abraham-global-llc/tribody-vol3-lean-verification-final",
+      "kind": "library",
+      "license": "CC-BY-4.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "paper": null,
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Coordinate identities for the supplied Lense–Thirring acceleration"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/aghora-abraham-global-llc/tribody-vol3-lean-verification-final/blob/e93eca767a0e195e81ae282aee6de8d745e9d04edafbd8c3ae7d5783213582c6/TriBodyVol3/AutomatonAndChronometry.lean"
+      ],
+      "notes": "For the supplied acceleration a = 2ω × v, the coordinate identities give instantaneous zero work and the torque in the specified axial geometry. A second identity equates two polynomial forms of the acceleration after factoring out the common radial coefficient. The selected statements do not derive the acceleration from Einstein equations or integrate an orbit or its precession."
+    }
+  ],
+  "gaps": []
+}

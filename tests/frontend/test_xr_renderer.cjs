@@ -44,7 +44,7 @@ class FakeSession {
     this.onReferenceRequested?.();
     if (this.referencePromise) return this.referencePromise;
     if (type === 'local' && this.localUnavailable) throw Error('unsupported');
-    return {type};
+    return {type,getOffsetReferenceSpace:transform=>{this.offset=transform.position;return {type:'seated'};}};
   }
   requestAnimationFrame(callback) { const id = this.nextFrame++; this.frames.set(id, callback); return id; }
   cancelAnimationFrame(id) { this.canceled.push(id); this.frames.delete(id); }
@@ -52,7 +52,7 @@ class FakeSession {
   end() { this.fire('end', {type: 'end'}); }
 }
 
-const context = vm.createContext({StarGlyphs:{textureSheet:()=>({width:512,height:128})},XRWebGLLayer: FakeLayer, Float32Array, Map, Error, TypeError, Infinity, Math});
+const context = vm.createContext({XRRigidTransform:class {constructor(position){this.position=position;}},StarGlyphs:{textureSheet:()=>({width:512,height:128})},XRWebGLLayer: FakeLayer, Float32Array, Map, Error, TypeError, Infinity, Math});
 vm.runInContext(fs.readFileSync(path.resolve(__dirname, '../../site/js/xr-renderer.js'), 'utf8'), context);
 const api = vm.runInContext('AtlasXRRenderer', context);
 
@@ -83,10 +83,13 @@ const api = vm.runInContext('AtlasXRRenderer', context);
   const frameId = [...session.frames.keys()][0];
   const render = session.frames.get(frameId);
   session.frames.delete(frameId);
-  render(0, {getViewerPose: () => ({views: [{
+  const spaces=[];
+  render(0, {getViewerPose: space => {spaces.push(space.type);return {transform:{position:{y:1.26}},views: [{
     projectionMatrix: new Float32Array(16),
     transform: {inverse: {matrix: new Float32Array(16)}}
-  }]})});
+  }]};}});
+  assert.deepEqual(spaces,['local-floor','seated']);
+  assert.equal(session.offset.y,1.26,'the measured sitting height shifts both eyes and rays');
   assert.ok(calls.draws.some(([mode]) => mode === gl.POINTS));
   assert.ok(calls.uniforms.some(([name,value]) => name === 'uCatalogue' && value === 1));
   assert.ok(calls.draws.some(([mode]) => mode === gl.LINES));
@@ -96,7 +99,7 @@ const api = vm.runInContext('AtlasXRRenderer', context);
   transform[0] = transform[5] = transform[10] = transform[15] = 1;
   session.fire('select', {
     inputSource: {targetRaySpace: {}},
-    frame: {getPose: () => ({transform: {matrix: transform}})}
+    frame: {getPose: (_,space) => {assert.equal(space.type,"seated");return {transform: {matrix: transform}};}}
   });
   assert.deepEqual(selected, ['QM-02']);
   const nextFrameId = [...session.frames.keys()][0];

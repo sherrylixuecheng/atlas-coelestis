@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this formulation, please cite it as below."
+title: "YangMillsTarget: a Lean statement of the Yang–Mills existence and mass gap problem"
+type: software
+authors:
+  - alias: javadnoorb
+version: "Target v6"
+date-released: "2026-12-10"
+repository-code: "https://github.com/javadnoorb/yang-mills-lean"
+license: Apache-2.0
+abstract: >-
+  A Lean 4 statement of the Clay Yang–Mills existence and mass gap problem (Jaffe–Witten), with machine-checked
+  sanity controls. A precise formulation, not a proof. Drafted by AI agents (Claude Code) under the maintainer's
+  direction; all reviews were by AI agents and are published with their findings; no outside expert review yet.
+  Also contains machine-checked proofs of the classical strong-coupling results of Wilson lattice gauge theory
+  (Osterwalder–Seiler) at fixed lattice spacing and small coupling; these say nothing about the continuum limit.
+keywords:
+  - Lean 4
+  - formalization
+  - Yang–Mills
+  - mass gap
+  - Millennium Prize Problems
+  - quantum field theory

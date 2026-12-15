@@ -1,0 +1,30 @@
+{
+  "area": "SpinAlignment",
+  "searched": "Pinned release source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "Compatible spin alignment",
+      "url": "https://github.com/Steve11ex/compatible-spin-alignment",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.37.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Three-qubit symmetric spin-alignment spectral majorization for nonnegative weights"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Steve11ex/compatible-spin-alignment/blob/83ebc86e8da0b02e2aec902b83914976d8cd87f6/lean/ThreeQubitMajorization/PaperStatements.lean"
+      ],
+      "notes": "Q is a qubit density matrix, P is an explicitly supplied pure projector onto a maximal-eigenvalue eigenspace of Q, and rho is an arbitrary three-qubit density matrix. For arbitrary nonnegative real a,b,c,d, a*T0(Q)+b*T1(rho,Q)+c*T2(rho,Q)+d*rho is spectrally majorized by the same expression with rho=P tensor P tensor P. T1 and T2 sum over the one-site and two-site marginals with Q on complementary sites. Weights need not be normalized, so no channel normalization is claimed. The proved permutation-symmetric three-qubit case does not establish the separate unproved AllThree or UniformFour propositions. Human scientific review pending. Eight selected modules are unchanged and the target kernel axiom audit passed."
+    }
+  ],
+  "gaps": []
+}

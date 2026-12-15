@@ -1,0 +1,56 @@
+{
+  "title": "Hodge-Jacobi Topology Special Series Vol. III - Lean 4.36.0 Formal Verification Archive (v1.5-Quad-Final)",
+  "upload_type": "software",
+  "license": "cc-by-4.0",
+  "version": "v1.5-Quad-Final",
+  "publication_date": "2026-12-12",
+  "creators": [
+    {
+      "name": "Ghulam-e-Shah-e-Unmani, AryaArunachalaAnanda",
+      "affiliation": "BhutaDamaraSena R&D Labs / Aghora Abraham Global LLC"
+    }
+  ],
+  "description": "Mathlib-free Lean 4.36.0 / Lake 5.0 standalone formal verification archive (KERNEL_ONLY, 0 sorry, 0 Classical.choice, 0 native_decide) for Hodge-Jacobi Topology Special Series Vol. III (v1.5-Quad-Final).",
+  "keywords": [
+    "Lean 4.36.0",
+    "KERNEL_ONLY",
+    "Hodge Star",
+    "Yang-Mills Splitting",
+    "BPST Instanton",
+    "Lattice Bianchi",
+    "Discrete Exterior Calculus",
+    "D106 Divergence Cleaning"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25086153",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25120497",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25094684",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25046523",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25009624",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24883898",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

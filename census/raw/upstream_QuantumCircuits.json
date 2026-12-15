@@ -1,0 +1,30 @@
+{
+  "area": "QuantumCircuits",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "lean-quantum-circuits",
+      "url": "https://github.com/2003230/lean-quantum-circuits",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.33.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Lossless finite LC networks: energy normal form and variational Kron reduction"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/2003230/lean-quantum-circuits/blob/5e5cb88dcdf15bbffcd825859a9eee184800ebc3/QuantumCircuits/LCNetwork.lean"
+      ],
+      "notes": "Selected declarations only. Finite real node-flux model with capacitance C positive definite and inverse-inductance K positive semidefinite. Complete C-orthonormal modes diagonalize the quadratic classical Hamiltonian; for a positive-definite internal block the Schur complement attains the minimum inductive energy. No quantum canonical-commutation construction, nonlinear Josephson dynamics, dissipation or experimental validation. Upstream sources unchanged; human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

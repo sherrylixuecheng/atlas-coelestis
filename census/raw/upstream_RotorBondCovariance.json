@@ -1,0 +1,35 @@
+{
+  "area": "RotorBondCovariance",
+  "searched": "Pinned public release source and license inspection",
+  "gaps": [],
+  "entries": [
+    {
+      "name": "rotor-bond-covariance",
+      "url": "https://github.com/eprnn/rotor-bond-covariance",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.24.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Rotor bond covariance coefficients from rational polynomials and Taylor recurrences"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/eprnn/rotor-bond-covariance/releases/tag/pc621-v1",
+        "https://github.com/eprnn/rotor-bond-covariance/blob/1c2ef6e872c31f3769dc8e6da7e056b8db073afb/proof/README.md",
+        "https://github.com/eprnn/rotor-bond-covariance/blob/1c2ef6e872c31f3769dc8e6da7e056b8db073afb/proof/LICENSE-CODE.txt",
+        "https://github.com/eprnn/rotor-bond-covariance/blob/1c2ef6e872c31f3769dc8e6da7e056b8db073afb/proof/lean/Bridge.lean",
+        "https://github.com/eprnn/rotor-bond-covariance/blob/1c2ef6e872c31f3769dc8e6da7e056b8db073afb/proof/lean/Identity.lean",
+        "https://github.com/eprnn/rotor-bond-covariance/blob/1c2ef6e872c31f3769dc8e6da7e056b8db073afb/proof/lean/Weight.lean",
+        "https://github.com/eprnn/rotor-bond-covariance/blob/1c2ef6e872c31f3769dc8e6da7e056b8db073afb/proof/lean/AllPowers.lean"
+      ],
+      "notes": "For integer dimension n ≥ 2 and harmonic degree ℓ, the selected rational identities cover the signed-convolution coefficient sign, the finite polynomial expansion, and positive proportionality of the recurrence-defined edge Taylor products on each diagonal. The identification with the analytic spherical-harmonic eigenvalues, the response ordering after summation and the two-edge-cut Gibbs covariance inequality are outside Lean scope. Human scientific review pending."
+    }
+  ]
+}

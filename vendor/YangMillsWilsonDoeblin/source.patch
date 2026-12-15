@@ -1,0 +1,177 @@
+--- a/Imscribing/YangMills/WilsonLattice4D.lean
++++ b/Imscribing/YangMills/WilsonLattice4D.lean
+@@ -1,6 +1,7 @@
+ import Mathlib.LinearAlgebra.UnitaryGroup
+ import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+-import Imscribing.YangMills.ClayReductionBridge
++import Mathlib.Data.ZMod.Basic
++import Mathlib.Tactic.Group
+ 
+ /-!
+ # Concrete 4D SU(N) Lattice Gauge Theory & Weak-Coupling Scaling Target
+@@ -82,23 +83,6 @@
+   exact congrArg (β * ·) (Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun μ _ =>
+     Finset.sum_congr rfl fun ν _ => by rw [plaquetteHolonomy_applyGauge, realTrace_conj])
+ 
+-/-- **Remaining Weak-Coupling Continuum Target:**
+-    Deriving an `OSReconstructedInput N` (whose Schwinger/Wightman observables arise
+-    from renormalized weak-coupling limits of `wilsonAction N (L m) (ymBetaAF N m)`
+-    as `ymSpacing m → 0`) discharges `ClaySpec.ClayYangMillsConjecture N`. -/
+-def WilsonWeakCouplingContinuumExists (N : ℕ) : Prop :=
+-  2 ≤ N → Nonempty (ClayReduction.OSReconstructedInput.{1} N)
+-
+-theorem clay_yang_mills_of_wilson_continuum
+-    (N : ℕ) (hN : 2 ≤ N)
+-    (h_cont : WilsonWeakCouplingContinuumExists N) :
+-    ∃ (Q : ClaySpec.WightmanQFT4D) (Δ : ℝ),
+-      ClaySpec.HasYangMillsUVScaling N Q ∧
+-      ClaySpec.HasStrictMassGap Q Δ := by
+-  obtain ⟨inData⟩ := h_cont hN
+-  refine ⟨ClayReduction.toWightmanQFT4D inData, inData.Δ, ?_⟩
+-  simpa using ClayReduction.clay_target_from_os_input inData
+-
+ /-- Torus translation `U ↦ (x, μ) ↦ U (x + δ) μ` on `LinkConfig N L`. -/
+ def shiftConfig {N L : ℕ} (δ : Lat4 L) (U : LinkConfig N L) : LinkConfig N L :=
+   fun x μ => U (x + δ) μ
+
+--- a/Imscribing/YangMills/LatticeTransferOperator4D.lean
++++ b/Imscribing/YangMills/LatticeTransferOperator4D.lean
+@@ -1,4 +1,7 @@
+-import Imscribing.YangMills.PositiveDefiniteKernels
++import Imscribing.YangMills.WilsonActionBounds4D
++import Mathlib.Analysis.SpecialFunctions.Exponential
++import Mathlib.MeasureTheory.Integral.Pi
++import Mathlib.MeasureTheory.Integral.Bochner.Basic
+ 
+ /-!
+ # 4D SU(N) Wilson Spatial Transfer Kernel: Symmetry, Bounds & Positivity
+@@ -18,7 +21,6 @@
+ open MeasureTheory
+ open Imscribing.YangMills.WilsonLattice4D
+ open Imscribing.YangMills.WilsonBounds4D
+-open Imscribing.YangMills.PosDefKernels
+ 
+ /-- 3D periodic spatial torus `(ℤ/Lℤ)³`. -/
+ abbrev SpatLat (L : ℕ) := Fin 3 → ZMod L
+@@ -201,121 +203,5 @@
+           ≤ 1 * Real.exp (3 * β * C) := by
+               exact mul_le_mul h_prod1 h_int_hi (le_trans (Real.exp_pos _).le h_int_lo) zero_le_one
+       _ = Real.exp (3 * β * C) := one_mul _
+-
+-/-- **Positive Semi-Definiteness of the 4D SU(N) Transfer Kernel:**
+-    Splitting `W = W₁ W₂⁻¹` factors `bondTraceSum U V (W₁ W₂⁻¹)` as
+-    `∑ x i, realTrace (A_{x,i}(U, W₁) * (A_{x,i}(V, W₂))⁻¹)` (up to `W₂`-conjugation),
+-    yielding `0 ≤ Re ∫∫ star(f U) f V K_W_split(U, W₁; V, W₂) dμ dμ` for bounded measurable `f`. -/
+-theorem wilsonTransferKernel_pos_semidef
+-    {N L : ℕ} [NeZero N] [NeZero L] {β : ℝ} (hβ : 0 ≤ β)
+-    [MeasurableSpace (GaugeGroup N)] [MeasurableMul₂ (GaugeGroup N)] [MeasurableInv (GaugeGroup N)]
+-    (hEntry : ∀ i j : Fin N, Measurable (fun A : GaugeGroup N => (A : Matrix (Fin N) (Fin N) ℂ) i j))
+-    (μ : Measure (SpatConfig N L × (SpatLat L → GaugeGroup N))) [IsFiniteMeasure μ]
+-    (f : SpatConfig N L → ℂ) (hf_meas : Measurable f) (Bf : ℝ) (hBf : 0 ≤ Bf)
+-    (hf_bound : ∀ U, ‖f U‖ ≤ Bf) :
+-    0 ≤ (∫ p, (∫ q, star (f p.1) * f q.1 *
+-      (Real.exp (-spatAction N L β p.1) * Real.exp (-spatAction N L β q.1) *
+-        Real.exp ((β / (N : ℝ)) * bondTraceSum p.1 q.1 (fun x => p.2 x * (q.2 x)⁻¹)) : ℂ) ∂μ) ∂μ).re := by
+-  let bondA : SpatLat L → Fin 3 → (SpatConfig N L × (SpatLat L → GaugeGroup N)) → GaugeGroup N :=
+-    fun x i r => (r.2 x)⁻¹ * r.1 x i * r.2 (x + spatStep L i)
+-  let K_bond : (SpatConfig N L × (SpatLat L → GaugeGroup N)) →
+-      (SpatConfig N L × (SpatLat L → GaugeGroup N)) → ℝ := fun p q =>
+-    ∑ x : SpatLat L, ∑ i : Fin 3,
+-      (β / (N : ℝ)) * realTrace (bondA x i p * (bondA x i q)⁻¹)
+-  have hK_eq : ∀ p q,
+-      (β / (N : ℝ)) * bondTraceSum p.1 q.1 (fun x => p.2 x * (q.2 x)⁻¹) = K_bond p q := by
+-    intro p q
+-    unfold bondTraceSum K_bond
+-    rw [Finset.mul_sum]
+-    refine Finset.sum_congr rfl fun x _ => ?_
+-    rw [Finset.mul_sum]
+-    refine Finset.sum_congr rfl fun i _ => ?_
+-    congr 1
+-    dsimp [bondA]
+-    have h_cyc : (p.2 x * (q.2 x)⁻¹)⁻¹ * p.1 x i * (p.2 (x + spatStep L i) * (q.2 (x + spatStep L i))⁻¹) *
+-        (q.1 x i)⁻¹ =
+-        (q.2 x) * ((p.2 x)⁻¹ * p.1 x i * p.2 (x + spatStep L i) *
+-          ((q.2 x)⁻¹ * q.1 x i * q.2 (x + spatStep L i))⁻¹) * (q.2 x)⁻¹ := by
+-      group
+-    rw [h_cyc, realTrace_conj]
+-  have hK_posdef : IsBoundedPosDefKernel (fun p q => (K_bond p q : ℂ)) := by
+-    have h_c : (fun p q => (K_bond p q : ℂ)) = fun p q =>
+-        ∑ x : SpatLat L, ∑ i : Fin 3, ((β / (N : ℝ) : ℝ) : ℂ) *
+-          (realTrace (bondA x i p * (bondA x i q)⁻¹) : ℂ) := by
+-      ext p q; dsimp [K_bond]; push_cast; rfl
+-    rw [h_c]
+-    refine isBoundedPosDefKernel_sum Finset.univ _ fun x _ =>
+-      isBoundedPosDefKernel_sum Finset.univ _ fun i _ => ?_
+-    refine isBoundedPosDefKernel_smul_nonneg (div_nonneg hβ (Nat.cast_nonneg N))
+-      (realTrace_unitary_kernel_isPosDef (bondA x i) ?_)
+-    intro a b
+-    dsimp [bondA]
+-    have mp1 : Measurable (fun r : SpatConfig N L × (SpatLat L → GaugeGroup N) => (r.2 x)⁻¹) :=
+-      ((measurable_pi_apply x).comp measurable_snd).inv
+-    have mp2 : Measurable (fun r : SpatConfig N L × (SpatLat L → GaugeGroup N) => r.1 x i) :=
+-      (measurable_pi_apply i).comp ((measurable_pi_apply x).comp measurable_fst)
+-    have mp3 : Measurable (fun r : SpatConfig N L × (SpatLat L → GaugeGroup N) =>
+-        r.2 (x + spatStep L i)) :=
+-      (measurable_pi_apply _).comp measurable_snd
+-    exact (hEntry a b).comp ((mp1.mul mp2).mul mp3)
+-  let B_bond : ℝ := 3 * β * ((Fintype.card (SpatLat L) : ℕ) : ℝ)
+-  have hK_bound : ∀ p q, |K_bond p q| ≤ B_bond := fun p q => by
+-    rw [← hK_eq p q]; exact bondTraceSum_abs_le hβ p.1 q.1 _
+-  let g : (SpatConfig N L × (SpatLat L → GaugeGroup N)) → ℂ := fun p =>
+-    f p.1 * (Real.exp (-spatAction N L β p.1) : ℂ)
+-  have h_spat_meas : Measurable (fun U : SpatConfig N L => spatAction N L β U) := by
+-    unfold spatAction
+-    refine measurable_const.mul (Finset.measurable_sum _ fun x _ =>
+-      Finset.measurable_sum _ fun i _ => Finset.measurable_sum _ fun j _ => ?_)
+-    refine measurable_const.sub ((Complex.continuous_re.measurable.comp ?_).div_const _)
+-    unfold spatPlaq
+-    have mcoord : ∀ (y : SpatLat L) (k : Fin 3),
+-        Measurable (fun U : SpatConfig N L => U y k) := fun y k =>
+-      (measurable_pi_apply (X := fun _ : Fin 3 => GaugeGroup N) k).comp
+-        (measurable_pi_apply (X := fun _ : SpatLat L => Fin 3 → GaugeGroup N) y)
+-    have ml1 := mcoord x i
+-    have ml2 := mcoord (x + spatStep L i) j
+-    have ml3 := (mcoord (x + spatStep L j) i).inv
+-    have ml4 := (mcoord x j).inv
+-    have mprod : Measurable (fun U : SpatConfig N L => spatPlaq U x i j) :=
+-      ((ml1.mul ml2).mul ml3).mul ml4
+-    change Measurable (fun U : SpatConfig N L =>
+-      Matrix.trace ((spatPlaq U x i j : GaugeGroup N) : Matrix (Fin N) (Fin N) ℂ))
+-    exact Finset.measurable_sum _ fun k _ => (hEntry k k).comp mprod
+-  have hg_meas : Measurable g :=
+-    (hf_meas.comp measurable_fst).mul
+-      (Complex.continuous_ofReal.measurable.comp
+-        (Real.continuous_exp.measurable.comp (h_spat_meas.comp measurable_fst).neg))
+-  have hg_bound : ∀ p, ‖g p‖ ≤ Bf := by
+-    intro p
+-    dsimp [g]
+-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
+-    have hexp1 : Real.exp (-spatAction N L β p.1) ≤ 1 :=
+-      Real.exp_le_one_iff.mpr (neg_nonpos.mpr (spatAction_bounds hβ p.1).1)
+-    simpa using mul_le_mul (hf_bound p.1) hexp1 (Real.exp_pos _).le hBf
+-  have h_pos := exp_real_posDefKernel_double_integral_nonneg μ K_bond hK_posdef
+-    B_bond (by positivity) hK_bound g hg_meas Bf hBf hg_bound
+-  have h_eq_int : ∀ p q,
+-      star (f p.1) * f q.1 *
+-        (Real.exp (-spatAction N L β p.1) * Real.exp (-spatAction N L β q.1) *
+-          Real.exp ((β / (N : ℝ)) * bondTraceSum p.1 q.1 (fun x => p.2 x * (q.2 x)⁻¹)) : ℂ) =
+-      star (g p) * g q * (Real.exp (K_bond p q) : ℂ) := by
+-    intro p q
+-    rw [hK_eq p q]
+-    dsimp [g]
+-    have h_star : starRingEnd ℂ (f p.1 * (Real.exp (-spatAction N L β p.1) : ℂ)) =
+-        starRingEnd ℂ (f p.1) * (Real.exp (-spatAction N L β p.1) : ℂ) := by
+-      rw [map_mul, Complex.conj_ofReal]
+-    rw [h_star]
+-    ring
+-  have h_int_eq :
+-      (∫ p, (∫ q, star (f p.1) * f q.1 *
+-        (Real.exp (-spatAction N L β p.1) * Real.exp (-spatAction N L β q.1) *
+-          Real.exp ((β / (N : ℝ)) * bondTraceSum p.1 q.1 (fun x => p.2 x * (q.2 x)⁻¹)) : ℂ) ∂μ) ∂μ) =
+-      (∫ p, (∫ q, star (g p) * g q * (Real.exp (K_bond p q) : ℂ) ∂μ) ∂μ) := by
+-    refine integral_congr_ae (Filter.Eventually.of_forall fun p => ?_)
+-    exact integral_congr_ae (Filter.Eventually.of_forall fun q => h_eq_int p q)
+-  rw [h_int_eq]
+-  exact h_pos
+ 
+ end Imscribing.YangMills.LatticeTransfer4D

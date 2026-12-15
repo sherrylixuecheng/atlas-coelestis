@@ -1,0 +1,32 @@
+{
+  "area": "PhysicsOpen",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "physics-open-problems-lean",
+      "url": "https://github.com/mucoucah/physics-open-problems-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.33.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Three-dimensional Lennard-Jones stability and zero-temperature energy-per-particle limit"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/mucoucah/physics-open-problems-lean/blob/97cf931a734a37540f209cb96783d1746a835d23/PhysicsOpen/LennardJones.lean",
+        "https://github.com/mucoucah/physics-open-problems-lean/blob/97cf931a734a37540f209cb96783d1746a835d23/PhysicsOpen/LennardJonesSanity.lean",
+        "https://github.com/mucoucah/physics-open-problems-lean/blob/97cf931a734a37540f209cb96783d1746a835d23/PhysicsOpen/LennardJonesLimit.lean"
+      ],
+      "notes": "Selected declarations only. E(N) is the infimum over injective N-point configurations in R^3; reduced units epsilon=sigma=1. No crystallization or positive-temperature free-energy limit is proved. Conceptually related to the IM-05 pair potential and MD-10 finite-cluster conjectures. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

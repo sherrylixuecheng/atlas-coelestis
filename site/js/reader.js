@@ -92,7 +92,7 @@ async function load(){
   if(!s)throw new Error(tr('未找到源码条目','Source entry not found')+' · '+index);
   const state=k=>originLabels[k][zh?0:1];
   if(s.text){
-    info.textContent=[originLabel(th,s,tr),th.by].filter(Boolean).join(' · ');
+    info.textContent=originLabel(th,s,tr);
     return showFile(th.id,s.name,s.text,s.line);
   }
   const original=document.createElement('a');
@@ -107,7 +107,7 @@ async function load(){
   const file=archive.files[path];
   const base='https://github.com/FormalChem/FormalChem/blob/'+archive.commit+'/';
   original.href=base+path+(s.line?'#L'+s.line:'');
-  info.prepend('FormalChem · '+state(file.state)+' · '+archive.commit.slice(0,10)+' · ');
+  info.prepend(originLabel(th,{...s,state:file.state,fixed_by:file.fixed_by},tr)+' · '+archive.commit.slice(0,10)+' · ');
   if(files.length>1){
     const menu=document.createElement('select');
     menu.setAttribute('aria-label',tr('目录内的文件','Files in this directory'));

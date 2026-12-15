@@ -1,0 +1,33 @@
+{
+  "area": "SelfCorrectingQuantumMemory",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "Self-Correcting-Quantum-Memory",
+      "url": "https://github.com/wang-xiangwen/Self-Correcting-Quantum-Memory",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 41,
+          "items": [
+            "Even-subgraph Gibbs marginal of the finite q=2 random-cluster and uniform-cycle law"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/wang-xiangwen/Self-Correcting-Quantum-Memory/blob/c936dbe9e4480339d3e79e51a4b5600ce718849a/lean/PaperA/FKLaw.lean",
+        "https://github.com/wang-xiangwen/Self-Correcting-Quantum-Memory/blob/c936dbe9e4480339d3e79e51a4b5600ce718849a/lean/PaperA/FKClusters.lean",
+        "https://github.com/wang-xiangwen/Self-Correcting-Quantum-Memory/blob/c936dbe9e4480339d3e79e51a4b5600ce718849a/lean/PaperA/FKCycleCount.lean",
+        "https://github.com/wang-xiangwen/Self-Correcting-Quantum-Memory/blob/c936dbe9e4480339d3e79e51a4b5600ce718849a/lean/PaperA/FKMarginal.lean"
+      ],
+      "notes": "Selected declaration from v1.0.0. Finite labelled vertices and edges with specified endpoints. Sample the q=2 Fortuin–Kasteleyn occupied edge set, then a uniform binary cycle supported on that set. For a real edge penalty w_e, set p_e=2 exp(−w_e)/(1+exp(−w_e)). The edge-configuration marginal vanishes off the incidence kernel over F₂. On that kernel it is a configuration-independent prefactor times the product of exp(−w_e) over selected edges. The algebraic identity allows real penalties. Nonnegative penalties give admissible bond probabilities. CP-15 concerns the Potts partition sum. This selection gives a finite classical marginal and does not establish any quantum-memory threshold or lifetime. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

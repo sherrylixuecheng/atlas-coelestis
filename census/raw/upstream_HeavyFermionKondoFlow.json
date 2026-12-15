@@ -1,0 +1,30 @@
+{
+  "area": "HeavyFermionKondoFlow",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "heavy-fermions",
+      "url": "https://github.com/lege-artis/heavy-fermions",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Analytic invariants of one- and two-loop impurity Kondo scaling equations"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lege-artis/heavy-fermions/blob/215a9381b8cf78978b99fede4e7621f0ea5cf787/shared/formal/analytic/HfKondoAnalytic.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v0.5.0. The assumed perturbative beta functions in the dimensionless coupling are g′=g² and g′=g²−g³/2. The one-loop solution formula and the exact scale invariants are verified on the supplied real solution interval, for positive coupling at one loop and 0<g<2 at two loops. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,40 @@
+{
+  "area": "BranchingConvergence",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "branching-threshold-convergence",
+      "url": "https://github.com/chanhopk/branching-threshold-convergence",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 16,
+          "items": [
+            "Branching network convergence under a small load condition"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Model.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5FractionModel.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5PhysicalModel.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Storage.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Free.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Global.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Limit.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Fraction.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Load.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Dynamics.lean",
+        "https://github.com/chanhopk/branching-threshold-convergence/blob/22ea76119cb5a0e83ca738964338c49061cdb9a8/lean/CyclicDualPhos/Q5Physical.lean"
+      ],
+      "notes": "Selected declarations only. Selected finite reaction-network result only. No experimental or independent human scientific review."
+    }
+  ],
+  "gaps": []
+}

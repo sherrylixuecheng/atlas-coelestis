@@ -1,0 +1,31 @@
+{
+  "area": "IsingFourthCumulant",
+  "searched": "Pinned author tag and selected Lean modules",
+  "entries": [
+    {
+      "name": "ising-fourth-cumulant",
+      "url": "https://github.com/tzu-chen/ising-fourth-cumulant",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Finite zero-field Ising parity expansion and first Griffiths inequality"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/tzu-chen/ising-fourth-cumulant/tree/72fbe71bb82d18f455ee4ce9fcbbd3ae7f3aa9f0",
+        "https://github.com/tzu-chen/ising-fourth-cumulant/blob/72fbe71bb82d18f455ee4ce9fcbbd3ae7f3aa9f0/LICENSE",
+        "https://github.com/tzu-chen/ising-fourth-cumulant/blob/72fbe71bb82d18f455ee4ce9fcbbd3ae7f3aa9f0/lean/HigherVoa/Ising/Basic.lean"
+      ],
+      "notes": "Author tag v0.1.0. A finite volume Λ in a decidable site type, with zero field, free boundary, real pair couplings K and a finite spin set A contained in Λ. Spin variables take values ±1. Only the finite-volume expansion and first Griffiths inequality are selected. Critical scaling, cumulant bounds and the infinite-volume limit remain outside the selection. Targeted Lake and selected declaration axiom checks passed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

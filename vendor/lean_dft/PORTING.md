@@ -1,5 +1,17 @@
 # lean_dft, vendored and ported to Lean v4.37.0-rc2
 
+## Atlas selection · 2026-12-15
+
+The current workspace retains 555 Lean files under the original module names.
+Atlas omitted 523 files from the earlier port, including upstream umbrella imports,
+after checking the local and catalogue dependency graph. The retained files include
+support for documented port changes and reference material. No retained proof was
+rewritten. The original licence and notices remain in this directory.
+The omission count includes 4 files previously kept by ambiguous short filenames
+in catalogue notes or by dependencies of those matches. Full source paths and
+retained imports were checked before excluding them.
+The file counts, umbrella targets and build results below describe the initial port.
+
 - Upstream: https://github.com/hyllios/lean_dft, commit `407549a12ba3e35ee5228f88227db08cdcec80d0`
   (2026-12-10), Lean v4.36.0 / Mathlib v4.36.0. Apache-2.0 (`LICENSE`).
 - Copied: `ForMathlib/`, `QM/`, `DFT/`, their root files, `LICENSE` and `README.md`. Not copied: `blueprint/`,

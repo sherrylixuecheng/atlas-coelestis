@@ -1,0 +1,11 @@
+Quadirectional Topological Conduit (quadirectional-topological-conduit)
+Copyright 2026 Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+
+Source code, Lean 4 proofs, native engines, and verification scripts in this
+repository are licensed under the Apache License, Version 2.0 (see LICENSE).
+White paper prose, figures, blueprint, and documentation are licensed under
+Creative Commons Attribution 4.0 International (see LICENSE-DOCS).
+
+Third-party artifacts vendored in third_party/moonlab/ and third_party/qgtl/
+retain their upstream MIT licenses; see THIRD_PARTY_NOTICES.md for pinned
+versions, SHA-256 digests, and full license attribution.

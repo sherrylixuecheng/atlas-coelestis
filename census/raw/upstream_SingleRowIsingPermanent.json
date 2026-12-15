@@ -1,0 +1,30 @@
+{
+  "area": "SingleRowIsingPermanent",
+  "searched": "Pinned upstream release and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "single-row-ising-permanent",
+      "url": "https://github.com/richardcharlesclarke/single-row-ising-permanent",
+      "kind": "library",
+      "license": "CC0-1.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Five-column cancellation in a complex-weight Ising spin transfer"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/richardcharlesclarke/single-row-ising-permanent/blob/c4e761f4b49502c961951c028369bf045aadceae/lean/Frontier/Ising.lean"
+      ],
+      "notes": "For complex arrival field h ≠ 0, −1, one can choose a complex bond parameter a such that the initial field and the five bond steps a, a, 0, −a, −a act by a nonzero scalar on arbitrary two-spin amplitudes. Equal-spin bond weight is 1 and unequal-spin bond weight is the chosen complex parameter. This selection covers exact finite transfer algebra. Positive real Boltzmann weights, permanent encoding and thermodynamic limits lie outside the result. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

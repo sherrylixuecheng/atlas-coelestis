@@ -1,0 +1,30 @@
+{
+  "area": "AncillaCollapseRicci",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "ancilla-collapse-entropic-bakry-emery",
+      "url": "https://github.com/lluiseriksson/ancilla-collapse-entropic-bakry-emery",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Bochner trace identity for a single double-commutator generator on integer 2×2 matrices"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/ancilla-collapse-entropic-bakry-emery/blob/d98d9d63d38b9e0e21b62222756e8530afd07362/lean/AncillaCollapseRicci.lean"
+      ],
+      "notes": "Selected declarations only. H and mu are symmetric integer 2x2 matrices; psi arbitrary integer 2x2. twoL=2HMH-H^2M-MH^2. Defines commutator dpsi, cross term and fourGamma2 and proves the trace-expression identity. No positivity/density hypothesis or general operator mean/complete curvature theorem is certified by this selection. QA-13 GKSL generator classification is different; no proof dependency inferred. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -161,9 +161,8 @@ example {x xL xV fL fV : ℝ} (h : xV ≠ xL) (hsum : fL + fV = 1)
     }
     function check() {
       const now = window.AtlasAtomicStorage.read(key);
-      if (now.error) session.problem = 'unavailable';
-      else if (now.legacyChanged || (session.state && now.legacy !== session.state.legacy)) session.problem = 'legacy-changed';
-      else if (session.state && now.version !== session.state.version) session.problem = 'changed';
+      const problem = window.AtlasAtomicStorage.compare(now, session.state);
+      if (problem) session.problem = problem;
       notify();
     }
     checkDraft.set(field, check);

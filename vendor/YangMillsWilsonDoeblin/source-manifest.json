@@ -1,0 +1,32 @@
+[
+  {
+    "module": "Imscribing.YangMills.DoeblinTransferGap4D",
+    "original_path": "Imscribing/YangMills/DoeblinTransferGap4D.lean",
+    "release_commit": "6275cf107726736268d2aae09993cdc2188b320f",
+    "unchanged": true
+  },
+  {
+    "module": "Imscribing.YangMills.WilsonLattice4D",
+    "original_path": "Imscribing/YangMills/WilsonLattice4D.lean",
+    "release_commit": "6275cf107726736268d2aae09993cdc2188b320f",
+    "unchanged": false
+  },
+  {
+    "module": "Imscribing.YangMills.WilsonActionBounds4D",
+    "original_path": "Imscribing/YangMills/WilsonActionBounds4D.lean",
+    "release_commit": "6275cf107726736268d2aae09993cdc2188b320f",
+    "unchanged": true
+  },
+  {
+    "module": "Imscribing.YangMills.LatticeTransferOperator4D",
+    "original_path": "Imscribing/YangMills/LatticeTransferOperator4D.lean",
+    "release_commit": "6275cf107726736268d2aae09993cdc2188b320f",
+    "unchanged": false
+  },
+  {
+    "module": "Imscribing.YangMills.WilsonDoeblinGap4D",
+    "original_path": "Imscribing/YangMills/WilsonDoeblinGap4D.lean",
+    "release_commit": "6275cf107726736268d2aae09993cdc2188b320f",
+    "unchanged": true
+  }
+]

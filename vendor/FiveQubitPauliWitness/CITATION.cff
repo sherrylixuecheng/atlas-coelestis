@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software or formal certificates, please cite this work."
+title: "Product-State Approximation of Positive-Term k-Local Quantum Hamiltonians Beyond 1/2^k and 1/d^k: Spin-Flip Operator Certificates, D-Dimensional Schwinger Rounding, and a Level-2 Locality Threshold at k=4"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    email: "editor@airr.science"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/klocal-psd-spin-flip-rounding"

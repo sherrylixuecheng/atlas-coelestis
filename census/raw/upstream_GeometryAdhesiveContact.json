@@ -1,0 +1,30 @@
+{
+  "area": "GeometryAdhesiveContact",
+  "searched": "Fixed public source inspection and local Lean compilation",
+  "entries": [
+    {
+      "name": "geometry-resolved-adhesive-contact",
+      "url": "https://github.com/renatosocodato/geometry-resolved-adhesive-contact",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.32.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "no in verified selection",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Closed-form adhesive contact force for a prescribed circular gap"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/renatosocodato/geometry-resolved-adhesive-contact/blob/295ecdd44d85e5facd04bfe4585ef381a85ff0cc/verification/lean/Contact.lean"
+      ],
+      "notes": "295ecdd44d85e5facd04bfe4585ef381a85ff0cc. R>0 and a>0 with real height h, length L, stiffness k and adhesion parameter w. Prescribed circular gap h+R cos(t) and potential kg²/2−w for g≤0, −w(1−(g/a)²)² for 0<g<a, and zero for g≥a. The negative height derivative of the energy 2RL times the angular integral of the potential on [0,π] equals the closed-form compression and adhesion primitive formula at the two arccos crossing angles. The gap and constitutive law are supplied. No elastic-field solution, parameter calibration, or experimental confirmation is claimed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

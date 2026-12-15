@@ -1,0 +1,30 @@
+{
+  "area": "YangMillsSpectral",
+  "searched": "Pinned release source inspection",
+  "entries": [
+    {
+      "name": "yang-mills-math-tools",
+      "url": "https://github.com/saigyujikingyo-png/yang-mills-math-tools",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.32.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Finite rational Gibbs trace interpolation and vacuum-purity bound"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/saigyujikingyo-png/yang-mills-math-tools/blob/ef28dbe6e54c48acb3a530d656b5e7e2d7183989/math_tools/lean/YMTools.lean"
+      ],
+      "notes": "A finite list of nonnegative rational excited spectral weights and a single vacuum of weight one. Their common second moment cubed is bounded by the square of the common first-moment trace times the fourth-moment trace. If every excited weight is at most one, the finite Gibbs purity is at most the vacuum probability. All moments use the same finite list. This selection proves finite rational spectral inequalities; no Wilson gauge construction, Yang-Mills mass gap, continuum or volume-uniform estimate is asserted. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

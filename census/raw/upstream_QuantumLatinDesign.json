@@ -1,0 +1,31 @@
+{
+  "area": "QuantumLatinDesign",
+  "searched": "Pinned GitHub release and named declarations",
+  "entries": [
+    {
+      "name": "quantum-latin-design-frontier",
+      "url": "https://github.com/0thernes/quantum-latin-design-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "3 selected and dependency modules",
+      "sorry": "none in named proofs",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Punctured-array bridge and an exact order-seven family of quantum Latin squares"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/quantum-latin-design-frontier/blob/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/lean/QLDF/QuantumLatin.lean#L463",
+        "https://github.com/0thernes/quantum-latin-design-frontier/blob/3a03efcf921bac63f92228a27906c8b7bbaf8f1e/lean/QLDF/MCISQLSCrystals.lean#L1106"
+      ],
+      "notes": "The displayed direct-sum block bridge produces orthonormal rows and columns in an order-(2k+1) array. The specified cyclic construction from (t(t−1), t−1, t(t+1)) divided by 2t²−t+1 has orthonormal rows and columns, projective symmetry, a computational-basis diagonal, and 28 distinct projective rays. The constructions are conditional on the specified coefficient field and input hypotheses. No genus computation, family completeness, distinctness across parameter values, or exhaustive spectrum is established. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

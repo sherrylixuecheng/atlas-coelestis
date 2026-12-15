@@ -1,0 +1,33 @@
+{
+  "area": "GaussianEOFCert",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "gaussian-eof",
+      "url": "https://github.com/gerardo-adesso/gaussian-eof",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc4",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Finite Schmidt-matrix stationary rigidity for paired Gaussian test vectors"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/gerardo-adesso/gaussian-eof/blob/1d70fb1a181a9ff1e194363f7a535d68aec9245e/Thm2Cert/MatrixLemma.lean",
+        "https://github.com/gerardo-adesso/gaussian-eof/blob/1d70fb1a181a9ff1e194363f7a535d68aec9245e/Thm2Cert/Identity.lean",
+        "https://github.com/gerardo-adesso/gaussian-eof/blob/1d70fb1a181a9ff1e194363f7a535d68aec9245e/Thm2Cert/Comparison.lean",
+        "https://github.com/gerardo-adesso/gaussian-eof/blob/1d70fb1a181a9ff1e194363f7a535d68aec9245e/Thm2Cert/Derivation.lean"
+      ],
+      "notes": "Selected declarations only. Finite index type, m pairs, nonnegative c, explicit positive-parameter Hyp, four weighted matrix-element sum rules and explicit nonnegative second variation. Concludes both defined squeezed annihilation test-vector matrices vanish. Matrix model, CCR-derived sum rules, Euler/second-variation identification are explicit inputs; this is not the complete Gaussian entanglement-of-formation optimality theorem. No direct exact catalogue duplicate found. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

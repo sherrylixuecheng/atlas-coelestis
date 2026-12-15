@@ -1,0 +1,31 @@
+{
+  "area": "FivePointHeatStencil",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "xiaomi-17t-pro-lab",
+      "url": "https://github.com/0thernes/xiaomi-17t-pro-lab",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Local discrete bounds for the anisotropic five-point heat-diffusion step"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/xiaomi-17t-pro-lab/blob/1d8a87126258fa7691715ed753ee7a4f0609cc28/lean/XiaomiLabProofs/Spec.lean",
+        "https://github.com/0thernes/xiaomi-17t-pro-lab/blob/1d8a87126258fa7691715ed753ee7a4f0609cc28/lean/XiaomiLabProofs/ThermalFdtd.lean"
+      ],
+      "notes": "Selected declarations only. Single integer-scaled explicit five-point anisotropic heat step. At a uniform input the numerator is D times the constant. With rx,ry≥0 and 2(rx+ry)≤D, the numerator lies between D times the local extrema. Positive D is required for normalized temperature. The scope is one local update. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

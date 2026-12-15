@@ -1,0 +1,14 @@
+{
+  "title": "TriBody Special Series Vol. II - Lean 4.36.0 Formal Verification Archive",
+  "upload_type": "software",
+  "description": "Mathlib-free Lean 4.36.0 / Lake 5.0 standalone formal verification archive (TriBodyVol2 + TriBodyVol2Audit) for TriBody Celestial Mechanics Special Series Volume II: Extended Phase-Space BCH Shadow Hamiltonians and Step-Collapse Scaling (v1.5-Quad-Ratified-Final). Verifies 80/80 KERNEL_ONLY theorems (0 sorry, 0 native_decide, 0 SAT_LRAT_CERT).",
+  "creators": [{ "name": "Ghulam-e-Shah-e-Unmani, Arya Arunachala Ananda", "affiliation": "BhutaDamaraSena R&D Labs, Aghora Abraham Global LLC" }],
+  "license": "cc-by-4.0",
+  "keywords": ["Lean 4.36.0", "TriBody", "Extended Phase Space", "BCH Shadow Hamiltonian", "Yoshida 6", "Solution A", "Double-Double D106", "Post-Newtonian Gravity", "Celestial Mechanics"],
+  "related_identifiers": [
+    { "identifier": "10.5281/zenodo.24913121", "relation": "isSupplementTo", "resource_type": "publication-preprint" },
+    { "identifier": "10.5281/zenodo.24934921", "relation": "isSupplementTo", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.24915900", "relation": "isDerivedFrom", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.24883898", "relation": "isDerivedFrom", "resource_type": "software" }
+  ]
+}

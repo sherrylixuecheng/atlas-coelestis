@@ -1,0 +1,32 @@
+{
+  "area": "DoubleSlitPhase",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "double-slit-phase-geometry",
+      "url": "https://github.com/airoman/double-slit-phase-geometry",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 1,
+          "items": [
+            "Visibility and path predictability in a scalar two-path interference model"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/airoman/double-slit-phase-geometry/blob/a4bf3180f3028ed719007e0efcc1904d67d857fe/lean_project/DoubleSlitPhase/WaveParticleComplementarityEnglert.lean",
+        "https://github.com/airoman/double-slit-phase-geometry/blob/a4bf3180f3028ed719007e0efcc1904d67d857fe/lean_project/DoubleSlitPhase/PhasorSuperpositionAndBornRule.lean",
+        "https://github.com/airoman/double-slit-phase-geometry/blob/a4bf3180f3028ed719007e0efcc1904d67d857fe/lean_project/DoubleSlitPhase/DecoherenceAndClassicalLimit.lean"
+      ],
+      "notes": "Selected declarations only. Path populations are nonnegative and sum to one. With V = 2 gamma sqrt(p1 p2), P = |p1-p2| and gamma in [0,1], V^2 + P^2 <= 1, with equality at gamma = 1. In the prescribed intensity formula gamma = 0 suppresses its cross term. The scalar P is population predictability. Detector distinguishability, a microscopic dephasing model and derivation of the Born rule are outside scope. The coherent intensity extrema already appear in EL-03.4–EL-03.5. The UMST density-matrix candidate has related scope and awaits reconciliation. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

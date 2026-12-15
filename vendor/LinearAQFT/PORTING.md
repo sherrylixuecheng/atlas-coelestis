@@ -1,0 +1,1 @@
+Unchanged dependency of QI-06, from [LinearAQFT](https://github.com/etjoa002/LinearAQFT/tree/36540a74b0da66efe381d2637e77308cdc3374b8) under Apache-2.0. Only the following modules are included: LinearAQFT.Causal.Basic, LinearAQFT.Net.Basic. No porting changes.

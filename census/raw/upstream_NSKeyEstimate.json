@@ -1,0 +1,30 @@
+{
+  "area": "NSKeyEstimate",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "ns-tether-key-estimate-refutation",
+      "url": "https://github.com/BenFrohman/ns-tether-key-estimate-refutation",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.22.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Explicit trigonometric vorticity data and a scalar Riccati-bound obstruction"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/BenFrohman/ns-tether-key-estimate-refutation/blob/ee1ba8fd9745f52a3e2464b72c47f5e97c3ba8a1/lean/KeyEstimateRefutation.lean"
+      ],
+      "notes": "Selected declarations only. Selected from v1.0.2 with a proof-only Mathlib compatibility port. The explicit periodic trigonometric velocity is divergence free and its vorticity norm is bounded by 6|A|, attained at the origin. At that point the vorticity-equation expression has third component 6A(A−ν). The amplitude can be chosen so this expression exceeds C−k(6A)² for ν>0 and k>0. The selection concerns the specified initial field and scalar comparison. It assumes no construction of an evolving Navier–Stokes solution. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

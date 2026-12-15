@@ -1,0 +1,371 @@
+{
+  "area": "Physical-science release audit",
+  "searched": "2026-12-15, GitHub public Lean releases. See census/survey/ for search scope and tag checks.",
+  "entries": [
+    {
+      "name": "lean-physics-papers",
+      "url": "https://github.com/Englund-Garage/lean-physics-papers",
+      "kind": "paper-artifact",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "118 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 40,
+          "items": [
+            "Poisson multiphoton probability bound for one detector interval"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Englund-Garage/lean-physics-papers/releases/tag/v0.2.0",
+        "https://github.com/Englund-Garage/lean-physics-papers/blob/v0.2.0/papers/arxiv/2206.03670/lean/Arxiv2206_03670/ZalmDetectorMultiphoton.lean"
+      ],
+      "notes": "AM-32 only. Selected file compiled on the Atlas pin."
+    },
+    {
+      "name": "zero-one-crnt-3species",
+      "url": "https://github.com/chanhopk/zero-one-crnt-3species",
+      "kind": "paper-artifact",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "54 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 16,
+          "items": [
+            "Local stability at a positive equilibrium for the three-species cone42M7 reaction system"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/chanhopk/zero-one-crnt-3species/releases/tag/v1.1.0",
+        "https://github.com/chanhopk/zero-one-crnt-3species/blob/v1.1.0/formal/ZeroOneCRNT/Cone42Witness.lean"
+      ],
+      "notes": "Related to KN-02. The determinant criterion is network-specific. Source inspection only."
+    },
+    {
+      "name": "IQOQI-Conjecture",
+      "url": "https://github.com/anshM123/IQOQI-Conjecture",
+      "kind": "paper-artifact",
+      "license": "MIT",
+      "lean_version": "v4.33.1",
+      "last_push": "unknown",
+      "size": "34 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 18,
+          "items": [
+            "Thermal marginals of identical finite systems after joint unitary evolution"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/anshM123/IQOQI-Conjecture/releases/tag/v1.0.0",
+        "https://github.com/anshM123/IQOQI-Conjecture/blob/v1.0.0/lean/STUProof/STU.lean",
+        "https://github.com/anshM123/IQOQI-Conjecture/blob/b23f6a651c3e20e5fd00d4dd0d0c6c7514eb676a/lean/STUProof/Construction.lean"
+      ],
+      "notes": "stu_exists_all assumes KirwanSymmetricConvexity in every dimension. The selected declaration is vk_reachable. Selected unchanged from release v1.0.0 for TH-24; target declarations built and passed an axiom audit."
+    },
+    {
+      "name": "ising-matching-coexistence-lean4",
+      "url": "https://github.com/sntntHb/ising-matching-coexistence-lean4",
+      "kind": "paper-artifact",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "1 Lean files in release",
+      "sorry": "0",
+      "directions": [
+        {
+          "n": 41,
+          "items": [
+            "Spin crossing duality in a 3×3 box and a conditional finite weight identity"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/sntntHb/ising-matching-coexistence-lean4/releases/tag/v1.0.0",
+        "https://github.com/sntntHb/ising-matching-coexistence-lean4/blob/v1.0.0/IsingMatchingCoexistence.lean"
+      ],
+      "notes": "CP-23 only. Compiled on the Atlas pin. No infinite-volume claim."
+    },
+    {
+      "name": "LeanSolid",
+      "url": "https://github.com/AI4Solid/LeanSolid",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "471 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 52,
+          "items": [
+            "Betti reciprocity for elastic states with major symmetry"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/AI4Solid/LeanSolid/releases/tag/v1.0.0",
+        "https://github.com/AI4Solid/LeanSolid/blob/efff140a1685327e0e160a9e72dc2e30692720c3/LeanSolid/Elastostatics/Betti.lean",
+        "https://github.com/AI4Solid/LeanSolid/blob/efff140a1685327e0e160a9e72dc2e30692720c3/Adapters/PDEAtlas/Betti.lean"
+      ],
+      "notes": "EA-25.1 uses supplied weak solutions and an observation map. EA-25.2 constructs the trace on a bounded open body with C¹ graph boundary. Only the selected import closure was checked."
+    },
+    {
+      "name": "Blasius-Weyl",
+      "url": "https://github.com/Schaffarczyk/Blasius-Weyl",
+      "kind": "paper-artifact",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "16 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Uniqueness of the Blasius boundary-layer solution on the nonnegative half-line"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Schaffarczyk/Blasius-Weyl/releases/tag/v2.2.1",
+        "https://github.com/Schaffarczyk/Blasius-Weyl/blob/v2.2.1/Blasius.lean"
+      ],
+      "notes": "Distinct from the FL-23 similarity reduction. Source inspection only."
+    },
+    {
+      "name": "long-range-1d",
+      "url": "https://github.com/MatteoScandi/long-range-1d",
+      "kind": "paper-artifact",
+      "license": "MIT",
+      "lean_version": "v4.36.0-rc1",
+      "last_push": "unknown",
+      "size": "124 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Complex-time evolution in one-dimensional long-range quantum systems"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/MatteoScandi/long-range-1d/releases/tag/v1.0.2",
+        "https://github.com/MatteoScandi/long-range-1d/blob/v1.0.2/MainResults.lean"
+      ],
+      "notes": "Inspect interaction assumptions in the statement bundles before mapping. Source inspection only."
+    },
+    {
+      "name": "pphi2-clean-finite-lattice",
+      "url": "https://github.com/springoxn/pphi2-clean-finite-lattice",
+      "kind": "paper-artifact",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.0-rc2",
+      "last_push": "unknown",
+      "size": "853 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Second moments of a massive Gaussian field on a finite periodic lattice"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/springoxn/pphi2-clean-finite-lattice/releases/tag/v2026.11.13-architecture-yj-zheng",
+        "https://github.com/springoxn/pphi2-clean-finite-lattice/blob/v2026.11.13-architecture-yj-zheng/AImathPPhi2Clean/ConcreteGaussianMoment.lean"
+      ],
+      "notes": "Positive spacing and mass. No continuum or interacting theory inferred. Source inspection only."
+    },
+    {
+      "name": "multiscale-fracture-lean",
+      "url": "https://github.com/lamm-mit/multiscale-fracture-lean",
+      "kind": "paper-artifact",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "1074 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 52,
+          "items": [
+            "Subsonic crack speed in a harmonic chain with an energy balance",
+            "Harmonic continuum bar: subsonic crack speed and initiation threshold"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lamm-mit/multiscale-fracture-lean/releases/tag/v1.1",
+        "https://github.com/lamm-mit/multiscale-fracture-lean/blob/v1.1/LatticeFracture/Main.lean",
+        "https://github.com/lamm-mit/multiscale-fracture-lean/blob/620cd4c8a4c17d8c5655245f9589348d86e3f05c/LatticeFracture/Fracture/Harmonic.lean"
+      ],
+      "notes": "EA-27 selects the continuum-bar result. The separate chain specialization in Main was inspected only."
+    },
+    {
+      "name": "FormalChem-PDE",
+      "url": "https://github.com/FormalChem/FormalChem-PDE",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "39 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 5,
+          "items": [
+            "Continuum density functional theory: stability bounds for potential classes and density differences"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/FormalChem/FormalChem-PDE/releases/tag/v0.1.0-m4",
+        "https://github.com/FormalChem/FormalChem-PDE/blob/7941ca941d623989218f189f45ff6bb39ef2216d/FormalChemPDE/DFT/Theorem4E1.lean"
+      ],
+      "notes": "DF-23.1 assumes two normalized ground states. DF-23.2 separates constant potentials under an explicit almost-everywhere nonvanishing hypothesis. These are continuum results, distinct from DF-02."
+    },
+    {
+      "name": "Lean-PF",
+      "url": "https://github.com/dazhizhao/Lean-PF",
+      "kind": "paper-artifact",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "101 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 52,
+          "items": [
+            "Phase-field fracture under dead loading"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/dazhizhao/Lean-PF/releases/tag/v1.0.0",
+        "https://github.com/dazhizhao/Lean-PF/blob/67b22c42891c752ca4025d8f53c72403155008f6/LeanPF/Wu2018/Variation.lean"
+      ],
+      "notes": "Band.no_dead_load_local_min. The instability concerns one admissible cosine path under the Band hypotheses. Source inspection only."
+    },
+    {
+      "name": "HubbardAtoms.jl",
+      "url": "https://github.com/tuwien-cms/HubbardAtoms.jl",
+      "kind": "paper-artifact",
+      "license": "MIT",
+      "lean_version": "v4.35.0-rc2",
+      "last_push": "unknown",
+      "size": "36 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Hubbard atom: normalization of the four thermal occupation weights"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/tuwien-cms/HubbardAtoms.jl/releases/tag/v0.2.6",
+        "https://github.com/tuwien-cms/HubbardAtoms.jl/blob/8e682f38bacc199940801f4bcc6257137ac4c9f7/derivation/lean/HubbardAtomLean/FieldBasic.lean"
+      ],
+      "notes": "weights_sum. Atomic model only. The derivation directory explicitly includes Lean code under MIT. Source inspection only."
+    },
+    {
+      "name": "four-spin-memory-benchmark",
+      "url": "https://github.com/eprnn/four-spin-memory-benchmark",
+      "kind": "paper-artifact",
+      "license": "MIT",
+      "lean_version": "v4.24.0",
+      "last_push": "unknown",
+      "size": "32 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Four-spin memory: score bounds for star and triangle pair measurements"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.2",
+        "https://github.com/eprnn/four-spin-memory-benchmark/blob/8b83c54c889b925dcb27b8c8f70c023fe56b2033/lean/FourSpin/Benchmark.lean"
+      ],
+      "notes": "operational_ceilings. Finite replacement model. Inspect admissible measurements before import. Source inspection only."
+    },
+    {
+      "name": "su2-wigner-negativity",
+      "url": "https://github.com/vexpaer/su2-wigner-negativity",
+      "kind": "paper-artifact",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "15 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Spin Wigner functions: uniform negativity for normalized pure states"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/vexpaer/su2-wigner-negativity/releases/tag/v1.1.0",
+        "https://github.com/vexpaer/su2-wigner-negativity/blob/ac94e7985878e2c5e51cca02bc1c9120d0c23161/lean/SU2WignerNegativity/WignerNegativity.lean"
+      ],
+      "notes": "uniform_wigner_negativity_bound. Requires the specified Stratonovich-Weyl system, N ≥ 1 and continuity. Source inspection only."
+    },
+    {
+      "name": "anisotropic-flatband-cls",
+      "url": "https://github.com/Quantum4242/anisotropic-flatband-cls",
+      "kind": "paper-artifact",
+      "license": "none",
+      "lean_version": "v4.37.0-rc1",
+      "last_push": "unknown",
+      "size": "5 Lean files in release",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 49,
+          "items": [
+            "Lattice hopping with a 35-site support and a support-restricted eigenstate condition"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Quantum4242/anisotropic-flatband-cls/releases/tag/v0.1.0",
+        "https://github.com/Quantum4242/anisotropic-flatband-cls/blob/81f5255b51481d5a72accca2361fca124446aaba/CLS/Integration.lean"
+      ],
+      "notes": "connected_35_site_counterexample. Check the off-support equation separately. No root licence identified. Source inspection only."
+    }
+  ],
+  "gaps": []
+}

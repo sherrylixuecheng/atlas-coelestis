@@ -1,0 +1,30 @@
+{
+  "area": "CDFTPlanarNull",
+  "searched": "Pinned release source inspection",
+  "entries": [
+    {
+      "name": "cDFT_kWDA_release",
+      "url": "https://github.com/prttt26/cDFT_kWDA_release",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.33.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Planar-null cubic-kernel symbol and compact derivative projection certificates"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/prttt26/cDFT_kWDA_release/blob/a155ba812edd67f61c32bf2074c71d707deccb10/theory/cDFT_Lean/CDFT/WdaPlanarNull.lean"
+      ],
+      "notes": "The mixed-minor symbol x_i y_j - x_j y_i vanishes for collinear wave vectors and its squared-minor sum equals p\u00b2q\u00b2 on two orthogonal coordinate waves. Integrable compactly supported line derivatives have zero weighted product-measure projection when the weight is constant along the line and the product is integrable. Six explicit two-dimensional Fourier modes have twelve closing ordered triads, each with unit absolute signed area. These are algebraic and integration certificates used for classical-density-functional kernel null directions. No full functional non-identifiability, adsorption prediction or numerical solver validation is asserted. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

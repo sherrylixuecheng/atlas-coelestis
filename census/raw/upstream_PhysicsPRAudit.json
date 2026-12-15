@@ -1,0 +1,30 @@
+{
+  "area": "PhysicsPRAudit",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "physics-pr-lean-audit",
+      "url": "https://github.com/ibarapascal/physics-pr-lean-audit",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in the selected module",
+      "directions": [
+        {
+          "n": 22,
+          "items": [
+            "SI unit conversion for the Ai2020 electrolyte diffusivity fit"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/ibarapascal/physics-pr-lean-audit/blob/6ad169cc8b3d4e395cbb0d140307ed7e431e192c/lean/PhysAudit/PyBaMM5888.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release v1.0.0. Only the declared conversion result is indexed. The upstream module also contains other unselected declarations. The upstream citation and licence records and the PyBaMM BSD-3-Clause notice are retained. The compared functions are the exact-real transcriptions in the selected module. Input concentration c is in mol/m³ and temperature T in kelvin. The SI transcription equals 10⁻⁴ times the reference expression in cm²/s evaluated at c/1000 in mol/L. The Lean equality holds for all real inputs under Lean division semantics. The physical formula comparison excludes the pole T = 229 + 0.005c. Empirical fit accuracy, original-paper correspondence and floating-point runtime behavior are outside this proof. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

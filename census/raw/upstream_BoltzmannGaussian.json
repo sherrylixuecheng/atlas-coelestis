@@ -1,0 +1,63 @@
+{
+  "area": "BoltzmannGaussian",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "boltzmann-gaussian-lean",
+      "url": "https://github.com/xigxmmbc/boltzmann-gaussian-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.32.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Conditional cutoff Boltzmann obstruction to an almost-everywhere upper envelope"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/MaxwellianPower.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/CriticalScaling.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/CriticalRadius.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/DirectionalLattice.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/Subquadratic.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/Vandermonde.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/TorusTransport.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/Winding.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/MeasureLower.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/HardSphereMatching.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/WindingCorrection.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/GaussianEnvelope.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/CriticalLinear.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/JapaneseBracket.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/PaperAAbstract.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/QuantifierClosure.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/Preparation.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/IntegralGronwall.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/HighOutput.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/TailVanishing.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/TrackXAbstract.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/FirstLayer.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/PaperARealModel.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/HilbertPreparation.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/PaperAPreparationModel.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/PaperAIntendedPreparedDatum.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/RawCollisionGeometry.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/RawCollisionOperator.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/RawNonlinearSplit.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/CharacteristicMild.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/BoltzmannCharacteristicMild.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/PaperAFinalApplication.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/PositiveMeasureNeighborhood.lean",
+        "https://github.com/xigxmmbc/boltzmann-gaussian-lean/blob/66724b8cf4309b88268433d360937f062f27c16b/BoltzmannGaussian/PaperAPublicEndpoint.lean"
+      ],
+      "notes": "Selected declarations only. Selected from v0.1.0 with one Mathlib proof API compatibility edit. For a supplied cutoff mild solution at the prepared datum and a time in its lifespan, a strict characteristic lower gap against the target together with continuity of both representatives obstructs an almost-everywhere upper envelope. The result also gives a positive-measure neighborhood and an essential-supremum lower bound. Existence of the solution and the strict characteristic gap are hypotheses. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

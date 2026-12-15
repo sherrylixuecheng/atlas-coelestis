@@ -1,0 +1,32 @@
+{
+  "area": "MonoidProduct",
+  "searched": "Public release metadata, license and pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "monoid-product",
+      "url": "https://github.com/troyjlee/monoid-product",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc2",
+      "last_push": "2026-12-14",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "General adversary bound for capped-counter product queries"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/2609.39974",
+      "evidence": [
+        "https://github.com/troyjlee/monoid-product/releases/tag/v0.5.0",
+        "https://github.com/troyjlee/monoid-product/blob/c93c9497a680a8d37fa620b144c827e8b6108537/LICENSE",
+        "https://github.com/troyjlee/monoid-product/blob/c93c9497a680a8d37fa620b144c827e8b6108537/MonoidProduct/Capped/Theta.lean"
+      ],
+      "notes": "Finite nonempty input index type of size n and counter coordinate type of size r, and positive cap k. Each queried element is an r-tuple in {0,…,k}, with products formed by componentwise capped addition. The general negative-weight adversary bound for the canonical product function lies between √(n min(n,kr))/4 and 16√(n min(n,kr)). The selected theorem concerns the adversary quantity. The bounded-error query-complexity characterization and broader semigroup results are outside the selected declaration. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

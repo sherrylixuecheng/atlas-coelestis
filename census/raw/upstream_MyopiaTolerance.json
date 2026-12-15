@@ -1,0 +1,30 @@
+{
+  "area": "MyopiaTolerance",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "p06-myopia-tolerance-benchmark",
+      "url": "https://github.com/hamiltoneyeinc/p06-myopia-tolerance-benchmark",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "unknown",
+      "last_push": "2026-12-10",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Pupil-area, defocus-dose and asymptotic Strehl bounds in an idealized concentric lens model"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/hamiltoneyeinc/p06-myopia-tolerance-benchmark/blob/155af8774a61c3288d541afc5b16d504cde7b47f/lean/OptoFormalWave2/MyopiaTolerance.lean"
+      ],
+      "notes": "The concentric treatment fraction is 1 − (r_c/R)^2 for R ≥ r_c > 0. With treatment fraction f_t, dose is f_t(add power − lag) and asymptotic coherent Strehl is (1 − f_t)^2. The area-weighted dose and asymptotic coherent Strehl are prescribed scalar models. A full wave-optics derivation, a geometrical prediction of pupil overlap under decentration and clinical efficacy are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

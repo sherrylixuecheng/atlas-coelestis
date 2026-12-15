@@ -1,0 +1,30 @@
+{
+  "area": "SpinWigner",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "su2-wigner-negativity",
+      "url": "https://github.com/vexpaer/su2-wigner-negativity",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Pure-state spherical spin Wigner negativity for a supplied Stratonovich–Weyl system"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/vexpaer/su2-wigner-negativity/blob/ac94e7985878e2c5e51cca02bc1c9120d0c23161/lean/SU2WignerNegativity/WignerNegativity.lean"
+      ],
+      "notes": "For spin j=N/2 with N≥1, a supplied Stratonovich–Weyl system has a strictly negative Wigner value for each unit pure state. State continuity at each sphere point implies a state-uniform bound for the fixed system. The explicit system witness is for spin 1/2. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,30 @@
+{
+  "area": "QdVol7HodgeStar",
+  "searched": "Pinned release source and exact declaration inspection",
+  "entries": [
+    {
+      "name": "qd-special-vol7-lean-verification-final",
+      "url": "https://github.com/aghora-abraham-global-llc/qd-special-vol7-lean-verification-final",
+      "kind": "library",
+      "license": "CC-BY-4.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "paper": null,
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "The squared norm of an integer Euclidean two-form bounds the absolute pairing with its Hodge dual"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/aghora-abraham-global-llc/qd-special-vol7-lean-verification-final/blob/743d341d430927769e04157d8ad04b9690cf598b6117eb0c535e2d78d8941567/QdVol7Core/SymplecticSp4ZAndYangMills.lean"
+      ],
+      "notes": "For arbitrary integer components of a Euclidean four-dimensional two-form, the defined Hodge star exchanges the three complementary oriented pairs. The squared coordinate norm bounds the absolute value of the pairing with the Hodge dual. This is a pointwise algebraic ingredient for the Yang–Mills bound. Connections, curvature, integrated topological charge and continuum Yang–Mills theory are outside its scope."
+    }
+  ],
+  "gaps": []
+}

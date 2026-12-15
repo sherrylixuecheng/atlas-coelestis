@@ -1,0 +1,30 @@
+{
+  "area": "AppliedHodgeVol1",
+  "searched": "Pinned release source and exact declaration inspection",
+  "entries": [
+    {
+      "name": "applied-hodge-vol-i-solenoidal-mhd-helicity-lean_formalization",
+      "url": "https://github.com/aghora-abraham-global-llc/applied-hodge-vol-i-solenoidal-mhd-helicity-lean_formalization",
+      "kind": "library",
+      "license": "CC-BY-4.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "paper": null,
+      "directions": [
+        {
+          "n": 45,
+          "items": [
+            "Discrete helicity pairs a gauge gradient with a divergence-free field to zero on the periodic 3×3×3 lattice"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/aghora-abraham-global-llc/applied-hodge-vol-i-solenoidal-mhd-helicity-lean_formalization/blob/a3cfbe962b36059c0c0627c97e4db516fca3485ac7ff096f23a9b9c5a13a7577/AppliedHodgeVol1.lean"
+      ],
+      "notes": "The specified cubical periodic lattice has three cells in each direction. For integer-valued cochains, vanishing discrete divergence of B implies that its doubled discrete helicity pairing with the forward discrete gradient of any scalar cochain vanishes. The result covers the gauge term of this pairing on the fixed grid. The continuum minimum-energy and conservation claims of PL-12 remain open."
+    }
+  ],
+  "gaps": []
+}

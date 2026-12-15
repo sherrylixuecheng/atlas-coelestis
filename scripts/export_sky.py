@@ -16,7 +16,7 @@ from collections_data import collections_data
 from export_concepts import write_concepts
 from build_census import ROW
 from check_catalog import (EXPLAIN, EXPLAIN_PARTS, Registry, declaration_line, formalchem_registry,
-                           imported_libraries, lake_packages, load_bib,
+                           imported_libraries, upstream_path, upstream_line, lake_packages, load_bib, port_credits,
                            proposition_source_file, proposition_declaration_line)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,6 +75,14 @@ UPSTREAM.update({l["id"]: (l["repo"], lake_packages()[l["id"].lower()]["rev"])
                  for l in LIBRARIES if l["plan"] == "require" and l["id"].lower() in lake_packages()})
 FOLDERS = imported_libraries()
 FORMAL_PIN = UPSTREAM["FormalChem"][1]
+FIXES = port_credits()
+
+
+def fix_credit(library, path, state=None):
+    model = FIXES.get(f"{library}/{path}")
+    if state == "unchanged" and model:
+        raise ValueError(f"Stale port credit: {library}/{path}")
+    return {"fixed_by": model or "unknown"} if model or state == "modified" else {}
 
 
 def formalchem_snapshot():
@@ -90,7 +98,7 @@ def formalchem_snapshot():
         blob = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
         original = manifest["blobs"].get(rel)
         state = "unverified" if not original else "unchanged" if blob == original else "modified"
-        files[rel] = {"state": state, "text": raw.decode()}
+        files[rel] = {"state": state, "text": raw.decode(), **fix_credit("FormalChem", rel, state)}
     missing = manifest["blobs"].keys() - files.keys()
     if missing:
         raise ValueError(f"Missing vendored Lean files: {sorted(missing)}")
@@ -137,7 +145,7 @@ def source_links(t, registry, files):
             line = declaration_line(folder / path, decl)
             if line is None:
                 raise ValueError(f"{src}: {path} declares no theorem or lemma {decl}")
-            anchor = f"#L{line}"
+            anchor = f"#L{upstream_line(library, path, line)}"
         link = {"name": f"{library}:{entry}", "url": f"{repo}/{kind}/{pin}/{upstream_path(library, path)}{anchor}", "state": "external"}
         if library == "FormalChem":
             members = [path] if kind == "blob" else [f for f in files if f.startswith(path + "/")]
@@ -148,6 +156,8 @@ def source_links(t, registry, files):
             link.update(state=state, path=path, count=len(members))
             if anchor:
                 link["line"] = line
+        if kind == "blob":
+            link.update(fix_credit(library, path, link["state"]))
         links.append(link)
     return links
 
@@ -162,11 +172,6 @@ def explanations():
         sections = [body.partition(heading)[2].partition("\n## ")[0].strip() for heading in EXPLAIN_PARTS]
         out[meta["id"]] = {"en": sections[0], "zh": sections[1], "reviewed": meta["reviewed"].strip('"') or None}
     return out
-
-
-def upstream_path(library, path):
-    # OMAI modules are vendored without their upstream package directory.
-    return "lean/bridge/" + path if library == "openmaterials-ai" else path
 
 
 def proposition_links(theory, registry, files):
@@ -194,7 +199,8 @@ def proposition_links(theory, registry, files):
             roots = [registry.folder] if library == "FormalChem" else FOLDERS[library]
             path = next(source.relative_to(root).as_posix() for root in roots if source.is_relative_to(root))
             repo, pin = UPSTREAM[library]
-            result.append({**prop, "url": f"{repo}/blob/{pin}/{upstream_path(library, path)}#L{line}"})
+            result.append({**prop, **fix_credit(library, path, files.get(path, {}).get("state") if library == "FormalChem" else None),
+                           "url": f"{repo}/blob/{pin}/{upstream_path(library, path)}#L{upstream_line(library, path, line)}"})
     return result
 
 

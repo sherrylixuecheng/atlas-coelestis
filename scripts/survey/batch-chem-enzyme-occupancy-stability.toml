@@ -1,0 +1,25 @@
+library = "EnzymeOccupancy"
+commit = "900dd38544360695346a078bd8723db372c3df31"
+modules = ["CyclicDualPhos.CapsDecision", "CyclicDualPhos.CapsModal", "CyclicDualPhos.CapsFrequency", "CyclicDualPhos.CapsGain", "CyclicDualPhos.CapsTail", "CyclicDualPhos.CapsClosure", "CyclicDualPhos.CapsEnergy", "CyclicDualPhos.CapsNetwork", "CyclicDualPhos.CapsTheorem"]
+direction = 16
+id = "KN-16"
+name = "Enzyme occupancy cap stability alternative"
+status = "imported-partial"
+setting = "finite-dim"
+note = "Selected finite reaction-network result only. No experimental or independent human scientific review."
+
+[upstream]
+repo = "https://github.com/chanhopk/enzyme-occupancy-stability"
+license = "MIT"
+pin = "v4.36.0"
+
+[[proposition]]
+id = "KN-16.1"
+module = "CyclicDualPhos.CapsTheorem"
+lean = "CyclicDualPhos.Build.cap_alternative"
+name = "Unique stationary fraction with a conditional cap-stability alternative"
+assumptions = "Positive dimensionless r and R >= 1 in the upstream single-cycle enzyme-occupancy model; admissibility of each group and the singleCycle routing restriction remain explicit."
+conclusion = "There is a unique x in (0,1) with stationary(r,x)=0; if passes(r,R,x), no restrictedMode exists for any admissible single-cycle network at nonnegative s and omega; otherwise physicalWitness(r,R) exists."
+gap = "No whole-library or experimental validation."
+role = "result"
+title = "accurate"

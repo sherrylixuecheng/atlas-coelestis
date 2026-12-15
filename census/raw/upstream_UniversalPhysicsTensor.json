@@ -1,0 +1,30 @@
+{
+  "area": "UniversalPhysicsTensor",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "Universal-Physics-Tensor",
+      "url": "https://github.com/danielsimonjr/Universal-Physics-Tensor",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected module",
+      "directions": [
+        {
+          "n": 40,
+          "items": [
+            "Brillouin light-scattering frequency shift under isotropic equal-wavevector phase matching"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/4d59d5bab14faa64378d514fc240124b4ec11241/lean/BrillouinShift.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release v18.3.0. Selected Lean source is MIT; the separately licensed atlas data are outside the selection. Isotropic equal-wavevector scattering with scalar phase matching, the optical wavenumber law and linear acoustic dispersion supplied. The frequency shift is 2nv sin(θ/2)/λ for 0 ≤ θ ≤ π, with value 2nv/λ at backscatter. The scalar phase-matching law and linear acoustic dispersion are supplied. The declaration covers the frequency shift in this model. Anisotropy and scattering amplitudes are outside its scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

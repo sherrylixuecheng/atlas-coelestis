@@ -1,0 +1,30 @@
+{
+  "area": "YangMillsLatticeCoulomb",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "math (selected Wilson lattice gauge theory)",
+      "url": "https://github.com/agupta/math",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "unspecified",
+      "last_push": "unknown",
+      "size": "1 selected module",
+      "sorry": "none in selected module",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Stability of coercive unit-quaternion Coulomb frames on finite oriented graphs"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/agupta/math/blob/e4990d8d62c644e5e11f04219feffe9de1b7c134/yang-mills-lattice/lean/YangMillsLattice/CoulombEstimates.lean#L248"
+      ],
+      "notes": "The sum of squared quaternion differences of u across the edges is at most four times the sum of squared edge-field differences between V and W. Coercivity for either frame is a hypothesis. The theorem concerns deterministic finite-graph stability. Existence of Coulomb frames, the Wilson measure, transfer estimates and continuum behavior are outside its scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

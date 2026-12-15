@@ -1,0 +1,30 @@
+{
+  "area": "PhysProof",
+  "searched": "Pinned upstream release and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "PhysProof",
+      "url": "https://github.com/mischa-thisness/PhysProof",
+      "kind": "library",
+      "license": "CC0-1.0",
+      "lean_version": "v4.36.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Finite classical Reeb–Wolf identity and exact-erasure obstruction"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/mischa-thisness/PhysProof/blob/a79b445f052357aafcf5fd98001ae24ca32c2236/PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean"
+      ],
+      "notes": "The exact classical identity splits βQ into the finite system's entropy decrease, final mutual information, and the relative entropy of the final bath state to its initial Gibbs state. The initially uncorrelated system and nonempty finite Gibbs bath evolve by a joint bijection. For a full-support bit in this model, the final error stays positive and exact erasure is impossible. Both statements allow arbitrary real β. The existing classical heat bound is already covered by NE-13.4. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

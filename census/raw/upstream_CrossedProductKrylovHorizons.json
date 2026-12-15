@@ -1,0 +1,29 @@
+{
+  "area": "CrossedProductKrylovHorizons",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "crossed-product-krylov-horizons",
+      "url": "https://github.com/jounih/crossed-product-krylov-horizons",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 10,
+          "items": [
+            "Transposition invariance of finite weighted quantum commutator moments"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/jounih/crossed-product-krylov-horizons/blob/9ae4ce2b9e35a801c8f3b95defd28ca85073cd80/CrossedProductKrylovHorizons.lean"
+      ],
+      "notes": "Entries lie in the source encoding of complex rationals. The square matrices D and H commute and B is symmetric under transpose. Odd weighted moments Tr(D B D ad_H^(2m+1)(B)) vanish and all orders are invariant under joint transposition of D and H. The result also gives real-vector quadratic power invariance and an explicit σᵧ complex-vector witness with squared norm two. A physical Gibbs weight, Hermiticity, normalization, the continuum KMS condition and gravitational interpretation remain outside the statement. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

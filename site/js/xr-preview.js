@@ -19,6 +19,7 @@ const AtlasXRPreview = (() => {
     const say = (zh, en) => lang === 'zh' ? zh : en;
     const translate = atlas.translator(() => lang);
     let renderer = null, activeHandle = null, pendingStart = null;
+    let resolve, currentProp;
     let canEnter = false, destroyed = false, currentTheoryId = null;
 
     function setStatus(zh, en) { ui['xr-status'].textContent = say(zh, en); }
@@ -43,28 +44,66 @@ const AtlasXRPreview = (() => {
       const zh = extractOpeningParagraph(record.zh), en = extractOpeningParagraph(record.en);
       return zh && en ? (language === 'zh' ? zh : en) : null;
     }
-    function selectTheory({id: theoryId}) {
+    function selectTheory({id: theoryId,propositionId}, anchorId = theoryId, section) {
       const theory = theoriesById.get(theoryId);
       if (!theory) return;
       currentTheoryId = theory.id;
+      function syncReading(pid) {
+        currentProp=pid;
+        const key=pid || theory.id;
+        for (const link of doc.querySelectorAll?.('a.back, a.desktop-link') || []) {
+          const url = new URL(link.href);
+          url.searchParams.set('star',key);
+          link.href = url.href;
+        }
+        ui['open-entry'].href = `./?lang=${lang}&star=${encodeURIComponent(key)}`;
+      }
+      syncReading(propositionId);
       const title = spatialTitle(theory, lang);
       ui['selected-title'].textContent = title;
       const direction = directionsById.get(theory.dir);
       const directionName = direction ? (direction[lang] || direction.en) : `Direction ${theory.dir}`;
       const status = atlas.statusLabel(theory.status, translate);
       ui['selected-meta'].textContent = `${theory.id} · ${directionName} · ${status}`;
-      ui['open-entry'].href = `./?lang=${lang}&star=${encodeURIComponent(theory.id)}`;
       ui['open-entry'].hidden = false;
       const summary = extractRecordedSummary(explanationsById[theory.id], lang);
       ui['selected-summary'].textContent = summary || '';
       ui['selected-summary'].hidden = !summary;
-      renderer?.setCard({
+      const card = {
         id: theory.id,
         title,
         status: directionName + " · " + status,
         summary,
         readLabel: say('在二维星图中阅读', 'Read in 2D atlas')
-      });
+      };
+      if (!renderer) return;
+      XRReading.pages(theory,theoriesById,lang,c => {syncReading(c.propositionId);renderer.setCard(c,anchorId);},target => selectTheory(target,anchorId), currentProp, section)(card);
+    }
+
+    function setupSearch() {
+      const form = doc.getElementById('xr-search');
+      if (!form) return;
+      Nocturne.init({container:doc.getElementById('xr-music'),tr:say});
+      const field = doc.getElementById('xr-query'), list = doc.getElementById('xr-options');
+      const items = [...theoriesById.values()];
+      for (const t of items) list.append(new Option(spatialTitle(t,lang),t.id));
+      field.oninput = () => field.setCustomValidity('');
+      form.onsubmit = event => {
+        event.preventDefault();
+        const q = field.value.trim().toLowerCase();
+        const target = resolve?.(q.toUpperCase()) || resolve?.(field.value.trim());
+        if (target) return selectTheory({id:target.theoryId,propositionId:target.propositionId});
+        const t = theoriesById.get(q.toUpperCase()) || items.find(t => q && [t.name,spatialTitle(t,lang)].some(s => s.toLowerCase().includes(q)));
+        if (t) selectTheory(t);
+        else {
+          field.setCustomValidity(say('未找到这颗星','No matching star'));
+          field.reportValidity();
+        }
+      };
+      const initial = new URLSearchParams(loc.search).get('star');
+      const target = resolve?.(initial);
+      if (target) {field.value = initial; selectTheory({id:target.theoryId,propositionId:target.propositionId});return;}
+      if (theoriesById.has(initial)) { field.value = initial; selectTheory({id:initial}); }
     }
 
     let theoriesById = new Map(), directionsById = new Map(), explanationsById = {};
@@ -83,11 +122,18 @@ const AtlasXRPreview = (() => {
         const {stars, graph} = layout.compute(clone(data));
         const scene = spatial.create({stars, graph, immersive:true});
         if (!scene.nodes.length) throw new Error('The chart has no theory nodes.');
+        resolve = scene.resolve;
         theoriesById = new Map(data.theories.map(theory => [theory.id, theory]));
         directionsById = new Map(data.directions.map(direction => [direction.n, direction]));
+        if (destroyed) return;
+        setupSearch();
         canEnter = await xr.canEnter(nav);
         if (destroyed) return;
-        if (canEnter) renderer = rendererFactory.mount(ui['xr-canvas'], scene, {onSelect: selectTheory, onRead: readTheory});
+        if (canEnter) renderer = rendererFactory.mount(ui['xr-canvas'], scene, {onSelect: selectTheory, onRead: readTheory,
+          galleryOptions:{lang,books:data.theories,open:(id,section)=>{
+            const key=id || currentTheoryId || data.theories[0].id;
+            selectTheory({id:key},key,section);
+          }}});
         ui['enter-xr'].disabled = !canEnter;
         setStatus(canEnter
           ? '支持 WebXR；点击“进入头显”以开始坐姿观星。' : '此浏览器或设备不支持沉浸式 WebXR；可查看桌面原型或返回二维星图。',
@@ -105,7 +151,7 @@ const AtlasXRPreview = (() => {
     async function readTheory(key) {
       const theoryId = typeof key === 'string' ? key : key?.id;
       if (!theoryId || !theoriesById.has(theoryId)) return;
-      const href = `./?lang=${lang}&star=${encodeURIComponent(theoryId)}`;
+      const href = `./?lang=${lang}&star=${encodeURIComponent(theoryId === currentTheoryId && currentProp || theoryId)}`;
       if (activeHandle && !activeHandle.ended) {
         try { await activeHandle.end(); }
         catch (error) {
@@ -142,7 +188,9 @@ const AtlasXRPreview = (() => {
         pendingStart = null;
         activeHandle = handle;
         ui['exit-xr'].disabled = false;
-        await renderer.attachSession(handle.session);
+        const gallery=doc.getElementById('xr-gallery')?.checked;
+        await renderer.attachSession(handle.session,currentTheoryId,gallery);
+        if (activeHandle === handle && !destroyed && currentTheoryId && !gallery) selectTheory({id:currentTheoryId,propositionId:currentProp});
         if (!destroyed && activeHandle === handle && !handle.ended) setStatus('已进入头显。使用控制器指向星点并触发选择；按系统按钮退出。', 'Headset active. Point a controller at a star and select it; use the system control to exit.');
       } catch (error) {
         if (destroyed || (pendingStart !== attempt && activeHandle !== attempt.handle)) return;

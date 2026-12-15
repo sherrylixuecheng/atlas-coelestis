@@ -1,0 +1,108 @@
+--- a/UndecidablePhaseDiagram/Background/Conditioning.lean
++++ b/UndecidablePhaseDiagram/Background/Conditioning.lean
+@@ -152,7 +152,7 @@
+     by_cases hB : fill ω Λ ζ ∈ B
+     · rw [Set.indicator_of_mem hB, Set.indicator_of_mem
+         (show fill ω Λ ζ ∈ B ∩ {η | quartersOf η = quartersOf ω} from ⟨hB, hq⟩)]
+-    · rw [Set.indicator_of_notMem hB, Set.indicator_of_notMem fun h => hB h.1]
++    · rw [Set.indicator_of_notMem hB, Set.indicator_of_notMem (fun (h : fill ω Λ ζ ∈ B ∩ {η | quartersOf η = quartersOf ω}) => hB h.1)]
+ 
+ /-- **`lem:freeze`(b)**: two configurations of `X_typ` that agree off a finite set `Λ` have the same
+ quarters, phase and background; so on `X_typ` the background on `Λ` is a function of `ω_{Λᶜ}`. -/
+--- a/UndecidablePhaseDiagram/Background/Label.lean
++++ b/UndecidablePhaseDiagram/Background/Label.lean
+@@ -393,8 +393,8 @@
+     Reaches (cfg0 U d) (timeS d) (simCfg (tapeL U d (label d) (label d)) (U.start (label d))
+       (.run ⟨0, U.init_not_halting⟩)) := by
+   have hd0 : d ≠ 0 := by omega
+-  have h1 : 2 ^ padicValNat 2 d ∣ d := pow_padicValNat_dvd
+-  have h2 : ¬ 2 ^ (padicValNat 2 d + 1) ∣ d := pow_succ_padicValNat_not_dvd hd0
++  have h1 : 2 ^ padicValNat 2 d ∣ d := by simpa only [Nat.padicValNat_def] using (pow_multiplicity_dvd 2 d)
++  have h2 : ¬ 2 ^ (padicValNat 2 d + 1) ∣ d := by simpa only [Nat.padicValNat_def] using (pow_succ_multiplicity_not_dvd (p := 2) hd0)
+   rw [label, add_comm 1]
+   exact (label_iter hd _ h1).trans (label_odd h1 h2)
+ 
+--- a/UndecidablePhaseDiagram/Background/Ready.lean
++++ b/UndecidablePhaseDiagram/Background/Ready.lean
+@@ -621,7 +621,7 @@
+ 
+ theorem label_pow (n k : ℕ) (hn : 1 ≤ n) : label (2 ^ (n - 1) * (2 * k + 1)) = n := by
+   unfold label
+-  rw [padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
++  rw [Nat.padicValNat_def, padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
+     padicValNat.eq_zero_of_not_dvd (by omega)]
+   omega
+ 
+--- a/UndecidablePhaseDiagram/Payload/Graph.lean
++++ b/UndecidablePhaseDiagram/Payload/Graph.lean
+@@ -195,7 +195,7 @@
+   J := gJ U τ β
+   J_nonneg e := by
+     induction e using Sym2.ind with
+-    | h u v => exact (siteJ_nonneg β u).trans (le_max_left _ _)
++    | mk u v => exact (siteJ_nonneg β u).trans (le_max_left _ _)
+ 
+ /-- **`pay:effective`**: the neighbours in `Γ_τ`. -/
+ theorem mem_Gamma_nbr (β : ℝ) {u v : Plane} :
+@@ -215,7 +215,7 @@
+ theorem Gamma_J_cases (β : ℝ) (e : Sym2 Plane) : (Gamma U τ β).J e = 0 ∨
+     ∃ d, 1 ≤ d ∧ MachineM.ready U d ∧ (Gamma U τ β).J e = Jc (bc (MachineM.label d) β) := by
+   induction e using Sym2.ind with
+-  | h u v =>
++  | mk u v =>
+     show max (siteJ U τ β u) (siteJ U τ β v) = 0 ∨
+       ∃ d, 1 ≤ d ∧ MachineM.ready U d ∧
+         max (siteJ U τ β u) (siteJ U τ β v) = Jc (bc (MachineM.label d) β)
+--- a/UndecidablePhaseDiagram/Peierls/Limit.lean
++++ b/UndecidablePhaseDiagram/Peierls/Limit.lean
+@@ -91,7 +91,7 @@
+   have h : ∀ ζ, fill (flipConfig η) Λ (e ζ) = flipConfig (fill η Λ ζ) := fun ζ =>
+     (flipConfig_fill η Λ ζ).symm
+   unfold expect
+-  congr 1
++  apply congrArg₂ (fun x y : ℝ => x / y)
+   · exact Fintype.sum_equiv e _ _ fun ζ => by rw [h, weight_flipConfig]
+   · exact Fintype.sum_equiv e _ _ fun ζ => by rw [h, weight_flipConfig]
+ 
+--- a/UndecidablePhaseDiagram/Gibbs/Dobrushin.lean
++++ b/UndecidablePhaseDiagram/Gibbs/Dobrushin.lean
+@@ -193,7 +193,7 @@
+         ∑ e ∈ G.edgesMeeting Δ \ G.edgesMeeting Λ, G.J e * pairVal ω' e := by
+       refine Finset.sum_congr rfl fun e he => ?_
+       induction e using Sym2.ind with
+-      | h u v =>
++      | mk u v =>
+         obtain ⟨hu, hv⟩ := G.endpoints_of_mem_sdiff he
+         rw [pairVal_mk, pairVal_mk, h u hu, h v hv]
+     rw [hR]; ring
+--- a/UndecidablePhaseDiagram/Gibbs/Product.lean
++++ b/UndecidablePhaseDiagram/Gibbs/Product.lean
+@@ -242,7 +242,7 @@
+   rw [G.edgesMeeting_lift hc, Finset.sum_map]
+   refine Finset.sum_congr rfl fun e _ => ?_
+   induction e using Sym2.ind with
+-  | h u v =>
++  | mk u v =>
+     simp only [Function.Embedding.coeFn_mk, Sym2.map_mk, pairVal_mk, joinAt, u.2, v.2,
+       dif_pos]
+     rfl
+@@ -570,7 +570,7 @@
+   rw [hE, Finset.sum_map]
+   refine Finset.sum_congr rfl fun e he => ?_
+   induction e using Sym2.ind with
+-  | h u v =>
++  | mk u v =>
+     obtain ⟨a, _, b, hb, hab⟩ := G.mem_edgesMeeting.1 he
+     simp only [Function.Embedding.coeFn_mk, Sym2.map_mk, pairVal_mk, Function.comp_apply,
+       Equiv.symm_apply_apply]
+--- a/UndecidablePhaseDiagram/Gibbs/Site.lean
++++ b/UndecidablePhaseDiagram/Gibbs/Site.lean
+@@ -54,7 +54,7 @@
+ /-- The energy is measurable. -/
+ theorem measurable_energy {Φ : Interaction S} (hΦ : IsInteraction Φ) (Λ : Finset Plane) :
+     Measurable (energy Φ Λ) :=
+-  Measurable.ennreal_tsum fun A => measurable_interaction hΦ A.1
++  Measurable.tsum fun A => measurable_interaction hΦ A.1
+ 
+ /-- The finitely many sets `A` that can carry a nonzero term of a nearest-neighbour interaction
+ and meet `Λ`. -/

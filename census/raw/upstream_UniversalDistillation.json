@@ -1,0 +1,30 @@
+{
+  "area": "UniversalDistillation",
+  "searched": "Pinned public upstream commit and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "universal-entanglement-distillation",
+      "url": "https://github.com/Ailun-Zhang/universal-entanglement-distillation",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Mean binary Pauli syndrome disagreement under uniform sampling"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Ailun-Zhang/universal-entanglement-distillation/blob/f57098eb1ce92ed0e56a142149439cf7cb122721/lean/UniversalDistillation/Pauli.lean"
+      ],
+      "notes": "Uniform sampling of all binary Pauli labels, including the identity, gives mean symplectic syndrome disagreement 1/2 against any fixed nonzero label and zero against the zero label. The theorem is a finite counting result on Pauli labels. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

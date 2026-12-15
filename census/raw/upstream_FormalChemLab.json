@@ -1,0 +1,31 @@
+{
+  "area": "FormalChemLab",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "FormalChemLab",
+      "url": "https://github.com/FormalChem/FormalChemLab",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 16,
+          "items": [
+            "Interval bounds for Arrhenius log rates"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/FormalChem/FormalChemLab/blob/5b95f3899c3a30fd6c370956a37bf3537efeb80d/lean/FormalChemLab/Uncertainty/RatInterval.lean",
+        "https://github.com/FormalChem/FormalChemLab/blob/5b95f3899c3a30fd6c370956a37bf3537efeb80d/lean/FormalChemLab/Uncertainty/CertFoundations.lean"
+      ],
+      "notes": "Selected declarations only. Deterministic endpoint enclosures for the Arrhenius formula under explicit positive prefactor, gas constant and temperature bounds and nonnegative activation energy. Does not validate the Arrhenius model or experimental uncertainty calibration."
+    }
+  ],
+  "gaps": []
+}

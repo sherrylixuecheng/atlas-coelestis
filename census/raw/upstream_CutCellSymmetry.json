@@ -1,0 +1,35 @@
+{
+  "area": "CutCellSymmetry",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "cutcell-symmetry-lean",
+      "url": "https://github.com/Fastaxx/cutcell-symmetry-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": [
+            "Discrete two-fluid cut-cell Green identity, elliptic solvability and energy dissipation"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Fastaxx/cutcell-symmetry-lean/blob/b51b19c15ae81e3736f52258106498b65de992f2/LeanVerif/Operators.lean",
+        "https://github.com/Fastaxx/cutcell-symmetry-lean/blob/b51b19c15ae81e3736f52258106498b65de992f2/LeanVerif/Scheme.lean",
+        "https://github.com/Fastaxx/cutcell-symmetry-lean/blob/b51b19c15ae81e3736f52258106498b65de992f2/LeanVerif/Symmetry.lean",
+        "https://github.com/Fastaxx/cutcell-symmetry-lean/blob/b51b19c15ae81e3736f52258106498b65de992f2/LeanVerif/Matrices.lean",
+        "https://github.com/Fastaxx/cutcell-symmetry-lean/blob/b51b19c15ae81e3736f52258106498b65de992f2/LeanVerif/Schur.lean",
+        "https://github.com/Fastaxx/cutcell-symmetry-lean/blob/b51b19c15ae81e3736f52258106498b65de992f2/LeanVerif/Unsteady.lean"
+      ],
+      "notes": "Finite two-phase cut-cell diffusion with supplied positive volumes, face weights and interface measures, incidence cancellation and uncut moment identities. Both phase conductivities and the interface partition factor are positive. The Green identity yields an equivalent weak steady scheme. Positive definiteness and unique steady solvability assume both phases satisfy the gradient-kernel connectedness condition, a nonempty interface and at least one anchored phase. With both phases unanchored the null modes are the specified constants. The interface Schur form represents harmonic-extension energy and the Dirichlet-to-Neumann pairing. The homogeneous time update has nonincreasing energy for θ ≥ 1/2, nonnegative phase densities, positive step size and a pair of admissible states satisfying the weak step. Geometric realization of the input moments and convergence to a continuum PDE are outside the formalized scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,30 @@
+{
+  "area": "KrylovJacobiChain",
+  "searched": "Pinned release source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "Krylov purification comparisons",
+      "url": "https://github.com/LeoLam233/krylov-purification-comparisons",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.19.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 10,
+          "items": [
+            "Exact site-index spread and hierarchy for three-site Jacobi quantum evolution"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/LeoLam233/krylov-purification-comparisons/blob/3186316e940728b765d468bcd42c7137e64f8d82/formalization/Krylov/Qubit.lean"
+      ],
+      "notes": "The Hermitian three-site Jacobi generator has zero diagonal and real neighbouring couplings √μ and √(1−μ). Starting from site zero, unitary evolution under this generator at any real time t has mean site index μ sin²(t)+8μ(1−μ)sin⁴(t/2) for 0≤μ≤1, including zero-coupling endpoints. With z,c in [0,1], the spreads at μS=(1−√(1−z))(1−c)/2, μK=z(1−c)/(1+z), and μI=(1−zc)/2 are nondecreasing in the displayed order for every t. The identification with physical-qubit Krylov constructions and the general finite-dimensional factor-two comparison require further results. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

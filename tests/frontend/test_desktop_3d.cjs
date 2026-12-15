@@ -55,6 +55,61 @@ listeners.get('wheel')({deltaY: -100, preventDefault() {}});
 assert.ok(renderer.camera.z < 0);
 renderer.reset();
 assert.equal(renderer.camera.z,0);
+assert.equal(renderer.focus('missing'), false);
+assert.equal(renderer.focus('T-1'), true);
+assert.deepEqual(hits, ['T-1', 'T-1', 'T-1'], 'programmatic focus selects the theory');
+renderer.setMotion(false);
 renderer.destroy();
 assert.equal(listeners.size, 0);
 console.log('desktop 3D renderer checks passed');
+
+// Editorial bodies are positioned in world space and retain their source identity.
+context.OrbitData = {companions: {'T-1.1': [[1, 'example']], 'T-1.2': [[2, 'other'] ]}};
+const planets = [], selections = [];
+let timelineDraws = 0, show = true;
+const timeline = {visible: node => show || node.id !== 'T-1', draw() { timelineDraws++; }};
+const view = api.mount(canvas, {nodes: [{id:'T-1', x:0, y:0, z:-4, status:'proved'}], edges:[]}, {
+  theories:[{id:'T-1', propositions:[{id:'T-1.1'}, {id:'T-1.2'}, {id:'T-1.3', retired:true}]}],
+  onSelect: node => selections.push(node), onPlanet: (...args) => planets.push(args), timeline
+});
+view.setMotion(false);
+view.focus('T-1','T-1.2');
+assert.equal(selections.at(-1).propositionId, 'T-1.2');
+const planetArc = arcs.filter(a => a[2] === 4).at(-1);
+listeners.get('pointerdown')({button:0, pointerId:2, clientX:planetArc[0], clientY:planetArc[1]});
+listeners.get('pointerup')({pointerId:2, clientX:planetArc[0], clientY:planetArc[1]});
+assert.deepEqual(planets[0], ['T-1','T-1.2',0]);
+let nextFrame;
+context.requestAnimationFrame = callback => { nextFrame = callback; return 1; };
+context.cancelAnimationFrame = () => {};
+view.setMotion(true);
+nextFrame(1000);
+const movingStart = arcs.filter(a => a[2] === 4).at(-1);
+nextFrame(3000);
+const movingEnd = arcs.filter(a => a[2] === 4).at(-1);
+assert.notDeepEqual(movingStart.slice(0,2), movingEnd.slice(0,2), 'planet moves when motion is enabled');
+context.cancelAnimationFrame=()=>{nextFrame=null;};
+view.setPaused(true);
+assert.equal(nextFrame,null);
+const framesBefore=timelineDraws;
+view.render(); assert.equal(timelineDraws,framesBefore);
+view.setPaused(false);
+assert.equal(typeof nextFrame,'function');
+assert.ok(timelineDraws>framesBefore);
+view.setMotion(false);
+show = false; view.render();
+listeners.get('pointerdown')({button:0, pointerId:3, clientX:planetArc[0], clientY:planetArc[1]});
+listeners.get('pointerup')({pointerId:3, clientX:planetArc[0], clientY:planetArc[1]});
+assert.equal(planets.length, 1, 'hidden theories cannot be clicked through their planets');
+assert.ok(timelineDraws > 0);
+view.destroy();
+
+// A catalogue specialization returns to its own theory, never an editorial card.
+const family=api.mount(canvas,{nodes:[{id:'A',x:0,y:0,z:-4,status:'proved'},{id:'B',x:2,y:0,z:-4,status:'proved'}],edges:[]},{
+  theories:[{id:'A',generalizes:['B']},{id:'B'}],onSelect:n=>hits.push(n.id)
+});
+family.setMotion(false);arcs.length=0;family.focus('A');
+const [px,py]=arcs.find(a=>a[2]===7);
+for(const type of ['pointerdown','pointerup'])listeners.get(type)({button:0,pointerId:4,clientX:px,clientY:py});
+assert.equal(hits.at(-1),'B');
+family.destroy();

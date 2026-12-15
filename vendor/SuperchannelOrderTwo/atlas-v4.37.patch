@@ -1,0 +1,54 @@
+--- artifact/lean/OpenQ/Problems/MultiSlotOverheadVirtualChannel_06e9f0/GeneralCircuit.lean
++++ OpenQ/Problems/MultiSlotOverheadVirtualChannel_06e9f0/GeneralCircuit.lean
+@@ -142,7 +142,7 @@
+ /-- The complete action is complex multilinear in every independent slot,
+ and complex linear on every external input. -/
+ def Circuit.action {a b n p : ℕ} (C : Circuit a b n p) :
+-    MultilinearMap ℂ (fun _ : Fin n => Map a b) (Map p b) :=
++    MultilinearMap (RingHom.id ℂ) (fun _ : Fin n => Map a b) (Map p b) :=
+   MultilinearMap.mk' C.act C.act_update_add C.act_update_smul
+ 
+ @[simp] theorem Circuit.action_apply {a b n p : ℕ} (C : Circuit a b n p)
+--- artifact/lean/OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/ProofSpectral.lean
++++ OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/ProofSpectral.lean
+@@ -36,8 +36,6 @@
+     (Matrix.diagonal (fun i => (d i : ℂ))).IsHermitian := by
+   rw [Matrix.IsHermitian, Matrix.diagonal_conjTranspose]
+   congr 1
+-  funext i
+-  simp
+ 
+ /-- Witness independence of the spectral function. -/
+ theorem hsf_spectral_form (f : ℝ → ℝ) (W : Matrix n n ℂ) (d : n → ℝ)
+--- artifact/lean/OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/ProofKnown.lean
++++ OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/ProofKnown.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Analysis.SpecialFunctions.Log.Base
+ import OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofDivergence
+ 
+ /-!
+--- artifact/lean/OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/StabilizedProofComb.lean
++++ OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/StabilizedProofComb.lean
+@@ -206,8 +206,9 @@
+     {JM JN F : Matrix (Fin (a * r) × Fin (b * r)) (Fin (a * r) × Fin (b * r)) ℂ}
+     {σ ρ H : Matrix (Fin s × Fin (c * r)) (Fin s × Fin (c * r)) ℂ}
+     (h₁ : Dom J₂ J₁ GJ) (h₂ : Dom JM JN F) (h₃ : Dom σ ρ H) :
+-    Dom (contrS J₂ JM σ) (contrS J₁ JN ρ) (contrS GJ F H) :=
+-  (((h₁.kron h₂).kron h₃).submatrix _).bsum
++    Dom (contrS J₂ JM σ) (contrS J₁ JN ρ) (contrS GJ F H) := by
++  classical
++  exact (((h₁.kron h₂).kron h₃).submatrix _).bsum
+ 
+ end
+ end OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofComb
+--- artifact/lean/OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/RegularCombAlgebra.lean
++++ OpenQ/Problems/AmortizationCollapseSuperchannelDivergences_148275/RegularCombAlgebra.lean
+@@ -32,7 +32,7 @@
+ the unconjugated entry pairing in the physical link contraction. -/
+ theorem regularComb_fullTranspose_pairing (W Γ : Matrix n n ℂ) :
+     trace (W * Γᵀ) = ∑ i, ∑ j, W i j * Γ i j := by
+-  simp only [trace, diag_apply, mul_apply, transpose_apply]
++  simp only [trace, diag_apply, Matrix.mul_apply, transpose_apply]
+ 
+ /-- Adding a positive tensor filler preserves positivity and dominates
+ the original contracted tester. -/

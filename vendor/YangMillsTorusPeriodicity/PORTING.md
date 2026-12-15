@@ -1,0 +1,18 @@
+# Periodic translations obstruct all-separation Wilson-loop decay on a fixed torus
+
+[Pinned upstream source](https://github.com/consensusframework/yang-mills-mass-gap/tree/57893cf2d46ef7b8c58b569c0cdc87171638f3fa) at release zenodo-v62. The Lean source is Apache-2.0, and the upstream documentation-licence scope file is retained. The Phase3 toolchain pin is Lean v4.15.0. Original attribution headers are preserved. The Lake target restores the upstream defaults for automatic implicit arguments.
+
+- Dependency · [LatticeGauge/Basic.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/Basic.lean)
+- Dependency · [LatticeGauge/Gibbs.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/Gibbs.lean)
+- Dependency · [LatticeGauge/GaugeInvariance.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/GaugeInvariance.lean)
+- Dependency · [LatticeGauge/WilsonLoop.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/WilsonLoop.lean)
+- Dependency · [LatticeGauge/Expectation.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/Expectation.lean)
+- Dependency · [LatticeGauge/WilsonExpectation.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/WilsonExpectation.lean)
+- Dependency · [LatticeGauge/Translation.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/Translation.lean)
+- Selected · [LatticeGauge/TorusPeriodicity.lean](https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/TorusPeriodicity.lean)
+
+- Expectation.lean: existing staged compatibility edit uses current integral_const_mul in the two scalar-extraction proofs; retained previous fixer GPT-6.2 Sol medium.
+- WilsonExpectation.lean: existing staged compatibility edit separates holonomy simplification and Measurable.mul and specifies link-projection domain; retained previous fixer GPT-6.2 Sol medium.
+- TorusPeriodicity.lean: new GPT-6.1 Sol medium compatibility edit replaces unavailable Nat-to-Fin cast/coercion by Fin.ofNat N k, uses Fin.ofNat_self, and proves successor coordinates through Fin.ext and modular-value identities. The two selected hasLatticeMassGap_iff and not_hasLatticeMassGap_of_variance_pos statements retain original source text. No new assumption, sorry or axiom introduced.
+
+The [source patch](source.patch) shows the full compatibility changes. Both selected declarations passed elaboration and the named axiom audit with Atlas Lean and Mathlib. The only axioms are propext, Classical.choice, and Quot.sound. A group with a measurable space, a link measure, a real-valued function on the group, real inverse-coupling parameter β, and a finite periodic four-dimensional lattice of nonzero integer extent N. The source predicate requires an exponential bound at every translation count k, with a prefactor for each loop, site and direction. The predicate is equivalent to having positive exponent and vanishing quantified connected correlations. A positive zero-translation loop autocorrelation rules it out at every exponent. This is the source predicate at fixed extent and arbitrary translation count. Transfer spectra, infinite-volume clustering and continuum existence are outside this result. Human scientific review pending.

@@ -1,0 +1,5 @@
+### AM-33 · UniversalPhysicsTensor
+
+[Universal-Physics-Tensor](https://github.com/danielsimonjr/Universal-Physics-Tensor/tree/4d59d5bab14faa64378d514fc240124b4ec11241), MIT, upstream v4.34.1. The file content is unchanged; the only porting change is the module relocation described below.
+
+Selected unchanged from release v18.3.0. Relocated the byte-identical module to UniversalPhysicsTensor.BrillouinShift to keep the upstream lowercase lean directory separate from the Lean toolchain namespace on case-insensitive filesystems. Selected Lean source is MIT; the separately licensed atlas data are outside the selection. Isotropic equal-wavevector scattering with scalar phase matching, the optical wavenumber law and linear acoustic dispersion supplied. The frequency shift is 2nv sin(θ/2)/λ for 0 ≤ θ ≤ π, with value 2nv/λ at backscatter. The scalar phase-matching law and linear acoustic dispersion are supplied. The declaration covers the frequency shift in this model. Anisotropy and scattering amplitudes are outside its scope. Human scientific review pending.

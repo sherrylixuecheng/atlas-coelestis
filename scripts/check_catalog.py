@@ -62,7 +62,11 @@ IMPORTED = {"vendored", "require", "porting"}
 # Vendored libraries that are not default build targets (lakefile.toml): `lake build` compiles a module of
 # theirs only if something imports it, so every module the catalogue names must be imported here.
 BUILT_ON_IMPORT = {"physlib", "LiebThirring"}
-IMPORTS = ROOT / "CoelestisImports.lean"
+
+
+def import_roots(root):
+    """Lake builds each CoelestisImports.* file in its own environment."""
+    return [root / "CoelestisImports.lean", *sorted((root / "CoelestisImports").rglob("*.lean"))]
 
 
 def lake_packages():
@@ -70,6 +74,216 @@ def lake_packages():
     for the library we call `Mathlib`; Linux file systems are case-sensitive)."""
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
     return {p["name"].lower(): p for p in manifest["packages"]}
+
+
+def upstream_line(library, path, line):
+    """Map a retained declaration through a recorded unified source patch."""
+    folder = ROOT / "vendor" / library
+    paths = {path, upstream_path(library, path)}
+    paths |= {"b/" + p for p in paths}
+    matches = []
+    for patch_file in sorted(folder.glob("*.patch")):
+        for section in re.split(r"(?m)(?=^--- )", patch_file.read_text()):
+            header = section.splitlines()[:2]
+            if len(header) == 2 and header[1].startswith("+++ ") and header[1][4:] in paths:
+                matches.append(section)
+    if not matches:
+        return line  # This file was retained unchanged.
+    if len(matches) != 1:
+        raise ValueError(f"Ambiguous source patches for {library}/{path}")
+    section = matches[0]
+    local = (folder / path).read_text().splitlines()
+    hunks = []
+    rows = section.splitlines()
+    i = 2
+    while i < len(rows):
+        match = re.match(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", rows[i])
+        if not match:
+            i += 1
+            continue
+        old, old_count, new, new_count = (int(match[1]), int(match[2] or 1),
+                                          int(match[3]), int(match[4] or 1))
+        start_old, start_new, mapping = old, new, {}
+        i += 1
+        while old < start_old + old_count or new < start_new + new_count:
+            if i >= len(rows) or not rows[i] or rows[i][0] not in " +-":
+                raise ValueError(f"Invalid source patch for {library}/{path}")
+            mark, content = rows[i][0], rows[i][1:]
+            if mark != "-":
+                if new > len(local) or local[new - 1] != content:
+                    raise ValueError(f"Stale source patch for {library}/{path}:{new}")
+                mapping[new] = old if mark == " " else None
+                new += 1
+            if mark != "+":
+                old += 1
+            i += 1
+        hunks.append((start_new, new, old - new, mapping))
+    offset = 0
+    for start, end, offset_after, mapping in hunks:
+        if line < start:
+            return line + offset
+        if line < end:
+            original = mapping.get(line)
+            if original is None:
+                raise ValueError(f"No upstream line for added text in {library}/{path}:{line}")
+            return original
+        offset = offset_after
+    return line + offset
+
+
+def upstream_path(library, path):
+    if library == "SuperchannelOrderTwo":
+        return "artifact/lean/" + path
+    if library == "GarryNS3D":
+        return "formal_proofs_mathlib/" + path
+    if library == "LgtGaugeIncidence":
+        return "lean/" + path
+    if library == "KrylovJacobiChain":
+        return "formalization/" + path
+    if library == "FSDDiscrimination":
+        return "papers/discrimination-rank/formal/modules/" + path
+    if library == "YangMillsTorusPeriodicity":
+        return "Phase3/" + path
+    if library == "SpinAlignment":
+        return "lean/" + path
+    if library == "FepStationaryCurrent":
+        return "lean/" + path
+    if library == "PaulTrap3D":
+        return "lean/" + path
+    if library == "PerronSliceVacuum":
+        return "lean/" + path
+    if library == "SupportLeakageSSH":
+        return "lean/" + path
+    if library in {"ChiralWeylWitness", "ConstLinkSU2", "FiveQubitPauliWitness"}:
+        return "lean/" + path
+    if library == "LoomSciPhys":
+        return "lean/" + path
+    if library == "BlockDiffusionCore":
+        return "src/lean/" + path
+    if library == "StabRankH3":
+        return "lean_proofs/" + path
+    if library == "CDFTPlanarNull":
+        return "theory/cDFT_Lean/" + path
+    if library == "DaviesTwoLevelBalance":
+        return "lean/" + path
+    if library == "Z2OpenGaugeIncidence":
+        return "lean/" + path
+    if library == "PairMotion":
+        return "bloch_math/lean/" + path
+    if library in ("IsingFourthCumulant", "BalabanDimockFiniteLattice", "NestedFlow",
+                   "GravBootstrap", "DobrushinIsingState", "IsingSliceOSGap",
+                   "IsingStripOSGap", "LatticeGaugeBlockCoercivity",
+                   "CovariantQECGeometry", "QuantumWassersteinQEC", "PassiveQuantumFilter"):
+        return "lean/" + path
+    if library == "CGLMPBounds":
+        return "oqp27-cglmp-inequalities/lean/" + path
+    if library == "SU2ThreeCube":
+        return "lean/m4-3cube-lean/" + path
+    if library == "SUNThreeCube":
+        return "lean/m4-sun-3cube/" + path
+    if library == "YbeCircuitAtlas":
+        return "lean/" + path
+    if library == "QuantumLatinDesign":
+        return "lean/" + path
+    if library == "QuantumLatinSpectrum":
+        return "lean/" + path
+    if library == "mag_hk":
+        return "lean_gpt/" + path
+    if library == "SingleRowIsingPermanent" and path == "Frontier/Ising.lean":
+        return "lean/" + path
+    if library == "BinaryResetEntropy" and path == "FullReset.lean":
+        return "verification/lean/" + path
+    if library == "FiniteShellReset" and path == "Reset.lean":
+        return "verification/parts/law/lean/" + path
+    if library == "ModemSchwarzschild" and path == "SchwarzschildLapse.lean":
+        return "src/lean/Physics/Gravity/TwoRulesGiveSchwarzschild.lean"
+    if library == "TrineDiscriminationBound":
+        return "quantum-trine-discrimination-bound/lean/" + path
+    if library == "CodeTablesPropagation":
+        return "lean/QecCert/" + path
+    if library == "PlumbPhotonFlux":
+        return "examples/cosmology/formal/etherington/" + path
+    if library == "MubDimensionBound":
+        return {'MubBound.lean': 'solves/quantum-mub-ame-obstructions/QuantumMubAmePhase2.lean'}.get(path, path)
+    if library == "CyclicFueterStress":
+        return {'EYMStress.lean': 'CFT/AlphaII_EYM.lean'}.get(path, path)
+    if library == "QleisliQft":
+        prefix = "lean-kernel/" if path.startswith("QleisliKernel/") else "lean/"
+        return prefix + path
+    if library == "UniversalPhysicsTensor" and path == "UniversalPhysicsTensor/BrillouinShift.lean":
+        return "lean/BrillouinShift.lean"
+    if library == "ExactPhysicsThermo" and path == "ExactPhysicsThermo.lean":
+        return "07-additional-lean4-modules/physics-and-monographs/vol1_g5_unified_thermo_bridge.lean"
+    if library == "A4BFB":
+        if path in ("SpecBridge.lean", "ManuscriptSpec.lean"):
+            return "formal/checks/" + path
+        return "formal/" + path
+    if library == "StatisticalKineticResolution":
+        return "lean/" + path.removeprefix("StatisticalKineticResolution/")
+    if library == "LongRange1D" and path.startswith(("Thm1/", "Thm2/", "Thm3/")):
+        return "Proofs/" + path
+    if library == "RotorBondCovariance":
+        return "proof/lean/" + path
+    prefixes = {"CertifiedGaps": "code/lean/",
+                "KineticBalanceDirac": "formalization/",
+                "WindingRidgeLaw": "formal-framework/lean/",
+                "GeometryAdhesiveContact": "verification/lean/",
+                "CertBoundsSingleton": "lean/",
+                "FivePointHeatStencil": "lean/",
+                "QIRMat2": "proofs/",
+                "IncommensurateCut": "lean/",
+                "QuadBBH": "lean/",
+                "PauliDoilyBridge": "lean/",
+        "MatrixSplitDSP": "lean/",
+        "YangMillsPlaquetteCovariance": "lean/",
+        "YangMillsLatticeCoulomb": "yang-mills-lattice/lean/",
+        "IsingDfinite": "lean/",
+        "QEDTransferAnnulus": "lean/",
+        "UniversalDistillation": "lean/",
+        "ComplexnessNetworks": "lean/",
+        "YeeAxialBenchmark": "lean/",
+                "GoldstoneMatching": "certificates/lean/",
+                "FiniteHamiltonianTimeScaling": "W2aR/",
+                "LeanBioPassiveRC": "lean/",
+                "SelfCorrectingQuantumMemory": "lean/",
+                "PPTThreeQubit": "lean/",
+                "ElasticBB84": "lean/",
+                "TokenThermoSchottky": "lean/",
+                "QuarticQueryModel": "lean/",
+                "TzapLean": "lean/",
+                "SzlVerifiedFrontier": "lean-mathlib/",
+                "PositiveGeometryEmergentSpaceTime": "PositiveGeometryEmergentSpaceTime/lean/",
+                "HeavyFermionKondoFlow": "shared/formal/analytic/",
+                "CertifiedDFTRDMCertificate": "CertifiedDFT/",
+                "D4TrialityCert": "lean/",
+                "AncillaCollapseRicci": "lean/",
+                "NonTracialAncillaCollapse": "lean/",
+                "SchurClifford": "lean/",
+                "DampedPendulumExactSeries": "lean-proof/Mechanics/",
+                "NSKeyEstimate": "lean/",
+                "SpinWignerPurityBounds": "lean/",
+                "MK1": "lean/",
+                "ContactLensOptics": "lean/",
+                "SSHFiniteWitness": "formal/lean/",
+                "TearFilmOptics": "lean/",
+                "HosomuraFluxTags": "lean/ym-flux-network-blocking/",
+                "SpinWigner": "lean/",
+                "EnzymeOccupancy": "lean/", "BranchingConvergence": "lean/",
+                "FormalChemLab": "lean/", "NonlocalMagic": "lean/", "QPRigidity": "lean/",
+                "HubbardMoments": "lean/",
+                "AtomsLean": "lean/",
+                "FrameBus": "lean/",
+                "DoubleSlitPhase": "lean_project/",
+                "QuantumStorage": "lean/",
+                "ThermalizingUnitaries": "lean/",
+                "CliffordRadon": "lean/",
+                "WeylMagic": "lean/",
+                "TorusLatticePhysics": "lean4/",
+                "PhysicsPRAudit": "lean/",
+                "ZeroOneCRNT": "formal/",
+                "openmaterials-ai": "lean/bridge/",
+                "EnglundPhysics": "papers/arxiv/2206.03670/lean/"}
+    return prefixes.get(library, "") + path
 
 
 def imported_libraries():
@@ -99,7 +313,7 @@ def module_exists(folders, module):
 
 def declaration_line(file, decl):
     """Line (from 1) where `file` declares the theorem or lemma `decl`, or None."""
-    pattern = re.compile(rf"^(?:(?:private|protected|nonrec)\s+)*(?:theorem|lemma)\s+{re.escape(decl)}(?:\s|$)")
+    pattern = re.compile(rf"^(?:(?:public|private|protected|nonrec)\s+)*(?:theorem|lemma)\s+{re.escape(decl)}(?:\s|$)")
     return next((i for i, row in enumerate(file.read_text().splitlines(), 1) if pattern.match(row)), None)
 
 
@@ -196,7 +410,7 @@ def proposition_declaration_line(file, lean, anchor=None, *, kind="theorem"):
     if kind == "statement":
         pattern = re.compile(r"^\s*def\s+" + names + r"\s*:\s*Prop\s*:=")
     elif kind == "theorem":
-        pattern = re.compile(r"^\s*(?:(?:private|protected|nonrec)\s+)*(?:theorem|lemma)\s+"
+        pattern = re.compile(r"^\s*(?:(?:public|private|protected|nonrec)\s+)*(?:theorem|lemma)\s+"
                              + names + r"(?=\s|[:({\[⦃]|$)")
     else:
         return None
@@ -297,6 +511,22 @@ def check_propositions(theory, where, sources, registry):
     return errors
 
 
+PROOF_MODELS = {"Claude Opus 5.5 medium", "GPT-6.2 Sol medium"}
+
+
+PORT_MODELS = PROOF_MODELS | {"GPT-6.1 Sol medium", "GPT-6.1 Sol high", "GPT-6 Luna high", "unknown"}
+
+
+def port_credits():
+    credits = tomllib.loads((ROOT / "catalog/ports/fixes.toml").read_text())["fixed_by"]
+    for path, model in credits.items():
+        rel = Path(path)
+        if (rel.is_absolute() or ".." in rel.parts or rel.suffix != ".lean"
+                or not (ROOT / "vendor" / rel).is_file() or model not in PORT_MODELS):
+            raise ValueError(f"Invalid port credit: {path} = {model!r}")
+    return credits
+
+
 def check(catalogs, registry=None):
     errors, ids, entries, unbuilt = [], {}, [], []
     sources = imported_libraries()
@@ -321,6 +551,10 @@ def check(catalogs, registry=None):
             ids[t.get("id")] = f.name
             if t.get("status") not in STATUS:
                 errors.append(f"{where}: status {t.get('status')!r} not in {sorted(STATUS)}")
+            if t.get("status") == "proved" and t.get("by") not in PROOF_MODELS:
+                errors.append(f"{where}: missing or invalid proof model in by")
+            if t.get("status") != "proved" and "by" in t:
+                errors.append(f"{where}: by is only for local proofs")
             if t.get("setting") not in SETTING:
                 errors.append(f"{where}: setting {t.get('setting')!r} not in {sorted(SETTING)}")
             if str(t.get("status", "")).startswith("imported") and not t.get("from"):
@@ -358,8 +592,14 @@ def check(catalogs, registry=None):
                 elif repo in BUILT_ON_IMPORT:
                     unbuilt += [(where, repo, m) for m in modules_under(sources[repo], entry)]
             entries.append((cat.get("direction"), cat.get("title"), t, cat.get("phase")))
-    imported = set(re.findall(r"^import (\S+)", IMPORTS.read_text(), re.M)) if IMPORTS.is_file() else set()
-    errors += [f"{where}: {repo} module {m} is not imported by {IMPORTS.name}, so `lake build` does not compile it"
+    imported = set()
+    for entry in import_roots(ROOT):
+        # A module docstring ends the Lean import header.
+        before, _, after = (entry.read_text() if entry.is_file() else "").partition("/-!")
+        if re.search(r"^import ", after, re.M):
+            errors.append(f"{entry.name}: move the module docstring after all imports or use a plain comment")
+        imported.update(re.findall(r"^import (\S+)", before, re.M))
+    errors += [f"{where}: {repo} module {m} is not imported by CoelestisImports, so `lake build` does not compile it"
                for where, repo, m in unbuilt if m not in imported]
     if not errors:  # links between theories: see scripts/graph.py
         theories = {t["id"]: {**t, "dir": d} for d, _, t, _ in entries}
@@ -412,6 +652,7 @@ def main():
         registry = Registry(formalchem_registry(formalchem))
         registry.folder = formalchem.parent
     catalogs = load()
+    port_credits()
     errors, entries = check(catalogs, registry)
     explain_errors, explained, explain_reviewed = check_explanations(catalogs)
     errors += explain_errors

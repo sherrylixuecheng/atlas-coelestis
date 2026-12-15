@@ -1,0 +1,30 @@
+{
+  "area": "IsingDfinite",
+  "searched": "Pinned public upstream commit and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "ising-overlap-poles",
+      "url": "https://github.com/Amoiner/ising-overlap-poles",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "First simple poles in rational Ising overlap coefficients under sector-sum hypotheses"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Amoiner/ising-overlap-poles/blob/f4227df4964b332df2c206e92f63160f93756357/lean/IsingDfinite/MainTheorems.lean"
+      ],
+      "notes": "The formal Ising overlap sector model gives first simple poles at primitive roots of unity with nonzero residues, and implies non-D-finiteness of its bivariate overlap coefficient. The input includes analytic identifications as hypotheses, so the physical Ising pressure has not been instantiated. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

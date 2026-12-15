@@ -1,0 +1,10 @@
+{
+  "title": "ML-zeros-lean: Lean 4 formalization of \"Zeros of Mittag-Leffler functions and exceptional orders for backward problems of time-fractional Schrödinger equations\"",
+  "upload_type": "software",
+  "description": "Lean 4 + Mathlib formalization of all numbered statements of the paper \"Zeros of Mittag-Leffler functions and exceptional orders for backward problems of time-fractional Schrödinger equations\" by M. Yamamoto, S.-E. Chorfi, Y. Wang and D. Liao. Part I (0 < α < 1) and Part II (1 < α < 2) are two independent Lean projects. All interval computations are certificates checked by the Lean kernel. No sorry; only the standard axioms propext, Classical.choice, Quot.sound.",
+  "creators": [
+    {"name": "Wang, Yanbo", "affiliation": "Fudan University"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["Lean 4", "Mathlib", "formal verification", "Mittag-Leffler function", "inverse problems", "fractional differential equations"]
+}

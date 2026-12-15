@@ -1,0 +1,14 @@
+--- upstream/formal-framework/lean/RidgeLaw.lean
++++ RidgeLaw.lean
+@@ -56,8 +56,9 @@
+     1 - Real.cos μ ≤ μ * Real.sin μ := by
+   rcases eq_or_lt_of_le h0 with h | h
+   · simp [← h]
+-  · have hs : μ - μ ^ 3 / 4 < Real.sin μ :=
+-      Real.sin_gt_sub_cube h (by linarith)
++  · have hs : μ - μ ^ 3 / 4 < Real.sin μ := by
++      have hs6 := Real.sin_gt_sub_cube h
++      nlinarith [pow_pos h 3]
+     have hc : 1 - μ ^ 2 / 2 ≤ Real.cos μ :=
+       Real.one_sub_sq_div_two_le_cos
+     have h3 : μ * (μ - μ ^ 3 / 4) < μ * Real.sin μ :=

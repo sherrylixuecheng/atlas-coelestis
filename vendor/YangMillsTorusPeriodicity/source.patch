@@ -1,0 +1,108 @@
+--- Phase3/LatticeGauge/Expectation.lean
++++ LatticeGauge/Expectation.lean
+@@ -111,7 +111,7 @@
+     gibbsExpectation (N := N) μm β χ (fun _ => c) = c := by
+   unfold gibbsExpectation
+   have hz := (realZ_pos (N := N) μm mχ hβ hχ hB).ne'
+-  rw [integral_mul_left]
++  rw [integral_const_mul]
+   unfold realZ at hz ⊢
+   rw [mul_div_assoc, div_self hz, mul_one]
+ 
+@@ -146,7 +146,7 @@
+         rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (gibbsWeight_pos β χ U).le]
+         exact mul_le_mul_of_nonneg_right (hf U) (gibbsWeight_pos β χ U).le
+     _ = C * realZ (N := N) μm β χ := by
+-        rw [integral_mul_left]; rfl
++        rw [integral_const_mul]; rfl
+ 
+ end Expectation
+ 
+--- Phase3/LatticeGauge/WilsonExpectation.lean
++++ LatticeGauge/WilsonExpectation.lean
+@@ -48,8 +48,11 @@
+     intro x
+     obtain ⟨μ, b⟩ := s
+     cases b
+-    · simpa [holonomy] using ((measurable_pi_apply _).inv.mul (ih _))
+-    · simpa [holonomy] using ((measurable_pi_apply _).mul (ih _))
++    · simp only [holonomy]
++      exact ((measurable_pi_apply (X := fun _ : Link N => G) (shiftBack x μ, μ)).inv).mul
++        (ih (shiftBack x μ))
++    · simp only [holonomy]
++      exact (measurable_pi_apply (X := fun _ : Link N => G) (x, μ)).mul (ih (shift x μ))
+ 
+ /-- **Proved:** the Wilson loop observable is measurable. -/
+ theorem measurable_wilsonLoop [NeZero N]
+--- Phase3/LatticeGauge/TorusPeriodicity.lean
++++ LatticeGauge/TorusPeriodicity.lean
+@@ -53,43 +53,43 @@
+ 
+ theorem shift_iterate_zero_coord [NeZero N] (x : Site N) (k : ℕ) :
+     (fun y : Site N => shift y ⟨0, by omega⟩)^[k] x
+-      = (x.1 + (k : Fin N), x.2.1, x.2.2.1, x.2.2.2) := by
+-  induction k with
+-  | zero => simp
+-  | succ k ih =>
+-    rw [Function.iterate_succ_apply', ih]
+-    simp [shift, Nat.cast_succ, add_assoc]
++      = (x.1 + Fin.ofNat N k, x.2.1, x.2.2.1, x.2.2.2) := by
++  induction k with
++  | zero => simp
++  | succ k ih =>
++    rw [Function.iterate_succ_apply', ih]
++    simp [shift, Fin.ext_iff, Fin.val_add, Fin.val_ofNat, Fin.val_one', Nat.mod_mod, Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+ 
+ theorem shift_iterate_one_coord [NeZero N] (x : Site N) (k : ℕ) :
+     (fun y : Site N => shift y ⟨1, by omega⟩)^[k] x
+-      = (x.1, x.2.1 + (k : Fin N), x.2.2.1, x.2.2.2) := by
+-  induction k with
+-  | zero => simp
+-  | succ k ih =>
+-    rw [Function.iterate_succ_apply', ih]
+-    simp [shift, Nat.cast_succ, add_assoc]
++      = (x.1, x.2.1 + Fin.ofNat N k, x.2.2.1, x.2.2.2) := by
++  induction k with
++  | zero => simp
++  | succ k ih =>
++    rw [Function.iterate_succ_apply', ih]
++    simp [shift, Fin.ext_iff, Fin.val_add, Fin.val_ofNat, Fin.val_one', Nat.mod_mod, Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+ 
+ theorem shift_iterate_two_coord [NeZero N] (x : Site N) (k : ℕ) :
+     (fun y : Site N => shift y ⟨2, by omega⟩)^[k] x
+-      = (x.1, x.2.1, x.2.2.1 + (k : Fin N), x.2.2.2) := by
+-  induction k with
+-  | zero => simp
+-  | succ k ih =>
+-    rw [Function.iterate_succ_apply', ih]
+-    simp [shift, Nat.cast_succ, add_assoc]
++      = (x.1, x.2.1, x.2.2.1 + Fin.ofNat N k, x.2.2.2) := by
++  induction k with
++  | zero => simp
++  | succ k ih =>
++    rw [Function.iterate_succ_apply', ih]
++    simp [shift, Fin.ext_iff, Fin.val_add, Fin.val_ofNat, Fin.val_one', Nat.mod_mod, Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+ 
+ theorem shift_iterate_three_coord [NeZero N] (x : Site N) (k : ℕ) :
+     (fun y : Site N => shift y ⟨3, by omega⟩)^[k] x
+-      = (x.1, x.2.1, x.2.2.1, x.2.2.2 + (k : Fin N)) := by
+-  induction k with
+-  | zero => simp
+-  | succ k ih =>
+-    rw [Function.iterate_succ_apply', ih]
+-    simp [shift, Nat.cast_succ, add_assoc]
++      = (x.1, x.2.1, x.2.2.1, x.2.2.2 + Fin.ofNat N k) := by
++  induction k with
++  | zero => simp
++  | succ k ih =>
++    rw [Function.iterate_succ_apply', ih]
++    simp [shift, Fin.ext_iff, Fin.val_add, Fin.val_ofNat, Fin.val_one', Nat.mod_mod, Nat.mod_add_mod, Nat.add_mod_mod, Nat.add_assoc]
+ 
+ /-- `N` vanishes in `Fin N`. -/
+-theorem natCast_N_eq_zero [NeZero N] : ((N : ℕ) : Fin N) = 0 := by
+-  ext; simp [Fin.val_natCast]
++theorem natCast_N_eq_zero [NeZero N] : Fin.ofNat N N = 0 :=
++  Fin.ofNat_self
+ 
+ /-- **Sites:** `N` shifts in any direction return to the start. -/
+ theorem shift_iterate_self [NeZero N] (d : Dir) (x : Site N) :

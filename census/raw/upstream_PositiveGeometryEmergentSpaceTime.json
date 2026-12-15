@@ -1,0 +1,31 @@
+{
+  "area": "PositiveGeometryEmergentSpaceTime",
+  "searched": "Pinned release and selected Lean declarations",
+  "entries": [
+    {
+      "name": "UOPG-Emergent-Spacetime",
+      "url": "https://github.com/savanc/UOPG-Emergent-Spacetime",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Finite Legendre expansions of explicit Lovelace–Shapiro residue polynomials"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/savanc/UOPG-Emergent-Spacetime/blob/4413eef2db7b080e3e2330944e66a99703c416df/PositiveGeometryEmergentSpaceTime/lean/PositiveGeometryEmergentSpaceTime/Legendre.lean",
+        "https://github.com/savanc/UOPG-Emergent-Spacetime/blob/4413eef2db7b080e3e2330944e66a99703c416df/PositiveGeometryEmergentSpaceTime/lean/PositiveGeometryEmergentSpaceTime/LSResidue.lean"
+      ],
+      "notes": "Four supplied real polynomials, labelled ρ, f₂, ρ₃ and f₄ in the upstream amplitude convention, are expanded in the first four Legendre polynomials with exact coefficients. The even sum and odd difference of the f₂ polynomial select degrees two and one respectively. The indexed identities certify algebra for these inputs. A derivation from a meromorphic scattering amplitude, physical coupling extraction, and particle-spectrum claims lie outside the selected declarations."
+    }
+  ],
+  "gaps": []
+}

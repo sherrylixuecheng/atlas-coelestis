@@ -1,0 +1,46 @@
+{
+  "area": "HubbardMoments",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "hubbard-spectral-moments",
+      "url": "https://github.com/zhineos/hubbard-spectral-moments",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Projected Hubbard hopping: exact fourth spectral moment on a finite square torus"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/Defs.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/Torus.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/GraphCounts.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/Combinatorics/Subsets.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/SecondMoment.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/HardCoreBosons.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/Fermions.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/ProjectedHopping.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/SchriefferWolff.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/Hubbard.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/FermionSigns.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/FermionPaths.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/FermionValues.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/FermionDelta.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/SpinCounts.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/FermionMoment.lean",
+        "https://github.com/zhineos/hubbard-spectral-moments/blob/68828a3248f465cd00a88ca6c12a0bf187cb0549/lean/HubbardMoments/FourthMoment/TorusMoment.lean"
+      ],
+      "notes": "Selected declarations only. Spin-1/2 fermions with no double occupancy, fixed up/down populations, uniform real hopping t and zero Peierls phases. The fourth moment is the normalized finite configuration-block trace Tr(H_B^4)/|B|. Covers L=3 or L>=5 with total occupation <=L^2, plus a separate L=4 formula and seven exact table values. This is the projected infinite-U hopping model; no finite-U Hubbard spectrum, thermodynamic limit, or ground-state theorem is asserted. Human scientific review remains pending."
+    }
+  ],
+  "gaps": []
+}

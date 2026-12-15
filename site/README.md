@@ -41,13 +41,20 @@ Hover over the crescent, a room, a painted object or a tool to read its gloss. T
 | Understand a line · 读懂连线 | Ripples / Within a proof · 理论涟漪 / 证明的内部星空 | Ripples follows curated dependencies. Within a proof follows recorded Lean references. 前者沿人工标注的依赖，后者沿编译后的证明引用。星座轮廓仅供辨认。 |
 | Find unfinished work · 找待补条目 | Terra Incognita / Open ground · 知识疆界 / 未明之地 | Sort by unfinished dependents or inspect prerequisite coverage. 前者看有多少后续工作，后者看前置是否已覆盖。 |
 | Check a date · 核对年份 | Almanac → Project history · 星河年鉴 → 项目历史 | Compare publication and catalogue dates. 所引文献出版、理论首创、目录收录可能发生在不同年份。 |
+| Export selected notes · 选择导出 | Study → quill → Scholar’s Satchel · 私人书房 → 羽毛笔 → 行囊 | [Personal archive · 个人知识档案](../docs/guides/personal-archive.md) · JSON / Markdown |
 | Revisit my notes · 找回手记 | Study → quill · 私人书房 → 羽毛笔 | Export Markdown before clearing browser data. 换设备或清空站点数据前先导出 Markdown。 |
 
 The 2D star chart offers a **3D** button beside the zoom controls. It opens the desktop spatial preview in the current language. The preview links back to the 2D chart and onward to the VR preview.
 
 二维星图的缩放控件旁有 **3D** 按钮，可按当前语言打开桌面三维预览。预览页提供返回二维星图和前往 VR 预览的入口。
 
-**Spatial interface · 空间接口**　[Theatrum Coeleste · 天穹剧场](../docs/design/spatial-extension.md) documents the shared scene API and spatial prototypes. The 2D atlas remains the main experience. A separate [desktop 3D prototype](spatial-3d.html) places catalogue stars around the viewer for first-person navigation; its visual depth is illustrative, not a scientific spatial scale. In the isolated [WebXR preview](xr-preview.html), the controller ray and endpoint are visible; selecting a star adds a focus ring, updates the webpage's metadata panel, and opens a short card in the headset in the page language. Clicking the card body closes it, while clicking “Read” ends the XR session and opens that theory in the 2D atlas. These interactions are implemented but still await physical-headset validation. The card shows catalogue metadata and may include an explanation only for an exact theory-ID match whose `explain.json` record has non-empty `reviewed` plus both `zh` and `en` text. No current record qualifies, so no scientific summary is shown; the page does not generate one with a model. The preview is not linked from stable atlas navigation. 当前二维星图仍是主要体验；独立的桌面 3D 原型将目录星点分布在观察者四周，支持环顾、移动和选星，深度只用于视觉辨识，不代表科学空间尺度。独立的 [WebXR 预览](xr-preview.html)可见控制器射线及落点；选中星点后出现焦点环，网页阅读面板更新目录元数据，头显内同时打开一张按页面语言显示的简短卡片。点击卡片正文可收起，点击“阅读”会结束 XR 会话并打开该理论对应的二维星图条目。这些交互已经实现，仍待真实头显验收。卡片显示目录元数据；只有精确匹配 `explain.json` 中 `reviewed` 非空且中英文齐全的讲解时，才附上摘要。目前没有符合条件的记录，因此不显示科学摘要，也不由模型临时生成。预览页不接入稳定版导航。
+**Spatial interface · 空间接口**　[群星之间](spatial-3d.html?lang=zh&star=AN-02.2)可按理论编号、命题编号或唯一的 Lean 声明定位。选中理论后，蓝环行星代表目录明确记载的特例或极限，金色行星代表编辑选例。点击「证明与路径」可以查找两个理论间的最短目录路径，或逐层展开匹配命题的编译证明引用。目录邻边每页显示 18 条，编译引用每页显示 35 条。时光星图按所引文献最早出版年点亮星辰，未纪年另列。
+
+在观象台拖动环顾，WASD 行走，Q/E 转身。也可用屏幕按钮前往藏书阁和书房。点击书脊取书，翻到相邻卷册，点声明返回命题。书房可预览同一理论的二维批注。打开二维研究日志后，可对照并手动追加三维手记。两份记录分别保存在当前浏览器。三维手记沿用旧版数据，并使用浏览器锁保护并发编辑。无 WebGL 时仍可使用阅览目录。在[头显预览](xr-preview.html?lang=zh&star=AN-02.2)勾选「从观象台出发」，用控制器点铭牌换位、取书或回到星空。头显采用坐姿换位，尚待真机验收。
+
+[Between the Stars](spatial-3d.html?lang=en&star=AN-02.2) accepts a theory ID, proposition ID or unambiguous Lean name. Blue-ringed planets mark catalogue special cases or limits. Gold planets identify editorial examples. Open **Proofs & paths** to trace a shortest catalogue route or inspect the compiled references of a matched proposition. The graph shows 18 catalogue edges or 35 direct proof references per page. **Time sky** uses the earliest cited publication year, with a separate option for undated entries.
+
+Drag to look around the observatory. Use WASD to walk and Q/E to turn, or choose a room on screen. Pick a spine, turn to another volume and select a declaration to return to its proposition. The study previews the same theory’s 2D annotation. In the 2D journal you can compare and explicitly append your 3D note. Both originals stay in separate browser stores. Spatial notes retain legacy data and use browser locks to protect concurrent edits. The reading index remains available without WebGL. In [WebXR](xr-preview.html?lang=en&star=AN-02.2), choose **Start inside the observatory** and point at plaques or books. Seated transitions await physical headset validation. See the [scene contract](../docs/design/spatial-extension.md).
 
 Both previews share a 360° field of stars and [Chinese UI titles](js/spatial-titles.js). Open [desktop 3D](spatial-3d.html?lang=zh) or [WebXR](xr-preview.html?lang=zh) in Chinese. New or renamed theories fall back to the original title until translated. Drag to look around, scroll or use W/S to move, and use A/D to strafe. Home restores the initial view. Each controller keeps its own hover target. If leaving VR fails, retry before opening the manuscript.
 
@@ -169,7 +176,7 @@ Search for `SM-01`. As the camera approaches, the clouds resolve into individual
 
 点黑胶唱片，在独立标签页打开 YouTube 官方播放器。切回星图，唱片随播放缓缓转动。再点唱片可回到播放器暂停或重播。后台播放取决于浏览器和设备。
 
-**Snapshots · 快照**　`scripts/export_sky.py` also writes `collections.json`, `concepts.json`, `formalchem.gz` and `explain.json`. After a Lean build, run `python3.11 scripts/export_interior.py` to refresh `site/interior.gz`. Run `python3.11 scripts/export_editions.py` in a checkout with full Git history to refresh `site/editions.json`. The static build copies these two snapshots and the recorded goals in `anatomia.json`. The lightweight check compares proposition IDs, declaration targets and snapshot structure. A proof dependency can change without changing its ID or target, so regenerate the snapshot after proof changes.
+**Snapshots · 快照**　`scripts/export_sky.py` also writes `collections.json`, `concepts.json`, `formalchem.gz` and `explain.json`. After a Lean build, run `python3.11 scripts/export_interior.py` to refresh `site/interior.gz`. Run `python3.11 scripts/export_editions.py` in a checkout with full Git history to refresh `site/editions.json`. The edition archive preserves pre-squash records and lists previous catalogue states. The current state lives in `sky.json` so a commit never has to include its own ID. The static build copies these two snapshots and the recorded goals in `anatomia.json`. The lightweight check compares proposition IDs, declaration targets and snapshot structure. A proof dependency can change without changing its ID or target, so regenerate the snapshot after proof changes.
 
 更新证明后先完成 Lean 构建，再生成证明引用快照。版次快照需要完整 Git 历史。静态站点构建复制这两份文件和记录证明目标的 `anatomia.json`。 轻量检查会核对目录命题编号、声明目标和快照结构。若证明引用发生变化而命题编号与目标未变，仍须重新生成快照才能发现。
 
@@ -242,13 +249,13 @@ Export `sky.json` and `formalchem.gz` together. Only a vendored excerpt or sourc
 |---|---|
 | `directions[]` | `n`, `en`, `zh`, `scope`, `charted`, nullable `namespace`, bilingual `topics[]` and `fields[]` with one or more of `Chemistry`, `Physics`, `Materials`. Sector geometry lives in [atlas.js](js/atlas.js). New three-field directions get a deterministic position near the centre. |
 | `theories[]` | `id`, `name`, `dir` (direction number), `setting`, `status`, nullable `note`, `who`, `year` and formatted bibliography `ref`. `referenceYear` is the earliest cited publication year or null. The draft `year` never substitutes for it. |
-| Coverage and credit | `status` selects the shared label and glyph in [atlas.js](js/atlas.js). Optional `by` credits the local work. Optional `contribution` distinguishes direct or derived proofs, wrappers and earlier projects. File identity is separate. |
+| Coverage and credit | `status` selects the shared label and glyph in [atlas.js](js/atlas.js). Local proofs carry `by` and optional `contribution`. Imported sources and propositions carry optional `fixed_by` for the exact file. `unknown` indicates a recorded edit with no confirmed model. File identity is separate. |
 | Reading notes | Optional `explained` indicates an available explanation. Optional `conceptIds[]` lists linked concepts. Both datasets load on expansion. |
 | Catalogue graph | `depends[]`, optional `generalizes[]`, `approximates[]`, `equivalent[]`. These are curated theory IDs. See [graph.py](../scripts/graph.py) for direction and meaning. The interactive map has no separate graph file. |
 | Sources | `from` is nullable or a list of `library:entry` or `library:entry#theorem` strings. Use `sources[]` for display and navigation. `name` omits the theorem suffix. Use the exported one-based `line` and pinned `url` including its anchor when supplied. |
 | `sources[]` | Local modules carry `name`, `text` and `line`. Upstream entries carry `name`, `url` and `state`. A vendored file or directory also supplies `path`, `count` and an optional declaration `line`. Without a local copy, follow the upstream link. |
 
-例如 `QM-04` 的 `from` 可以带有 `#定理名`，展示名称不带后缀。站内阅读器直接使用 `sources[].line` 定位，原文链接沿用 `sources[].url`。本库作者、贡献类型和文件改动分别取自 `by`、`contribution` 和 `sources[].state`。详见[来源说明](../docs/provenance.md)。
+例如 `QM-04` 的 `from` 可以带有 `#定理名`，展示名称不带后缀。站内阅读器直接使用 `sources[].line` 定位，原文链接沿用 `sources[].url`。本库作者、贡献类型和文件比对结果分别取自 `by`、`contribution` 和 `sources[].state`。导入文件的修正署名取自 `sources[].fixed_by` 或 `propositions[].fixed_by`。详见[来源说明](../docs/provenance.md)。
 
 For a standalone node-link export, run `python3 scripts/graph.py export OUT` with a path of your choice.
 

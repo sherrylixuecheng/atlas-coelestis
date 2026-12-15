@@ -644,9 +644,10 @@
    ],
    "paper": null,
    "evidence": [
-    "https://github.com/Kurokawa-rijio/FieldEquations-Lean"
+    "https://github.com/Kurokawa-rijio/FieldEquations-Lean",
+    "https://github.com/Kurokawa-rijio/FieldEquations-Lean/blob/c888322e2af5dbc72b43be39261b3b46d26ce14f/FieldEquations/Gravity/Geodesic.lean"
    ],
-   "notes": "Very old pin; claim unchecked."
+   "notes": "The README claim on Einstein–Yang–Mills is outside the selected geodesic module. Selected unchanged from release v1.0.0 for GR-28; target declarations built and passed an axiom audit."
   },
   {
    "name": "ising-model (phasetr)",

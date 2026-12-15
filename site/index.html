@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/celestial.css">
 <link rel="stylesheet" href="css/research.css">
 <link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/satchel.css">
 <link rel="stylesheet" href="css/experimentum.css">
 <link rel="stylesheet" href="css/metamorphosis.css">
 <link rel="stylesheet" href="css/bibliotheca.css">
@@ -74,12 +75,14 @@
 <script src="js/provenance.js"></script>
 <script src="js/folio.js"></script>
 <script src="js/atomic-storage.js"></script>
+<script src="js/reading-notes-bridge.js"></script>
 <script src="js/manuscript.js"></script>
 <script src="js/reading-notes.js"></script>
 <script src="js/branches.js"></script>
 <script src="js/voyage.js"></script>
 <script src="js/plates.js"></script>
 <script src="js/skyflow.js"></script>
+<script src="js/orbit-data.js"></script>
 <script src="js/cosmos.js"></script>
 <script src="js/almanac.js"></script>
 <script src="js/modes.js"></script>
@@ -88,6 +91,9 @@
 <script src="js/concordance.js"></script>
 <script src="js/notation.js"></script>
 <script src="js/research.js"></script>
+<script src="js/personal-archive.js"></script>
+<script src="js/satchel.js"></script>
+<script src="js/journal-data.js"></script>
 <script src="js/library.js"></script>
 <script src="js/experimentum.js"></script>
 <script src="js/metamorphosis.js"></script>
@@ -246,6 +252,10 @@
     kick();
   });
 
+  function syncSpatialEntry(pid) {
+    document.getElementById("spatial-entry").href = `spatial-3d.html?lang=${lang}` +
+      (selected ? '&star=' + encodeURIComponent(pid || selected.id) : '');
+  }
   let selected = null, selectedDir = null, hover = null, hoverDir = null;
   let previewField = null;
   const galaxy = new Image();
@@ -955,7 +965,7 @@
     const zh=lang==="zh";
     releaseField();
     Celestial.depart(selected,th,fly);
-    selected = th; selectedDir = null;
+    selected = th; selectedDir = null; syncSpatialEntry();
     const d = dirOf(th.dir), L = t();
     const pos=d.stars.indexOf(th);
     voyage.visit(th);
@@ -1041,7 +1051,9 @@
         const review=document.createElement("small");
         const kind=prop.kind==="statement" ? tr("仅陈述 · 未提供证明","Statement only · no proof")
           : tr("已编目","Indexed");
-        review.textContent=" · "+kind+(prop.reviewed
+        const credit=prop.source ? importCredit(prop.source,prop.fixed_by,null,tr)
+          : th.status==="proved" && th.by ? tr("证明者为 ","Proved by ")+th.by : "";
+        review.textContent=" · "+kind+(credit?" · "+credit:"")+(prop.reviewed
           ? tr(" · 命题审核："," · Statement review: ")+prop.reviewed
           : tr(" · 待人工科学审核"," · Human scientific review pending"));
         item.append(review);
@@ -1097,7 +1109,7 @@
     if(isQuiet())quiet(false);
     leaveReading();
     topic=item;
-    releaseField(); selectedDir = d; selected = null; const L = t();
+    releaseField(); selectedDir = d; selected = null; syncSpatialEntry(); const L = t();
     const counts = {}; for (const th of d.stars) counts[th.status] = (counts[th.status] || 0) + 1;
     const order = Object.keys(Atlas.statuses);
     panel.innerHTML = `
@@ -1138,7 +1150,7 @@
     if(returnView)go(returnView,true);
     else if(selected)fitAll(true);
     leaveReading();
-    hover=null; releaseField(); selected = null; selectedDir = null; panel.hidden = true; kick(); }
+    hover=null; releaseField(); selected = null; selectedDir = null; syncSpatialEntry(); panel.hidden = true; kick(); }
   addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) {
     if(SkyFlow.exit() || Cosmos.exit() || Celestial.dismiss() || voyage?.dismiss()) return;
     if(isQuiet()) quiet(false);
@@ -1211,7 +1223,7 @@
     const L = t(); document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     const zh = lang === "zh";
     const spatialEntry = document.getElementById("spatial-entry");
-    spatialEntry.href = `spatial-3d.html?lang=${lang}`;
+    syncSpatialEntry();
     spatialEntry.title = tr("进入三维星图（实验预览）", "Open 3D star chart (experimental preview)");
     spatialEntry.setAttribute("aria-label", spatialEntry.title);
     document.getElementById("quote").textContent = zh ? "宇宙，是一场尚未完成的证明。" : "The universe is a proof in progress.";
@@ -1259,6 +1271,7 @@
     const read=fly=>toSky(({theoryId,propositionId})=>{
       selectStar(byId.get(theoryId),fly);
       if(propositionId){
+        syncSpatialEntry(propositionId);
         const link=Array.from(panel.querySelectorAll("[data-proposition]"))
           .find(a=>a.dataset.proposition===propositionId);
         link?.focus({preventScroll:true});
@@ -1330,7 +1343,8 @@
     const space=query.get('space');
     const spaces=new Map([['atlas','sky'],['library','stacks'],['study','desk'],['almanac','annals'],['observatory','hall']]);
     if(spaces.has(space))Instruments.showSpace(spaces.get(space));
-    AtlasGuide.introduce();
+    if(query.get('journal')==='annotations') Library.openAnnotations(selected?.id);
+    else AtlasGuide.introduce();
   }, err => { err.loading = true; throw err; }).catch(err => {
     console.error(err);  // keep the original error; #loading is gone once boot got that far
     const box = document.getElementById("loading");

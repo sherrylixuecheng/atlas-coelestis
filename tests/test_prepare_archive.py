@@ -15,6 +15,25 @@ import prepare_archive
 
 
 class PrepareArchiveTest(unittest.TestCase):
+    def test_vendor_rights_selected_from_commit(self):
+        tree = (b"vendor/Alpha/LICENSE-MIT.txt\n"
+                b"vendor/Alpha/RIGHTS.md\n"
+                b"vendor/Alpha/NOTICE.upstream\n"
+                b"vendor/Alpha/Source.lean\n"
+                b"vendor/Alpha/sub/LICENSE\n")
+        with patch.object(prepare_archive, "git", return_value=tree) as git:
+            self.assertEqual(prepare_archive.vendor_rights("abc"), [
+                "vendor/Alpha/LICENSE-MIT.txt", "vendor/Alpha/RIGHTS.md", "vendor/Alpha/NOTICE.upstream"])
+            git.assert_called_once_with("ls-tree", "-r", "--name-only", "abc", "--", "vendor")
+
+    def test_current_site_has_no_unreviewed_build_files(self):
+        root = Path(__file__).resolve().parents[1] / "site"
+        paths = [*root.glob("*.html")]
+        for directory in ("js", "css", "fonts", "assets"):
+            paths.extend(p for p in (root / directory).rglob("*") if p.is_file())
+        self.assertEqual(sorted(p.relative_to(root).as_posix() for p in paths
+                                if p.relative_to(root).as_posix() not in prepare_archive.WEB_FILES), [])
+
     def test_archive_includes_nested_licence_and_attribution_files(self):
         content = prepare_archive.git("archive", "--format=tar", "HEAD", "--", *prepare_archive.CORE)
         with tarfile.open(fileobj=io.BytesIO(content)) as archive:
@@ -46,7 +65,7 @@ class PrepareArchiveTest(unittest.TestCase):
                 path = site / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
-            with (patch.object(prepare_archive, "git", side_effect=[commit.encode(), content.getvalue()]),
+            with (patch.object(prepare_archive, "git", side_effect=[commit.encode(), b"", content.getvalue()]),
                   patch.object(sys, "argv", ["prepare_archive.py", str(output), "--site", str(site)]),
                   patch("sys.stdout", new_callable=io.StringIO) as stdout):
                 prepare_archive.main()

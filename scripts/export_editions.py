@@ -18,7 +18,10 @@ def main():
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         raise SystemExit("A full history is needed for catalogue snapshots.")
     revisions = git("log", "--first-parent", "--reverse", "--format=%H %cs", "--", "catalog/*.toml")
-    editions = []
+    # The squashed root carries the original, pre-squash catalogue history.
+    root = git("rev-list", "--first-parent", "--max-parents=0", "HEAD").decode().strip()
+    editions = (json.loads(git("show", f"{root}:site/editions.json"))
+                if git("ls-tree", root, "--", "site/editions.json") else [])
     for row in revisions.decode().splitlines():
         commit, date = row.split()
         statuses = {}
@@ -29,6 +32,12 @@ def main():
                     statuses.update({t["id"]: t["status"] for t in data["theory"]})
         if statuses and (not editions or statuses != editions[-1]["statuses"]):
             editions.append(dict(commit=commit, date=date, statuses=statuses))
+    # Archive past states only. The current catalogue is in sky.json and
+    # cannot embed the ID of the commit that will contain this file.
+    current = {t["id"]: t["status"] for path in (ROOT / "catalog").glob("[0-9]*.toml")
+               for t in tomllib.loads(path.read_text())["theory"]}
+    if editions and editions[-1]["statuses"] == current:
+        editions.pop()
     (ROOT / "site/editions.json").write_text(json.dumps(editions, separators=(",", ":")))
     print([(e["commit"][:7], len(e["statuses"])) for e in editions])
 

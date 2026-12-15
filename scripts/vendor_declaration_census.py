@@ -18,7 +18,7 @@ import subprocess
 import check_catalog as catalog
 
 ROOT = catalog.ROOT
-DECL = re.compile(r"^\s*(?:(?:@\[[^\]]*\]\s*)+)?(?:(?:private|protected|nonrec|unsafe|partial|noncomputable) +)*(theorem|lemma|def)\s+([\w'.]+)")
+DECL = re.compile(r"^\s*(?:(?:@\[[^\]]*\]\s*)+)?(?:(?:public|private|protected|nonrec|unsafe|partial|noncomputable) +)*(theorem|lemma|def)\s+([\w'.]+)")
 NAMESPACE = re.compile(r"^\s*namespace\s+([\w'.]+)\s*(?:--.*)?$")
 END = re.compile(r"^\s*end(?:\s+([\w'.]+))?\s*(?:--.*)?$")
 SECTION = re.compile(r"^\s*(?:noncomputable\s+)?section(?:\s+([\w'.]+))?\s*(?:--.*)?$")

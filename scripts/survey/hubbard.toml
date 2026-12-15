@@ -1,0 +1,48 @@
+# Exact Apache-2.0 release closure; CD-27 reserved for this admission.
+library = "HubbardMoments"
+commit = "68828a3248f465cd00a88ca6c12a0bf187cb0549"
+modules = ["HubbardMoments.Defs", "HubbardMoments.Torus", "HubbardMoments.FourthMoment.GraphCounts", "HubbardMoments.Combinatorics.Subsets", "HubbardMoments.SecondMoment", "HubbardMoments.FourthMoment.HardCoreBosons", "HubbardMoments.Fermions", "HubbardMoments.ProjectedHopping", "HubbardMoments.SchriefferWolff", "HubbardMoments.Hubbard", "HubbardMoments.FourthMoment.FermionSigns", "HubbardMoments.FourthMoment.FermionPaths", "HubbardMoments.FourthMoment.FermionValues", "HubbardMoments.FourthMoment.FermionDelta", "HubbardMoments.FourthMoment.SpinCounts", "HubbardMoments.FourthMoment.FermionMoment", "HubbardMoments.FourthMoment.TorusMoment"]
+direction = 43
+id = "CD-27"
+name = "Projected Hubbard hopping: exact fourth spectral moment on a finite square torus"
+status = "imported"
+setting = "finite-dim"
+note = "Spin-1/2 fermions with no double occupancy, fixed up/down populations, uniform real hopping t and zero Peierls phases. The fourth moment is the normalized finite configuration-block trace Tr(H_B^4)/|B|. Covers L=3 or L>=5 with total occupation <=L^2, plus a separate L=4 formula and seven exact table values. This is the projected infinite-U hopping model; no finite-U Hubbard spectrum, thermodynamic limit, or ground-state theorem is asserted. Human scientific review remains pending."
+
+[[proposition]]
+id = "CD-27.1"
+module = "HubbardMoments.FourthMoment.TorusMoment"
+lean = "HubbardMoments.fourthMoment_projectedHubbard_torus"
+name = "Exact fourth moment of projected spin-1/2 Hubbard hopping on an L by L square torus for L=3 or L>=5"
+assumptions = "L=3 或 L>=5；固定两个自旋种群且总粒子数不超过 L^2；无双占据，实均匀跃迁 t，Peierls 相位为零，任意注入轨道排序。"
+conclusion = "归一化四阶配置块迹等于显式占据概率与同自旋粒子对计数公式，整体按 t^4 缩放。"
+gap = "有限环面上的投影跃迁模型；不涉及有限 U 或热力学极限。尚待人工科学审核。"
+role = "result"
+title = "accurate"
+
+[[proposition]]
+id = "CD-27.2"
+module = "HubbardMoments.FourthMoment.TorusMoment"
+lean = "HubbardMoments.fourthMoment_torus_four"
+name = "Exact fourth moment on the 4 by 4 torus with its additional four-cycles"
+assumptions = "4×4 周期方格上的无双占据模型，两个自旋种群 a,b 满足 a+b≤16，均匀实跃迁 t，Peierls 相位为零，轨道排序为任意单射。"
+conclusion = "四阶矩满足使用 24 个四环和 400 对不相交边的专用显式公式。"
+gap = "不是一般 L 的公式替代；尚待人工科学审核。"
+role = "result"
+title = "accurate"
+
+[[proposition]]
+id = "CD-27.3"
+module = "HubbardMoments.FourthMoment.TorusMoment"
+lean = "HubbardMoments.fourthMoment_projectedHubbard_torus_four_table"
+name = "Seven exact fourth-moment values for two to four fermions on the 4 by 4 torus"
+assumptions = "4×4 环面，任意实跃迁 t 及注入轨道排序；自旋种群为 (2,0),(1,1),(3,0),(2,1),(4,0),(3,1),(2,2)。"
+conclusion = "七个归一化四阶矩分别等于声明给出的有理数乘 t^4。"
+gap = "有限配置块的精确数值恒等式，不是数值模拟或实验验证。尚待人工科学审核。"
+role = "result"
+title = "accurate"
+
+[upstream]
+repo = "https://github.com/zhineos/hubbard-spectral-moments"
+license = "Apache-2.0"
+pin = "v4.35.0"

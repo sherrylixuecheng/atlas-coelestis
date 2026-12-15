@@ -1,0 +1,31 @@
+{
+  "area": "ContactLensOptics",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "p01-verified-cl-optics",
+      "url": "https://github.com/hamiltoneyeinc/p01-verified-cl-optics",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "unknown",
+      "last_push": "2026-12-10",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Paraxial contact-lens optics: toric rotation and thin tear-lens approximation error"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/hamiltoneyeinc/p01-verified-cl-optics/blob/d7bfe371abb99a55f1ff2a13b231154ca6d24f5b/lean/OptoFormalCore/PowerVector.lean",
+        "https://github.com/hamiltoneyeinc/p01-verified-cl-optics/blob/d7bfe371abb99a55f1ff2a13b231154ca6d24f5b/lean/OptoFormalCore/TearLens.lean"
+      ],
+      "notes": "The selected modules compiled and the mapped declarations passed the kernel axiom check. The real double-angle power-vector model gives the residual cylinder for a pure cylindrical correction after axis rotation, including the wrong-sign rotation convention. For the thin tear-lens formula with index 1.336, radii 7.0–8.6 mm and radius difference at most 0.3 mm, the error of the linear SAM–FAP approximation is at most 0.56 D, with an in-domain witness exceeding 0.47 D. These are optical model results. Clinical efficacy, exact ray tracing, vergence transport and FormalGen certificates are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

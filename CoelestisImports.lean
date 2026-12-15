@@ -1,3 +1,91 @@
+import CertBounds.Singleton
+import XiaomiLabProofs.ThermalFdtd
+import UnitaryEquivalence
+import IncommensurateCut.Conjecture2.CutFluxBound
+import QuadConduit.BBHQuadrupole
+import PhysAudit.PyBaMM5888
+import TriBodyVol3.AutomatonAndChronometry
+import TriBodyVol2.MidpointAndManifold
+import QdVol7Core.SymplecticSp4ZAndYangMills
+import AppliedHodgeVol1
+import Qleisli.QftUnitary
+import EYMStress
+import MubBound
+import Etherington
+import QecCert.Propagation
+import Finitum.Causality
+import Universe.Qubit
+import SchwarzschildLapse
+import TrineBound.Main
+import RFHeisenberg.FieldMoments
+import TokenThermo.TwoLevel
+import MetriplecticWorldModel.Bracket
+import QrigProofs.ControlEquations
+import SchurClifford.Pillar2Defect
+import NonTracialAncillaCollapse
+import HfKondoAnalytic
+import CertifiedDFT.Soundness
+import MultiQubitMUB.PauliGroup
+import D4TrialityDualityAndSymanzikDichotomy
+import AncillaCollapseRicci
+import Thm2Cert.Derivation
+import TwoQubitMaximalMagic.MainTheorem
+import TwoQubitMaximalMagic.Maximizers
+import Mechanics.ExactSeries
+import Proofs.ConservationDoesNotImplyEinstein
+import LagrangeThreeBody.PublicStatement
+import KeyEstimateRefutation
+import LekcjaModulo.SilnikFizyczny
+import QuantumLeanLeap.GoogleQHL.Tasks.ParallelGrover.ExactFour
+import ExactPhysicsThermo
+import UniversalPhysicsTensor.BrillouinShift
+import ArrowOfTime
+import AsteroidPairs.NewtonianGuardedWindow
+import CliffordRadon.RadonUniversality
+import WeylMagic.TwoAdicObstruction
+import NewtonianLipschitz.UnconditionalFiniteSource
+import RBMProof.CriticalTheorem
+import KleinGordonFormal.Core.KleinGordon004Continuum
+import CsdLean4.LF6.AmplitudeDamping
+import BoltzmannGaussian.PaperAPublicEndpoint
+import QuantumTanner.CSS
+import SpinWignerPurityBounds.SpinOnePurity
+import ManuscriptSpec
+import proofs.DUnstableCores.ParameterRichCounterexample
+import FluxNetwork.CoarseFaceFourTorusTags
+import MaleyLean.Papers.QuantumEntanglementBoundaryCompatibility.Preparation
+import DoubleSlitPhase.WaveParticleComplementarityEnglert
+import DoubleSlitPhase.DecoherenceAndClassicalLimit
+import QuantumStorage.BellSharing
+import QuantumScattering.Scattering
+import AtomsLean.LennardJones
+import FrameBus.Cores
+import PhysicsOpen.LennardJonesLimit
+import QuantumCircuits.LCNetwork
+import QPRigidity.AMEGraph
+import NonlocalMagic.Pillar4_QuditCubicMUB
+import FormalChemPDE.DFT.Theorem4E1
+import FilamentFracture.Basic
+import FormalChemLab.Uncertainty.CertFoundations
+import CyclicDualPhos.Q5Physical
+import CyclicDualPhos.CapsTheorem
+import LeanSolid.Elastostatics.Korn.Theorems
+import LeanSolid.Elastostatics.Sobolev.H10
+import LeanSolid.Elastostatics.Sobolev.Existence
+import LeanSolid.Elastostatics.Betti
+import Adapters.PDEAtlas.Betti
+import LocalityLean.Qudit.Bounds
+import FermionicLean.Fock.Majorana
+import FermionicLean.Fock.Gaussian
+import FermionicLean.Chain.KitaevGap
+import LatticeFracture.Fracture.Harmonic
+import ZeroOneCRNT.Cone42Witness
+import HubbardMoments.FourthMoment.TorusMoment
+import LeanPF.Wu2018.Variation
+import Chemlib.Biochemistry.WymanLinkage
+import Blasius
+import Arxiv2206_03670.ZalmDetectorMultiphoton
+import IsingMatchingCoexistence
 import Physlib.ClassicalMechanics.HarmonicOscillator.Solution.AmplitudePhase
 import Physlib.ClassicalMechanics.HarmonicOscillator.Solution.Energy
 import Physlib.ClassicalMechanics.HarmonicOscillator.Solution.SpecialPoints
@@ -70,12 +158,295 @@ import LiebThirring.Theorems.StabilityOfMatterReal
 import QuantumInfo.Operators.Unitary
 import PhyslibAlpha.QuantumMechanics.Hydrogen.FineStructure
 import PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.Realization.FieldStrength
+import PhyslibAlpha.Mathematics.TauCeti.Analysis.InnerProductSpace.CourantFischer
+import Physlib.QuantumMechanics.PoschlTeller.Scattering
+import Physlib.ClassicalMechanics.Pendulum.SimplePendulum.SmallAngle
+import Physlib.ClassicalMechanics.Pendulum.SimplePendulum.Solution
+import Physlib.ClassicalMechanics.Pendulum.SimplePendulum.PeriodFormula
+import Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic
+import Physlib.ClassicalMechanics.DampedHarmonicOscillator.Solution
+import PhyslibAlpha.ClassicalMechanics.OrbitalMechanics.Hohmann.Dynamics.PublicStatement
+import PhyslibAlpha.ClassicalMechanics.OrbitalMechanics.Hohmann.Optimality.PublicStatement
+import PhyslibAlpha.ClassicalMechanics.NortonDome.Determinism
+import PhyslibAlpha.ClassicalMechanics.NortonDome.Solution
+import PhyslibAlpha.ClassicalMechanics.NortonDome.NewtonianSystem
+import PhyslibAlpha.ClassicalMechanics.MomentMap.Basic
+import PhyslibAlpha.ClassicalMechanics.MomentMap.GalileanMassCocycle
+import PhyslibAlpha.ClassicalMechanics.MomentMap.GalileanMass
+import PhyslibAlpha.ClassicalMechanics.CentralForce.LiouvilleIntegrable
+import PhyslibAlpha.Electromagnetism.TemperedDistributional.WireJunction
+import Physlib.Electromagnetism.Current.InfiniteWire
+import Physlib.Electromagnetism.Vacuum.HarmonicWave
+import PhyslibAlpha.ClassicalFieldTheory.WaveEquation.Kirchhoff.Propagator
+import PhyslibAlpha.ClassicalFieldTheory.WaveEquation.Poincare
+import Physlib.Relativity.LorentzGroup.Restricted.FromBoostRotation
+import Physlib.Relativity.LorentzAlgebra.ExponentialMap
+import PhyslibAlpha.Relativity.LorentzGroup.Invariants.RankTwo
+import PhyslibAlpha.Relativity.LorentzGroup.Invariants.RankFour
+import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.EssentialSpectrum.Weyl
+import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.AnalyticVector.Nelson
+import PhyslibAlpha.ClassicalFieldTheory.KleinGordon.Solution
+import PhyslibAlpha.Particles.QED.GaugeInvariance
+import PhyslibAlpha.Particles.QED.LorentzInvariance
+import PhyslibAlpha.Particles.QED.JetCompleteness
+import Physlib.QFT.QED.AnomalyCancellation.Even.Parameterization
+import Physlib.QFT.QED.AnomalyCancellation.Odd.Parameterization
+import Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.QuadSolToSol
+import Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.PlaneNonSols
+import Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.Ordinary.DimSevenPlane
+import Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.OrthogY3B3.ToSols
+import Physlib.Particles.BeyondTheStandardModel.TwoHDM.GramMatrix
+import Physlib.Particles.BeyondTheStandardModel.TwoHDM.Potential
+import Physlib.QuantumMechanics.Hydrogen.Rydberg
+import PhyslibAlpha.QuantumMechanics.Hydrogen.Degeneracy
+import PhyslibAlpha.QuantumMechanics.Blackbody.RayleighJeans
+import Physlib.QuantumMechanics.Blackbody.PlancksLaw
+import QM.Schrodinger.Kato.Theorem
+import QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LownerHeinzTheorem
+import QuantumInfo.ForMathlib.HayataGroup.TraceInequality.JensenOperatorInequality
+import PhyslibAlpha.CondensedMatter.Bloch.PointSymmetry
+import PhyslibAlpha.CondensedMatter.IsingModel.Examples
 
-/-!
-# Catalogue imports from libraries that are not default build targets
+import StatisticalKineticResolution.PhysicalMomentModel
+import StatisticalKineticResolution.TwoReadings
+import Paper.Proofs.Theorem3
+import SU2WignerNegativity.WignerNegativity
+import PlasmaLean.Sanity.Fusion
 
-Vendored libraries are not all default build targets, so `lake build` compiles only modules something
-imports. This file imports every Physlib, PhyslibAlpha, QuantumInfo and selected LiebThirring module that
-a catalogue entry names in `from`, so those modules are built and checked with the rest.
-`scripts/check_catalog.py` fails when an entry names a module missing here. Nothing is declared in this file.
+/- Keep this a plain comment so that subsequent imports remain in the Lean header.
+Catalogue modules and their transitive dependencies are checked by scripts/check_vendor_imports.py.
 -/
+import FieldEquations.Gravity.Geodesic
+import QEC.Foundations.Gates
+import STUProof.Construction
+import MK1.FidelityKernel
+import OptoFormalCore.PowerVector
+import OptoFormalCore.TearLens
+import SshVerification
+import OptoFormalWave3.TearFilmWavefront
+
+import MaxwellThreeEqualCharges.Solution
+
+import OptoFormalWave2.MyopiaTolerance
+
+import GC2_FourQubitMajorization
+
+import OptoFormalWave3.PresbyopiaStack
+
+import PaperVerify.MLWaveExample
+
+import DimerMonomerBosonization
+
+import SphericalHelmholtz
+
+import MagneticHolonomyRicci
+
+import SelfDualPottsStrip
+
+import AgoraPhysics.ZeroSoundBracket
+import AgoraPhysics.PhaseMixingLink
+
+import DegenerateBohrDavies
+
+import Potts4CrossingLog
+
+import PalaisSmaleFailure2DEuler
+
+import NonAbelianGluing
+
+import VortexWinding
+import QuantizedCirculation
+
+import IsingPottsLadderV4
+
+import UndecidablePhaseDiagram.Main
+
+import LeanVerif.Operators
+import LeanVerif.Scheme
+import LeanVerif.Symmetry
+import LeanVerif.Matrices
+import LeanVerif.Schur
+import LeanVerif.Unsteady
+
+import CollapseFromObservation.Joint
+import FrobPgrsQecc.MainTheorem
+import QuantumSubRiemannianCollapse
+import CovariantRecordHorizons.LFPolytope
+import StrangNonAcceleration.Proposition2_1
+import TaperedMajoranaWeight.Proof
+import QuantyraNullCone.Bridges
+
+import QPCP.Proofs.S009
+import QPCP.Proofs.S011
+import QPCP.Proofs.S024
+import QPCP.Proofs.S025
+import QPCP.Proofs.S027
+import VerifiedQKD.BB84Attack
+import QuarticQuery.Model.Quantum
+
+import WeylMagicFrontier.Pillar1_SICRefutation
+
+import QITFoundation.R50.Native.Fock.Thermal
+
+import GECPKernelStructure.GreenFunction
+import GECPKernelStructure.Fermionic.ExponentialTotalPositivity
+
+import AsymptoticMagic.GeneralLowerBound
+
+import LatticeAreaLaw
+import YMStrongGap
+
+import TzapLean.Semantics
+
+import SzlVerifiedFrontier.Sensitivity
+
+import PositiveGeometryEmergentSpaceTime.LSResidue
+
+import RegisterGravity.Entropy
+import QuantumQueryComplexity.Quantum.Amplitude.Amplification
+import MonoidProduct.Capped.Theta
+import PPTThreeQubit.FamilyGME
+import Delphi.PassiveRCNetwork
+
+import PaperA.FKMarginal
+import Frontier.Ising
+import FullReset
+import Reset
+import PhysProof.Foundations.InformationThermodynamics.LandauerErasure
+
+import GoldstoneMatching
+
+import W2.W2aR.TimeUnit
+
+import InvisibleSector.ComplexnessNetworks
+
+import YeeAxial
+import UniversalDistillation.Pauli
+import Core.PaperA.Provider.PositivityAndTransferAnnulus
+import IsingDfinite.MainTheorems
+
+import CRNT.Dynamics.DissipationBound
+import CRNT.Dynamics.GACLowRank
+import CRNT.Dynamics.NoDrainableSiphonPersistence
+import CRNT.Dynamics.SiphonLinkage
+import CRNT.Equilibria.ComplexBalanceGeometry
+import CRNT.Equilibria.ComplexBalanceLinearStability
+import CRNT.Equilibria.DetailedBalanceEntropy
+import CRNT.Equilibria.DetailedBalanceLinearStability
+import CRNT.Equilibria.DetailedBalanceToric
+import CRNT.Equilibria.QuasiThermostatic
+import CRNT.Geometry.CompatibilityFaces
+import CRNT.Geometry.ConservativeCompatibility
+import CRNT.Geometry.EndotacticStandard
+import CRNT.Graph.CirculationDecomposition
+import CRNT.Kinetics.Generalized
+import CRNT.Persistence.ComplexBalancedFloor
+import CRNT.Stochastic.ForwardCME
+import CRNT.Stochastic.JahnkeHuisinga
+import CRNT.Stochastic.MonomolecularLLN
+import CRNT.Stochastic.ProductFormGeometric
+import CRNT.Theorems.DeficiencyOne.Uniqueness
+import ClassicalMechanics.DimensionalAnalysis
+import ClassicalMechanics.LiouvilleFlow
+import CrooksJarzynski.ContinuousTimeJumpConcatPathLaw
+import CrooksJarzynski.ContinuousTimeJumpDrivenEndpointLaw
+import CrooksJarzynski.ContinuousTimeJumpDrivenKL
+import CrooksJarzynski.ContinuousTimeJumpDrivenThreeStateTwoWindow
+import CrooksJarzynski.ContinuousTimeJumpFiniteGeneratorBridge
+import CrooksJarzynski.ContinuousTimeJumpRateFull
+import CrooksJarzynski.ContinuousTimeJumpTrajectoryReversal
+import CrooksJarzynski.ContinuousTimeJumpTwoStateFixedInitial
+import CrooksJarzynski.ContinuousTimeJumpTwoStatePhysicalWork
+import CrooksJarzynski.MeasureProtocolMetropolisExample
+import CrooksJarzynski.WorkConventionLimit
+import DFT.Continuum.HEG.KineticResponse
+import FQChem.Complexity.AaronsonAmbainisQuery
+import FQChem.Complexity.BlockSimulationPrecision
+import FQChem.Complexity.ElectronicStructurePauli
+import FQChem.Complexity.FermionicMarginals
+import FQChem.Complexity.GroundStateSearch
+import FQChem.Complexity.LocalHamiltonianVerification
+import FQChem.Complexity.OrbitalSimulation
+import FQChem.Complexity.SlaterEnergyThreeSAT
+import FQChem.Complexity.SparseNoFastForwarding
+import FQChem.Complexity.SparseSimulationPrecision
+import FQChem.Dynamics.RealTimePropagation.SchrodingerGroup
+import FQChem.Properties.MeasurementTheory
+import FQChem.StatePrep.CircuitPreparation.ControlledRotations
+import FQChem.StatePrep.CircuitPreparation.SlaterDeterminants
+import FQChem.StatePrep.ImaginaryTimeProjection.FerromagneticReadout
+import FQChem.StatePrep.ImaginaryTimeProjection.IsingSign
+import FQChem.StatePrep.ImaginaryTimeProjection.SpinGlassThreeSAT
+import FQChem.StatePrep.VariationalOptimization.TensorNetworks.MatrixProductStates
+import FQChem.StatePrep.VariationalOptimization.TensorNetworks.SchmidtSimulation
+import FQChem.StatePrep.VariationalOptimization.VQE
+import LeanCondensedMatter.Math.OperatorTheory.Unbounded.UnitaryGenerator
+import LeanCondensedMatter.QuantumMechanics.SingleParticle.Continuum.Hamiltonian.LaplacianSelfAdjoint1D
+import LeanCondensedMatter.QuantumMechanics.SingleParticle.Continuum.L2.Probability1D
+import LeanCondensedMatter.SecondQuantization.Fermionic.CompletedSpace.CanonicalAnticommutationRelations
+import LeanCondensedMatter.SecondQuantization.Fermionic.CompletedSpace.Generator
+import Lightlike.Cosmology.BigBangEOS
+import Lightlike.Cosmology.Raychaudhuri
+import Lightlike.Spacetime.FLRWManifold
+import PhotoLean.Sabatier.Sharp
+import Physlib.QuantumMechanics.HarmonicOscillator.NumberOperator
+import QM.Green.GroundEdge.ResidueRange
+import QM.Green.TwoMode.Spectrum
+import Stoodfast.Fields.Astrophysics.Stellar
+import Stoodfast.Fields.Fluids.Airfoil
+import Stoodfast.Fields.Optics.Geometric
+import TangKiang.Curing1989
+import TangKiang.Polyaddition
+import TangKiang.Polycondensation
+import TwoQubitMaximalMagic.Entanglement
+import TwoBodyProof.Mechanics.DerivativeClosure
+import YangMillsMassGap.Outside.Gap_YM_G01
+import IndivisibleStochasticMechanics.Examples.Qubit
+import MatrixSplitDSP.Closure.MatrixSchrodingerClosure
+import PauliDoilyBridge.DoilyContextuality
+import CertifiedGaps.Heisenberg.Gap
+import Imscribing.YangMills.WilsonDoeblinGap4D
+import LatticeGauge.TorusPeriodicity
+import YangMillsLattice.CoulombEstimates
+import HodgeVol3.BpstInstanton
+import Bridge
+import Identity
+import Weight
+import LerayEnergyLaw3D
+import KineticBalance.DiracMatrix
+import RidgeLaw
+import Contact
+import MagHK.Ordering
+import QlsFrontier.TheoremsGeneral
+import QLDF.MCISQLSCrystals
+import QLDF.QuantumLatin
+import YbeAtlas.QuantumBridge
+import NaturalMechanics.T4A18_KerrInertia
+import HigherVoa.Ising.Basic
+import SemiHamiltonian.Tsarev
+import FisherLorentz.Basic
+import FisherLorentz.ThirdLaw
+import AxialGaugeTreeCoercivity
+import ThreeCube.Bounds
+import Sun.Bounds
+import LgtRecoverabilityWilsonV2
+import NestedFlow.Schrodinger
+import NestedFlow.LightCone
+import GravBootstrap.Bounds
+import CGLMPBounds.CGLMP.LocalBound
+import DobrushinIsingState
+import IsingSliceOSGap
+import IsingStripOS
+import LatticeGaugeBlockCoercivity
+import LoomSciPhys.ThreeSpinHeisenberg
+import LoomSciPhys.SSHChainGlobalZero
+import LoomSciPhys.SSHChainZeroModes
+import WeylLib.Gauge
+import ProofMotion.Isochrony
+import FepSketches.helmholtz_ao_ness
+import ThreeQubitMajorization.PaperStatements
+import QEC.Stabilizer.Codes.Toric.Distance
+import PetzCurvature.KuboMori.ScalarCurvature
+import ProjectiveStability
+import Krylov.Qubit
+import OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofOrderTwo

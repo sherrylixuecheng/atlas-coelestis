@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript; this repository supplies its source and verification artifacts."
+type: software
+title: "Only quantum channels save work by waiting"
+version: 1.0.2
+date-released: 2026-10-12
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - family-names: Douglas
+    given-names: Seth
+  - family-names: Mghirbi
+    given-names: Nidhal
+doi: 10.5281/zenodo.23310624
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23310624
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: 10.5281/zenodo.23310625
+    description: "Version 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.23310736
+    description: "Version 1.0.1"
+url: "https://github.com/Apsiape/save-work-by-waiting"
+repository-code: "https://github.com/Apsiape/save-work-by-waiting"
+preferred-citation:
+  type: generic
+  title: "Only quantum channels save work by waiting"
+  authors:
+    - family-names: Douglas
+      given-names: Seth
+    - family-names: Mghirbi
+      given-names: Nidhal
+  year: 2026
+  doi: 10.5281/zenodo.23310624
+  notes: "Preprint with accompanying verification artifacts; see RIGHTS.md for license scope."

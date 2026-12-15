@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Copyright (c) 2026 Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
+
+This license applies to the academic manuscript (`paper/`), frozen PDFs (`dist/*.pdf`),
+documentation (`docs/`, `*.md`), figures (`paper/figures/`, `docs/media/`), and
+interactive explanatory blueprint content (`blueprint/`, `site/`).
+
+All executable code, Lean 4 formalizations, native engines (Assembly, C11, C++20,
+Zig, Rust), Python/Node.js scripts, and tests are licensed separately under the
+Apache License, Version 2.0 (see `LICENSE`).
+
+Full legal code of Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/legalcode

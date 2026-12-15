@@ -1,0 +1,34 @@
+{
+  "area": "KineticBalanceDirac",
+  "searched": "Fixed public source inspection and local Lean compilation",
+  "entries": [
+    {
+      "name": "kinetic-balance-pollution",
+      "url": "https://github.com/Dcrr1717/kinetic-balance-pollution",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.33.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "no in verified selection",
+      "directions": [
+        {
+          "n": 7,
+          "items": [
+            "Kinetic balance and Galerkin gap values of a finite free Dirac matrix"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Dcrr1717/kinetic-balance-pollution/blob/018a10b093f01f330dcaac408fc08d773e21061f/formalization/FiberLemmas.lean",
+        "https://github.com/Dcrr1717/kinetic-balance-pollution/blob/018a10b093f01f330dcaac408fc08d773e21061f/formalization/KineticBalance/SpectralProjector.lean",
+        "https://github.com/Dcrr1717/kinetic-balance-pollution/blob/018a10b093f01f330dcaac408fc08d773e21061f/formalization/KineticBalance/GlobalDefect.lean",
+        "https://github.com/Dcrr1717/kinetic-balance-pollution/blob/018a10b093f01f330dcaac408fc08d773e21061f/formalization/KineticBalance/Fiber.lean",
+        "https://github.com/Dcrr1717/kinetic-balance-pollution/blob/018a10b093f01f330dcaac408fc08d773e21061f/formalization/KineticBalance/DiracMatrix.lean"
+      ],
+      "notes": "018a10b093f01f330dcaac408fc08d773e21061f. Finite real block matrix H₀ = [[c²I,cK],[cKᵀ,−c²I]] with c>0. An orthonormal singular-vector family of K with nonnegative singular values σ is supplied. Write t = σ/(2c). For the four specified trial families, the leakage and the positive and negative spectral-projection defects have closed forms. The dual-kinetic-balance pair space has zero projection defect. Anti-balanced compression has a spurious gap value if 0<t²<1/2, whereas the balanced value is at least c². Finite free model. Interacting and continuum operators, completeness of the singular family and infinite-discretization spectral pollution are outside scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

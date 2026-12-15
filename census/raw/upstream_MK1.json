@@ -1,0 +1,30 @@
+{
+  "area": "MK1",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "mk1-quantum-kernel",
+      "url": "https://github.com/BenFrohman/mk1-quantum-kernel",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.30.0-rc1",
+      "last_push": "2026-11-17",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Squared-overlap quantum fidelity kernel and compute–uncompute identity"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/BenFrohman/mk1-quantum-kernel/blob/e048afa57b39e50c55865ab995ace6c7e2136fdd/lean/MK1/FidelityKernel.lean"
+      ],
+      "notes": "The selected modules compiled and the mapped declarations passed the kernel axiom check. For any finite sample of vectors in complex Euclidean space, the squared-overlap kernel gives a positive semidefinite Gram matrix. For a family of complex linear isometric equivalences and any reference vector, applying the first map and then the inverse of the second gives a squared return overlap equal to the feature-state kernel. Both probability interpretations take a unit reference vector. The selected declarations cover the kernel and overlap identity. Quantum advantage, specific gate implementations and training guarantees are outside their scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,22 @@
+# Replay a previously admitted single-file MIT release.
+library = "IsingMatchingCoexistence"
+commit = "b4b270dcac457bf0b9f7ff241696ba95c254d4b2"
+modules = ["IsingMatchingCoexistence"]
+direction = 41
+id = "CP-23"
+name = "Finite Ising spin crossings: triangular 3×3 box duality and a conditional half-weight identity"
+status = "imported"
+setting = "discrete"
+note = "The box result uses nine bits and eight reachability steps. The separate weight identity assumes complementary events on a duplicate-free finite list and weight-preserving flip and reflection involutions exchanging the events. A probability interpretation requires nonnegative weights of positive total. No infinite-volume coexistence theorem."
+
+[[proposition]]
+id = "CP-23.1"
+name = "Complementary plus and minus crossings for all 512 configurations of the 3×3 triangular spin box"
+module = "IsingMatchingCoexistence"
+lean = "IsingMatchingCoexistence.B1_tri_crossing_duality"
+
+[[proposition]]
+id = "CP-23.2"
+name = "Under crossing duality and spin-flip and reflection symmetries, twice the left-right plus weight equals the total integer weight"
+module = "IsingMatchingCoexistence"
+lean = "IsingMatchingCoexistence.crossing_prob_half"

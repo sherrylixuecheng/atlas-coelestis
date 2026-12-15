@@ -28,5 +28,7 @@
 
 Regenerate the diff (upstream checkout at the commit above in `src/BosonicLean`):
 
-    for f in BosonicLean/Fock/Formal.lean BosonicLean/Fock/Ladder.lean; do
+    for f in BosonicLean/Fock/Formal.lean BosonicLean/Fock/Ladder.lean BosonicLean/CStar/Primitive.lean; do
       diff -u src/BosonicLean/$f vendor/BosonicLean/$f; done
+
+For QI-06, added `BosonicLean/CStar/Primitive.lean` unchanged at the same Atlas pin. The file matches the bytes at LocalityLean’s requested e2c2da8f31d4d85555c12cb1ef91957380e005b9 as well.

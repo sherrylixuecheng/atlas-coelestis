@@ -15,6 +15,13 @@ In natural philosophy, boundaries matter as much as proofs. Finding a missing hy
 
 For substantial work, open an issue or discussion first so contributors can coordinate scope. Small fixes are welcome directly as a pull request—and draft pull requests are encouraged whenever early feedback would help. In every pull request, state the problem, what changed, which checks you ran (and which remain pending), and link the relevant catalogue ID or source paper.
 
+For recurring discovery of public Lean work in the physical sciences, see the
+[GitHub sweep](scripts/survey/README-sweep.md) and [monitor](scripts/survey/README.md).
+The monitor flags changes for review, `--refresh` updates local reports offline,
+and `--full` runs a new public survey. No schedule is installed. Follow the
+[admission guide](scripts/survey/ADMISSION.md) to inspect selected declarations,
+verify them and explicitly apply an import. Scientific review remains separate.
+
 ## Scientific and Lean standards
 
 1. **Name the exact version.** Spell out the mathematical setting, definitions, explicit physical hypotheses, conclusion, and what remains outside the scope. Every citation in `ref` must point to a verified record in `catalog/refs/` (checked via DOI, arXiv, or ISBN); never cite from memory.

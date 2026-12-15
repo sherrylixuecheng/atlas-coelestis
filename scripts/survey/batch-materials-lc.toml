@@ -1,0 +1,35 @@
+library = "QuantumCircuits"
+commit = "5e5cb88dcdf15bbffcd825859a9eee184800ebc3"
+modules = ["QuantumCircuits.LCNetwork"]
+direction = 33
+id = "EL-31"
+name = "Lossless finite LC networks: energy normal form and variational Kron reduction"
+status = "imported"
+setting = "finite-dim"
+note = "Finite real node-flux model with capacitance C positive definite and inverse-inductance K positive semidefinite. Complete C-orthonormal modes diagonalize the quadratic classical Hamiltonian; for a positive-definite internal block the Schur complement attains the minimum inductive energy. No quantum canonical-commutation construction, nonlinear Josephson dynamics, dissipation or experimental validation. Upstream sources unchanged; human scientific review pending."
+[upstream]
+repo = "https://github.com/2003230/lean-quantum-circuits"
+license = "Apache-2.0"
+pin = "v4.33.1"
+[[proposition]]
+id = "EL-31.1"
+module = "QuantumCircuits.LCNetwork"
+lean = "QuantumCircuits.LCNetwork.energy_normal_form"
+name = "Positive-capacitance passive LC energy admits a complete normal-mode form"
+
+assumptions = "Finite real node set, positive-definite capacitance and positive-semidefinite stiffness; Kron internal block positive definite."
+conclusion = "Classical quadratic energy diagonalization or attained Schur-complement energy identity."
+gap = "Classical circuit model only; upstream v4.33.1 module currently fails unchanged on atlas v4.37.0-rc2; human review pending."
+role = "result"
+title = "accurate"
+[[proposition]]
+id = "EL-31.2"
+module = "QuantumCircuits.LCNetwork"
+lean = "QuantumCircuits.kron_energy_eq"
+name = "Relaxed internal fluxes attain the Schur-complement inductive energy"
+
+assumptions = "Finite real node set, positive-definite capacitance and positive-semidefinite stiffness; Kron internal block positive definite."
+conclusion = "Classical quadratic energy diagonalization or attained Schur-complement energy identity."
+gap = "Classical circuit model only; upstream v4.33.1 module currently fails unchanged on atlas v4.37.0-rc2; human review pending."
+role = "result"
+title = "accurate"

@@ -64,17 +64,19 @@ function launch(initial, {readError = false, writeError = false} = {}) {
       return {status:'saved',state:{value:next,version:next,legacy:null,legacyChanged:false}};
     }
   };
+  vm.runInContext(readFileSync(path.join(__dirname,'../../site/js/journal-data.js'),'utf8'),context);
   vm.runInContext(source,context,{filename:'site/js/library.js'});
   const library = context.window.Library;
   library.init({
     stars, dirs:[{n:1}], byId:new Map(stars.map(star=>[star.id,star])),
-    selected:()=>stars[0], tr:(_,en)=>en, voyage:{isFavorite:()=>false}
+    selected:()=>stars[0], lang:()=> 'en', tr:(_,en)=>en, voyage:{isFavorite:star=>star===stars[1]}
   });
   function click(dataset) {
     dialog.onclick({target:{closest:()=>({dataset, hasAttribute:()=>false})}});
   }
   return {
-    library, dialog, writes, downloads, click,
+    library, dialog, writes, downloads, click, window:context.window,
+    input(name,value) { form.oninput({target:{name,value,setCustomValidity() {}}}); },
     get stored() { return stored; },
     set stored(value) { stored = value; },
     changeBetweenReadAndSave(value) { race = {at:reads+2,value}; },
@@ -111,6 +113,21 @@ test('a journal written by the old annotation-only version remains writable', as
   assert.deepEqual(saved.notes,legacy.notes);
   assert.deepEqual(saved.trail,['QM-01','QM-02']);
   assert.equal(saved.entries[0].text,'New research entry');
+});
+
+test('satchel warns about an unsaved draft and keeps it in the journal', () => {
+  const app=launch(null), warnings=[];
+  let offered;
+  app.window.alert=message=>warnings.push(message);
+  app.window.Satchel={open:options=>{offered=options;}};
+  app.library.open('notes');
+  app.input('text','Unfinished research');
+  app.click({satchel:'1'});
+  assert.match(warnings[0],/unsaved changes.*only saved entries/);
+  assert.equal(offered.records.some(record=>record.text==='Unfinished research'),false);
+  app.library.open('notes');
+  assert.match(app.dialog.innerHTML,/Unfinished research/);
+  assert.equal(app.writes.length,0);
 });
 
 test('unknown entries protect the raw journal while readable entries and edits can be backed up', async () => {
@@ -209,4 +226,47 @@ test('rapid consecutive entries are queued and both reach the saved journal', as
   const second = page.submit('Second');
   await Promise.all([first, second]);
   assert.deepEqual(JSON.parse(page.stored).entries.map(entry => entry.text), ['First', 'Second']);
+});
+
+test('satchel separates personal records without changing the journal or exporting on open', () => {
+  const original=JSON.stringify({entries:[knownEntry],notes:[['QM-02',{text:'why?',question:true}]],
+    trail:['QM-01','QM-02','QM-01']});
+  const app=launch(original);
+  let offered;
+  app.window.ReadingNotesBridge={spatial:id=>id==='QM-01'?'private note':''};
+  app.window.Satchel={open:options=>{offered=options;}};
+  app.library.open('notes');
+  assert.match(app.dialog.innerHTML,/data-satchel/);
+  app.click({satchel:'1'});
+  const {records}=offered;
+  assert.deepEqual(Array.from(records,r=>r.kind),['question','question','spatial','bookmark','trail','trail','trail']);
+  assert.equal(new Set(records.map(r=>r.id)).size,7);
+  assert.equal(records[1].text,'why?');
+  assert.equal(records[2].text,'private note');
+  assert.equal(app.stored,original);
+  assert.equal(app.downloads.length,0);
+});
+
+test('reopening retains a draft containing only category and references', () => {
+  const page=launch('{}');
+  page.library.open('notes');
+  page.input('type','conjecture');
+  page.input('refs','QM-02.1');
+  page.dialog.open=false;
+  page.library.open('notes');
+  assert.match(page.dialog.innerHTML, /value="QM-02.1"/);
+  assert.match(page.dialog.innerHTML, /value="conjecture" selected/);
+});
+
+test('switching records asks before discarding a category-only or reference-only draft', () => {
+  for (const [field,value] of [['type','conjecture'],['refs','QM-02.1']]) {
+    const page=launch(JSON.stringify({entries:[knownEntry]}));
+    let prompts=0;
+    page.window.confirm=()=>{prompts++;return false;};
+    page.library.open('notes');
+    page.input(field,value);
+    page.click({editEntry:knownEntry.id});
+    assert.equal(prompts,1);
+    assert.match(page.dialog.innerHTML,/<h3>Write an entry<\/h3>/);
+  }
 });

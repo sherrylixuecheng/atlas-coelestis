@@ -1,0 +1,30 @@
+{
+  "area": "PlasmaLean",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "PlasmaLean",
+      "url": "https://github.com/siddhartha-gadgil/PlasmaLean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 45,
+          "items": [
+            "Lawson power-balance threshold for a uniform D-T plasma with fuel dilution and bremsstrahlung"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/siddhartha-gadgil/PlasmaLean/blob/c782c0dd4a54212a1384501bb7d0f2b91a3871b4/PlasmaLean/Sanity/Fusion.lean"
+      ],
+      "notes": "Uniform zero-dimensional, equal-temperature 50:50 D-T model. Reactivity is a supplied real function. Assumes positive density, volume and fuel fraction, quasineutral composition, positive confinement time and positive burn coefficient. No auxiliary heating. Does not prove existence, stability or experimental attainability. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,30 @@
+{
+  "area": "QuantumWassersteinQEC",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "quantum-wasserstein-qec-geometry",
+      "url": "https://github.com/lluiseriksson/quantum-wasserstein-qec-geometry",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Low-weight Pauli syndrome certificates for explicit four- and five-qubit stabilizers"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/quantum-wasserstein-qec-geometry/blob/0a54c20364c1866cbe53352c9222a131b85ce380/lean/QuantumWassersteinQEC.lean"
+      ],
+      "notes": "Two explicit families of generators given by binary X and Z bitmasks. Their symplectic pairings give commutation of the generators and nonzero syndromes for the tested error weights. The certificates concern the named generator families. Code dimensions, exact minimum-distance upper bounds, and Wasserstein metric relations lie outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

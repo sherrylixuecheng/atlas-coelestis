@@ -1,0 +1,30 @@
+{
+  "area": "MetriplecticBracket",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "metriplectic-world-model",
+      "url": "https://github.com/BenFrohman/metriplectic-world-model",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.30.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Energy conservation and entropy production of an abstract metriplectic generator"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/BenFrohman/metriplectic-world-model/blob/49e4d8e89451366b8a04b74154a2fbe977557aa5/MetriplecticWorldModel/Bracket.lean"
+      ],
+      "notes": "Selected declarations only. An abstract generator with antisymmetric P, symmetric nonnegative G, P(·,dS)=0 and G(·,dH)=0. It conserves energy and produces nonnegative entropy. The along-trajectory results assume the derivatives equal the generator; no trajectory existence, bilinearity, Jacobi identity or particular physical evolution is established. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

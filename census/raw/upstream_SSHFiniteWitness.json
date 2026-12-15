@@ -1,0 +1,30 @@
+{
+  "area": "SSHFiniteWitness",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "ssh-entanglement-asymmetry",
+      "url": "https://github.com/Wright-Yu/ssh-entanglement-asymmetry",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "unknown",
+      "last_push": "2026-11-28",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 48,
+          "items": [
+            "Finite SSH zero-mode example and five-site Jordan–Wigner correlators"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Wright-Yu/ssh-entanglement-asymmetry/blob/d9fcc7e5ab6f33a2942803117cf22170c8e0063d/formal/lean/SshVerification.lean"
+      ],
+      "notes": "The selected modules compiled and the mapped declarations passed the kernel axiom check. Two finite exact instances. The explicitly specified open nine-site SSH Hamiltonian with alternating integer hopping magnitudes 3 and 7 annihilates the supplied nonzero vector, supported on the odd sites. For a five-site product state with local amplitudes 3/5 and 4/5, all 25 two-point Jordan–Wigner expectations and all 5 one-point expectations match the specified rational formulas with integer normalization 25^5. Time evolution, entanglement asymmetry dynamics, arbitrary-chain classification, topological invariants and the thermodynamic limit are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,36 @@
+{
+  "area": "FrobPgrsQecc",
+  "searched": "Public release metadata, license and pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "frob-pgrs-qecc-lean4",
+      "url": "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Finite-field anti-unitary NSC matrices and Hermitian-orthogonal projective GRS codes"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4/releases/tag/v1.0.0",
+        "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4/blob/538790515bf660f6f5b39b55270f706eb34757a0/LICENSE",
+        "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4/blob/538790515bf660f6f5b39b55270f706eb34757a0/FrobPgrsQecc/AntiUnitaryNSC.lean",
+        "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4/blob/538790515bf660f6f5b39b55270f706eb34757a0/FrobPgrsQecc/FieldLemmas.lean",
+        "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4/blob/538790515bf660f6f5b39b55270f706eb34757a0/FrobPgrsQecc/FrobeniusPGRS.lean",
+        "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4/blob/538790515bf660f6f5b39b55270f706eb34757a0/FrobPgrsQecc/MainTheorem.lean",
+        "https://github.com/ramuza0113-sketch/frob-pgrs-qecc-lean4/blob/538790515bf660f6f5b39b55270f706eb34757a0/FrobPgrsQecc/MatrixProductQECC.lean"
+      ],
+      "notes": "For finite fields of cardinalities q and q² with an algebra structure, NSC matrices satisfy AA† = J and A†JA = I for 2 ≤ s ≤ q. Distinct canonical projective points admit one-sided nonzero scaling for a Frobenius-twisted Hermitian-orthogonal pair when the sum of the two polynomial parameters is at most the length and the specified full-line exceptional pair is excluded. Four explicit Hermitian self-orthogonal families give a middle-block scaling under their family hypotheses. The vendored code constructs finite-field symplectic subspaces with dimension and dual-weight bounds. The Hilbert-space stabilizer correspondence and quantum recovery maps are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

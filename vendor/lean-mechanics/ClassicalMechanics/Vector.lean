@@ -1,3 +1,4 @@
+import Coelestis.Shared.CrossDerivative
 import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -36,20 +37,7 @@ theorem hasDerivAt_dot (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) :
 
 /-- Product rule for the cross product. -/
 theorem hasDerivAt_cross (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) :
-    HasDerivAt (fun s => f s ⨯₃ g s) (f' ⨯₃ g t + f t ⨯₃ g') t := by
-  have hf' := hasDerivAt_pi.1 hf
-  have hg' := hasDerivAt_pi.1 hg
-  refine hasDerivAt_pi.2 fun i => ?_
-  fin_cases i
-  · convert ((hf' 1).mul (hg' 2)).sub ((hf' 2).mul (hg' 1)) using 1
-    · ext s; simp [cross_apply]
-    · simp [cross_apply]; ring
-  · convert ((hf' 2).mul (hg' 0)).sub ((hf' 0).mul (hg' 2)) using 1
-    · ext s; simp [cross_apply]
-    · simp [cross_apply]; ring
-  · convert ((hf' 0).mul (hg' 1)).sub ((hf' 1).mul (hg' 0)) using 1
-    · ext s; simp [cross_apply]
-    · simp [cross_apply]; ring
+    HasDerivAt (fun s => f s ⨯₃ g s) (f' ⨯₃ g t + f t ⨯₃ g') t := Coelestis.Shared.hasDerivAt_cross hf hg
 
 /-- `|v|² = v · v`. -/
 def normSq (v : Vec) : ℝ := v ⬝ᵥ v

@@ -1,0 +1,30 @@
+{
+  "area": "YangMillsPlaquetteCovariance",
+  "searched": "Pinned public upstream commit and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "yang-mills-lean4-phase1",
+      "url": "https://github.com/zxpeng2007/yang-mills-lean4-phase1",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Gauge covariance of SU(N) plaquette holonomy on the integer four-lattice"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/zxpeng2007/yang-mills-lean4-phase1/blob/5378e562b2586bee5760d6abece4cd9a00c5ad0e/lean/YangMillsMassGap/Outside/Gap_YM_G01.lean"
+      ],
+      "notes": "On the integer four-lattice with SU(N)-valued link variables, the holonomy around a plaquette transforms by conjugation at its base site under an arbitrary local gauge transformation. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

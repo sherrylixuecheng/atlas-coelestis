@@ -28,7 +28,7 @@ class CheckScriptTest(unittest.TestCase):
         )
         shutil.copyfile(SCRIPT, scripts / "check.sh")
         for name in ("check_catalog", "check_proposition_review", "export_sky",
-                     "check_site_data", "readme_progress"):
+                     "check_site_data", "readme_progress", "check_vendor_imports"):
             (scripts / f"{name}.py").write_text("")
         (scripts / "comparator.py").write_text(
             "import json, pathlib, sys\n"

@@ -1,0 +1,36 @@
+{
+  "area": "QuantyraNullCone",
+  "searched": "Pinned public release source and license inspection",
+  "gaps": [],
+  "entries": [
+    {
+      "name": "quantyra-null-cone-lean",
+      "url": "https://github.com/Quantyra/quantyra-null-cone-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.30.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Finite causal-order rank rigidity on an occupied null-coordinate grid"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Quantyra/quantyra-null-cone-lean/releases/tag/v0.1.0",
+        "https://github.com/Quantyra/quantyra-null-cone-lean/blob/51846e81eecbc24d004ef0ec6c621c8ad90e8e52/LICENSE",
+        "https://github.com/Quantyra/quantyra-null-cone-lean/blob/51846e81eecbc24d004ef0ec6c621c8ad90e8e52/QuantyraNullCone/Bridges.lean",
+        "https://github.com/Quantyra/quantyra-null-cone-lean/blob/51846e81eecbc24d004ef0ec6c621c8ad90e8e52/QuantyraNullCone/Counts.lean",
+        "https://github.com/Quantyra/quantyra-null-cone-lean/blob/51846e81eecbc24d004ef0ec6c621c8ad90e8e52/QuantyraNullCone/Grid.lean",
+        "https://github.com/Quantyra/quantyra-null-cone-lean/blob/51846e81eecbc24d004ef0ec6c621c8ad90e8e52/QuantyraNullCone/Realizer.lean",
+        "https://github.com/Quantyra/quantyra-null-cone-lean/blob/51846e81eecbc24d004ef0ec6c621c8ad90e8e52/QuantyraNullCone.lean"
+      ],
+      "notes": "n > 0, m ≥ 16, r > 0, mr = 1, injectivity of both real coordinates, a point in every open grid cell, and a pair of strict total orders whose intersection is the strict product order. The v-coordinate empirical CDF differs from t by at most 2r on [0,1], and the number outside the interior is at most 20rn. A single global exchange of the two orders aligns both ranks to within 30rn of the respective coordinate ranks for all points in [4r, 1−4r]². The original specialized form assumes unit-square coordinates off grid lines, both marginal discrepancy bounds and the normalized boundary bound. The result is deterministic finite rank control in a 1+1-dimensional null-coordinate model. Continuum stability and sampling theorems are outside the selected Lean scope. Human scientific review pending."
+    }
+  ]
+}

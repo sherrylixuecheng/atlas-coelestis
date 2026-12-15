@@ -1,0 +1,11 @@
+# SpinAlignment — QI-91
+
+Source https://github.com/Steve11ex/compatible-spin-alignment/tree/83ebc86e8da0b02e2aec902b83914976d8cd87f6, formal release v1.0; MIT original header/license retained. Original source paths for every copied module are `lean/` plus their vendored path. Selected module ThreeQubitMajorization.PaperStatements; dependencies ThreeQubitMajorization.Basic, ThreeQubitMajorization.SimplexKeyLemma, ThreeQubitMajorization.OneBodyDetWitness, ThreeQubitMajorization.HalmosAndOpIneq, ThreeQubitMajorization.TwoBodyCore, ThreeQubitMajorization.MainTheorem, ThreeQubitMajorization.DominantProjector. Other upstream modules and unproved headline propositions not selected.
+
+Unchanged files: no source edits or local proof author. Local Lean4.37 verification used independently copied first four completed modules from the same pinned sources/toolchain, then rebuilt remaining four; no shared .lake writes. Library uses matching directed-build options autoImplicit/relaxedAutoImplicit true, maxSynthPendingDepth3, maxHeartbeats2000000; source declarations unchanged.
+
+Scope: Q is a qubit density matrix, P is an explicitly supplied pure projector onto a maximal-eigenvalue eigenspace of Q, and rho is an arbitrary three-qubit density matrix. For arbitrary nonnegative real a,b,c,d, a*T0(Q)+b*T1(rho,Q)+c*T2(rho,Q)+d*rho is spectrally majorized by the same expression with rho=P tensor P tensor P. T1 and T2 sum over the one-site and two-site marginals with Q on complementary sites. Weights need not be normalized, so no channel normalization is claimed. The proved permutation-symmetric three-qubit case does not establish the separate unproved AllThree or UniformFour propositions. Human scientific review pending. Eight selected modules are unchanged and the target kernel axiom audit passed.
+
+Target ThreeQubitMajorization.paper_symmetric axioms exactly propext, Classical.choice, Quot.sound. Local kernel verification is not independent human scientific review.
+
+Module granularity: required files contain additional proved lemmas and the explicit unproved AllThree/UniformFour Prop definitions. Those declarations are retained only because they share the selected module/dependency closure; they are not independently selected catalogue propositions and do not constitute proofs of the unproved targets.

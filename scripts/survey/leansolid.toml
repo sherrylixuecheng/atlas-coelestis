@@ -1,0 +1,32 @@
+# Concrete selected adapter plus its weak reciprocal-work precursor.
+library = "LeanSolid"
+commit = "efff140a1685327e0e160a9e72dc2e30692720c3"
+modules = ["LeanSolid.Math.Definitions", "LeanSolid.Math.Calculus.Definitions", "LeanSolid.Math.Calculus.Theorems", "LeanSolid.Math.GaussBoundary", "LeanSolid.Elastostatics.Korn.Definitions", "LeanSolid.ContinuumMechanics.Definitions", "LeanSolid.Math.Theorems", "LeanSolid.LinearElasticity.SmallStrain", "LeanSolid.ContinuumMechanics.SpatialStatics", "LeanSolid.Constitutive.LinearElasticity.Lame.Definitions", "LeanSolid.LinearElasticity.Plane.Definitions", "LeanSolid.LinearElasticity.Definitions", "LeanSolid.Constitutive.LinearElasticity.Lame", "LeanSolid.ContinuumMechanics.Theorems", "LeanSolid.LinearElasticity.Theorems", "LeanSolid.Plane.Airy.Definitions", "LeanSolid.LinearElasticity.Kinematics", "LeanSolid.Math.Calculus.Mollifier", "LeanSolid.Elastostatics.Korn.Theorems", "LeanSolid.Elastostatics.Sobolev.Variational", "LeanSolid.Elastostatics.Sobolev.H10", "LeanSolid.Elastostatics.Definitions", "LeanSolid.Elastostatics.Theorems", "LeanSolid.Elastostatics.BoundaryResponse", "LeanSolid.Elastostatics.Sobolev.DomainGraph", "LeanSolid.Math.VectorL2", "LeanSolid.Elastostatics.Sobolev.EuclideanCoordinates", "LeanSolid.Elastostatics.Sobolev.BoundaryCoordinates", "Adapters.PDEAtlas.Graph", "LeanSolid.Math.LipschitzGraph", "LeanSolid.Elastostatics.Corollaries", "LeanSolid.Elastostatics.ElasticForm.Definitions", "LeanSolid.Elastostatics.ElasticForm.Theorems", "LeanSolid.Elastostatics.Sobolev.Existence", "LeanSolid.Elastostatics.Sobolev.Mixed", "LeanSolid.Elastostatics.VirtualWork", "LeanSolid.Math.BoundedMultiplier", "LeanSolid.Elastostatics.Betti", "LeanSolid.Elastostatics.StrongEquilibrium", "Adapters.PDEAtlas.Geometry", "Adapters.PDEAtlas.Trace", "LeanSolid.Elastostatics.MixedEquilibrium", "LeanSolid.Elastostatics.SupportKernel", "Adapters.PDEAtlas.Betti"]
+direction = 52
+id = "EA-25"
+name = "Betti-Maxwell reciprocal theorem: in a linear elastic body with major-symmetric stiffness, loads 1 do the same work on displacements 2 as loads 2 on displacements 1"
+status = "imported"
+setting = "continuum"
+note = "Bounded open C1 graph bodies in dimension m+1: constructs the geometric trace and derives the full weak equations from Cauchy states, then proves reciprocal total body and surface work with essentially bounded major-symmetric stiffness. Includes the supplied-trace weak precursor separately. No positive definiteness, displacement existence or uniqueness is asserted. Human scientific review pending."
+
+[[proposition]]
+id = "EA-25.1"
+module = "LeanSolid.Elastostatics.Betti"
+lean = "LeanSolid.Elastostatics.Sobolev.Domain.betti_anisotropic"
+name = "Reciprocal work for two weak solutions with a supplied trace"
+assumptions = "有界区域上 H¹ 位移空间的任意实线性子空间；给定取值于任意测度 L2 空间的连续线性观测映射、具有主对称性的 L∞ 刚度和体力及边界载荷；两位移分别满足完整弱方程。"
+conclusion = "两个载荷对另一位移所作的总体积及边界功相等。"
+gap = "本命题假设弱方程和观测映射已给定。几何边界与牵引力的情形另见 EA-25.2。人工科学审核待完成。"
+role = "result"
+title = "accurate"
+
+[[proposition]]
+id = "EA-25.2"
+module = "Adapters.PDEAtlas.Betti"
+lean = "LeanSolid.PDEAtlas.betti_body_surface"
+name = "Reciprocal body and actual surface work for Cauchy states on bounded C1 graph bodies"
+assumptions = "有界开域具有局部可表示为 C¹ 函数图像的边界；两组全空间 C¹ 应力在域内几乎处处对称并满足 div σ + b = 0，在边界几乎处处满足 σn = t；应力分别几乎处处等于同一具有主对称性的 L∞ 刚度作用于两个 H¹ 位移的应变。"
+conclusion = "第一组体力和表面力对第二个位移所做的总功，等于第二组载荷对第一个位移所做的总功。边界项使用由几何构造的迹。"
+gap = "不证明位移存在唯一性，不涉及一般 Lipschitz 域或非线性弹性。人工科学审核待完成。"
+role = "result"
+title = "accurate"

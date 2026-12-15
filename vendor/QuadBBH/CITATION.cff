@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Beyond Circles in Circles: Tropical Parent-State Dominance, Quadirectional Topological Hinge Conduits, and Quandle-Braided Synthetic-Dimension Quantum Transport"
+message: "If you use these Lean 4 proofs, polyglot engines, or manuscript results, please cite this software and preprint as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-03"
+license: Apache-2.0
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+repository-code: "https://github.com/0thernes/quadirectional-topological-conduit"
+keywords:
+  - circle-packing
+  - tropical-geometry
+  - topological-insulator
+  - bbh-quadrupole
+  - racks-and-quandles
+  - yang-baxter-equation
+  - synthetic-dimensions
+  - polya-conjecture
+  - lean4
+  - multi-kernel-verification
+abstract: >-
+  Constructive zero-Mathlib, zero-Classical.choice Lean 4.35.0 formalization (88 theorems, 6 independent kernels)
+  and polyglot verification stack (Zig, Rust, C++23, C11, x86-64 assembly, Eshkol, Tsotchke Moonlab WASM, Tsotchke QGTL)
+  resolving multistep tropical parent-state dominance for equal-circle packing and establishing a monolithic
+  non-circular Quadirectional Topological Hinge Conduit paradigm. Status: Preprint — Not peer reviewed.

@@ -1,0 +1,20 @@
+library = "LeanPF"
+commit = "67b22c42891c752ca4025d8f53c72403155008f6"
+modules = ["LeanPF.Foundations.Integrals", "LeanPF.Examples.PhaseField", "LeanPF.Wu2018.Model", "LeanPF.Wu2018.Profile", "LeanPF.Wu2018.Response", "LeanPF.Wu2018.Variation"]
+direction = 52
+id = "EA-26"
+name = "Wu phase-field fracture instability under dead loading"
+status = "imported"
+setting = "assumption-based"
+note = "The result excludes a one-sided local minimum along the specified admissible cosine perturbation for a Band state under dead loading. This is a pathwise instability statement in the one-dimensional phase-field model, not a general theorem that every Band state is unstable under arbitrary perturbations; it does not prove convergence to a crack or a Griffith limit."
+
+[[proposition]]
+id = "EA-26.1"
+module = "LeanPF.Wu2018.Variation"
+lean = "LeanPF.Wu.Band.no_dead_load_local_min"
+name = "No one-sided local minimum along the admissible cosine path under dead loading"
+assumptions = "b、A、T 为正，σ 非负。连续带状解 d、v 满足 Band 的场方程与端点条件 v(0)=d(T)=v(T)=0，内部 d′=v，且在 [0,T) 上 0<d<1。取恒载下的扰动 (d+r cos t, v−r sin t)。"
+conclusion = "在 0 ≤ r < 1−d(0) 的参数范围内，未扰动点 r=0 不是该路径上恒载势能的单侧局部极小点。"
+gap = "结论限于指定容许路径及上游 Band 假设；不排除其他方向的局部极小，也不推出一般相场断裂收敛或 Griffith 极限。"
+role = "result"
+title = "accurate"

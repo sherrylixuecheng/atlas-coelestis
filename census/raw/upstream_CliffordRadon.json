@@ -1,0 +1,33 @@
+{
+  "area": "CliffordRadon",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "Clifford Radon Stabilizers",
+      "url": "https://github.com/0thernes/clifford-radon-stabilizers",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected closure",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Same-level single-qudit decomposition of finite-field diagonal Clifford phase functions"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/clifford-radon-stabilizers/blob/cbb2846917db0f586e6204b9fa2381eba870c7c9/lean/CliffordRadon/Basic.lean",
+        "https://github.com/0thernes/clifford-radon-stabilizers/blob/cbb2846917db0f586e6204b9fa2381eba870c7c9/lean/CliffordRadon/OrbitDrop.lean",
+        "https://github.com/0thernes/clifford-radon-stabilizers/blob/cbb2846917db0f586e6204b9fa2381eba870c7c9/lean/CliffordRadon/NewtonLift.lean",
+        "https://github.com/0thernes/clifford-radon-stabilizers/blob/cbb2846917db0f586e6204b9fa2381eba870c7c9/lean/CliffordRadon/RadonUniversality.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release zenodo-2026-11-28. The four modules build on Atlas Lean v4.37.0-rc2. The upstream third-party notices are retained for attribution, with their separate CC-BY-4.0 licence. No referenced third-party software is in the selected closure. Prime local dimension p, positive qudit count ℓ, natural level L, and a rational phase function on (ℤ/pℤ)^ℓ in the level-L recursive finite-difference class. Level zero means constant modulo one; at level L+1 every directional difference has level L. The phase is a sum modulo one of ℓ single-qudit functions of the coordinates and r = (p^ℓ − 1)/(p − 1) − ℓ single-qudit functions of linear forms with zero affine shift. Every summand remains in the level-L class. The selected declaration uses the defined finite-field phase-function model. The stabilization, normalized-state construction and uniqueness claims of the broader result are outside the selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

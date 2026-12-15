@@ -1,0 +1,30 @@
+{
+  "area": "ArrowEncodedRing",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "arrow-of-time-lean",
+      "url": "https://github.com/sajadcosmos/arrow-of-time-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.28.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Relative entropy and fluctuation identities for finite encoded driven-ring records"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/sajadcosmos/arrow-of-time-lean/blob/1196c29d8527caccb118095a081bda2109c1839f/ArrowOfTime.lean"
+      ],
+      "notes": "Selected declarations only. Selected from v1.0 with the original file prefix and a one-line Mathlib compatibility edit. The forward and reversed finite encoded records are built from the stipulated Bernoulli direction law, with a finite nonempty label space, a label permutation, and a Boolean label function. The selected results give a relative-entropy rate, a total-variation and Bayes-error relation, and likelihood-ratio fluctuation identities. Their scope is the finite record laws. The identification with a physical dynamical entropy production requires the specified external model. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

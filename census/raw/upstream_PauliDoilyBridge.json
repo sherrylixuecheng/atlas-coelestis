@@ -1,0 +1,32 @@
+{
+  "area": "PauliDoilyBridge",
+  "searched": "Pinned release and selected Lean modules",
+  "entries": [
+    {
+      "name": "pauli-doily-bridge",
+      "url": "https://github.com/0thernes/pauli-doily-bridge",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "2026-12-15",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Exact one-context miss in the canonical Peres–Mermin square",
+            "At least three context misses in the canonical two-qubit Pauli doily"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/0thernes/pauli-doily-bridge/releases/tag/v2.3.0",
+        "https://github.com/0thernes/pauli-doily-bridge/blob/47bd84811a8a3a1e840b512aad6d0f34090c1928/LICENSE",
+        "https://github.com/0thernes/pauli-doily-bridge/blob/47bd84811a8a3a1e840b512aad6d0f34090c1928/lean/PauliDoilyBridge/DoilyContextuality.lean"
+      ],
+      "notes": "A fixed Boolean sign assignment to the nine symbolic two-qubit Pauli observables, shared across the six signed square contexts. Every assignment misses at least one context. The all-plus assignment misses exactly one. A fixed Boolean sign assignment to the 15 nonidentity symbolic two-qubit Paulis and the 15 canonical signed commuting triples. Every assignment misses at least three lines. The ten embedded squares cover each line four times. This is the canonical signed symbolic Pauli model with one fixed value per observable. Hilbert-space realization, general contextuality tests, and hardware performance are outside the selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

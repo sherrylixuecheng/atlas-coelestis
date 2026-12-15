@@ -1,0 +1,30 @@
+{
+  "area": "SpinWignerPurityBounds",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "spin-wigner-purity-bounds",
+      "url": "https://github.com/vexpaer/spin-wigner-purity-bounds",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Sharp spin-1 purity bound for a nonnegative spherical Wigner function"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/vexpaer/spin-wigner-purity-bounds/blob/c10cb1e1bc72655b78462f358c652e657afd9f21/lean/SpinWignerPurityBounds/SpinOnePurity.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v2.0.0. The explicit spin-1 kernel gives purity ≤3/4 for any trace-one Hermitian matrix with everywhere nonnegative Wigner values. The critical depolarized coherent operator attains the bound and falls within the separately proved positivity window. Scope is spin 1 with this fixed kernel. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,30 @@
+{
+  "area": "HodgeVol3",
+  "searched": "Pinned GitHub release and exact Lean declaration inspection",
+  "entries": [
+    {
+      "name": "HODGE-SPECIAL-VOL-III-YANG-MILLS-HODGE-STAR-DIVFREE-Lean_Formalization",
+      "url": "https://github.com/Aghora-Abraham-Global-LLC/HODGE-SPECIAL-VOL-III-YANG-MILLS-HODGE-STAR-DIVFREE-Lean_Formalization",
+      "kind": "library",
+      "license": "CC-BY-4.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "paper": null,
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Eighteen integer numerator identities for regular-gauge BPST curvature"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/Aghora-Abraham-Global-LLC/HODGE-SPECIAL-VOL-III-YANG-MILLS-HODGE-STAR-DIVFREE-Lean_Formalization/blob/0d7d60d2215c9d5e7f5666cf41c9c2d4a685fbf32e1d20e7998034519f0afcdf/HodgeVol3/BpstInstanton.lean#L144"
+      ],
+      "notes": "Four arbitrary integer coordinates and an arbitrary integer parameter ρ. The definitions fix the integer ’t Hooft symbol and three-index antisymmetric sign tables. For the three gauge components and the six ordered index pairs μ < ν, each supplied polynomial curvature numerator equals −4 ηᵃ₍μν₎ρ². The statement covers integer polynomials, including inputs where a prospective rational denominator vanishes. Differentiation of a real gauge potential, Yang–Mills equations, finite action, topological charge and a quantum mass gap are outside its scope. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

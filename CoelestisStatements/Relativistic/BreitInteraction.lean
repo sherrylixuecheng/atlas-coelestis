@@ -1,4 +1,4 @@
-import Coelestis.Relativistic.DiracSpectrum
+import CoelestisStatements.Relativistic.DiracSpectrum
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!

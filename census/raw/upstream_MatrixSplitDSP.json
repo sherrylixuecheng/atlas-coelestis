@@ -1,0 +1,32 @@
+{
+  "area": "MatrixSplitDSP",
+  "searched": "Pinned release, manuscript and selected Lean modules",
+  "entries": [
+    {
+      "name": "matrix-split-dsp-canonical-heun",
+      "url": "https://github.com/syz51/matrix-split-dsp-canonical-heun",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "2026-12-07",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Amplitude bounds for multichannel Schrödinger Jost solutions on a half-line"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/syz51/matrix-split-dsp-canonical-heun/releases/tag/v1.0.0",
+        "https://github.com/syz51/matrix-split-dsp-canonical-heun/blob/deb0de881fda52356e964c90324b71c03f002a0c/LICENSE",
+        "https://github.com/syz51/matrix-split-dsp-canonical-heun/blob/deb0de881fda52356e964c90324b71c03f002a0c/lean/MatrixSplitDSP/Closure/MatrixSchrodingerClosure.lean"
+      ],
+      "paper": "https://github.com/syz51/matrix-split-dsp-canonical-heun/blob/deb0de881fda52356e964c90324b71c03f002a0c/paper/matrix-split-dsp-canonical-heun.pdf",
+      "notes": "Finitely many complex channels with a real wavenumber k>0 on [x₀,∞), and an evaluation point x≥x₀. The componentwise derivatives of the vector solution w and w′ satisfy −w″+(Vatt+Vrep)w=k²w. Both matrix potentials have componentwise derivatives and tend to zero. The Hermitian attractive potential satisfies Vatt≤0 and Vatt′≥0 in matrix order. The differences w(s)−exp(iks)v and w′(s)−ik exp(iks)v tend componentwise to zero for a fixed vector v. The repulsive part is Vrep=φB for a fixed Hermitian 0≤B≤I and a differentiable real φ with φ′≤0, φ<k² and φ→0. The envelope factor for the squared norm is 2/(1−φ(x)/k²). The matrix split satisfies −Vrep′≥0 and k²I−Vrep is positive definite, with no commutativity hypothesis. The determinant factor for the squared norm is 2k^(2N)/Re det(k²I−Vrep(x)), where N is the number of channels. The bounds apply to supplied solutions and asymptotics. Existence of Jost solutions, transmission probabilities and scattering matrix properties are outside the selected theorem. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

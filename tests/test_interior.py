@@ -47,6 +47,7 @@ class InteriorSnapshotTest(unittest.TestCase):
         nodes = self.snapshot["nodes"]
         expected = {}
         for pid, module, spelling in export.theory_entries():
+            self.assertTrue(pid in roots, f"site/interior.gz is stale: missing theory root {pid}")
             matches = [name for name in roots[pid] if nodes[name]["module"] == module
                        and (name == spelling or name.endswith("." + spelling))]
             self.assertEqual(len(matches), 1, (pid, module, spelling))

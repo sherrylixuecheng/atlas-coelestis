@@ -1,0 +1,30 @@
+{
+  "area": "DobrushinIsingState",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "dobrushin-ising-quasilocal-state-v2",
+      "url": "https://github.com/lluiseriksson/dobrushin-ising-quasilocal-state-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 41,
+          "items": [
+            "Finite spin Gibbs conditioning and a square Ising witness"
+          ]
+        }
+      ],
+      "paper": "https://airr.science/papers/ARR-2026-51CS1EZ4K28W7TB3/",
+      "evidence": [
+        "https://github.com/lluiseriksson/dobrushin-ising-quasilocal-state-v2/blob/a48b00e7ef8299d687ce68ea98040bc3ab513f58/lean/DobrushinIsingState.lean"
+      ],
+      "notes": "Strictly positive weights on finitely many binary spins give a finite conditional expectation by summing over the internal spins. The Gibbs tower identity holds for this kernel. A separate square Ising witness checks integer weights 3 per agreeing edge and 2 per disagreeing edge, partition sum 626, zero unnormalized magnetization and diagonal unnormalized correlation 50. Infinite-volume DLR uniqueness lies outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

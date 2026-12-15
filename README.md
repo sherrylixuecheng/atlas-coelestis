@@ -98,9 +98,9 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 <!-- database-summary -->
 
-**55 research directions · 662 entries · 689 catalogue links**<br>
-[**450 entries have Lean proofs for their stated scope**](#evidence). Of these, 168 are credited to upstream libraries and 282 to local declarations (1 wrapped from upstream).<br>
-[**2462 numbered propositions**](docs/proposition-candidates/) across **551 entries**. Independent human reviews recorded for 0.
+**55 research directions · 1226 entries · 967 catalogue links**<br>
+**395** local proofs (including 1 wrapped from upstream), **569** imported entries and **262** pending. With 391 fully covered imports, [**786 entries have Lean proofs for their stated scope**](#evidence).<br>
+[**3875 numbered propositions**](docs/proposition-candidates/) across **962 entries**. Independent human reviews recorded for 0.
 
 <!-- /database-summary -->
 
@@ -195,7 +195,7 @@ Open the crescent or choose **Observatory** on a folio. Your selected entry trav
 
 Selected manuscripts offer Read, Explore and Reconstruct, with room to write before opening hints and answers. The mathematical laboratory invites a conjecture before a change of assumptions is revealed. Uncharted stars distinguish missing formalizations in the catalogue from open questions in science.
 
-The research journal in the private study keeps conjectures, failed proofs and counterexamples in the current browser and supports backup export and import. Browser data can be cleared, so export important entries. The Almanac offers two historical learning paths, and selected folios include Lean exercises that can be exported for local checking. The website does not run Lean or an AI companion. See the [user manual](docs/guides/user-manual.md) and [discovery design](docs/design/discovery-experience.md) for details and future plans.
+The research journal in the private study keeps conjectures, failed proofs and counterexamples in the current browser and supports backup export and import. The [Scholar’s Satchel](docs/guides/personal-archive.md) exports selected notes and learning preferences as a portable archive. Browser data can be cleared, so export important entries. The Almanac offers two historical learning paths, and selected folios include Lean exercises that can be exported for local checking. The website does not run Lean or an AI companion. See the [user manual](docs/guides/user-manual.md) and [discovery design](docs/design/discovery-experience.md) for details and future plans.
 
 <a id="vr"></a>
 
@@ -205,7 +205,7 @@ The research journal in the private study keeps conjectures, failed proofs and c
 
 Imagine carrying that grain of salt into an observatory. Diffraction spots scatter across the dome like unfamiliar constellations; reach up to touch one, and the manuscript on the desk turns to Bragg’s law.
 
-The 2D chart already runs atop a [shared scene interface](docs/design/spatial-extension.md). In the isolated [WebXR preview](site/xr-preview.html), a controller ray has a visible endpoint; selecting a star adds a focus ring, updates the webpage's metadata panel, and opens a small card inside the headset in the page's language. Clicking the card body closes it. Clicking its “Read” area ends the XR session and opens that theory in the 2D atlas. These interactions are implemented, but have not yet been checked on a physical headset. Star marks remain provisional, and the preview is not linked from stable atlas navigation.
+The 2D chart links to a desktop 3D view, which also links to the [WebXR preview](site/xr-preview.html). Readers can explore stars, proposition orbits, proof references and the observatory rooms using the [shared spatial interface](docs/design/spatial-extension.md). In the headset preview, controller rays select stars and reading cards can lead back to the 2D atlas. These interactions remain experimental and have not yet been checked on a physical headset.
 
 The card shows catalogue metadata. It may show a short explanation only for an exact theory-ID match whose `explain.json` record has a non-empty `reviewed` field and both Chinese and English text. No current record meets that condition, so no scientific summary appears yet; the page does not generate summaries with a model.
 
@@ -292,29 +292,32 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 <!-- catalogue-counts -->
 
-![Catalogued 662, Reviews recorded 0, Local proofs 282, Upstream proofs 168](docs/assets/progress-en.svg)
+![Catalogue 1226, Local 395, Imported 569, Pending 262, Full coverage 391, Partial coverage 171, Statement only 7](docs/assets/progress-en.svg?v=1226-395-569-262-391-171-7)
+
+**Recorded human reviews** · 0 local statements · 0 numbered propositions.
 
 <details>
 <summary>Explore the database counts and how to read them</summary>
 
-| Catalogue entries | Local statement reviews | Local proofs¹ | Upstream proofs² |
+| Catalogue | Local | Imported | Pending |
 |:---:|:---:|:---:|:---:|
-| **662** | **0** | **282** | **168** |
+| **1226** | **395** | **569** | **262** |
 
-| Remaining entries | Count |
+| Imported entries | Count |
 |---|---:|
-| Partial upstream coverage | 97 |
-| Statements only, including upstream | 8 |
-| Awaiting formalization | 107 |
-| Disputed | 0 |
+| Full coverage | 391 |
+| Partial coverage | 171 |
+| Statement only | 7 |
 
-Each catalogue ID counts once. Local `proved` entries name **1624 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Pending entries include 262 awaiting formalization, 0 with local statements only and 0 disputed entries.
 
-The catalogue cites **779 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
+Each catalogue ID counts once. Local `proved` entries name **2106 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
-Numbered mappings include **2459 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+The catalogue cites **1201 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **2455 distinct numbered Lean declarations** and **1113 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
+Numbered mappings include **3872 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+
+The [proof snapshot](site/README.md#proof-snapshot) contains **3868 distinct numbered Lean declarations** and **1494 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
 
 </details>
 
@@ -325,68 +328,69 @@ Each star carries a permanent [catalogue ID](catalog/) for a theory or result in
 <details>
 <summary>How do I interpret the counts, proof statuses and edges?</summary>
 
-In the [solid-state catalogue](catalog/48_SolidState.toml#L10-L13), `SS-04` lists `SS-01` as a prerequisite but still has status `todo`. The edge suggests a reading order. Each entry records its own proof coverage.
+In the [solid-state catalogue](catalog/48_SolidState.toml#L10-L13), the edge from `SS-01` to `SS-04` suggests a reading order. The `imported` status of `SS-04` points to the proof of Bloch’s theorem for a finite periodic lattice in `lean_dft`.
 
 | `status` | What to inspect |
 |---|---|
 | `todo` · `stated` | Work is pending or a statement exists. A `sorry` in a statement file is a placeholder. |
 | `imported-statement` · `imported-partial` | Follow `from` to see whether the source states the claim or proves part of it. |
 | `imported` | Check the upstream theorem’s assumptions and scope against your application. |
-| `proved` | Read `contribution` and `by` to distinguish direct proofs, derivations, wrappers and earlier work. |
+| `proved` | `by` credits the local proof model. `contribution` distinguishes direct proofs, derivations, wrappers and earlier work. |
 | `disputed` | Read the concern recorded in `note` first. |
+
+Each imported source retains its library credit. Where a file needed a local fix, [the porting credits](catalog/ports/fixes.toml) identify the model when known. A compatibility edit can leave the mathematical result unchanged.
 
 Lean’s kernel guarantees that a proof establishes the formal statement as written. Whether that statement faithfully captures the physical theory is a scientific judgment—one that calls for the original literature and a recorded human review in `reviewed`.
 
-Each dial runs from zero to the catalogue total. Counts may overlap. Reviews count stated or proved entries with a `reviewed` record. ¹ Local `proved` entries include wrappers and earlier work. ² Upstream counts include only `imported`, excluding partial results and statements alone. Run `bash scripts/check.sh` to refresh both editions. See [provenance](docs/provenance.md), the [survey](docs/census.md) and the [library list](docs/libraries.md).
+The last three dials add up to the catalogue total. Local proofs include wrappers and earlier work. An entry credited to a local proof stays in that category even when it cites upstream work. The bar divides imported entries by coverage. Human review is recorded separately in `reviewed`. Run `bash scripts/check.sh` to refresh both editions. See [provenance](docs/provenance.md), the [survey](docs/census.md) and the [library list](docs/libraries.md).
 
 </details>
 
-### Lean libraries · The full shelf
+### Sources of formalized results
 
-**[Browse the complete table of surveyed Lean repositories](docs/libraries.md)**, including source links, licences, versions and coverage. The table below shows libraries already vendored or actively referenced.
+We start from a scientific proposition and select the Lean files that establish it, together with their required dependencies. We preserve attribution, licences, pinned revisions and porting notes.
+
+The [GitHub candidate screen](census/survey/screen-merged.csv) tracks import progress. Each repository counts once across disciplines. An indexed repository has at least one theory linked in the catalogue. Among unindexed repositories, we count those marked `review` in at least one discipline. Some others are on hold or excluded.
+
+The [complete list of Lean libraries used by Atlas](census/survey/used-libraries.csv) is exported from this screen with source links, recorded licences and exact commits. Supplemental rows cover libraries such as Mathlib that the search missed. Only search hits enter the survey counts.
+
+The [GitHub survey](scripts/survey/README-sweep.md) follows public Lean work in chemistry, physics (including quantum computing) and materials science. Before a result joins the atlas, we check the exact statement, its source and the licence.
+
+We propose weekly release checks and a monthly full search. Neither is scheduled yet. A [local refresh](scripts/survey/README-sweep.md#repeatable-runs) can show what has entered the catalogue since the last search, even offline.
 
 <details>
-<summary>Show the imported library chart and table</summary>
+<summary>Show the top 20 sources by scientific propositions</summary>
 
-The Lean libraries this atlas builds on. Each bar counts the catalogue entries a library supplies. The libraries below the line have been surveyed but not imported; the [import notes](docs/imports.md) record every change made while porting.
+Each active proposition ID counts once toward its recorded source. The table separates theorems and lemmas from statements without proofs. Sources are ranked by total propositions, then alphabetically. Retired IDs and unnumbered helpers are excluded. A source may contribute a single Lean file. The [library register](docs/libraries.md) preserves source links, licences and versions. See the [porting notes](docs/imports.md) and [licence records](docs/source-licenses.md).
 
 <!-- library-shelf -->
 
-![29 libraries imported or being ported; not yet imported: next 4, later 25, selective or reference 40, awaiting licence 26](docs/assets/libraries-en.svg)
+**[GitHub survey](census/survey/screen-merged.csv)** · found 1914, indexed 231, unindexed 1683, of those marked review 9
 
-| Library | How | proved upstream | partial | statement only | Fields |
+![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1914-231-1683-9-1296)
+
+| Source | How | Propositions | theorems / lemmas | statements only | Fields |
 |:--|:--|--:|--:|--:|--:|
-| [FormalChem](https://github.com/FormalChem/FormalChem) | vendored | 92 | 11 | 9 | 26 |
-| [lean_dft](https://github.com/hyllios/lean_dft) | vendored | 51 | 55 | 0 | 18 |
-| [physlib](https://github.com/leanprover-community/physlib) | vendored | 30 | 51 | 0 | 14 |
-| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | vendored | 6 | 14 | 0 | 18 |
-| [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | vendored | 17 | 0 | 0 | 1 |
-| [Lightlike](https://github.com/LightLikeProject/lightlike) | vendored | 15 | 1 | 0 | 2 |
-| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | vendored | 12 | 3 | 0 | 4 |
-| [fqchem](https://github.com/the-matter-lab/fqchem) | vendored | 2 | 11 | 0 | 11 |
-| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | vendored | 0 | 11 | 0 | 2 |
-| [hilbert6](https://github.com/hilbert6/hilbert6) | vendored | 1 | 7 | 0 | 2 |
-| [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | 4 | 4 | 0 | 8 |
-| [crnt-lean](https://github.com/marpaia/crnt-lean) | vendored | 7 | 0 | 0 | 1 |
-| [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | vendored | 6 | 0 | 0 | 1 |
-| [Lean-QECert](https://github.com/QudeLeap/Lean-QECert) | vendored | 6 | 0 | 0 | 1 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | vendored | 3 | 2 | 0 | 2 |
-| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | vendored | 2 | 3 | 0 | 4 |
-| [LiebThirring](https://github.com/scottnarmstrong/LiebThirring) | vendored | 4 | 0 | 0 | 1 |
-| [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | vendored | 0 | 4 | 0 | 1 |
-| [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | vendored | 0 | 3 | 0 | 2 |
-| [biocore-lean](https://github.com/BogdanDidenko/biocore-lean) | vendored | 0 | 3 | 0 | 1 |
-| [BosonicLean](https://github.com/etjoa002/BosonicLean) | vendored | 0 | 3 | 0 | 1 |
-| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | vendored | 0 | 3 | 0 | 5 |
-| [Englib](https://github.com/englib-community/Englib) | vendored | 0 | 2 | 0 | 3 |
-| [gleason-theorem](https://github.com/markkasaurus/gleason-theorem-lean) | vendored | 2 | 0 | 0 | 1 |
-| [GRLab](https://github.com/BrandonMYates/grlab) | vendored | 0 | 2 | 0 | 1 |
-| [Lean-QIT](https://github.com/QuAIR/Lean-QIT) | vendored | 0 | 1 | 0 | 1 |
-| [Ripple](https://github.com/zinan-huang/Ripple) | vendored | 1 | 0 | 0 | 1 |
-| [stereolib](https://github.com/graviterra/stereolib) | vendored | 0 | 1 | 0 | 1 |
-| [wallpaper-groups](https://github.com/txyyss/wallpaper-groups) | vendored | 1 | 0 | 0 | 1 |
-
-Not yet imported: next 4, later 25, selective or reference 40, awaiting licence 26
+| [FormalChem](https://github.com/FormalChem/FormalChem) | local files | **298** | 295 | 3 | 23 |
+| [physlib](https://github.com/leanprover-community/physlib) | local files | **270** | 270 | 0 | 17 |
+| [lean_dft](https://github.com/hyllios/lean_dft) | local files | **247** | 247 | 0 | 15 |
+| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | local files | **128** | 128 | 0 | 19 |
+| [fqchem](https://github.com/the-matter-lab/fqchem) | local files | **48** | 48 | 0 | 11 |
+| [Lightlike](https://github.com/LightLikeProject/lightlike) | local files | **44** | 44 | 0 | 3 |
+| [crnt-lean](https://github.com/marpaia/crnt-lean) | local files | **38** | 38 | 0 | 1 |
+| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | local files | **30** | 30 | 0 | 10 |
+| [CutCellSymmetry](https://github.com/Fastaxx/cutcell-symmetry-lean) | local files | **23** | 23 | 0 | 1 |
+| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | local files | **23** | 23 | 0 | 6 |
+| [Ripple](https://github.com/zinan-huang/Ripple) | local files | **23** | 23 | 0 | 1 |
+| [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | local files | **19** | 19 | 0 | 2 |
+| [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | local files | **17** | 17 | 0 | 1 |
+| [Englib](https://github.com/englib-community/Englib) | local files | **16** | 16 | 0 | 4 |
+| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | local files | **15** | 15 | 0 | 4 |
+| [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | **13** | 13 | 0 | 5 |
+| [hilbert6](https://github.com/hilbert6/hilbert6) | local files | **12** | 12 | 0 | 2 |
+| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | local files | **12** | 12 | 0 | 2 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | local files | **10** | 10 | 0 | 2 |
+| [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | local files | **10** | 10 | 0 | 3 |
 
 <!-- /library-shelf -->
 

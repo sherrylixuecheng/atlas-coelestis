@@ -1,0 +1,29 @@
+{
+  "area": "GaugeTwistedQMC",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "gauge-twisted-quantum-max-cut",
+      "url": "https://github.com/lluiseriksson/gauge-twisted-quantum-max-cut",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Encoded six-dimensional flux-block identities on C₄ and K₄"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/lluiseriksson/gauge-twisted-quantum-max-cut/blob/154f5f773ebb5ba0dd3dfdc2df39bfd9dce0ba21/lean/GaugeTwistedQMC.lean"
+      ],
+      "notes": "The selected declarations concern two explicitly given six-by-six matrices. The integer-scaled C₄ π-flux block has the displayed eigenvector and formal eigenvalue 4+2√2 in ℤ[√2]. The twice-scaled centered K₄ chiral block over Gaussian integers is Hermitian, changes sign under entrywise complex conjugation followed by conjugation by the antipodal matrix, has squared trace moment 24, and satisfies M³=12M with M nonzero. A derivation of these blocks from a full spin Hilbert space, variational comparisons and optimization over flux choices remain outside the selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

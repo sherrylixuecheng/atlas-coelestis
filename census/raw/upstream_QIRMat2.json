@@ -1,0 +1,30 @@
+{
+  "area": "QIRMat2",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "Qir-Reversing",
+      "url": "https://github.com/Iqumnov/Qir-Reversing",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.12.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Commuting-gate cancellation and exact rotation phases in a two-dimensional matrix model"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Iqumnov/Qir-Reversing/blob/46e4d164c2ec3f9e087de54c580bd7a069668849/proofs/UnitaryEquivalence.lean"
+      ],
+      "notes": "Selected declarations only. The selected Mat2 portion of the upstream file concerns exact 2×2 matrix word evaluation in the displayed cyclotomic representation. It gives cancellation under explicit commutation and inverse conditions and the strict or ±1 projective phases of the encoded z-rotation. The catalogue scope is the matrix model. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

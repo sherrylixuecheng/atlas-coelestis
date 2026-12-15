@@ -1,0 +1,33 @@
+{
+  "area": "StatisticalKineticResolution",
+  "searched": "Pinned upstream release inspection and local Lean compilation",
+  "entries": [
+    {
+      "name": "statistical-kinetic-resolution",
+      "url": "https://github.com/xarryzero/statistical-kinetic-resolution",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.19.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 16,
+          "items": [
+            "Observation distance under compactification of positive exponential mixtures",
+            "A quadratic certificate for hidden atom mass from two survival moments"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/xarryzero/statistical-kinetic-resolution/blob/e1d3a0b9eacc7b2ad7474e1935b9733f258e80a2/lean/RateCoordinates.lean",
+        "https://github.com/xarryzero/statistical-kinetic-resolution/blob/e1d3a0b9eacc7b2ad7474e1935b9733f258e80a2/lean/PhysicalMomentModel.lean",
+        "https://github.com/xarryzero/statistical-kinetic-resolution/blob/e1d3a0b9eacc7b2ad7474e1935b9733f258e80a2/lean/TwoReadings.lean"
+      ],
+      "notes": "Selected v1.1.0 source modules with an Atlas compatibility port. KN-19.1 concerns equality of infimal distances. KN-26.1 gives the two-moment quadratic certificate from the same release."
+    }
+  ],
+  "gaps": []
+}

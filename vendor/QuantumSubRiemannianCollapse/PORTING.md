@@ -1,0 +1,5 @@
+### QA-26 · QuantumSubRiemannianCollapse
+
+[lluiseriksson/quantum-subriemannian-ricci-collapse](https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse/tree/740198e4066e5d0c1a311bfb1c1610b9436ed197), release `v1.0.2`, MIT, upstream Lean `v4.36.0`. Vendored the upstream Lean module unchanged from [`lean/QuantumSubRiemannianCollapse.lean`](https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse/blob/740198e4066e5d0c1a311bfb1c1610b9436ed197/lean/QuantumSubRiemannianCollapse.lean#L465-L482). The Lake target enables autoImplicit to preserve upstream elaboration of its numeral instances.
+
+For two fixed symmetric integer 4×4 generators and X=A+tB built from fixed symmetric integer matrices A and B, the selected declarations give Γ₁(X,X)₀₀=2 and 2Γ₂(X)₀₀=22+2t for every integer t, and rule out any integer lower bound Γ₂(X)₀₀≥KΓ₁(X,X)₀₀ uniformly in t. QA-25 gives a distinct 2×2 single-generator trace identity. Scope is the pointwise integer matrix witness. Entropic Ricci curvature, minimal dimension and all-dimension claims are outside this selection. Human scientific review pending.

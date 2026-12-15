@@ -1,0 +1,33 @@
+{
+  "area": "EfronSteinPolymerB6",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "efron-stein-polymer-influence-b6-v2",
+      "url": "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Variance and single-link conditional variance on one Z₂ Wilson plaquette"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/OrderedFieldAndProb.lean",
+        "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/ProductEfronStein.lean",
+        "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/PolymerClusterInfluence.lean",
+        "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/ConditionalB6Closure.lean",
+        "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/SharpObstructionsAndGauge.lean"
+      ],
+      "notes": "The 16 configurations have four binary links, weight (1 + u·s₁s₂s₃s₄)/16, and coefficients in the upstream bundled ordered field. The selected results compute the variance and sum of averaged single-link conditional variances for one link, a coupled one-link and three-link observable, and the plaquette loop. The selection is confined to this plaquette and these observables. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

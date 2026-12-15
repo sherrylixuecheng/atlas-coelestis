@@ -1,0 +1,32 @@
+{
+  "area": "UndecidablePhaseDiagram",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "undecidable-phase-diagram",
+      "url": "https://github.com/Apsiape/undecidable-phase-diagram",
+      "kind": "library",
+      "license": "MIT OR Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 41,
+          "items": [
+            "Conditional undecidability of translation-invariant Gibbs uniqueness in a classical lattice model"
+          ]
+        }
+      ],
+      "paper": "https://doi.org/10.5281/zenodo.24144192",
+      "evidence": [
+        "https://github.com/Apsiape/undecidable-phase-diagram/blob/007fbc270ce5769847d70e25733f608e3a82822a/lean/UndecidablePhaseDiagram/Main.lean",
+        "https://github.com/Apsiape/undecidable-phase-diagram/blob/007fbc270ce5769847d70e25733f608e3a82822a/lean/UndecidablePhaseDiagram/Statements.lean",
+        "https://github.com/Apsiape/undecidable-phase-diagram/blob/007fbc270ce5769847d70e25733f608e3a82822a/lean/UndecidablePhaseDiagram/Hypotheses.lean"
+      ],
+      "notes": "H1 assumes the at-most-one conclusion of Dobrushin’s criterion for a quasilocal specification with Dobrushin constant below one. H2 assumes the ferromagnetic zero-field square-lattice Ising plus state with local convergence, translation invariance and the DLR identity. Under H1 and H2, the stated finite-alphabet interaction on ℤ² is translation invariant and nearest-neighbour and uses energies 0, 1 and +∞. For each machine and n ≥ 1, the disjoint positive rational-endpoint windows give exactly one translation-invariant Gibbs measure for nonhalting inputs and at least two for halting inputs. At every positive inverse temperature there are uncountably many non-translation-invariant Gibbs measures. For a fixed universal machine, membership of the uniqueness set is undecidable given a pair of natural numbers presenting a positive rational inverse temperature. The universal-machine existence theorem uses neither H1 nor H2. Scope is the hard-constraint model, the specified windows and the rational uniqueness problem. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

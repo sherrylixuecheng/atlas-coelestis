@@ -1,0 +1,30 @@
+{
+  "area": "WeylQutritStabilizer",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "weyl-magic-stabilizer-frontier",
+      "url": "https://github.com/0thernes/weyl-magic-stabilizer-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Exact qutrit Weyl equiangularity and stabilizer of a cyclotomic witness"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/weyl-magic-stabilizer-frontier/blob/0cc704bf8af7cbaa0d5005ba72d200dc58d90033/lean/WeylMagicFrontier/Pillar1_SICRefutation.lean"
+      ],
+      "notes": "For integers a²+b²=c², the encoded cyclotomic qutrit vector (0,c,−(a+bi)) has equal squared overlaps with its eight nonidentity Weyl–Heisenberg displacements. Physical normalization of such vectors requires c ≠ 0. The (3,4,5) vector has exactly three stabilizing elements within the finite projective Clifford enumeration, and two independent basis vectors share the indicated eigenvalue of each of these elements. The lattice-free result concerns the encoded stabilizer action. It supplies a candidate witness relevant to Erew and Goldstein’s Conjecture 1 (arXiv:2512.19657v2). The general identification of the encoding with the full complex Clifford group and the separate Singer-code claims remain outside these indexed statements. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

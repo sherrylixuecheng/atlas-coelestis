@@ -1,0 +1,32 @@
+{
+  "area": "GravBootstrap",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "grav-smatrix-bootstrap-lean",
+      "url": "https://github.com/tin0d0/grav-smatrix-bootstrap-lean",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Coefficient inequalities for a finite positive gravitational spectral sum"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/tin0d0/grav-smatrix-bootstrap-lean/blob/9eaedea0837ca15074ec2ba0986653f3a56f3671/lean/GravBootstrap/Gegenbauer.lean",
+        "https://github.com/tin0d0/grav-smatrix-bootstrap-lean/blob/9eaedea0837ca15074ec2ba0986653f3a56f3671/lean/GravBootstrap/SumRules.lean",
+        "https://github.com/tin0d0/grav-smatrix-bootstrap-lean/blob/9eaedea0837ca15074ec2ba0986653f3a56f3671/lean/GravBootstrap/Bounds.lean"
+      ],
+      "notes": "A finite list of states has real mass squared at least one, even natural-number spin and nonnegative spectral weight. The bounds concern g₀ and g₂ defined by the specified finite sums. A continuum dispersion representation and bounds on all gravitational ultraviolet completions lie outside the proven result. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

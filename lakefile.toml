@@ -31,6 +31,7 @@ name = "CoelestisTest"
 # `from` names, so `lake build` compiles it; scripts/check_catalog.py checks that none is missing.
 [[lean_lib]]
 name = "CoelestisImports"
+globs = ["CoelestisImports.*"]
 
 # Vendored FormalChem (vendor/FormalChem/PORTING.md). Library names are upstream's, so its
 # modules keep their import paths (`import ChemPaperLib.Kinetics.MassAction`).
@@ -67,67 +68,76 @@ globs = ["ComparatorChallenges.+"]
 # upstream commit and every change. Options match each library's own build (the package default
 # autoImplicit = false is for Coelestis; these libraries were written with Lean's default).
 
+# Selected source trees use a namespace glob over retained files instead of upstream umbrella files.
 # lean_dft (hyllios/lean_dft 407549a) and the Physlib it pins (7d983883), ported together; see
 # vendor/lean_dft/PORTING.md and vendor/physlib/PORTING.md. Physlib's libraries are not default targets:
 # `lake build` compiles only the modules lean_dft and Englib import.
 [[lean_lib]]
 name = "ForMathlib"
 srcDir = "vendor/lean_dft"
+globs = ["ForMathlib.+"]
 leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
 
 [[lean_lib]]
 name = "QM"
 srcDir = "vendor/lean_dft"
+globs = ["QM.+"]
 leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
 
 [[lean_lib]]
 name = "DFT"
 srcDir = "vendor/lean_dft"
+globs = ["DFT.+"]
 leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
 
 [[lean_lib]]
 name = "Physlib"
 srcDir = "vendor/physlib"
+globs = ["Physlib.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
 moreLeanArgs = ["-Dweak.says.verify=true"]
 
 [[lean_lib]]
 name = "PhyslibAlpha"
 srcDir = "vendor/physlib"
+globs = ["PhyslibAlpha.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
 moreLeanArgs = ["-Dweak.says.verify=true"]
 
 [[lean_lib]]
 name = "QuantumInfo"
 srcDir = "vendor/physlib"
+globs = ["QuantumInfo.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
 moreLeanArgs = ["-Dweak.says.verify=true"]
 
 [[lean_lib]]
 name = "Englib"
 srcDir = "vendor/Englib"
+globs = ["Englib.+"]
 
 [[lean_lib]]
 name = "Stoodfast"
 srcDir = "vendor/stoodfast-lean"
+globs = ["Stoodfast.+"]
 
 [[lean_lib]]
 name = "WallpaperGroups"
 srcDir = "vendor/wallpaper-groups"
+globs = ["WallpaperGroups.+"]
 leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
 
 # FQChem without its integrations/ folder (needs packages we do not import; see its PORTING.md).
 [[lean_lib]]
 name = "FQChem"
 srcDir = "vendor/fqchem"
-roots = []
-globs = ["FQChem", "FQChem.Complexity.*", "FQChem.StatePrep.*", "FQChem.Dynamics.*",
-  "FQChem.Properties.*", "FQChem.Multiscale.*", "FQChem.Unproven.*"]
+globs = ["FQChem.+"]
 leanOptions = { autoImplicit = true }
 
 [[lean_lib]]
 name = "LeanCondensedMatter"
 srcDir = "vendor/LeanCondensedMatter"
+globs = ["LeanCondensedMatter.+"]
 leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
 
 # Second import batch (2026-12-12), ported to v4.37.0-rc2 in a scratch workspace and copied here; each
@@ -154,7 +164,7 @@ leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 [[lean_lib]]
 name = "BosonicLean"
 srcDir = "vendor/BosonicLean"
-roots = ["BosonicLean.Fock.Formal", "BosonicLean.Fock.Ladder"]
+roots = ["BosonicLean.Fock.Formal", "BosonicLean.Fock.Ladder", "BosonicLean.CStar.Primitive"]
 leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
 
 # lean-mechanics: the modules supplying catalogue entries and their import closure.
@@ -316,3 +326,1403 @@ srcDir = "vendor/LiebThirring"
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 roots = ["LiebThirring.Theorems.KineticLiebThirring", "LiebThirring.Theorems.Baxter", "LiebThirring.Theorems.StabilityOfMatter", "LiebThirring.Theorems.StabilityOfMatterReal"]
 globs = ["LiebThirring.+"]
+
+[[lean_lib]]
+name = "IsingMatchingCoexistence"
+srcDir = "vendor/IsingMatchingCoexistence"
+
+[[lean_lib]]
+name = "EnglundPhysics"
+srcDir = "vendor/EnglundPhysics"
+roots = ["Arxiv2206_03670.ZalmDetectorMultiphoton"]
+
+[[lean_lib]]
+name = "BlasiusWeyl"
+srcDir = "vendor/BlasiusWeyl"
+roots = ["Blasius"]
+
+[[lean_lib]]
+name = "Chemlib"
+srcDir = "vendor/Chemlib"
+roots = ["Chemlib.Biochemistry.WymanLinkage"]
+
+[[lean_lib]]
+name = "LeanPF"
+srcDir = "vendor/LeanPF"
+roots = ["LeanPF.Foundations.Integrals", "LeanPF.Examples.PhaseField", "LeanPF.Wu2018.Model", "LeanPF.Wu2018.Profile", "LeanPF.Wu2018.Response", "LeanPF.Wu2018.Variation"]
+
+[[lean_lib]]
+name = "HubbardMoments"
+srcDir = "vendor/HubbardMoments"
+roots = ["HubbardMoments.Defs", "HubbardMoments.Torus", "HubbardMoments.FourthMoment.GraphCounts", "HubbardMoments.Combinatorics.Subsets", "HubbardMoments.SecondMoment", "HubbardMoments.FourthMoment.HardCoreBosons", "HubbardMoments.Fermions", "HubbardMoments.ProjectedHopping", "HubbardMoments.SchriefferWolff", "HubbardMoments.Hubbard", "HubbardMoments.FourthMoment.FermionSigns", "HubbardMoments.FourthMoment.FermionPaths", "HubbardMoments.FourthMoment.FermionValues", "HubbardMoments.FourthMoment.FermionDelta", "HubbardMoments.FourthMoment.SpinCounts", "HubbardMoments.FourthMoment.FermionMoment", "HubbardMoments.FourthMoment.TorusMoment"]
+
+[[lean_lib]]
+name = "ZeroOneCRNT"
+srcDir = "vendor/ZeroOneCRNT"
+roots = ["ZeroOneCRNT.Basic", "ZeroOneCRNT.Reduction", "ZeroOneCRNT.Cone42", "ZeroOneCRNT.WitnessM5", "ZeroOneCRNT.MinimalWitnesses", "ZeroOneCRNT.Cone42Witness"]
+
+[[lean_lib]]
+name = "LatticeFracture"
+srcDir = "vendor/LatticeFracture"
+roots = ["LatticeFracture.Prelude", "LatticeFracture.Continuum.Wave", "LatticeFracture.Fracture.Hellan", "LatticeFracture.Fracture.Harmonic"]
+
+[[lean_lib]]
+name = "FermionicLean"
+srcDir = "vendor/FermionicLean"
+roots = ["FermionicLean.Gaussian.Defs", "FermionicLean.Gaussian.Admissible", "FermionicLean.Gaussian.Congruence", "FermionicLean.Gaussian.Examples", "FermionicLean.Fock.Defs", "FermionicLean.Fock.Pauli", "FermionicLean.Fock.Majorana", "FermionicLean.Fock.Covariance", "FermionicLean.Fock.Occupation", "FermionicLean.Gaussian.BlockForm", "FermionicLean.Gaussian.NormalForm", "FermionicLean.Gaussian.Rotation", "FermionicLean.Fock.Gate", "FermionicLean.Fock.Spin", "FermionicLean.Fock.Hamiltonian", "FermionicLean.Fock.GroundState", "FermionicLean.Fock.Mixture", "FermionicLean.Fock.Realization", "FermionicLean.Fock.Thermal", "FermionicLean.Fock.Wick", "FermionicLean.Fock.Parity", "FermionicLean.Fock.PartialTrace", "FermionicLean.Gaussian.BlockRotation", "FermionicLean.Fock.Evolution", "FermionicLean.Fock.Monomial", "FermionicLean.Fock.Gaussian", "FermionicLean.Fock.Relation", "FermionicLean.Contraction.Admissible", "FermionicLean.Contraction.Defs", "FermionicLean.Contraction.RowSolve", "FermionicLean.Contraction.BlockDet", "FermionicLean.Fock.GaussianMap", "FermionicLean.Contraction.Basic", "FermionicLean.Contraction.Bond", "FermionicLean.Chain.Periodic", "FermionicLean.Chain.Fourier", "FermionicLean.Chain.Product", "FermionicLean.Chain.State", "FermionicLean.Fock.Pure", "FermionicLean.Fock.PureGround", "FermionicLean.Fock.Gap", "FermionicLean.Chain.Pure", "FermionicLean.Chain.Kitaev", "FermionicLean.Chain.KitaevState", "FermionicLean.Chain.KitaevGap"]
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3, maxHeartbeats = 800000 }
+
+[[lean_lib]]
+name = "LocalityLean"
+srcDir = "vendor/LocalityLean"
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+roots = ["LocalityLean.Core.Support", "LocalityLean.Qudit.Config", "LocalityLean.Core.Duhamel", "LocalityLean.Core.Generator", "LocalityLean.Core.Path", "LocalityLean.Core.Bound", "LocalityLean.Core.SiteMatrix", "LocalityLean.Core.Decay", "LocalityLean.Core.Reverse", "LocalityLean.Core.Derivation", "LocalityLean.Qudit.Bounds"]
+
+[[lean_lib]]
+name = "LocalAlgebrasLean"
+srcDir = "vendor/LocalAlgebrasLean"
+roots = ["LocalAlgebrasLean.Region.Basic", "LocalAlgebrasLean.Lattice.Basic", "LocalAlgebrasLean.Net.Basic", "LocalAlgebrasLean.Qudit.Config"]
+
+[[lean_lib]]
+name = "LinearAQFT"
+srcDir = "vendor/LinearAQFT"
+roots = ["LinearAQFT.Causal.Basic", "LinearAQFT.Net.Basic"]
+
+[[lean_lib]]
+name = "LeanSolid"
+srcDir = "vendor/LeanSolid"
+roots = ["LeanSolid.Math.Definitions", "LeanSolid.Math.Calculus.Definitions", "LeanSolid.Math.Calculus.Theorems", "LeanSolid.Math.GaussBoundary", "LeanSolid.Elastostatics.Korn.Definitions", "LeanSolid.ContinuumMechanics.Definitions", "LeanSolid.Math.Theorems", "LeanSolid.LinearElasticity.SmallStrain", "LeanSolid.ContinuumMechanics.SpatialStatics", "LeanSolid.Constitutive.LinearElasticity.Lame.Definitions", "LeanSolid.LinearElasticity.Plane.Definitions", "LeanSolid.LinearElasticity.Definitions", "LeanSolid.Constitutive.LinearElasticity.Lame", "LeanSolid.ContinuumMechanics.Theorems", "LeanSolid.LinearElasticity.Theorems", "LeanSolid.Plane.Airy.Definitions", "LeanSolid.LinearElasticity.Kinematics", "LeanSolid.Math.Calculus.Mollifier", "LeanSolid.Elastostatics.Korn.Theorems", "LeanSolid.Elastostatics.Sobolev.Variational", "LeanSolid.Elastostatics.Sobolev.H10", "LeanSolid.Elastostatics.Definitions", "LeanSolid.Elastostatics.Theorems", "LeanSolid.Elastostatics.BoundaryResponse", "LeanSolid.Elastostatics.Sobolev.DomainGraph", "LeanSolid.Math.VectorL2", "LeanSolid.Elastostatics.Sobolev.EuclideanCoordinates", "LeanSolid.Elastostatics.Sobolev.BoundaryCoordinates", "Adapters.PDEAtlas.Graph", "LeanSolid.Math.LipschitzGraph", "LeanSolid.Elastostatics.Corollaries", "LeanSolid.Elastostatics.ElasticForm.Definitions", "LeanSolid.Elastostatics.ElasticForm.Theorems", "LeanSolid.Elastostatics.Sobolev.Existence", "LeanSolid.Elastostatics.Sobolev.Mixed", "LeanSolid.Elastostatics.VirtualWork", "LeanSolid.Math.BoundedMultiplier", "LeanSolid.Elastostatics.Betti", "LeanSolid.Elastostatics.StrongEquilibrium", "Adapters.PDEAtlas.Geometry", "Adapters.PDEAtlas.Trace", "LeanSolid.Elastostatics.MixedEquilibrium", "LeanSolid.Elastostatics.SupportKernel", "Adapters.PDEAtlas.Betti"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "BettiPDE"
+srcDir = "vendor/BettiPDE"
+roots = ["PDE"]
+globs = ["PDE.+"]
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "BettiCAS"
+srcDir = "vendor/BettiCAS"
+roots = ["CAS"]
+globs = ["CAS.+"]
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "EnzymeOccupancy"
+srcDir = "vendor/EnzymeOccupancy"
+roots = ["CyclicDualPhos.CapsDecision", "CyclicDualPhos.CapsModal", "CyclicDualPhos.CapsFrequency", "CyclicDualPhos.CapsGain", "CyclicDualPhos.CapsTail", "CyclicDualPhos.CapsClosure", "CyclicDualPhos.CapsEnergy", "CyclicDualPhos.CapsNetwork", "CyclicDualPhos.CapsTheorem"]
+
+[[lean_lib]]
+name = "BranchingConvergence"
+srcDir = "vendor/BranchingConvergence"
+roots = ["CyclicDualPhos.Q5Model", "CyclicDualPhos.Q5FractionModel", "CyclicDualPhos.Q5PhysicalModel", "CyclicDualPhos.Q5Storage", "CyclicDualPhos.Q5Free", "CyclicDualPhos.Q5Global", "CyclicDualPhos.Q5Limit", "CyclicDualPhos.Q5Fraction", "CyclicDualPhos.Q5Load", "CyclicDualPhos.Q5Dynamics", "CyclicDualPhos.Q5Physical"]
+
+[[lean_lib]]
+name = "FormalChemLab"
+srcDir = "vendor/FormalChemLab"
+roots = ["FormalChemLab.Uncertainty.RatInterval", "FormalChemLab.Uncertainty.CertFoundations"]
+
+[[lean_lib]]
+name = "FilamentFracture"
+srcDir = "vendor/FilamentFracture"
+roots = ["FilamentFracture.Basic"]
+
+[[lean_lib]]
+name = "FormalChemPDE"
+srcDir = "vendor/FormalChemPDE"
+roots = ["FormalChemPDE.DFT.AbstractTwoStateHK", "FormalChemPDE.ManyBody.Config", "FormalChemPDE.ManyBody.SobolevH1", "FormalChemPDE.ManyBody.Antisymmetric", "FormalChemPDE.ManyBody.SobolevL6", "FormalChemPDE.Coulomb.Hardy3D", "FormalChemPDE.Coulomb.ClosedFormSelfAdjoint", "FormalChemPDE.Coulomb.ManyBodyHamiltonian", "FormalChemPDE.DFT.Theorem4E1"]
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "NonlocalMagic"
+srcDir = "vendor/NonlocalMagic"
+roots = ["NonlocalMagic.Basic", "NonlocalMagic.Pillar4_QuditCubicMUB"]
+
+[[lean_lib]]
+name = "QPRigidity"
+srcDir = "vendor/QPRigidity"
+roots = ["QPRigidity.AMEGraph"]
+
+[[lean_lib]]
+name = "QuantumCircuits"
+srcDir = "vendor/QuantumCircuits"
+roots = ["QuantumCircuits.LCNetwork"]
+
+[[lean_lib]]
+name = "PhysicsOpen"
+srcDir = "vendor/PhysicsOpen"
+roots = ["PhysicsOpen.LennardJones", "PhysicsOpen.LennardJonesSanity", "PhysicsOpen.LennardJonesLimit"]
+
+[[lean_lib]]
+name = "FrameBus"
+srcDir = "vendor/FrameBus"
+roots = ["FrameBus.Cores"]
+
+[[lean_lib]]
+name = "AtomsLean"
+srcDir = "vendor/AtomsLean"
+roots = ["AtomsLean.Vec3", "AtomsLean.PBC", "AtomsLean.LennardJones"]
+
+[[lean_lib]]
+name = "StatisticalKineticResolution"
+srcDir = "vendor/StatisticalKineticResolution"
+roots = ["StatisticalKineticResolution.RateCoordinates", "StatisticalKineticResolution.PhysicalMomentModel", "StatisticalKineticResolution.TwoReadings"]
+
+[[lean_lib]]
+name = "quantum-scattering"
+srcDir = "vendor/quantum-scattering"
+roots = ["QuantumScattering.State", "QuantumScattering.RealTransfer", "QuantumScattering.LocalFlow", "QuantumScattering.Layers", "QuantumScattering.Channels", "QuantumScattering.Scattering"]
+
+[[lean_lib]]
+name = "LongRange1D"
+srcDir = "vendor/LongRange1D"
+roots = ["Paper.Proofs.Theorem3"]
+globs = ["Paper.Proofs.Theorem3", "Paper.Statements.Theorem3", "Thm1.Comb", "Thm1.Dominate", "Thm1.Egf", "Thm1.Entire", "Thm1.LongRange", "Thm1.Main", "Thm1.Operator", "Thm2.Lower", "Thm2.QuasiExp", "Thm2.Upper", "Thm3.Main"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "SpinWigner"
+srcDir = "vendor/SpinWigner"
+roots = ["SU2WignerNegativity.WignerNegativity"]
+globs = ["SU2WignerNegativity.EquatorialIntegral", "SU2WignerNegativity.SphericalHarmonicZero", "SU2WignerNegativity.SpinRep", "SU2WignerNegativity.WignerNegativity"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "PlasmaLean"
+srcDir = "vendor/PlasmaLean"
+roots = ["PlasmaLean.Sanity.Fusion"]
+globs = ["PlasmaLean.Kernel.Fusion", "PlasmaLean.Sanity.Fusion"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "QuantumStorage"
+srcDir = "vendor/QuantumStorage"
+roots = ["QuantumStorage.Definitions", "QuantumStorage.BellFoundation", "QuantumStorage.BellMarginal", "QuantumStorage.BellTensor", "QuantumStorage.BellDecoder", "QuantumStorage.BellOperator", "QuantumStorage.BellInsertion", "QuantumStorage.BellExpectation", "QuantumStorage.BellSharing"]
+
+[[lean_lib]]
+name = "DoubleSlitPhase"
+srcDir = "vendor/DoubleSlitPhase"
+roots = ["DoubleSlitPhase.WaveParticleComplementarityEnglert", "DoubleSlitPhase.PhasorSuperpositionAndBornRule", "DoubleSlitPhase.DecoherenceAndClassicalLimit"]
+
+[[lean_lib]]
+name = "MaleyOpticalPreparation"
+srcDir = "vendor/MaleyOpticalPreparation"
+roots = ["MaleyLean.Papers.QuantumEntanglementBoundaryCompatibility.Preparation"]
+
+[[lean_lib]]
+name = "HosomuraFluxTags"
+srcDir = "vendor/HosomuraFluxTags"
+roots = ["FluxNetwork.CoarseFaceFourTorusTags"]
+
+[[lean_lib]]
+name = "DUnstableCores"
+srcDir = "vendor/DUnstableCores"
+roots = ["proofs.AutocatalyticCS.AnchorExchangeDAG", "proofs.AutocatalyticCS.DirectPathPack", "proofs.AutocatalyticCS.Basic", "proofs.AutocatalyticCS.SourceSemantics", "proofs.AutocatalyticCS.MatchingIndex", "proofs.DUnstableCores.Source", "proofs.DUnstableCores.DScaling", "proofs.DUnstableCores.Minimality", "proofs.DUnstableCores.Certificates", "proofs.DUnstableCores.CharPoly", "proofs.DUnstableCores.EigenpairFromRoot", "proofs.DUnstableCores.CauchyBinet", "proofs.DUnstableCores.CharacteristicLocalization", "proofs.DUnstableCores.PositiveRealLocalization", "proofs.DUnstableCores.SupportedWeightNormalization", "proofs.DUnstableCores.PositiveRealChild", "proofs.DUnstableCores.ComplexReduction", "proofs.DUnstableCores.RouthHurwitzDim3", "proofs.DUnstableCores.ColumnConeDim3", "proofs.DUnstableCores.CubicCoefficientsDim3", "proofs.DUnstableCores.DiagonalDissipative", "proofs.DUnstableCores.ReindexDNon", "proofs.DUnstableCores.ParameterRichCounterexample"]
+
+[[lean_lib]]
+name = "A4BFB"
+srcDir = "vendor/A4BFB"
+roots = ["A4Proof.Core", "A4Proof.MainGoal", "A4Proof.Proof01_Foundation", "A4Proof.Proof02_NonPositiveL0", "A4Proof.Proof03_TraceBound", "A4Proof.Proof04_ConcaveReduction", "A4Proof.Proof07_NeutralSufficiency", "A4Proof.Proof05_PositiveBlock", "A4Proof.Proof06a_UReduction", "A4Proof.Proof06b_S4Base", "A4Proof.Proof06c_SphericalCotangent", "A4Proof.Proof06d_IndefiniteSector", "A4Proof.MainAssembly", "SpecBridge", "ManuscriptSpec"]
+
+[[lean_lib]]
+name = "MVCQuantumCircuits"
+srcDir = "vendor/MVCQuantumCircuits"
+roots = ["MVCClassification"]
+
+[[lean_lib]]
+name = "FieldEquations"
+srcDir = "vendor/FieldEquations"
+roots = ["FieldEquations.Gravity.Geodesic"]
+
+[[lean_lib]]
+name = "QECLean"
+srcDir = "vendor/QECLean"
+roots = ["QEC.Stabilizer.Framework.Homological.Code", "QEC.Stabilizer.Foundations.PauliGroupSingle.Core", "QEC.Foundations.Basic", "QEC.Foundations.KetNotation", "QEC.Foundations.Gates", "QEC.Foundations.Tensor", "QEC.Foundations.GateConjugation", "QEC.Foundations.Foundations", "QEC.Stabilizer.Foundations.PauliGroupSingle.Operator", "QEC.Stabilizer.Foundations.PauliGroupSingle.Phase", "QEC.Stabilizer.Foundations.PauliGroupSingle.Element", "QEC.Stabilizer.Foundations.PauliGroupSingle.Representation", "QEC.Stabilizer.Foundations.PauliGroupSingle.Commutation", "QEC.Stabilizer.Foundations.PauliGroupSingle", "QEC.Stabilizer.Foundations.PauliGroup.NQubitOperator", "QEC.Stabilizer.Foundations.PauliGroup.NQubitElement", "QEC.Stabilizer.Foundations.PauliGroup.Notation", "QEC.Stabilizer.Foundations.PauliGroup.TransversalConjugation", "QEC.Stabilizer.Foundations.PauliGroup.Representation", "QEC.Stabilizer.Foundations.PauliGroup.Commutation", "QEC.Stabilizer.Foundations.PauliGroup.CommutationTactics", "QEC.Stabilizer.Foundations.PauliGroup", "QEC.Stabilizer.Framework.Core.Stabilizer.StabilizerGroup", "QEC.Stabilizer.Framework.Core.Stabilizer.Codespace", "QEC.Stabilizer.Framework.Core.Stabilizer.SubgroupLemmas", "QEC.Stabilizer.Framework.Core.Stabilizer.Centralizer", "QEC.Stabilizer.Foundations.BinarySymplectic.Core", "QEC.Stabilizer.Foundations.BinarySymplectic.SymplecticInner", "QEC.Stabilizer.Foundations.BinarySymplectic.CheckMatrix", "QEC.Stabilizer.Framework.Symplectic.IndependentEquiv", "QEC.Stabilizer.Framework.Core.Stabilizer.GeneratorListLemmas", "QEC.Stabilizer.Framework.Core.Logical.LogicalOperatorCoset", "QEC.Stabilizer.Framework.Core.Logical.LogicalGateGroup", "QEC.Stabilizer.Framework.Core.Logical.LogicalGates", "QEC.Stabilizer.Framework.Core.Logical.LogicalOperators", "QEC.Stabilizer.Framework.Core.Stabilizer.StabilizerCode", "QEC.Stabilizer.Framework.Core.Stabilizer.CodespaceDimension", "QEC.Stabilizer.Framework.Core.Stabilizer", "QEC.Stabilizer.Framework.Core.Logical.LogicalCliffordAction", "QEC.Stabilizer.Framework.Core.Logical.CodeDistance", "QEC.Stabilizer.Framework.Core.Logical", "QEC.Stabilizer.Framework.Core.CSS.CSSPredicates", "QEC.Stabilizer.Framework.Core.CSS.CSSNoNegI", "QEC.Stabilizer.Framework.Core.CSS.CSSCommutationLemmas", "QEC.Stabilizer.Framework.Core.CSS.CSSDistance", "QEC.Stabilizer.Framework.Core.CSS", "QEC.Stabilizer.Framework.Core.CodeNotation", "QEC.Stabilizer.Framework.Core", "QEC.Stabilizer.Framework.Homological.CSS", "QEC.Stabilizer.Framework.Symplectic.SupportLemmas", "QEC.Stabilizer.Framework.Homological.Generators", "QEC.Stabilizer.Framework.Homological.StabGroup", "QEC.Stabilizer.Framework.Homological.LogicalCorrespondence", "QEC.Stabilizer.Framework.Homological.Distance", "QEC.Stabilizer.Geometry.FinPeriodic", "QEC.Stabilizer.Geometry.CellComplexTypes", "QEC.Stabilizer.Codes.Toric.Chains", "QEC.Stabilizer.Codes.Toric.BoundaryMaps", "QEC.Stabilizer.Codes.Toric.Homology", "QEC.Stabilizer.Geometry.GridIndexing", "QEC.Stabilizer.Codes.Toric.OperatorChains", "QEC.Stabilizer.Codes.Toric.ChainComplex", "QEC.Stabilizer.Codes.Toric.ChainOps", "QEC.Stabilizer.Codes.Toric.CodeN", "QEC.Stabilizer.Codes.Toric.LogicalCorrespondenceX", "QEC.Stabilizer.Framework.Symplectic.SymplecticSpan", "QEC.Stabilizer.Framework.Symplectic.SymplecticImage", "QEC.Stabilizer.Framework.Symplectic.Presentation", "QEC.Stabilizer.Framework.Homological.Presentation", "QEC.Stabilizer.Framework.Homological.ToCode", "QEC.Stabilizer.Codes.Toric.H1Dimension", "QEC.Stabilizer.Codes.Toric.WrappingInvariants", "QEC.Stabilizer.Codes.Toric.DistanceX", "QEC.Stabilizer.Codes.Toric.DualWrappingInvariants", "QEC.Stabilizer.Codes.Toric.LogicalCorrespondenceZ", "QEC.Stabilizer.Codes.Toric.DistanceZ", "QEC.Stabilizer.Codes.Toric.StabilizerCode", "QEC.Stabilizer.Codes.Toric.Distance"]
+
+[[lean_lib]]
+name = "ThermalizingUnitaries"
+srcDir = "vendor/ThermalizingUnitaries"
+roots = ["STUProof.SchurHorn", "STUProof.Construction"]
+
+[[lean_lib]]
+name = "SpinWignerPurityBounds"
+srcDir = "vendor/SpinWignerPurityBounds"
+roots = ["SpinWignerPurityBounds.SpinOnePurity"]
+
+[[lean_lib]]
+name = "QuantumTannerCSS"
+srcDir = "vendor/QuantumTannerCSS"
+roots = ["QuantumTanner.CSS"]
+
+[[lean_lib]]
+name = "BoltzmannGaussian"
+srcDir = "vendor/BoltzmannGaussian"
+roots = ["BoltzmannGaussian.MaxwellianPower", "BoltzmannGaussian.CriticalScaling", "BoltzmannGaussian.CriticalRadius", "BoltzmannGaussian.DirectionalLattice", "BoltzmannGaussian.Subquadratic", "BoltzmannGaussian.Vandermonde", "BoltzmannGaussian.TorusTransport", "BoltzmannGaussian.Winding", "BoltzmannGaussian.MeasureLower", "BoltzmannGaussian.HardSphereMatching", "BoltzmannGaussian.WindingCorrection", "BoltzmannGaussian.GaussianEnvelope", "BoltzmannGaussian.CriticalLinear", "BoltzmannGaussian.JapaneseBracket", "BoltzmannGaussian.PaperAAbstract", "BoltzmannGaussian.QuantifierClosure", "BoltzmannGaussian.Preparation", "BoltzmannGaussian.IntegralGronwall", "BoltzmannGaussian.HighOutput", "BoltzmannGaussian.TailVanishing", "BoltzmannGaussian.TrackXAbstract", "BoltzmannGaussian.FirstLayer", "BoltzmannGaussian.PaperARealModel", "BoltzmannGaussian.HilbertPreparation", "BoltzmannGaussian.PaperAPreparationModel", "BoltzmannGaussian.PaperAIntendedPreparedDatum", "BoltzmannGaussian.RawCollisionGeometry", "BoltzmannGaussian.RawCollisionOperator", "BoltzmannGaussian.RawNonlinearSplit", "BoltzmannGaussian.CharacteristicMild", "BoltzmannGaussian.BoltzmannCharacteristicMild", "BoltzmannGaussian.PaperAFinalApplication", "BoltzmannGaussian.PositiveMeasureNeighborhood", "BoltzmannGaussian.PaperAPublicEndpoint"]
+
+[[lean_lib]]
+name = "CSDDamping"
+srcDir = "vendor/CSDDamping"
+roots = ["CsdLean4.LF6.AmplitudeDamping"]
+
+[[lean_lib]]
+name = "KleinGordonC19Spectral"
+srcDir = "vendor/KleinGordonC19Spectral"
+leanOptions = { autoImplicit = true }
+roots = ["KleinGordonFormal.Core.KleinGordonDefinitions", "KleinGordonFormal.Core.KleinGordon001RootAction", "KleinGordonFormal.Core.KleinGordon002ScalarTangent", "KleinGordonFormal.Core.KleinGordon003LatticeDispersion", "KleinGordonFormal.Core.KleinGordon004Continuum"]
+
+[[lean_lib]]
+name = "QICLean"
+srcDir = "vendor/QICLean"
+roots = [
+  "QICLean.Analysis.Real.ComplexSqrt",
+  "QICLean.Channel.Twirl.WeylTwirl",
+  "QICLean.Algebra.Matrix.MatrixKernelRigidity",
+  "QICLean.Kraus.Word",
+  "QICLean.Kraus.WordSpan",
+  "QICLean.Algebra.Matrix.MatrixAux",
+  "QICLean.Channel.KrausMap.KrausAction",
+  "QICLean.Channel.Schwarz.Basic",
+  "QICLean.Kraus.Injectivity",
+  "QICLean.Algebra.Combinatorics.FinSum",
+  "QICLean.ManyBody.Sites.Config",
+  "QICLean.Analysis.Projection.DetectabilityLemma",
+  "QICLean.ManyBody.Sites.Support",
+  "QICLean.Analysis.Subspace.ViableSubspace",
+  "QICLean.Algebra.Matrix.KroneckerEmbed",
+  "QICLean.Analysis.Order.LowEnergyPerturbation",
+  "QICLean.Spectral.Eigenvalue.HermitianExtremalEigenvalues",
+  "QICLean.Algebra.Unitary.MatrixUnitaryBetween",
+  "QICLean.Algebra.Kronecker.PiKronecker",
+  "QICLean.Analysis.Exponential.HermitianUnitaryPath",
+  "QICLean.ManyBody.Sites.Placement.Basic",
+  "QICLean.ManyBody.Sites.Product.ProductVector",
+]
+
+[[lean_lib]]
+name = "TNLean"
+srcDir = "vendor/TNLean"
+roots = [
+  "TNLean.MPS.Tensor",
+  "TNLean.MPS.Tensor.Defs",
+  "TNLean.MPS.Tensor.Words.CyclicTrace",
+  "TNLean.MPS.Tensor.Overlap",
+  "TNLean.MPS.Tensor.OpenBoundary",
+  "TNLean.MPS.Examples.ProductState",
+]
+
+[[lean_lib]]
+name = "RBMMeanField"
+srcDir = "vendor/RBMMeanField"
+roots = ["RBMProof.Radial", "RBMProof.System", "RBMProof.NoisePaths", "RBMProof.AdditiveFlow", "RBMProof.GreenForces", "RBMProof.HeatResolvent", "RBMProof.Statement", "RBMProof.NearForceMass", "RBMProof.Drift", "RBMProof.MollifiedForce", "RBMProof.Localization", "RBMProof.SplitForce", "RBMProof.KernelMoments", "RBMProof.ReferenceMap", "RBMProof.DriverLaw", "RBMProof.BatchMap", "RBMProof.RestartPaths", "RBMProof.RestartLaw", "RBMProof.FreeTransition", "RBMProof.TransitionIdentity", "RBMProof.TransitionLaw", "RBMProof.WeakTransition", "RBMProof.HeatConvolution", "RBMProof.HeatTranslation", "RBMProof.DensityRegularity", "RBMProof.DriftSlope", "RBMProof.TransitionSmoothing", "RBMProof.TransitionUpper", "RBMProof.TransitionDensity", "RBMProof.HeatTestLimit", "RBMProof.HeatHessian", "RBMProof.RestartFlow", "RBMProof.ReferenceStability", "RBMProof.TransitionFlux", "RBMProof.PhysicalRestart", "RBMProof.Bernstein", "RBMProof.PairTime", "RBMProof.PartnerSampling", "RBMProof.EndpointSampling", "RBMProof.ReferenceSampling", "RBMProof.RestartSampling", "RBMProof.TransitionInterval", "RBMProof.ComparisonScales", "RBMProof.TransitionComparison", "RBMProof.RestartMoments", "RBMProof.RestartConditionalMean", "RBMProof.RestartObservable", "RBMProof.ReferenceObservable", "RBMProof.TimeGrid", "RBMProof.BatchIntegral", "RBMProof.ReferenceBlock", "RBMProof.RestartBlock", "RBMProof.RestartMeanBlock", "RBMProof.DriftDecomposition", "RBMProof.BatchSlope", "RBMProof.DriftRows", "RBMProof.FiveDrifts", "RBMProof.BlockIteration", "RBMProof.ShortGrid", "RBMProof.LocalError", "RBMProof.RestartDisplacements", "RBMProof.SpatialRows", "RBMProof.StoppedStep", "RBMProof.OccupationScale", "RBMProof.BernsteinScale", "RBMProof.BlockEvents", "RBMProof.CriticalThresholds", "RBMProof.AccuracyEvent", "RBMProof.RestartMean", "RBMProof.AccuracyProbability", "RBMProof.BlockWindows", "RBMProof.StoppedIteration", "RBMProof.ClosingScales", "RBMProof.ContinuousBarrier", "RBMProof.CriticalTheorem"]
+
+[[lean_lib]]
+name = "MK1"
+srcDir = "vendor/MK1"
+roots = ["MK1.FidelityKernel"]
+
+[[lean_lib]]
+name = "ContactLensOptics"
+srcDir = "vendor/ContactLensOptics"
+roots = ["OptoFormalCore.PowerVector", "OptoFormalCore.TearLens"]
+
+[[lean_lib]]
+name = "SSHFiniteWitness"
+srcDir = "vendor/SSHFiniteWitness"
+roots = ["SshVerification"]
+
+[[lean_lib]]
+name = "TearFilmOptics"
+srcDir = "vendor/TearFilmOptics"
+roots = ["OptoFormalWave3.TearFilmWavefront"]
+
+[[lean_lib]]
+name = "NewtonianLipschitzOptimality"
+srcDir = "vendor/NewtonianLipschitzOptimality"
+roots = ["NewtonianLipschitz.Basic", "NewtonianLipschitz.Field", "NewtonianLipschitz.Smoothness", "NewtonianLipschitz.Norms", "NewtonianLipschitz.Derivative", "NewtonianLipschitz.JacobianRows", "NewtonianLipschitz.JacobianMatrix", "NewtonianLipschitz.CubicCandidate", "NewtonianLipschitz.ScalarMaximum", "NewtonianLipschitz.NormalizedSharpBound", "NewtonianLipschitz.JacobianSymmetries", "NewtonianLipschitz.JacobianPermutations", "NewtonianLipschitz.JacobianNormalization", "NewtonianLipschitz.JacobianAxisBounds", "NewtonianLipschitz.JacobianSignedBounds", "NewtonianLipschitz.JacobianCartesianBound", "NewtonianLipschitz.JacobianOperatorAction", "NewtonianLipschitz.JacobianOperatorNorm", "NewtonianLipschitz.JacobianSharpWitness", "NewtonianLipschitz.JacobianOperatorWitness", "NewtonianLipschitz.BaselineBounds", "NewtonianLipschitz.Clearance", "NewtonianLipschitz.ConvexBaseline", "NewtonianLipschitz.ConvexSharp", "NewtonianLipschitz.CartesianBoxSharp", "NewtonianLipschitz.DerivativeCoefficientMinimality", "NewtonianLipschitz.DerivativeAttainingDirection", "NewtonianLipschitz.AdmissibleCriticalDirection", "NewtonianLipschitz.AdmissibleSecantPairs", "NewtonianLipschitz.LongSeparation", "NewtonianLipschitz.CommonSafeFace", "NewtonianLipschitz.CrossFaceTwoHop", "NewtonianLipschitz.FiniteSources", "NewtonianLipschitz.ConditionalFiniteSource", "NewtonianLipschitz.TangentialAlgebra", "NewtonianLipschitz.SafePlaneReduction", "NewtonianLipschitz.PhysicalTangentialNormalized", "NewtonianLipschitz.PhysicalTangentialFirstAxis", "NewtonianLipschitz.PhysicalTangentialAllAxes", "NewtonianLipschitz.SafePlaneFiniteDifference", "NewtonianLipschitz.UnconditionalFiniteSource"]
+
+[[lean_lib]]
+name = "WeylMagic"
+srcDir = "vendor/WeylMagic"
+roots = ["WeylMagic.Basic", "WeylMagic.TwoAdicObstruction"]
+
+[[lean_lib]]
+name = "CliffordRadon"
+srcDir = "vendor/CliffordRadon"
+roots = ["CliffordRadon.Basic", "CliffordRadon.OrbitDrop", "CliffordRadon.NewtonLift", "CliffordRadon.RadonUniversality"]
+
+[[lean_lib]]
+name = "LeanAsteroidPairs"
+srcDir = "vendor/LeanAsteroidPairs"
+roots = ["AsteroidPairs.RelativeDynamics", "AsteroidPairs.AngularMomentumEvolution", "AsteroidPairs.AngularMomentumBudget", "AsteroidPairs.AngularMomentum", "AsteroidPairs.EuclideanGeometry", "AsteroidPairs.AdmissibleMotion", "AsteroidPairs.Noncollision", "AsteroidPairs.ExclusionWindowPrelude", "AsteroidPairs.EffectivePotentialGuard", "AsteroidPairs.AngularSpeedWindow", "AsteroidPairs.CertifiedForceWindow", "AsteroidPairs.GuardedFirstExit", "AsteroidPairs.CertifiedInitialWindow", "AsteroidPairs.NewtonianRegularity", "AsteroidPairs.CartesianRegularity", "AsteroidPairs.NewtonianGuardedWindow"]
+
+[[lean_lib]]
+name = "ArrowEncodedRing"
+srcDir = "vendor/ArrowEncodedRing"
+roots = ["ArrowOfTime"]
+
+[[lean_lib]]
+name = "MaxwellThreeEqualCharges"
+srcDir = "vendor/MaxwellThreeEqualCharges"
+roots = ["MaxwellThreeEqualCharges.Defs", "MaxwellThreeEqualCharges.Reduction", "MaxwellThreeEqualCharges.MixedSignsH2", "MaxwellThreeEqualCharges.EqualSignsH1", "MaxwellThreeEqualCharges", "MaxwellThreeEqualCharges.Solution"]
+
+[[lean_lib]]
+name = "MyopiaTolerance"
+srcDir = "vendor/MyopiaTolerance"
+roots = ["OptoFormalWave2.MyopiaTolerance"]
+
+[[lean_lib]]
+name = "FourQubitErasure"
+srcDir = "vendor/FourQubitErasure"
+roots = ["GC2_FourQubitMajorization"]
+
+[[lean_lib]]
+name = "PresbyopiaOptics"
+srcDir = "vendor/PresbyopiaOptics"
+roots = ["OptoFormalWave3.PresbyopiaStack"]
+
+[[lean_lib]]
+name = "FractionalWaveML"
+srcDir = "vendor/FractionalWaveML"
+roots = ["PaperVerify.MLWaveExample"]
+globs = ["PaperVerify.+"]
+
+[[lean_lib]]
+name = "UniversalPhysicsTensor"
+srcDir = "vendor/UniversalPhysicsTensor"
+roots = ["UniversalPhysicsTensor.BrillouinShift"]
+
+[[lean_lib]]
+name = "ExactPhysicsThermo"
+srcDir = "vendor/ExactPhysicsThermo"
+roots = ["ExactPhysicsThermo"]
+
+[[lean_lib]]
+name = "QuantumLeanLeap"
+srcDir = "vendor/QuantumLeanLeap"
+roots = ["QuantumLeanLeap.GoogleQHL.Basic", "QuantumLeanLeap.GoogleQHL.Tasks.ParallelGrover.Oracle", "QuantumLeanLeap.GoogleQHL.Tasks.ParallelGrover.ExactFour"]
+
+[[lean_lib]]
+name = "TorusLatticePhysics"
+srcDir = "vendor/TorusLatticePhysics"
+roots = ["LekcjaModulo.SilnikFizyczny"]
+
+[[lean_lib]]
+name = "DimerMonomer"
+srcDir = "vendor/DimerMonomer"
+roots = ["DimerMonomerBosonization"]
+
+[[lean_lib]]
+name = "SphericalHelmholtz"
+srcDir = "vendor/SphericalHelmholtz"
+roots = ["SphericalHelmholtz"]
+
+[[lean_lib]]
+name = "MagneticHolonomy"
+srcDir = "vendor/MagneticHolonomy"
+roots = ["MagneticHolonomyRicci"]
+
+[[lean_lib]]
+name = "NSKeyEstimate"
+srcDir = "vendor/NSKeyEstimate"
+roots = ["KeyEstimateRefutation"]
+
+[[lean_lib]]
+name = "LagrangeThreeBody"
+srcDir = "vendor/LagrangeThreeBody"
+roots = ["LagrangeThreeBody.Core", "LagrangeThreeBody.CircularMotion", "LagrangeThreeBody.Candidate", "LagrangeThreeBody.Planar", "LagrangeThreeBody.Geometry", "LagrangeThreeBody.Dynamics", "LagrangeThreeBody.Periodicity", "LagrangeThreeBody.Existence", "LagrangeThreeBody.Nondegeneracy", "LagrangeThreeBody.PublicStatement"]
+
+[[lean_lib]]
+name = "GRConservationCounterexample"
+srcDir = "vendor/GRConservationCounterexample"
+roots = ["Proofs.ConservationDoesNotImplyEinstein"]
+
+[[lean_lib]]
+name = "DampedPendulumExactSeries"
+srcDir = "vendor/DampedPendulumExactSeries"
+roots = ["Mechanics.ExactSeries.Model", "Mechanics.ExactSeries.ComplexODE", "Mechanics.ExactSeries.Trajectory", "Mechanics.ExactSeries.TimeMaps", "Mechanics.ExactSeries.Domains", "Mechanics.ExactSeries.Series", "Mechanics.ExactSeries.InverseCoefficients", "Mechanics.ExactSeries.MittagLeffler", "Mechanics.ExactSeries.SeriesBoundary", "Mechanics.ExactSeries"]
+
+[[lean_lib]]
+name = "TwoQubitMaximalMagic"
+srcDir = "vendor/TwoQubitMaximalMagic"
+roots = ["TwoQubitMaximalMagic.Certificate", "TwoQubitMaximalMagic.CertificateData", "TwoQubitMaximalMagic.Defs", "TwoQubitMaximalMagic.Entanglement", "TwoQubitMaximalMagic.MainTheorem", "TwoQubitMaximalMagic.Maximizers", "TwoQubitMaximalMagic.PolyEngine", "TwoQubitMaximalMagic.SO6Reduction"]
+
+[[lean_lib]]
+name = "SelfDualPottsStrip"
+srcDir = "vendor/SelfDualPottsStrip"
+roots = ["SelfDualPottsStrip"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "AgoraPhysics"
+srcDir = "vendor/AgoraPhysics"
+roots = ["AgoraPhysics.ZeroSoundBracket", "AgoraPhysics.PhaseMixingLink"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "DaviesHeisenberg"
+srcDir = "vendor/DaviesHeisenberg"
+roots = ["RatFieldCore", "DegenerateBohrDavies"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "Potts4CrossingLog"
+srcDir = "vendor/Potts4CrossingLog"
+roots = ["Potts4CrossingLog"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "EulerPalaisSmale"
+srcDir = "vendor/EulerPalaisSmale"
+roots = ["PalaisSmaleFailure2DEuler"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "NonAbelianGluing"
+srcDir = "vendor/NonAbelianGluing"
+roots = ["NonAbelianGluing"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "QuantumFluids"
+srcDir = "vendor/QuantumFluids"
+roots = ["VortexWinding", "QuantizedCirculation"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "IsingPottsLadder"
+srcDir = "vendor/IsingPottsLadder"
+roots = ["IsingPottsLadderV4"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "GaussianEOFCert"
+srcDir = "vendor/GaussianEOFCert"
+roots = ["Thm2Cert.MatrixLemma", "Thm2Cert.Identity", "Thm2Cert.Comparison", "Thm2Cert.Derivation"]
+
+[[lean_lib]]
+name = "AncillaCollapseRicci"
+srcDir = "vendor/AncillaCollapseRicci"
+roots = ["AncillaCollapseRicci"]
+
+[[lean_lib]]
+name = "D4TrialityCert"
+srcDir = "vendor/D4TrialityCert"
+roots = ["D4TrialityDualityAndSymanzikDichotomy"]
+
+[[lean_lib]]
+name = "UndecidablePhaseDiagram"
+srcDir = "vendor/UndecidablePhaseDiagram"
+roots = ["UndecidablePhaseDiagram"]
+globs = ["UndecidablePhaseDiagram.+"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "MultiQubitMUB"
+srcDir = "vendor/MultiQubitMUB"
+roots = ["MultiQubitMUB.Basic", "MultiQubitMUB.GaussianInt", "MultiQubitMUB.SubspaceInduction", "MultiQubitMUB.Alltop", "MultiQubitMUB.PauliGroup"]
+
+[[lean_lib]]
+name = "CertifiedDFTRDMCertificate"
+srcDir = "vendor/CertifiedDFTRDMCertificate"
+roots = ["CertifiedDFT.Soundness"]
+
+[[lean_lib]]
+name = "HeavyFermionKondoFlow"
+srcDir = "vendor/HeavyFermionKondoFlow"
+roots = ["HfKondoAnalytic"]
+
+[[lean_lib]]
+name = "CutCellSymmetry"
+srcDir = "vendor/CutCellSymmetry"
+roots = ["LeanVerif"]
+globs = ["LeanVerif.+"]
+
+[[lean_lib]]
+name = "ParticleOccupation"
+srcDir = "vendor/ParticleOccupation"
+roots = ["CollapseFromObservation"]
+globs = ["CollapseFromObservation.+"]
+
+[[lean_lib]]
+name = "FrobPgrsQecc"
+srcDir = "vendor/FrobPgrsQecc"
+roots = ["FrobPgrsQecc.FieldLemmas", "FrobPgrsQecc.AntiUnitaryNSC", "FrobPgrsQecc.MatrixProductQECC", "FrobPgrsQecc.FrobeniusPGRS", "FrobPgrsQecc.MainTheorem"]
+
+[[lean_lib]]
+name = "QuantumSubRiemannianCollapse"
+srcDir = "vendor/QuantumSubRiemannianCollapse"
+roots = ["QuantumSubRiemannianCollapse"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "LocalFriendlinessPolytope"
+srcDir = "vendor/LocalFriendlinessPolytope"
+roots = ["CovariantRecordHorizons.LFPolytope"]
+[[lean_lib]]
+name = "StrangNonAcceleration"
+srcDir = "vendor/StrangNonAcceleration"
+roots = ["StrangNonAcceleration.Proposition2_1"]
+
+[[lean_lib]]
+name = "TaperedMajoranaWeight"
+srcDir = "vendor/TaperedMajoranaWeight"
+roots = ["TaperedMajoranaWeight.Defs", "TaperedMajoranaWeight.Target", "TaperedMajoranaWeight.Proof", "TaperedMajoranaWeight.Verify"]
+
+[[lean_lib]]
+name = "QuantyraNullCone"
+srcDir = "vendor/QuantyraNullCone"
+roots = ["QuantyraNullCone.Realizer", "QuantyraNullCone.Grid", "QuantyraNullCone.Counts", "QuantyraNullCone.Bridges"]
+
+[[lean_lib]]
+name = "QPCPPilot"
+srcDir = "vendor/QPCPPilot"
+roots = ["QPCP.Defs", "QPCP.Statements", "QPCP.Proofs.S009", "QPCP.Proofs.S011", "QPCP.Proofs.S024", "QPCP.Proofs.S025", "QPCP.Proofs.S027"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "ElasticBB84"
+srcDir = "vendor/ElasticBB84"
+roots = ["VerifiedQKD.RatQ", "VerifiedQKD.QSqrt2", "VerifiedQKD.Quantum", "VerifiedQKD.BB84Attack"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "QuarticQueryModel"
+srcDir = "vendor/QuarticQueryModel"
+roots = ["QuarticQuery.Statement", "QuarticQuery.Model.Classical", "QuarticQuery.Model.Quantum"]
+
+[[lean_lib]]
+name = "NonTracialAncillaCollapse"
+srcDir = "vendor/NonTracialAncillaCollapse"
+roots = ["NonTracialAncillaCollapse"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "SchurClifford"
+srcDir = "vendor/SchurClifford"
+roots = ["SchurClifford.Core", "SchurClifford.Pillar2Defect"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "Qrig"
+srcDir = "vendor/Qrig"
+roots = ["Qrig.Core.Circ", "QrigProofs.Basic", "QrigProofs.ControlEquations"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "WeylQutritStabilizer"
+srcDir = "vendor/WeylQutritStabilizer"
+roots = ["WeylMagicFrontier"]
+globs = ["WeylMagicFrontier.Cyclotomic", "WeylMagicFrontier.Pillar1_SICRefutation"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "NativeFockThermal"
+srcDir = "vendor/NativeFockThermal"
+roots = ["QITFoundation"]
+globs = ["QITFoundation.R50.Native.Fock.Basic", "QITFoundation.R50.Native.Fock.QTrace", "QITFoundation.R50.Native.Fock.Ensemble", "QITFoundation.R50.Native.Fock.Entropy", "QITFoundation.R50.Native.Fock.Thermal"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "FermionicKernelSign"
+srcDir = "vendor/FermionicKernelSign"
+roots = ["GECPKernelStructure"]
+globs = ["GECPKernelStructure.GreenFunction", "GECPKernelStructure.Fermionic.Kernel", "GECPKernelStructure.Fermionic.Symmetry", "GECPKernelStructure.Definitions", "GECPKernelStructure.GECP.Definitions", "GECPKernelStructure.GECP.Determinant", "GECPKernelStructure.GECP.BorderedDeterminant", "GECPKernelStructure.GECP.SignRegularity", "GECPKernelStructure.Fermionic.GECPBounds", "GECPKernelStructure.Fermionic.SignRegularity", "GECPKernelStructure.Matrix.CauchyBinet", "GECPKernelStructure.Fermionic.ExponentialTotalPositivity"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "AsymptoticQubitMagic"
+srcDir = "vendor/AsymptoticQubitMagic"
+roots = ["AsymptoticMagic"]
+globs = ["AsymptoticMagic.Basic", "AsymptoticMagic.PauliGroup", "AsymptoticMagic.GeneralLowerBound"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "YangMillsLatticeStrongCoupling"
+srcDir = "vendor/YangMillsLatticeStrongCoupling"
+roots = ["Animals", "AreaLaw", "ChallengeSpec", "Clustering", "Counting", "LatticeAreaLaw", "LatticeGap", "StrongCoupling", "StrongSpec", "StrongSpec2", "YMGapSpec", "YMStrongGap", "YangMillsTarget"]
+globs = ["YangMillsTarget.Wightman", "YangMillsTarget.WilsonLattice", "ChallengeSpec", "YangMillsTarget.Ingredients", "StrongSpec", "StrongSpec2", "YangMillsTarget.Continuation", "YangMillsTarget.Controls.Support.ConstantLimit", "StrongCoupling", "Counting", "AreaLaw", "Animals", "LatticeAreaLaw", "Clustering", "LatticeGap", "YMGapSpec", "YMStrongGap"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "MetriplecticBracket"
+srcDir = "vendor/MetriplecticBracket"
+roots = ["MetriplecticWorldModel.Bracket"]
+
+[[lean_lib]]
+name = "TzapLean"
+srcDir = "vendor/TzapLean"
+roots = ["TzapLean"]
+globs = ["TzapLean.Circuit", "TzapLean.Semantics"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "SzlVerifiedFrontier"
+srcDir = "vendor/SzlVerifiedFrontier"
+roots = ["SzlVerifiedFrontier"]
+globs = ["SzlVerifiedFrontier.Mathlib", "SzlVerifiedFrontier.Sensitivity"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "PositiveGeometryEmergentSpaceTime"
+srcDir = "vendor/PositiveGeometryEmergentSpaceTime"
+roots = ["PositiveGeometryEmergentSpaceTime"]
+globs = ["PositiveGeometryEmergentSpaceTime.Legendre", "PositiveGeometryEmergentSpaceTime.LSResidue"]
+leanOptions = { maxHeartbeats = 2000000, autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "TokenThermoSchottky"
+srcDir = "vendor/TokenThermoSchottky"
+roots = ["TokenThermo.Basic", "TokenThermo.Deriv", "TokenThermo.TwoLevel"]
+
+[[lean_lib]]
+name = "RegisterGravity"
+srcDir = "vendor/RegisterGravity"
+roots = ["RegisterGravity.Entropy"]
+
+[[lean_lib]]
+name = "RFFieldMoments"
+srcDir = "vendor/RFFieldMoments"
+roots = ["RFHeisenberg.FieldLaw", "RFHeisenberg.FieldMoments"]
+
+[[lean_lib]]
+name = "QuantumQueryComplexity"
+srcDir = "vendor/QuantumQueryComplexity"
+roots = [
+  "QuantumQueryComplexity.Quantum.FiniteHilbert",
+  "QuantumQueryComplexity.Quantum.Measurement",
+  "QuantumQueryComplexity.Quantum.Oracle",
+  "QuantumQueryComplexity.Quantum.Algorithm",
+  "QuantumQueryComplexity.Quantum.Relation",
+  "QuantumQueryComplexity.Quantum.Amplitude.Geometry",
+  "QuantumQueryComplexity.Quantum.Blocks",
+  "QuantumQueryComplexity.Quantum.Routine",
+  "QuantumQueryComplexity.Quantum.Control",
+  "QuantumQueryComplexity.Quantum.HadamardTest",
+  "QuantumQueryComplexity.Quantum.RoutineLift",
+  "QuantumQueryComplexity.Quantum.Clock",
+  "QuantumQueryComplexity.Quantum.Amplitude.Marker",
+  "QuantumQueryComplexity.Quantum.Complexity",
+  "QuantumQueryComplexity.Quantum.Padding",
+  "QuantumQueryComplexity.Quantum.Mixture",
+  "QuantumQueryComplexity.Quantum.Amplitude.Routine",
+  "QuantumQueryComplexity.Quantum.Amplitude.TrigSum",
+  "QuantumQueryComplexity.Quantum.Amplitude.Randomized",
+  "QuantumQueryComplexity.Quantum.KronLift",
+  "QuantumQueryComplexity.Quantum.ProductRun",
+  "QuantumQueryComplexity.Quantum.Tail",
+  "QuantumQueryComplexity.Quantum.Amplify",
+  "QuantumQueryComplexity.Quantum.Amplitude.FirstSuccess",
+  "QuantumQueryComplexity.Quantum.Amplitude.Amplification",
+  "QuantumQueryComplexity.Defs",
+  "QuantumQueryComplexity.Spectral",
+  "QuantumQueryComplexity.Basic",
+  "QuantumQueryComplexity.Dual",
+  "QuantumQueryComplexity.SchurMultiplier",
+  "QuantumQueryComplexity.Bipartite",
+  "QuantumQueryComplexity.Composition.Hat",
+  "QuantumQueryComplexity.Composition.Compose",
+  "QuantumQueryComplexity.Composition.SchurPSD",
+  "QuantumQueryComplexity.Composition.Eigen",
+  "QuantumQueryComplexity.Composition.Span",
+  "QuantumQueryComplexity.Composition.NormCompose",
+  "QuantumQueryComplexity.Promise.Defs",
+  "QuantumQueryComplexity.Composition.Mask",
+  "QuantumQueryComplexity.Composition.Main",
+  "QuantumQueryComplexity.DualCompose",
+  "QuantumQueryComplexity.Star",
+  "QuantumQueryComplexity.AndOr",
+  "QuantumQueryComplexity.OrAnd",
+  "QuantumQueryComplexity.Weighted",
+  "QuantumQueryComplexity.WeightedOr",
+  "QuantumQueryComplexity.WeightedDual",
+  "QuantumQueryComplexity.FirstDiff",
+  "QuantumQueryComplexity.Scan.Defs",
+  "QuantumQueryComplexity.Scan.Dual",
+  "QuantumQueryComplexity.Max.Defs",
+  "QuantumQueryComplexity.Scan.Max",
+  "QuantumQueryComplexity.Scan.Join",
+  "QuantumQueryComplexity.Scan.Record",
+  "QuantumQueryComplexity.Scan.Uniform",
+  "QuantumQueryComplexity.Scan.Average",
+  "QuantumQueryComplexity.Scan.Final",
+  "QuantumQueryComplexity.Scan.Weighted",
+]
+
+[[lean_lib]]
+name = "MonoidProduct"
+srcDir = "vendor/MonoidProduct"
+roots = [
+  "MonoidProduct.Width.Summary",
+  "MonoidProduct.Semilattice.Critical",
+  "MonoidProduct.Semilattice.Record",
+  "MonoidProduct.Width.Incidence",
+  "MonoidProduct.Width.Main",
+  "MonoidProduct.Aperiodic.Defs",
+  "MonoidProduct.Width.Product",
+  "MonoidProduct.Capped.Defs",
+  "MonoidProduct.Capped.Width",
+  "MonoidProduct.Capped.Embed",
+  "MonoidProduct.Capped.Lower",
+  "MonoidProduct.Capped.Theta",
+]
+
+[[lean_lib]]
+name = "TrineDiscriminationBound"
+srcDir = "vendor/TrineDiscriminationBound"
+roots = ["TrineBound.Z3", "TrineBound.FreeGroup", "TrineBound.Certificate", "TrineBound.Main"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "ModemSchwarzschild"
+srcDir = "vendor/ModemSchwarzschild"
+roots = ["SchwarzschildLapse"]
+
+[[lean_lib]]
+name = "UniverseQubit"
+srcDir = "vendor/UniverseQubit"
+roots = ["Universe.Ring", "Universe.Series", "Universe.Quotient", "Universe.Dynamics", "Universe.Qubit"]
+leanOptions = {autoImplicit=true, relaxedAutoImplicit=true}
+
+[[lean_lib]]
+name = "FinitumCausality"
+srcDir = "vendor/FinitumCausality"
+roots = ["Finitum.Causality"]
+leanOptions = {autoImplicit=true, relaxedAutoImplicit=true}
+
+[[lean_lib]]
+name = "CodeTablesPropagation"
+srcDir = "vendor/CodeTablesPropagation"
+roots = ["QecCert.Symplectic", "QecCert.Propagation"]
+leanOptions = {autoImplicit=true, relaxedAutoImplicit=true, maxHeartbeats=2000000}
+
+[[lean_lib]]
+name = "PlumbPhotonFlux"
+srcDir = "vendor/PlumbPhotonFlux"
+roots = ["Etherington"]
+leanOptions = {autoImplicit=true, relaxedAutoImplicit=true}
+
+[[lean_lib]]
+name = "MubDimensionBound"
+srcDir = "vendor/MubDimensionBound"
+roots = ["MubBound"]
+leanOptions = {autoImplicit=true, relaxedAutoImplicit=true, maxHeartbeats=8000000}
+
+[[lean_lib]]
+name = "CyclicFueterStress"
+srcDir = "vendor/CyclicFueterStress"
+roots = ["EYMStress"]
+
+[[lean_lib]]
+name = "QleisliQft"
+srcDir = "vendor/QleisliQft"
+roots = ["QleisliKernel.Layout", "QleisliKernel.LayoutDag", "QleisliKernel.Semantics.PhaseWord", "QleisliKernel.PhaseWord", "QleisliKernel.PhasePolynomial", "QleisliKernel.PhaseLayout", "QleisliKernel.Interference", "QleisliKernel.PathSum", "QleisliKernel.Qft", "Qleisli.Interference", "Qleisli.Qft", "QleisliKernel.QftGraph", "Qleisli.QftGraph", "Qleisli.Kraus", "QleisliKernel.ControlledPowers", "QleisliKernel.Uniform", "QleisliKernel.Qpe", "Qleisli.Qpe", "Qleisli.QpeComplete", "Qleisli.QftUnitary"]
+leanOptions = {autoImplicit=true, relaxedAutoImplicit=true, maxHeartbeats=2000000}
+
+[[lean_lib]]
+name = "PPTThreeQubit"
+srcDir = "vendor/PPTThreeQubit"
+roots = ["PPTThreeQubit.Basic", "PPTThreeQubit.Witness", "PPTThreeQubit.Criterion", "PPTThreeQubit.FamilyGME"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "LeanBioPassiveRC"
+srcDir = "vendor/LeanBioPassiveRC"
+roots = ["Delphi.PassiveRCNetwork"]
+
+[[lean_lib]]
+name = "SelfCorrectingQuantumMemory"
+srcDir = "vendor/SelfCorrectingQuantumMemory"
+roots = ["PaperA.FKMarginal"]
+globs = ["PaperA.FKLaw", "PaperA.FKClusters", "PaperA.FKCycleCount", "PaperA.FKMarginal"]
+
+[[lean_lib]]
+name = "SingleRowIsingPermanent"
+srcDir = "vendor/SingleRowIsingPermanent"
+roots = ["Frontier.Ising"]
+
+[[lean_lib]]
+name = "BinaryResetEntropy"
+srcDir = "vendor/BinaryResetEntropy"
+roots = ["FullReset"]
+
+[[lean_lib]]
+name = "FiniteShellReset"
+srcDir = "vendor/FiniteShellReset"
+roots = ["Reset"]
+
+[[lean_lib]]
+name = "PhysProof"
+srcDir = "vendor/PhysProof"
+roots = [
+  "PhysProof.Util.AssertPureKernel",
+  "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+  "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
+  "PhysProof.Foundations.InformationTheory.JointDistribution",
+  "PhysProof.Foundations.InformationTheory.BayesMixture",
+  "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback",
+  "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
+]
+
+[[lean_lib]]
+name = "GoldstoneMatching"
+srcDir = "vendor/GoldstoneMatching"
+roots = ["GoldstoneMatching"]
+
+[[lean_lib]]
+name = "FiniteHamiltonianTimeScaling"
+srcDir = "vendor/FiniteHamiltonianTimeScaling"
+roots = ["W2.W2aR.TimeUnit"]
+globs = ["W2.Common.Basic", "W2.W2aR.TimeUnit"]
+
+[[lean_lib]]
+name = "ComplexnessNetworks"
+srcDir = "vendor/ComplexnessNetworks"
+roots = ["InvisibleSector.ComplexnessNetworks"]
+
+[[lean_lib]]
+name = "YeeAxialBenchmark"
+srcDir = "vendor/YeeAxialBenchmark"
+roots = ["YeeAxial"]
+
+[[lean_lib]]
+name = "UniversalDistillation"
+srcDir = "vendor/UniversalDistillation"
+roots = ["UniversalDistillation.Pauli"]
+
+[[lean_lib]]
+name = "QEDTransferAnnulus"
+srcDir = "vendor/QEDTransferAnnulus"
+roots = [
+  "Core.PaperA.Defs.CenteredTrace",
+  "Core.PaperA.Defs.DiracOperator",
+  "Core.PaperA.Defs.Step",
+  "Core.PaperA.Defs.StepFreeTime",
+  "Core.PaperA.Defs.StepGenerator",
+  "Core.PaperA.Defs.TransferMatrix",
+  "Core.PaperA.Fourier.DetProd",
+  "Core.PaperA.Provider.PositivityAndTransferAnnulus",
+  "Core.PaperA.Transfer.Annulus",
+  "Core.PaperA.Transfer.BetaForm",
+  "Core.PaperA.Transfer.DetExp",
+  "Core.PaperA.Transfer.DiracAlgebra",
+  "Core.PaperA.Transfer.DiracLift",
+  "Core.PaperA.Transfer.ExpForm",
+  "Core.PaperA.Transfer.History",
+  "Core.PaperA.Transfer.Homotopy",
+  "Core.PaperA.Transfer.RootCount",
+  "Core.PaperA.Transfer.SpectralPairing",
+  "Core.PseudoUnitary",
+]
+
+[[lean_lib]]
+name = "IsingDfinite"
+srcDir = "vendor/IsingDfinite"
+roots = ["IsingDfinite.Combinatorics", "IsingDfinite.PrimitiveRoots", "IsingDfinite.RationalPoles", "IsingDfinite.AlgebraicCore", "IsingDfinite.SquaringParity", "IsingDfinite.Dispersion", "IsingDfinite.FormalSeries", "IsingDfinite.MainTheorems"]
+
+[[lean_lib]]
+name = "TwoBodyDerivatives"
+srcDir = "vendor/TwoBodyDerivatives"
+roots = ["TwoBodyProof.Mechanics.Identities", "TwoBodyProof.Mechanics.DerivativeClosure"]
+
+[[lean_lib]]
+name = "YangMillsPlaquetteCovariance"
+srcDir = "vendor/YangMillsPlaquetteCovariance"
+roots = ["YangMillsMassGap.Defs", "YangMillsMassGap.Programs.GaugeAction", "YangMillsMassGap.Outside.Gap_YM_G01"]
+
+[[lean_lib]]
+name = "IndivisibleStochasticMechanics"
+srcDir = "vendor/IndivisibleStochasticMechanics"
+roots = ["IndivisibleStochasticMechanics.Stochastic.Basic", "IndivisibleStochasticMechanics.Stochastic.Indivisible", "IndivisibleStochasticMechanics.Stochastic.Unistochastic", "IndivisibleStochasticMechanics.Quantum.UnitaryProcess", "IndivisibleStochasticMechanics.Quantum.Hamiltonian", "IndivisibleStochasticMechanics.ForMathlib.Matrix.Unitary", "IndivisibleStochasticMechanics.Quantum.Dilation", "IndivisibleStochasticMechanics.Quantum.RealDilation", "IndivisibleStochasticMechanics.Stochastic.ApproxDivision", "IndivisibleStochasticMechanics.Quantum.Interference", "IndivisibleStochasticMechanics.Examples.Qubit"]
+
+[[lean_lib]]
+name = "MatrixSplitDSP"
+srcDir = "vendor/MatrixSplitDSP"
+roots = [
+  "MatrixSplitDSP.Defs",
+  "MatrixSplitDSP.Core.MatrixSplitDualSoninPolya",
+  "MatrixSplitDSP.Foundations.JacobiDetDeriv",
+  "MatrixSplitDSP.Closure.MatrixCanonicalClosure",
+  "MatrixSplitDSP.Closure.MatrixSchrodingerClosure",
+]
+
+[[lean_lib]]
+name = "AppliedHodgeVol1"
+srcDir = "vendor/AppliedHodgeVol1"
+roots = ["AppliedHodgeVol1"]
+
+[[lean_lib]]
+name = "QdVol7HodgeStar"
+srcDir = "vendor/QdVol7HodgeStar"
+roots = ["QdVol7Core.SymplecticSp4ZAndYangMills"]
+
+[[lean_lib]]
+name = "TriBodyVol2Midpoint"
+srcDir = "vendor/TriBodyVol2Midpoint"
+roots = ["TriBodyVol2.Core", "TriBodyVol2.MidpointAndManifold"]
+
+[[lean_lib]]
+name = "TriBodyVol3LenseThirring"
+srcDir = "vendor/TriBodyVol3LenseThirring"
+roots = ["TriBodyVol3.Core", "TriBodyVol3.AutomatonAndChronometry"]
+
+[[lean_lib]]
+name = "PauliDoilyBridge"
+srcDir = "vendor/PauliDoilyBridge"
+roots = ["PauliDoilyBridge.PauliAlgebra", "PauliDoilyBridge.DoilyContextuality"]
+
+[[lean_lib]]
+name = "CertifiedGaps"
+srcDir = "vendor/CertifiedGaps"
+roots = ["CertifiedGaps.PurityCriterion", "CertifiedGaps.Local.SpinOne", "CertifiedGaps.Transfer.PiTensor", "CertifiedGaps.Ring.Hamiltonian", "CertifiedGaps.Heisenberg.Hamiltonian", "CertifiedGaps.Heisenberg.Gap"]
+
+[[lean_lib]]
+name = "PhysicsPRAudit"
+srcDir = "vendor/PhysicsPRAudit"
+roots = ["PhysAudit.PyBaMM5888"]
+
+[[lean_lib]]
+name = "YangMillsWilsonDoeblin"
+srcDir = "vendor/YangMillsWilsonDoeblin"
+leanOptions = { autoImplicit = true }
+roots = ["Imscribing.YangMills.DoeblinTransferGap4D", "Imscribing.YangMills.WilsonLattice4D", "Imscribing.YangMills.WilsonActionBounds4D", "Imscribing.YangMills.LatticeTransferOperator4D", "Imscribing.YangMills.WilsonDoeblinGap4D"]
+
+[[lean_lib]]
+name = "QuadBBH"
+srcDir = "vendor/QuadBBH"
+roots = ["QuadConduit.BBHQuadrupole"]
+
+[[lean_lib]]
+name = "YangMillsLatticeCoulomb"
+srcDir = "vendor/YangMillsLatticeCoulomb"
+roots = ["YangMillsLattice.CoulombEstimates"]
+
+[[lean_lib]]
+name = "IncommensurateCut"
+srcDir = "vendor/IncommensurateCut"
+roots = ["IncommensurateCut.Conjecture2.CayleyUnitary", "IncommensurateCut.Conjecture2.CutFluxBound"]
+
+[[lean_lib]]
+name = "QIRMat2"
+srcDir = "vendor/QIRMat2"
+roots = ["UnitaryEquivalence"]
+
+[[lean_lib]]
+name = "FivePointHeatStencil"
+srcDir = "vendor/FivePointHeatStencil"
+roots = ["XiaomiLabProofs.Spec", "XiaomiLabProofs.ThermalFdtd"]
+
+[[lean_lib]]
+name = "CertBoundsSingleton"
+srcDir = "vendor/CertBoundsSingleton"
+roots = ["CertBounds.Spec", "CertBounds.Singleton"]
+
+[[lean_lib]]
+name = "HodgeVol3"
+srcDir = "vendor/HodgeVol3"
+roots = ["HodgeVol3.AlgHelpers", "HodgeVol3.HodgeStar4D", "HodgeVol3.BpstInstanton"]
+
+[[lean_lib]]
+name = "RotorBondCovariance"
+srcDir = "vendor/RotorBondCovariance"
+roots = ["AllPowers", "Identity", "Bridge", "Weight"]
+
+[[lean_lib]]
+name = "GarryNS3D"
+srcDir = "vendor/GarryNS3D"
+roots = ["GarryNavierStokesMathlib", "Real3DVectorCalculus", "VorticityEquation3D", "LerayEnergyTorus3D", "LerayEnergyLaw3D"]
+
+[[lean_lib]]
+name = "KineticBalanceDirac"
+srcDir = "vendor/KineticBalanceDirac"
+roots = ["FiberLemmas", "KineticBalance.SpectralProjector", "KineticBalance.GlobalDefect", "KineticBalance.Fiber", "KineticBalance.DiracMatrix"]
+
+[[lean_lib]]
+name = "WindingRidgeLaw"
+srcDir = "vendor/WindingRidgeLaw"
+roots = ["RidgeLaw"]
+
+[[lean_lib]]
+name = "GeometryAdhesiveContact"
+srcDir = "vendor/GeometryAdhesiveContact"
+roots = ["Contact"]
+
+[[lean_lib]]
+name = "MagHKOrdering"
+srcDir = "vendor/mag_hk"
+roots = ["MagHK.Ordering"]
+
+[[lean_lib]]
+name = "QuantumLatinSpectrum"
+srcDir = "vendor/QuantumLatinSpectrum"
+roots = ["QlsFrontier.Rings", "QlsFrontier.Definitions", "QlsFrontier.TheoremsGeneral"]
+
+[[lean_lib]]
+name = "QuantumLatinDesign"
+srcDir = "vendor/QuantumLatinDesign"
+roots = ["QLDF.Algebra", "QLDF.QuantumLatin", "QLDF.MCISQLSCrystals"]
+
+[[lean_lib]]
+name = "YbeCircuitAtlas"
+srcDir = "vendor/YbeCircuitAtlas"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["YbeAtlas.Core", "YbeAtlas.QuantumBridge"]
+
+[[lean_lib]]
+name = "RelativisticBounds"
+srcDir = "vendor/RelativisticBounds"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["NaturalMechanics.T4A18_KerrInertia"]
+
+[[lean_lib]]
+name = "IsingFourthCumulant"
+srcDir = "vendor/IsingFourthCumulant"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["HigherVoa.Ising.Basic"]
+
+[[lean_lib]]
+name = "SemiHamiltonian"
+srcDir = "vendor/SemiHamiltonian"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["SemiHamiltonian.Basic", "SemiHamiltonian.Tsarev"]
+
+[[lean_lib]]
+name = "FisherLorentz"
+srcDir = "vendor/FisherLorentz"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["FisherLorentz.Basic", "FisherLorentz.ThirdLaw"]
+
+[[lean_lib]]
+name = "BalabanDimockFiniteLattice"
+srcDir = "vendor/BalabanDimockFiniteLattice"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["SmallLargePolymerPartition", "DiscreteCubeOscillation", "AxialGaugeTreeCoercivity"]
+
+[[lean_lib]]
+name = "SU2ThreeCube"
+srcDir = "vendor/SU2ThreeCube"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["ThreeCube.Basic", "ThreeCube.Identities", "ThreeCube.Key", "ThreeCube.Bounds", "ThreeCube.Family"]
+
+[[lean_lib]]
+name = "SUNThreeCube"
+srcDir = "vendor/SUNThreeCube"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["Sun.Basic", "Sun.Identities", "Sun.Key", "Sun.Bounds"]
+
+[[lean_lib]]
+name = "LgtGaugeIncidence"
+srcDir = "vendor/LgtGaugeIncidence"
+roots = ["LgtRecoverabilityWilsonV2"]
+
+[[lean_lib]]
+name = "NestedFlow"
+srcDir = "vendor/NestedFlow"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["NestedFlow.Schrodinger", "NestedFlow.LightCone"]
+
+[[lean_lib]]
+name = "GravBootstrap"
+srcDir = "vendor/GravBootstrap"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["GravBootstrap.Gegenbauer", "GravBootstrap.SumRules", "GravBootstrap.Bounds"]
+
+[[lean_lib]]
+name = "CGLMPBounds"
+srcDir = "vendor/CGLMPBounds"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["CGLMPBounds.Defs.Scenario", "CGLMPBounds.Defs.CGLMP", "CGLMPBounds.Scenario.Local", "CGLMPBounds.CGLMP.LocalBound"]
+
+[[lean_lib]]
+name = "DobrushinIsingState"
+srcDir = "vendor/DobrushinIsingState"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["DobrushinIsingState"]
+
+[[lean_lib]]
+name = "IsingSliceOSGap"
+srcDir = "vendor/IsingSliceOSGap"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["IsingSliceOSGap"]
+
+[[lean_lib]]
+name = "IsingStripOSGap"
+srcDir = "vendor/IsingStripOSGap"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["IsingStripCore", "IsingStripOS"]
+
+[[lean_lib]]
+name = "LatticeGaugeBlockCoercivity"
+srcDir = "vendor/LatticeGaugeBlockCoercivity"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["LatticeGaugeBlockCoercivity"]
+
+[[lean_lib]]
+name = "Z2OpenGaugeIncidence"
+srcDir = "vendor/Z2OpenGaugeIncidence"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["Z2LgtPetzWilsonV2"]
+
+[[lean_lib]]
+name = "PairMotion"
+srcDir = "vendor/PairMotion"
+roots = ["PairMotionAdiabaticGroup", "PairMotionReducedGenerator", "PairMotionSpectralRobustness", "PairMotionCertificateComposition", "PairMotionEndpointDynamics"]
+
+[[lean_lib]]
+name = "DaviesTwoLevelBalance"
+srcDir = "vendor/DaviesTwoLevelBalance"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["RateInheritanceDavies"]
+
+[[lean_lib]]
+name = "CDFTPlanarNull"
+srcDir = "vendor/CDFTPlanarNull"
+roots = ["CDFT.WdaPlanarNull"]
+
+[[lean_lib]]
+name = "N2GaugeClassification"
+srcDir = "vendor/N2GaugeClassification"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["N2Classification.Basic", "N2Classification.RootData", "N2Classification.ClassicalData", "N2Classification.Matter", "N2Classification.Classical.A.A1"]
+
+[[lean_lib]]
+name = "CovariantQECGeometry"
+srcDir = "vendor/CovariantQECGeometry"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["CovariantQECGeometry"]
+
+[[lean_lib]]
+name = "BlockDiffusionCore"
+srcDir = "vendor/BlockDiffusionCore"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["BlockDiffusionCore"]
+
+[[lean_lib]]
+name = "QuantumWassersteinQEC"
+srcDir = "vendor/QuantumWassersteinQEC"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["QuantumWassersteinQEC"]
+
+[[lean_lib]]
+name = "PassiveQuantumFilter"
+srcDir = "vendor/PassiveQuantumFilter"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["PassiveQuantumFilter"]
+
+[[lean_lib]]
+name = "YangMillsSpectral"
+srcDir = "vendor/YangMillsSpectral"
+roots = ["YMTools"]
+
+[[lean_lib]]
+name = "CrossedProductKrylovHorizons"
+srcDir = "vendor/CrossedProductKrylovHorizons"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["CrossedProductKrylovHorizons"]
+
+[[lean_lib]]
+name = "StabRankH3"
+srcDir = "vendor/StabRankH3"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["LeanProofs.Basic", "LeanProofs.H3Shared", "LeanProofs.H3M3Pointwise"]
+
+[[lean_lib]]
+name = "IrreducibleHealingDaviesPhaseRicci"
+srcDir = "vendor/IrreducibleHealingDaviesPhaseRicci"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["IrreducibleHealingDaviesPhaseRicci"]
+
+[[lean_lib]]
+name = "GaugeTwistedQMC"
+srcDir = "vendor/GaugeTwistedQMC"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["GaugeTwistedQMC"]
+
+[[lean_lib]]
+name = "LoomSciPhys"
+srcDir = "vendor/LoomSciPhys"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["LoomSciPhys.ThreeSpinHeisenberg", "LoomSciPhys.FockN", "LoomSciPhys.SecondQuantization", "LoomSciPhys.SecondQuantizationProperties", "LoomSciPhys.SSHChain", "LoomSciPhys.SSHChainGlobalZero", "LoomSciPhys.SSHChainZeroModes"]
+
+[[lean_lib]]
+name = "WeylGauge"
+srcDir = "vendor/WeylGauge"
+roots = ["WeylLib.Gauge"]
+
+[[lean_lib]]
+name = "ConstLinkSU2"
+srcDir = "vendor/ConstLinkSU2"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["Envelope7.ConstLinkSU2AllD"]
+
+[[lean_lib]]
+name = "ChiralWeylWitness"
+srcDir = "vendor/ChiralWeylWitness"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["ChiralCurvatureRectification"]
+
+[[lean_lib]]
+name = "FiveQubitPauliWitness"
+srcDir = "vendor/FiveQubitPauliWitness"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["KLocalPsdBreakthrough"]
+
+[[lean_lib]]
+name = "ProofMotion"
+srcDir = "vendor/ProofMotion"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }
+roots = [
+  "ProofMotion.Algebra",
+  "ProofMotion.Clock",
+  "ProofMotion.Continuous",
+  "ProofMotion.Core",
+  "ProofMotion.Geometry",
+  "ProofMotion.Guides",
+  "ProofMotion.Isochrony",
+  "ProofMotion.Kernel",
+]
+
+[[lean_lib]]
+name = "FepStationaryCurrent"
+srcDir = "vendor/FepStationaryCurrent"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["FepSketches.finite_probability", "FepSketches.continuous_time_markov", "FepSketches.helmholtz_ao_ness"]
+
+[[lean_lib]]
+name = "SupportLeakageSSH"
+srcDir = "vendor/SupportLeakageSSH"
+roots = ["SupportLeakageSSH"]
+
+[[lean_lib]]
+name = "PerronSliceVacuum"
+srcDir = "vendor/PerronSliceVacuum"
+roots = ["PerronSliceVacuum"]
+
+[[lean_lib]]
+name = "EfronSteinPolymerB6"
+srcDir = "vendor/EfronSteinPolymerB6"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["OrderedFieldAndProb", "ProductEfronStein", "PolymerClusterInfluence", "ConditionalB6Closure", "SharpObstructionsAndGauge"]
+
+[[lean_lib]]
+name = "SpinAlignment"
+srcDir = "vendor/SpinAlignment"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }
+roots = [
+  "ThreeQubitMajorization.Basic",
+  "ThreeQubitMajorization.DominantProjector",
+  "ThreeQubitMajorization.HalmosAndOpIneq",
+  "ThreeQubitMajorization.MainTheorem",
+  "ThreeQubitMajorization.OneBodyDetWitness",
+  "ThreeQubitMajorization.PaperStatements",
+  "ThreeQubitMajorization.SimplexKeyLemma",
+  "ThreeQubitMajorization.TwoBodyCore",
+]
+
+[[lean_lib]]
+name = "YangMillsTorusPeriodicity"
+srcDir = "vendor/YangMillsTorusPeriodicity"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["LatticeGauge.Basic", "LatticeGauge.Gibbs", "LatticeGauge.GaugeInvariance", "LatticeGauge.WilsonLoop", "LatticeGauge.Expectation", "LatticeGauge.WilsonExpectation", "LatticeGauge.Translation", "LatticeGauge.TorusPeriodicity"]
+
+[[lean_lib]]
+name = "PaulTrap3D"
+srcDir = "vendor/PaulTrap3D"
+roots = ["PaulTrap3D.EarnshawToPaul", "PaulTrap3D.ReconfigurableD4h"]
+
+[[lean_lib]]
+name = "PetzCurvature"
+srcDir = "vendor/PetzCurvature"
+leanOptions = { maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }
+roots = [
+  "PetzCurvature.Curvature.Basic",
+  "PetzCurvature.Curvature.Hessian",
+  "PetzCurvature.Curvature.Pullback",
+  "PetzCurvature.ForMathlib.Basic",
+  "PetzCurvature.ForMathlib.ParametricIntervalIntegral",
+  "PetzCurvature.KuboMori.Chart",
+  "PetzCurvature.KuboMori.Form",
+  "PetzCurvature.KuboMori.ScalarCurvature",
+]
+
+[[lean_lib]]
+name = "KerrRecoil"
+srcDir = "vendor/KerrRecoil"
+roots = ["KerrRecoil.Poincare"]
+
+[[lean_lib]]
+name = "SemiclassicalBackreaction"
+srcDir = "vendor/SemiclassicalBackreaction"
+roots = ["SemiclassicalBackreaction.KodamaIsrael"]
+
+[[lean_lib]]
+name = "FSDDiscrimination"
+srcDir = "vendor/FSDDiscrimination"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = [
+  "Attainment",
+  "BiasedQueries",
+  "CapReciprocity",
+  "DecoderSoundness",
+  "DualSpectrum",
+  "OperationalFrontier",
+  "OperatorFrontier",
+  "OptimalContacts",
+  "PGMCatalogue",
+  "PGMCore",
+  "PGMFactorization",
+  "ProjectiveStability",
+  "QubitFrontierScalar",
+  "SpectralTransport",
+  "SupportBudget",
+  "WalshPOVM",
+  "YKL",
+]
+
+[[lean_lib]]
+name = "KrylovJacobiChain"
+srcDir = "vendor/KrylovJacobiChain"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["Krylov.Qubit"]
+
+[[lean_lib]]
+name = "SuperchannelOrderTwo"
+srcDir = "vendor/SuperchannelOrderTwo"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = [
+  "OpenQ.Foundations.Basic",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.BasicBounds",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofBloch",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofChannelBound",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofConvex",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofDivergence",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofKnown",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofLiteral",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofMixedBound",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofNonnegative",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofOrthogonal",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofPreparation",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofPureBound",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofQubitMoment",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofScalar",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofSpectral",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.ProofTrivial",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.RegularCombAlgebra",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedAction",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofChannel",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofComb",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofDom",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofOrderTwo",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofRealize",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofReindex",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofSums",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofTester",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedProofUpper",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.StabilizedStatement",
+  "OpenQ.Problems.AmortizationCollapseSuperchannelDivergences_148275.Statement",
+  "OpenQ.Problems.EqualWeightLowChoiRank_523ed7.ChannelCorrespondence",
+  "OpenQ.Problems.EqualWeightLowChoiRank_523ed7.ChoiCorrespondence",
+  "OpenQ.Problems.EqualWeightLowChoiRank_523ed7.Statement",
+  "OpenQ.Problems.MultiSlotOverheadVirtualChannel_06e9f0.GeneralCircuit",
+  "OpenQ.Problems.MultiSlotOverheadVirtualChannel_06e9f0.PreparationCircuit",
+]

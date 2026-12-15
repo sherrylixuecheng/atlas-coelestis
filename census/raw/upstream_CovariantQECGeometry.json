@@ -1,0 +1,30 @@
+{
+  "area": "CovariantQECGeometry",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "covariant-qec-geometry",
+      "url": "https://github.com/lluiseriksson/covariant-qec-geometry",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Four-qubit constant-weight erasure code in integer coordinates"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/covariant-qec-geometry/blob/243d181dbdc61bae57b35019e44628273eaa3241/lean/CovariantQECGeometry.lean"
+      ],
+      "notes": "Two explicitly specified four-qubit codewords have coefficients 0 or 1 and squared norm two. The one-qubit reduced entry in integer coordinates gives both the diagonal entries and the vanishing of all cross terms. A bridge to the complex-Hilbert-space recovery construction in QI-15 lies outside this result. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,38 @@
+{
+  "area": "EnzymeOccupancy",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "enzyme-occupancy-stability",
+      "url": "https://github.com/chanhopk/enzyme-occupancy-stability",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 16,
+          "items": [
+            "Enzyme occupancy cap stability alternative"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsDecision.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsModal.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsFrequency.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsGain.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsTail.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsClosure.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsEnergy.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsNetwork.lean",
+        "https://github.com/chanhopk/enzyme-occupancy-stability/blob/900dd38544360695346a078bd8723db372c3df31/lean/CyclicDualPhos/CapsTheorem.lean"
+      ],
+      "notes": "Selected declarations only. Selected finite reaction-network result only. No experimental or independent human scientific review."
+    }
+  ],
+  "gaps": []
+}

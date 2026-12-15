@@ -1,0 +1,6 @@
+module
+
+public import MaxwellThreeEqualCharges.Defs
+public import MaxwellThreeEqualCharges.Reduction
+public import MaxwellThreeEqualCharges.MixedSignsH2
+public import MaxwellThreeEqualCharges.EqualSignsH1

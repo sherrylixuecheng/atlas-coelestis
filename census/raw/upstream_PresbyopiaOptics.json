@@ -1,0 +1,30 @@
+{
+  "area": "PresbyopiaOptics",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "p10-presbyopia-pharmaco-stack",
+      "url": "https://github.com/hamiltoneyeinc/p10-presbyopia-pharmaco-stack",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "unknown",
+      "last_push": "2026-12-10",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Bateman compartment solution and concentric presbyopia lens geometry"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/hamiltoneyeinc/p10-presbyopia-pharmaco-stack/blob/acaf9c39b01b7822e30981f9bdb133ebb7d6abd0/lean/OptoFormalWave3/PresbyopiaStack.lean"
+      ],
+      "notes": "For distinct real rates the specified Bateman aqueous-compartment function satisfies its driven ODE. The optical statements compare center-near and center-distance models with complementary pupil fractions and the stipulated asymptotic coherent Strehl formula. The statements concern prescribed pharmacokinetic and optical models. A drug-to-pupil coupling theorem, equal-rate Bateman solution, full wave optics and clinical outcomes are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

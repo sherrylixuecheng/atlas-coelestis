@@ -1,0 +1,34 @@
+{
+  "area": "KleinGordonC19Spectral",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "LeanKleinGordonDerivation",
+      "url": "https://github.com/gpartin/LeanKleinGordonDerivation",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Normalized spectral limit for an exact scalar transverse C19 lattice plane wave"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/gpartin/LeanKleinGordonDerivation/blob/78a9d00384fa2c3a601a15416bdefb82ebc98084/KleinGordonFormal/Core/KleinGordonDefinitions.lean",
+        "https://github.com/gpartin/LeanKleinGordonDerivation/blob/78a9d00384fa2c3a601a15416bdefb82ebc98084/KleinGordonFormal/Core/KleinGordon001RootAction.lean",
+        "https://github.com/gpartin/LeanKleinGordonDerivation/blob/78a9d00384fa2c3a601a15416bdefb82ebc98084/KleinGordonFormal/Core/KleinGordon002ScalarTangent.lean",
+        "https://github.com/gpartin/LeanKleinGordonDerivation/blob/78a9d00384fa2c3a601a15416bdefb82ebc98084/KleinGordonFormal/Core/KleinGordon003LatticeDispersion.lean",
+        "https://github.com/gpartin/LeanKleinGordonDerivation/blob/78a9d00384fa2c3a601a15416bdefb82ebc98084/KleinGordonFormal/Core/KleinGordon004Continuum.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v0.14.0-research under the MIT option, with the dual-license notices retained. For a fixed real three-dimensional wavevector and a specified dependent time-step schedule, the squared frequency readout subtracts the rest-energy square, divides by the lattice spacing squared, then adds back the rest-energy square. The limit is 361+12|k|² and the signed square-root readout has the corresponding signed limit. Scope is a particular linearized scalar transverse lattice mode. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

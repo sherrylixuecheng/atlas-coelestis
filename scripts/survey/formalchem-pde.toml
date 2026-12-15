@@ -1,0 +1,33 @@
+# Pinned DF-23 declarations. See vendor/FormalChemPDE/PORTING.md for dependency changes.
+library = "FormalChemPDE"
+commit = "7941ca941d623989218f189f45ff6bb39ef2216d"
+notices = ["NOTICE"]
+modules = ["FormalChemPDE.DFT.AbstractTwoStateHK", "FormalChemPDE.ManyBody.Config", "FormalChemPDE.ManyBody.SobolevH1", "FormalChemPDE.ManyBody.Antisymmetric", "FormalChemPDE.ManyBody.SobolevL6", "FormalChemPDE.Coulomb.Hardy3D", "FormalChemPDE.Coulomb.ClosedFormSelfAdjoint", "FormalChemPDE.Coulomb.ManyBodyHamiltonian", "FormalChemPDE.DFT.Theorem4E1"]
+direction = 5
+id = "DF-23"
+name = "Continuum density functional theory: two-state stability modulo constant potentials"
+status = "imported"
+setting = "continuum"
+note = "For two normalized ground states of continuum many-body forms with the same nonnegative coupling, bounds the potential difference modulo constants by a dual density difference in state-dependent seminorms. The constant depends on the potential decompositions and energies. Ground-state existence is assumed. Without a separation hypothesis such as unique continuation, the estimate alone does not identify the potential up to a constant. This is not a uniform inverse bound in the usual density norm."
+
+[[proposition]]
+id = "DF-23.1"
+module = "FormalChemPDE.DFT.Theorem4E1"
+lean = "FormalChemPDE.DFT.theorem_4E1_quotient_stability"
+name = "Potential and density stability inequalities for a pair of continuum ground states modulo additive potential constants"
+assumptions = "粒子数为 n+1，耦合常数相同且非负。两个外势分别几乎处处分解为 L^(3/2) 与 L^∞ 函数之和。给定反对称 H¹ 形式域中的两个 L² 归一化基态，分别实现相应能量下界。"
+conclusion = "将常数势取商后，势差的两态半范数 p 满足 p² ≤ M 乘以 HK Bregman 散度，且 p ≤ M d。密度差的对偶半范数 d 不超过 √2 乘以两态之差的 H¹ 范数，并给出对任意测试势类的配对界。"
+gap = "假定基态存在。势差半范数依赖这对基态，若无唯一延拓等额外分离条件，不能仅凭此界断言外势由密度确定至相差一个常数。M 依赖势的分解、耦合、粒子数与基态能量。不能据此声称通常密度范数下有统一的逆映射稳定性。"
+role = "conditional"
+title = "accurate"
+
+[[proposition]]
+id = "DF-23.2"
+module = "FormalChemPDE.DFT.Theorem4E1"
+lean = "FormalChemPDE.DFT.X12_seminorm_eq_zero_iff_ae_const"
+name = "The two-state seminorm vanishes exactly on constant potentials if one fixed spin component of either state is nonzero almost everywhere"
+assumptions = "给定粒子数 n+1 的两个反对称 H¹ 态，二者的 L² 范数均为 1。至少有一个态存在一个固定的自旋分量，在几乎所有空间构型上非零。测试势属于 PotentialSpaceV。"
+conclusion = "该测试势的两态半范数为零，当且仅当它几乎处处等于某个常数。"
+gap = "非零性是显式前提。这里不证明唯一延拓定理，也不要求这两个态一定是基态。"
+role = "conditional"
+title = "accurate"

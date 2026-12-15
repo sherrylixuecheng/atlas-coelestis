@@ -1,0 +1,31 @@
+{
+  "area": "WeylMagic",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "Weyl–Heisenberg Magic Obstruction Frontier",
+      "url": "https://github.com/0thernes/weyl-magic-obstruction-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected closure",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Odd-qubit obstruction for the squared Pauli-spectrum encoding"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/weyl-magic-obstruction-frontier/blob/17f53cb9cee5bf466f89d6fa280752788e21b6db/lean/WeylMagic/Basic.lean",
+        "https://github.com/0thernes/weyl-magic-obstruction-frontier/blob/17f53cb9cee5bf466f89d6fa280752788e21b6db/lean/WeylMagic/TwoAdicObstruction.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release v1.1.2. The two modules build on Atlas Lean v4.37.0-rc2. The upstream third-party notices are retained for attribution, with their separate CC-BY-4.0 licence. No referenced third-party software is in the selected closure. Odd qubit count n ≥ 3. The hypothesized table has entries 0 or ±1 on Pauli labels, a nonzero nonidentity entry, and the squared idempotence equation at nonidentity labels. The right side is the square of the signed sum over commuting nonidentity Pauli factors. No integer table satisfies these three encoding conditions. Deriving the encoding conditions from complex pure states and Pauli expectation values is outside the selected Lean statement. The result imposes no subgroup or equimodularity condition on the table. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

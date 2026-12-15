@@ -1,0 +1,30 @@
+{
+  "area": "MagneticHolonomy",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "magnetic-holonomy-gauge-qms-ricci-collapse",
+      "url": "https://github.com/lluiseriksson/magnetic-holonomy-gauge-qms-ricci-collapse",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Single-edge gauge-transport identities for 2 × 2 Gaussian-integer matrices"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/magnetic-holonomy-gauge-qms-ricci-collapse/blob/e15c4687fb1bc9a4d6d966932925141afec74206/lean/MagneticHolonomyRicci.lean"
+      ],
+      "notes": "The defined edge difference conjugates the target by diag(u,1) and subtracts the source. The selected statements give the unit-phase identity result, the action on off-diagonal observables and the lower-right entries of associated quadratic and cross terms. The statements concern one encoded edge over Gaussian integers. A graph generator, quantum Markov semigroup, spectral discontinuity and Ricci curvature are outside the selected claims. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

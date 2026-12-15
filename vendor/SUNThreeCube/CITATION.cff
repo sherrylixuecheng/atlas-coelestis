@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Exact U(N) and QCD SU(3) Three-Cube Constants, a Universal 8/3 Ratio, and the High-Rank Breakdown of the SU(2) Embedding at SU(6), SU(19) and SU(43)"
+message: "If you use this work, please cite it using this metadata."
+type: article
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: Independent Researcher, Östersund, Sweden
+    email: editor@airr.science
+date-released: "2026-12-12"
+identifiers:
+  - type: other
+    value: "ARR-2026-211HGS5FG89JF8SQ"
+repository-code: "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4"
+license: MIT

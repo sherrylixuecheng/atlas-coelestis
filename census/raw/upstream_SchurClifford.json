@@ -1,0 +1,31 @@
+{
+  "area": "SchurClifford",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "schur-clifford-frontier",
+      "url": "https://github.com/0thernes/schur-clifford-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Schur-defect criteria for coset-invariant CSS phase polynomials"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/schur-clifford-frontier/blob/85ad40a9d20816d917f999f17ecab2fcd3b3ab7b/lean/SchurClifford/Pillar2Defect.lean#L133",
+        "https://github.com/0thernes/schur-clifford-frontier/blob/85ad40a9d20816d917f999f17ecab2fcd3b3ab7b/lean/SchurClifford/Pillar2Defect.lean#L276"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from zenodo-2026-11-28. Finite vectors over the upstream commutative-ring interface, subspaces CX contained in D, degree d at least one, and a coefficient vector in the d-th Schur defect. The local power phase on D is unchanged under translation by any vector of CX. This is an algebraic invariance statement without a unitary implementation theorem. Same ring and finite subspaces, a cubic Schur-defect vector, and a witness r in D where six times the cubic phase is nonzero. The cubic phase is CX-translation-invariant on D and fails the upstream finite-difference predicate for degree at most two. The sufficient witness is stronger than nonzero phase alone over general rings. The declaration does not assert the converse or a logical-unitary classification."
+    }
+  ],
+  "gaps": []
+}

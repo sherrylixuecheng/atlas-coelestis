@@ -1,0 +1,36 @@
+{
+  "area": "SU2ThreeCube",
+  "searched": "Pinned author tag and selected Lean modules",
+  "entries": [
+    {
+      "name": "su2-three-cube-spectral-curvature-lean4",
+      "url": "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Unit-quaternion three-cube spectral-curvature inequalities"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/tree/844335db6580169d58d30cf666e0ce13ba6ae7c6",
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/blob/844335db6580169d58d30cf666e0ce13ba6ae7c6/LICENSE",
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/blob/844335db6580169d58d30cf666e0ce13ba6ae7c6/CITATION.cff",
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/blob/844335db6580169d58d30cf666e0ce13ba6ae7c6/lean/m4-3cube-lean/ThreeCube/Basic.lean",
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/blob/844335db6580169d58d30cf666e0ce13ba6ae7c6/lean/m4-3cube-lean/ThreeCube/Identities.lean",
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/blob/844335db6580169d58d30cf666e0ce13ba6ae7c6/lean/m4-3cube-lean/ThreeCube/Key.lean",
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/blob/844335db6580169d58d30cf666e0ce13ba6ae7c6/lean/m4-3cube-lean/ThreeCube/Bounds.lean",
+        "https://github.com/lluiseriksson/su2-three-cube-spectral-curvature-lean4/blob/844335db6580169d58d30cf666e0ce13ba6ae7c6/lean/m4-3cube-lean/ThreeCube/Family.lean"
+      ],
+      "notes": "Author tag v1.0.0. Six unit-quaternion links in the defined hexagon model, with face cost S_f and equatorial cost S_h formed from 1 minus the real inner product and the real part of the holonomy. Finite deterministic group inequalities. No continuum, probabilistic or mass-gap result is selected. Targeted Lake and selected declaration axiom checks passed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

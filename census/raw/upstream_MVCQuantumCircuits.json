@@ -1,0 +1,30 @@
+{
+  "area": "MVCQuantumCircuits",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "mvc-quantum-circuits-lean4",
+      "url": "https://github.com/sntntHb/mvc-quantum-circuits-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Exact qutrit gate identities: scaled unitarity, non-duality and Weyl operator transport"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/sntntHb/mvc-quantum-circuits-lean4/blob/d0f1c258e4414a0d4a948947bd83031168aeeb97/MVCClassification.lean"
+      ],
+      "notes": "Selected declarations only. Selected explicit 9x9 gate identities over the upstream pair-of-integers Eisenstein representation EInt. U_q3_3 has U†U=9I, a nonzero off-diagonal Gram entry after dual realignment, and exact left/right Weyl transport identities. Source unchanged and compiled with standard axioms on Atlas Lean 4.37.0-rc2. The complex embedding/normalization U/3 and connection of these exact identities to full circuit dynamics are interpretation steps, not separate imported Lean theorems. No admission of the README's complete classification/refutation claims. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

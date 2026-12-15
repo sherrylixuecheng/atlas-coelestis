@@ -1,0 +1,31 @@
+library = "ZeroOneCRNT"
+commit = "b8a243ac46ff2744e480cd77500ff9a87a63386d"
+modules = ["ZeroOneCRNT.Basic", "ZeroOneCRNT.Reduction", "ZeroOneCRNT.Cone42", "ZeroOneCRNT.WitnessM5", "ZeroOneCRNT.MinimalWitnesses", "ZeroOneCRNT.Cone42Witness"]
+direction = 16
+id = "KN-15"
+name = "Four positive steady states and linear bistability in a three-species seven-reaction network"
+status = "imported"
+setting = "finite-dim"
+note = "For the specific cone42M7 mass-action system with rate list (1,1,3,9,12,1,1), two of the four positive steady states have all Jacobian eigenvalues in the open left half-plane. No claim is made about basins of attraction or other rate choices."
+
+[[proposition]]
+id = "KN-15.1"
+module = "ZeroOneCRNT.Cone42Witness"
+lean = "ZeroOneCRNT.exists_cone42_m7_exactly_four_pos_ss_bistable"
+name = "Exactly four nondegenerate positive steady states, two satisfying the Routh–Hurwitz stability criterion"
+assumptions = "固定三物种网络 cone42M7 的七个反应及按该顺序给定的速率常数 (1,1,3,9,12,1,1)。"
+conclusion = "恰有四个正稳态且均非退化。按第一分量递增排列，第一和第三个稳态满足 Routh–Hurwitz 稳定性判据，另两个不满足。"
+gap = "固定网络与速率的构造性结果，不给出吸引域或全局动力学。"
+role = "result"
+title = "accurate"
+
+[[proposition]]
+id = "KN-15.2"
+module = "ZeroOneCRNT.Cone42Witness"
+lean = "ZeroOneCRNT.cone42M7_det_neg_iff_charpoly_root_re_neg"
+name = "Negative Jacobian determinant characterizes linear stability at positive steady states of cone42M7"
+assumptions = "u 的三个分量均为正，且在指定的 cone42M7Rates 下反应速率场 f(u) 为零。"
+conclusion = "雅可比行列式为负，当且仅当雅可比矩阵特征多项式的所有复根实部均为负。"
+gap = "仅适用于这一组反应与速率的正稳态，行列式为负并非任意三维系统的充分稳定条件。"
+role = "result"
+title = "accurate"

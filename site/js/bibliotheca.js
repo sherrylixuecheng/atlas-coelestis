@@ -52,9 +52,8 @@ window.Bibliotheca = (() => {
     addEventListener('storage',event=>{
       if(storedRoute!==undefined){
         const current=AtlasAtomicStorage.read(key);
-        if(current.error)saveProblem='unavailable';
-        else if(current.legacyChanged||current.legacy!==storedRoute.legacy)saveProblem='legacy-changed';
-        else if(current.version!==storedRoute.version)saveProblem='changed';
+        const problem=AtlasAtomicStorage.compare(current,storedRoute);
+        if(problem)saveProblem=problem;
         routeStatus();
       }
     });

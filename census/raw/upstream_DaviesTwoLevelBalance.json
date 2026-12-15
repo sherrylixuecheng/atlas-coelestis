@@ -1,0 +1,31 @@
+{
+  "area": "DaviesTwoLevelBalance",
+  "searched": "Pinned source and declarations",
+  "entries": [
+    {
+      "name": "rate-inheritance-davies-tfim-v2",
+      "url": "https://github.com/lluiseriksson/rate-inheritance-davies-tfim-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "1 selected and dependency files",
+      "sorry": "none in named proofs",
+      "directions": [
+        {
+          "n": 10,
+          "items": [
+            "Stationarity and weighted symmetry of a two-level Davies dissipator"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/rate-inheritance-davies-tfim-v2/blob/1a0e79e08753d01b2d7fec4f9b394ae550c7b53f/lean/RateInheritanceDavies.lean#L867",
+        "https://github.com/lluiseriksson/rate-inheritance-davies-tfim-v2/blob/1a0e79e08753d01b2d7fec4f9b394ae550c7b53f/lean/RateInheritanceDavies.lean#L893"
+      ],
+      "notes": "The Schrödinger dissipator on diag(p₀,p₁) is the zero matrix. The explicitly defined transpose-based KMS bilinear form gives the same value with the dissipator acting in either slot. The model is a two-by-two transpose model over the source rational quotient. The balance equations are explicit assumptions. No Gibbs normalization, positivity, completely positive semigroup, spin-chain or convergence estimate is established. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

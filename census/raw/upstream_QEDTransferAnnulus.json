@@ -1,0 +1,30 @@
+{
+  "area": "QEDTransferAnnulus",
+  "searched": "Pinned public upstream commit and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "vacuum-relative-stability",
+      "url": "https://github.com/aravindkarthigeyan/vacuum-relative-stability",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Centered trace positivity and transfer annulus for finite Dirac–Clifford histories"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/aravindkarthigeyan/vacuum-relative-stability/blob/5cc384467baa0157fcd2a494135cbdad32768e8f/lean/Core/PaperA/Provider/PositivityAndTransferAnnulus.lean"
+      ],
+      "notes": "For finite Dirac–Clifford transfer matrices built from admissible piecewise-constant free and kick steps with a positive mass floor and positive total free time, the centered trace is positive real. Roots of the characteristic polynomial split across an annulus and pair by inverse complex conjugation, with multiplicity. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -69,3 +69,13 @@ test('malformed isolated data fails closed', async () => {
   assert.equal((await api.write('key', state, 'draft')).status, 'unavailable');
   assert.equal(values.get(api.keyFor('key')), 'broken');
 });
+
+test('compares current and baseline storage without conflating legacy edits', () => {
+  const {api}=setup();
+  const baseline={version:'v1',legacy:'old'};
+  assert.equal(api.compare({error:'unavailable'},baseline),'unavailable');
+  assert.equal(api.compare({version:'v2',legacy:'old',legacyChanged:true},baseline),'legacy-changed');
+  assert.equal(api.compare({version:'v2',legacy:'new'},baseline),'legacy-changed');
+  assert.equal(api.compare({version:'v2',legacy:'old'},baseline),'changed');
+  assert.equal(api.compare({version:'v1',legacy:'old'},baseline),'');
+});

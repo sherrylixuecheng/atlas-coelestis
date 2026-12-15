@@ -17,7 +17,8 @@ window.Nocturne = (() => {
       <path d="M19 14a6 6 0 0 0 5 10 5.5 5.5 0 0 1-5-10" fill="#fff0be"/>
       <circle cx="20" cy="20" r="1.4" fill="#0c1825"/>
     </svg>`;
-    document.querySelector('#zoom').insertBefore(entry,document.querySelector('#veil'));
+    if(api.container) api.container.append(entry);
+    else document.querySelector('#zoom').insertBefore(entry,document.querySelector('#veil'));
     entry.onclick=open;
     window.addEventListener('message',event=>{
       if(event.origin!==location.origin || event.source!==player || event.data?.type!=='nocturne')return;

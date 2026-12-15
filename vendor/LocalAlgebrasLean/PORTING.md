@@ -1,0 +1,1 @@
+Unchanged dependency of QI-06, from [LocalAlgebrasLean](https://github.com/etjoa002/LocalAlgebrasLean/tree/060af367814fd7fb05da03322e24890868e26178) under Apache-2.0. Only the following modules are included: LocalAlgebrasLean.Region.Basic, LocalAlgebrasLean.Lattice.Basic, LocalAlgebrasLean.Net.Basic, LocalAlgebrasLean.Qudit.Config. No porting changes.

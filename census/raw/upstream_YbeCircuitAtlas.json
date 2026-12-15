@@ -1,0 +1,31 @@
+{
+  "area": "YbeCircuitAtlas",
+  "searched": "Pinned GitHub release and named declarations",
+  "entries": [
+    {
+      "name": "ybe-perfect-tensor-atlas",
+      "url": "https://github.com/0thernes/ybe-perfect-tensor-atlas",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "2 selected and dependency modules",
+      "sorry": "none in named proofs",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Boolean circuit realization of a four-state Yang–Baxter map"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/ybe-perfect-tensor-atlas/blob/2ff4c2e2d2236ebb0325e70f7b5040ff16fd29fc/lean/YbeAtlas/QuantumBridge.lean#L248",
+        "https://github.com/0thernes/ybe-perfect-tensor-atlas/blob/2ff4c2e2d2236ebb0325e70f7b5040ff16fd29fc/lean/YbeAtlas/QuantumBridge.lean#L263"
+      ],
+      "notes": "For all two-symbol inputs the four output bits encode the two components of the specified Yang–Baxter map. The circuit also equals the explicit Boolean map recorded in the source and squares to identity. The 121 and 212 compositions produce exactly the same output tuple for all inputs. The results concern exact computational-basis bit maps. Statevector entanglement, perfect-tensor or AME properties, and gate-count optimality are outside the selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

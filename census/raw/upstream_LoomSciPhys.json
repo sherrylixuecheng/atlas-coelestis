@@ -1,0 +1,57 @@
+{
+  "area": "LoomSciPhys",
+  "searched": "Pinned release and named declarations",
+  "entries": [
+    {
+      "name": "loomsciformal",
+      "url": "https://github.com/jiyanjiang/loomsciformal",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.12.0",
+      "last_push": "unknown",
+      "size": "1 selected and dependency modules",
+      "sorry": "none in audited declarations",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Explicit eigenvector equations for the uniform three-spin Heisenberg triangle"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/jiyanjiang/loomsciformal/blob/519d5114d908dc0ef8132442c3ede4a4f055b9b0/lean/LoomSciPhys/ThreeSpinHeisenberg.lean#L169",
+        "https://github.com/jiyanjiang/loomsciformal/blob/519d5114d908dc0ef8132442c3ede4a4f055b9b0/lean/LoomSciPhys/ThreeSpinHeisenberg.lean#L192",
+        "https://github.com/jiyanjiang/loomsciformal/blob/519d5114d908dc0ef8132442c3ede4a4f055b9b0/lean/LoomSciPhys/ThreeSpinHeisenberg.lean#L92"
+      ],
+      "notes": "Multiplication by the specified matrix acts on each displayed quartet vector by the scalar 3J/4. The four displayed doublet vectors have eigenvalue −3J/4. The resulting matrix equals its conjugate transpose. The selected statements concern the explicit eight-component spin triangle. They do not prove that the displayed vectors form a basis or derive a thermodynamic spectral gap. Human scientific review pending."
+    },
+    {
+      "name": "loomsciformal",
+      "url": "https://github.com/jiyanjiang/loomsciformal",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.12.0",
+      "last_push": "unknown",
+      "size": "6 selected and dependency modules",
+      "sorry": "none in audited declarations",
+      "directions": [
+        {
+          "n": 48,
+          "items": [
+            "One-particle and occupation-state zero modes of the open SSH chain at vanishing intracell hopping"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/jiyanjiang/loomsciformal/blob/519d5114d908dc0ef8132442c3ede4a4f055b9b0/lean/LoomSciPhys/SSHChainZeroModes.lean#L79",
+        "https://github.com/jiyanjiang/loomsciformal/blob/519d5114d908dc0ef8132442c3ede4a4f055b9b0/lean/LoomSciPhys/SSHChainZeroModes.lean#L116",
+        "https://github.com/jiyanjiang/loomsciformal/blob/519d5114d908dc0ef8132442c3ede4a4f055b9b0/lean/LoomSciPhys/SSHChainGlobalZero.lean#L61"
+      ],
+      "notes": "Both components on every interior dimer are zero. The one-particle vector vanishes on all interior dimer sites. The second-quantized Hamiltonian annihilates the specified occupation-basis state. The claims apply at v=0. They do not classify the full many-body kernel, extend to nonzero intracell hopping, or establish a topological phase invariant. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,37 @@
+{
+  "area": "NestedFlow",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "nested-flow-equations-deposit",
+      "url": "https://github.com/davidtswanson903/nested-flow-equations-deposit",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 1,
+          "items": [
+            "Madelung residual identity for a nonvanishing polar wavefunction"
+          ]
+        },
+        {
+          "n": 35,
+          "items": [
+            "Optical null cone of a static conformally flat interval"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/83759bef3285c09c97d983b4a5accefa6b6639be/lean/NestedFlow/Schrodinger.lean",
+        "https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/83759bef3285c09c97d983b4a5accefa6b6639be/lean/NestedFlow/LightCone.lean"
+      ],
+      "notes": "Real amplitude exponent, phase and potential on real time and three Cartesian spatial coordinates, with nonzero λ and supplied first time and first and second diagonal spatial derivatives. The selected identity relates the Schrödinger residual to Hamilton–Jacobi and continuity residuals for the given exponential wavefunction. Its squared norm equals the defined positive density. The scope is the supplied polar representation and excludes nodal wavefunctions and a global phase construction. For a supplied pointwise real scaling U, time increment dt, real parameter c and three spatial increments dx, the specified static interval and the optical interval with refractive index exp(2U) vanish on the same increments. The result concerns squared interval algebra. Propagation equations and metric dynamics lie outside this model. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

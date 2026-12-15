@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Quantum Dilaton Special Series Vol. VII Capstone - Lean 4.36.0 Formal Verification Archive"
+message: "If you use this formal verification archive, please cite the Capstone preprint, companion software, and this Lean 4.36.0 archive."
+type: software
+authors:
+  - family-names: "Ghulam-e-Shah-e-Unmani"
+    given-names: "Arya Arunachala Ananda"
+    affiliation: "BhutaDamaraSena R&D Labs, Aghora Abraham Global LLC, Albuquerque, NM, USA"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: "CC-BY-4.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24857493"
+    description: "Vol. VII Capstone Preprint DOI"
+  - type: doi
+    value: "10.5281/zenodo.24882514"
+    description: "Vol. VII Capstone Companion Software DOI"

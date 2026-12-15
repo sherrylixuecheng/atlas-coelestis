@@ -1,0 +1,15 @@
+{
+  "title": "Applied Hodge-Jacobi Computational Physics Special Series Vol. I - Lean 4.36.0 Formal Verification Archive",
+  "upload_type": "software",
+  "license": "cc-by-4.0",
+  "creators": [{
+    "name": "Ghulam-e-Shah-e-Unmani, Arya Arunachala Ananda",
+    "affiliation": "BhutaDamaraSena R&D Labs / Aghora Abraham Global LLC",
+    "orcid": "0009-0004-5288-3949"
+  }],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25158842", "relation": "isSupplementTo", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25190363", "relation": "isCompiledBy", "scheme": "doi"}
+  ],
+  "keywords": ["Lean 4.36.0", "Discrete Exterior Calculus", "Magnetic Helicity", "Yee-DEC Maxwell", "Hodge-1 Laplacian", "Solinas", "SovereignQuadKernel64"]
+}

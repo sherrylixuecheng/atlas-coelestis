@@ -1,0 +1,39 @@
+{
+  "area": "DampedPendulumExactSeries",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "damped-nonlinear-pendulum-exact-series",
+      "url": "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.37.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 32,
+          "items": [
+            "Exact convergent angle series in forward and bilateral charts for the damped nonlinear pendulum"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/Model.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/ComplexODE.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/Trajectory.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/TimeMaps.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/Domains.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/Series.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/InverseCoefficients.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/MittagLeffler.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries/SeriesBoundary.lean",
+        "https://github.com/carlosm-silva/damped-nonlinear-pendulum-exact-series/blob/a496674cbde0ddf8895f4439e2ba1b774a637878/lean-proof/Mechanics/Mechanics/ExactSeries.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v1.0.0. In physical time the damped pendulum model has nonnegative damping, positive gravity, and arbitrary initial time, angle, and velocity. The angle of its unique trajectory has unique exact-series coefficients in each of the specified forward and bilateral charts. The convergence and tail estimates apply on each chart's stated time domain. This is a time-domain series result, separate from the undamped period formula. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -4,8 +4,8 @@ body {margin:0;background:#030c1b;color:var(--ivory);font:15px/1.5 var(--serif)}
 #chart {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #chart:active {cursor:grabbing}
 #chart:focus-visible {outline:1px solid var(--gold-soft);outline-offset:-2px}
-header,nav,.reading,#guide,.load-state {position:fixed;z-index:1;text-shadow:0 1px 6px #000}
-header {inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 3vw 46px;background:linear-gradient(#030b1bee,transparent);pointer-events:none}
+.atlas-room > header,.atlas-room > nav,.reading,#guide,.load-state {position:fixed;z-index:1;text-shadow:0 1px 6px #000}
+.atlas-room > header {inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 3vw 46px;background:linear-gradient(#030b1bee,transparent);pointer-events:none}
 a,button,summary {pointer-events:auto;color:var(--gold);font:inherit;text-decoration:none;cursor:pointer}
 a:hover,button:hover,summary:hover {color:white}
 h1 {position:absolute;left:50%;transform:translateX(-50%);margin:0;font:normal 24px var(--display-zh);letter-spacing:.12em;white-space:nowrap}
@@ -19,7 +19,7 @@ details p {color:var(--muted);font-size:13px;margin:0}
 .legend canvas {display:block;width:18px;height:18px}
 .legend-line { width:18px; border-top:1px solid #a4dfff80; }
 
-nav {bottom:max(18px,env(safe-area-inset-bottom));right:3vw;display:flex;align-items:center;border:1px solid var(--gold-soft);border-radius:28px;background:#051122c9}
+.atlas-room > nav {bottom:max(18px,env(safe-area-inset-bottom));right:3vw;display:flex;align-items:center;border:1px solid var(--gold-soft);border-radius:28px;background:#051122c9}
 button {border:none;background:none;padding:8px 12px;min-width:42px;min-height:42px}
 #advance,#retreat {font-size:19px}
 #guide,.load-state {margin:0;left:3vw;bottom:30px;pointer-events:none;color:#d5dfef;font-size:14px}
@@ -30,14 +30,29 @@ button {border:none;background:none;padding:8px 12px;min-width:42px;min-height:4
 .reading .eyebrow {font-size:11px;letter-spacing:.15em;color:var(--brass)}
 #dismiss {position:absolute;right:0;top:0;font-size:20px}
 @media(max-width:760px){
-  header {padding:14px 12px 32px;font-size:12px}
+  .atlas-room > header {padding:14px 12px 32px;font-size:12px}
   h1 {font-size:18px}
   h1 i {display:none}
   .back {max-width:28vw}
   details[open] {position:absolute;right:10px;top:10px;max-width:94vw}
-  nav {right:50%;transform:translateX(50%);white-space:nowrap}
+  .atlas-room > nav {right:50%;transform:translateX(50%);white-space:nowrap}
   #guide {bottom:76px;width:94vw;text-align:center;font-size:12px}
   .reading {bottom:82px;max-height:55dvh;overflow:auto}
   .reading h2 {font-size:19px}
   main:has(.reading:not([hidden])) #guide {display:none}
 }
+.finder {position:fixed;z-index:3;top:94px;left:3vw;width:min(330px,70vw);text-shadow:0 1px 6px #000}
+.finder label {display:block;color:var(--gold);font-size:12px;letter-spacing:.04em}
+.finder input {width:100%;padding:9px 12px;border:1px solid #ae9069;border-radius:3px;background:#071425ed;color:#f6eddd;font:inherit}
+.finder input:focus-visible,.finder button:focus-visible,.motion:focus-visible {outline:2px solid #f4d39b}
+#results:not(:empty) {max-height:min(45vh,360px);overflow:auto;background:#071425f5;border:1px solid #ae9069}
+#results button {display:block;width:100%;text-align:left;font-size:13px;border-bottom:1px solid #b6986430}
+#hover-preview {position:fixed;z-index:2;pointer-events:none;max-width:260px;padding:5px 9px;background:#071425e8;border:1px solid #ae9069;color:#f5e3c4;font-size:12px}
+.compass {position:fixed;right:3vw;top:100px;z-index:1;width:68px;height:68px;border:1px solid #ae9069;border-radius:50%;display:grid;place-content:center;text-align:center;color:#d6b779;text-shadow:0 1px 5px #000;pointer-events:none}
+.compass span {font-size:22px;line-height:1;display:block}.compass small {font-size:7px;letter-spacing:.12em}
+.motion {position:fixed;z-index:2;right:3vw;top:178px;padding:4px 10px;border:1px solid #ae9069;background:#071425d9;font-size:12px}
+@media(max-width:760px){.finder {top:70px;left:12px;width:min(280px,70vw)} .compass {top:72px;right:12px;width:48px;height:48px}.compass small {font-size:5px}.motion {top:126px;right:12px} #hover-preview {display:none}}
+#vr-entry {margin-left:auto;margin-right:2vw}
+.atlas-room > header:has(details[open]) {z-index:5;align-items:flex-start}
+@media(max-width:960px){h1 i {display:none}}
+@media(max-width:540px){h1 {display:none}}

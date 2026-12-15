@@ -1,0 +1,25 @@
+library = "BranchingConvergence"
+commit = "22ea76119cb5a0e83ca738964338c49061cdb9a8"
+modules = ["CyclicDualPhos.Q5Model", "CyclicDualPhos.Q5FractionModel", "CyclicDualPhos.Q5PhysicalModel", "CyclicDualPhos.Q5Storage", "CyclicDualPhos.Q5Free", "CyclicDualPhos.Q5Global", "CyclicDualPhos.Q5Limit", "CyclicDualPhos.Q5Fraction", "CyclicDualPhos.Q5Load", "CyclicDualPhos.Q5Dynamics", "CyclicDualPhos.Q5Physical"]
+direction = 16
+id = "KN-17"
+name = "Branching network convergence under a small load condition"
+status = "imported-partial"
+setting = "finite-dim"
+note = "Selected finite reaction-network result only. No experimental or independent human scientific review."
+
+[upstream]
+repo = "https://github.com/chanhopk/branching-threshold-convergence"
+license = "MIT"
+pin = "v4.36.0"
+
+[[proposition]]
+id = "KN-17.1"
+module = "CyclicDualPhos.Q5Physical"
+lean = "CyclicDualPhos.Q5.Physical.physical_load"
+name = "Unique interior steady state and global convergence under the explicit small-load bound"
+assumptions = "A nonempty finite routing index type, Routing and Chemistry structures carrying their explicit physical positivity and routing constraints; total substrate S > 0; singleton q_i=1; every paired site satisfies c2_i*S < q_i*c1_i*(J_i+S)."
+conclusion = "There exists a unique interior physical steady state in the conserved simplex; every initial state in that simplex has a physical solution and every such solution converges to the steady state as time tends to infinity."
+gap = "No whole-library or experimental validation."
+role = "result"
+title = "accurate"

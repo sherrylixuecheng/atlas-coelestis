@@ -1,0 +1,30 @@
+{
+  "area": "LongRange1D",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "long-range-1d",
+      "url": "https://github.com/MatteoScandi/long-range-1d",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "Imaginary-time norm divergence in an explicit one-dimensional dyadic qubit chain"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/MatteoScandi/long-range-1d/blob/17a873f204ee8987b8b9e042aae150b35f22ae66/Paper/Proofs/Theorem3.lean"
+      ],
+      "notes": "Explicit dyadic qubit Hamiltonians on intervals [−2ᵏ, 2ᵏ], ξ > 0 and ε < 1. Divergence uses the stated lower bound on |s|. The real and complex norms of the evolved X₀ diverge above the threshold. The bundle gives a finite-volume lower bound for s ≥ 0 and the divergence threshold for the rescaled real interaction. Specific interaction and sequence of volumes. The physical quasi-exponential regime uses 0 < ε < 1. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

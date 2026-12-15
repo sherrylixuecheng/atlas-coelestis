@@ -6,8 +6,10 @@
 - Scope: the atlas rule "port only the import closure of modules that supply catalogue entries". Modules that
   supply an exact or partial entry: `ClassicalMechanics.LiouvilleFlow` (MD-01), `ClassicalMechanics.DimensionalAnalysis`
   (FD-05), `ClassicalMechanics.Virial` (MD-08), `ClassicalMechanics.NormalModes` and
-  `ClassicalMechanics.SmallOscillations` (VR-01), `ContinuumMechanics.Fluids.Viscous` (CE-05).
-- Copied: the import closure of those six modules (15 files), and `LICENSE`:
+  `ClassicalMechanics.SmallOscillations` (VR-01), `ContinuumMechanics.Fluids.Viscous` (CE-05),
+  `ContinuumMechanics.Elastostatics.Korn` (EA-17), `ContinuumMechanics.Elastostatics.NavierLame` (EA-18),
+  `ContinuumMechanics.Elastostatics.Torsion` (EA-19).
+- Copied: the import closure of those modules (15 files), and `LICENSE`:
   `ClassicalMechanics/{DimensionalAnalysis,Hamiltonian,LiouvilleFlow,Noether,NormalModes,Particles,SmallOscillations,Vector,Virial}.lean`,
   `ContinuumMechanics/Elastostatics/{Korn,NavierLame,Torsion,Variational}.lean`,
   `ContinuumMechanics/Fluids/{Ideal,Viscous}.lean`.
@@ -41,3 +43,5 @@ Regenerate the diff (upstream checkout at the commit above in `src/lean-mechanic
 
     for f in $(cd vendor/lean-mechanics && find . -name '*.lean'); do
       diff -u src/lean-mechanics/$f vendor/lean-mechanics/$f; done
+
+- `ClassicalMechanics/Vector.lean`: reuse the Atlas cross-product derivative lemma; the public statement is unchanged. Fixer: unknown.

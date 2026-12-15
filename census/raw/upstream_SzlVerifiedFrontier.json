@@ -1,0 +1,31 @@
+{
+  "area": "SzlVerifiedFrontier",
+  "searched": "Pinned release and selected Lean declarations",
+  "entries": [
+    {
+      "name": "szl-verified-frontier",
+      "url": "https://github.com/szl-holdings/szl-verified-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Thickness perturbation bound for a single lossless propagation factor"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/szl-holdings/szl-verified-frontier/blob/371acbfc3bcbc2153da935d9977386783fd297f6/lean-mathlib/SzlVerifiedFrontier/Mathlib.lean",
+        "https://github.com/szl-holdings/szl-verified-frontier/blob/371acbfc3bcbc2153da935d9977386783fd297f6/lean-mathlib/SzlVerifiedFrontier/Sensitivity.lean"
+      ],
+      "notes": "For a fixed real wavenumber k≥0 and arbitrary real d and δ, the complex propagation factor P(d)=exp(idk) obeys |P(d+δ)−P(d)|≤k|δ|. The derivative and unit-modulus identities are supporting steps. This result bounds the scalar factor in an ideal lossless layer. It gives no bound for multilayer reflection, transmission, absorption, or an experimental device."
+    }
+  ],
+  "gaps": []
+}

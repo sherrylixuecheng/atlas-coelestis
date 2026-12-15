@@ -1,0 +1,30 @@
+{
+  "area": "TwoBodyDerivatives",
+  "searched": "Pinned public upstream commit and selected Lean declaration inspection",
+  "entries": [
+    {
+      "name": "two-body-lambert-liouvillian-lean4",
+      "url": "https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.33.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 32,
+          "items": [
+            "Jerk of a collision-free inverse-square trajectory"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4/blob/221dd8aec2e5ab08d512ea7222daeb37944d0b01/TwoBodyProof/Mechanics/DerivativeClosure.lean"
+      ],
+      "notes": "The third and fourth derivatives of position have explicit formulas for collision-free inverse-square trajectories in a real inner-product space, assuming the position and velocity equations and constant K = ‖v‖² − 2μ/‖r‖. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

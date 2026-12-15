@@ -13,7 +13,20 @@ const originLabels = {
 // What one source of an entry is: the proof's contribution for a local file, the file state upstream.
 function originLabel(th,s,tr) {
   if (!s.url && th.status==='stated') return Atlas.statusLabel(th.status,tr);
-  return tr(...originLabels[s.url?s.state:(th.contribution||'unknown')]);
+  if (!s.url) {
+    const kind=tr(...originLabels[th.contribution||'unknown']);
+    return th.by ? kind+' · '+tr('证明者为 ','Proved by ')+th.by : kind;
+  }
+  return importCredit(s.name,s.fixed_by,s.state,tr);
+}
+function importCredit(source,model,state,tr) {
+  const library=source.split(':')[0];
+  const imported=tr('导入自 ','Imported from ')+library;
+  if (model && model!=='unknown')
+    return tr('导入自 '+library+'，由 '+model+' 修正','Imported from '+library+' and fixed by '+model);
+  if (model==='unknown' || state==='modified')
+    return imported+tr(' · 含本地修改，修正者待核',' · Locally modified, fixer unknown');
+  return !state || state==='external' ? imported : imported+' · '+tr(...originLabels[state]);
 }
 function leanSources(th,zh) {
   const text=Atlas.translator(()=>zh?'zh':'en'), esc=Atlas.escape;
@@ -26,7 +39,6 @@ function leanSources(th,zh) {
     const upstream=directory?text('上游目录','Upstream directory'):text('上游原文','Upstream source');
     return `<div class="lean-source"><b>${esc(state)}</b>
       <small>${esc(s.name)}${directory&&s.count?' · '+s.count+' .lean':''}</small>
-      ${local&&th.by?`<small>${esc(th.by)}</small>`:''}
       ${local||s.path?link(url,read):''} ${s.url?link(s.url,upstream):''}</div>`;
   }).join('');
 }

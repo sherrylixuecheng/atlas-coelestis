@@ -1,0 +1,36 @@
+--- a/GECPKernelStructure/Matrix/CauchyBinet.lean
++++ b/GECPKernelStructure/Matrix/CauchyBinet.lean
+@@ -83,9 +83,10 @@
+     · have hSort : Tuple.sort (q.1 ∘ τ) = τ⁻¹ := by
+         apply (Tuple.eq_sort_iff.mpr ⟨?_, ?_⟩).symm
+         · simpa [Function.comp_assoc] using q.2.monotone
+-        · intro i j hij hEq
+-          exact (hij.ne (q.2.injective (by
+-            simpa [Function.comp_apply] using hEq))).elim
++        · intro i j _ hEq
++          have heq : i = j := q.2.injective (by simpa [Function.comp_apply] using hEq)
++          subst j
++          exact le_rfl
+       simp [hSort]
+ 
+ /-- Cauchy--Binet indexed by increasing intermediate-index tuples. -/
+--- a/GECPKernelStructure/Fermionic/ExponentialTotalPositivity.lean
++++ b/GECPKernelStructure/Fermionic/ExponentialTotalPositivity.lean
+@@ -44,7 +44,7 @@
+     P.signVariations < P.support.card := by
+   generalize hc : P.support.card = c
+   induction c using Nat.strong_induction_on generalizing P with
+-  | h c ih =>
++  | ind c ih =>
+       by_cases hErase : P.eraseLead = 0
+       · have hCard : P.support.card = 1 :=
+           P.card_support_eq_one_of_eraseLead_eq_zero hP hErase
+@@ -84,7 +84,7 @@
+   let P : Polynomial ℝ :=
+     ∑ j : Fin n, Polynomial.monomial (exponents j) (coefficients j)
+   have hCoeff (j : Fin n) : P.coeff (exponents j) = coefficients j := by
+-    simp [P, Polynomial.coeff_monomial, exponents_inj.eq_iff]
++    simp [P, Polynomial.coeff_monomial, Finsupp.single_apply, exponents_inj.eq_iff]
+   have hP : P ≠ 0 := by
+     intro hPZero
+     apply coefficients_ne

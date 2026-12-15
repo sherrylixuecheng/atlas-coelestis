@@ -1,0 +1,30 @@
+{
+  "area": "MaxwellThreeEqualCharges",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "maxwell-three-equal-charges-lean",
+      "url": "https://github.com/yooeonwoo/maxwell-three-equal-charges-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 33,
+          "items": [
+            "Maxwell equilibrium bound for three point charges of equal magnitude"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/yooeonwoo/maxwell-three-equal-charges-lean/blob/7071d9b92fa329003551f1dbd4ad5365b55b8619/Solution.lean"
+      ],
+      "notes": "Three pairwise distinct points in Euclidean three-space, real nonzero charges of equal absolute value, and nondegenerate Hessian of the inverse-distance potential at every off-source critical point. The theorem treats exactly three point charges of equal nonzero magnitude. Unequal magnitudes, larger charge configurations and degenerate equilibria are outside the bound. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

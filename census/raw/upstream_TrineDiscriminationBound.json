@@ -1,0 +1,33 @@
+{
+  "area": "TrineDiscriminationBound",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "obscure-conjectures",
+      "url": "https://github.com/study8677/obscure-conjectures",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Abstract trine measurement and discrimination inequalities for self-adjoint involutions"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/study8677/obscure-conjectures/blob/82d5c527d0175dc42acdf87b186da31673071e95/quantum-trine-discrimination-bound/lean/TrineBound/Z3.lean",
+        "https://github.com/study8677/obscure-conjectures/blob/82d5c527d0175dc42acdf87b186da31673071e95/quantum-trine-discrimination-bound/lean/TrineBound/FreeGroup.lean",
+        "https://github.com/study8677/obscure-conjectures/blob/82d5c527d0175dc42acdf87b186da31673071e95/quantum-trine-discrimination-bound/lean/TrineBound/Certificate.lean",
+        "https://github.com/study8677/obscure-conjectures/blob/82d5c527d0175dc42acdf87b186da31673071e95/quantum-trine-discrimination-bound/lean/TrineBound/Main.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release v1.3.0. The custom ordered-field and star-algebra interfaces support three explicit effects that sum to one and are nonnegative under positive linear functionals. A sum-of-squares certificate bounds the weighted functional expression by (√3/2 − 2/3) times total mass, with a normalized specialization. Concrete complex matrix instances and the Helstrom optimization bridge remain outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

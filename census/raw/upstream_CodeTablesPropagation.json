@@ -1,0 +1,31 @@
+{
+  "area": "CodeTablesPropagation",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "codetables.de-",
+      "url": "https://github.com/Mehardeep-Singh-GG/codetables.de-",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.16.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Puncturing and Type II shortening for finite-field stabilizer codes"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Mehardeep-Singh-GG/codetables.de-/blob/c0113915d92e2525356c44fdca0393d778295fcb/lean/QecCert/QecCert/Symplectic.lean",
+        "https://github.com/Mehardeep-Singh-GG/codetables.de-/blob/c0113915d92e2525356c44fdca0393d778295fcb/lean/QecCert/QecCert/Propagation.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from release release. In the encoded trace-symplectic model, pure puncturing of an n-site code with distance at least d ≥ 2 gives a pure (n−1)-site code with one more logical degree and distance at least d−1. Binary Type II shortening gives conditional nonexistence implications from parameters [23,1,9] to [24,0,10], with separate lower-bound and exact-distance predicates. The selected modules do not provide the premise or validate a record-code certificate. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

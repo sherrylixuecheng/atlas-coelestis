@@ -1,0 +1,32 @@
+{
+  "area": "QuantumSubRiemannianCollapse",
+  "searched": "Public release metadata, license and pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "quantum-subriemannian-ricci-collapse",
+      "url": "https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Unbounded pointwise carré-du-champ ratio in an explicit integer 4×4 double-commutator model"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse/releases/tag/v1.0.2",
+        "https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse/blob/740198e4066e5d0c1a311bfb1c1610b9436ed197/LICENSE",
+        "https://github.com/lluiseriksson/quantum-subriemannian-ricci-collapse/blob/740198e4066e5d0c1a311bfb1c1610b9436ed197/lean/QuantumSubRiemannianCollapse.lean#L465-L482"
+      ],
+      "notes": "For two fixed symmetric integer 4×4 generators and X=A+tB built from fixed symmetric integer matrices A and B, the selected declarations give Γ₁(X,X)₀₀=2 and 2Γ₂(X)₀₀=22+2t for every integer t, and rule out any integer lower bound Γ₂(X)₀₀≥KΓ₁(X,X)₀₀ uniformly in t. QA-25 gives a distinct 2×2 single-generator trace identity. Scope is the pointwise integer matrix witness. Entropic Ricci curvature, minimal dimension and all-dimension claims are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

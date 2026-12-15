@@ -1,0 +1,31 @@
+{
+  "area": "YangMillsTorusPeriodicity",
+  "searched": "Pinned GitHub release and selected Lean declarations",
+  "gaps": [],
+  "entries": [
+    {
+      "name": "yang-mills-mass-gap (finite-torus obstruction)",
+      "url": "https://github.com/consensusframework/yang-mills-mass-gap",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.15.0",
+      "last_push": "unknown",
+      "size": "8 selected and dependency modules",
+      "sorry": "none in selected closure",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Periodic translations obstruct all-separation Wilson-loop decay on a fixed torus"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/TorusPeriodicity.lean#L151",
+        "https://github.com/consensusframework/yang-mills-mass-gap/blob/57893cf2d46ef7b8c58b569c0cdc87171638f3fa/Phase3/LatticeGauge/TorusPeriodicity.lean#L194"
+      ],
+      "notes": "A group with a measurable space, a link measure, a real-valued function on the group, real inverse-coupling parameter β, and a finite periodic four-dimensional lattice of nonzero integer extent N. The source predicate requires an exponential bound at every translation count k, with a prefactor for each loop, site and direction. The predicate is equivalent to having positive exponent and vanishing quantified connected correlations. A positive zero-translation loop autocorrelation rules it out at every exponent. This is the source predicate at fixed extent and arbitrary translation count. Transfer spectra, infinite-volume clustering and continuum existence are outside this result. Human scientific review pending."
+    }
+  ]
+}

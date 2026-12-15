@@ -1,0 +1,74 @@
+{
+  "area": "FermionicLean",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "FermionicLean",
+      "url": "https://github.com/etjoa002/FermionicLean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc3",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Periodic Kitaev chain at the solvable point: orthogonal-state energy bound and gap attainment"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/Defs.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/Admissible.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/Congruence.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/Examples.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Defs.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Pauli.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Majorana.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Covariance.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Occupation.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/BlockForm.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/NormalForm.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/Rotation.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Gate.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Spin.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Hamiltonian.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/GroundState.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Mixture.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Realization.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Thermal.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Wick.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Parity.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/PartialTrace.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Gaussian/BlockRotation.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Evolution.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Monomial.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Gaussian.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Relation.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Contraction/Admissible.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Contraction/Defs.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Contraction/RowSolve.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Contraction/BlockDet.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/GaussianMap.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Contraction/Basic.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Contraction/Bond.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/Periodic.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/Fourier.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/Product.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/State.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Pure.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/PureGround.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Fock/Gap.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/Pure.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/Kitaev.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/KitaevState.lean",
+        "https://github.com/etjoa002/FermionicLean/blob/f2a5c8696de6d20167e190b46fe94c6e45011427/FermionicLean/Chain/KitaevGap.lean"
+      ],
+      "notes": "Selected declarations only. Finite periodic chain of N nonzero sites, one fermionic mode per site, with cyclic finRotate coupling and H = quadHam (-kitaevCov N) = (i/2) sum_i c_{x_{i+1}} c_{y_i}. Ground-state energy -N/2 and orthogonal-density energy at least -N/2+1, attained. Unlike CD-16 this is a periodic many-body unit-gap result, not open-chain endpoint Majorana zero modes. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

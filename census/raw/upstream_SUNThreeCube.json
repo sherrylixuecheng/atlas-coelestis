@@ -1,0 +1,40 @@
+{
+  "area": "SUNThreeCube",
+  "searched": "Pinned author tag and selected Lean modules",
+  "entries": [
+    {
+      "name": "sun-qcd-three-cube-constants-lean4",
+      "url": "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Unitary-matrix three-cube spectral-curvature inequalities"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/tree/3dffe75ca6ce83e910742ba7acd473d0de1eabb9",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/LICENSE",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/CITATION.cff",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/Sun/Basic.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/Sun/Identities.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/Sun/Key.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/Sun/Bounds.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/ThreeCube/Basic.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/ThreeCube/Identities.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/ThreeCube/Key.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/ThreeCube/Bounds.lean",
+        "https://github.com/lluiseriksson/sun-qcd-three-cube-constants-lean4/blob/3dffe75ca6ce83e910742ba7acd473d0de1eabb9/lean/m4-sun-3cube/ThreeCube/Family.lean"
+      ],
+      "notes": "Author tag v1.0.0. Six unitary complex matrix links on a finite index type, with unnormalized cost dimension minus real trace of the matrix product with an adjoint. The group is U(N). The nonlinear estimate uses a nonnegative constant k and the defined six local norm bounds. No determinant-one restriction, exact SU(3) optimum or mass-gap result is selected. The finite unitary-matrix and quaternion bounds use different formal models. Targeted Lake and selected declaration axiom checks passed. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

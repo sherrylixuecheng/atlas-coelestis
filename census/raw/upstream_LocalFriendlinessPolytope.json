@@ -1,0 +1,32 @@
+{
+  "area": "LocalFriendlinessPolytope",
+  "searched": "Public release metadata, license and pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "CovariantRecordHorizonsAAE",
+      "url": "https://github.com/dispunge/CovariantRecordHorizonsAAE",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Two-Friend Local Friendliness bounds and tight-set ranks on the explicit correlator lists"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/dispunge/CovariantRecordHorizonsAAE/releases/tag/v1.1.1",
+        "https://github.com/dispunge/CovariantRecordHorizonsAAE/blob/8e964152044699807a59df984b34caebeaf16dec/LICENSE",
+        "https://github.com/dispunge/CovariantRecordHorizonsAAE/blob/8e964152044699807a59df984b34caebeaf16dec/lean/CovariantRecordHorizons/LFPolytope.lean#L114-L129"
+      ],
+      "notes": "The explicit integer Corr15 lists encode the deterministic local-hidden-variable vertices and the Local Friendliness vertices, including the stipulated PR sub-boxes. Four functionals satisfy their specified bounds on the Local Friendliness list. At Genuine LF bound 6, the local-hidden-variable list has 14 tight vertices and the homogeneous rank computation gives 12 for its tight set and 15 for the Local Friendliness tight set. The selected declarations certify list inequalities and ranks computed by the explicitly defined reduction. Derivation of the vertex lists from a measurement model and identification of the reduction with an abstract affine-rank theorem are outside this selection. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,30 @@
+{
+  "area": "PassiveQuantumFilter",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "passive-quantum-decoherence-architecture-v2",
+      "url": "https://github.com/lluiseriksson/passive-quantum-decoherence-architecture-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 40,
+          "items": [
+            "Calibration obstruction for an explicit symmetric quadratic optical response"
+          ]
+        }
+      ],
+      "paper": "https://airr.science/papers/ARR-2026-4F7SF8FXM18ANAXH/",
+      "evidence": [
+        "https://github.com/lluiseriksson/passive-quantum-decoherence-architecture-v2/blob/d10bc72586882dbcd2d6adc84efa851f197c310b/lean/PassiveQuantumFilter.lean"
+      ],
+      "notes": "A symmetric 2×2 quadratic response with integer coefficients and arbitrary integer scale D. Four specified calibration actions and two directional passivity tests force the response to be the constant D times the identity. The result concerns the polynomial response and these samples. A spectral noise model or a universal claim about passive quantum architectures lies outside the selected declaration. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

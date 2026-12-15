@@ -3,7 +3,7 @@
 - Upstream: https://github.com/kiyo-e/CrooksJarzynskiLean, commit `b415db75eb8189544a90adb55009441d35ab5c04`
   (2026-08-30), Lean v4.32.0 / Mathlib v4.32.0 (81a5d257), Physlib `dd43e9e65791468c067d8e47222fde69951020ae`.
   Apache-2.0 (`LICENSE`).
-- Copied: `CrooksJarzynski/` (87 files, i.e. all except `PhyslibBridge.lean`), `CrooksJarzynski.lean`, `LICENSE`.
+- Copied: the 82 Lean modules in the explicit workspace target under `CrooksJarzynski/` and `LICENSE`.
   Not copied: `CrooksJarzynski/PhyslibBridge.lean` (the only file importing Physlib,
   `Physlib.StatisticalMechanics.CanonicalEnsemble.Finite`; only the umbrella imported it), `paper/`, the Markdown
   documents (`README.md`, `ARTIFACT.md`, `FORMALIZATION.md`, `PAPER.md`, ...), `CITATION.cff` and build files.
@@ -11,7 +11,7 @@
 - Workspace target `CrooksJarzynski`: explicit `roots`, the 82 modules of the upstream umbrella's import closure
   that build. Upstream's target is the umbrella `CrooksJarzynski` (closure of 86 modules here without
   `PhyslibBridge`; `AxiomAudit.lean` and `AxiomAuditDriven.lean` are outside it).
-- Excluded (copied unchanged, not built):
+- Excluded from both the local copy and the build:
   - `ContinuousTimeJumpFiniteDimensional.lean` and `ContinuousTimeJumpDrivenEndpointExp.lean`: on rc2,
     `Continuation Ω 0` no longer reduces to `PUnit` during instance synthesis and `rw`, so
     `IsSFiniteKernel (Kernel.deterministic (fun _ => PUnit.unit) _)`, `MeasurableSpace (Continuation Ω 0)` and

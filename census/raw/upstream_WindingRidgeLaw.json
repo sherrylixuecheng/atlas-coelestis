@@ -1,0 +1,30 @@
+{
+  "area": "WindingRidgeLaw",
+  "searched": "Fixed public source inspection and local Lean compilation",
+  "entries": [
+    {
+      "name": "winding-metastability",
+      "url": "https://github.com/cvaldepenas/winding-metastability",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.32.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "no in verified selection",
+      "directions": [
+        {
+          "n": 43,
+          "items": [
+            "Cosine-chain energy envelope at fixed winding and maximal bond angle"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/cvaldepenas/winding-metastability/blob/e7fc9f08bdc38e39356c507b7872dd2b352dac31/formal-framework/lean/RidgeLaw.lean"
+      ],
+      "notes": "e7fc9f08bdc38e39356c507b7872dd2b352dac31. Finite N cosine bonds dᵢ ∈ (−π,π), positive stiffness κ, total 2πk with k a natural number and supplied maximizing m = |dᵢ⋆|. For N≥3, the bound uses residual mean (2πk−m)/(N−1)∈[0,3/4]. For k=1 and N≥10 the mean condition follows. Energy κ Σᵢ(1−cos dᵢ) is at least κ[(1−cos m)+(N−1)(1−cos((2πk−m)/(N−1)))]. Deterministic energy bound under the supplied winding constraint. No dynamics, barrier crossing or persistence times are derived. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

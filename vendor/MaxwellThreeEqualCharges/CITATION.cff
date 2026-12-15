@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "Maxwell's Conjecture for Three Point Charges of Equal Magnitudes (Tsai 2015) in Lean 4"
+authors:
+  - family-names: "Yoo"
+    given-names: "Eonwoo"
+    orcid: "https://orcid.org/0009-0007-9145-8904"
+  - family-names: "Bessa"
+    given-names: "Pedro"
+  - family-names: "Yee"
+    given-names: "Brandon"
+repository-code: "https://github.com/yooeonwoo/maxwell-three-equal-charges-lean"
+url: "https://github.com/yooeonwoo/maxwell-three-equal-charges-lean"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-29"
+identifiers:
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000045&version=1"
+    description: "Palomar registry record PALOMAR-2026-11-28-000045 (version 1)"
+abstract: >-
+  A complete, sorry-free Lean 4 / Mathlib formalization proving Ya-Lun Tsai's
+  2015 theorem for Maxwell's conjecture in the case of three point charges of
+  equal magnitudes in R^3: for any three distinct point charges a_0, a_1, a_2 in
+  R^3 with nonzero strengths satisfying |q_0| = |q_1| = |q_2|, if every critical
+  point of the Coulomb potential V(x) = sum_j q_j / ||x - a_j|| is
+  non-degenerate, then there are at most (3 - 1)^2 = 4 equilibria. The general
+  Maxwell conjecture for n >= 5 is false (Arathoon, Ball, and Kvalheim 2026);
+  this repository proves only the three-equal-magnitude case matching
+  Arxiv.«2607.27197».maxwell_conjecture.variants.three_equal_magnitudes from
+  google-deepmind/formal-conjectures verbatim. The complete proof combines three
+  modular components developed via Open Math Agents: (1) the 3D-to-planar
+  reduction and collinear bound by Brandon Yee (@brandonyee-cs, PR #4101), (2)
+  the mixed-sign planar bound (ratio 1:1:-1) via a proper local-diffeomorphism
+  covering map by Pedro Bessa (@nijv, PR #18825), and (3) the equal-sign planar
+  bound (ratio 1:1:1) via a degree-34 eliminant polynomial, 109 integer
+  Bernstein sign certificates, and Descartes' rule of signs by Eonwoo Yoo
+  (@yooeonwoo, PR #26131), assembled and verified on Lean 4.35.0-rc2 using only
+  the three standard Lean axioms.
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "formalized mathematics"
+  - "Maxwell's conjecture"
+  - "point charges"
+  - "potential theory"

@@ -1,0 +1,30 @@
+{
+  "area": "N2GaugeClassification",
+  "searched": "Pinned source and declarations",
+  "entries": [
+    {
+      "name": "N2LagrangianGaugeTheoriesClassification",
+      "url": "https://github.com/leonardo-rastelli/N2LagrangianGaugeTheoriesClassification",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "5 selected and dependency files",
+      "sorry": "none in named proofs",
+      "directions": [
+        {
+          "n": 38,
+          "items": [
+            "One-loop index-balance classification for rank-one N=2 gauge matter"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/leonardo-rastelli/N2LagrangianGaugeTheoriesClassification/blob/3d638de1772cea16c6c4a9e111aa32e2c72282bf/N2Classification/Classical/A/A1.lean#L43"
+      ],
+      "notes": "Vanishing encoded one-loop beta coefficient holds exactly when all representations are among the fundamental and adjoint and the multiplicities are one full adjoint or eight fundamental halves. The theorem classifies the encoded one-loop index-balance predicate. It takes the index contribution formulas as the model and does not construct the quantum field theory or derive a continuum beta function. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

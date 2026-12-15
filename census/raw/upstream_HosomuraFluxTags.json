@@ -1,0 +1,30 @@
+{
+  "area": "HosomuraFluxTags",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "lattice-yang-mills",
+      "url": "https://github.com/yoshikazuhosomura-sys/lattice-yang-mills",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.33.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Bianchi identity and six independent uniform flux tags on a finite periodic four-torus"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/yoshikazuhosomura-sys/lattice-yang-mills/blob/07bf69758709520bdbc7355f9bf721cc3bdd8897/lean/ym-flux-network-blocking/FluxNetwork/CoarseFaceFourTorusTags.lean"
+      ],
+      "notes": "Selected declarations only. Real abelian-linearised link and face fields on (ZMod n)^4 for n nonzero. The discrete curl satisfies Bianchi, and six independent uniform face fluxes yield a lower bound on the Bianchi-closed face-space dimension. Selected unchanged from release v1.0.0, with source under lean/ym-flux-network-blocking/. The tag dimension result is a lower bound. The selection covers real linear lattice cochains only. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

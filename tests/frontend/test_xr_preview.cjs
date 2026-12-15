@@ -11,6 +11,7 @@ assert.match(page, /spatial-3d\.html/);
 
 const stable = fs.readFileSync(path.resolve(__dirname, '../../site/index.html'), 'utf8');
 assert.doesNotMatch(stable, /webxr-enter|js\/webxr\.js|css\/webxr\.css|js\/spatial-titles\.js/);
+const atlasScript = fs.readFileSync(path.resolve(__dirname, '../../site/js/atlas.js'), 'utf8');
 const titleScript = fs.readFileSync(path.resolve(__dirname, '../../site/js/spatial-titles.js'), 'utf8');
 const getTitle = vm.runInNewContext(titleScript + '\nspatialTitle');
 const actual = require('../../site/sky.json').theories.find(t => t.id === 'QM-02');
@@ -79,7 +80,9 @@ function dependencies({supported = true, onEnter, startFailure, explanations = {
   const els = doc.elements;
   els.get('enter-xr').click = () => { inGesture = true; els.get('enter-xr').listeners.get('click')?.(); inGesture = false; };
   const context = vm.createContext({URLSearchParams, console: {error() {}}});
+  vm.runInContext(atlasScript, context);
   vm.runInContext(titleScript, context);
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname, '../../site/js/xr-reading.js'), 'utf8'), context);
   vm.runInContext(source, context);
   const init = vm.runInContext('AtlasXRPreview.init', context);
   const navigation = [];
@@ -216,3 +219,40 @@ async function flush() { await new Promise(resolve => setImmediate(resolve)); }
   console.error(error);
   process.exitCode = 1;
 });
+
+// Card pages use only explicit catalogue records and retain their parent ID for Read.
+{
+  const scope = vm.createContext({OrbitData:{companions:{'A.1':[[17,'x = 1',['特例','Case'],['一','One']]]}},spatialTitle:t=>t.name});
+  vm.runInContext(atlasScript, scope);
+  const pages = vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../site/js/xr-reading.js'),'utf8')+'\nXRReading.pages',scope);
+  let shown, visited;
+  const a = {id:'A',propositions:[{id:'A.1',name:'Claim',lean:'Example.claim'},{retired:true,id:'A.2'}],depends:['B','missing']};
+  pages(a,new Map([['B',{name:'Prior'}]]),'en',card=>shown=card,t=>visited=t.id)({id:'A',title:'Theory'});
+  shown.actions[0].run();
+  assert.equal(shown.summary,'Example.claim');
+  shown.actions.at(-1).run();
+  assert.match(shown.status,/Editorial · Case · L17/);
+  shown.actions.at(-1).run();
+  assert.equal(shown.id,'A');
+  assert.equal(shown.title,'Prior');
+  shown.actions.find(a=>a.label==='Visit').run();
+  assert.equal(visited,'B');
+}
+
+// Headset room cards only consult a private note after the reader requests it.
+{
+  let reads = 0, card, visited;
+  const scope = vm.createContext({spatialTitle:t=>t.name,SpatialRooms:{
+    shelfEntries:(items,d)=>items.filter(t=>t.dir===d),
+    readNote:id=>{reads++;return 'memo '+id;}
+  }});
+  vm.runInContext(atlasScript, scope);
+  const pages = vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../site/js/xr-reading.js'),'utf8')+'\nXRReading.pages',scope);
+  const a={id:'A',name:'Alpha',dir:1,referenceYear:1900}, b={id:'B',name:'Beta',dir:1,referenceYear:1901};
+  pages(a,new Map([['A',a],['B',b]]),'en',next=>card=next,t=>visited=t.id)({id:'A',title:a.name});
+  const choose = label => card.actions.find(a=>a.label===label).run();
+  choose('Almanac'); choose('›'); assert.match(card.summary,/1901/);
+  choose('Back'); choose('Shelf'); choose('›'); choose('Visit'); assert.equal(visited,'B');
+  assert.equal(reads,0);
+  choose('Back'); choose('Note'); assert.equal(card.summary,'memo A');
+}

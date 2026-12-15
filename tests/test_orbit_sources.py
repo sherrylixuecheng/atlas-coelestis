@@ -11,7 +11,7 @@ class OrbitSources(unittest.TestCase):
     def test_companion_anchors(self):
         sky = json.loads((ROOT / "site/sky.json").read_text())
         props = {p["id"]: p for t in sky["theories"] for p in t.get("propositions", [])}
-        js = (ROOT / "site/js/cosmos.js").read_text().split("const companions={")[1].split("};")[0]
+        js = (ROOT / "site/js/orbit-data.js").read_text().split("const companions={")[1].split("};")[0]
         expected = {
             "AN-02.1": ["solubilityOneOne_at_zero"],
             "AN-02.2": ["solubilityOneOne_strictAntiOn", "solubilityOneOne_pos",

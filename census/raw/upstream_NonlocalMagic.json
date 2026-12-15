@@ -1,0 +1,31 @@
+{
+  "area": "NonlocalMagic",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "nonlocal-magic-spectral-frontier",
+      "url": "https://github.com/0thernes/nonlocal-magic-spectral-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Finite-field cubic-phase construction: nondegenerate shift Hessian modulo a prime"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/0thernes/nonlocal-magic-spectral-frontier/blob/90941a104870f470fd8c8d850681605548191cd4/lean/NonlocalMagic/Basic.lean",
+        "https://github.com/0thernes/nonlocal-magic-spectral-frontier/blob/90941a104870f470fd8c8d850681605548191cd4/lean/NonlocalMagic/Pillar4_QuditCubicMUB.lean"
+      ],
+      "notes": "Selected declarations only. Selected algebraic nondegeneracy result for the cubic phase used in a two-qudit magic-state construction; no quantum-state normalization, entropy extremality, Gauss-sum formula, or maximality conclusion is imported. Scientific human review pending. Source root lean/ needs upstream_path integration before unchanged admission."
+    }
+  ],
+  "gaps": []
+}

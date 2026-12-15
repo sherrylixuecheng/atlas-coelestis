@@ -1,0 +1,30 @@
+{
+  "area": "D4TrialityCert",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "d4-triality-ym-symanzik-dichotomy",
+      "url": "https://github.com/lluiseriksson/d4-triality-ym-symanzik-dichotomy",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 38,
+          "items": [
+            "Raw zero-momentum triangle-holonomy coefficient matrix on the 12 positive D4 roots"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/d4-triality-ym-symanzik-dichotomy/blob/0c100b2855bec3e9e2986d2d04fcdf307a5b03a4/lean/D4TrialityDualityAndSymanzikDichotomy.lean"
+      ],
+      "notes": "Selected declarations only. The upstream release describes Lean 4.36.0 in its source header and documentation. Computes d4PosRoots.length=12 and Boolean equality m0RawEntry(ri,rj)=36 delta_ij-6 ri.dot(rj) at every listed root pair. The physical 2/3 rescaling, acoustic/optical eigenspace classification and continuum Yang-Mills/Symanzik or OS-positivity conclusions are interpretation or separate manuscript claims, not this theorem. PP-01 gauge covariance and lattice flux/Bianchi entries are distinct. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

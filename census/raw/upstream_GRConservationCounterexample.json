@@ -1,0 +1,30 @@
+{
+  "area": "GRConservationCounterexample",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "general-relativity-lean-proofs",
+      "url": "https://github.com/ChrisBergstromBeamish/general-relativity-lean-proofs",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.37.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Lorentzian counterexample to deriving Einstein equations from tensor divergence identities"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/ChrisBergstromBeamish/general-relativity-lean-proofs/blob/bf37cad2ca363a78f1d5190e7aee0a707c65580c/Proofs/ConservationDoesNotImplyEinstein.lean"
+      ],
+      "notes": "Selected declarations only. Selected unchanged from v1.0.0. On the coordinate region t>0, the explicit Lorentzian metric diag(−1,t⁴,t⁴,t⁴) and the zero stress-energy tensor satisfy the two covariant divergence conditions. For every real coupling and cosmological constant they fail the field equation as stated in the module. The selected declaration is a counterexample to the implication, with the contracted Bianchi and field-equation topics represented separately in the directory. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

@@ -7,6 +7,7 @@ module
 
 public import Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Basic
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Coelestis.Shared.SchwartzL2
 /-!
 
 # Schwartz submodule of the Hilbert space
@@ -28,7 +29,7 @@ noncomputable section
 
 namespace HilbertSpace
 open MeasureTheory
-open SchwartzMap InnerProductSpace
+open _root_.SchwartzMap InnerProductSpace
 
 /-- The continuous linear map including Schwartz functions into the hilbert space. -/
 def schwartzIncl : 𝓢(ℝ, ℂ) →L[ℂ] HilbertSpace :=
