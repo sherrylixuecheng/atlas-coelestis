@@ -9,14 +9,16 @@ In natural philosophy, boundaries matter as much as proofs. Finding a missing hy
 ## Four doorways in
 
 - **Science and education** — Examine whether a formal statement faithfully captures its physical setting, audit a citation against the original paper, refine a bilingual explanation in `catalog/explain/`, or supply an illuminating example or counterexample. Keep three layers distinct: a general textbook narrative, a specific finite or conditional model, and an open scientific question.
-- **Formalization** — Before writing new Lean code, check the [catalogue](catalog/), [library survey](docs/census.md), [import notes](docs/imports.md), and `vendor/`. Where a result already exists under a compatible licence, credit and reuse it rather than proving it anew. To find theories whose prerequisites are already in place, run `python3 scripts/graph.py ready`.
+- **Formalization** — Before writing new Lean code, check the [catalogue](catalog/), [library survey](docs/generated/census.md), [import notes](docs/imports.md), and `vendor/`. Where a result already exists under a compatible licence, credit and reuse it rather than proving it anew. To find theories whose prerequisites are already in place, run `python3 scripts/graph.py ready`.
 - **Knowledge graph** — Verify a declaration path or propose a well-documented relation (`depends`, `generalizes`, `approximates`, `equivalent`) between theories or numbered propositions. Shared subject matter alone does not establish a formal proof dependency.
 - **Web, design, and documentation** — Improve navigation, keyboard and screen-reader accessibility, visual fidelity, translations, or reader onboarding. Start with the [visual design system](docs/design/visual-design-system.md) and the [site guide](site/README.md).
+
+Start with the [bilingual guide to the atlas-lean Agent Skill](skills/atlas-lean/README.md) to read a pair of Lean statements and run a static check before building. The [skill instructions](skills/atlas-lean/SKILL.md) cover coordinated builds and registration.
 
 For substantial work, open an issue or discussion first so contributors can coordinate scope. Small fixes are welcome directly as a pull request—and draft pull requests are encouraged whenever early feedback would help. In every pull request, state the problem, what changed, which checks you ran (and which remain pending), and link the relevant catalogue ID or source paper.
 
 For recurring discovery of public Lean work in the physical sciences, see the
-[GitHub sweep](scripts/survey/README-sweep.md) and [monitor](scripts/survey/README.md).
+[GitHub sweep](scripts/survey/README-sweep.md) and [monitor](scripts/survey/README-sweep.md#release-monitor).
 The monitor flags changes for review, `--refresh` updates local reports offline,
 and `--full` runs a new public survey. No schedule is installed. Follow the
 [admission guide](scripts/survey/ADMISSION.md) to inspect selected declarations,
@@ -29,7 +31,7 @@ verify them and explicitly apply an import. Scientific review remains separate.
    - Place the formal statement in `CoelestisStatements/`, where `sorry` is permitted solely as a placeholder awaiting proof.
    - Add at least one non-vacuity witness (showing the hypotheses can hold simultaneously) and one known-answer check in `CoelestisTest/`.
    - Place the complete proof in the matching `Coelestis/` module and wire imports through the root `.lean` files. No new `axiom` declarations are permitted anywhere.
-3. **Preserve provenance and permanent IDs.** Record `by`, `contribution`, and external `from` references accurately. When AI tools assisted with a statement or proof, disclose the model honestly if known, and never guess one. Catalogue and proposition IDs (such as `QM-02.1`) are permanent: never renumber or reuse an ID. Retire obsolete IDs with an explicit tombstone, and record a proposition-level `depends` link only when the proof genuinely relies on it.
+3. **Preserve provenance and track ID changes.** Record `by`, `contribution`, and external `from` references accurately. When AI tools assisted with a statement or proof, disclose the model honestly if known, and never guess one. During curation, [recorded migrations](docs/numbering.md) may renumber theories and propositions or fill retired gaps. IDs become permanent at the explicit freeze. Retire obsolete IDs with an explicit tombstone, and record a proposition-level `depends` link only when the proof genuinely relies on it.
 4. **Keep machine verification and human review distinct.** Lean’s kernel certifies that a proof establishes the written formal statement; whether that statement faithfully represents the physical theory requires independent human review against the literature, recorded separately in `reviewed`. Never infer scientific approval from `status = "proved"`, a passing local build, or an AI working note. State conditional or restricted scope explicitly.
 
 Full admission rules—including provisional indexing notes—are described in this guide. When porting third-party Lean libraries into `vendor/`, preserve upstream licences and attribution notices intact, and log every porting adjustment in that library’s `PORTING.md` (see [imports](docs/imports.md) and [provenance](docs/provenance.md)).
@@ -51,7 +53,7 @@ bash scripts/check.sh
 | Star-map front end (`site/`) | Run `python3 scripts/export_sky.py` and `python3 scripts/check_site_data.py`, then open the page locally to verify layout, keyboard/touch interaction, and zero browser console errors. |
 
 **Housekeeping rules:**
-- Never hand-edit generated files (`site/*.json`, `site/*.gz`, `docs/census.md`, `docs/libraries.md`, `comparator/*.json`); edit their source inputs and rerun the generator.
+- Never hand-edit generated files (`site/*.json`, `site/*.gz`, `docs/generated/census.md`, `docs/generated/libraries.md`, `comparator/*.json`); edit their source inputs and rerun the generator.
 - Proof-interior snapshot generation can be heavy—coordinate with parallel ongoing work rather than overwriting someone else’s snapshot.
 - Never commit local working notes, secrets, `.lake/`, or build logs.
 - Check with a maintainer before altering the 55-direction taxonomy (`ROADMAP.md`) or bumping a vendored library’s upstream revision.

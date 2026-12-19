@@ -17,8 +17,8 @@ assumptions, not derived here:
 * the boundary moves with velocity proportional to the pressure, `v = M P`
   (`boundaryVelocity M P`), with boundary mobility `M > 0`.
 
-These are the curvature-driven motion law of MK-09 (still todo in the catalogue, taken as input),
-applied to the mean radius. Together they give the ODE `dR/dt = M · α γ / R = α M γ / R` with
+The model uses the curvature-driven motion law also assumed in MK-09, applied to the mean
+radius. Together the inputs give the ODE `dR/dt = M · α γ / R = α M γ / R` with
 `R(0) = R₀ > 0`.
 
 **Statements.**
@@ -39,7 +39,7 @@ derivative `2 R · αMγ / R − 2αMγ = 0` on `(0, T)`, so by the mean value t
 **Not covered.** The grain-size distribution (Hillert, Lifshitz–Slyozov–Wagner); the derivation of
 the mean-field rate and of `α` from boundary topology or from MK-08; pinning by particles (MK-02,
 Zener) and solute drag, which give exponents below `1/2`; anisotropic `γ` or `M`; the physical
-derivation of `P ∝ γ/R` and `v = M P` (MK-09); abnormal grain growth.
+derivation of `P ∝ γ/R` and `v = M P`; abnormal grain growth.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Microstructure/ParabolicGrainGrowth.lean` under the same names, and

@@ -1,4 +1,5 @@
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -13,9 +14,13 @@ class SourceLicenceTests(unittest.TestCase):
 
     def test_all_vendored_rights_are_linked(self):
         output = render()
+        libraries = tomllib.loads((ROOT / "census/libraries.toml").read_text())["library"]
+        registered = {lib["id"] for lib in libraries}
         for folder in (ROOT / "vendor").iterdir():
             if folder.is_dir():
-                for name in rights_files(folder):
+                rights = rights_files(folder)
+                for name in rights:
                     self.assertIn(f"../vendor/{folder.name}/{name}", output)
-        for name in ("BettiCAS", "BettiPDE"):
-            self.assertIn(f"- {name}:", output)
+                if rights:
+                    self.assertEqual(f"\n- {folder.name}:" in output, folder.name not in registered,
+                                     folder.name)

@@ -47,6 +47,18 @@ window.DeskScene = (() => {
         <p class="ds-discovery-note">${tr('即使全世界都已经知道了答案，亲自发现它的快乐，依然无人能够替你给予。','There is a pleasure in finding something out that no one can give you, even when everyone else already knows it.')}</p>
         <button class="ds-paper-link" data-tool="notes">${tr('打开研究手记','Open research journal')} ↗</button>
         <button class="ds-paper-link" data-tool="routes">${tr('私人星图 · 编排与分享航线','My atlas · Curate and share routes')} ↗</button>
+        <details class="ds-guide">
+          <summary><span>atlas-lean · Agent Skill</span>${tr('治学之法 · 形式化手册','The Art of Formalization')}</summary>
+          <p><em>${tr('能量有下界，就一定有一个态能取到它吗？','If the energy is bounded below, must some state attain the bound?')}</em></p>
+          <p>${tr('先想想开区间 (0, 1) 上的 f(x) = x。它的下确界是 0。哪个点能取到它？','Consider f(x) = x on the open interval (0, 1). Its infimum is zero. Which point attains it?')}</p>
+          <details><summary>${tr('翻页 · 对读两条声明','Turn the page · Compare two claims')}</summary>
+            <p>${tr('区间里没有这样的点。现在换成有限维厄米矩阵，留意量词的变化。','No point in the interval does. Now take a finite-dimensional Hermitian matrix and watch the quantifier change.')}</p>
+            <p><code>rayleigh_ritz</code><br>${tr('每个非零试探态的瑞利商都不低于最小本征值。','Every nonzero trial state has a Rayleigh quotient at least as large as the lowest eigenvalue.')}</p>
+            <p><code>rayleigh_ritz_attained</code><br>${tr('存在一个归一化态，恰好取到这个下界。','There exists a normalized state that attains this bound.')}</p>
+            <a href="source.html?${new URLSearchParams({id:'QM-02',lang:api.lang()})}">${tr('对照 Lean 陈述','Read the Lean statements')}</a>
+          </details>
+          <a href="https://github.com/sherrylixuecheng/atlas-coelestis/tree/main/skills/atlas-lean" target="_blank" rel="noopener noreferrer">${tr('查看智能体技能与手册（GitHub）','View the skill and guide on GitHub')} ↗</a>
+        </details>
         <div class="ds-trail"><h4>${tr('最近翻阅','Recently visited')}</h4>
           ${trail.length ? trail.map(id=>`<button data-star="${esc(id)}">${esc(id)} <span>${esc(api.byId.get(id).name)}</span> ↗</button>`).join('') : `<p>${tr('阅读足迹将留在这里。','Your reading trail will appear here.')}</p>`}</div>
       </aside></div>

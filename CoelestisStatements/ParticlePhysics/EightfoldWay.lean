@@ -110,6 +110,16 @@ def flavourEpsMatLin : (Fin 3 → ℂ) →ₗ[ℂ] FlavourMat where
   map_smul' c v := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [flavourEpsMat]
 
+/-- Proof auxiliary · PP-03.17. -/
+theorem flavour_star_mul_self {U : FlavourMat} (hU : U ∈ specialUnitaryGroup (Fin 3) ℂ) :
+    star U * U = 1 := by
+  sorry
+
+/-- Proof auxiliary · PP-03.18. -/
+theorem flavour_mul_star_self {U : FlavourMat} (hU : U ∈ specialUnitaryGroup (Fin 3) ℂ) :
+    U * star U = 1 := by
+  sorry
+
 /-- **`3 ⊗ 3̄`: the octet is invariant under `A ↦ U A U†` for `U ∈ SU(3)`.** -/
 theorem flavourOctet_invariant {U : FlavourMat} (hU : U ∈ specialUnitaryGroup (Fin 3) ℂ)
     {A : FlavourMat} (hA : A ∈ flavourOctet) : flavourMesonAct U A ∈ flavourOctet := by
@@ -147,8 +157,19 @@ theorem flavourAntitriplet_invariant (U : FlavourMat) {A : FlavourMat}
 theorem isCompl_flavourSextet_flavourAntitriplet : IsCompl flavourSextet flavourAntitriplet := by
   sorry
 
+/-- Proof auxiliary · PP-03.19. -/
+theorem flavourEpsMat_mem_flavourAntitriplet (v : Fin 3 → ℂ) :
+    flavourEpsMat v ∈ flavourAntitriplet := by
+  sorry
+
 /-- The ε-map `v ↦ ε_{ijk} v_k` is injective. -/
 theorem flavourEpsMat_injective : Function.Injective flavourEpsMat := by
+  sorry
+
+/-- Proof auxiliary · PP-03.20. -/
+theorem exists_flavourEpsMat_of_mem_flavourAntitriplet {A : FlavourMat}
+    (hA : A ∈ flavourAntitriplet) :
+    ∃ v, A = flavourEpsMat v := by
   sorry
 
 /-- The image of the ε-map is exactly the antisymmetric matrices (so `3̄ ≅ ℂ³` linearly). -/
@@ -161,6 +182,11 @@ theorem finrank_flavourAntitriplet : finrank ℂ flavourAntitriplet = 3 := by
 
 /-- **The symmetric part of `3 ⊗ 3` has dimension 6.** -/
 theorem finrank_flavourSextet : finrank ℂ flavourSextet = 6 := by
+  sorry
+
+/-- Formalization result · PP-03.21. -/
+theorem mul_flavourEpsMat_mul_transpose (M : FlavourMat) (v : Fin 3 → ℂ) :
+    M * flavourEpsMat v * Mᵀ = flavourEpsMat ((adjugate M)ᵀ *ᵥ v) := by
   sorry
 
 /-- **The antisymmetric part of `3 ⊗ 3` transforms as `3̄`.** -/
@@ -239,6 +265,27 @@ antisymmetrizer. -/
 noncomputable def flavourMixed : Submodule ℂ FlavourTensor3 :=
   LinearMap.ker flavourSymmetrizer ⊓ LinearMap.ker flavourAntisymmetrizer
 
+/-- Formalization result · PP-03.22. -/
+theorem flavourBaryonAct_flavourSwap12 (U : FlavourMat) :
+    flavourBaryonAct U ∘ₗ flavourSwap12 = flavourSwap12 ∘ₗ flavourBaryonAct U := by
+  sorry
+
+/-- Formalization result · PP-03.23. -/
+theorem flavourBaryonAct_flavourSwap23 (U : FlavourMat) :
+    flavourBaryonAct U ∘ₗ flavourSwap23 = flavourSwap23 ∘ₗ flavourBaryonAct U := by
+  sorry
+
+/-- Formalization result · PP-03.24. -/
+theorem flavourBaryonAct_flavourSymmetrizer (U : FlavourMat) :
+    flavourBaryonAct U ∘ₗ flavourSymmetrizer = flavourSymmetrizer ∘ₗ flavourBaryonAct U := by
+  sorry
+
+/-- Formalization result · PP-03.25. -/
+theorem flavourBaryonAct_flavourAntisymmetrizer (U : FlavourMat) :
+    flavourBaryonAct U ∘ₗ flavourAntisymmetrizer =
+      flavourAntisymmetrizer ∘ₗ flavourBaryonAct U := by
+  sorry
+
 /-- **`3 ⊗ 3 ⊗ 3`: the decuplet is invariant under `U ⊗ U ⊗ U` (for every `U`).** -/
 theorem flavourDecuplet_invariant (U : FlavourMat) {T : FlavourTensor3}
     (hT : T ∈ flavourDecuplet) :
@@ -256,6 +303,58 @@ theorem flavourMixed_invariant (U : FlavourMat) {T : FlavourTensor3} (hT : T ∈
     flavourBaryonAct U T ∈ flavourMixed := by
   sorry
 
+/-- Proof auxiliary · PP-03.26. -/
+theorem flavourDecuplet_perms {T : FlavourTensor3} (hT : T ∈ flavourDecuplet) (i j k : Fin 3) :
+    T j i k = T i j k ∧ T i k j = T i j k ∧ T k j i = T i j k ∧ T j k i = T i j k ∧
+      T k i j = T i j k := by
+  sorry
+
+/-- Proof auxiliary · PP-03.27. -/
+theorem flavourBaryonSinglet_perms {T : FlavourTensor3} (hT : T ∈ flavourBaryonSinglet)
+    (i j k : Fin 3) :
+    T j i k = -T i j k ∧ T i k j = -T i j k ∧ T k j i = -T i j k ∧ T j k i = T i j k ∧
+      T k i j = T i j k := by
+  sorry
+
+theorem flavourSymmetrizer_apply (T : FlavourTensor3) (i j k : Fin 3) :
+    flavourSymmetrizer T i j k =
+      (1 / 6 : ℂ) * (T i j k + T j i k + T i k j + T k j i + T j k i + T k i j) := by
+  sorry
+
+theorem flavourAntisymmetrizer_apply (T : FlavourTensor3) (i j k : Fin 3) :
+    flavourAntisymmetrizer T i j k =
+      (1 / 6 : ℂ) * (T i j k - T j i k - T i k j - T k j i + T j k i + T k i j) := by
+  sorry
+
+/-- Formalization result · PP-03.28. -/
+theorem flavourSymmetrizer_mem (T : FlavourTensor3) : flavourSymmetrizer T ∈ flavourDecuplet := by
+  sorry
+
+/-- Formalization result · PP-03.29. -/
+theorem flavourAntisymmetrizer_mem (T : FlavourTensor3) :
+    flavourAntisymmetrizer T ∈ flavourBaryonSinglet := by
+  sorry
+
+/-- Formalization result · PP-03.30. -/
+theorem flavourSymmetrizer_of_mem_decuplet {T : FlavourTensor3} (hT : T ∈ flavourDecuplet) :
+    flavourSymmetrizer T = T := by
+  sorry
+
+/-- Formalization result · PP-03.31. -/
+theorem flavourAntisymmetrizer_of_mem_decuplet {T : FlavourTensor3} (hT : T ∈ flavourDecuplet) :
+    flavourAntisymmetrizer T = 0 := by
+  sorry
+
+/-- Formalization result · PP-03.32. -/
+theorem flavourSymmetrizer_of_mem_singlet {T : FlavourTensor3} (hT : T ∈ flavourBaryonSinglet) :
+    flavourSymmetrizer T = 0 := by
+  sorry
+
+/-- Formalization result · PP-03.33. -/
+theorem flavourAntisymmetrizer_of_mem_singlet {T : FlavourTensor3}
+    (hT : T ∈ flavourBaryonSinglet) : flavourAntisymmetrizer T = T := by
+  sorry
+
 /-- The decuplet and the totally antisymmetric singlet meet only in `0`. -/
 theorem disjoint_flavourDecuplet_flavourBaryonSinglet :
     Disjoint flavourDecuplet flavourBaryonSinglet := by
@@ -266,12 +365,57 @@ theorem isCompl_flavourMixed :
     IsCompl (flavourDecuplet ⊔ flavourBaryonSinglet) flavourMixed := by
   sorry
 
+def flavourDecupletIdx : Fin 3 → Fin 3 → Fin 3 → Fin 10 :=
+  ![![![0, 1, 2], ![1, 3, 4], ![2, 4, 5]], ![![1, 3, 4], ![3, 6, 7], ![4, 7, 8]],
+    ![![2, 4, 5], ![4, 7, 8], ![5, 8, 9]]]
+
+def flavourDecupletRep1 : Fin 10 → Fin 3 := ![0, 0, 0, 0, 0, 0, 1, 1, 1, 2]
+
+def flavourDecupletRep2 : Fin 10 → Fin 3 := ![0, 0, 0, 1, 1, 2, 1, 1, 2, 2]
+
+def flavourDecupletRep3 : Fin 10 → Fin 3 := ![0, 1, 2, 1, 2, 2, 1, 2, 2, 2]
+
+def flavourDecupletEmb : (Fin 10 → ℂ) →ₗ[ℂ] FlavourTensor3 where
+  toFun c i j k := c (flavourDecupletIdx i j k)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- Proof auxiliary · PP-03.34. -/
+theorem flavourDecupletIdx_rep (n : Fin 10) :
+    flavourDecupletIdx (flavourDecupletRep1 n) (flavourDecupletRep2 n) (flavourDecupletRep3 n) =
+      n := by
+  sorry
+
+/-- Proof auxiliary · PP-03.35. -/
+theorem flavourDecupletEmb_injective : Function.Injective flavourDecupletEmb := by
+  sorry
+
+/-- Formalization result · PP-03.36. -/
+theorem range_flavourDecupletEmb : LinearMap.range flavourDecupletEmb = flavourDecuplet := by
+  sorry
+
 /-- **The decuplet has dimension 10.** -/
 theorem finrank_flavourDecuplet : finrank ℂ flavourDecuplet = 10 := by
   sorry
 
+noncomputable def flavourBaryonSingletGen : FlavourTensor3 :=
+  flavourAntisymmetrizer fun i j k => if i = 0 ∧ j = 1 ∧ k = 2 then 6 else 0
+
+/-- Formalization result · PP-03.37. -/
+theorem flavourBaryonSinglet_eq_span :
+    flavourBaryonSinglet = Submodule.span ℂ {flavourBaryonSingletGen} := by
+  sorry
+
+/-- Proof auxiliary · PP-03.38. -/
+theorem flavourBaryonSingletGen_ne_zero : flavourBaryonSingletGen ≠ 0 := by
+  sorry
+
 /-- **The totally antisymmetric part of `3 ⊗ 3 ⊗ 3` has dimension 1.** -/
 theorem finrank_flavourBaryonSinglet : finrank ℂ flavourBaryonSinglet = 1 := by
+  sorry
+
+/-- Proof auxiliary · PP-03.39. -/
+theorem finrank_flavourTensor3 : finrank ℂ FlavourTensor3 = 27 := by
   sorry
 
 /-- **The mixed-symmetry part of `3 ⊗ 3 ⊗ 3` has dimension 16.** -/
@@ -308,6 +452,16 @@ noncomputable def flavourMixedS : Submodule ℂ FlavourTensor3 := flavourMixed �
 /-- The mixed-symmetry octet antisymmetric in the first two indices. -/
 noncomputable def flavourMixedA : Submodule ℂ FlavourTensor3 := flavourMixed ⊓ flavourAnti12
 
+/-- Formalization result · PP-03.40. -/
+theorem flavourSym12_invariant (U : FlavourMat) {T : FlavourTensor3} (hT : T ∈ flavourSym12) :
+    flavourBaryonAct U T ∈ flavourSym12 := by
+  sorry
+
+/-- Formalization result · PP-03.41. -/
+theorem flavourAnti12_invariant (U : FlavourMat) {T : FlavourTensor3} (hT : T ∈ flavourAnti12) :
+    flavourBaryonAct U T ∈ flavourAnti12 := by
+  sorry
+
 /-- **`3 ⊗ 3 ⊗ 3`: the mixed octet symmetric in the first pair is invariant.** -/
 theorem flavourMixedS_invariant (U : FlavourMat) {T : FlavourTensor3} (hT : T ∈ flavourMixedS) :
     flavourBaryonAct U T ∈ flavourMixedS := by
@@ -316,6 +470,68 @@ theorem flavourMixedS_invariant (U : FlavourMat) {T : FlavourTensor3} (hT : T �
 /-- **`3 ⊗ 3 ⊗ 3`: the mixed octet antisymmetric in the first pair is invariant.** -/
 theorem flavourMixedA_invariant (U : FlavourMat) {T : FlavourTensor3} (hT : T ∈ flavourMixedA) :
     flavourBaryonAct U T ∈ flavourMixedA := by
+  sorry
+
+/-- Formalization result · PP-03.42. -/
+theorem flavourAntisymmetrizer_of_mem_sym12 {T : FlavourTensor3} (hT : T ∈ flavourSym12) :
+    flavourAntisymmetrizer T = 0 := by
+  sorry
+
+/-- Formalization result · PP-03.43. -/
+theorem flavourSymmetrizer_of_mem_anti12 {T : FlavourTensor3} (hT : T ∈ flavourAnti12) :
+    flavourSymmetrizer T = 0 := by
+  sorry
+
+/-- Proof auxiliary · PP-03.44. -/
+theorem flavourDecuplet_le_sym12 : flavourDecuplet ≤ flavourSym12 := by
+  sorry
+
+/-- Proof auxiliary · PP-03.45. -/
+theorem flavourBaryonSinglet_le_anti12 : flavourBaryonSinglet ≤ flavourAnti12 := by
+  sorry
+
+/-- Formalization result · PP-03.46. -/
+theorem flavourDecuplet_sup_mixedS : flavourDecuplet ⊔ flavourMixedS = flavourSym12 := by
+  sorry
+
+/-- Formalization result · PP-03.47. -/
+theorem disjoint_flavourDecuplet_mixedS : Disjoint flavourDecuplet flavourMixedS := by
+  sorry
+
+/-- Formalization result · PP-03.48. -/
+theorem flavourBaryonSinglet_sup_mixedA :
+    flavourBaryonSinglet ⊔ flavourMixedA = flavourAnti12 := by
+  sorry
+
+/-- Formalization result · PP-03.49. -/
+theorem disjoint_flavourBaryonSinglet_mixedA : Disjoint flavourBaryonSinglet flavourMixedA := by
+  sorry
+
+/-- Formalization result · PP-03.50. -/
+theorem isCompl_flavourSym12_anti12 : IsCompl flavourSym12 flavourAnti12 := by
+  sorry
+
+def flavourPairIdx : Fin 3 → Fin 3 → Fin 6 := ![![0, 1, 2], ![1, 3, 4], ![2, 4, 5]]
+
+def flavourSym12Emb : (Fin 6 → Fin 3 → ℂ) →ₗ[ℂ] FlavourTensor3 where
+  toFun c i j k := c (flavourPairIdx i j) k
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- Proof auxiliary · PP-03.51. -/
+theorem flavourSym12Emb_injective : Function.Injective flavourSym12Emb := by
+  sorry
+
+/-- Formalization result · PP-03.52. -/
+theorem range_flavourSym12Emb : LinearMap.range flavourSym12Emb = flavourSym12 := by
+  sorry
+
+/-- Formalization result · PP-03.53. -/
+theorem finrank_flavourSym12 : finrank ℂ flavourSym12 = 18 := by
+  sorry
+
+/-- Formalization result · PP-03.54. -/
+theorem finrank_flavourAnti12 : finrank ℂ flavourAnti12 = 9 := by
   sorry
 
 /-- **The symmetric-in-first-pair mixed octet has dimension 8.** -/

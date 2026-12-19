@@ -58,6 +58,26 @@ noncomputable def clProfile (V d : ℝ) (x : ℝ) : ℝ := V * (x / d) ^ (4 / 3 
 def SpaceChargeEq (ε₀ e m J : ℝ) (φ : ℝ → ℝ) (x : ℝ) : Prop :=
   deriv (deriv φ) x = J / ε₀ * Real.sqrt (m / (2 * e * φ x))
 
+theorem hasDerivAt_clProfile (V d x : ℝ) :
+    HasDerivAt (clProfile V d) (V * (4 / 3) * (x / d) ^ (1 / 3 : ℝ) / d) x := by
+  sorry
+
+theorem deriv_clProfile (V d : ℝ) :
+    deriv (clProfile V d) = fun x => V * (4 / 3) * (x / d) ^ (1 / 3 : ℝ) / d := by
+  sorry
+
+/-- Formalization result · PL-01.5. -/
+theorem deriv2_clProfile {V d x : ℝ} (hd : 0 < d) (hx : 0 < x) :
+    deriv (deriv (clProfile V d)) x =
+      V * (4 / 9) / d ^ 2 * ((x / d) ^ (2 / 3 : ℝ))⁻¹ := by
+  sorry
+
+/-- Scientific result · PL-01.6. -/
+theorem spaceCharge_clProfile_iff {ε₀ e m V d x : ℝ} (hε : 0 < ε₀) (he : 0 < e) (hm : 0 < m)
+    (hV : 0 < V) (hd : 0 < d) (hx : 0 < x) (J : ℝ) :
+    SpaceChargeEq ε₀ e m J (clProfile V d) x ↔ J = clCurrent ε₀ e m V d := by
+  sorry
+
 /-- **Child–Langmuir law.** The power-law profile `V (x/d)^{4/3}` satisfies the space-charge
 equation at every point of `(0, d]` exactly when `J = (4 ε₀ / 9) √(2e/m) V^{3/2} / d²`. -/
 theorem clProfile_solves_iff {ε₀ e m V d : ℝ} (hε : 0 < ε₀) (he : 0 < e) (hm : 0 < m)

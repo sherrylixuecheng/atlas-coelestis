@@ -5,20 +5,23 @@ window.Editions=(()=>{
   let api, tr, dialog, archive, index, timer;
   const short=e=>e.commit.slice(0,7);
   const full=Atlas.covered;
-  const label=s=>s?Atlas.statusLabel(s,tr):tr('未收录','Absent');
+  const state=(edition,id)=>({status:edition?.statuses[id],coverage:edition?.coverage?.[id]});
+  const changed=(a,b,id)=>a?.statuses[id]!==b?.statuses[id] || a?.coverage?.[id]!==b?.coverage?.[id];
+  const label=s=>s?.status?Atlas.statusLabel(s.status,tr)+(s.coverage?
+    ' · '+(full(s)?tr('完整覆盖','Full coverage'):tr('部分覆盖','Partial coverage')):''):tr('未收录','Absent');
   const ink='#102a41', brass='#cfa869', paper='#f1ddb6', loss='#fc9c84';
   const star='M0-7 1.5-1.5 7 0 1.5 1.5 0 7-1.5 1.5-7 0-1.5-1.5Z';
   function changes(at) {
     const prev=archive[at-1]?.statuses||{}, curr=archive[at].statuses;
-    return [...new Set([...Object.keys(curr),...Object.keys(prev)])].filter(id=>prev[id]!==curr[id]).map(id=>{
-      const before=prev[id],after=curr[id];
+    return [...new Set([...Object.keys(curr),...Object.keys(prev)])].filter(id=>changed(archive[at-1],archive[at],id)).map(id=>{
+      const before=prev[id] && state(archive[at-1],id),after=curr[id] && state(archive[at],id);
       const kind=!at?'base':!after?'removed':!before?'added':full(before)&&!full(after)?'lost':full(after)&&!full(before)?'lit':'updated';
       return {id,before,after,kind};
     });
   }
 
   function plate(edition,rows) {
-    const statuses=edition.statuses, all=Object.values(statuses);
+    const statuses=edition.statuses, all=Object.keys(statuses).map(id=>state(edition,id));
     const delta=new Map(rows.filter(x=>x.kind!=='base').map(x=>[x.id,x.kind]));
     const scale=344/Math.max(Atlas.plateRadius,...api.stars.map(s=>Math.hypot(s.x,s.y)));
     const xy=s=>[s.x*scale,s.y*scale].map(n=>n.toFixed(2)).join(' ');
@@ -32,11 +35,11 @@ window.Editions=(()=>{
       if(!status&&!change)return '';
       const retreat=change==='lost'||change==='removed';
       const glyph=status==='proved'?`<path d="${star}" fill="#fff5dc"/>`:
-        status==='imported'?'<circle r="2.8" fill="#fff2c6"/>':
+        full(state(edition,s.id))?'<circle r="2.8" fill="#fff2c6"/>':
         status==='todo'?'<rect x="-1.4" y="-1.4" width="2.8" height="2.8" fill="none" stroke="#95b8cd"/>':
         status?'<circle r="2.6" stroke="#9cd6cb" stroke-dasharray="2 1" fill="none"/>':'';
       const halo=!change?'':`<g class="ed-pulse" stroke="${retreat?loss:brass}" fill="none">${ring(change==='added'?4.5:7,1.4)}${retreat?'<path d="M-5 5 5-5"/>':''}</g>`;
-      return `<g transform="translate(${xy(s)})"><title>${esc(s.id+' · '+label(status))}</title>${halo}${glyph}</g>`;
+      return `<g transform="translate(${xy(s)})"><title>${esc(s.id+' · '+label(state(edition,s.id)))}</title>${halo}${glyph}</g>`;
     }).join('');
     const lines=api.dirs.flatMap(d=>d.figure.filter(([a,b])=>statuses[a.id]&&statuses[b.id])
       .map(([a,b])=>'M'+xy(a)+'L'+xy(b))).join('');
@@ -118,8 +121,8 @@ window.Editions=(()=>{
     list.value=(preferred||AtlasSelection.suggest('clocks',t=>t.referenceYear)).id;
     function render(){
       const s=api.byId.get(list.value);
-      const rows=archive.filter((h,i)=>h.statuses[s.id]!==archive[i-1]?.statuses[s.id]);
-      const events=rows.map(h=>`<li><time>${esc(h.date)}</time>　<code>${esc(h.commit.slice(0,7))}</code><br>${h.statuses[s.id]?esc(Atlas.statusLabel(h.statuses[s.id],tr)):tr('撤下','Removed')}</li>`);
+      const rows=archive.filter((h,i)=>changed(h,archive[i-1],s.id));
+      const events=rows.map(h=>`<li><time>${esc(h.date)}</time>　<code>${esc(h.commit.slice(0,7))}</code><br>${h.statuses[s.id]?esc(label(state(h,s.id))):tr('撤下','Removed')}</li>`);
       body.querySelector('section').innerHTML=`<h3>${esc(s.name)}</h3><div class="double-time">
         <div><b>Ⅰ　${tr('文献纪年','References')}</b>
         <ol><li>${tr('目录所列年份（待核）','Catalogue year (provisional)')}　${esc(s.year||'—')}</li>

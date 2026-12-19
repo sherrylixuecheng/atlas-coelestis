@@ -1,0 +1,35 @@
+{
+  "area": "AllDNonAbelianEnvelope",
+  "searched": "Fixed Git tree and Lean declarations verified",
+  "entries": [
+    {
+      "name": "All-Dimension Non-Abelian Envelope Rigidity",
+      "url": "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected declarations",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "The local unitary polygon-closure inequality holds for every real shift",
+            "The Z₂ unit-cube equator cost is at most twice its face cost",
+            "Z₂ unit-cube cost equality classifies flat faces and single frustrated opposite pairs",
+            "Exactly ten plane-constant flux patterns satisfy the Z₂ cube extremality predicate on all eight four-cell boundary cubes",
+            "Exactly three disjoint plane pairs saturate all eight Z₂ boundary cubes"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4/blob/b32e661a2defcd77ba56af0d80ec9b97f1c3f6aa/lean/Envelope5/TradingAllD.lean",
+        "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4/blob/b32e661a2defcd77ba56af0d80ec9b97f1c3f6aa/lean/Envelope5/Z2Rigidity.lean"
+      ],
+      "notes": "Single-vertex unitary polygon-closure bound and local Z₂ cube and four-cell saturation. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

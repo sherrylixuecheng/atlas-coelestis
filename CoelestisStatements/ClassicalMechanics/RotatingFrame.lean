@@ -33,8 +33,10 @@ rotating frame has components `x = R(t) r` in the inertial frame. We assume `R(t
 
 Not covered: frames whose origin accelerates (no translational fictitious force), existence
 of solutions or of the frame `R(t)` for a given `ω(t)`, and anything relativistic. Only
-`Rᵀ R = 1` is assumed, so reflections are not excluded; nothing uses `det R = 1`. The angular
-velocity is taken in rotating-frame components; its inertial-frame components are `R ω`.
+`Rᵀ R = 1` is assumed, so reflections are not excluded. The angular velocity is given in
+rotating-frame components. For a proper rotation its inertial components are `R ω`.
+For an orthogonal transformation of either orientation, the axial-vector components are
+`det(R) R ω`.
 
 **Proof sketch.** Differentiate `R A` entrywise with the product rule and use
 `Ṙ A = R (ω × A)`. Apply this twice to get the acceleration; the inertial velocity and

@@ -137,4 +137,24 @@ theorem mirrorImage_of_states (E00 hw d : ℝ) (ψa ψe : FormalFock Unit ℂ)
         (2 * E00 - E) := by
   sorry
 
+/-- Proof auxiliary · Huang–Rhys factor is invariant under displacement reversal. -/
+theorem huangRhys_neg (d : ℝ) : huangRhys (-d) = huangRhys d := by
+  sorry
+
+/-- Formalization result · An isolated stick has its assigned weight under injective line positions. -/
+theorem stickSpectrum_apply_of_injective (pos : ℕ → ℝ) (w : ℕ → ℝ)
+    (hinj : Function.Injective pos) (j : ℕ) : stickSpectrum pos w (pos j) = w j := by
+  sorry
+
+/-- Formalization result · Injective line placement preserves the total stick weight. -/
+theorem stickSpectrum_hasSum (pos : ℕ → ℝ) (w : ℕ → ℝ) {a : ℝ}
+    (hinj : Function.Injective pos) (hw : HasSum w a) : HasSum (stickSpectrum pos w) a := by
+  sorry
+
+/-- Formalization result · Reflection identity for two equally spaced stick spectra. -/
+theorem stickSpectrum_reflect (E00 hw : ℝ) (w : ℕ → ℝ) (E : ℝ) :
+    stickSpectrum (fun k => E00 - k * hw) w E =
+      stickSpectrum (fun k => E00 + k * hw) w (2 * E00 - E) := by
+  sorry
+
 end Coelestis.Spectroscopy

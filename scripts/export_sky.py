@@ -13,9 +13,12 @@ import tomllib
 from pathlib import Path
 
 from collections_data import collections_data
+import reference_roles
+import sandbox_receipts
+from comparator import theory_config
 from export_concepts import write_concepts
 from build_census import ROW
-from check_catalog import (EXPLAIN, EXPLAIN_PARTS, Registry, declaration_line, formalchem_registry,
+from check_catalog import (EXPLAIN, EXPLAIN_PARTS, Registry, declaration_line, draft_sources, formalchem_registry,
                            imported_libraries, upstream_path, upstream_line, lake_packages, load_bib, port_credits,
                            proposition_source_file, proposition_declaration_line)
 
@@ -88,9 +91,9 @@ def fix_credit(library, path, state=None):
 def formalchem_snapshot():
     """Compare the actual bytes with the pinned Git tree, offline."""
     vendor = ROOT / "vendor/FormalChem"
-    manifest = json.loads((ROOT / "docs/formalchem-blobs.json").read_text())
+    manifest = json.loads((ROOT / "docs/generated/formalchem-blobs.json").read_text())
     if manifest["commit"] != FORMAL_PIN:
-        raise ValueError("Refresh docs/formalchem-blobs.json for the new FormalChem pin")
+        raise ValueError("Refresh docs/generated/formalchem-blobs.json for the new FormalChem pin")
     files = {}
     for path in sorted(vendor.rglob("*.lean")):
         rel = path.relative_to(vendor).as_posix()
@@ -123,8 +126,9 @@ def source_links(t, registry, files):
         links.append({"name": path, "text": text, "line": line})
     # A bare module may back several children alongside a specific parent anchor.
     # Keep the anchored parent link once in the folio.
-    anchored = {src.split("#", 1)[0] for src in t.get("from", []) if "#" in src}
-    for src in t.get("from", []):
+    refs = t.get("port_sources", t.get("from", []))
+    anchored = {src.split("#", 1)[0] for src in refs if "#" in src}
+    for src in refs:
         if src in anchored:
             continue
         library, _, entry = src.partition(":")
@@ -158,7 +162,14 @@ def source_links(t, registry, files):
                 link["line"] = line
         if kind == "blob":
             link.update(fix_credit(library, path, link["state"]))
+        if t.get("status") == "port-pending":
+            link.update(state="port-pending", declaration=decl)
         links.append(link)
+    # Append drafts after admitted sources so existing source indices stay stable.
+    if "draft_modules" in t:
+        for path in draft_sources(t):
+            links.append({"name": path.relative_to(ROOT).as_posix(), "text": path.read_text(),
+                          "draft": True})
     return links
 
 
@@ -204,6 +215,16 @@ def proposition_links(theory, registry, files):
     return result
 
 
+def sandbox_record(theory, ledger):
+    """Only attach a historical result to matching files and exact declarations."""
+    record = ledger["verified"].get(theory["id"])
+    if not record or theory["status"] != "proved" or not sandbox_receipts.matches(record, theory_config(theory)):
+        return {}
+    return {"sandbox": {"bundle": record["input_sha256"], "toolchain": record["toolchain"],
+                        "receipt": record["receipt_sha256"], "checkedAt": record["checked_at"],
+                        "declarations": theory["lean"]}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "site" / "sky.json"))
@@ -243,6 +264,7 @@ def main():
     registry = Registry(formalchem_registry())
     registry.folder = ROOT / "vendor" / "FormalChem"
     snapshot = formalchem_snapshot()
+    ledger = json.loads(sandbox_receipts.LEDGER.read_text())
     theories, bib = [], load_bib()[0]
     references = {}
     for f in sorted((ROOT / "catalog").glob("*.toml")):
@@ -251,6 +273,7 @@ def main():
         directions[n]["namespace"] = d.get("namespace")
         directions[n]["catalog"] = f"catalog/{f.name}"
         for t in d["theory"]:
+            citations = reference_roles.references(t)
             for key in t.get("ref", []):
                 references.setdefault(key, []).append(t["id"])
             theories.append({
@@ -258,11 +281,13 @@ def main():
                 "who": t.get("who") or None, "year": t.get("year") or None,
                 "setting": t["setting"], "status": t["status"],
                 "sources": source_links(t, registry, snapshot["files"]),
+                **sandbox_record(t, ledger),
                 **({"propositions": proposition_links(t, registry, snapshot["files"])} if t.get("propositions") else {}),
-                **{k: t[k] for k in ("contribution", "by") if k in t},
+                **{k: t[k] for k in ("contribution", "by", "reviewed", "crosslist", "coverage", "extensions") if k in t},
                 "depends": t.get("depends", []), "from": t.get("from"),
                 **{rel: t[rel] for rel in ("generalizes", "approximates", "equivalent") if rel in t},
                 "note": t.get("note"), "ref": cite(t.get("ref"), bib),
+                "references": [{**link, "citation": cite([link["key"]], bib)} for link in citations],
                 # Publication of the earliest cited work, not historical priority.
                 "referenceYear": min((int(bib[key]["year"]) for key in t.get("ref", [])
                                       if re.fullmatch(r"[0-9]{4}", bib.get(key, {}).get("year", ""))),

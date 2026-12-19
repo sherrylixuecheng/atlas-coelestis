@@ -1,0 +1,30 @@
+{
+  "area": "GravityLedger",
+  "searched": "Fixed source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "gravity-ledger-lean",
+      "url": "https://github.com/dicipler-pixel/gravity-ledger-lean",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.33.0",
+      "last_push": "2026-10-07",
+      "size": "unknown",
+      "sorry": "none in selected module",
+      "directions": [
+        {
+          "n": 36,
+          "items": [
+            "Quadratic trace-overlap limit along a differentiable finite idempotent path of constant trace"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/dicipler-pixel/gravity-ledger-lean/blob/885932f0afc78daf4daad993ba475b24812b39f1/GravityOverlap.lean#L51"
+      ],
+      "notes": "The Hermitian projection specialization gives a local subspace-overlap formula. Entrywise differentiability, idempotence and constant real trace are hypotheses. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

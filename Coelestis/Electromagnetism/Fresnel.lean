@@ -38,14 +38,14 @@ open Complex
 component of its wavevector and `x` the position along the interface (in the plane of incidence). -/
 noncomputable def interfacePhase (k x : ℝ) : ℂ := Complex.exp (I * k * x)
 
-lemma hasDerivAt_interfacePhase (c : ℂ) (k x : ℝ) :
+private lemma hasDerivAt_interfacePhase (c : ℂ) (k x : ℝ) :
     HasDerivAt (fun x : ℝ => c * interfacePhase k x) (c * (I * k) * interfacePhase k x) x := by
   have h := (((hasDerivAt_id x).ofReal_comp).const_mul (I * (k : ℂ))).cexp.const_mul c
   convert h using 1
   · funext y; simp [interfacePhase, mul_assoc]
   · simp [interfacePhase]; ring
 
-lemma interfacePhase_deriv_eq {A B C : ℂ} {p q r : ℝ}
+private lemma interfacePhase_deriv_eq {A B C : ℂ} {p q r : ℝ}
     (h : ∀ x : ℝ, A * interfacePhase p x + B * interfacePhase q x = C * interfacePhase r x) :
     ∀ x : ℝ, (A * (I * p)) * interfacePhase p x + (B * (I * q)) * interfacePhase q x =
       (C * (I * r)) * interfacePhase r x := by
@@ -211,7 +211,7 @@ transmitted and incident Poynting fluxes), `T = (n₂ cos θₜ)/(n₁ cos θᵢ
 noncomputable def transmittanceFactor (n₁ n₂ θi θt : ℝ) : ℝ :=
   n₂ * Real.cos θt / (n₁ * Real.cos θi)
 
-lemma sPolarized_iff_eqs (n₁ n₂ θi θt : ℝ) (r t : ℂ) :
+private lemma sPolarized_iff_eqs (n₁ n₂ θi θt : ℝ) (r t : ℂ) :
     SPolarized n₁ n₂ θi θt r t ↔
       1 + r = t ∧ (n₁ * Real.cos θi : ℂ) * (1 - r) = (n₂ * Real.cos θt : ℂ) * t := by
   simp only [SPolarized, InterfaceConditions, TangentialEq, forwardWavevector,
@@ -222,7 +222,7 @@ lemma sPolarized_iff_eqs (n₁ n₂ θi θt : ℝ) (r t : ℂ) :
   · intro h; linear_combination -h
   · intro h; linear_combination -h
 
-lemma pPolarized_iff_eqs (n₁ n₂ θi θt : ℝ) (r t : ℂ) :
+private lemma pPolarized_iff_eqs (n₁ n₂ θi θt : ℝ) (r t : ℂ) :
     PPolarized n₁ n₂ θi θt r t ↔
       (Real.cos θi : ℂ) * (1 - r) = (Real.cos θt : ℂ) * t ∧ (n₁ : ℂ) * (1 + r) = (n₂ : ℂ) * t := by
   have hi : (Real.sin θi : ℂ) ^ 2 + (Real.cos θi : ℂ) ^ 2 = 1 := by

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识图谱 · Atlas Coelestis</title>
+<link rel="icon" href="assets/moon.webp">
+<link rel="stylesheet" href="css/design.css">
+<link rel="stylesheet" href="css/graph.css">
+<header>
+  <a id="home" href="index.html"><img src="assets/moon.webp" alt=""><span>Atlas Coelestis<small></small></span></a>
+  <nav><button data-view="global"></button><button data-view="science"></button><button data-view="lean"></button><button data-view="dual"></button></nav>
+  <div class="lookup"><input type="search" autocomplete="off" id="find" aria-controls="matches"><div id="matches" hidden></div></div>
+  <button id="lang"></button>
+</header>
+<main>
+  <section>
+    <div id="viewport">
+      <canvas id="network" tabindex="0" hidden></canvas>
+      <output id="hover" hidden></output>
+      <svg id="chart" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" role="group"></svg>
+    </div>
+    <div id="scale"><button id="minus">−</button><button id="fit">◎</button><button id="plus">+</button></div>
+    <div id="legend"></div>
+  </section>
+  <aside>
+    <div id="space-links"><span></span><a href="spatial-3d.html?layout=universe">3D</a><a href="xr-preview.html?layout=universe">VR</a></div>
+    <div id="serial"></div>
+    <h1></h1>
+    <div id="info" aria-live="polite"></div>
+    <a id="read" hidden></a>
+    <div id="neighbours"></div>
+  </aside>
+</main>
+<script src="js/atlas.js"></script>
+<script src="js/star-glyphs.js"></script>
+<script src="js/spatial-proof.js"></script>
+<script src="js/kg-science.js"></script>
+<script src="js/kg-lean.js"></script>
+<script src="js/kg-dual.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/kg-layout.js"></script>
+<script src="js/kg-global.js"></script>
+<script src="js/kg-view.js"></script>
+</html>

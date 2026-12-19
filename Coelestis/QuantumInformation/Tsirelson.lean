@@ -67,7 +67,10 @@ namespace Singlet
 open QIT QIT.Bell QIT.TwoQubit
 open scoped ComplexOrder Kronecker
 
-private theorem half_add_pos (A : CMatrix Bool) (hHerm : A.IsHermitian)
+-- Stable names for the measurement definitions used by the realization.
+namespace Witness
+
+theorem half_add_pos (A : CMatrix Bool) (hHerm : A.IsHermitian)
     (hSquare : A * A = 1) : ((1 / 2 : ℂ) • (1 + A)).PosSemidef := by
   let P : CMatrix Bool := (1 / 2 : ℂ) • (1 + A)
   have hProjection : Matrix.conjTranspose P * P = P := by
@@ -82,7 +85,7 @@ private theorem half_add_pos (A : CMatrix Bool) (hHerm : A.IsHermitian)
   rw [← hProjection]
   exact Matrix.posSemidef_conjTranspose_mul_self P
 
-private noncomputable def spectralPOVM (A : CMatrix Bool) (hHerm : A.IsHermitian)
+noncomputable def spectralPOVM (A : CMatrix Bool) (hHerm : A.IsHermitian)
     (hSquare : A * A = 1) : POVM Bool Bool where
   effects
     | false => (1 / 2 : ℂ) • (1 + A)
@@ -105,25 +108,25 @@ private theorem spectralPOVM_binaryObservable (A : CMatrix Bool) (hHerm : A.IsHe
     Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   ring
 
-private def aliceAxis (x : Fin 2) : CMatrix Bool := if x = 0 then sigmaZ else sigmaX
+def aliceAxis (x : Fin 2) : CMatrix Bool := if x = 0 then sigmaZ else sigmaX
 
-private noncomputable def bobAxis (y : Fin 2) : CMatrix Bool :=
+noncomputable def bobAxis (y : Fin 2) : CMatrix Bool :=
   -(invSqrtTwo • (if y = 0 then sigmaZ + sigmaX else sigmaZ - sigmaX))
 
-private theorem aliceAxis_hermitian (x : Fin 2) : (aliceAxis x).IsHermitian := by
+theorem aliceAxis_hermitian (x : Fin 2) : (aliceAxis x).IsHermitian := by
   by_cases hx : x = 0 <;> simp [aliceAxis, hx, sigmaZ_isHermitian, sigmaX_isHermitian]
 
-private theorem aliceAxis_square (x : Fin 2) : aliceAxis x * aliceAxis x = 1 := by
+theorem aliceAxis_square (x : Fin 2) : aliceAxis x * aliceAxis x = 1 := by
   by_cases hx : x = 0 <;> simp [aliceAxis, hx, sigmaZ_mul_self, sigmaX_mul_self]
 
-private noncomputable def aliceMeasurement (x : Fin 2) : POVM Bool Bool :=
+noncomputable def aliceMeasurement (x : Fin 2) : POVM Bool Bool :=
   spectralPOVM (aliceAxis x) (aliceAxis_hermitian x) (aliceAxis_square x)
 
-private theorem pauli_anticommute : sigmaZ * sigmaX = -(sigmaX * sigmaZ) := by
+theorem pauli_anticommute : sigmaZ * sigmaX = -(sigmaX * sigmaZ) := by
   ext i j
   cases i <;> cases j <;> norm_num [sigmaZ, sigmaX, Matrix.mul_apply]
 
-private theorem bobAxis_hermitian (y : Fin 2) : (bobAxis y).IsHermitian := by
+theorem bobAxis_hermitian (y : Fin 2) : (bobAxis y).IsHermitian := by
   have hScalar : IsSelfAdjoint invSqrtTwo := star_invSqrtTwo
   by_cases hy : y = 0
   · simpa only [bobAxis, hy, ite_true] using
@@ -131,7 +134,7 @@ private theorem bobAxis_hermitian (y : Fin 2) : (bobAxis y).IsHermitian := by
   · simpa only [bobAxis, hy, ite_false] using
       ((sigmaZ_isHermitian.sub sigmaX_isHermitian).smul hScalar).neg
 
-private theorem bobAxis_square (y : Fin 2) : bobAxis y * bobAxis y = 1 := by
+theorem bobAxis_square (y : Fin 2) : bobAxis y * bobAxis y = 1 := by
   by_cases hy : y = 0 <;>
     simp only [bobAxis, hy, ite_true, ite_false, neg_mul, mul_neg,
       Algebra.smul_mul_assoc, Algebra.mul_smul_comm,
@@ -143,10 +146,10 @@ private theorem bobAxis_square (y : Fin 2) : bobAxis y * bobAxis y = 1 := by
       _ = (invSqrtTwo * invSqrtTwo) * ((1 : CMatrix Bool) i j * 2) := by ring
       _ = _ := by rw [invSqrtTwo_mul_self]; ring
 
-private noncomputable def bobMeasurement (y : Fin 2) : POVM Bool Bool :=
+noncomputable def bobMeasurement (y : Fin 2) : POVM Bool Bool :=
   spectralPOVM (bobAxis y) (bobAxis_hermitian y) (bobAxis_square y)
 
-private noncomputable def jointMeasurement (M N : POVM Bool Bool) :
+noncomputable def jointMeasurement (M N : POVM Bool Bool) :
     POVM (Bool × Bool) (Bool × Bool) where
   effects b := M.effects b.1 ⊗ₖ N.effects b.2
   pos b := (M.pos b.1).kronecker (N.pos b.2)
@@ -155,6 +158,10 @@ private noncomputable def jointMeasurement (M N : POVM Bool Bool) :
     simp only [Fintype.sum_bool, ← Matrix.kronecker_add, ← Matrix.add_kronecker]
     rw [add_comm (M.effects true), add_comm (N.effects true), M.binary_sum_effects,
       N.binary_sum_effects, Matrix.one_kronecker_one]
+
+end Witness
+
+open Witness
 
 /-- The two-qubit realization using the singlet and the CHSH-optimal local measurements. -/
 @[reducible] noncomputable def realization : QuantumRealization (Fin 2) (Fin 2) Bool Bool where
@@ -169,12 +176,12 @@ private noncomputable def jointMeasurement (M N : POVM Bool Bool) :
 /-- Alice measures the Pauli `Z` and `X` observables. -/
 theorem alice_eq (x : Fin 2) : (realization.alice x).binaryObservable =
     (if x = 0 then sigmaZ else sigmaX) :=
-  spectralPOVM_binaryObservable (aliceAxis x) (aliceAxis_hermitian x) (aliceAxis_square x)
+  Witness.spectralPOVM_binaryObservable (aliceAxis x) (aliceAxis_hermitian x) (aliceAxis_square x)
 
 /-- Bob measures the negative normalized sum and difference of `Z` and `X`. -/
 theorem bob_eq (y : Fin 2) : (realization.bob y).binaryObservable =
     -(invSqrtTwo • (if y = 0 then sigmaZ + sigmaX else sigmaZ - sigmaX)) :=
-  spectralPOVM_binaryObservable (bobAxis y) (bobAxis_hermitian y) (bobAxis_square y)
+  Witness.spectralPOVM_binaryObservable (bobAxis y) (bobAxis_hermitian y) (bobAxis_square y)
 
 /-- The four singlet correlators for the specified Pauli measurement directions. -/
 theorem correlator_eq (x y : Fin 2) :

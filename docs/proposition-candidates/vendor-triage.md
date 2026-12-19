@@ -1,30 +1,30 @@
-# 特例何时值得单列？
+# When does a special case deserve its own entry?
 
-先问一句，**读者查到这个特例，能回答哪个一般结论没有直接回答的问题？** 把问题写清楚，再考虑编号。一个固定参数值就能推翻全称断言；反过来，几十个参数实例也可能只是在核对同一公式。
+Ask first: **which question can a reader answer with this special case that the general result does not answer directly?** Write the question down before considering an ID. A single fixed parameter value can refute a universal claim; conversely, dozens of parameter instances may only be checking the same formula.
 
-## 用三组声明校准判断
+## Calibrating the judgement with three groups of declarations
 
-- **同一种盐，三种处理。** [原始声明](../../vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/SolubilityProductPrecipitation.lean#L152)中，1∶1 盐的严格递减直接取一般定理中的 a=b=1，可作为 AN-02.2 的例子。严格凸性解释曲线与弦的关系，值得先审一般版本，再把 1∶1 版本附在下面。浓度趋于无穷时溶解度趋零又是一个独立问题，严格递减本身不能保证极限为零。展示时应标明这是理想稀溶液公式的数学外推。
-- **模型的边界。** [完整缓冲容量](../../vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/AcidBase.lean#L132)在特定条件下于 h=Ka 处导数非零。这解释了为何 AN-01.4 的酸对峰位不能照搬到含水项的模型。它没有否定原命题，也没有求出新的峰位。
-- **同一模型，参考体系和数值基准分开。** [Hubbard 二聚体](../../vendor/lean_dft/DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean)取 U=0 后，已有的 DF-03.2 对 t>0、|x|<1 给出非相互作用动能泛函和实现指定密度的势，能独立用作 Kohn–Sham 参考。固定 t=1、U=4、x=1/4 的区间证明则保留在 DF-05.4 旁供数值核对。两者都是 Lean 证明。
+- **One salt, three treatments.** In the [original declaration](../../vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/SolubilityProductPrecipitation.lean#L152), strict decrease for a 1∶1 salt takes a=b=1 directly in the general theorem, and can serve as an example under AN-02.2. Strict convexity explains how the curve relates to its chords; the general version deserves review first, with the 1∶1 version attached below it. Solubility tending to zero as concentration tends to infinity is a separate question: strict decrease alone does not guarantee a zero limit. A display should state that this is a mathematical extrapolation of the ideal dilute-solution formula.
+- **The boundary of a model.** Under specific conditions, the derivative of the [full buffer capacity](../../vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/AcidBase.lean#L132) is nonzero at h=Ka. This explains why the acid-pair peak position of AN-01.4 cannot be carried over to a model with water terms. It neither refutes the original proposition nor finds a new peak position.
+- **One model, with the reference system and the numerical benchmark kept apart.** For the [Hubbard dimer](../../vendor/lean_dft/DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) at U=0, the existing DF-03.2 gives, for t>0 and |x|<1, the non-interacting kinetic-energy functional and a potential realizing the given density, and can be used on its own as a Kohn–Sham reference. The interval proof at fixed t=1, U=4, x=1/4 stays next to DF-05.4 for numerical checking. Both are Lean proofs.
 
-## 分流与复核
+## Triage and re-checking
 
-[初筛表](vendor-triage.tsv)以源码路径和完整声明名定位。先读定义、假设、结论及相邻编号，记录科学角色、对照对象和理由，再选一个去向。
+The local triage table `vendor-triage.tsv` (not published) locates each item by source path and full declaration name. First read the definition, hypotheses, conclusion and neighbouring IDs; record the scientific role, the comparison target and the reason; then choose one action. The action values in the table are the literal labels used in the TSV.
 
-| 去向 | 判断和下一步 |
+| Action | Judgement and next step |
 |---|---|
-| 送审 | 有独立问题，如新性质、揭示失效条件的反例或有独立用途的可解模型。写明相较已有命题多得到了什么，再走[编目审核流程](README.md)。 |
-| 附例 | 仅作参数代入、边界值或同义推论。拟在原命题的双语解释下写明代入条件、结果和源码。上位命题尚未编号时，先在理由中写出其声明名。 |
-| 基准 | 固定输入的已知答案。保留参数、单位或归一化约定、精确值或区间供测试。若能排除某个普遍断言，重新考虑送审。 |
-| 支撑 | 证明步骤、改写、别名或封装。保留源码线索。私有声明不作为公开可引用的 Lean 名。 |
-| 待核 | 缺少对照、归属不明或数学解释有歧义。记录疑点，暂不分配编号。未读行默认归此类。 |
+| `送审` (submit for review) | There is an independent question, such as a new property, a counterexample revealing a failure condition, or a solvable model with independent use. State what it gives beyond existing propositions, then follow the [catalogue review process](README.md). |
+| `附例` (attached example) | Only a parameter substitution, boundary value or equivalent corollary. Record the substitution conditions, result and source under the bilingual explanation of the parent proposition. If the parent proposition has no ID yet, give its declaration name in the reason first. |
+| `基准` (benchmark) | A known answer for fixed inputs. Keep the parameters, units or normalization convention, and the exact value or interval for tests. If it can rule out some universal claim, reconsider submitting it for review. |
+| `支撑` (support) | A proof step, rewrite, alias or wrapper. Keep the source pointer. Private declarations are not used as publicly citable Lean names. |
+| `待核` (to be checked) | Missing comparison, unclear attribution or ambiguous mathematical interpretation. Record the doubts and assign no ID for now. Unread rows default to this class. |
 
-同文件只提供检索线索。表中 compare_with 用于对读，不写入 depends，也不表示已经挂到网站。这里的 role 是初筛用语，与正式预审字段分开。入库前重读当前源码和文献，复查现有编号及上游归属。声明核验与人工科学审核分别记录。若上游同名声明改变，须重新判断。
+Being in the same file is only a search hint. The `compare_with` column in the table is for side-by-side reading; it is not written into `depends` and does not mean the item is already linked on the site. The `role` here is a triage term, separate from the formal pre-review fields. Before admission, reread the current source and literature, and re-check existing IDs and upstream attribution. Declaration verification and human scientific review are recorded separately. If an upstream declaration with the same name changes, the judgement must be made again.
 
-## 复现工作表
+## Reproduction worksheet
 
-先按[源码普查](README.md#upstream-source-census--第三方-lean-源码普查)生成候选表，再在仓库根目录执行以下命令。输出仅供筛选，长期记录写在初筛表。已离开候选队列的记录保留在初筛表中，另行核对是否已编目或移动。
+First generate the candidate table following the [source census](README.md#upstream-source-census--第三方-lean-源码普查), then run the following command from the repository root. The output is for triage only; durable records go in the triage table. Records that have left the candidate queue stay in the triage table and are checked separately for whether they have been catalogued or moved.
 
 ```sh
 python3.11 - <<'PY'
@@ -40,7 +40,7 @@ def key(row):
 
 notes = read("docs/proposition-candidates/vendor-triage.tsv")
 index = {key(r): r for r in notes}
-assert len(index) == len(notes), "重复初筛记录"
+assert len(index) == len(notes), "duplicate triage records"
 with open("build/vendor-candidates.tsv", encoding="utf-8", newline="") as source:
     reader = csv.DictReader(source, delimiter="\t")
     rows = list(reader)
@@ -54,6 +54,6 @@ with open("build/vendor-triage.tsv", "w", encoding="utf-8", newline="") as f:
             row.update(index.get(key(row), {}))
         writer.writerow(row)
 print(Counter(r["action"] for r in rows))
-print("需重查的旧记录", [k for k in index if counts[k] != 1])
+print("old records to re-check", [k for k in index if counts[k] != 1])
 PY
 ```

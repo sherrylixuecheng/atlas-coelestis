@@ -2,7 +2,7 @@
 
 [semiclassical-backreaction](https://github.com/tommac/semiclassical-backreaction/tree/ed230aeb97873526e0d52139d1b4ee0f3cd21b53), MIT, upstream v4.35.0. Unchanged files, no porting edits.
 
-The selected equalities operate over a commutative ring. The scalar junction constraints on shell radius, mass, interior/exterior masses, boost factors, accelerations and pressure terms are given hypotheses. The mathematical statements do not construct a solution to the shell ODE or prove backreaction, a bounce or horizon avoidance. Author-deposited Zenodo v1.0.0: https://doi.org/10.5281/zenodo.24734582, Git commit ed230aeb97873526e0d52139d1b4ee0f3cd21b53. Selected Lean source and both licence files match the versioned archive. MIT covers code in LICENSE-CODE, CC BY 4.0 covers the paper in LICENSE. Human scientific review pending.
+The selected equalities operate over a commutative ring. The scalar junction constraints on shell radius, mass, interior/exterior masses, boost factors, accelerations and pressure terms are given hypotheses. The mathematical statements do not construct a solution to the shell ODE or prove backreaction, a bounce or horizon avoidance. Human scientific review pending.
 
 - Selected · [SemiclassicalBackreaction/KodamaIsrael.lean](https://github.com/tommac/semiclassical-backreaction/blob/ed230aeb97873526e0d52139d1b4ee0f3cd21b53/SemiclassicalBackreaction/KodamaIsrael.lean)
 

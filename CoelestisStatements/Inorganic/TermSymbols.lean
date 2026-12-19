@@ -117,12 +117,43 @@ def hundTwoJ (l n : ℕ) (t : ℕ × ℕ) : ℕ :=
 theorem microstates_card (l n : ℕ) : (microstates l n).card = Nat.choose (2 * (2 * l + 1)) n := by
   sorry
 
+/-- Formalization result · IC-01.12. -/
+theorem mem_spinProjections (twoS : ℕ) (b : ℤ) :
+    b ∈ spinProjections twoS ↔ -(twoS : ℤ) ≤ b ∧ b ≤ twoS ∧ (b + twoS) % 2 = 0 := by
+  sorry
+
+/-- Formalization result · IC-01.13. -/
+theorem count_termBox (t : ℕ × ℕ) (a b : ℤ) :
+    (termBox t).count (a, b) =
+      if -(t.1 : ℤ) ≤ a ∧ a ≤ t.1 ∧ -(t.2 : ℤ) ≤ b ∧ b ≤ t.2 ∧ (b + t.2) % 2 = 0 then 1 else 0 := by
+  sorry
+
+/-- Formalization result · IC-01.14. -/
+theorem termCount_termBox (t s : ℕ × ℕ) :
+    termCount (termBox s) t = if s = t then 1 else 0 := by
+  sorry
+
+/-- Formalization result · IC-01.15. -/
+theorem termCount_add (m m' : Multiset (ℤ × ℤ)) (t : ℕ × ℕ) :
+    termCount (m + m') t = termCount m t + termCount m' t := by
+  sorry
+
 /-- **The terms are determined by the `(M_L, M_S)` table.** For every multiset `T` of terms
 `(L, 2S)`, the term-extraction count of the union of their boxes at `(L, 2S)` is the number of
 times `(L, 2S)` occurs in `T`. Hence a decomposition of a table into term boxes, if it exists, is
 unique. -/
 theorem termCount_termBoxSum (T : Multiset (ℕ × ℕ)) (t : ℕ × ℕ) :
     termCount (termBoxSum T) t = T.count t := by
+  sorry
+
+/-- Scientific result · IC-01.16. -/
+theorem termBoxSum_injective {T T' : Multiset (ℕ × ℕ)} (h : termBoxSum T = termBoxSum T') :
+    T = T' := by
+  sorry
+
+/-- Proof auxiliary · IC-01.17. -/
+theorem isHundGround_iff_of_mem {T : Multiset (ℕ × ℕ)} {g : ℕ × ℕ} (hg : g ∈ T)
+    (h : ∀ t ∈ T, IsHundGround T t ↔ t = g) (t : ℕ × ℕ) : IsHundGround T t ↔ t = g := by
   sorry
 
 /-- **Terms of `p²`.** The `(M_L, M_S)` table of the 15 microstates of `p²` is the union of the

@@ -1,0 +1,30 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+/-!
+# CD-40 · Local gap edge in the repulsive delta-comb model
+
+For the dimensionless wave number x = ka and positive delta-barrier strength P,
+use the reduced Kronig–Penney discriminant cos x + P sin x / x. The band
+condition is |discriminant| ≤ 1. At x = π the discriminant is −1 and has
+strictly negative derivative, giving a band arbitrarily close on the left and
+a forbidden interval on the right. The transfer law itself and the other
+gap endpoints are outside this local analysis.
+-/
+
+namespace Coelestis.CondensedMatter
+
+open Filter Topology
+
+/-- Half the transfer trace for the reduced delta-comb band condition. -/
+noncomputable def deltaCombDiscriminant (P x : ℝ) : ℝ :=
+  Real.cos x + P * (Real.sin x / x)
+
+/-- A repulsive comb has an allowed interval immediately below π and a gap above π. -/
+theorem delta_comb_first_gap_edge {P : ℝ} (hP : 0 < P) :
+    deltaCombDiscriminant P Real.pi = -1 ∧
+    (∀ᶠ x in 𝓝[<] Real.pi, |deltaCombDiscriminant P x| < 1) ∧
+    (∀ᶠ x in 𝓝[>] Real.pi, 1 < |deltaCombDiscriminant P x|) := by
+  sorry
+
+end Coelestis.CondensedMatter

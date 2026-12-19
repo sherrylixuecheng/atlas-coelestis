@@ -86,6 +86,20 @@ noncomputable def squireAlpha (α β : ℝ) : ℝ := Real.sqrt (α ^ 2 + β ^ 2)
 /-- Squire's two-dimensional Reynolds number `R̃e = α Re / √(α² + β²)`, so that `α̃ R̃e = α Re`. -/
 noncomputable def squireReynolds (α β Re : ℝ) : ℝ := α * Re / Real.sqrt (α ^ 2 + β ^ 2)
 
+/-- Formalization result · Orr–Sommerfeld equation respects equality of its parameters. -/
+theorem orrSommerfeldEq_congr {U : ℝ → ℝ} {α β Re α' β' Re' : ℝ} {φ : ℝ → ℂ} {c : ℂ} {y : ℝ}
+    (hK : α ^ 2 + β ^ 2 = α' ^ 2 + β' ^ 2) (hARe : α * Re = α' * Re') :
+    OrrSommerfeldEq U α β Re φ c y ↔ OrrSommerfeldEq U α' β' Re' φ c y := by
+  sorry
+
+/-- Proof auxiliary · Squire transformation preserves the squared total wavenumber. -/
+theorem squire_k2 (α β : ℝ) : squireAlpha α β ^ 2 + 0 ^ 2 = α ^ 2 + β ^ 2 := by
+  sorry
+
+/-- Proof auxiliary · Squire transformation preserves the wavenumber–Reynolds product. -/
+theorem squire_mul (α β Re : ℝ) : squireAlpha α β * squireReynolds α β Re = α * Re := by
+  sorry
+
 /-- FL-13.1 · Squire's transformation, pointwise: the 3D Orr–Sommerfeld equation for `(α, β, Re)`
 holds at `y` iff the 2D equation for `(α̃, 0, R̃e)` holds at `y`, with the same `φ` and `c`. -/
 theorem orrSommerfeldEq_iff_squire (U : ℝ → ℝ) (α β Re : ℝ) (φ : ℝ → ℂ) (c : ℂ) (y : ℝ) :

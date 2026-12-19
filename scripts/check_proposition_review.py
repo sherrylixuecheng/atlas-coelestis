@@ -68,46 +68,76 @@ def validate(row, expected, start, end):
     if not start <= direction <= end:
         raise ValueError(f"{pid}: wrong batch")
     if row["lean"] != prop["lean"] or row["evidence"] != evidence:
-        raise ValueError(f"{pid}: check {prop['lean']} at {evidence}")
+        raise ValueError(f"{pid}: stale evidence: {row['lean']} at {row['evidence']}, "
+                         f"expected {prop['lean']} at {evidence}")
     if row["role"] not in LABELS:
         raise ValueError(f"{pid}: unknown role")
     if (row["role"] == "statement") != (prop.get("kind") == "statement"):
         raise ValueError(f"{pid}: Prop definition and theorem cannot be interchanged")
 
 
-def load_notes(folder, expected):
-    notes = {}
+def validate_title(row, expected):
+    pid, rating = row["id"], row.get("title")
+    if pid not in expected:
+        raise ValueError("unknown or inactive ID")
+    if not isinstance(rating, str) or rating not in TITLES:
+        raise ValueError("unknown title rating")
+    keys = {"id", "title"} if rating == "accurate" else {"id", "title", "name", "suggested_name", "reason"}
+    if row.keys() != keys or not all(isinstance(v, str) and v.strip() for v in row.values()):
+        raise ValueError("malformed title rating")
+    # A rating keeps the name it judged; once the catalogue adopts the suggestion it is resolved.
+    if rating != "accurate" and expected[pid][2]["name"] not in (row["name"], row["suggested_name"]):
+        raise ValueError("title rating refers to an older name")
+
+
+def check_records(folder, expected, focus=()):
+    """Check both collections. Focus only labels diagnostics, never filters the gate."""
+    notes, titles, errors = {}, {}, []
+
+    def report(pid, message):
+        group = ""
+        if focus and pid:
+            group = "[target] " if pid in focus or pid.partition(".")[0] in focus else "[other] "
+        errors.append(f"{group}{pid or 'file'}: {message}")
+
+    def read(path, records, batch=None):
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(rows, list):
+                raise ValueError("expected a JSON array")
+        except (OSError, ValueError) as error:
+            report(None, f"{path.name}: {error}")
+            return False
+        for index, row in enumerate(rows, 1):
+            location = f"{path.name} row {index}"
+            pid = row.get("id") if isinstance(row, dict) else None
+            if not isinstance(pid, str) or not pid.strip():
+                report(None, f"{location}: missing or malformed ID")
+                continue
+            if pid in records:
+                report(pid, f"{location}: duplicate record")
+            # Invalid rows are present, not missing. Never render them on failure.
+            records[pid] = row
+            try:
+                if batch:
+                    validate(row, expected, *batch)
+                else:
+                    validate_title(row, expected)
+            except ValueError as error:
+                report(pid, f"{location}: {str(error).removeprefix(pid + ': ')}")
+        return True
+
+    readable = set()
     for start, end in BATCHES:
-        path = folder / f"directions-{start:02}-{end:02}.json"
-        rows = json.loads(path.read_text(encoding="utf-8"))
-        for row in rows:
-            validate(row, expected, start, end)
-            if row["id"] in notes:
-                raise ValueError(f"Duplicate note for {row['id']}")
-            notes[row["id"]] = row
-    missing = expected.keys() - notes.keys()
-    if missing:
-        raise ValueError(f"Missing {len(missing)} notes: {sorted(missing)[:10]}")
-    return notes
-
-
-def load_titles(folder, expected):
-    titles = {}
-    for row in json.loads((folder / "titles.json").read_text(encoding="utf-8")):
-        pid, rating = row.get("id"), row.get("title")
-        if pid not in expected or pid in titles or rating not in TITLES:
-            raise ValueError(f"Malformed title rating: {row!r}")
-        keys = {"id", "title"} if rating == "accurate" else {"id", "title", "name", "suggested_name", "reason"}
-        if row.keys() != keys or not all(isinstance(v, str) and v.strip() for v in row.values()):
-            raise ValueError(f"Malformed title rating: {row!r}")
-        # A rating keeps the name it judged; once the catalogue adopts the suggestion it is resolved.
-        if rating != "accurate" and expected[pid][2]["name"] not in (row["name"], row["suggested_name"]):
-            raise ValueError(f"{pid}: title rating refers to an older name")
-        titles[pid] = row
-    missing = expected.keys() - titles.keys()
-    if missing:
-        raise ValueError(f"Missing {len(missing)} title ratings: {sorted(missing)[:10]}")
-    return titles
+        if read(folder / f"directions-{start:02}-{end:02}.json", notes, (start, end)):
+            readable.update(range(start, end + 1))
+    have_titles = read(folder / "titles.json", titles)
+    for pid, (direction, _, _, evidence) in expected.items():
+        if pid not in notes and direction in readable:
+            report(pid, f"missing pre-review note ({evidence})")
+        if pid not in titles and have_titles:
+            report(pid, "missing title rating")
+    return notes, titles, sorted(errors, key=lambda msg: not msg.startswith("[target]"))
 
 
 def reading_copy(notes, titles, expected):
@@ -166,10 +196,17 @@ query.oninput=filter.onchange=update;update();
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", type=Path, help="write a searchable, offline copy")
+    parser.add_argument("--focus", nargs="+", default=[], metavar="ID",
+                        help="label issues for these theory or proposition IDs without skipping others")
     args = parser.parse_args()
+    # The notes are local working files and are not committed, so a fresh clone has none.
+    if not FOLDER.is_dir():
+        print("docs/proposition-review/ not present (local working notes); check skipped")
+        raise SystemExit(0)
     expected = dict(expected_records())
-    notes = load_notes(FOLDER, expected)
-    titles = load_titles(FOLDER, expected)
+    notes, titles, errors = check_records(FOLDER, expected, args.focus)
+    if errors:
+        raise SystemExit("\n".join(errors))
     print(len(notes), "pre-review notes:", dict(Counter(r["role"] for r in notes.values())))
     print(len(titles), "title ratings:", dict(Counter(r["title"] for r in titles.values())))
     if args.html:

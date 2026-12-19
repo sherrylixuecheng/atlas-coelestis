@@ -191,10 +191,10 @@
    ],
    "paper": "arXiv:2611.32370 (Marques, D'Amico, Pittalis 2026, 'AI-assisted formal proofs for static and time-dependent density functional theory on lattices'; verified via OpenAlex)",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/README.md",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/docs/MAIN_RESULTS.md",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/DFT",
+    "README.md",
+    "docs/MAIN_RESULTS.md",
+    "QM",
+    "DFT",
     "https://api.openalex.org/works/doi:10.48550/arxiv.2611.32370"
    ],
    "notes": "Local grep: 0 'sorry'; the 7 'admit' hits are English prose in docstrings; README states standard axioms only. docs/MAIN_RESULTS.md lists 465 headline declarations, checked by CI. Requires Physlib and QuantumInfo (Lean-QuantumInfo) as dependencies. Directions 16, 17, 20 untouched; 6, 7, 10-13 thin. The README map and module docstrings were both read; per-module status above is from docstrings/MAIN_RESULTS, not a build."
@@ -1396,9 +1396,9 @@
    ],
    "paper": null,
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/StatisticalMechanics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/Thermodynamics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QuantumMechanics"
+    "Physlib/StatisticalMechanics",
+    "Physlib/Thermodynamics",
+    "Physlib/QuantumMechanics"
    ],
    "notes": "Full Physlib mapping belongs to the physics census; listed here only for directions 1, 15, 18, 19, 21, 24."
   },

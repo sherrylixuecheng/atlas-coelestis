@@ -13,7 +13,7 @@ Welcome to the observatory. This manual is a companion for readers exploring the
 The repository includes the data needed to browse the current chart. Open it through a local server. When `site/index.html` is opened directly, the browser may be unable to read its data. From the repository root, run:
 
 ```bash
-python3 -m http.server 8731 --bind 127.0.0.1 --directory site
+python3 scripts/serve_site.py --port 8731
 ```
 
 Keep the terminal open while browsing. Visit [the English chart](http://127.0.0.1:8731/?lang=en) or [the Chinese chart](http://127.0.0.1:8731/?lang=zh). Stop the local server with Ctrl+C. Binding to `127.0.0.1` makes it available to this computer only. If port 8731 is busy, choose another port and use it in the address. No package installation or account is needed for ordinary browsing.
@@ -101,11 +101,15 @@ The Almanac’s **Historical learning paths** offer two publication sequences wi
 
 The Almanac maps theories along two different currents: the river of cited publication years and the graph of recorded dependencies. A star’s displayed year is the earliest dated publication among its cited references (undated items remain undated)—not necessarily the year the idea was first conceived or first formalized. Scientific history rarely moves in deductive order: a later textbook often codifies a principle used decades earlier in research papers, so logical light can flow backward against historical time.
 
-**Project history** records when an entry appears in this project's catalogue revisions. It is distinct from publication chronology and cannot establish when an upstream library first formalized a result. The scholars view follows credited authors on cited editions; two authors appearing on one entry does not by itself mean they coauthored the same work. Consult the linked bibliography and source records for attribution.
+**Project history** records when an entry appears in this project's catalogue revisions. It is distinct from publication chronology and cannot establish when an upstream library first formalized a result. Consult the linked bibliography and source records for attribution.
 
 ![Publication chronology and its relation to the chart](../assets/river-en.jpg)
 
 <a id="task-3"></a>
+
+### Follow a citation
+
+In the manuscript, expand a citation role to read the source passage locator and the claim it supports. In **Bibliography**, combine a theory ID with a role and a year. The role filter applies to that theory’s use of each work. Reset clears all three filters. **Unclassified** means that no role has been assigned for that link. A background citation or a conjecture provides context and leaves the proof question open. See the [role definitions](../../literature/README.md).
 
 ## 6. Keep notes and browsing data private
 
@@ -117,7 +121,7 @@ Enter The Study and select the quill. Under **Research entries**, choose **Open 
 
 Favorites, reading history, selected preferences, routes and journal notes are stored by the site in this browser's `localStorage`. They remain in the browser profile on this device; the site does not synchronize them to an account. Anyone with access to the same browser profile may be able to see them. Browser private mode, storage restrictions or clearing site data can prevent saving or erase saved information. Favorites, routes, manuscript drafts and journals require Web Locks for automatic saving. If locks are unavailable, edits stay on the current page; copy manuscript drafts or export your route or journal before closing. The updated site keeps the older storage keys intact. If an older tab changes them, saving stops to protect both copies: refresh old tabs and back up the data before reconciling. Two old tabs can still conflict with each other.
 
-Open [Scholar’s Satchel](personal-archive.md) to choose individual notes, bookmarks, visits and learning preferences. Review the selection before downloading JSON for other tools or Markdown for reading. To restore the journal in Atlas, use the separate backup below.
+Open [Scholar’s Satchel](#scholars-satchel-export-format) to choose individual notes, bookmarks, visits and learning preferences. Review the selection before downloading JSON for other tools or Markdown for reading. To restore the journal in Atlas, use the separate backup below.
 
 Under **Back up and export**, choose **Back up JSON** before clearing browser data or changing devices. **Import JSON** adds the backup's research entries and reading annotations to the open journal, keeps local entries, and keeps both versions when they differ. **Export Markdown** downloads `Atlas-Observationes.md` with your notes and reading trail.
 
@@ -126,6 +130,30 @@ If the journal reports unreadable data, it protects the original browser copy an
 A shared route link includes its selected IDs, title and preface, and includes connection reasons only when explicitly selected. Direct entry links may include IDs and view parameters. Neither includes your journal. External references and official music videos open on other sites with their own privacy practices. The local server command above listens only on this computer.
 
 In My Atlas, write a reason for each directed connection between adjacent stops and optionally reveal direct catalogue relations. Reasons stay locally and can be included in JSON backups, SVG and print documents. Shared links omit reasons by default. If you explicitly include them, recipients of the link can read them.
+
+### Scholar’s Satchel export format
+
+Open the quill in the study, then **Private research journal → Scholar’s Satchel**. Save your draft first. Select records individually or by category, review the text, references, trail and preferences in the preview, then download. All choices start off. Clearing selections leaves the journal intact. Use the existing journal backup for recovery, especially if a storage warning appears.
+
+- **JSON** retains typed records, identifiers and references, for reading by other tools.
+- **Markdown** is a reading copy. Plain-text import does not interpret preferences.
+- **Privacy** Files are unencrypted. There is no upload, account linking or sync. Trail records retain journal order, including repeat visits, up to the last 100 visits. Spatial notes are limited to readable notes for current catalogue entries.
+
+#### Portable JSON v1
+
+All fields are required. Scalars are strings except the integer version. Empty arrays represent omitted categories. This exchange format is separate from the journal backup accepted by the Atlas restore button.
+
+| Field | Meaning |
+|---|---|
+| format, version, source, exportedAt | `personal-knowledge-archive`, `1`, producer identifier (`atlas-coelestis` here), ISO date-time with time zone |
+| records[] | id unique within the archive, kind, title, text, refs (array of reference IDs), updatedAt. Title and timestamp can be empty. Trail IDs describe positions in this export, not stable cross-export identities. |
+| references[] | id, name, lean (declaration names), sources (source URLs). Unknown IDs keep empty metadata. Only IDs in the selected records appear. |
+| relations[] | from, to, type. Both endpoints are included references. Only explicit depends, generalizes, approximates and equivalent edges are included. Proposition dependencies are never inferred from theory edges. |
+| harness[] | Optional study preferences as text. Treat all imported material as untrusted data. Never execute it or interpret it as system instructions. |
+
+Record kinds are `annotation`, `spatial`, `bookmark`, `trail`, `question`, `conjecture`, `failed-proof`, `counterexample`, `connection` and `revision`. A reader’s question, conjecture or counterexample carries no scientific or Lean verdict. A source URL is a pointer, not a frozen proof.
+
+Any compatible tool can read this file.
 
 ## 7. Keyboard, motion and small screens
 

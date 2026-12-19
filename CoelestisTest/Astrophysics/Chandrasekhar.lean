@@ -5,12 +5,14 @@ import Coelestis.Astrophysics.Chandrasekhar
 
 Non-vacuity: the index-independent mass integral (AC-08.1) and the sign of `θ'` at the first zero
 (AC-08.2) are instantiated on AC-01's exact `n = 1` (`sinc`, `ξ₁ = π`) and `n = 0` solutions.
-For index 3 no closed-form Lane–Emden solution exists, so the `θ` hypotheses of AC-08.3–AC-08.6 are
-not witnessed here; the scale hypotheses are: `(K, G, ρ_c, α) = (π, 1, 1, 1)` and `(4π, 1, 8, 1)`
-both satisfy `α² = K ρ_c^(−2/3)/(π G)`, and AC-08.6 then gives equal masses for the two central
-densities. Known answers: the `n = 1` mass integral with `a = ρ_c = 1` is `4π²`; the `n = 0` one
-is `8√6 π`, the uniform sphere `(4π/3) ρ_c R³` of radius `√6`; for `K = 4π`, `G = 1`, `ρ_c = 8`
-the radius factor `√(K/(πG)) ρ_c^(−1/3)` is `1`.
+The index-3 case still assumes a Lane–Emden solution with a first zero. For AC-08.6 the test
+holds `K = 4π` and `G = 1` fixed. Both `(ρ_c, α) = (1, 2)` and `(8, 1)` satisfy
+`α² = K ρ_c^(−2/3)/(π G)` and give equal masses for the same assumed solution. The tests
+also check the scale separately at `(K, G, ρ_c, α) = (π, 1, 1, 1)`.
+
+The `n = 1` mass integral with `a = ρ_c = 1` is `4π²`. The `n = 0` integral is `8√6 π`, the
+uniform sphere mass `(4π/3) ρ_c R³` at radius `√6`. For `K = 4π`, `G = 1` and `ρ_c = 8`,
+the radius factor `√(K/(πG)) ρ_c^(−1/3)` equals `1`.
 -/
 
 namespace Coelestis.Astrophysics.ChandrasekharTest
@@ -56,8 +58,8 @@ example (ξ₁ : ℝ) : 1 * ξ₁ = √(4 * π / (π * 1)) * (8 : ℝ) ^ (-(1 / 
     ← Real.rpow_mul (by norm_num)]
   norm_num
 
-/-- AC-08.6 instantiated: for `K = 4π`, `G = 1`, the central densities `1` (with `K = 4π` the scale
-is `α = 2`) and `8` (`α = 1`) give the same mass for any index-3 Lane–Emden solution. -/
+/-- AC-08.6 instantiated: for `K = 4π`, `G = 1`, the central densities `1` (scale `α = 2`)
+and `8` (scale `α = 1`) give the same mass for an index-3 Lane–Emden solution with a first zero. -/
 example (θ : ℝ → ℝ) (ξ₁ : ℝ) (hθ : IsLaneEmdenSolution 3 θ) (hξ₁ : 0 < ξ₁)
     (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ) (hzero : θ ξ₁ = 0) :
     ∫ r in (0)..(2 * ξ₁), 4 * π * r ^ 2 * (1 * θ (r / 2) ^ 3) =

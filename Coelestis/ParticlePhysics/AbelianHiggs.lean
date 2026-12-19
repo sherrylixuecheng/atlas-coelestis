@@ -151,7 +151,7 @@ theorem gaugeBosonMass_of_nonneg {e v : ℝ} (he : 0 ≤ e) (hv : 0 ≤ v) :
     gaugeBosonMass e v = e * v := abs_of_nonneg (mul_nonneg he hv)
 
 /-- The potential along the unitary-gauge direction as a polynomial in `h`. -/
-lemma higgsPotential_unitary_poly (lam v h : ℝ) :
+private lemma higgsPotential_unitary_poly (lam v h : ℝ) :
     higgsPotential lam v (unitaryField v h) = lam * v ^ 2 * h ^ 2 + lam * v * h ^ 3 + lam * h ^ 4 / 4 := by
   have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   simp only [higgsPotential, unitaryField, Complex.normSq_ofReal]

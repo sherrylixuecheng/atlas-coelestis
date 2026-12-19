@@ -33,3 +33,25 @@
 | `Hilbert6/AQFT/HaagKastler/LocalVonNeumann.lean` | `ContinuousLinearMap.zero_apply` is now a deprecated alias of the generic `_root_.zero_apply` (class `IsZeroApply`), whose function type `F` cannot be inferred from `x : H` in `(zero_apply x).symm` | `eq_zero_of_commute_of_cyclic`, line 113: `(zero_apply x).symm` → `(zero_apply (F := H →L[ℂ] H) x).symm` |
 
 No theorem statement was changed. Deprecation warnings are left.
+
+## Wedge modular theory (QF-15), 2026-12-16
+
+Selected three declarations from
+[`Hilbert6/AQFT/HaagKastler/BisognanoWichmann.lean`](https://github.com/hilbert6/hilbert6/blob/55a95a5601becacd418cd8d382593e004fbf8a29/Hilbert6/AQFT/HaagKastler/BisognanoWichmann.lean)
+at the same pinned commit and under the same Apache-2.0 licence. The import
+closure reuses all 74 earlier modules and adds 26 modules under their original
+paths. The direct import is `CoelestisImports/Admissions/QF_15.lean`. The
+three selected statements cover the modular action on translations for
+Poincaré-related wedges, the strongly continuous right-wedge defect group,
+and identification up to an internal symmetry under explicit right-wedge
+modular covariance. The exact identification of the modular unitaries with
+Lorentz boosts and wedge duality remain outside the selection.
+
+| File | Cause | Change |
+|---|---|---|
+| `Hilbert6/Spectral/Unbounded/Composition.lean` | Mathlib's `MemLp` is defined through `inhmgELpNorm`, so it no longer reduces to an `eLpNorm` bound | Compose `memLp_iff_eLpNorm_of_ne_zero` with the existing integral equivalence in `fc_memLp_two_iff`. |
+
+The admission target built on Lean v4.37.0-rc2 (6,961 jobs), and
+`#print axioms` returned only `propext`, `Classical.choice`, and
+`Quot.sound` for all three selected declarations. The imported target module
+itself is byte-identical to the pinned upstream source.

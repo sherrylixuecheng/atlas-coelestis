@@ -46,7 +46,7 @@ window.AtlasSelection=(()=>{
     const neighbours=others.filter(t=>linked.has(t.id));
     const candidates=shared.length?shared:neighbours;
     if(!candidates.length)return pick('comparison',others,first);
-    const covered=t=>Atlas.covered(t.status);
+    const covered=t=>Atlas.covered(t);
     const proofs=covered(first)?candidates.filter(covered):[];
     return pick('comparison',proofs.length?proofs:candidates,first);
   }

@@ -1,0 +1,1018 @@
+# LandauDamping · PL-16
+
+[Jacob24876/LandauDamping-Public](https://github.com/Jacob24876/LandauDamping-Public/tree/6fc79bc704afe76a1782c4b9bbc52215343449f8) at `6fc79bc704afe76a1782c4b9bbc52215343449f8`.
+The 747 Lean files below keep their upstream paths relative to this directory.
+Local compatibility changes to that revision are listed below. The original [Apache-2.0 licence](LICENSE)
+is included. The pinned archive has no separate NOTICE file.
+
+Start at [the independent theorem](https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/LandauDamping/Book/PublicAssembly/IndependentTheorem.lean#L18) and follow imports recursively.
+The [statement](https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/LandauDamping/Book/Independent/Statement.lean#L74) specifies small data, Gevrey exponent 1/3 < s < 1,
+moment budgets and the class in which uniqueness holds. This selection does not
+establish the full scope of the original paper in Atlas.
+The [manifest](https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/lake-manifest.json) pins [AnalysisBase](../AnalysisBase/PORTING.md).
+The two upstream re-export modules are retained. No alternate entry point is substituted.
+
+Upstream uses Lean v4.29.1 with Mathlib `5e932f97dd25535344f80f9dd8da3aab83df0fe6`.
+Atlas reuses its own Mathlib and Lean v4.37.0-rc2. The Lake library targets
+retain the upstream synthesis depth of 3 and allow 2,000,000 heartbeats for elaboration on the newer toolchain. The PL-16 target built on 2026-12-17 and was rechecked on 2026-12-18. Its independent theorem
+depends only on `propext`, `Classical.choice` and `Quot.sound`. Atlas indexes
+this result as PL-16.1 with partial coverage of PL-16. Human scientific review is pending.
+
+## Compatibility changes
+
+- `LandauDamping/Base/CoordSobolev/Leibniz.lean` — Use the typed continuous linear coordinate projection for the smooth coordinate multiplier.
+- `LandauDamping/Base/CoordSobolev/Linearity.lean` — Use the implicit argument of the ENNReal nonnegativity lemma.
+- `LandauDamping/Base/CoordSobolev/ParamIntegralCoord.lean` — Use the current finite-sum continuity lemma for the derivative estimates. Use StrongDual.smulRightL for the real coordinate functional and vector value.
+- `LandauDamping/Base/CoordSobolev/Separable.lean` — Use the typed continuous linear coordinate projection for differentiability of each separable factor.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/BracketWeight.lean` — Use the renamed finite-sum integrability lemma for the derivative norm.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/ConvSmoothness.lean` — Match the definitionally equal product-space instances in the translation derivative proofs with default transparency.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/DensityTraceBound.lean` — Pass the existing fiber measurability assumption to eLpNorm_fiber_eq. Use the current exponential identity with the natural number supplied first.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/GaussianKernelBounds.lean` — Align the real scalar restriction, current finite-sum and product lemmas, explicitly typed Gaussian factors, and zero multi-index. Use default transparency when matching the equal complex additive-group instances after scalar restriction.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/HeatConv.lean` — Use the current Hölder factor order and pass explicit almost-everywhere strong measurability to the seminorm identities. Unfold the pointwise product in the Hölder seminorm bound so it matches the convolution integrand.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/KernelBounds.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/Plancherel.lean` — Pass the fiber integral family explicitly to the current Mathlib le_tsum lemma.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SupEmbedding.lean` — Transfer MemLp through the measure-preserving map via the nonzero-exponent seminorm characterization.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolBound.lean` — Update measurability requirements and the MemLp API, and give explicit coordinate Gaussian factors to the product integrability lemma.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolDeriv/GaussianDeriv.lean` — Use default transparency to match the real scalar instances for the negated square derivative.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolDeriv/Hermite.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/WeightSplit.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use the renamed finite-sum integrability lemma for both weighted integral bounds.
+- `LandauDamping/Base/FieldTrace/FiberSobolev/YoungConvolution.lean` — Supply measurability for the Bochner integral and almost-everywhere slices, and use the current MemLp characterization.
+- `LandauDamping/Base/FieldTrace/FieldBound/ModeDerivatives.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors.
+- `LandauDamping/Base/FieldTrace/PullbackField/ChainRule.lean` — Match the definitionally equal product-space instances in the translation and scaling chain rules with default transparency.
+- `LandauDamping/Base/GevreySymbol/MomentSup.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors. Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use the renamed lemma for integrability of the moment sum.
+- `LandauDamping/Base/GevreySymbol/MomentSupBundle.lean` — Use the renamed integrability lemma for both finite moment sums.
+- `LandauDamping/Base/GevreySymbol/WeightDeriv.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors.
+- `LandauDamping/Base/MixedL2Sum.lean` — Use current MemLp accessors for a.e. strong measurability and finite eLpNorm in the fiberwise triangle inequality. Use the current eLpNorm triangle inequality, which requires only the exponent bound.
+- `LandauDamping/Base/SchurTest.lean` — Update measurable sums and MemLp proofs and give explicit integrands and product measurability proofs for the Tonelli identities to avoid expensive definitional equality checks.
+- `LandauDamping/Base/SchurTestPtwise.lean` — Specify the Tonelli bridge integrands and product-section measurability explicitly to avoid unfolding kernel arithmetic during elaboration.
+- `LandauDamping/Book/Independent/FiniteSynthesisDerivatives.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors. Transfer integrability of the norm by identifying the uncurried derivative coefficient pointwise.
+- `LandauDamping/Book/Independent/FiniteSynthesisLp.lean` — Use the current Lp multiplication, finiteness characterization and measurability accessor. Spell the extended nonnegative real type using its name in a module without the notation scope. Supply the coefficient sequence explicitly to the termwise bound for a nonnegative series.
+- `LandauDamping/Book/Independent/PhysicalCompetitorBridge.lean` — Identify the periodic coordinate shift explicitly and type the fixed-time density map before applying continuity. Identify the Euclidean velocity coordinate conversion in the competitor equation.
+- `LandauDamping/Book/Independent/ScatteringMoments.lean` — Identify the product coefficient measure and transfer integrability by pointwise equality of normalized moments.
+- `LandauDamping/Book/Independent/ScatteringProfile.lean` — Prove smoothness of the spatial re-norming using its continuous linear equivalence.
+- `LandauDamping/Book/Independent/SourceDerivativeBounds.lean` — Expose the complete product embedding and unfold the transported Fourier integral as a function.
+- `LandauDamping/Book/Independent/SourceFibreSummability.lean` — Supply coefficient-fibre measurability from the finite Gevrey datum.
+- `LandauDamping/Book/Independent/SourceInverseSlice.lean` — Supply a.e. strong measurability for dilation, Plancherel and the position mode before expanding each Lp norm.
+- `LandauDamping/Book/Independent/SourceLp.lean` — Use the current finite-sum Lp lemma and match the factor order in the Hölder product.
+- `LandauDamping/Book/Independent/SourcePhysicalClassAllTime.lean` — Identify the signed physical moment function before applying its Gevrey decay bound.
+- `LandauDamping/Book/Independent/SourceReconstruction.lean` — Identify the product coefficient measure and transport subtraction integrability by pointwise equality.
+- `LandauDamping/Book/Independent/SourceRegularity.lean` — Use the current pointwise Lp multiplication lemma in Hölder's inequality.
+- `LandauDamping/Book/Independent/SourceRetainedShearContinuity.lean` — Expose the composition of the sheared coordinate map and the retained moment before simplifying the coordinate equivalence.
+- `LandauDamping/Book/Independent/SourceShearContinuity.lean` — Supply product measurability assembled from weighted fibres in the seminorm identity.
+- `LandauDamping/Book/Independent/SourceSynthesisShear.lean` — Remove the repeated unfolding of the synthesis pairing after it has already reduced.
+- `LandauDamping/Book/Independent/SynthesisSobolevContinuity.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Book/PublicAssembly/IndependentTheorem.lean` — Expose the definitionally equal public equilibrium constant before simplification and rewrite the dependent source datum size before unfolding the public parameters.
+- `LandauDamping/Book/PublicAssembly/SourceConstructionTrace.lean` — Expose the pointwise subtraction after uncurrying the zeroth source coefficient.
+- `LandauDamping/Book/PublicAssembly/SourceInitialTrace.lean` — Use the product coefficient measure and identify the uncurried source coefficient directly.
+- `LandauDamping/Book/PublicAssembly/SourcePositiveConclusion.lean` — Use the current Lp measurability accessor and identify the source and project lattice frequency maps.
+- `LandauDamping/Book/PublicAssembly/SourcePublic.lean` — Use definitional equality of the public constants and rewrite the construction result with the pinned values explicitly.
+- `LandauDamping/Echo/ColumnPointwise.lean` — Use the current zero lower bound for the vanishing pointwise column sums.
+- `LandauDamping/Echo/ColumnResonant.lean` — Use Filter.EventuallySubset.of_subset for the a.e. inclusion premise of the set integral comparison.
+- `LandauDamping/Echo/ColumnSetup.lean` — Apply finite Cauchy–Schwarz directly to the Gram determinant nonnegativity goal.
+- `LandauDamping/Echo/ColumnWindowSplit.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors. Use Filter.EventuallySubset.of_subset for the a.e. inclusion premise of the set integral comparison. Use the implicit extended-real zero lower bound for the selected summand and the empty resonance window.
+- `LandauDamping/Echo/ExponentAlgebra.lean` — Use strict positivity for the generalized integral bound and reduce beta redexes before simplification. Beta-reduce the integrability congruence goals and prove the scaled exponent equality directly to avoid costly congruence elaboration.
+- `LandauDamping/Echo/ResonantCore.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors. Use Filter.EventuallySubset.of_subset for the a.e. inclusion premise of the set integral comparison.
+- `LandauDamping/Echo/Row.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors. Use Filter.EventuallySubset.of_subset for the a.e. inclusion premise of the set integral comparison. Use the implicit argument of zero_le in the row estimates.
+- `LandauDamping/Echo/ScalarEcho.lean` — Use Filter.EventuallySubset.of_subset for the a.e. inclusion premise of the set integral comparison.
+- `LandauDamping/Echo/SchurAssembly.lean` — Use the current zero lower bound in the negative-time row and column branches.
+- `LandauDamping/Echo/WindowIntegral.lean` — Use Filter.EventuallySubset.of_subset for the a.e. inclusion premise of the set integral comparison. Use implicit arguments for the two nonnegative extended-real zero bounds.
+- `LandauDamping/Gevrey/Background/Equilibrium/Bounds.lean` — Supply a.e. strong measurability for the revised eLpNorm integral and monotonicity lemmas, and update the triangle-inequality calls.
+- `LandauDamping/Gevrey/Background/Estimate.lean` — Use the zero lower bound with its implicit ordered argument in the weighted coefficient estimate.
+- `LandauDamping/Gevrey/Background/Estimate/Pairing.lean` — Use the nonzero-exponent characterization of MemLp to derive membership from the finite seminorm.
+- `LandauDamping/Gevrey/Background/Identity.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof.
+- `LandauDamping/Gevrey/BootstrapContinuity/Energy.lean` — Unfold continuity within a set to match the filter limit and use the renamed finite-sum continuity lemma.
+- `LandauDamping/Gevrey/Density/Assembly.lean` — Bound the sum functional through the measurable input majorant and type the finite denominator in the absorption step.
+- `LandauDamping/Gevrey/Density/EasyBound.lean` — Specify the integrand in the conversion from the mode sum to the product-measure integral to avoid elaboration timeout.
+- `LandauDamping/Gevrey/Density/EasyDensity.lean` — Specify the subtype inclusion and the squared density explicitly when extending the mode sum.
+- `LandauDamping/Gevrey/Density/EasyHeat.lean` — Express measurability of each product in pointwise form for the lintegral decomposition.
+- `LandauDamping/Gevrey/Density/InitialNb.lean` — Supply the weighted summand explicitly when extending the mode sum to all lattice vectors to avoid elaboration timeout.
+- `LandauDamping/Gevrey/Density/Lsum.lean` — Use the implicit extended-real zero lower bound for the zero mode.
+- `LandauDamping/Gevrey/Density/Majorant.lean` — Express measurability of each product as a lambda so the three lintegral decompositions match pointwise.
+- `LandauDamping/Gevrey/Density/Reaction/Main.lean` — Use explicitly stated pointwise measurability for the reaction-weight lintegral decomposition.
+- `LandauDamping/Gevrey/Density/Reaction/Majorant.lean` — Use the current measurability lemma for the two infinite sums of nonnegative measurable terms.
+- `LandauDamping/Gevrey/Density/Reaction/MajorantSteps.lean` — State measurability in pointwise form for the three lintegral decompositions.
+- `LandauDamping/Gevrey/Density/Reaction/Remainder/Col.lean` — Use the implicit extended-real zero bound for the negative-time column sum.
+- `LandauDamping/Gevrey/Density/Reaction/Remainder/ColPtwise.lean` — Use the implicit extended-real zero lower bound in the pointwise column estimate outside the kernel support.
+- `LandauDamping/Gevrey/Density/Reaction/Remainder/Row.lean` — Use the implicit extended-real zero bound for the negative-time row sum.
+- `LandauDamping/Gevrey/Density/Reaction/Transfer.lean` — Pass the squared profile explicitly to the single-term bound for its infinite sum.
+- `LandauDamping/Gevrey/Density/RepairDefect.lean` — Use the measurable causal convolution as a majorant for the defect functional and supply measurability for the input seminorm identities.
+- `LandauDamping/Gevrey/Density/SchurBridge.lean` — Use the current implicit-argument zero lower bound in the time-kernel indicator comparison.
+- `LandauDamping/Gevrey/EnergyBootstrap/Master.lean` — Use Filter.EventuallySubset.of_subset to lift interval inclusion to almost-everywhere inclusion.
+- `LandauDamping/Gevrey/GlobalClosure/Derived.lean` — Use the current measurability theorem for the sum over nonzero lattice modes.
+- `LandauDamping/Gevrey/Nonlinear/Commutator/RegionSplit.lean` — State the measurable sum pointwise before splitting the three-term lintegral.
+- `LandauDamping/Gevrey/Nonlinear/Decomposition.lean` — Use typed continuous coordinate projections and the renamed finite-product derivative rule.
+- `LandauDamping/Gevrey/Nonlinear/Decomposition/ShearSum.lean` — Supply fibre measurability and construct MemLp from finite seminorm at exponent two. Use current measurable series and termwise series estimates, and the explicit MemLp measurability accessor.
+- `LandauDamping/Gevrey/Nonlinear/Estimates.lean` — Use the implicit extended-real zero lower bound in the three empty indicator branches.
+- `LandauDamping/Gevrey/Nonlinear/Trilinear.lean` — Use the current implicit extended-real nonnegativity lemma for the zero modes.
+- `LandauDamping/Gevrey/Nonlinear/VelocityExpansion.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors. Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Gevrey/Nonlinear/VelocityWeight.lean` — Use the current seminorm monotonicity, measurability projection, and MemLp characterization in the bounded multiplier estimate. Pass the existing measurability proof to the seminorm identity for the pointwise norm.
+- `LandauDamping/Gevrey/XastBridge/Domination.lean` — Use the renamed finite-sum lintegral identity.
+- `LandauDamping/Limit/CauchyRepair/EnergyHorizon.lean` — Use pointwise forms of function addition and derivative multiplication for continuity and the integrating-factor proof.
+- `LandauDamping/Limit/CauchyRepair/Finiteness.lean` — Pass the given fibre measurability to the extended mixed seminorm finiteness lemma.
+- `LandauDamping/Limit/CauchyRepair/MixedNorm.lean` — Use the current seminorm triangle inequality, handle a nonmeasurable fibre via the infinite extended norm, and supply measurability for the shear identity. Use pinned ENNReal order and measurable sum APIs and apply lintegral additivity to explicit functions. State the pair-product measurability and apply the two sum–integral interchanges explicitly.
+- `LandauDamping/Limit/CauchyRepair/Pairing.lean` — Supply Lp measurability to the squared seminorm identity.
+- `LandauDamping/Limit/CauchyRepair/Product.lean` — Require fibre measurability for finiteness of the extended mixed seminorm and pass it from the product estimate. Use AEMeasurable.tsum for the nonnegative majorant families.
+- `LandauDamping/Limit/CauchyRepair/VectorProduct.lean` — Pass the given fibre measurability to the extended mixed seminorm finiteness lemma. Use AEMeasurable.tsum for both infinite majorant families.
+- `LandauDamping/Limit/DampingLipschitz.lean` — Pass a predicate directly to the current Summable.subtype.
+- `LandauDamping/Limit/DatumBridge/Datum.lean` — Unfold the mode sum and compare the square-root integrals explicitly to avoid a congruence timeout.
+- `LandauDamping/Limit/DatumBridge/SchwartzVelocity.lean` — Expose the Schwartz map function field in its zeroth-weight decay bound.
+- `LandauDamping/Limit/DatumBridge/SupEmbedding.lean` — Supply the Hölder triple and match the pointwise product order directly in the weighted L¹ proof.
+- `LandauDamping/Limit/EpsilonLimit/Bounds.lean` — Expose the positive sequence and supply the limit measurability and filter to the current Fatou lemmas. Change the positive-scale goal to the explicit inverse sequence before applying its limit theorem.
+- `LandauDamping/Limit/EpsilonLimit/DissBounds.lean` — Use multiplicative monotonicity on the fixed dissipation factor after the protected-name change.
+- `LandauDamping/Limit/EpsilonLimit/Field.lean` — Expose the difference family and fibre square explicitly, normalize the power-map compositions, and restrict convergence to the product neighborhood filter. Normalize subtraction at each argument of the moment family in the integrability comparison.
+- `LandauDamping/Limit/EpsilonLimit/FieldDamping.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/EpsilonLimit/GlobalFieldEverywhere.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum. Expose the pointwise product of the constant field factors with the continuous trace.
+- `LandauDamping/Limit/EpsilonLimit/GlobalStream.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Use the current measurability theorem for the nonnegative mode series.
+- `LandauDamping/Limit/EpsilonLimit/GlobalTraceContinuity.lean` — Prove the local membership equivalence directly after filter simplification.
+- `LandauDamping/Limit/EpsilonLimit/GlobalTraceEndpoint.lean` — Expose pointwise composition and arithmetic, use the membership equivalence directly, and unfold the time derivative of the trace.
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/ClassOn.lean` — Unfold the restricted solution so its coefficient and initial data projections are explicit.
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/EnergyDom.lean` — Expose the pointwise majorant before rewriting its weight exponent.
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/EquationDeriv.lean` — Remove the redundant reflexivity step after the slope identity simplifies completely.
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonAssembly.lean` — Specialize horizon uniqueness first and transport only the retained moment index.
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/LimitMembership.lean` — Unfold the initial norm in the common limiting class bound.
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/S3Limit.lean` — Supply the scalar-field and scalar-action arguments to smulRightL.
+- `LandauDamping/Limit/EpsilonLimit/InstanceUniform.lean` — Supply current and initial fibre measurability for the extended mixed seminorm finiteness proofs.
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/Continuity.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum. Name the time-position projection and type the composed continuity goal to avoid unification through the reconstruction integral.
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/ProfileDeriv.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum. Expose the Fourier derivative and use pointwise continuity of scalar multiplication.
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/RhsClass.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/SpaceDeriv.lean` — Type the complex scalar actions and the time-position projection explicitly for continuity of the reconstructed spatial derivative.
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/TimeContinuity.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum. Specify the scalar actions, strong-dual multiplier and time-position projections before applying continuity of the differentiated reconstruction. Qualify the Fourier mode in the explicit continuity type.
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/TimeDeriv.lean` — Specify the complex scalar factors and use the current strong-dual map for the time-coordinate multiplier.
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/Uniform.lean` — Use eventuallySubset for a set inclusion passed to setIntegral_mono_set.
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Equation.lean` — Compare the homogeneous velocity integrals directly and apply explicit congruence for their common normalization.
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Inversion.lean` — Prove the dilation identity for the velocity argument directly to avoid Fourier congruence unification.
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Modulation.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/ShearInversion.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use pinned Mathlib finite-sum names integrable_finsetSum. Type the comparison integral directly and allow a bounded heartbeat increase for the shifted fibre estimate. Type the comparison integrals and use scalar congruence for translation of the shifted velocity fibre.
+- `LandauDamping/Limit/EpsilonLimit/PointwiseGevrey/Fibre.lean` — Give the weighted fibre summand explicitly to le_tsum.
+- `LandauDamping/Limit/EpsilonLimit/PointwiseLinear.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/EpsilonLimit/PointwiseShear.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Unfold the fibre square in the velocity supremum comparison.
+- `LandauDamping/Limit/EpsilonLimit/RegTraceLimit.lean` — Expose the power-map composition in the regularized trace limit.
+- `LandauDamping/Limit/EpsilonLimit/Test.lean` — Supply measurability in squared seminorm identities and use current MemLp accessors. Use the finite eLpNorm characterization for L² membership of the test dominator.
+- `LandauDamping/Limit/EquilibriumBridge/GaussianTails.lean` — Specify the coordinate factors and real volume in product integrability to avoid a unification timeout.
+- `LandauDamping/Limit/EquilibriumBridge/MomentProfile.lean` — Use pinned Mathlib finite-sum names integrable_finsetSum, memLp_finsetSum. Normalize the transport composition and the negative scalar in the exponential chart weight.
+- `LandauDamping/Limit/EquilibriumBridge/PhysicalDatum.lean` — Use pinned Mathlib finite-sum names integrable_finsetSum, memLp_finsetSum.
+- `LandauDamping/Limit/EquilibriumBridge/QuantitativeNorms.lean` — Unfold the retained Sobolev norm in the low-norm comparison.
+- `LandauDamping/Limit/EquilibriumBridge/SchwartzDatum.lean` — Unfold the Schwartz moment family in the velocity-moment naming equation.
+- `LandauDamping/Limit/EquilibriumBridge/SchwartzGevrey.lean` — Unfold the Schwartz moment family in the weighted integrability comparison.
+- `LandauDamping/Limit/Existence/Barrier/Energy.lean` — Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Limit/Existence/Barrier/FieldL2.lean` — Pass the existing fiber measurability assumption to eLpNorm_fiber_eq.
+- `LandauDamping/Limit/Existence/Barrier/L2Growth.lean` — Expose the reflected argument of the energy function in the derivative composition.
+- `LandauDamping/Limit/Existence/Continuity.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Use pinned Mathlib finite-sum names continuousOn_finsetSum.
+- `LandauDamping/Limit/Existence/FiniteMode.lean` — Provide contDiff_apply with the dependent family of real coordinates.
+- `LandauDamping/Limit/Existence/HiContract.lean` — Unfold the setup projection to apply the step bound for its concrete difference budget.
+- `LandauDamping/Limit/Existence/HiParam.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum.
+- `LandauDamping/Limit/Existence/MomentIdent.lean` — Supply the dependent real coordinate family to contDiff_apply.
+- `LandauDamping/Limit/Forcing/Assembly.lean` — Pass the given fibre measurability to the Gevrey mixed seminorm comparison. Use AEMeasurable.tsum and pointwise products and addition to split the lower integral.
+- `LandauDamping/Limit/Forcing/Pairing.lean` — Require fibre measurability for the extended mixed seminorm comparison and derive it for Gevrey-weighted fibres.
+- `LandauDamping/Limit/Forcing/PairingSplit.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Limit/Forcing/QuadMain.lean` — Expose the fixed-time identities and apply the final linear arithmetic bound to scalar parameters to avoid reducing the coefficient integrals during kernel checking. Apply the four-term triangle inequality at scalar parameters and explicitly match the bare and regularized field coefficients in the preceding quadratic estimate. Explicitly unfold the fixed-time identities, invoke the real-part sum inequality at an abstract finite family, and align multiplication associativity. Verified the module with Lean at 150000 heartbeats.
+- `LandauDamping/Limit/Forcing/ShearPairing.lean` — Pass the given fibre measurability to the Gevrey mixed seminorm comparison. Use AEMeasurable.tsum for the two shear majorants.
+- `LandauDamping/Limit/Forcing/TraceReg.lean` — Use the ordered pointwise Hölder product for the translated heat kernel.
+- `LandauDamping/Limit/GlobalData/AnalyticLicences.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Use pointwise products for weight measurability, supply the clock directly, and normalize the right-hand side in the slope limit.
+- `LandauDamping/Limit/GlobalData/Background.lean` — Use the finite eLpNorm characterization of MemLp at exponent two.
+- `LandauDamping/Limit/GlobalData/Integrability.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum. Use Measurable.tsum in the regularized trace norm measurability proof.
+- `LandauDamping/Limit/GlobalData/ModulusSolution.lean` — Expose the uncurried coefficient subtraction and the toReal and square-root compositions in dominated convergence. Normalize the image of zero under ENNReal.ofReal in the convergence limit.
+- `LandauDamping/Limit/GlobalData/PtwiseBackground.lean` — Use pointwise negation in the elementary exponential derivative.
+- `LandauDamping/Limit/GlobalData/PtwiseDefect.lean` — Use eventuallySubset for a set inclusion passed to setIntegral_mono_set.
+- `LandauDamping/Limit/GlobalData/PtwiseInitial.lean` — Supply the full summand to the nonzero-mode comparison to avoid higher-order unification timeout.
+- `LandauDamping/Limit/GlobalData/QuadCancel.lean` — Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Limit/GlobalData/QuadPairing.lean` — Supply the full fibre summand to the inequality bounding one mode by the sum.
+- `LandauDamping/Limit/GlobalData/TimeReg.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/GlobalData/Trace.lean` — Use Measurable.tsum for the countable trace-mode sum.
+- `LandauDamping/Limit/GlobalData/VoltSplit.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/GlobalData/Vsum.lean` — Use Measurable.tsum for the regularized reaction-mode sum.
+- `LandauDamping/Limit/Profile/Defs.lean` — Give contDiff_apply the pinned dependent coordinate family.
+- `LandauDamping/Limit/Profile/QuadMoment.lean` — Supply the dependent coordinate family to contDiff_apply.
+- `LandauDamping/Limit/Profile/VolterraIntegrability/Continuity.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/RegCauchy/CrossScaleMoment.lean` — Expose the pointwise subtraction of uncurried moments and unfold the local difference coefficient before applying finiteness. Transfer measurability by pointwise equality after uncurrying and rewrite the partially applied coefficient difference.
+- `LandauDamping/Limit/RegCauchy/CrossScaleSymbol.lean` — Expose the pointwise difference of the two uncurried fields directly in the measurability goals.
+- `LandauDamping/Limit/RegCauchy/EnergyForward.lean` — Apply derivative congruence only to the scalar integrating-factor calculation.
+- `LandauDamping/Limit/RegCauchy/EnergyGevrey.lean` — Normalize pointwise differences of the coefficient functions in the derivative subtraction.
+- `LandauDamping/Limit/RegCauchy/FieldDiff.lean` — Use the pointwise product in Hölder, expose coordinate compositions and normalize the mass and fibre square identities.
+- `LandauDamping/Limit/RegCauchy/Lin.lean` — Normalize pointwise subtraction in the heat integral, type the commutator measurability proof, and allow the long pairing proof a bounded heartbeat increase. Scope the heartbeat option before the pairing theorem docstring.
+- `LandauDamping/Limit/RegCauchy/Rem.lean` — Rewrite the Gevrey weight projections and convergence rates that are invariant under the one-extra-moment shift.
+- `LandauDamping/Limit/RegCauchy/RemAssembly.lean` — Use uncurrying algebra, identify the four pointwise negative remainder fields explicitly, and unfold the low norm across a sigma-only parameter change. Supply each moment index to the velocity gradient in the first remainder equality.
+- `LandauDamping/Limit/RegCauchy/Tendsto.lean` — Unfold composition explicitly when transporting the positive-power and square-root limits.
+- `LandauDamping/Limit/RegCauchy/Uniform.lean` — Unfold the square-root composition in the uniform regularized Cauchy limit.
+- `LandauDamping/Limit/RegFieldModeSum.lean` — Unfold the fibre square integral explicitly in the regularized trace comparison.
+- `LandauDamping/Limit/RegLicence/Cancel.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use pinned Mathlib finite-sum names integrable_finsetSum. Normalize subtraction in the Peetre estimate and expose the product map for the translated measure.
+- `LandauDamping/Limit/RegLicence/QualFibre.lean` — Thread fibre measurability into the extended mixed seminorm finiteness criterion.
+- `LandauDamping/Limit/RegularizerBounded.lean` — State the coordinate round-trip equality explicitly and use named MemLp measurability accessors.
+- `LandauDamping/Limit/RegularizerError/Combined.lean` — Expose the pointwise pullback in the iterated derivative family before rewriting its evaluation.
+- `LandauDamping/Limit/RegularizerError/HeatDiff.lean` — Supply a.e. strong measurability for complex and real weighted fibre seminorm identities, deriving convolution measurability from the continuous heat kernel and moment fibres. Expose coordinate derivative and map compositions, type the continuity slice before composition, and normalize the square exponent explicitly. Use the MemLp AE strong measurability accessor and specify the real weighted product in the norm rewrite. Normalize the composition in the measure-preserving translation identity explicitly.
+- `LandauDamping/Limit/RetainedIncrement/FieldLimit.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/RetainedIncrement/Norm.lean` — Expose pointwise subtraction after uncurrying before applying the retained Sobolev norm bound.
+- `LandauDamping/Limit/RetainedIncrement/Regularized.lean` — Type the measurable time shift pointwise, remove the redundant slope closure, and use current measurable sum and nonnegativity lemmas. Type the measurable ENNReal mode sum before composing with toReal so the summation filter is determined.
+- `LandauDamping/Limit/Scattering.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Use the current MemLp characterization via a finite eLpNorm at exponent two.
+- `LandauDamping/Limit/SourceApproximation/ApproximationCarrier.lean` — Expose the physical cutoff as a partially applied Gaussian cutoff before applying the Schwartz-class lemma.
+- `LandauDamping/Limit/SourceApproximation/CoherentConvergence.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Type continuity and convergence directly at the right-sided neighborhood filter. Use the continuity theorem with an explicit center and limit before restricting the filter.
+- `LandauDamping/Limit/SourceApproximation/CoherentNormConvergence.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Use pinned Mathlib finite-sum names memLp_finsetSum. Use the current MemLp characterization and accessor and expose pointwise subtraction and composition in the convergence proof. Unfold the composition of the convergent coefficient norm with the square root.
+- `LandauDamping/Limit/SourceApproximation/CombinedConvergence.lean` — Normalize the pointwise coefficient subtraction when combining the cutoff and coherent convergence bounds.
+- `LandauDamping/Limit/SourceApproximation/CutoffBound.lean` — Expose the source heat kernel function before applying the integrability result at exponent zero.
+- `LandauDamping/Limit/SourceApproximation/CutoffConvergence.lean` — Type the heat substitution explicitly, use the current subtraction bound, and supply fibre measurability for the squared norm identity along the positive filter. Prove the explicit integral substitution under the scalar factor and normalize the limiting integral to zero before filter congruence.
+- `LandauDamping/Limit/SourceApproximation/CutoffWeightedConvergence.lean` — Use the current finite-sum or finite-product continuity and limit lemma names. Unfold the composition of the convergent coefficient norm with the square root.
+- `LandauDamping/Limit/SourceApproximation/GevreySynthesisConvergence.lean` — Use the current L² membership and norm congruence APIs, supplying the two weighted functions’ measurability.
+- `LandauDamping/Limit/SourceApproximation/HeatPointwise.lean` — Pass the fiber measurability supplied by MemLp to eLpNorm_fiber_eq. Use the current extended norm in the Gevrey weight lower bound so the ofReal norm rewrite matches. Apply multiplication and power monotonicity explicitly using the new extended-norm notation throughout the square comparison.
+- `LandauDamping/Limit/SourceApproximation/HeatStrongConvergence.lean` — Supply kernel measurability and use the current Hölder and triangle APIs. Type the translation, coordinate roundtrip and Young bound directly.
+- `LandauDamping/Limit/SourceApproximation/InitialIdentification.lean` — Use the current convergence-in-measure lemma while preserving the original theorem hypotheses.
+- `LandauDamping/Limit/SourceApproximation/PhysicalMoments.lean` — Prove the chart roundtrip on each fibre explicitly before transporting continuity.
+- `LandauDamping/Limit/SourceApproximation/RetainedIdentification.lean` — Remove the unused pointwise-order conversion. The subtraction stays in the retained indices by the existing unconditional bound.
+- `LandauDamping/Limit/SourceApproximation/VaryingBoundedClassFamily.lean` — Use continuity of each initial fibre for the extended mixed seminorm finiteness proof.
+- `LandauDamping/Limit/SourceApproximation/VaryingClassFamily.lean` — Use continuity of each initial fibre for the extended mixed seminorm finiteness proof.
+- `LandauDamping/Limit/WeightedScattering/Decay.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/Limit/WeightedScattering/Inherit.lean` — Use the current convergence-in-measure implication from eLpNorm convergence.
+- `LandauDamping/Physical/ClassCoeffSize.lean` — State the necessary measurability premise on the standalone seminorm identity, pass existing measurability at its only caller, and make the single-mode summand explicit.
+- `LandauDamping/Physical/ClassL1Bounds.lean` — Use pinned Mathlib finite-sum names memLp_finsetSum. Supply existing measurability for the seminorm comparisons and use the current triangle inequality.
+- `LandauDamping/Physical/ClassL1Core.lean` — Use pinned Mathlib finite-sum names memLp_finsetSum. Update Hölder, monotonicity, and triangle inequalities, handling nonmeasurable inputs through the existing toReal conclusion.
+- `LandauDamping/Physical/ClassPositionDeriv.lean` — Use pinned Mathlib finite-sum names memLp_finsetSum. Use the current pointwise Hölder product with the inverse velocity weight first.
+- `LandauDamping/Physical/ClassVelocityBounds.lean` — Use pinned Mathlib finite-sum names memLp_finsetSum. Pass the derivative measurability proof to the seminorm identity and use the current Hölder product order.
+- `LandauDamping/Physical/ClassVelocityStep.lean` — Use pinned Mathlib finite-sum names memLp_finsetSum. Use the current pointwise Hölder product with the inverse weight first.
+- `LandauDamping/Physical/CoeffFreqDeriv.lean` — Use default transparency to match the complex additive-group instances for the frequency phase derivative.
+- `LandauDamping/Physical/CoeffMultiplier.lean` — Use the current smulRightL signature and specify the velocity integrand and its derivative in differentiation under the integral.
+- `LandauDamping/Physical/CoeffRegularity.lean` — Use the current pointwise Hölder product in the order of the weighted coefficient integrand.
+- `LandauDamping/Physical/CoeffShear.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use pinned Mathlib finite-sum names integrable_finsetSum. Type the continuous shear explicitly and replace expensive inferred congruence with the exact maps in the coefficient identities.
+- `LandauDamping/Physical/CoeffWeightedL2.lean` — Use the renamed finite-sum lintegral identity and state the measurable sum pointwise.
+- `LandauDamping/Physical/CompetitorFibre.lean` — Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Physical/CompetitorVelocityFamily.lean` — Specify the velocity-moment integrand in both coefficient differentiability proofs to avoid elaboration timeout.
+- `LandauDamping/Physical/DensityContinuity.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Physical/EquilibriumClass.lean` — Apply the current eLpNorm subtraction bound directly at exponent two.
+- `LandauDamping/Physical/FTCFubini.lean` — Remove a redundant tactic after the goal closes.
+- `LandauDamping/Physical/IndependentEquilibriumInput.lean` — Use the current pointwise Hölder product and supply the nonzero exponent for Schwartz-function Lp membership.
+- `LandauDamping/Physical/LatticeEnvelope.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Physical/MomentDeriv.lean` — Use default transparency for the complex derivative of the real cast and remove the already-performed derivative simplification.
+- `LandauDamping/Physical/MomentIntegrability.lean` — Use `Finset.prod_le_prod₀` for the two-premise product bound on nonnegative real factors. Use the current finite-sum or finite-product continuity and limit lemma names. Use pinned Mathlib finite-sum names memLp_finsetSum. Use the ordered pointwise Hölder product and supply measurability and exponent arguments to the pinned Lp norm API. Apply the scalar norm identity to each verified measurable moment in the Lp norm sum.
+- `LandauDamping/Physical/PlancherelBridge.lean` — Supply the almost-everywhere strong measurability of the Lp representative to the seminorm identity.
+- `LandauDamping/Physical/ProfileDeriv.lean` — Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Physical/ProfileDerivBound.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof. Use pinned Mathlib finite-sum names integrable_finsetSum.
+- `LandauDamping/Physical/PsiContinuity.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum.
+- `LandauDamping/Physical/Shear.lean` — Supply measurability in the shear seminorm identities and transport MemLp using the nonzero-exponent characterization. State measurability of each shear composition as the pointwise function used in the seminorm rewrites.
+- `LandauDamping/Physical/SourceClassicalEndpoint.lean` — Use real-linear derivative scaling, expose pointwise compositions, and match the endpoint equality direction in ContinuousOn.congr.
+- `LandauDamping/Physical/SourceClassicalRegularity.lean` — Expose pointwise multiplication and use default transparency to match the field coefficient and free transport definitions.
+- `LandauDamping/Physical/SourceEndpointDerivativeContinuity.lean` — Use pinned Mathlib finite-sum names continuousOn_finsetSum. Expose pointwise operator addition and scaling, and supply the current scalar parameters for smulRightL.
+- `LandauDamping/Physical/SourceGaussianClass.lean` — Use pinned Mathlib finite-sum names memLp_finsetSum. Use default transparency to identify the physical carrier with its coordinate representation.
+- `LandauDamping/Physical/SourceGaussianCutoff.lean` — Use default transparency for the Euclidean-chart definition in the temperate-growth proofs.
+- `LandauDamping/Physical/SourceGaussianL1.lean` — Use explicitly typed right-neighborhood inclusions in both Gaussian cutoff limits.
+- `LandauDamping/Physical/SourceGaussianSynthesis.lean` — Use default transparency for the equal fibre measurable-space instances when slicing the coefficient integral.
+- `LandauDamping/Physical/SourceMassMode.lean` — Expose IntegrableOn as restricted integrability and prove the zero-mode symbol limit by its continuity at zero.
+- `LandauDamping/Physical/SourceScatteringMoments.lean` — Use the current MemLp measurability projection and expose the real time variable in the bracket limit.
+- `LandauDamping/Physical/SourceScatteringPhysical.lean` — Use the current MemLp measurability projection and expose the real time variable in the bracket limit.
+- `LandauDamping/Physical/StationaryCompetitor.lean` — Remove a redundant tactic after the goal closes.
+- `LandauDamping/Physical/VelocityCommutator.lean` — Supply the current scalar parameters for smulRightL and use the updated seminorm monotonicity, triangle inequality, and norm identity.
+- `LandauDamping/Physical/VelocityIntegral.lean` — Use the current finite-sum or finite-product continuity and limit lemma names.
+- `LandauDamping/RegularizedVP/Carrier/Graph.lean` — Use the renamed Mathlib integral_finsetSum lemma with the existing integrability proof.
+- `LandauDamping/RegularizedVP/Carrier/Weight.lean` — Use the renamed continuity lemmas for finite sums and products.
+- `LandauDamping/Volterra/DensityDecayTransfer/Basic.lean` — Recover unweighted majorant measurability from the finite weighted seminorm by canceling the positive continuous weight.
+- `LandauDamping/Volterra/Resolvent/Bound.lean` — Compare the lower-integral functional directly to the measurable resolvent majorant. Provide kernel measurability for the L1 norm identity and qualify the eventual pointwise bound.
+- `LandauDamping/Volterra/Resolvent/CausalAlgebra.lean` — Expose interval and intersection membership for elaboration, and provide a.e. strong measurability for the eLpNorm integral formula.
+- `LandauDamping/Volterra/Resolvent/Functional.lean` — Keep the raw lower-integral identity and use the current measurability-aware eLpNorm and MemLp APIs.
+- `LandauDamping/Volterra/Resolvent/Reduction.lean` — Use a measurable sum majorant for the lower-integral comparison and the current triangle inequality.
+
+## Selected files
+
+- `LandauDamping/Base/CoordSobolev.lean`
+- `LandauDamping/Base/CoordSobolev/FrechetFromCoord.lean`
+- `LandauDamping/Base/CoordSobolev/Leibniz.lean`
+- `LandauDamping/Base/CoordSobolev/LeibnizProduct.lean`
+- `LandauDamping/Base/CoordSobolev/Linearity.lean`
+- `LandauDamping/Base/CoordSobolev/ParamIntegral.lean`
+- `LandauDamping/Base/CoordSobolev/ParamIntegralCoord.lean`
+- `LandauDamping/Base/CoordSobolev/Separable.lean`
+- `LandauDamping/Base/CoordSobolev/SrcFourierDeriv.lean`
+- `LandauDamping/Base/CoordSobolev/WordDeriv.lean`
+- `LandauDamping/Base/DiscreteYoungENN.lean`
+- `LandauDamping/Base/FieldTrace/Defs.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/BracketWeight.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/ConvSmoothness.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/CoordDerivE.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/DensityTraceBound.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/FiberBounds.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/GaussianKernelBounds.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/HeatConv.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/KernelBounds.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/Plancherel.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SupEmbedding.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolBound.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolDeriv/GaussianDeriv.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolDeriv/Hermite.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolDeriv/SigmaDeriv.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/SymbolDeriv/SymbolConstants.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/WeightSplit.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/Wq2Aggregate.lean`
+- `LandauDamping/Base/FieldTrace/FiberSobolev/YoungConvolution.lean`
+- `LandauDamping/Base/FieldTrace/Field.lean`
+- `LandauDamping/Base/FieldTrace/FieldBound/Assembly.lean`
+- `LandauDamping/Base/FieldTrace/FieldBound/LatticeSummability.lean`
+- `LandauDamping/Base/FieldTrace/FieldBound/ModeBounds.lean`
+- `LandauDamping/Base/FieldTrace/FieldBound/ModeDerivatives.lean`
+- `LandauDamping/Base/FieldTrace/FieldBound/Termwise.lean`
+- `LandauDamping/Base/FieldTrace/PullbackField/Bounds.lean`
+- `LandauDamping/Base/FieldTrace/PullbackField/ChainRule.lean`
+- `LandauDamping/Base/GevreySymbol/Deriv.lean`
+- `LandauDamping/Base/GevreySymbol/GaussAbsorption.lean`
+- `LandauDamping/Base/GevreySymbol/HeatKernel.lean`
+- `LandauDamping/Base/GevreySymbol/MomentSum.lean`
+- `LandauDamping/Base/GevreySymbol/MomentSup.lean`
+- `LandauDamping/Base/GevreySymbol/MomentSupBundle.lean`
+- `LandauDamping/Base/GevreySymbol/Split.lean`
+- `LandauDamping/Base/GevreySymbol/WeightCoordDeriv.lean`
+- `LandauDamping/Base/GevreySymbol/WeightDeriv.lean`
+- `LandauDamping/Base/MixedL2Sum.lean`
+- `LandauDamping/Base/MultiIndex.lean`
+- `LandauDamping/Base/OneDimBracketIntegral.lean`
+- `LandauDamping/Base/SchurTest.lean`
+- `LandauDamping/Base/SchurTestENN.lean`
+- `LandauDamping/Base/SchurTestPtwise.lean`
+- `LandauDamping/Base/TorusLineDeriv/Engine.lean`
+- `LandauDamping/Base/TorusLineDeriv/Multiplier.lean`
+- `LandauDamping/Base/UniformConvergence.lean`
+- `LandauDamping/Book/Independent/Core.lean`
+- `LandauDamping/Book/Independent/FiniteSynthesisDerivatives.lean`
+- `LandauDamping/Book/Independent/FiniteSynthesisLp.lean`
+- `LandauDamping/Book/Independent/FiniteSynthesisSobolev.lean`
+- `LandauDamping/Book/Independent/MassCorrection.lean`
+- `LandauDamping/Book/Independent/PhysicalClass.lean`
+- `LandauDamping/Book/Independent/PhysicalClassBridge.lean`
+- `LandauDamping/Book/Independent/PhysicalClassSub.lean`
+- `LandauDamping/Book/Independent/PhysicalCompetitor.lean`
+- `LandauDamping/Book/Independent/PhysicalCompetitorBridge.lean`
+- `LandauDamping/Book/Independent/ScatteringMoments.lean`
+- `LandauDamping/Book/Independent/ScatteringProfile.lean`
+- `LandauDamping/Book/Independent/SourceDatum.lean`
+- `LandauDamping/Book/Independent/SourceDerivativeBounds.lean`
+- `LandauDamping/Book/Independent/SourceFibreSummability.lean`
+- `LandauDamping/Book/Independent/SourceFullCoeffContinuity.lean`
+- `LandauDamping/Book/Independent/SourceInverseSlice.lean`
+- `LandauDamping/Book/Independent/SourceLp.lean`
+- `LandauDamping/Book/Independent/SourceNormAgreement.lean`
+- `LandauDamping/Book/Independent/SourcePhysicalClass.lean`
+- `LandauDamping/Book/Independent/SourcePhysicalClassAllTime.lean`
+- `LandauDamping/Book/Independent/SourceReconstruction.lean`
+- `LandauDamping/Book/Independent/SourceRegularity.lean`
+- `LandauDamping/Book/Independent/SourceRetainedShearContinuity.lean`
+- `LandauDamping/Book/Independent/SourceShearContinuity.lean`
+- `LandauDamping/Book/Independent/SourceShearGevrey.lean`
+- `LandauDamping/Book/Independent/SourceSynthesisShear.lean`
+- `LandauDamping/Book/Independent/SourceZero.lean`
+- `LandauDamping/Book/Independent/Statement.lean`
+- `LandauDamping/Book/Independent/SynthesisSobolevContinuity.lean`
+- `LandauDamping/Book/Independent/Weights.lean`
+- `LandauDamping/Book/IndependentComparator.lean`
+- `LandauDamping/Book/PublicAssembly/CompletionParameters.lean`
+- `LandauDamping/Book/PublicAssembly/Existence.lean`
+- `LandauDamping/Book/PublicAssembly/Global.lean`
+- `LandauDamping/Book/PublicAssembly/IndependentConstruction.lean`
+- `LandauDamping/Book/PublicAssembly/IndependentTheorem.lean`
+- `LandauDamping/Book/PublicAssembly/PhysicalUniquenessOn.lean`
+- `LandauDamping/Book/PublicAssembly/PhysicalUniquenessSchwartz.lean`
+- `LandauDamping/Book/PublicAssembly/SourceBudgets.lean`
+- `LandauDamping/Book/PublicAssembly/SourceConstruction.lean`
+- `LandauDamping/Book/PublicAssembly/SourceConstructionTrace.lean`
+- `LandauDamping/Book/PublicAssembly/SourceDecay.lean`
+- `LandauDamping/Book/PublicAssembly/SourceInitialTrace.lean`
+- `LandauDamping/Book/PublicAssembly/SourcePhysicalUniqueness.lean`
+- `LandauDamping/Book/PublicAssembly/SourcePositiveConclusion.lean`
+- `LandauDamping/Book/PublicAssembly/SourcePublic.lean`
+- `LandauDamping/Book/PublicAssembly/SourceScattering.lean`
+- `LandauDamping/Book/PublicAssembly/SourceZeroConclusion.lean`
+- `LandauDamping/Book/PublicAssembly/UniquenessOn.lean`
+- `LandauDamping/Book/PublicAssembly/UniquenessSubhorizon.lean`
+- `LandauDamping/Echo/ColumnPointwise.lean`
+- `LandauDamping/Echo/ColumnResonant.lean`
+- `LandauDamping/Echo/ColumnSetup.lean`
+- `LandauDamping/Echo/ColumnWindowSplit.lean`
+- `LandauDamping/Echo/Defs.lean`
+- `LandauDamping/Echo/ExponentAlgebra.lean`
+- `LandauDamping/Echo/GainDecay.lean`
+- `LandauDamping/Echo/Rescale.lean`
+- `LandauDamping/Echo/ResonantCore.lean`
+- `LandauDamping/Echo/Row.lean`
+- `LandauDamping/Echo/ScalarEcho.lean`
+- `LandauDamping/Echo/SchurAssembly.lean`
+- `LandauDamping/Echo/WindowIntegral.lean`
+- `LandauDamping/Gevrey/Background/Calculus.lean`
+- `LandauDamping/Gevrey/Background/Equilibrium.lean`
+- `LandauDamping/Gevrey/Background/Equilibrium/Bounds.lean`
+- `LandauDamping/Gevrey/Background/Estimate.lean`
+- `LandauDamping/Gevrey/Background/Estimate/Pairing.lean`
+- `LandauDamping/Gevrey/Background/Field.lean`
+- `LandauDamping/Gevrey/Background/Identity.lean`
+- `LandauDamping/Gevrey/Background/Multipliers.lean`
+- `LandauDamping/Gevrey/Background/Scalar.lean`
+- `LandauDamping/Gevrey/Background/Tensor.lean`
+- `LandauDamping/Gevrey/BootstrapContinuity.lean`
+- `LandauDamping/Gevrey/BootstrapContinuity/Density.lean`
+- `LandauDamping/Gevrey/BootstrapContinuity/Energy.lean`
+- `LandauDamping/Gevrey/BootstrapContinuity/Modulus.lean`
+- `LandauDamping/Gevrey/BootstrapQuantities.lean`
+- `LandauDamping/Gevrey/Bracket.lean`
+- `LandauDamping/Gevrey/CarrierDomination.lean`
+- `LandauDamping/Gevrey/Commutator/Core.lean`
+- `LandauDamping/Gevrey/Commutator/FieldBridge.lean`
+- `LandauDamping/Gevrey/Commutator/FieldComparison.lean`
+- `LandauDamping/Gevrey/Commutator/Symbol.lean`
+- `LandauDamping/Gevrey/Density/Assembly.lean`
+- `LandauDamping/Gevrey/Density/BootstrapImprovement.lean`
+- `LandauDamping/Gevrey/Density/BootstrapImprovement/Arithmetic.lean`
+- `LandauDamping/Gevrey/Density/BootstrapImprovement/Regions.lean`
+- `LandauDamping/Gevrey/Density/BootstrapImprovement/Split.lean`
+- `LandauDamping/Gevrey/Density/Easy.lean`
+- `LandauDamping/Gevrey/Density/EasyBound.lean`
+- `LandauDamping/Gevrey/Density/EasyDensity.lean`
+- `LandauDamping/Gevrey/Density/EasyHeat.lean`
+- `LandauDamping/Gevrey/Density/Initial.lean`
+- `LandauDamping/Gevrey/Density/InitialNb.lean`
+- `LandauDamping/Gevrey/Density/Lsum.lean`
+- `LandauDamping/Gevrey/Density/Majorant.lean`
+- `LandauDamping/Gevrey/Density/MajorantBound.lean`
+- `LandauDamping/Gevrey/Density/Pairing.lean`
+- `LandauDamping/Gevrey/Density/Profiles.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Main.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Majorant.lean`
+- `LandauDamping/Gevrey/Density/Reaction/MajorantSteps.lean`
+- `LandauDamping/Gevrey/Density/Reaction/MajorantSummand.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Remainder.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Remainder/Col.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Remainder/ColPtwise.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Remainder/Row.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Remainder/Split.lean`
+- `LandauDamping/Gevrey/Density/Reaction/Transfer.lean`
+- `LandauDamping/Gevrey/Density/Repair.lean`
+- `LandauDamping/Gevrey/Density/RepairDefect.lean`
+- `LandauDamping/Gevrey/Density/RepairKernel.lean`
+- `LandauDamping/Gevrey/Density/SchurBridge.lean`
+- `LandauDamping/Gevrey/Density/Splitting.lean`
+- `LandauDamping/Gevrey/Dissipation.lean`
+- `LandauDamping/Gevrey/EnergyBootstrap/Absorption.lean`
+- `LandauDamping/Gevrey/EnergyBootstrap/Improvement.lean`
+- `LandauDamping/Gevrey/EnergyBootstrap/Instantiation.lean`
+- `LandauDamping/Gevrey/EnergyBootstrap/Master.lean`
+- `LandauDamping/Gevrey/EnergyBootstrap/Multiplier.lean`
+- `LandauDamping/Gevrey/EnergyBootstrap/Scalars.lean`
+- `LandauDamping/Gevrey/GlobalClosure.lean`
+- `LandauDamping/Gevrey/GlobalClosure/Data.lean`
+- `LandauDamping/Gevrey/GlobalClosure/Derived.lean`
+- `LandauDamping/Gevrey/GlobalClosure/EnerModulus.lean`
+- `LandauDamping/Gevrey/GlobalClosure/Improvement.lean`
+- `LandauDamping/Gevrey/GlobalClosure/Main.lean`
+- `LandauDamping/Gevrey/InitialBounds.lean`
+- `LandauDamping/Gevrey/InitialBoundsAt.lean`
+- `LandauDamping/Gevrey/Nonlinear/Algebraic.lean`
+- `LandauDamping/Gevrey/Nonlinear/Algebraic/Steps.lean`
+- `LandauDamping/Gevrey/Nonlinear/Cancellation.lean`
+- `LandauDamping/Gevrey/Nonlinear/Cancellation/Realness.lean`
+- `LandauDamping/Gevrey/Nonlinear/Commutator.lean`
+- `LandauDamping/Gevrey/Nonlinear/Commutator/Pairing.lean`
+- `LandauDamping/Gevrey/Nonlinear/Commutator/RegionSplit.lean`
+- `LandauDamping/Gevrey/Nonlinear/Constants.lean`
+- `LandauDamping/Gevrey/Nonlinear/Decomposition.lean`
+- `LandauDamping/Gevrey/Nonlinear/Decomposition/Extensionality.lean`
+- `LandauDamping/Gevrey/Nonlinear/Decomposition/FieldSum.lean`
+- `LandauDamping/Gevrey/Nonlinear/Decomposition/L2.lean`
+- `LandauDamping/Gevrey/Nonlinear/Decomposition/ShearSum.lean`
+- `LandauDamping/Gevrey/Nonlinear/DtBridge.lean`
+- `LandauDamping/Gevrey/Nonlinear/Estimates.lean`
+- `LandauDamping/Gevrey/Nonlinear/Estimates/Majorants.lean`
+- `LandauDamping/Gevrey/Nonlinear/Interface.lean`
+- `LandauDamping/Gevrey/Nonlinear/Main/Data.lean`
+- `LandauDamping/Gevrey/Nonlinear/Main/Functionals.lean`
+- `LandauDamping/Gevrey/Nonlinear/Regions.lean`
+- `LandauDamping/Gevrey/Nonlinear/SymbolPays.lean`
+- `LandauDamping/Gevrey/Nonlinear/Trilinear.lean`
+- `LandauDamping/Gevrey/Nonlinear/VelocityExpansion.lean`
+- `LandauDamping/Gevrey/Nonlinear/VelocityNorm.lean`
+- `LandauDamping/Gevrey/Nonlinear/VelocityWeight.lean`
+- `LandauDamping/Gevrey/Radius.lean`
+- `LandauDamping/Gevrey/SharpRadius.lean`
+- `LandauDamping/Gevrey/SmallDataAt.lean`
+- `LandauDamping/Gevrey/SourceSmallData.lean`
+- `LandauDamping/Gevrey/Symbols.lean`
+- `LandauDamping/Gevrey/XastBridge/Bridge.lean`
+- `LandauDamping/Gevrey/XastBridge/Domination.lean`
+- `LandauDamping/Limit/Admissible.lean`
+- `LandauDamping/Limit/AdmissibleWitness.lean`
+- `LandauDamping/Limit/BareCancel/Dominated.lean`
+- `LandauDamping/Limit/BareCancel/License.lean`
+- `LandauDamping/Limit/BareCancel/Majorant.lean`
+- `LandauDamping/Limit/BareCancel/Measurability.lean`
+- `LandauDamping/Limit/BareField.lean`
+- `LandauDamping/Limit/CauchyRepair/Cancellation.lean`
+- `LandauDamping/Limit/CauchyRepair/Commutator.lean`
+- `LandauDamping/Limit/CauchyRepair/DiffFamily.lean`
+- `LandauDamping/Limit/CauchyRepair/Energy.lean`
+- `LandauDamping/Limit/CauchyRepair/EnergyHorizon.lean`
+- `LandauDamping/Limit/CauchyRepair/EnergyLocal.lean`
+- `LandauDamping/Limit/CauchyRepair/FieldXlow.lean`
+- `LandauDamping/Limit/CauchyRepair/Finiteness.lean`
+- `LandauDamping/Limit/CauchyRepair/LinPairing.lean`
+- `LandauDamping/Limit/CauchyRepair/MixedNorm.lean`
+- `LandauDamping/Limit/CauchyRepair/NormBridge.lean`
+- `LandauDamping/Limit/CauchyRepair/Order.lean`
+- `LandauDamping/Limit/CauchyRepair/Pairing.lean`
+- `LandauDamping/Limit/CauchyRepair/PairingAlgebra.lean`
+- `LandauDamping/Limit/CauchyRepair/Product.lean`
+- `LandauDamping/Limit/CauchyRepair/RegSymbol.lean`
+- `LandauDamping/Limit/CauchyRepair/Regularizer.lean`
+- `LandauDamping/Limit/CauchyRepair/Shear.lean`
+- `LandauDamping/Limit/CauchyRepair/ShearLicense.lean`
+- `LandauDamping/Limit/CauchyRepair/Streaming.lean`
+- `LandauDamping/Limit/CauchyRepair/Symbol.lean`
+- `LandauDamping/Limit/CauchyRepair/UniqClass.lean`
+- `LandauDamping/Limit/CauchyRepair/UniqData.lean`
+- `LandauDamping/Limit/CauchyRepair/UniqDerived.lean`
+- `LandauDamping/Limit/CauchyRepair/Uniqueness.lean`
+- `LandauDamping/Limit/CauchyRepair/UniquenessPointwise.lean`
+- `LandauDamping/Limit/CauchyRepair/VectorProduct.lean`
+- `LandauDamping/Limit/Classes.lean`
+- `LandauDamping/Limit/ClosureTable.lean`
+- `LandauDamping/Limit/ClosureTable/FieldFactor.lean`
+- `LandauDamping/Limit/Damping.lean`
+- `LandauDamping/Limit/DampingLipschitz.lean`
+- `LandauDamping/Limit/DatumBridge/Datum.lean`
+- `LandauDamping/Limit/DatumBridge/PhysicalClass.lean`
+- `LandauDamping/Limit/DatumBridge/SchwartzVelocity.lean`
+- `LandauDamping/Limit/DatumBridge/SupEmbedding.lean`
+- `LandauDamping/Limit/DatumRadius.lean`
+- `LandauDamping/Limit/DatumRadiusCore.lean`
+- `LandauDamping/Limit/DensityThreshold.lean`
+- `LandauDamping/Limit/Domination.lean`
+- `LandauDamping/Limit/EpsilonLimit/Bounds.lean`
+- `LandauDamping/Limit/EpsilonLimit/Carrier.lean`
+- `LandauDamping/Limit/EpsilonLimit/ClassicalReconstruction.lean`
+- `LandauDamping/Limit/EpsilonLimit/ClassicalReconstruction/Decay.lean`
+- `LandauDamping/Limit/EpsilonLimit/ClassicalReconstruction/GevreyTails.lean`
+- `LandauDamping/Limit/EpsilonLimit/ClassicalReconstruction/Synthesis.lean`
+- `LandauDamping/Limit/EpsilonLimit/ConjSym.lean`
+- `LandauDamping/Limit/EpsilonLimit/DissBounds.lean`
+- `LandauDamping/Limit/EpsilonLimit/Equation.lean`
+- `LandauDamping/Limit/EpsilonLimit/Existence.lean`
+- `LandauDamping/Limit/EpsilonLimit/Family.lean`
+- `LandauDamping/Limit/EpsilonLimit/Field.lean`
+- `LandauDamping/Limit/EpsilonLimit/FieldDamping.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalAssembly.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalCommonScale.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalContinuity.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalDensityTail.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalEnergyLimit.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalFieldDamping.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalFieldEverywhere.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalIncrement.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalInstance.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalMomentData.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalMoments.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalScatBundle.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalScatCoeff.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalScatDamping.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalScatData.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalScatEnergy.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalScatReg.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalSolution.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalStream.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalTraceContinuity.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalTraceEndpoint.lean`
+- `LandauDamping/Limit/EpsilonLimit/GlobalVaryingDatum.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/ClassOn.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/ClassOnData.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/ClassOnEnvelope.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/ClassOrder.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/ContinuityEquation.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/DirectEnvelope.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/EnergyDom.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/EnergyIdentity.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/EquationDeriv.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/FlatEnvelope.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/Fold.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/GevreyDomination.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonAssembly.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonContinuity.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonEnergy.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonFlat.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonLicense.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonPairing.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonPairingTransfer.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonRhs.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/HorizonUniqueness.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/LimitData.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/LimitEquation.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/LimitMembership.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentCompletion.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentEquation.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentEquationSchwartz.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentGevrey.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentL2.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentRep.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentSupFinite.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentTimeContinuity.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/MomentTrace.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/Naming.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/NamingShift.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/PairCancel.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/PairLicense.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/RhsLineBound.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/RhsLineDeriv.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/S3Limit.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/SchwartzEquilibrium.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/Shift.lean`
+- `LandauDamping/Limit/EpsilonLimit/HkmClass/SolutionOnLimit.lean`
+- `LandauDamping/Limit/EpsilonLimit/Instance.lean`
+- `LandauDamping/Limit/EpsilonLimit/InstanceUniform.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/Continuity.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/ProfileDeriv.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/RhsClass.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/RhsDecay.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/RhsLimit.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/SpaceDeriv.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/TimeContinuity.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/TimeDeriv.lean`
+- `LandauDamping/Limit/EpsilonLimit/JointRegularity/Uniform.lean`
+- `LandauDamping/Limit/EpsilonLimit/LocalScaleInstance.lean`
+- `LandauDamping/Limit/EpsilonLimit/LocalScaleSetup.lean`
+- `LandauDamping/Limit/EpsilonLimit/Main.lean`
+- `LandauDamping/Limit/EpsilonLimit/MeanZero.lean`
+- `LandauDamping/Limit/EpsilonLimit/MomentClosure.lean`
+- `LandauDamping/Limit/EpsilonLimit/Moments.lean`
+- `LandauDamping/Limit/EpsilonLimit/Nonvacuous.lean`
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Density.lean`
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Directional.lean`
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Equation.lean`
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Inversion.lean`
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Modulation.lean`
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/Multipliers.lean`
+- `LandauDamping/Limit/EpsilonLimit/PhysicalPDE/ShearInversion.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseEquation.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseGevrey.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseGevrey/Fibre.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseGevrey/Regularized.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseLinear.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseQuad.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseRep.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseShear.lean`
+- `LandauDamping/Limit/EpsilonLimit/PointwiseUniform.lean`
+- `LandauDamping/Limit/EpsilonLimit/RegTraceLimit.lean`
+- `LandauDamping/Limit/EpsilonLimit/Setup.lean`
+- `LandauDamping/Limit/EpsilonLimit/Test.lean`
+- `LandauDamping/Limit/EpsilonLimit/UniformField/Bound.lean`
+- `LandauDamping/Limit/EpsilonLimit/UniformField/BoundedBackground.lean`
+- `LandauDamping/Limit/EpsilonLimit/UniformField/ClassFromBounds.lean`
+- `LandauDamping/Limit/EpsilonLimit/UniformField/Display.lean`
+- `LandauDamping/Limit/EpsilonLimit/UniformField/Family.lean`
+- `LandauDamping/Limit/EpsilonLimit/UniquenessTransfer.lean`
+- `LandauDamping/Limit/EpsilonLimit/VaryingDatum.lean`
+- `LandauDamping/Limit/EpsilonLimit/ZeroPad.lean`
+- `LandauDamping/Limit/EquilibriumBridge.lean`
+- `LandauDamping/Limit/EquilibriumBridge/Constants.lean`
+- `LandauDamping/Limit/EquilibriumBridge/ConstructionConstant.lean`
+- `LandauDamping/Limit/EquilibriumBridge/Datum.lean`
+- `LandauDamping/Limit/EquilibriumBridge/Embedding.lean`
+- `LandauDamping/Limit/EquilibriumBridge/GaussianSchwartz.lean`
+- `LandauDamping/Limit/EquilibriumBridge/GaussianTails.lean`
+- `LandauDamping/Limit/EquilibriumBridge/MomentProfile.lean`
+- `LandauDamping/Limit/EquilibriumBridge/PhysicalDatum.lean`
+- `LandauDamping/Limit/EquilibriumBridge/QuantitativeBounds.lean`
+- `LandauDamping/Limit/EquilibriumBridge/QuantitativeNorms.lean`
+- `LandauDamping/Limit/EquilibriumBridge/SchwartzDatum.lean`
+- `LandauDamping/Limit/EquilibriumBridge/SchwartzEnvelopes.lean`
+- `LandauDamping/Limit/EquilibriumBridge/SchwartzGevrey.lean`
+- `LandauDamping/Limit/EquilibriumBridge/SchwartzHigherMoments.lean`
+- `LandauDamping/Limit/EquilibriumBridge/SchwartzMoments.lean`
+- `LandauDamping/Limit/EquilibriumBridge/SmallGaussian.lean`
+- `LandauDamping/Limit/EquilibriumBridge/ThresholdMonotonicity.lean`
+- `LandauDamping/Limit/Existence/Barrier/Cancellation.lean`
+- `LandauDamping/Limit/Existence/Barrier/ClosureLow.lean`
+- `LandauDamping/Limit/Existence/Barrier/ConjSymmetry.lean`
+- `LandauDamping/Limit/Existence/Barrier/Energy.lean`
+- `LandauDamping/Limit/Existence/Barrier/EnergyDeriv.lean`
+- `LandauDamping/Limit/Existence/Barrier/EnvGrowth.lean`
+- `LandauDamping/Limit/Existence/Barrier/FieldL2.lean`
+- `LandauDamping/Limit/Existence/Barrier/GradedBudget.lean`
+- `LandauDamping/Limit/Existence/Barrier/GradedClosure.lean`
+- `LandauDamping/Limit/Existence/Barrier/GradedGrowth.lean`
+- `LandauDamping/Limit/Existence/Barrier/GradedLip.lean`
+- `LandauDamping/Limit/Existence/Barrier/Gronwall.lean`
+- `LandauDamping/Limit/Existence/Barrier/L2Class.lean`
+- `LandauDamping/Limit/Existence/Barrier/L2Growth.lean`
+- `LandauDamping/Limit/Existence/Barrier/Main.lean`
+- `LandauDamping/Limit/Existence/Barrier/MainHi.lean`
+- `LandauDamping/Limit/Existence/Barrier/OrderSup.lean`
+- `LandauDamping/Limit/Existence/Barrier/Regularity.lean`
+- `LandauDamping/Limit/Existence/Barrier/Unconditional.lean`
+- `LandauDamping/Limit/Existence/Barrier/UnconditionalHi.lean`
+- `LandauDamping/Limit/Existence/Budget.lean`
+- `LandauDamping/Limit/Existence/BudgetRec.lean`
+- `LandauDamping/Limit/Existence/Class.lean`
+- `LandauDamping/Limit/Existence/Continuation.lean`
+- `LandauDamping/Limit/Existence/ContinuationHi.lean`
+- `LandauDamping/Limit/Existence/Continuity.lean`
+- `LandauDamping/Limit/Existence/Duhamel.lean`
+- `LandauDamping/Limit/Existence/Envelope.lean`
+- `LandauDamping/Limit/Existence/EnvelopeLipschitz.lean`
+- `LandauDamping/Limit/Existence/EnvelopeShear.lean`
+- `LandauDamping/Limit/Existence/Extend.lean`
+- `LandauDamping/Limit/Existence/ExtendHi.lean`
+- `LandauDamping/Limit/Existence/FiniteMode.lean`
+- `LandauDamping/Limit/Existence/Gevrey/Closure.lean`
+- `LandauDamping/Limit/Existence/Gevrey/ClosureGlobal.lean`
+- `LandauDamping/Limit/Existence/Gevrey/ClosureGlobalHi.lean`
+- `LandauDamping/Limit/Existence/Gevrey/Envelope.lean`
+- `LandauDamping/Limit/Existence/Gevrey/Fields.lean`
+- `LandauDamping/Limit/Existence/Gevrey/FieldsGlobal.lean`
+- `LandauDamping/Limit/Existence/Gevrey/FieldsGlobalHi.lean`
+- `LandauDamping/Limit/Existence/Gevrey/Gain.lean`
+- `LandauDamping/Limit/Existence/Gevrey/Terms.lean`
+- `LandauDamping/Limit/Existence/Gevrey/Weighted.lean`
+- `LandauDamping/Limit/Existence/Gevrey/WeightedAbstract.lean`
+- `LandauDamping/Limit/Existence/Glue.lean`
+- `LandauDamping/Limit/Existence/HiClass.lean`
+- `LandauDamping/Limit/Existence/HiContract.lean`
+- `LandauDamping/Limit/Existence/HiLimit.lean`
+- `LandauDamping/Limit/Existence/HiParam.lean`
+- `LandauDamping/Limit/Existence/HiPicard.lean`
+- `LandauDamping/Limit/Existence/HiSetup.lean`
+- `LandauDamping/Limit/Existence/Interchange.lean`
+- `LandauDamping/Limit/Existence/Local.lean`
+- `LandauDamping/Limit/Existence/LocalExistence.lean`
+- `LandauDamping/Limit/Existence/MomentEnvelope.lean`
+- `LandauDamping/Limit/Existence/MomentEqn.lean`
+- `LandauDamping/Limit/Existence/MomentIdent.lean`
+- `LandauDamping/Limit/Existence/MomentRhs.lean`
+- `LandauDamping/Limit/Existence/MomentRhsLip.lean`
+- `LandauDamping/Limit/Existence/Moments.lean`
+- `LandauDamping/Limit/Existence/Picard.lean`
+- `LandauDamping/Limit/Existence/Rhs.lean`
+- `LandauDamping/Limit/Existence/SolutionOn.lean`
+- `LandauDamping/Limit/Existence/Uniqueness.lean`
+- `LandauDamping/Limit/FieldApplications.lean`
+- `LandauDamping/Limit/FieldModeSum.lean`
+- `LandauDamping/Limit/FieldUniform.lean`
+- `LandauDamping/Limit/Forcing/Assembly.lean`
+- `LandauDamping/Limit/Forcing/Commutator.lean`
+- `LandauDamping/Limit/Forcing/CommutatorBound.lean`
+- `LandauDamping/Limit/Forcing/Lattice.lean`
+- `LandauDamping/Limit/Forcing/MomentNorm.lean`
+- `LandauDamping/Limit/Forcing/Pairing.lean`
+- `LandauDamping/Limit/Forcing/PairingSplit.lean`
+- `LandauDamping/Limit/Forcing/QuadConst.lean`
+- `LandauDamping/Limit/Forcing/QuadDecomp.lean`
+- `LandauDamping/Limit/Forcing/QuadError.lean`
+- `LandauDamping/Limit/Forcing/QuadMain.lean`
+- `LandauDamping/Limit/Forcing/QuadMismatch.lean`
+- `LandauDamping/Limit/Forcing/QuadRhs.lean`
+- `LandauDamping/Limit/Forcing/Region.lean`
+- `LandauDamping/Limit/Forcing/ShearPairing.lean`
+- `LandauDamping/Limit/Forcing/Trace.lean`
+- `LandauDamping/Limit/Forcing/TraceR.lean`
+- `LandauDamping/Limit/Forcing/TraceReg.lean`
+- `LandauDamping/Limit/GlobalData/AnalyticLicences.lean`
+- `LandauDamping/Limit/GlobalData/Assembly.lean`
+- `LandauDamping/Limit/GlobalData/Background.lean`
+- `LandauDamping/Limit/GlobalData/ConjSym.lean`
+- `LandauDamping/Limit/GlobalData/Data13.lean`
+- `LandauDamping/Limit/GlobalData/Density.lean`
+- `LandauDamping/Limit/GlobalData/EnerBudget.lean`
+- `LandauDamping/Limit/GlobalData/Energy.lean`
+- `LandauDamping/Limit/GlobalData/EnergyDeriv.lean`
+- `LandauDamping/Limit/GlobalData/Envelope.lean`
+- `LandauDamping/Limit/GlobalData/Forcing.lean`
+- `LandauDamping/Limit/GlobalData/ForcingPair.lean`
+- `LandauDamping/Limit/GlobalData/GevWindow.lean`
+- `LandauDamping/Limit/GlobalData/GevWindowRhs.lean`
+- `LandauDamping/Limit/GlobalData/Headline.lean`
+- `LandauDamping/Limit/GlobalData/Integrability.lean`
+- `LandauDamping/Limit/GlobalData/Modulus.lean`
+- `LandauDamping/Limit/GlobalData/ModulusSameExponent.lean`
+- `LandauDamping/Limit/GlobalData/ModulusSameExponentClass.lean`
+- `LandauDamping/Limit/GlobalData/ModulusSolution.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseBackground.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseDefect.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseDensity.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseField.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseInitial.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseInstance.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseReaction.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseSplit.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseTransport.lean`
+- `LandauDamping/Limit/GlobalData/PtwiseUniform.lean`
+- `LandauDamping/Limit/GlobalData/QuadCancel.lean`
+- `LandauDamping/Limit/GlobalData/QuadEnvelope.lean`
+- `LandauDamping/Limit/GlobalData/QuadEst.lean`
+- `LandauDamping/Limit/GlobalData/QuadForcing.lean`
+- `LandauDamping/Limit/GlobalData/QuadGevrey.lean`
+- `LandauDamping/Limit/GlobalData/QuadPairing.lean`
+- `LandauDamping/Limit/GlobalData/QuadPairingSameExponent.lean`
+- `LandauDamping/Limit/GlobalData/QuadSolution.lean`
+- `LandauDamping/Limit/GlobalData/Resolvent.lean`
+- `LandauDamping/Limit/GlobalData/Solution.lean`
+- `LandauDamping/Limit/GlobalData/SolutionTop.lean`
+- `LandauDamping/Limit/GlobalData/SourceDefect.lean`
+- `LandauDamping/Limit/GlobalData/SourceHin.lean`
+- `LandauDamping/Limit/GlobalData/SourceReact.lean`
+- `LandauDamping/Limit/GlobalData/TimeReg.lean`
+- `LandauDamping/Limit/GlobalData/Trace.lean`
+- `LandauDamping/Limit/GlobalData/Transcribe.lean`
+- `LandauDamping/Limit/GlobalData/VoltEqn.lean`
+- `LandauDamping/Limit/GlobalData/VoltFields.lean`
+- `LandauDamping/Limit/GlobalData/VoltSplit.lean`
+- `LandauDamping/Limit/GlobalData/Vsum.lean`
+- `LandauDamping/Limit/MomentShift.lean`
+- `LandauDamping/Limit/PolyGevAbsorb.lean`
+- `LandauDamping/Limit/Profile/Algebra.lean`
+- `LandauDamping/Limit/Profile/AlgebraMoment.lean`
+- `LandauDamping/Limit/Profile/Defs.lean`
+- `LandauDamping/Limit/Profile/FiniteUnreg.lean`
+- `LandauDamping/Limit/Profile/Mild.lean`
+- `LandauDamping/Limit/Profile/Moments.lean`
+- `LandauDamping/Limit/Profile/QuadMoment.lean`
+- `LandauDamping/Limit/Profile/Solution.lean`
+- `LandauDamping/Limit/Profile/Unreg.lean`
+- `LandauDamping/Limit/Profile/UnregOn.lean`
+- `LandauDamping/Limit/Profile/Volterra.lean`
+- `LandauDamping/Limit/Profile/VolterraIntegrability.lean`
+- `LandauDamping/Limit/Profile/VolterraIntegrability/Bounds.lean`
+- `LandauDamping/Limit/Profile/VolterraIntegrability/Clauses.lean`
+- `LandauDamping/Limit/Profile/VolterraIntegrability/Continuity.lean`
+- `LandauDamping/Limit/RegCauchy/CrossScaleMoment.lean`
+- `LandauDamping/Limit/RegCauchy/CrossScaleSymbol.lean`
+- `LandauDamping/Limit/RegCauchy/Energy.lean`
+- `LandauDamping/Limit/RegCauchy/EnergyForward.lean`
+- `LandauDamping/Limit/RegCauchy/EnergyGevrey.lean`
+- `LandauDamping/Limit/RegCauchy/FieldDiff.lean`
+- `LandauDamping/Limit/RegCauchy/FieldDiffMode.lean`
+- `LandauDamping/Limit/RegCauchy/Lin.lean`
+- `LandauDamping/Limit/RegCauchy/LinComm.lean`
+- `LandauDamping/Limit/RegCauchy/LinTransport.lean`
+- `LandauDamping/Limit/RegCauchy/Main.lean`
+- `LandauDamping/Limit/RegCauchy/Nonvacuous.lean`
+- `LandauDamping/Limit/RegCauchy/Rem.lean`
+- `LandauDamping/Limit/RegCauchy/RemAssembly.lean`
+- `LandauDamping/Limit/RegCauchy/Tendsto.lean`
+- `LandauDamping/Limit/RegCauchy/Uniform.lean`
+- `LandauDamping/Limit/RegFieldModeSum.lean`
+- `LandauDamping/Limit/RegLicence/Cancel.lean`
+- `LandauDamping/Limit/RegLicence/Class.lean`
+- `LandauDamping/Limit/RegLicence/Numerical.lean`
+- `LandauDamping/Limit/RegLicence/Pair.lean`
+- `LandauDamping/Limit/RegLicence/QualFibre.lean`
+- `LandauDamping/Limit/RegLicence/S3Fibre.lean`
+- `LandauDamping/Limit/RegLicence/Shear.lean`
+- `LandauDamping/Limit/RegularizerBounded.lean`
+- `LandauDamping/Limit/RegularizerError.lean`
+- `LandauDamping/Limit/RegularizerError/Combined.lean`
+- `LandauDamping/Limit/RegularizerError/CutoffDiff.lean`
+- `LandauDamping/Limit/RegularizerError/HeatDiff.lean`
+- `LandauDamping/Limit/RetainedIncrement/FieldLimit.lean`
+- `LandauDamping/Limit/RetainedIncrement/Norm.lean`
+- `LandauDamping/Limit/RetainedIncrement/Regularized.lean`
+- `LandauDamping/Limit/Scattering.lean`
+- `LandauDamping/Limit/ScatteringCurrent.lean`
+- `LandauDamping/Limit/ScatteringData.lean`
+- `LandauDamping/Limit/Smoothing.lean`
+- `LandauDamping/Limit/Smoothing/GaussianGain.lean`
+- `LandauDamping/Limit/Smoothing/MomentSum.lean`
+- `LandauDamping/Limit/Smoothing/Term.lean`
+- `LandauDamping/Limit/SourceApproximation/ApproximationBudget.lean`
+- `LandauDamping/Limit/SourceApproximation/ApproximationCarrier.lean`
+- `LandauDamping/Limit/SourceApproximation/ApproximationClasses.lean`
+- `LandauDamping/Limit/SourceApproximation/CoherentConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/CoherentHeat.lean`
+- `LandauDamping/Limit/SourceApproximation/CoherentNormConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/CombinedConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/CutoffBound.lean`
+- `LandauDamping/Limit/SourceApproximation/CutoffConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/CutoffWeightedConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/FourierCutoff.lean`
+- `LandauDamping/Limit/SourceApproximation/GevreySynthesisConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/GlobalFromWindow.lean`
+- `LandauDamping/Limit/SourceApproximation/HeatPointwise.lean`
+- `LandauDamping/Limit/SourceApproximation/HeatStrongConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/InitialIdentification.lean`
+- `LandauDamping/Limit/SourceApproximation/PhysicalEnvelopes.lean`
+- `LandauDamping/Limit/SourceApproximation/PhysicalMoments.lean`
+- `LandauDamping/Limit/SourceApproximation/RetainedIdentification.lean`
+- `LandauDamping/Limit/SourceApproximation/SourceBounds.lean`
+- `LandauDamping/Limit/SourceApproximation/SourceEstimates.lean`
+- `LandauDamping/Limit/SourceApproximation/SynthesisConvergence.lean`
+- `LandauDamping/Limit/SourceApproximation/VaryingBoundedClassFamily.lean`
+- `LandauDamping/Limit/SourceApproximation/VaryingClassFamily.lean`
+- `LandauDamping/Limit/SourceApproximation/VaryingWindow.lean`
+- `LandauDamping/Limit/SourceApproximation/WeightedConvergence.lean`
+- `LandauDamping/Limit/WeightedScattering/Assembly.lean`
+- `LandauDamping/Limit/WeightedScattering/Carrier.lean`
+- `LandauDamping/Limit/WeightedScattering/Close.lean`
+- `LandauDamping/Limit/WeightedScattering/Decay.lean`
+- `LandauDamping/Limit/WeightedScattering/Inherit.lean`
+- `LandauDamping/Limit/WeightedScattering/Interp.lean`
+- `LandauDamping/Limit/WeightedScattering/PuncturedField.lean`
+- `LandauDamping/Limit/WeightedScattering/RadiusGap.lean`
+- `LandauDamping/Limit/WeightedScattering/Rate.lean`
+- `LandauDamping/Parameters.lean`
+- `LandauDamping/Parameters/PublicBridge.lean`
+- `LandauDamping/Physical/Analysis.lean`
+- `LandauDamping/Physical/BoxTranslation.lean`
+- `LandauDamping/Physical/ClassCoeffSize.lean`
+- `LandauDamping/Physical/ClassFieldSize.lean`
+- `LandauDamping/Physical/ClassL1Bounds.lean`
+- `LandauDamping/Physical/ClassL1Core.lean`
+- `LandauDamping/Physical/ClassNormHorizon.lean`
+- `LandauDamping/Physical/ClassPositionDeriv.lean`
+- `LandauDamping/Physical/ClassVelocityBounds.lean`
+- `LandauDamping/Physical/ClassVelocityStep.lean`
+- `LandauDamping/Physical/CoeffFreqDeriv.lean`
+- `LandauDamping/Physical/CoeffJointContinuity.lean`
+- `LandauDamping/Physical/CoeffMultiplier.lean`
+- `LandauDamping/Physical/CoeffPositionExact.lean`
+- `LandauDamping/Physical/CoeffPositionMultiplier.lean`
+- `LandauDamping/Physical/CoeffRegularity.lean`
+- `LandauDamping/Physical/CoeffShear.lean`
+- `LandauDamping/Physical/CoeffVelocityMultiplier.lean`
+- `LandauDamping/Physical/CoeffWeightedL2.lean`
+- `LandauDamping/Physical/Competitor.lean`
+- `LandauDamping/Physical/CompetitorBackground.lean`
+- `LandauDamping/Physical/CompetitorBracket.lean`
+- `LandauDamping/Physical/CompetitorClassOn.lean`
+- `LandauDamping/Physical/CompetitorConj.lean`
+- `LandauDamping/Physical/CompetitorEquation.lean`
+- `LandauDamping/Physical/CompetitorEquilibrium.lean`
+- `LandauDamping/Physical/CompetitorFibre.lean`
+- `LandauDamping/Physical/CompetitorField.lean`
+- `LandauDamping/Physical/CompetitorFieldSummable.lean`
+- `LandauDamping/Physical/CompetitorInitialData.lean`
+- `LandauDamping/Physical/CompetitorInversion.lean`
+- `LandauDamping/Physical/CompetitorProfileClass.lean`
+- `LandauDamping/Physical/CompetitorQuadratic.lean`
+- `LandauDamping/Physical/CompetitorTimeField.lean`
+- `LandauDamping/Physical/CompetitorVelocityFamily.lean`
+- `LandauDamping/Physical/DensityContinuity.lean`
+- `LandauDamping/Physical/Envelope.lean`
+- `LandauDamping/Physical/EquilibriumClass.lean`
+- `LandauDamping/Physical/EquilibriumDilation.lean`
+- `LandauDamping/Physical/FTCFubini.lean`
+- `LandauDamping/Physical/Field.lean`
+- `LandauDamping/Physical/FieldUniform.lean`
+- `LandauDamping/Physical/IndependentEquilibriumInput.lean`
+- `LandauDamping/Physical/Inversion.lean`
+- `LandauDamping/Physical/LatticeEnvelope.lean`
+- `LandauDamping/Physical/MomentDeriv.lean`
+- `LandauDamping/Physical/MomentIntegrability.lean`
+- `LandauDamping/Physical/MomentShear.lean`
+- `LandauDamping/Physical/MomentSobolev.lean`
+- `LandauDamping/Physical/Multiplier.lean`
+- `LandauDamping/Physical/PeriodicDetermination.lean`
+- `LandauDamping/Physical/PhysicalCoeffIdentification.lean`
+- `LandauDamping/Physical/PhysicalDensitySynthesis.lean`
+- `LandauDamping/Physical/PlancherelBridge.lean`
+- `LandauDamping/Physical/PositionSup.lean`
+- `LandauDamping/Physical/Profile.lean`
+- `LandauDamping/Physical/ProfileBracket.lean`
+- `LandauDamping/Physical/ProfileDeriv.lean`
+- `LandauDamping/Physical/ProfileDerivBound.lean`
+- `LandauDamping/Physical/ProfileIntegral.lean`
+- `LandauDamping/Physical/ProfileL1.lean`
+- `LandauDamping/Physical/ProfileMeasurable.lean`
+- `LandauDamping/Physical/ProfileTimeContinuity.lean`
+- `LandauDamping/Physical/PsiContinuity.lean`
+- `LandauDamping/Physical/PureDeriv.lean`
+- `LandauDamping/Physical/ReconstructionInjective.lean`
+- `LandauDamping/Physical/ReconstructionMoments.lean`
+- `LandauDamping/Physical/ReconstructionReal.lean`
+- `LandauDamping/Physical/Shear.lean`
+- `LandauDamping/Physical/SourceClassicalEndpoint.lean`
+- `LandauDamping/Physical/SourceClassicalRegularity.lean`
+- `LandauDamping/Physical/SourceEndpointDerivativeContinuity.lean`
+- `LandauDamping/Physical/SourceFieldConclusion.lean`
+- `LandauDamping/Physical/SourceGaussianClass.lean`
+- `LandauDamping/Physical/SourceGaussianCoefficients.lean`
+- `LandauDamping/Physical/SourceGaussianCutoff.lean`
+- `LandauDamping/Physical/SourceGaussianL1.lean`
+- `LandauDamping/Physical/SourceGaussianSynthesis.lean`
+- `LandauDamping/Physical/SourceGlobalClassical.lean`
+- `LandauDamping/Physical/SourceMassMode.lean`
+- `LandauDamping/Physical/SourcePhysicalCompetitor.lean`
+- `LandauDamping/Physical/SourcePhysicalCompetitorAssembly.lean`
+- `LandauDamping/Physical/SourcePhysicalMomentIdentity.lean`
+- `LandauDamping/Physical/SourcePhysicalMomentSynthesis.lean`
+- `LandauDamping/Physical/SourceReconstructionReal.lean`
+- `LandauDamping/Physical/SourceScatteringConclusion.lean`
+- `LandauDamping/Physical/SourceScatteringMoments.lean`
+- `LandauDamping/Physical/SourceScatteringPhysical.lean`
+- `LandauDamping/Physical/SourceTransportScattering.lean`
+- `LandauDamping/Physical/StationaryCompetitor.lean`
+- `LandauDamping/Physical/TorusDescent.lean`
+- `LandauDamping/Physical/VelocityCommutator.lean`
+- `LandauDamping/Physical/VelocityIntegral.lean`
+- `LandauDamping/Physical/VelocityInversion.lean`
+- `LandauDamping/RegularizedVP/Carrier/Graph.lean`
+- `LandauDamping/RegularizedVP/Carrier/Weight.lean`
+- `LandauDamping/RegularizedVP/CarrierBridge.lean`
+- `LandauDamping/RegularizedVP/SkewCancellation.lean`
+- `LandauDamping/Volterra/DensityDecayTransfer/Basic.lean`
+- `LandauDamping/Volterra/Resolvent/Bound.lean`
+- `LandauDamping/Volterra/Resolvent/CausalAlgebra.lean`
+- `LandauDamping/Volterra/Resolvent/Functional.lean`
+- `LandauDamping/Volterra/Resolvent/Perturbative/Kernel.lean`
+- `LandauDamping/Volterra/Resolvent/Perturbative/Neumann.lean`
+- `LandauDamping/Volterra/Resolvent/Perturbative/Witness.lean`
+- `LandauDamping/Volterra/Resolvent/Reduction.lean`
+- `LandauDamping/Volterra/Resolvent/Scalars.lean`
+- `LandauDamping/Volterra/Resolvent/Solve.lean`
+- `LandauDamping/Volterra/Resolvent/Transfer.lean`
+- `LandauDamping/Volterra/Resolvent/Weights.lean`

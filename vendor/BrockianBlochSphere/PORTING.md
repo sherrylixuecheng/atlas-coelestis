@@ -1,0 +1,7 @@
+# Brockian Mathematics Bloch sphere selection
+
+Upstream is Christopher Brock's [brockian-mathematics release corpus-2026-08-18](https://github.com/primaryhosting/brockian-mathematics/releases/tag/corpus-2026-08-18), pinned at commit `990b7af54325994760f2794dd728368ad79197ce`. The pinned root MIT licence credits Christopher Brock. The selected file credits the Aristotle theorem prover (Harmonic).
+
+`aristotle/pr_ready/QC_bloch_sphere_bijection.lean` comes from [`aristotle/pr_ready/QC_bloch_sphere_bijection.lean`](https://github.com/primaryhosting/brockian-mathematics/blob/990b7af54325994760f2794dd728368ad79197ce/aristotle/pr_ready/QC_bloch_sphere_bijection.lean). The only source edit replaces the opening `/-!` before `import Mathlib` with `/-`, so the import stays in the Lean header. Atlas port editor: GPT-6.2 Sol medium. The proof and definitions are unchanged. The selected module imports Mathlib alone. Upstream uses Lean and Mathlib v4.32.0. Atlas checks the selected file on v4.37.0-rc2.
+
+`QC.bloch_sphere_bijection` identifies normalized two-amplitude complex vectors modulo multiplication by a unit complex scalar with the coordinate unit sphere in three real dimensions. The second coordinate is `2 Im(a conj(b))`, which reverses the second axis relative to the Pauli convention in FormalChem's QM-10.4. `QC.blochEquivSphere` packages the bijection using the Mathlib metric sphere. Mixed states and topological regularity are outside the statement. Human scientific review is pending.

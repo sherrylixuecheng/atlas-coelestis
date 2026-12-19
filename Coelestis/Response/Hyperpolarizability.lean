@@ -82,7 +82,7 @@ noncomputable def thirdOrderFieldEnergy (e : ι → ℝ) (μ : κ → Matrix ι 
 
 section Algebra
 
-lemma orrWardTerm_sum_left (e : ι → ℝ) (g : ι) (c : κ → ℂ) (A : κ → Matrix ι ι ℂ)
+private lemma orrWardTerm_sum_left (e : ι → ℝ) (g : ι) (c : κ → ℂ) (A : κ → Matrix ι ι ℂ)
     (B C : Matrix ι ι ℂ) :
     orrWardTerm e g (∑ a, c a • A a) B C = ∑ a, c a * orrWardTerm e g (A a) B C := by
   unfold orrWardTerm
@@ -96,7 +96,7 @@ lemma orrWardTerm_sum_left (e : ι → ℝ) (g : ι) (c : κ → ℂ) (A : κ �
   conv_lhs => arg 2; ext m; rw [Finset.sum_comm]
   rw [Finset.sum_comm]
 
-lemma orrWardTerm_sum_mid (e : ι → ℝ) (g : ι) (c : κ → ℂ) (B : κ → Matrix ι ι ℂ)
+private lemma orrWardTerm_sum_mid (e : ι → ℝ) (g : ι) (c : κ → ℂ) (B : κ → Matrix ι ι ℂ)
     (A C : Matrix ι ι ℂ) :
     orrWardTerm e g A (∑ a, c a • B a) C = ∑ a, c a * orrWardTerm e g A (B a) C := by
   unfold orrWardTerm
@@ -113,7 +113,7 @@ lemma orrWardTerm_sum_mid (e : ι → ℝ) (g : ι) (c : κ → ℂ) (B : κ →
   conv_lhs => arg 2; ext m; rw [Finset.sum_comm]
   rw [Finset.sum_comm]
 
-lemma orrWardTerm_sum_right (e : ι → ℝ) (g : ι) (c : κ → ℂ) (C : κ → Matrix ι ι ℂ)
+private lemma orrWardTerm_sum_right (e : ι → ℝ) (g : ι) (c : κ → ℂ) (C : κ → Matrix ι ι ℂ)
     (A B : Matrix ι ι ℂ) :
     orrWardTerm e g A B (∑ a, c a • C a) = ∑ a, c a * orrWardTerm e g A B (C a) := by
   unfold orrWardTerm
@@ -128,7 +128,7 @@ lemma orrWardTerm_sum_right (e : ι → ℝ) (g : ι) (c : κ → ℂ) (C : κ �
   rw [Finset.sum_comm]
 
 /-- Trilinear expansion of the Orr–Ward term of `M = Σ_a u_a μ_a`. -/
-lemma orrWardTerm_contract (e : ι → ℝ) (g : ι) (u : κ → ℝ) (μ : κ → Matrix ι ι ℂ) :
+private lemma orrWardTerm_contract (e : ι → ℝ) (g : ι) (u : κ → ℝ) (μ : κ → Matrix ι ι ℂ) :
     orrWardTerm e g (∑ a, (u a : ℂ) • μ a) (∑ a, (u a : ℂ) • μ a) (∑ a, (u a : ℂ) • μ a) =
       ∑ a, ∑ b, ∑ c, ((u a * u b * u c : ℝ) : ℂ) * orrWardTerm e g (μ a) (μ b) (μ c) := by
   rw [orrWardTerm_sum_left]
@@ -188,7 +188,7 @@ theorem sosHyperpolarizability_contract (e : ι → ℝ) (μ : κ → Matrix ι 
     Finset.sum_congr rfl fun c _ => by ring
 
 /-- For Hermitian `A`, `B` the Orr–Ward term `T(A, B, A)` is real. -/
-lemma orrWardTerm_conj (e : ι → ℝ) (g : ι) (A B : Matrix ι ι ℂ) (hA : A.IsHermitian)
+private lemma orrWardTerm_conj (e : ι → ℝ) (g : ι) (A B : Matrix ι ι ℂ) (hA : A.IsHermitian)
     (hB : B.IsHermitian) : starRingEnd ℂ (orrWardTerm e g A B A) = orrWardTerm e g A B A := by
   unfold orrWardTerm
   rw [map_sum, Finset.sum_comm]
@@ -206,7 +206,7 @@ lemma orrWardTerm_conj (e : ι → ℝ) (g : ι) (A B : Matrix ι ι ℂ) (hA : 
     push_cast; ring
 
 /-- The third-order Rayleigh–Schrödinger energy for `V = −M` is minus the Orr–Ward term. -/
-lemma thirdOrderShift_neg (e : ι → ℝ) (g : ι) (M : Matrix ι ι ℂ) :
+private lemma thirdOrderShift_neg (e : ι → ℝ) (g : ι) (M : Matrix ι ι ℂ) :
     thirdOrderShift e (-M) g = -orrWardTerm e g M M M := by
   unfold thirdOrderShift orrWardTerm
   have h1 : ∀ m ∈ Finset.univ.erase g, ∑ n ∈ Finset.univ.erase g,
@@ -234,7 +234,7 @@ lemma thirdOrderShift_neg (e : ι → ℝ) (g : ι) (M : Matrix ι ι ℂ) :
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- The dipole component along a real field, `M_F = Σ_a F_a μ_a`, is Hermitian. -/
-lemma isHermitian_fieldDipole (μ : κ → Matrix ι ι ℂ) (hHerm : ∀ a, (μ a).IsHermitian)
+private lemma isHermitian_fieldDipole (μ : κ → Matrix ι ι ℂ) (hHerm : ∀ a, (μ a).IsHermitian)
     (F : κ → ℝ) : (∑ a, (F a : ℂ) • μ a).IsHermitian := by
   unfold Matrix.IsHermitian
   rw [Matrix.conjTranspose_sum]

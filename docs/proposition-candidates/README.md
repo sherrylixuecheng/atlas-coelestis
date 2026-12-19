@@ -1,10 +1,10 @@
 # Proposition index · 命题编目与审核
 
-The [catalogue](../../catalog/) owns the permanent IDs. The three survey files below preserve the original candidate evidence. Match by parent ID and exact Lean name. Draft numbers, source suggestions and checker flags in the survey are historical.
+The [catalogue](../../catalog/) owns the IDs, subject to the [numbering policy](../numbering.md). The three survey files below preserve the original candidate evidence. Match by parent ID and exact Lean name. Draft numbers, source suggestions and checker flags in the survey are historical.
 
 首轮清查涉及 **218 条理论、430 条上游声明**。其中 QM-03.1、SM-13.1、KN-04.1 和 QI-08.1 已在目录中，本轮新增 **426 个编号**。加上原有的两个本库声明，首次合并后共有 **219 条理论、432 个子编号**。当前统计见[项目首页](../../README.zh-CN.md#evidence)。原始记录中的临时编号和来源建议仅供追溯。
 
-[Scientific pre-review · 命题科学预审](../proposition-review/) covers the subsequent catalogue snapshot, including 12 additional anchored declarations. 预审底稿按子编号记录假设、结论与母理论范围，另附重点文献对读。
+The scientific pre-review notes (命题科学预审) are local working files in `docs/proposition-review/` and are not published. They cover the subsequent catalogue snapshot, including 12 additional anchored declarations. 预审底稿按子编号记录假设、结论与母理论范围，另附重点文献对读。
 
 ## Upstream source census · 第三方 Lean 源码普查
 
@@ -22,7 +22,7 @@ python3.11 scripts/vendor_declaration_census.py --out build/vendor-declarations.
 
 脚本扫描 `vendor/` 下的具名 theorem、lemma 和 def。只按文件、限定名和兼容的声明种类核对有效子编号。外部 Lake 依赖和仅写在母条目上的来源不在子编号统计内。多行声明、特殊语法、宏生成和私有名可能漏识或误识。检查 JSON 的 `ambiguous` 与 `unmatched_catalog`，再看候选表。跨文件的新方向要从完整 JSON 搜索。不能用未登记声明的数量估算漏收理论数。
 
-**筛选顺序**　先排除技术引理、接口别名与仅供测试的实例。对其余候选核对原始定义、论文适用范围、实际声明和已有编号。明确哪些条件是输入，哪些结论由证明导出。选用永久编号后补齐来源、预审与标题记录，用 Lean 检查声明及公理，再核对网站跳转。已登记的第三方证明仍归原库，人工审核另行记录。
+**筛选顺序**　先排除技术引理、接口别名与仅供测试的实例。对其余候选核对原始定义、论文适用范围、实际声明和已有编号。明确哪些条件是输入，哪些结论由证明导出。选用正式编号后补齐来源、预审与标题记录，用 Lean 检查声明及公理，再核对网站跳转。已登记的第三方证明仍归原库，人工审核另行记录。
 
 [特例分流与初筛记录](vendor-triage.md)说明何时独立送审、附作例子或保留为数值基准，并提供可复现的工作表。
 
@@ -30,7 +30,7 @@ python3.11 scripts/vendor_declaration_census.py --out build/vendor-declarations.
 
 | 来源库 | 这次新增的编号 | 结论范围 |
 |---|---|---|
-| lean_dft | DF-02.4–5、DF-03.2–4、DF-05.3–4、DF-06.3 | 格点反例、二聚体泛函与静态响应，详见[文献筛查](dft-literature.md) |
+| lean_dft | DF-02.4–5、DF-03.2–4、DF-05.3–4、DF-06.3 | 格点反例、二聚体泛函与静态响应，文献筛查记录在本地 `dft-literature.md` |
 | CrooksJarzynskiLean | SM-12.3、SM-13.2–3 | 分段驱动的连续时间跳跃过程 |
 | crnt-lean | KN-04.2–3、KN-13.2–3 | Wegscheider 判据、正稳态、转移概率与类内收敛 |
 | stoodfast-lean | TH-07.2、TH-11.2–3 | 蒸气压模型唯一性、范德瓦耳斯模型的两个压强极限 |
@@ -159,8 +159,8 @@ python3.11 scripts/vendor_declaration_census.py --out build/vendor-declarations.
 
 | Evidence | What it establishes | 边界 |
 |---|---|---|
-| Candidate · 候选 | A source and possible parent were proposed | 候选编号不占用永久编号 |
-| Indexed · 编目 | A permanent ID identifies a declaration under a theory | 编号可供引用。父条目的覆盖程度与子命题的审核分开记录 |
+| Candidate · 候选 | A source and possible parent were proposed | 候选编号不占用目录编号 |
+| Indexed · 编目 | A catalogue ID identifies a declaration under a theory | 编号可供引用。父条目的覆盖程度与子命题的审核分开记录 |
 | Declaration audit · 声明核验 | Lean reports the defining module, declaration kind and allowed transitive axioms in a compiled environment | 仅适用于该次运行所用的编译产物。不能替代干净重编、比较器准入或科学审核 |
 | Reviewed · 人工审核 | A named reviewer checked the claim, hypotheses and scope against the scientific source | 每个子命题分别记录 `reviewed`。缺失表示待审，不能继承父条目的审核 |
 
@@ -183,9 +183,9 @@ For human review, compare the complete declaration and definitions with the sour
 
 | Directions | Draft records | Theorem or lemma declarations | Proposition-valued definitions |
 | --- | ---: | ---: | ---: |
-| [01–20](directions-01-20.json) | 185 | 185 | 0 |
-| [21–40](directions-21-40.json) | 180 | 180 | 0 |
-| [41–55](directions-41-55.json) | 65 | 63 | 2 |
+| 01–20 (`directions-01-20.json`) | 185 | 185 | 0 |
+| 21–40 (`directions-21-40.json`) | 180 | 180 | 0 |
+| 41–55 (`directions-41-55.json`) | 65 | 63 | 2 |
 | Total | 430 | 428 | 2 |
 
 ## Declaration audit

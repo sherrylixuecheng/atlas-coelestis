@@ -118,6 +118,7 @@
 .proposition-list { margin: 1rem 0; font: 0.92rem/1.5 var(--serif); }
 .proposition-list h3 { font: inherit; font-weight: bold; margin: 0 0 .3rem; }
 .proposition-list ul { margin: 0; padding-inline-start: 1.25rem; }
+.proposition-list .extension-heading { margin-top: 1rem; color: #744810; border-top: 1px solid #a6793959; padding-top: .6rem; }
 .proposition-list a { color: var(--rubric); }
 .proposition-list button[data-proof-root] {font:italic .86rem/1.4 var(--serif);text-decoration:underline;text-underline-offset:3px;margin-inline-start:.25rem}
 

@@ -1,0 +1,31 @@
+{
+  "area": "KrennGu",
+  "searched": "Palomar registration, pinned source and targeted Lean verification",
+  "entries": [
+    {
+      "name": "krenn-conjecture",
+      "url": "https://github.com/rrajasek95/krenn-conjecture",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declaration axioms audited",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Complex-weight obstruction for even monochromatic photonic GHZ graphs"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/1902.06023",
+      "evidence": [
+        "https://github.com/rrajasek95/krenn-conjecture/blob/56f495ae11cf4729e6173477cb25afff7342c8cf/formal/all-orders/Solution.lean#L61",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000065"
+      ],
+      "notes": "Arbitrary complex endpoint-coloured edge weights on the complete graph cannot make all constant vertex-colouring amplitudes one and every other amplitude zero for even N ≥ 6 and D ≥ 3. The model sums products over compatible perfect matchings. Optical dynamics and approximate or additional-resource preparations are outside the theorem. The linked paper states the background problem. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

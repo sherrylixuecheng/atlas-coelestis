@@ -4,7 +4,7 @@ const Notation = (() => {
   const esc = Atlas.escape;
   function source(t) {
     const m=concordance[t.id];
-    if (!m || !['imported','imported-partial'].includes(t.status)) return;
+    if (!m || !['imported','imported-improved','imported-partial','imported-statement-extended'].includes(t.status)) return;
     const [repo,pin]=concordancePins[m.lib];
     const url=repo+'/blob/'+pin+'/'+(m.remotePath||m.path);
     if (m.lib==='Mathlib') return {url};

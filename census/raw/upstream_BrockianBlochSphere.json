@@ -1,0 +1,32 @@
+{
+  "area": "BrockianBlochSphere",
+  "searched": "2026-12-16",
+  "entries": [
+    {
+      "name": "Brockian Mathematics Bloch sphere selection",
+      "url": "https://github.com/primaryhosting/brockian-mathematics",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.32.0",
+      "last_push": "unknown",
+      "size": "2252 Lean files at the pinned commit",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 1,
+          "items": [
+            "QM-10.5: normalized pure qubit states modulo unit phase biject with the unit Bloch sphere"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/primaryhosting/brockian-mathematics/releases/tag/corpus-2026-08-18",
+        "https://github.com/primaryhosting/brockian-mathematics/blob/990b7af54325994760f2794dd728368ad79197ce/LICENSE",
+        "https://github.com/primaryhosting/brockian-mathematics/blob/990b7af54325994760f2794dd728368ad79197ce/aristotle/pr_ready/QC_bloch_sphere_bijection.lean#L180"
+      ],
+      "notes": "Selected statement builds locally with only propext, Classical.choice and Quot.sound. The remaining upstream corpus was not kernel-checked. Human scientific review is pending."
+    }
+  ],
+  "gaps": []
+}

@@ -121,4 +121,72 @@ theorem rescaled_isNavierStokes {ρ₁ μ₁ U₁ L₁ ρ₂ μ₂ U₂ L₂ : �
         g ((L₁ / U₁) / (L₂ / U₂) * t) ((L₁ / L₂) • x)) := by
   sorry
 
+/-- Formalization result · Coordinate derivative under spatial dilation and amplitude scaling. -/
+theorem pd_const_mul_comp_smul {L : ℝ} (hL : L ≠ 0) (c : ℝ) (f : (Fin n → ℝ) → ℝ) (j : Fin n)
+    (x : Fin n → ℝ) :
+    pd (fun y => c * f (L • y)) j x = c * (L * pd f j (L • x)) := by
+  sorry
+
+/-- Proof auxiliary · Function form of the coordinate derivative scaling law. -/
+theorem pd_const_mul_comp_smul_fun {L : ℝ} (hL : L ≠ 0) (c : ℝ) (f : (Fin n → ℝ) → ℝ)
+    (j : Fin n) :
+    pd (fun y => c * f (L • y)) j = fun x => (c * L) * pd f j (L • x) := by
+  sorry
+
+/-- Formalization result · Ordinary derivative under argument and amplitude scaling. -/
+theorem deriv_const_mul_comp_mul (c a : ℝ) (f : ℝ → ℝ) (t : ℝ) :
+    deriv (fun s => c * f (a * s)) t = c * (a * deriv f (a * t)) := by
+  sorry
+
+section Scaled
+
+variable {ρ U L : ℝ} (hL : L ≠ 0)
+include hL
+
+/-- Proof auxiliary · Scale transformation of nondimensional velocity derivatives. -/
+theorem pd_nondimVelocity (v : ℝ → (Fin n → ℝ) → Fin n → ℝ) (t : ℝ) (i j : Fin n)
+    (x : Fin n → ℝ) :
+    pd (fun y => nondimVelocity U L v t y i) j x =
+      U⁻¹ * (L * pd (fun y => v (L / U * t) y i) j (L • x)) := by
+  sorry
+
+/-- Scale transformation of velocity divergence. -/
+theorem divergence_nondimVelocity (v : ℝ → (Fin n → ℝ) → Fin n → ℝ) (t : ℝ)
+    (x : Fin n → ℝ) :
+    divergence (nondimVelocity U L v t) x =
+      U⁻¹ * L * divergence (v (L / U * t)) (L • x) := by
+  sorry
+
+/-- Scale transformation of fluid acceleration. -/
+theorem accel_nondimVelocity (hU : U ≠ 0) (v : ℝ → (Fin n → ℝ) → Fin n → ℝ) (t : ℝ)
+    (x : Fin n → ℝ) :
+    accel (nondimVelocity U L v) t x = (L / U ^ 2) • accel v (L / U * t) (L • x) := by
+  sorry
+
+/-- Scale transformation of the pressure gradient. -/
+theorem grad_nondimPressure (p : ℝ → (Fin n → ℝ) → ℝ) (t : ℝ) (x : Fin n → ℝ) :
+    grad (nondimPressure ρ U L p t) x = (L / (ρ * U ^ 2)) • grad (p (L / U * t)) (L • x) := by
+  sorry
+
+/-- Scale transformation of the velocity Laplacian. -/
+theorem vecLap_nondimVelocity (hU : U ≠ 0) (v : ℝ → (Fin n → ℝ) → Fin n → ℝ) (t : ℝ)
+    (x : Fin n → ℝ) :
+    vecLap (nondimVelocity U L v t) x = (L ^ 2 / U) • vecLap (v (L / U * t)) (L • x) := by
+  sorry
+
+end Scaled
+
+/-- Dimensional and nondimensional Navier–Stokes residuals are proportional. -/
+theorem nondim_residual {ρ μ U L : ℝ} (hρ : ρ ≠ 0) (hU : U ≠ 0) (hL : L ≠ 0)
+    (v : ℝ → (Fin n → ℝ) → Fin n → ℝ) (p : ℝ → (Fin n → ℝ) → ℝ)
+    (g : ℝ → (Fin n → ℝ) → Fin n → ℝ) (t : ℝ) (x : Fin n → ℝ) :
+    (1 : ℝ) • accel (nondimVelocity U L v) t x -
+        (-grad (nondimPressure ρ U L p t) x +
+          (reynoldsNumber U L (μ / ρ))⁻¹ • vecLap (nondimVelocity U L v t) x +
+          (1 : ℝ) • nondimForce U L g t x) =
+      (L / (ρ * U ^ 2)) • (ρ • accel v (L / U * t) (L • x) -
+        (-grad (p (L / U * t)) (L • x) + μ • vecLap (v (L / U * t)) (L • x) +
+          ρ • g (L / U * t) (L • x))) := by
+  sorry
+
 end Coelestis.ContinuumMechanics

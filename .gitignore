@@ -7,6 +7,23 @@ comparator/
 /docs/paper/
 /docs/outreach/
 /docs/history/
-/AGENTS.md
-/CLAUDE.md
 /docs/proof-queue.md
+/docs/proposition-review/
+/docs/survey/
+# Historical candidate survey data, kept locally
+/docs/proposition-candidates/directions-*.json
+/docs/proposition-candidates/vendor-triage.tsv
+/docs/proposition-candidates/dft-literature.md
+/literature/reviews/
+/.claude/launch.json
+/.codegraph/
+/.claude/skills/atlas-lean
+# Local cluster sandbox tooling (site-specific, not shared)
+/scripts/cluster/
+/tests/test_cluster_batch.py
+/tests/test_cluster_stage.py
+
+# Working queues for literature and survey review
+/census/survey/scientific-candidate-index-status.csv
+/census/survey/scientific-candidate-review-queue.csv
+/literature/STANDARDS.md

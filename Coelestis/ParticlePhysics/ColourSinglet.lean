@@ -46,7 +46,7 @@ lemma colourEpsilon_eq_det (i j k : Fin 3) :
   cast_leviCivitaSymbol _
 
 /-- A sum over index functions `Fin 3 → Fin 3` is a triple sum. -/
-lemma colour_sum_fin_three_arrow {M : Type*} [AddCommMonoid M] (F : (Fin 3 → Fin 3) → M) :
+private lemma colour_sum_fin_three_arrow {M : Type*} [AddCommMonoid M] (F : (Fin 3 → Fin 3) → M) :
     ∑ g : Fin 3 → Fin 3, F g = ∑ x, ∑ y, ∑ z, F ![x, y, z] := by
   rw [show (∑ g : Fin 3 → Fin 3, F g)
       = ∑ p : Fin 3 × Fin 3 × Fin 3, F ![p.1, p.2.1, p.2.2] from
@@ -99,7 +99,7 @@ def colourSignFlip01 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, -1, 
 /-- The sign flip `diag(−1, 1, −1)`. -/
 def colourSignFlip02 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, 1, -1] ![0, 1, 2]
 
-lemma colour_mem_SU3_of {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * star U = 1) (hdet : U.det = 1) :
+private lemma colour_mem_SU3_of {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * star U = 1) (hdet : U.det = 1) :
     U ∈ specialUnitaryGroup (Fin 3) ℂ :=
   mem_specialUnitaryGroup_iff.mpr ⟨mem_unitaryGroup_iff.mpr hU, hdet⟩
 
@@ -108,18 +108,18 @@ lemma colourSwap01_mem : colourSwap01 ∈ specialUnitaryGroup (Fin 3) ℂ := by
   · ext a b; fin_cases a <;> fin_cases b <;>
       simp [colourSwap01, colourSignedPerm, Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_apply]
   · rw [det_fin_three]; simp [colourSwap01, colourSignedPerm]
-lemma colourSwap12_mem : colourSwap12 ∈ specialUnitaryGroup (Fin 3) ℂ := by
+private lemma colourSwap12_mem : colourSwap12 ∈ specialUnitaryGroup (Fin 3) ℂ := by
   refine colour_mem_SU3_of ?_ ?_
   · ext a b; fin_cases a <;> fin_cases b <;>
       simp [colourSwap12, colourSignedPerm, Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_apply]
   · rw [det_fin_three]; simp [colourSwap12, colourSignedPerm]
-lemma colourSignFlip01_mem : colourSignFlip01 ∈ specialUnitaryGroup (Fin 3) ℂ := by
+private lemma colourSignFlip01_mem : colourSignFlip01 ∈ specialUnitaryGroup (Fin 3) ℂ := by
   refine colour_mem_SU3_of ?_ ?_
   · ext a b; fin_cases a <;> fin_cases b <;>
       simp [colourSignFlip01, colourSignedPerm, Matrix.mul_apply, Fin.sum_univ_three,
         Matrix.star_apply]
   · rw [det_fin_three]; simp [colourSignFlip01, colourSignedPerm]
-lemma colourSignFlip02_mem : colourSignFlip02 ∈ specialUnitaryGroup (Fin 3) ℂ := by
+private lemma colourSignFlip02_mem : colourSignFlip02 ∈ specialUnitaryGroup (Fin 3) ℂ := by
   refine colour_mem_SU3_of ?_ ?_
   · ext a b; fin_cases a <;> fin_cases b <;>
       simp [colourSignFlip02, colourSignedPerm, Matrix.mul_apply, Fin.sum_univ_three,

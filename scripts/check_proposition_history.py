@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep explicit catalogue proposition IDs permanent across Git revisions.
+"""Check catalogue ID continuity and documented curation migrations.
 
     python3 scripts/check_proposition_history.py [--base HEAD] [--head REV]
 
@@ -14,12 +14,13 @@ removing an explicit `file` also changes identity: the history check cannot prov
 that a previously implicit source resolves to the same file. Names, reviews and
 prerequisites may change; list order does not matter.
 Retire a mapping with {id="QM-02.1", retired=true, note="reason"};
-keep this tombstone permanently. Retired IDs cannot become active again.
+keep the tombstone unless an explicit curation migration releases the number.
+After freeze, neither renumbering nor reuse is allowed.
 When a whole theory is merged away, its entry moves to catalog/retired/theories.toml
 with tombstones for its propositions.
 """
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import re
 import subprocess
@@ -27,6 +28,7 @@ import sys
 import tomllib
 
 ROOT = Path(__file__).resolve().parent.parent
+POLICY = "catalog/retired/numbering.toml"
 CATALOG_PATH = re.compile(r"catalog/([0-9][0-9]_[^/]+|retired/theories)\.toml")
 
 
@@ -57,14 +59,15 @@ def catalogue_files(root, revision):
     if revision is None:
         return [(str(p.relative_to(root)), p.read_text(encoding="utf-8"))
                 for p in sorted((root / "catalog").glob("[0-9][0-9]_*.toml"))
-                + sorted((root / "catalog").glob("retired/theories.toml"))]
+                + sorted((root / "catalog").glob("retired/theories.toml"))
+                + list(root.glob(POLICY))]
     if re.fullmatch(r"0{40}|0{64}", revision):
         return []
     # Resolve before constructing `REV:path`, including refs containing punctuation.
     tree = git(root, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{tree}}").strip()
     paths = git(root, "ls-tree", "-r", "--name-only", "-z", tree, "--", "catalog").split("\0")
     return [(p, git(root, "show", f"{tree}:{p}"))
-            for p in sorted(paths) if CATALOG_PATH.fullmatch(p)]
+            for p in sorted(paths) if p == POLICY or CATALOG_PATH.fullmatch(p)]
 
 
 def snapshot(files, label):
@@ -116,6 +119,91 @@ def snapshot(files, label):
     return propositions, errors
 
 
+def numbering(files):
+    """A missing policy in legacy revisions permits no exceptions by itself."""
+    data = tomllib.loads(dict(files).get(POLICY, ""))
+    stage, log = data.get("stage"), data.get("migration", [])
+    if POLICY in dict(files) and stage not in ("curation", "frozen"):
+        raise ValueError(f"{POLICY}: expected stage curation or frozen")
+    if data.keys() - {"stage", "migration"} or not isinstance(log, list):
+        raise ValueError(f"{POLICY}: invalid numbering policy")
+    return stage, log
+
+
+def theory_index(files):
+    return {t["id"]: (path == "catalog/retired/theories.toml", t.get("name"))
+            for path, text in files if path != POLICY
+            for t in tomllib.loads(text).get("theory", [])}
+
+
+def migrate(before, after, base, current):
+    """Apply each simultaneous ID permutation to the comparison baseline only."""
+    old_stage, history = numbering(before)
+    stage, log = numbering(after)
+    if (old_stage and not stage) or (old_stage == "frozen" and stage != "frozen"):
+        raise ValueError("numbering policy removed or freeze reversed")
+    if log[:len(history)] != history:
+        raise ValueError("numbering migration history is append-only")
+    if not before:  # initial push has no previous snapshot
+        return base
+    previous, present = theory_index(before), theory_index(after)
+    moved_theories, released = set(), set()
+    for record in log[len(history):]:
+        if old_stage == "frozen" or stage != "curation":
+            raise ValueError("numbering is frozen")
+        if (not isinstance(record, dict) or record.keys() - {"reason", "moves", "reuse"}
+                or not isinstance(record.get("reason"), str) or not record["reason"].strip()):
+            raise ValueError("each migration needs a reason")
+        moves, reuse = record.get("moves", {}), record.get("reuse", [])
+        if (not isinstance(moves, dict) or not isinstance(reuse, list) or not (moves or reuse)
+                or not all(isinstance(x, str) for x in [*moves.values(), *reuse])
+                or len(set(reuse)) != len(reuse)):
+            raise ValueError("invalid migration moves or reuse list")
+        released.update(reuse)
+        for key in reuse:
+            if key in base and base[key].retired:
+                del base[key]
+            elif key in previous and previous[key][0]:
+                del previous[key]
+            else:
+                raise ValueError(f"{key}: reuse requires a retired ID")
+        for src, dst in moves.items():
+            if src == dst or (src not in previous and src not in base):
+                raise ValueError(f"{src}: unknown or unchanged migration source")
+            if ("." in src) != ("." in dst):
+                raise ValueError(f"{src}: cannot exchange theory and proposition IDs")
+        renamed = {}
+        for tid, item in previous.items():
+            target = moves.get(tid, tid)
+            if target in renamed or (tid in moves and item[0]):
+                raise ValueError(f"{tid}: invalid or occupied theory destination {target}")
+            renamed[target] = item
+        moved_theories = {moves.get(k, k) for k in moved_theories | (moves.keys() & previous.keys())}
+        previous = renamed
+        remapped = {}
+        for pid, prop in base.items():
+            parent = moves.get(prop.parent, prop.parent)
+            target = moves.get(pid, parent + "." + pid.rsplit(".", 1)[1])
+            if target in remapped or (pid in moves and prop.retired):
+                raise ValueError(f"{pid}: invalid or occupied proposition destination {target}")
+            remapped[target] = replace(prop, parent=target.rpartition(".")[0])
+        base = remapped
+    for key in released:
+        if "." in key:
+            if key not in current or current[key].retired:
+                raise ValueError(f"{key}: released proposition must have an active replacement")
+        elif key not in present or present[key][0]:
+            raise ValueError(f"{key}: released theory must have an active replacement")
+    for tid, (retired, name) in previous.items():
+        if tid not in present:
+            raise ValueError(f"{tid}: ID deleted; retain a retirement record or document a migration")
+        if tid in moved_theories and present[tid] != (False, name):
+            raise ValueError(f"{tid}: migrate the existing theory before editing its name")
+        if retired and not present[tid][0]:
+            raise ValueError(f"{tid}: retired theory ID reused")
+    return base
+
+
 def compare(base, current):
     errors = []
     previous_ids = {prop.identity: pid for pid, prop in base.items() if not prop.retired}
@@ -146,15 +234,20 @@ def main():
     parser.add_argument("--head", help="current revision (default: working tree)")
     args = parser.parse_args()
     try:
-        base, errors = snapshot(catalogue_files(ROOT, args.base), args.base)
-        current, current_errors = snapshot(catalogue_files(ROOT, args.head), args.head or "working tree")
+        before = catalogue_files(ROOT, args.base)
+        after = catalogue_files(ROOT, args.head)
+        base, errors = snapshot(before, args.base)
+        current, current_errors = snapshot(after, args.head or "working tree")
     except (ValueError, OSError) as exc:
         print(f"proposition history: {exc}", file=sys.stderr)
         print("Fetch the base revision before checking (CI uses fetch-depth: 0).", file=sys.stderr)
         return 1
     errors += current_errors
     if not errors:
-        errors += compare(base, current)
+        try:
+            errors += compare(migrate(before, after, base.copy(), current), current)
+        except ValueError as exc:
+            errors.append(str(exc))
     if errors:
         print("proposition history: FAILED", file=sys.stderr)
         for error in errors:

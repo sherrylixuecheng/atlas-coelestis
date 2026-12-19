@@ -98,9 +98,10 @@ https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
 
 <!-- database-summary -->
 
-**55 个研究方向 · 1226 条理论 · 967 条目录关系**<br>
-本库证明 **395** 条（含 1 条封装），上游引入 **569** 条，待完成 **262** 条。上游引入中有 391 条完整覆盖，合计 [**786 条在所列范围内已有 Lean 证明**](#evidence)。<br>
-**962 条理论**下已[编号 3875 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。
+**55 个研究方向 · 1949 条理论 · 1128 条目录关系**<br>
+本库证明 **1263** 条（含 1 条封装），上游引入 **598** 条，待完成 **88** 条。上游引入中有 443 条完整覆盖，合计 [**1706 条在所列范围内已有 Lean 证明**](#evidence)。<br>
+**1860 条理论**下已[编号 7704 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。<br>
+✦ **160 条引入并拓展**，关联 Atlas 补证的 **287 条命题**。这两项已计入以上统计。
 
 <!-- /database-summary -->
 
@@ -153,7 +154,7 @@ https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
 在仓库根目录运行下面的命令。只需 Python 3，数据已随仓库附上。
 
 ```bash
-python3 -m http.server 8731 --bind 127.0.0.1 --directory site
+python3 scripts/serve_site.py --port 8731
 ```
 
 保持终端开启，打开[四步新手引导](http://127.0.0.1:8731/?lang=zh&guide=1)，从搜索 `SS-01` 到查看完整 Lean 证明。结束时按 Ctrl+C。
@@ -187,7 +188,7 @@ python3 -m http.server 8731 --bind 127.0.0.1 --directory site
 |:---:|:---:|
 | [![藏书阁长廊，四个星标对应四处入口](docs/assets/shelves-zh.jpg)](docs/assets/shelves-zh.jpg) | [![私人书房的案头物件与手记](docs/assets/study-zh.jpg)](docs/assets/study-zh.jpg) |
 
-[如何读年份](#almanac)　·　[查看弦月导航](docs/assets/hall-zh.jpg)　·　[读懂图例和工具名](site/README.md#guide)　·　[旧入口去哪了](docs/design/navigation-review.md)　·　[研究方向与路线图](ROADMAP.md)
+[如何读年份](#almanac)　·　[查看弦月导航](docs/assets/hall-zh.jpg)　·　[读懂图例和工具名](site/README.md#guide)　·　[旧入口去哪了](docs/design/experience.md#finding-a-familiar-tool)　·　[研究方向与路线图](ROADMAP.md)
 
 </details>
 
@@ -195,7 +196,7 @@ python3 -m http.server 8731 --bind 127.0.0.1 --directory site
 
 在部分定理的手稿中，可以选择「阅览」「探寻」或「重构」，先写下自己的推导，再逐步展开提示与答案。数学实验室邀请读者先猜测改变假设的后果。星图里的「暗星探索」区分尚未收录形式化与尚未解决的科学问题。
 
-私人书房的研究手记保存在当前浏览器，可以记录猜想、失败的证明和反例，也可导出与导入备份。[行囊](docs/guides/personal-archive.md)还可以将选中的手记与学习偏好导出为可携带的档案。浏览器数据可能被清除，重要记录请及时导出。详细使用方式见[用户手册](docs/guides/user-manual.zh-CN.md)，星河年鉴收录两条历史学习路径，部分手稿也有可导出到本机检查的 Lean 练习。网页暂不运行 Lean，也未接入 AI 导师。详细规划见[探索设计](docs/design/discovery-experience.md)。
+私人书房的研究手记保存在当前浏览器，可以记录猜想、失败的证明和反例，也可导出与导入备份。[行囊](docs/guides/user-manual.md#scholars-satchel-export-format)还可以将选中的手记与学习偏好导出为可携带的档案。浏览器数据可能被清除，重要记录请及时导出。详细使用方式见[用户手册](docs/guides/user-manual.zh-CN.md)，星河年鉴收录两条历史学习路径，部分手稿也有可导出到本机检查的 Lean 练习。网页暂不运行 Lean，也未接入 AI 导师。详细规划见[探索设计](docs/design/experience.md#discovery)。
 
 <a id="vr"></a>
 
@@ -205,7 +206,7 @@ python3 -m http.server 8731 --bind 127.0.0.1 --directory site
 
 想象一下，把那一粒盐带进观象台。抬起头，晶体的衍射斑点如陌生的星座洒满穹顶；伸手轻触其中一点，低头时，案上的手稿恰好翻到布拉格定律那一页。
 
-二维星图可以进入桌面三维视图，并从那里打开 [WebXR 预览页](site/xr-preview.html)。读者可以通过[共用的空间接口](docs/design/spatial-extension.md)探索星点、命题轨道、证明引用和观象台房间。头显预览使用控制器射线选择星点，也可以从阅读卡片返回二维星图。这些交互仍处于实验阶段，尚未在真实头显上验收。
+二维星图可以进入桌面三维视图，并从那里打开 [WebXR 预览页](site/xr-preview.html)。读者可以通过[共用的空间接口](docs/design/experience.md#theatrum-coeleste)探索星点、命题轨道、证明引用和观象台房间。头显预览使用控制器射线选择星点，也可以从阅读卡片返回二维星图。这些交互仍处于实验阶段，尚未在真实头显上验收。
 
 卡片显示目录元数据。只有当理论编号精确匹配到 `explain.json` 中 `reviewed` 非空且中英文齐全的记录时，卡片才会附上简短讲解。目前没有满足这些条件的记录，因此暂不显示科学摘要；网页不会临时调用模型生成摘要。
 
@@ -292,7 +293,7 @@ $$
 
 <!-- catalogue-counts -->
 
-![全部理论 1226，本库证明 395，上游引入 569，待完成 262，完整覆盖 391，部分覆盖 171，仅有陈述 7](docs/assets/progress-zh.svg?v=1226-395-569-262-391-171-7)
+![全部理论 1949，本库证明 1263，上游引入 598，待完成 88，完整覆盖 443，部分覆盖 155，仅有陈述 0](docs/assets/progress-zh.svg?v=1949-1263-598-88-443-155-0)
 
 **人工审核记录**　本库理论陈述 0 条 · 编号命题 0 条。
 
@@ -301,23 +302,25 @@ $$
 
 | 全部理论 | 本库证明 | 上游引入 | 待完成 |
 |:---:|:---:|:---:|:---:|
-| **1226** | **395** | **569** | **262** |
+| **1949** | **1263** | **598** | **88** |
 
 | 上游引入 | 条目数 |
 |---|---:|
-| 完整覆盖 | 391 |
-| 部分覆盖 | 171 |
-| 仅有陈述 | 7 |
+| 完整覆盖 | 443 |
+| 部分覆盖 | 155 |
+| 仅有陈述 | 0 |
 
-待完成的条目中，262 条待形式化，0 条已有本库陈述，0 条存疑。
+待完成的条目中，0 条待补，0 条源码已移植待核验，0 条已有证明稿待核验，88 条已有本库部分证明，0 条已有本库陈述，0 条存疑。
 
-每个目录编号只计一次。本库 `proved` 条目列出 **2106 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
+其中 **7** 条属于上游陈述与本库拓展，按上表覆盖范围计数。
 
-目录引用了 **1201 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **458 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
+每个目录编号只计一次。本库 `proved` 条目列出 **5751 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
 
-子编号按声明映射计数，含 **3872 条定理或引理**和 **3 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
+目录引用了 **1422 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **458 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
 
-[证明快照](site/README.md#proof-snapshot)收录 **3868 个不同的已编号 Lean 声明**，其中有 **1494 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **8 个概念**，其中 **0 个**有独立审核记录。
+子编号按声明映射计数，含 **7699 条定理或引理**和 **5 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
+
+[证明快照](site/README.md#proof-snapshot)收录 **7699 个不同的已编号 Lean 声明**，其中有 **4723 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **15 个概念**，其中 **0 个**有独立审核记录。
 
 </details>
 
@@ -332,8 +335,12 @@ $$
 
 | `status` | 下一步看什么 |
 |---|---|
+| `port-pending` | [上游源码](docs/provenance.md#drafts)已移植，待本库核验和准入。 |
+| `proof-written` | 已有特定范围的[本库证明稿](docs/provenance.md#drafts)，尚待核验或入库。 |
+| `proved-partial` | 已有本库证明的特例或中间结论，可按编号追溯。完整目标仍待补齐。 |
 | `todo` · `stated` | 待形式化或已有命题。命题文件里的 `sorry` 是占位符。 |
 | `imported-statement` · `imported-partial` | 沿 `from` 核对上游只给出了命题，还是证明了部分结论。 |
+| `imported-improved` · ✦ 引入并拓展 | 原库已有证明，Atlas 在此基础上[补充了科学结论](docs/provenance.md#extensions)。看 `coverage` 区分部分与完整覆盖，沿 `extensions` 查阅补证和署名。 |
 | `imported` | 在上游证明中核对假设和结论是否适合你要用的情形。 |
 | `proved` | `by` 记录编写本库证明的模型，`contribution` 区分直接证明、推导、封装和早期工作。 |
 | `disputed` | 先读 `note` 里的争议。 |
@@ -342,9 +349,11 @@ $$
 
 Lean 内核保证所写证明能够严格推出形式化命题；而这条命题是否忠实表达了物理原意，则是一份科学判断——须回到原始文献，并查看 `reviewed` 中的人工审核记录。
 
-后三个表盘之和等于编目总数。本库证明包括封装和沿用的证明，引用了上游成果的本库证明只计入本库一次。下方的分段条展示上游引入条目的覆盖程度。人工审核单独按 `reviewed` 记录统计。运行 `bash scripts/check.sh` 可更新两版读数。详见[来源说明](docs/provenance.md)、[形式化工作普查](docs/census.md)和[库清单](docs/libraries.md)。
+后三个表盘之和等于编目总数。本库证明包括封装和沿用的证明，引用了上游成果的本库证明只计入本库一次。下方的分段条展示上游引入条目的覆盖程度。人工审核单独按 `reviewed` 记录统计。运行 `bash scripts/check.sh` 可更新两版读数。详见[来源说明](docs/provenance.md)、[形式化工作普查](docs/generated/census.md)和[库清单](docs/generated/libraries.md)。
 
 </details>
+
+**一篇文献，究竟为这颗星留下了什么？** 翻开手稿中的文献注记，可以查看原文位置与适用范围。藏书阁的「文献星河」可按[七类文献角色](literature/README.md)筛选。有时，论文留下的是一个问题，后来的人才用 Lean 写下了答案。
 
 ### 形式化成果的主要来源
 
@@ -361,38 +370,77 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 <details>
 <summary>展开按收录科学命题数排名的前 20 个来源</summary>
 
-每个有效的科学命题子编号按自身标注的来源计一次。定理、引理与仅有陈述的命题分列，按总数降序排列，同数按来源名排序。未编号的辅助声明和已撤销编号不计入。一个原仓库可以只贡献一份 Lean 文件。原始链接、许可证与版本见[来源登记表](docs/libraries.md)，修改记录见[导入说明](docs/imports.md)。
+每个有效的科学命题子编号按自身标注的来源计一次。定理、引理与仅有陈述的命题分列，按总数降序排列，同数按来源名排序。未编号的辅助声明和已撤销编号不计入。一个原仓库可以只贡献一份 Lean 文件。原始链接、许可证与版本见[来源登记表](docs/generated/libraries.md)，修改记录见[导入说明](docs/imports.md)。
 
 <!-- library-shelf -->
 
-**[GitHub 普查](census/survey/screen-merged.csv)** · 发现 1914，已关联 231，未关联 1683，其中标记为 review 的仓库 9
+**[GitHub 普查](census/survey/screen-merged.csv)** · 发现 1916，已关联 257，未关联 1659，其中标记为 review 的仓库 3
 
-![按编号科学命题数排名的前 20 个来源](docs/assets/libraries-zh.svg?v=1914-231-1683-9-1296)
+![按编号科学命题数排名的前 20 个来源](docs/assets/libraries-zh.svg?v=1916-257-1659-3-1324)
 
 | 来源 | 方式 | 命题总数 | 定理或引理 | 仅陈述 | 领域 |
 |:--|:--|--:|--:|--:|--:|
-| [FormalChem](https://github.com/FormalChem/FormalChem) | 本地源码 | **298** | 295 | 3 | 23 |
-| [physlib](https://github.com/leanprover-community/physlib) | 本地源码 | **270** | 270 | 0 | 17 |
-| [lean_dft](https://github.com/hyllios/lean_dft) | 本地源码 | **247** | 247 | 0 | 15 |
-| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | 本地源码 | **128** | 128 | 0 | 19 |
+| [FormalChem](https://github.com/FormalChem/FormalChem) | 本地源码 | **301** | 296 | 5 | 23 |
+| [physlib](https://github.com/leanprover-community/physlib) | 本地源码 | **268** | 268 | 0 | 17 |
+| [lean_dft](https://github.com/hyllios/lean_dft) | 本地源码 | **254** | 254 | 0 | 15 |
+| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | 本地源码 | **130** | 130 | 0 | 20 |
 | [fqchem](https://github.com/the-matter-lab/fqchem) | 本地源码 | **48** | 48 | 0 | 11 |
 | [Lightlike](https://github.com/LightLikeProject/lightlike) | 本地源码 | **44** | 44 | 0 | 3 |
 | [crnt-lean](https://github.com/marpaia/crnt-lean) | 本地源码 | **38** | 38 | 0 | 1 |
-| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | 本地源码 | **30** | 30 | 0 | 10 |
+| [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | 本地源码 | **36** | 36 | 0 | 11 |
+| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 本地源码 | **32** | 32 | 0 | 6 |
 | [CutCellSymmetry](https://github.com/Fastaxx/cutcell-symmetry-lean) | 本地源码 | **23** | 23 | 0 | 1 |
-| [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 本地源码 | **23** | 23 | 0 | 6 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | 本地源码 | **23** | 23 | 0 | 1 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | 本地源码 | **19** | 19 | 0 | 2 |
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | 本地源码 | **17** | 17 | 0 | 1 |
 | [Englib](https://github.com/englib-community/Englib) | 本地源码 | **16** | 16 | 0 | 4 |
+| [hilbert6](https://github.com/hilbert6/hilbert6) | 本地源码 | **15** | 15 | 0 | 2 |
 | [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 本地源码 | **15** | 15 | 0 | 4 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake 依赖 | **13** | 13 | 0 | 5 |
-| [hilbert6](https://github.com/hilbert6/hilbert6) | 本地源码 | **12** | 12 | 0 | 2 |
 | [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | 本地源码 | **12** | 12 | 0 | 2 |
 | [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 本地源码 | **10** | 10 | 0 | 2 |
-| [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | 本地源码 | **10** | 10 | 0 | 3 |
+| [PaulTrap3D](https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice) | 本地源码 | **10** | 10 | 0 | 1 |
 
 <!-- /library-shelf -->
+
+</details>
+
+<img src="docs/assets/chapter-5.svg" width="100%" alt="">
+
+## 卷五　治学之法
+
+一座图书馆所传承的，除了书中的知识，还有写下这些书的方法。
+
+[**atlas-lean**](skills/atlas-lean/) 是一项面向物质科学 Lean 形式化的 **智能体技能（Agent Skill）**。我们把编纂天穹图谱的经验写进了技能指令和检查脚本，让 AI 智能体能协助研究者核对物理假设、编写 Lean 证明、检查声明并准备入库。
+
+配套的双语手册从一道眉批开始。*能量有下界，就一定有一个态能取到它吗？* 沿着两条 Lean 声明读下去，你会看见，前一个结论在哪里落笔，后一个问题又从哪里开始。
+
+[翻阅形式化手册](skills/atlas-lean/README.md) · [查看技能指令 SKILL.md](skills/atlas-lean/SKILL.md) · [走进私人书房](https://atlas-coelestis.stream/?space=study&lang=zh)
+
+<details>
+<summary><strong>安装与调用 atlas-lean · Codex / Claude Code</strong></summary>
+
+**从 GitHub 安装** · 在终端用 [Skills CLI](https://github.com/vercel-labs/skills) 安装到个人技能目录。需要 Node.js 和 npx。只用一个客户端时，在 `-a` 后只保留 `codex` 或 `claude-code`。
+
+```sh
+npx skills add sherrylixuecheng/atlas-coelestis --skill atlas-lean -g -a codex claude-code --copy
+```
+
+安装只提供技能。请在 Atlas Coelestis 本地仓库根目录启动客户端。下面的试读无需编译 Lean，证明检查另需[配置工具链](docs/setup.md)。
+
+**[Codex](https://developers.openai.com/codex/skills/)**
+
+```text
+$atlas-lean 对读 QuantumFoundations/Variational 中的两条 Lean 声明。哪一条证明下界可以取到？请指出对应量词。只读，不编译，不改文件。
+```
+
+**[Claude Code](https://code.claude.com/docs/en/skills)**
+
+```text
+/atlas-lean 对读 QuantumFoundations/Variational 中的两条 Lean 声明。哪一条证明下界可以取到？请指出对应量词。只读，不编译，不改文件。
+```
+
+可对照[原始声明](CoelestisStatements/QuantumFoundations/Variational.lean)核查回答。第二条 `rayleigh_ritz_attained` 中的 `∃ ψ` 给出了达到下界的归一化态。
 
 </details>
 
@@ -406,7 +454,7 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 
 [Mathlib](https://github.com/leanprover-community/mathlib4) 赋予了这张图谱共同的数学语言；[FormalChem](vendor/FormalChem/)、[lean_dft](vendor/lean_dft/)、[Physlib](vendor/physlib/) 以及众多姊妹库早已形式化了大量成果，使我们得以将它们串联、对照与照亮。将「经审阅的命题」与「机器核查的证明」分而治之的体例，亦受 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) 与 Lean comparator 的启发。
 
-[形式化工作普查](docs/libraries.md)是一份向近邻海岸眺望的邀请。无论是[引入说明](docs/imports.md)还是各条目录，都完整保留了上游版本、许可证与移植改动——循着这些注记，总能找回每条定理背后的人。
+[形式化工作普查](docs/generated/libraries.md)是一份向近邻海岸眺望的邀请。无论是[引入说明](docs/imports.md)还是各条目录，都完整保留了上游版本、许可证与移植改动——循着这些注记，总能找回每条定理背后的人。
 
 <a id="build"></a>
 

@@ -46,7 +46,7 @@ pass only, never a judgment on the quality of the work.
   only. The [Ising series tag](https://github.com/LeoLam233/ising-bulk-natural-boundary/tree/ht22-pser-f001-v1.0.0)
   contains 3,458 Lean paths and the [mixed-spin tag](https://github.com/aenictusGitHub/mixed-spin-anticoherence/tree/v2.1.0)
   contains 34, including build files. Neither tree was truncated.
-- [Run the monitor](../../scripts/survey/README.md) to discover new releases
+- [Run the monitor](../../scripts/survey/README-sweep.md#release-monitor) to discover new releases
   locally. No automatic imports or scheduled GitHub builds.
 
 ## From release to catalogue
@@ -92,13 +92,13 @@ Blank discovery fields mean no value was recorded. The version pin can describe 
 toolchain. Use `commit` and `pinned_source` to identify the exact revision. For direct Lake
 dependencies the revision comes from the Lake manifest. Check local notices and porting
 notes listed in `local_attribution` before reuse. The export stops on incomplete adopted
-source metadata or conflicting rows. See [the licence register](../../docs/source-licenses.md).
+source metadata or conflicting rows. See [the licence register](../../docs/generated/source-licenses.md).
 
 ## 入库状态 · Admission status
 
 只统计[合并筛选表](screen-merged.csv)中的仓库。按仓库全名忽略大小写去重，用当前目录的
 导入来源核对关联。未关联仓库中，任一学科标记为 `review` 即计入待查标记数。
-[来源登记表](../../docs/libraries.md)保留版本、许可和历史分级，不再用于计算待入库数量。
+[来源登记表](../../docs/generated/libraries.md)保留版本、许可和历史分级，不再用于计算待入库数量。
 `indexed` 表示已有目录理论关联，后续默认跳过该库。
 各学科表的 `decision` 使用 `already-indexed`（已入库）、`hold`（暂缓）、
 `exclude`（排除）和 `merge-pending`（待合并）记录已完成审阅的决定。

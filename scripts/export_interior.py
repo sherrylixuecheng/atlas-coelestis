@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 
 import check_catalog as catalog
+from check_site_data import js_object
 
 ROOT = catalog.ROOT
 
@@ -59,9 +60,8 @@ def emitGraph (entries : Array (String × Name × String × Bool)) : CoreM Unit 
 
 
 def theory_entries():
-    raw = (ROOT / "site/js/concordance.js").read_text().split("const concordance = ", 1)[1]
     entries = [(key, v["path"][:-5].replace("/", "."), v["name"].removeprefix("_root_."))
-               for key, v in json.loads(raw.strip().removesuffix(";")).items()]
+               for key, v in js_object(ROOT / "site/js/concordance.js", "const concordance = ").items()]
     entries += [("QM-02", "Coelestis.QuantumFoundations.Variational", n)
                 for n in ("rayleigh_ritz", "rayleigh_ritz_attained")]
     entries.append(("QM-04", "ChemPaperLib.QuantumChemistry.VariationalPrinciple", "hellmann_feynman"))
@@ -75,7 +75,7 @@ def proposition_entries():
     registry.folder = ROOT / "vendor/FormalChem"
     for _, direction in catalog.load():
         for theory in direction["theory"]:
-            if theory["status"] not in {"proved", "imported", "imported-partial", "imported-statement"}:
+            if theory["status"] not in {"proved", "imported", "imported-improved", "imported-partial", "imported-statement", "imported-statement-extended"}:
                 continue
             for prop in theory.get("propositions", []):
                 if prop.get("retired") or prop.get("kind", "theorem") != "theorem":
@@ -96,7 +96,9 @@ def proposition_entries():
 def inspect(entries, roots, nodes):
     modules = sorted({mod for _, mod, _, _ in entries})
     assert all(re.fullmatch(r"[\w.']+", mod) for mod in modules)
-    query = "import Lean\n" + "".join(f"import {m}\n" for m in modules) + QUERY
+    # Load the same provider of AddHom.mk.congr_simp and LinearMap.mk.congr_simp
+    # first in every batch so Lean reports a consistent defining module.
+    query = "import Lean\nimport Mathlib.Algebra.Module.Equiv.Basic\n" + "".join(f"import {m}\n" for m in modules) + QUERY
     # Several small arrays in the same environment avoid both elaborator recursion
     # limits and inconsistent name resolution across separately imported batches.
     for start in range(0, len(entries), 128):
@@ -130,17 +132,21 @@ def main():
     # AxQMLib and LeanCondensedMatter declare distinct constants named POVM.
     # QICLean (also imported by TNLean) and QuantumInfo both define
     # Equiv.Perm.permMatrix_mem_unitaryGroup.
-    primary, axqm, qic, mvc = [], [], [], []
+    primary, axqm, qic, mvc, gibbs, alpha = [], [], [], [], [], []
     for entry in entries:
         if entry[1].startswith(("AxQM.", "ToMathlib.")):
             axqm.append(entry)
         elif entry[1].startswith(("QICLean.", "TNLean.")):
             qic.append(entry)
+        elif entry[1].startswith("PhyslibAlpha."):  # CourantFischer overlaps ToMathlib.
+            alpha.append(entry)
+        elif entry[1].startswith("GibbsMeasure."):  # Its Kolmogorov extension overlaps Mathlib.
+            gibbs.append(entry)
         elif entry[1] == "MVCClassification":  # EInt conflicts with Mathlib.Order.WithBotTop.
             mvc.append(entry)
         else:
             primary.append(entry)
-    for batch in (primary, axqm, qic, mvc):
+    for batch in (primary, axqm, qic, mvc, gibbs, alpha):
         if batch:
             inspect(batch, roots, nodes)
     for node in nodes.values():

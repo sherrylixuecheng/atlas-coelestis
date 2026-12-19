@@ -1,0 +1,31 @@
+{
+  "area": "GravityInLean",
+  "searched": "2026-12-16",
+  "entries": [
+    {
+      "name": "GravityInLean",
+      "url": "https://github.com/flujo-app/gravity-in-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "selected dependency closure",
+      "sorry": "selected closure checked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "GR-10.3: time-dependent diagonal spherical areal-chart Ricci-flatness iff Schwarzschild coefficients"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/flujo-app/gravity-in-lean/tree/3b816ead3db8356b670d27c81983aa645b386c39",
+        "https://github.com/flujo-app/gravity-in-lean/blob/3b816ead3db8356b670d27c81983aa645b386c39/LICENSE"
+      ],
+      "notes": "Selected unchanged source from author tag paper-1-numbers. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

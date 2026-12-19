@@ -73,4 +73,8 @@ theorem qubit_weyl_moyal :
           (qubitMoyalBracket ℏ (qubitWeylSymbol H) (qubitWigner (ρ t))) t := by
   sorry
 
+theorem qubitWeylQuantize_wigner (ρ : Matrix (Fin 2) (Fin 2) ℂ) :
+    qubitWeylQuantize (qubitWigner ρ) = (1 / 2 : ℂ) • ρ := by
+  sorry
+
 end Coelestis.QuantumDynamics

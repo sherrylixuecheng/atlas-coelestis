@@ -79,7 +79,7 @@ lemma rhfTwoElectron_symm_apply {eri : n → n → n → n → ℝ} (hERI : IsRe
   refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => ?_
   rw [hX.apply s r, (hERI q p s r).1, hERI.swap34 p q s r, (hERI q s p r).2]
 
-lemma sum_swap_pairs (f : n → n → n → n → ℝ) :
+private lemma sum_swap_pairs (f : n → n → n → n → ℝ) :
     ∑ p, ∑ q, ∑ r, ∑ s, f p q r s = ∑ r, ∑ s, ∑ p, ∑ q, f p q r s := by
   calc _ = ∑ p, ∑ r, ∑ q, ∑ s, f p q r s := Finset.sum_congr rfl fun p _ => Finset.sum_comm
     _ = ∑ r, ∑ p, ∑ q, ∑ s, f p q r s := Finset.sum_comm
@@ -121,7 +121,7 @@ lemma trace_mul_eq_zero_of_comm [DecidableEq n] {F D D' : Matrix n n ℝ} (hFD :
 
 variable {m : Type*} [Fintype m]
 
-lemma hasDerivAt_mul_apply {A B : ℝ → Matrix m m ℝ} {A' B' : Matrix m m ℝ} {t₀ : ℝ}
+private lemma hasDerivAt_mul_apply {A B : ℝ → Matrix m m ℝ} {A' B' : Matrix m m ℝ} {t₀ : ℝ}
     (hA : ∀ p q, HasDerivAt (fun t => A t p q) (A' p q) t₀)
     (hB : ∀ p q, HasDerivAt (fun t => B t p q) (B' p q) t₀) (p q : m) :
     HasDerivAt (fun t => (A t * B t : Matrix m m ℝ) p q) ((A' * B t₀ + A t₀ * B') p q) t₀ := by
@@ -145,7 +145,7 @@ lemma hasDerivAt_rhfFock_apply (h V : Matrix m m ℝ) (eri : m → m → m → m
     simpa using (hasDerivAt_id t₀).mul_const (V p q)
   exact (hlin.const_add (h p q)).add (hasDerivAt_rhfTwoElectron_apply eri hD p q)
 
-lemma deriv_eq_of_eventuallyEq {f g : ℝ → ℝ} {f' g' x : ℝ} (hf : HasDerivAt f f' x)
+private lemma deriv_eq_of_eventuallyEq {f g : ℝ → ℝ} {f' g' x : ℝ} (hf : HasDerivAt f f' x)
     (hg : HasDerivAt g g' x) (hfg : f =ᶠ[𝓝 x] g) : f' = g' :=
   (hf.congr_of_eventuallyEq hfg.symm).unique hg
 

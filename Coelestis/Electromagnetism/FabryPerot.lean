@@ -15,10 +15,10 @@ geometric series with `‖q‖ = ‖ρ‖² < 1`, so they sum to `τ/(1 − q)` 
 `ψ = δ + 2 arg ρ`, and `|1 − R e^{iψ}|² = 1 − 2R cos ψ + R² = (1 − R)² + 4R sin²(ψ/2)`; dividing
 `|τ|² = (1 − R)²` by it gives Stoodfast's `airy R ψ`. The Stokes relations for the Fresnel
 coefficients of EL-04 are field identities. Peak, valley and half-maximum statements reduce to
-`1/(1 + x)` with `x = F sin²(δ/2) ≥ 0`; the half-width uses monotonicity of `sin` on
-`[−π/2, π/2]` (`Real.lt_arcsin_iff_sin_lt`). The finesse limit is `u/arcsin u → 1` as `u → 0`, from
-`arcsin' 0 = 1` (`Real.hasDerivAt_arcsin`, `hasDerivAt_iff_tendsto_slope`), composed with
-`u = 1/√F = (1 − R)/(2√R) → 0` as `R → 1⁻`. Catalogue id EL-23.
+`1/(1 + x)` with `x = F sin²(ψ/2) ≥ 0`; the half-width uses monotonicity of `sin` on
+`[−π/2, π/2]` (`Real.lt_arcsin_iff_sin_lt`). The ratio of the exact finesse to its approximation is
+`u/arcsin u`, with `u = 1/√F = (1 − R)/(2√R)`. As `R → 1⁻`, `u → 0` and the ratio tends to one
+by `arcsin' 0 = 1` (`Real.hasDerivAt_arcsin`, `hasDerivAt_iff_tendsto_slope`). Catalogue id EL-23.
 -/
 
 namespace Coelestis.Electromagnetism
@@ -28,7 +28,7 @@ open Stoodfast.Fields.Optics.Interference (airy airy_resonance airy_antiresonanc
   airy_pos)
 
 /-- Round-trip factor `q = ρ² e^{iδ}` of the light bouncing once back and forth between the two
-mirrors: two internal reflections of amplitude `ρ` and the round-trip phase `δ`. -/
+mirrors: two internal reflections of amplitude `ρ` and the round-trip propagation phase `δ`. -/
 noncomputable def roundTrip (ρ : ℂ) (δ : ℝ) : ℂ := ρ ^ 2 * Complex.exp (δ * I)
 
 /-- The `n`-th transmitted partial wave `τ qⁿ` (after `n` round trips); `τ` is the product of the
@@ -41,7 +41,7 @@ noncomputable def etalonAmplitude (τ ρ : ℂ) (δ : ℝ) : ℂ := τ / (1 - ro
 /-- Coefficient of finesse `F = 4R/(1 − R)²`. -/
 noncomputable def coefficientOfFinesse (R : ℝ) : ℝ := 4 * R / (1 - R) ^ 2
 
-/-- The (high-reflectance) finesse `𝓕 = π √F / 2`. -/
+/-- The high-reflectance approximation to the finesse `𝓕 = π √F / 2`. -/
 noncomputable def finesse (R : ℝ) : ℝ := Real.pi * Real.sqrt (coefficientOfFinesse R) / 2
 
 /-- Half-width at half maximum of a transmission peak, `δ½ = 2 arcsin(1/√F)`. -/
@@ -63,7 +63,7 @@ theorem hasSum_etalonPartialWave (τ : ℂ) {ρ : ℂ} (hρ : ‖ρ‖ < 1) (δ 
   rw [div_eq_mul_inv]
   convert h using 1
 
-/-- The Airy function is `1/(1 + F sin²(δ/2))` with the coefficient of finesse `F`. -/
+/-- For effective phase `ψ`, the Airy function is `1/(1 + F sin²(ψ/2))` with coefficient of finesse `F`. -/
 theorem airy_eq_coefficientOfFinesse (R δ : ℝ) :
     airy R δ = 1 / (1 + coefficientOfFinesse R * Real.sin (δ / 2) ^ 2) := rfl
 
@@ -103,7 +103,7 @@ theorem etalon_transmittance {τ ρ : ℂ} {R : ℝ} (hR1 : R < 1) (hρ : Comple
                                   positivity
   field_simp
 
-/-- **Free spectral range.** The Airy function is `2π`-periodic in the round-trip phase. -/
+/-- **Free spectral range.** The Airy function is `2π`-periodic in the effective round-trip phase. -/
 theorem airy_add_two_pi (R δ : ℝ) : airy R (δ + 2 * Real.pi) = airy R δ := by
   have h : (δ + 2 * Real.pi) / 2 = δ / 2 + Real.pi := by ring
   rw [airy, airy, h, Real.sin_add_pi, neg_sq]
@@ -201,7 +201,7 @@ private lemma coefficientOfFinesse_nonneg {R : ℝ} (hR0 : 0 ≤ R) : 0 ≤ coef
   unfold coefficientOfFinesse; positivity
 
 /-- **Transmission peaks.** For `0 < R < 1` the transmittance reaches `1` exactly at the resonances
-`δ = 2πm`, `m ∈ ℤ`. -/
+`ψ = 2πm`, `m ∈ ℤ`, in effective phase. -/
 theorem airy_eq_one_iff {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (δ : ℝ) :
     airy R δ = 1 ↔ ∃ m : ℤ, δ = 2 * Real.pi * m := by
   have hF := coefficientOfFinesse_pos hR0 hR1
@@ -228,7 +228,7 @@ theorem airy_isGreatest {R : ℝ} (hR0 : 0 ≤ R) : IsGreatest (Set.range (airy 
   exact airy_le_one hR0 δ
 
 /-- **Transmission minimum.** For `0 ≤ R < 1` the smallest transmittance, reached half-way between
-peaks (`δ = π`), is `(1 − R)²/(1 + R)² = 1/(1 + F)`. -/
+peaks (`ψ = π` in effective phase), is `(1 − R)²/(1 + R)² = 1/(1 + F)`. -/
 theorem airy_isLeast {R : ℝ} (hR0 : 0 ≤ R) (hR1 : R < 1) :
     IsLeast (Set.range (airy R)) ((1 - R) ^ 2 / (1 + R) ^ 2) := by
   refine ⟨⟨Real.pi, airy_antiresonance hR1.ne (by linarith)⟩, ?_⟩
@@ -246,7 +246,7 @@ theorem airy_isLeast {R : ℝ} (hR0 : 0 ≤ R) (hR1 : R < 1) :
   have := Real.sin_sq_le_one (δ / 2)
   nlinarith
 
-/-- **Half maximum.** For `0 < R < 1`, `T(δ) = 1/2` exactly when `sin²(δ/2) = 1/F`. -/
+/-- **Half maximum.** For `0 < R < 1`, `T(ψ) = 1/2` exactly when `sin²(ψ/2) = 1/F` in effective phase. -/
 theorem airy_eq_half_iff {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (δ : ℝ) :
     airy R δ = 1 / 2 ↔ Real.sin (δ / 2) ^ 2 = 1 / coefficientOfFinesse R := by
   have hF := coefficientOfFinesse_pos hR0 hR1
@@ -270,7 +270,7 @@ private lemma sin_halfWidth {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
   rw [halfWidth, mul_div_cancel_left₀ _ two_ne_zero, Real.sin_arcsin hu.1 hu.2]
 
 /-- **Half-width.** When `F ≥ 1` (so that the transmittance does drop to one half), the
-transmittance equals `1/2` at `δ = ±δ½` with `δ½ = 2 arcsin(1/√F)`. -/
+transmittance equals `1/2` at effective phase `ψ = ±δ½` with `δ½ = 2 arcsin(1/√F)`. -/
 theorem airy_halfWidth {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hF : 1 ≤ coefficientOfFinesse R) :
     airy R (halfWidth R) = 1 / 2 ∧ airy R (-halfWidth R) = 1 / 2 := by
   have hpos := coefficientOfFinesse_pos hR0 hR1
@@ -280,9 +280,9 @@ theorem airy_halfWidth {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hF : 1 ≤ coeffic
   refine ⟨(airy_eq_half_iff hR0 hR1 _).mpr hsq, (airy_eq_half_iff hR0 hR1 _).mpr ?_⟩
   rw [neg_div, Real.sin_neg, neg_sq, hsq]
 
-/-- **Full width at half maximum.** Within one free spectral range around a peak (`|δ| ≤ π`), the
-transmittance exceeds one half exactly for `|δ| < δ½`; so the peak's full width at half maximum is
-`2 δ½` (for `F ≥ 1`). -/
+/-- **Full width at half maximum.** Within one free spectral range around a peak (`|ψ| ≤ π` in
+effective phase), the transmittance exceeds one half exactly for `|ψ| < δ½`. The peak's full
+width at half maximum is `2 δ½` for `F ≥ 1`. -/
 theorem half_lt_airy_iff {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hF : 1 ≤ coefficientOfFinesse R)
     {δ : ℝ} (hδ : |δ| ≤ Real.pi) :
     1 / 2 < airy R δ ↔ |δ| < halfWidth R := by
@@ -331,7 +331,7 @@ theorem finesse_eq {R : ℝ} (hR0 : 0 ≤ R) (hR1 : R < 1) :
   rw [finesse, hF, Real.sqrt_sq (by positivity)]
   field_simp
 
-/-- **The finesse `π √F / 2` is the high-reflectance limit of the exact finesse.** As `R → 1⁻` the
+/-- **High-reflectance finesse asymptotic.** As `R → 1⁻` the
 ratio of the exact finesse `2π/(2 δ½)` (free spectral range over full width at half maximum) to
 `π √F / 2` tends to `1`. -/
 theorem tendsto_exactFinesse_div_finesse :

@@ -36,9 +36,24 @@
    "searched": "Pinned upstream module inspection"
   },
   {
+   "file": "upstream_AQFTLean.json",
+   "area": "AQFTLean",
+   "searched": "2026-12-16"
+  },
+  {
    "file": "upstream_AgoraPhysics.json",
    "area": "AgoraPhysics",
    "searched": "Pinned upstream release and selected Lean declaration inspection"
+  },
+  {
+   "file": "upstream_AllDNonAbelianEnvelope.json",
+   "area": "AllDNonAbelianEnvelope",
+   "searched": "Fixed Git tree and Lean declarations verified"
+  },
+  {
+   "file": "upstream_AnalysisBase.json",
+   "area": "AnalysisBase",
+   "searched": "PL-16 pinned source and transitive import inspection, 2026-12-17"
   },
   {
    "file": "upstream_AncillaCollapseRicci.json",
@@ -91,6 +106,11 @@
    "searched": "Pinned upstream module inspection"
   },
   {
+   "file": "upstream_BrockianBlochSphere.json",
+   "area": "BrockianBlochSphere",
+   "searched": "2026-12-16"
+  },
+  {
    "file": "upstream_CDFTPlanarNull.json",
    "area": "CDFTPlanarNull",
    "searched": "Pinned release source inspection"
@@ -106,6 +126,11 @@
    "searched": "Pinned upstream module inspection"
   },
   {
+   "file": "upstream_CallensBGK.json",
+   "area": "CallensBGK",
+   "searched": "Pinned release and selected Lean declarations"
+  },
+  {
    "file": "upstream_CertBoundsSingleton.json",
    "area": "CertBoundsSingleton",
    "searched": "Pinned upstream module inspection"
@@ -119,6 +144,11 @@
    "file": "upstream_CertifiedGaps.json",
    "area": "CertifiedGaps",
    "searched": "Pinned release and selected Lean modules"
+  },
+  {
+   "file": "upstream_Chandrasekaran2026.json",
+   "area": "Chandrasekaran2026",
+   "searched": "Pinned upstream module inspection"
   },
   {
    "file": "upstream_Chemlib.json",
@@ -214,6 +244,16 @@
    "file": "upstream_DoubleSlitPhase.json",
    "area": "DoubleSlitPhase",
    "searched": "Pinned upstream module inspection"
+  },
+  {
+   "file": "upstream_DynamicTheoryFEP.json",
+   "area": "DynamicTheoryFEP",
+   "searched": "Pinned author-tag module inspection"
+  },
+  {
+   "file": "upstream_DynamicTheoryGRSM.json",
+   "area": "DynamicTheoryGRSM",
+   "searched": "Pinned public commit and author-tag module inspection"
   },
   {
    "file": "upstream_EfronSteinPolymerB6.json",
@@ -331,6 +371,11 @@
    "searched": "Pinned release source inspection"
   },
   {
+   "file": "upstream_GaugeGapLean.json",
+   "area": "GaugeGapLean",
+   "searched": "Fixed source inspection and directed Lean verification"
+  },
+  {
    "file": "upstream_GaugeTwistedQMC.json",
    "area": "GaugeTwistedQMC",
    "searched": "Pinned author-tag module inspection"
@@ -346,6 +391,11 @@
    "searched": "Fixed public source inspection and local Lean compilation"
   },
   {
+   "file": "upstream_GibbsMeasure.json",
+   "area": "GibbsMeasure",
+   "searched": "Pinned upstream module inspection and proof audit"
+  },
+  {
    "file": "upstream_GoldstoneMatching.json",
    "area": "GoldstoneMatching",
    "searched": "Pinned release and selected Lean declaration review"
@@ -354,6 +404,26 @@
    "file": "upstream_GravBootstrap.json",
    "area": "GravBootstrap",
    "searched": "Pinned author-tag module inspection"
+  },
+  {
+   "file": "upstream_GravityInLean.json",
+   "area": "GravityInLean",
+   "searched": "2026-12-16"
+  },
+  {
+   "file": "upstream_GravityLedger.json",
+   "area": "GravityLedger",
+   "searched": "Fixed source inspection and directed Lean verification"
+  },
+  {
+   "file": "upstream_GravityScreening.json",
+   "area": "GravityScreening",
+   "searched": "Pinned public commit module inspection"
+  },
+  {
+   "file": "upstream_GravityWilsonHolonomy.json",
+   "area": "GravityWilsonHolonomy",
+   "searched": "Author-tag archive and declaration-level Lean verification"
   },
   {
    "file": "upstream_HeavyFermionKondoFlow.json",
@@ -431,14 +501,29 @@
    "searched": "Pinned upstream module inspection"
   },
   {
+   "file": "upstream_KrennGu.json",
+   "area": "KrennGu",
+   "searched": "Palomar registration, pinned source and targeted Lean verification"
+  },
+  {
    "file": "upstream_KrylovJacobiChain.json",
    "area": "KrylovJacobiChain",
    "searched": "Pinned release source inspection and directed Lean verification"
   },
   {
+   "file": "upstream_LSIWindowedDoob.json",
+   "area": "LSIWindowedDoob",
+   "searched": "2026-12-16"
+  },
+  {
    "file": "upstream_LagrangeThreeBody.json",
    "area": "LagrangeThreeBody",
    "searched": "Pinned upstream module inspection"
+  },
+  {
+   "file": "upstream_LandauDamping.json",
+   "area": "LandauDamping",
+   "searched": "PL-16 pinned source and transitive import inspection, 2026-12-17"
   },
   {
    "file": "upstream_LatticeGaugeBlockCoercivity.json",
@@ -521,6 +606,11 @@
    "searched": "Pinned upstream module inspection"
   },
   {
+   "file": "upstream_MonochromaticQuantumGraphs.json",
+   "area": "MonochromaticQuantumGraphs",
+   "searched": "Pinned public source inspection and targeted Lean verification"
+  },
+  {
    "file": "upstream_MonoidProduct.json",
    "area": "MonoidProduct",
    "searched": "Public release metadata, license and pinned upstream module inspection"
@@ -556,6 +646,11 @@
    "searched": "Pinned upstream module inspection"
   },
   {
+   "file": "upstream_NavierFormal.json",
+   "area": "NavierFormal",
+   "searched": "Pinned author public tag and selected source inspection"
+  },
+  {
    "file": "upstream_NestedFlow.json",
    "area": "NestedFlow",
    "searched": "Pinned author-tag module inspection"
@@ -564,6 +659,11 @@
    "file": "upstream_NewtonianLipschitzOptimality.json",
    "area": "NewtonianLipschitzOptimality",
    "searched": "Pinned upstream module inspection"
+  },
+  {
+   "file": "upstream_NonAbelianEnvelope4D.json",
+   "area": "NonAbelianEnvelope4D",
+   "searched": "Fixed Git tree and Lean declarations verified"
   },
   {
    "file": "upstream_NonAbelianGluing.json",
@@ -579,6 +679,16 @@
    "file": "upstream_NonlocalMagic.json",
    "area": "NonlocalMagic",
    "searched": "Pinned upstream module inspection"
+  },
+  {
+   "file": "upstream_NullConeCornerClock.json",
+   "area": "NullConeCornerClock",
+   "searched": "Pinned upstream module inspection"
+  },
+  {
+   "file": "upstream_PDEAtlas.json",
+   "area": "PDEAtlas source for the Cole–Hopf admission",
+   "searched": "Pinned source and licence checked at 5667695a5658fd715b2b0066e961f33fe056b258."
   },
   {
    "file": "upstream_PPTThreeQubit.json",
@@ -706,6 +816,11 @@
    "searched": "Pinned upstream module inspection"
   },
   {
+   "file": "upstream_QuantGrav.json",
+   "area": "QuantGrav",
+   "searched": "Pinned upstream module inspection"
+  },
+  {
    "file": "upstream_QuantumCircuits.json",
    "area": "QuantumCircuits",
    "searched": "Pinned upstream module inspection"
@@ -714,6 +829,11 @@
    "file": "upstream_QuantumFluids.json",
    "area": "QuantumFluids",
    "searched": "Pinned upstream release and selected Lean declaration inspection"
+  },
+  {
+   "file": "upstream_QuantumInformationStructures.json",
+   "area": "QuantumInformationStructures",
+   "searched": "2026-12-16"
   },
   {
    "file": "upstream_QuantumLatinDesign.json",
@@ -729,6 +849,11 @@
    "file": "upstream_QuantumLeanLeap.json",
    "area": "QuantumLeanLeap",
    "searched": "Pinned upstream module inspection"
+  },
+  {
+   "file": "upstream_QuantumProver.json",
+   "area": "QuantumProver",
+   "searched": "2026-12-16"
   },
   {
    "file": "upstream_QuantumQueryComplexity.json",
@@ -891,9 +1016,19 @@
    "searched": "Pinned public release source and license inspection"
   },
   {
+   "file": "upstream_TauCeti.json",
+   "area": "Probability dependency for square-lattice percolation",
+   "searched": "Pinned source and licence recorded in vendor/TauCeti/PORTING.md."
+  },
+  {
    "file": "upstream_TearFilmOptics.json",
    "area": "TearFilmOptics",
    "searched": "Pinned upstream module inspection"
+  },
+  {
+   "file": "upstream_ThreeQubitMubEntropy.json",
+   "area": "ThreeQubitMubEntropy",
+   "searched": "Pinned public source inspection and targeted Lean verification"
   },
   {
    "file": "upstream_TokenThermoSchottky.json",
@@ -1014,6 +1149,11 @@
    "file": "upstream_Z2OpenGaugeIncidence.json",
    "area": "Z2OpenGaugeIncidence",
    "searched": "Pinned source and declarations"
+  },
+  {
+   "file": "upstream_Z2RectGaugeIncidence.json",
+   "area": "Z2RectGaugeIncidence",
+   "searched": "Pinned source and declarations"
   }
  ],
  "sources": [
@@ -1058,6 +1198,37 @@
    ]
   },
   {
+   "name": "All-Dimension Non-Abelian Envelope Rigidity",
+   "url": "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "none in selected declarations",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "The local unitary polygon-closure inequality holds for every real shift",
+      "The Z₂ unit-cube equator cost is at most twice its face cost",
+      "Z₂ unit-cube cost equality classifies flat faces and single frustrated opposite pairs",
+      "Exactly ten plane-constant flux patterns satisfy the Z₂ cube extremality predicate on all eight four-cell boundary cubes",
+      "Exactly three disjoint plane pairs saturate all eight Z₂ boundary cubes"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4/blob/b32e661a2defcd77ba56af0d80ec9b97f1c3f6aa/lean/Envelope5/TradingAllD.lean",
+    "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4/blob/b32e661a2defcd77ba56af0d80ec9b97f1c3f6aa/lean/Envelope5/Z2Rigidity.lean"
+   ],
+   "notes": "Single-vertex unitary polygon-closure bound and local Z₂ cube and four-cell saturation. Human scientific review pending.",
+   "areas": [
+    "upstream_AllDNonAbelianEnvelope"
+   ]
+  },
+  {
    "name": "AmritJoseph/Classical-Mechanics-Lean",
    "url": "https://github.com/AmritJoseph/Classical-Mechanics-Lean",
    "kind": "library",
@@ -1082,6 +1253,33 @@
    "areas": [
     "classical"
    ]
+  },
+  {
+   "name": "AnalysisBase-Public",
+   "url": "https://github.com/Jacob24876/AnalysisBase-Public",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.29.1",
+   "last_push": "unknown",
+   "size": "75 selected Lean files",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 45,
+     "items": [
+      "Analysis and Fourier estimates required by the PL-16 Landau damping proof"
+     ]
+    }
+   ],
+   "evidence": [
+    "https://github.com/Jacob24876/AnalysisBase-Public/tree/a9f03762a62267ddfeddc2e5151c27ec637bf820/AnalysisBase",
+    "https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/lake-manifest.json"
+   ],
+   "notes": "Transitive dependency only, pinned by the LandauDamping-Public manifest. No independent Atlas proposition.",
+   "areas": [
+    "upstream_AnalysisBase"
+   ],
+   "paper": null
   },
   {
    "name": "ancilla-collapse-entropic-bakry-emery",
@@ -1215,6 +1413,37 @@
    "notes": "The specified cubical periodic lattice has three cells in each direction. For integer-valued cochains, vanishing discrete divergence of B implies that its doubled discrete helicity pairing with the forward discrete gradient of any scalar cochain vanishes. The result covers the gauge term of this pairing on the fixed grid. The continuum minimum-energy and conservation claims of PL-12 remain open.",
    "areas": [
     "upstream_AppliedHodgeVol1"
+   ]
+  },
+  {
+   "name": "AQFTLean",
+   "url": "https://github.com/Deicyde/aqft-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.33.1",
+   "last_push": "unknown",
+   "size": "15 selected closure modules",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "QF-12.8: Lorentzian net causality is equivalent to relative commutant inclusion",
+      "QF-12.9: The empty-region algebra of a causal Lorentzian net commutes with every local algebra",
+      "QF-12.10: Minkowski spacelike separation by regular causal curves is equivalent to positive displacement squares",
+      "QF-12.11: Einstein causality of a Minkowski net is equivalent to commutation for positive-square displacements"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/Deicyde/aqft-lean/blob/94dc7b2ba40cb197085daca2fd1a9a8433186326/LICENSE",
+    "https://github.com/Deicyde/aqft-lean/blob/94dc7b2ba40cb197085daca2fd1a9a8433186326/NOTICE",
+    "https://github.com/Deicyde/aqft-lean/tree/94dc7b2ba40cb197085daca2fd1a9a8433186326"
+   ],
+   "notes": "Selected unchanged closure from a fixed public commit without a GitHub release or tag. Human scientific review pending.",
+   "areas": [
+    "upstream_AQFTLean"
    ]
   },
   {
@@ -1943,6 +2172,34 @@
    ]
   },
   {
+   "name": "Brockian Mathematics Bloch sphere selection",
+   "url": "https://github.com/primaryhosting/brockian-mathematics",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.32.0",
+   "last_push": "unknown",
+   "size": "2252 Lean files at the pinned commit",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 1,
+     "items": [
+      "QM-10.5: normalized pure qubit states modulo unit phase biject with the unit Bloch sphere"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/primaryhosting/brockian-mathematics/blob/990b7af54325994760f2794dd728368ad79197ce/LICENSE",
+    "https://github.com/primaryhosting/brockian-mathematics/blob/990b7af54325994760f2794dd728368ad79197ce/aristotle/pr_ready/QC_bloch_sphere_bijection.lean#L180",
+    "https://github.com/primaryhosting/brockian-mathematics/releases/tag/corpus-2026-08-18"
+   ],
+   "notes": "Selected statement builds locally with only propext, Classical.choice and Quot.sound. The remaining upstream corpus was not kernel-checked. Human scientific review is pending.",
+   "areas": [
+    "upstream_BrockianBlochSphere"
+   ]
+  },
+  {
    "name": "brownian-motion (Degenne et al.)",
    "url": "https://github.com/RemyDegenne/brownian-motion",
    "kind": "library",
@@ -2076,6 +2333,33 @@
     "upstream_CertifiedGaps"
    ],
    "paper": null
+  },
+  {
+   "name": "Chandrasekaran2026",
+   "url": "https://github.com/OpenPhysicsForum/null-cone-QG",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "Selected declarations checked",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "Causal-diamond dimension bounds from boundary exchange and focusing budgets"
+     ]
+    }
+   ],
+   "paper": "https://arxiv.org/abs/2611.34924v1",
+   "evidence": [
+    "https://github.com/OpenPhysicsForum/null-cone-QG/blob/d50fdc9b58dd3040a1ef5cff1e637ea67705b3d5/Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean",
+    "https://github.com/OpenPhysicsForum/null-cone-QG/blob/d50fdc9b58dd3040a1ef5cff1e637ea67705b3d5/Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean"
+   ],
+   "notes": "Upstream context: this is the upstream's conditional formalization, attributed to S. Pasterski, of arguments motivated by Chandrasekaran's unrefereed preprint (arXiv:2611.34924v1); the theorems are not statements from the preprint. GR-38 is a sibling entry from the same preprint, and GR-39 a sibling from an independent author's draft in the same null-cone programme. No causal-diamond geometry is defined; the statements concern an arbitrary complex Hilbert space or subspace. Boundary exchange is the inequality τ(a†bb†a) ≤ τ(a†a)τ(b†b) for a positive functional τ, and the focusing budget is a weighted Rayleigh-quotient bound. The boundary-exchange criterion (GR-40.1) assumes a positive functional on bounded operators of a complete complex Hilbert space, the exchange inequality, nonzero weight on every unit rank-one projection, and the operator lower bound exp(−s*) I ≤ C. It gives finite dimension and dim ≤ exp(s*) Re τ(C). The proof gives dim ≤ Re τ(1); C enters only through monotonicity, Re τ(1) ≤ exp(s*) Re τ(C). The independent focusing criterion (GR-40.2 and GR-40.3, the spectral-counting part) uses a Hilbert basis indexed by finitely supported occupation numbers, strictly positive mode costs with finitely many modes costing at most Q*, and a summable basis-weighted budget at most Q* times squared norm for every vector in the chosen subspace. This subspace has finite dimension bounded by the number of admitted occupations. The selected theorems assume these algebraic and spectral inputs. Human scientific review pending.",
+   "areas": [
+    "upstream_Chandrasekaran2026"
+   ]
   },
   {
    "name": "Chemical graph index results (small repos)",
@@ -2302,7 +2586,7 @@
    "evidence": [
     "https://github.com/Steve11ex/compatible-spin-alignment/blob/83ebc86e8da0b02e2aec902b83914976d8cd87f6/lean/ThreeQubitMajorization/PaperStatements.lean"
    ],
-   "notes": "Q is a qubit density matrix, P is an explicitly supplied pure projector onto a maximal-eigenvalue eigenspace of Q, and rho is an arbitrary three-qubit density matrix. For arbitrary nonnegative real a,b,c,d, a*T0(Q)+b*T1(rho,Q)+c*T2(rho,Q)+d*rho is spectrally majorized by the same expression with rho=P tensor P tensor P. T1 and T2 sum over the one-site and two-site marginals with Q on complementary sites. Weights need not be normalized, so no channel normalization is claimed. The proved permutation-symmetric three-qubit case does not establish the separate unproved AllThree or UniformFour propositions. Human scientific review pending. Eight selected modules are unchanged and the target kernel axiom audit passed.",
+   "notes": "Q is a qubit density matrix, P is an explicitly supplied pure projector onto a maximal-eigenvalue eigenspace of Q, and rho is an arbitrary three-qubit density matrix. For arbitrary nonnegative real a,b,c,d, a*T0(Q)+b*T1(rho,Q)+c*T2(rho,Q)+d*rho is spectrally majorized by the same expression with rho=P tensor P tensor P. T1 and T2 sum over the one-site and two-site marginals with Q on complementary sites. QI-91.1 is stated for unnormalized nonnegative weights. The normalized replacement-channel corollary is proved upstream as paper_replacement (QI-91.2): for 0≤q≤1, three tensor copies of X ↦ qX+(1−q)Tr(X)Q send every three-qubit state to an output majorized by the output on P⊗P⊗P. QI-91.3 is the one-body case for independent qubit states A,B,C on a common background Q, and QI-91.4 the weighted two-body case with site-dependent qubit backgrounds, each with its own dominant projector. Human scientific review pending.",
    "areas": [
     "upstream_SpinAlignment"
    ]
@@ -2929,6 +3213,69 @@
    ]
   },
   {
+   "name": "Dynamic-Theory-FEP",
+   "url": "https://github.com/dsteele3141/Dynamic-Theory-FEP",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.34.1",
+   "last_push": "unknown",
+   "size": "1 selected Lean module(s)",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 15,
+     "items": [
+      "SM-33.1: Free-energy decomposition into the log partition term and relative entropy against the Gibbs measure",
+      "SM-33.2: Free energy is bounded below by −T log Z for positive temperature",
+      "SM-33.3: The Gibbs tilt is the unique equality case of the positive-temperature free-energy bound"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/dsteele3141/Dynamic-Theory-FEP/blob/1f8d731939c61f949c67d4ed330676aa0202e736/LICENSE",
+    "https://github.com/dsteele3141/Dynamic-Theory-FEP/blob/1f8d731939c61f949c67d4ed330676aa0202e736/code/lean/GibbsVariationalContinuous.lean",
+    "https://github.com/dsteele3141/Dynamic-Theory-FEP/tree/1f8d731939c61f949c67d4ed330676aa0202e736"
+   ],
+   "notes": "Author git tag v1 at the recorded commit. Human scientific review pending.",
+   "areas": [
+    "upstream_DynamicTheoryFEP"
+   ]
+  },
+  {
+   "name": "Dynamic-Theory-GR-SM",
+   "url": "https://github.com/dsteele3141/Dynamic-Theory-GR-SM",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.34.1",
+   "last_push": "unknown",
+   "size": "2 selected Lean module(s)",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 7,
+     "items": [
+      "RQ-13.1: Five-dimensional gamma elements satisfy the Clifford relations for signature (+,−,−,−,−)",
+      "RQ-13.2: Normalized Dirac Hamiltonian square for four commuting spatial momenta",
+      "RQ-13.3: An 8×8 complex matrix realization of the five-dimensional Dirac ansatz",
+      "RQ-13.4: Prescribed five-dimensional spin–field contraction splits into magnetic, electric and fifth-coordinate terms"
+     ]
+    }
+   ],
+   "paper": "https://www.preprints.org/manuscript/202611.0932",
+   "evidence": [
+    "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/LICENSE",
+    "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/Layer2/Lean/T2_7_DiracFactorisation.lean",
+    "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/Layer2/Lean/T2_8_DiracWithFields.lean",
+    "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/tree/026ed55e4510491b319909ad18a9e59ae574405e",
+    "https://www.preprints.org/manuscript/202611.0932"
+   ],
+   "notes": "Public commit cited in the preprint’s data availability section. Human scientific review pending.",
+   "areas": [
+    "upstream_DynamicTheoryGRSM"
+   ]
+  },
+  {
    "name": "efron-stein-polymer-influence-b6-v2",
    "url": "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2",
    "kind": "library",
@@ -2943,6 +3290,13 @@
      "items": [
       "Variance and single-link conditional variance on one Z₂ Wilson plaquette"
      ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "CP-32.2: two-spin Ising variance and Efron–Stein sum closed forms for −1 ≤ τ ≤ 1",
+      "CP-32.3: sharp two-spin Ising Efron–Stein constant 1/(1−τ) for 0 ≤ τ < 1"
+     ]
     }
    ],
    "evidence": [
@@ -2952,7 +3306,7 @@
     "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/ProductEfronStein.lean",
     "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/SharpObstructionsAndGauge.lean"
    ],
-   "notes": "The 16 configurations have four binary links, weight (1 + u·s₁s₂s₃s₄)/16, and coefficients in the upstream bundled ordered field. The selected results compute the variance and sum of averaged single-link conditional variances for one link, a coupled one-link and three-link observable, and the plaquette loop. The selection is confined to this plaquette and these observables. Human scientific review pending.",
+   "notes": "The 16 configurations have four binary links, weight (1 + u·s₁s₂s₃s₄)/16, and coefficients in the upstream bundled ordered field. The selected results compute the variance and sum of averaged single-link conditional variances for one link, a coupled one-link and three-link observable, and the plaquette loop. The selection is confined to this plaquette and these observables, plus the two-spin Ising closed forms and sharp constant used by CP-32.2 and CP-32.3. Human scientific review pending.",
    "areas": [
     "upstream_EfronSteinPolymerB6"
    ],
@@ -3934,6 +4288,34 @@
    "paper": null
   },
   {
+   "name": "GaugeGap Foundry · Anomaly Forge",
+   "url": "https://github.com/XioAISolutions/gaugegap-foundry",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.11.0",
+   "last_push": "2026-12-08",
+   "size": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 38,
+     "items": [
+      "Division-free hypercharge relations with three Yukawa relations and two vanishing anomaly coefficients",
+      "Four local anomaly coefficients vanish under the Yukawa and two-coefficient conditions with zero neutrino hypercharge"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/XioAISolutions/gaugegap-foundry/blob/8e558e30f240bd8f6972f0ced69dfca4df2781df/formal/lean/GaugeGapLean/AnomalyForge/Proofs.lean#L105",
+    "https://github.com/XioAISolutions/gaugegap-foundry/blob/8e558e30f240bd8f6972f0ced69dfca4df2781df/formal/lean/GaugeGapLean/AnomalyForge/Proofs.lean#L36"
+   ],
+   "notes": "Selected declarations assume three Yukawa relations, zero neutrino hypercharge, and vanishing mixed weak and gravitational coefficients in a per-generation rational charge inventory. They give division-free relations and show the four encoded local coefficients vanish. Human scientific review pending.",
+   "areas": [
+    "upstream_GaugeGapLean"
+   ]
+  },
+  {
    "name": "gaussian-eof",
    "url": "https://github.com/gerardo-adesso/gaussian-eof",
    "kind": "library",
@@ -4098,6 +4480,32 @@
    ]
   },
   {
+   "name": "GibbsMeasure (Cipollina)",
+   "url": "https://github.com/or4nge19/GibbsMeasure",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.1",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "Selected declaration audited",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "A quasilocal specification with Dobrushin row sums uniformly below one has exactly one Gibbs measure"
+     ]
+    }
+   ],
+   "evidence": [
+    "https://github.com/or4nge19/GibbsMeasure/blob/0be14fa913f7bbf29b27d72b104148430bb6e70d/GibbsMeasure/Specification/DobrushinUniqueness.lean"
+   ],
+   "notes": "Georgii Theorem (8.7), in infinite volume. For configurations S → E over an arbitrary site type S and a nonempty standard Borel spin space E, a quasilocal specification with a uniform bound c < 1 on the row sums of its single-site interdependence matrix admits exactly one compatible Gibbs probability measure. Each coefficient takes the supremum of half total variation between the single-site laws when only the indicated boundary coordinate changes. Human scientific review pending.",
+   "areas": [
+    "upstream_GibbsMeasure"
+   ],
+   "paper": null
+  },
+  {
    "name": "google-deepmind/formal-papers (PaperLib)",
    "url": "https://github.com/google-deepmind/formal-papers",
    "kind": "library",
@@ -4173,6 +4581,113 @@
    "notes": "A finite list of states has real mass squared at least one, even natural-number spin and nonnegative spectral weight. The bounds concern g₀ and g₂ defined by the specified finite sums. A continuum dispersion representation and bounds on all gravitational ultraviolet completions lie outside the proven result. Human scientific review pending.",
    "areas": [
     "upstream_GravBootstrap"
+   ]
+  },
+  {
+   "name": "gravity (Wilson path holonomy)",
+   "url": "https://github.com/StevenHrovat/gravity",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.0",
+   "last_push": "unknown",
+   "size": "2 selected and dependency modules",
+   "sorry": "none in selected closure",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "Gauge covariance of oriented path holonomy and gauge invariance of closed real-trace Wilson loops"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/StevenHrovat/gravity/blob/eac8371b16fbb7cab3f97c3c9721b2c660db8506/docs/mass-gap/formal/AreaLaw/WilsonLoop.lean#L71",
+    "https://github.com/StevenHrovat/gravity/blob/eac8371b16fbb7cab3f97c3c9721b2c660db8506/docs/mass-gap/formal/AreaLaw/WilsonLoop.lean#L94"
+   ],
+   "notes": "The first result gives endpoint gauge covariance for an oriented chain of forward or backward links on Fin d → ZMod N with any gauge group. The second adds a finite complex matrix representation and gives invariance of the closed-path real trace. The two unmodified modules compile and both selected declarations depend only on propext, Classical.choice and Quot.sound. Human scientific review pending.",
+   "areas": [
+    "upstream_GravityWilsonHolonomy"
+   ]
+  },
+  {
+   "name": "gravity-ledger-lean",
+   "url": "https://github.com/dicipler-pixel/gravity-ledger-lean",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.33.0",
+   "last_push": "2026-10-07",
+   "size": "unknown",
+   "sorry": "none in selected module",
+   "directions": [
+    {
+     "n": 36,
+     "items": [
+      "Quadratic trace-overlap limit along a differentiable finite idempotent path of constant trace"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/dicipler-pixel/gravity-ledger-lean/blob/885932f0afc78daf4daad993ba475b24812b39f1/GravityOverlap.lean#L51"
+   ],
+   "notes": "The Hermitian projection specialization gives a local subspace-overlap formula. Entrywise differentiability, idempotence and constant real trace are hypotheses. Human scientific review pending.",
+   "areas": [
+    "upstream_GravityLedger"
+   ]
+  },
+  {
+   "name": "GravityInLean",
+   "url": "https://github.com/flujo-app/gravity-in-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "selected dependency closure",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "GR-10.3: time-dependent diagonal spherical areal-chart Ricci-flatness iff Schwarzschild coefficients"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/flujo-app/gravity-in-lean/blob/3b816ead3db8356b670d27c81983aa645b386c39/LICENSE",
+    "https://github.com/flujo-app/gravity-in-lean/tree/3b816ead3db8356b670d27c81983aa645b386c39"
+   ],
+   "notes": "Selected unchanged source from author tag paper-1-numbers. Human scientific review pending.",
+   "areas": [
+    "upstream_GravityInLean"
+   ]
+  },
+  {
+   "name": "GravityScreening",
+   "url": "https://github.com/stalex444/gravity-screening-mechanism",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.31.0",
+   "last_push": "unknown",
+   "size": "three selected Lean excerpts",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "GR-37.1: coefficient uniqueness in a five-term Minkowski massless spin-two Fourier symbol"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/stalex444/gravity-screening-mechanism/blob/e12402845f5cec5bb89f9f99b36b87b5dea24002/GravityScreening/LorentzPauliFierzSymbol.lean#L183",
+    "https://github.com/stalex444/gravity-screening-mechanism/blob/e12402845f5cec5bb89f9f99b36b87b5dea24002/LICENSE"
+   ],
+   "notes": "Fixed public commit checked against upstream Git blobs. No GitHub release or tag. The selected declaration is conventional coefficient algebra within the given ansatz. Human scientific review is pending.",
+   "areas": [
+    "upstream_GravityScreening"
    ]
   },
   {
@@ -4918,6 +5433,33 @@
    "paper": null
   },
   {
+   "name": "krenn-conjecture",
+   "url": "https://github.com/rrajasek95/krenn-conjecture",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "Selected declaration axioms audited",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "Complex-weight obstruction for even monochromatic photonic GHZ graphs"
+     ]
+    }
+   ],
+   "paper": "https://arxiv.org/abs/1902.06023",
+   "evidence": [
+    "https://github.com/rrajasek95/krenn-conjecture/blob/56f495ae11cf4729e6173477cb25afff7342c8cf/formal/all-orders/Solution.lean#L61",
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000065"
+   ],
+   "notes": "Arbitrary complex endpoint-coloured edge weights on the complete graph cannot make all constant vertex-colouring amplitudes one and every other amplitude zero for even N ≥ 6 and D ≥ 3. The model sums products over compatible perfect matchings. Optical dynamics and approximate or additional-resource preparations are outside the theorem. The linked paper states the background problem. Human scientific review pending.",
+   "areas": [
+    "upstream_KrennGu"
+   ]
+  },
+  {
    "name": "Krylov purification comparisons",
    "url": "https://github.com/LeoLam233/krylov-purification-comparisons",
    "kind": "library",
@@ -4977,6 +5519,33 @@
    "areas": [
     "upstream_LagrangeThreeBody"
    ]
+  },
+  {
+   "name": "LandauDamping-Public",
+   "url": "https://github.com/Jacob24876/LandauDamping-Public",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.29.1",
+   "last_push": "unknown",
+   "size": "747 selected Lean files",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 45,
+     "items": [
+      "Nonlinear Landau damping on the torus for small data with analytic and Gevrey bounds"
+     ]
+    }
+   ],
+   "evidence": [
+    "https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/LandauDamping/Book/Independent/Statement.lean#L74",
+    "https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/LandauDamping/Book/PublicAssembly/IndependentTheorem.lean#L18"
+   ],
+   "notes": "The independent entry point has explicit moment and order restrictions. Atlas built the selected closure and verified the selected theorem uses only the three standard axioms on 2026-12-18. PL-16.1 is indexed with partial coverage. Human scientific review is pending.",
+   "areas": [
+    "upstream_LandauDamping"
+   ],
+   "paper": null
   },
   {
    "name": "langevin-lean",
@@ -5692,12 +6261,12 @@
    ],
    "paper": "arXiv:2611.32370 (Marques, D'Amico, Pittalis 2026, 'AI-assisted formal proofs for static and time-dependent density functional theory on lattices'; verified via OpenAlex)",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/DFT",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM/Finite/Bands",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM/Finite/Topology",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/README.md",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/docs/MAIN_RESULTS.md",
+    "DFT",
+    "QM",
+    "QM/Finite/Bands",
+    "QM/Finite/Topology",
+    "README.md",
+    "docs/MAIN_RESULTS.md",
     "https://api.openalex.org/works/doi:10.48550/arxiv.2611.32370"
    ],
    "notes": "Local grep: 0 'sorry'; the 7 'admit' hits are English prose in docstrings; README states standard axioms only. docs/MAIN_RESULTS.md lists 465 headline declarations, checked by CI. Requires Physlib and QuantumInfo (Lean-QuantumInfo) as dependencies. Directions 16, 17, 20 untouched; 6, 7, 10-13 thin. The README map and module docstrings were both read; per-module status above is from docstrings/MAIN_RESULTS, not a build.",
@@ -6493,6 +7062,34 @@
    ]
   },
   {
+   "name": "LSIWindowedDoob",
+   "url": "https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "selected dependency closure",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "CP-32.1: the two one-spin readout deficits of the four-state two-spin Ising weights sum to (1−t) times the weighted square of the spin sum"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://airr.science/papers/ARR-2026-2MF2AYPVBX9V5T7Y/",
+    "https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2/blob/093b33d8677d649f46ba9f737164fc760cc26e3d/LICENSE",
+    "https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2/tree/093b33d8677d649f46ba9f737164fc760cc26e3d"
+   ],
+   "notes": "Selected unchanged source from author tag v1.0.2. Human scientific review pending.",
+   "areas": [
+    "upstream_LSIWindowedDoob"
+   ]
+  },
+  {
    "name": "magnetic-holonomy-gauge-qms-ricci-collapse",
    "url": "https://github.com/lluiseriksson/magnetic-holonomy-gauge-qms-ricci-collapse",
    "kind": "library",
@@ -7168,6 +7765,33 @@
    ]
   },
   {
+   "name": "monochromatic-quantum-graphs-lean",
+   "url": "https://github.com/KitaKen1/monochromatic-quantum-graphs-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.33.0-rc1",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "Selected declaration axioms audited",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "Integer-weight obstruction for monochromatic photonic GHZ graphs"
+     ]
+    }
+   ],
+   "paper": "https://arxiv.org/abs/1902.06023",
+   "evidence": [
+    "https://github.com/KitaKen1/monochromatic-quantum-graphs-lean/blob/d3ed1892ef181f5f5f5d61d9b5817f05b53a6675/lean4web/QuantumGraphAllEvenLean4Web.lean#L6793",
+    "https://github.com/google-deepmind/formal-conjectures/blob/f7349f32ba6df6e7b7baf77467a3c6c7777a634d/FormalConjectures/Paper/MonochromaticQuantumGraph.lean"
+   ],
+   "notes": "For even N ≥ 6 and D ≥ 3, assign integer weights to edges of the complete graph, indexed by one colour at each endpoint. For each vertex colouring, sum the products of compatible edge weights over perfect matchings. No weights make these amplitudes equal to one for constant colourings and zero for all others. This is the normalized integer-coefficient case of the postselected photonic GHZ graph model. With integer coefficients, requiring the constant-colouring amplitudes to equal exactly one is a genuine restriction: over the complex numbers a common nonzero amplitude could be rescaled to one, over the integers it cannot. Odd N is trivial because the complete graph then has no perfect matchings; N = 4 and D = 2 are not covered. Real or complex coefficients and the physical derivation from optical dynamics lie outside this declaration. Human scientific review pending.",
+   "areas": [
+    "upstream_MonochromaticQuantumGraphs"
+   ]
+  },
+  {
    "name": "monoid-product",
    "url": "https://github.com/troyjlee/monoid-product",
    "kind": "library",
@@ -7339,6 +7963,34 @@
    ]
   },
   {
+   "name": "navier-formal",
+   "url": "https://github.com/itpplasma/navier-formal",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.0-rc2",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "Differential and integrated kinetic-energy balance for classical unforced incompressible Navier–Stokes flow on R^3"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/itpplasma/navier-formal/blob/a10bbb1a654035359ed2bf5bfc7013fc4dfa8e9a/NavierFormal/EnergyIdentity.lean#L102",
+    "https://github.com/itpplasma/navier-formal/blob/a10bbb1a654035359ed2bf5bfc7013fc4dfa8e9a/NavierFormal/EnergyIdentity.lean#L144",
+    "https://github.com/itpplasma/navier-formal/tree/public-2026-09-08"
+   ],
+   "notes": "Two energy-balance declarations assume an existing classical solution and explicit integrability on the whole space. The author published a public Git tag without a formal GitHub Release. Both selected declarations build under Atlas Lean and use only the standard axioms. Human scientific review is pending.",
+   "areas": [
+    "upstream_NavierFormal"
+   ]
+  },
+  {
    "name": "navier-stokes (Alpoge-Buckmaster)",
    "url": "https://github.com/tristanbuckmaster/navier-stokes",
    "kind": "paper-artifact",
@@ -7491,6 +8143,42 @@
    ]
   },
   {
+   "name": "Non-Abelian Envelope Rigidity",
+   "url": "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "none in selected declarations",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "Twelve unitary cube links determine six face holonomies and four equator holonomies",
+      "The two unitary three-cube cost deficits sum to squared Frobenius residuals",
+      "A shared-plaquette trace deficit gives a lower bound on the weighted sum of four cube cost deficits",
+      "Four compatible positive-rank corner cubes cannot saturate both cost bounds simultaneously",
+      "Four equator holonomies equal to −I force the three corner plaquettes to commute",
+      "Signed and commuting triangle relations at a unitary vertex give a commuting plaquette cocycle",
+      "Simultaneous three-cube saturation forces a quadratic relation for its corner plaquette",
+      "The three-cube saturation quadratic excludes odd rank at determinant one"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Abelianization.lean",
+    "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Core.lean",
+    "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Gap4D.lean",
+    "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Rigidity3D.lean"
+   ],
+   "notes": "Unitary three-cube holonomy identities, local saturation and four-cell defect rigidity. Human scientific review pending.",
+   "areas": [
+    "upstream_NonAbelianEnvelope4D"
+   ]
+  },
+  {
    "name": "non-tracial-kms-ancilla-collapse-ricci",
    "url": "https://github.com/lluiseriksson/non-tracial-kms-ancilla-collapse-ricci",
    "kind": "library",
@@ -7622,6 +8310,32 @@
    ]
   },
   {
+   "name": "NullConeCornerClock",
+   "url": "https://github.com/shankch/null-cone-gravity-finiteness",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "Selected declarations checked",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "Finite angular-cell bounds for a corner clock with real and integer areas"
+     ]
+    }
+   ],
+   "paper": "https://github.com/shankch/null-cone-gravity-finiteness/blob/162cd57abb7e53d94b74db96c8f9699277074760/manuscript/sec7_corner_test.tex",
+   "evidence": [
+    "https://github.com/shankch/null-cone-gravity-finiteness/blob/162cd57abb7e53d94b74db96c8f9699277074760/formal/QGFormal/QGFormal/Corner.lean"
+   ],
+   "notes": "Upstream context: an individual author's draft analysis in the null-cone quantum-gravity programme of Chandrasekaran's unrefereed preprint (arXiv:2611.34924v1); GR-38 and GR-40 are sibling entries formalized from that preprint. The draft's trace-formula, Paley–Wiener and Chernoff steps are not formalized. No cell, corner or clock object is defined in Lean. The four results are elementary inequalities on finite families of nonnegative reals tᵢ or naturals mᵢ: t ≤ √t on [0,1], Cauchy–Schwarz for the total, √m ≤ m for m ≥ 1, and equality for 0/1 values. Upstream's finite angular-cell model motivates the normalized clock condition Σ tᵢ ≤ Σ √tᵢ on nonnegative real cell areas. The condition includes the unit box and confines the total area to at most the number of cells. In the integer-area variant the right side is multiplied by a given constant c. For 0 ≤ c < 1 only the zero configuration satisfies the bound. Every zero-or-one configuration attains equality at c = 1. The clock inequalities and the choice of cell spectra are given as hypotheses, not derived. The selected results concern the allowed configurations at fixed finite resolution. Human scientific review pending.",
+   "areas": [
+    "upstream_NullConeCornerClock"
+   ]
+  },
+  {
    "name": "obscure-conjectures",
    "url": "https://github.com/study8677/obscure-conjectures",
    "kind": "library",
@@ -7683,6 +8397,33 @@
    "areas": [
     "chemistry",
     "classical"
+   ]
+  },
+  {
+   "name": "OpenAI-NSE-Epistemic-Audit (finite-velocity BGK)",
+   "url": "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit",
+   "kind": "library",
+   "license": "CC-BY-4.0",
+   "lean_version": "v4.34.0-rc2",
+   "last_push": "unknown",
+   "size": "1 Lean module selected",
+   "sorry": "none in audited declarations",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "H-function minimization and one-step H non-increase for finite-velocity BGK collisions"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit/blob/0000a7d2d1332e1c1753c893cee28f67b41126d3/03_Lean4_Topological_Censorship/src/NonlinearBGKEntropy.lean#L114",
+    "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit/blob/0000a7d2d1332e1c1753c893cee28f67b41126d3/03_Lean4_Topological_Censorship/src/NonlinearBGKEntropy.lean#L180"
+   ],
+   "notes": "Positive populations on a finite velocity set and strictly positive weights. A supplied exponential equilibrium shares mass and each component of momentum with the population. It minimizes the weighted H functional H = Σ f log(f/w), which is minus the entropy, on this positive moment slice, and affine relaxation toward it with parameter in [0,1] does not increase H. Energy is not constrained separately; appending |v_i|² as an extra coordinate of v gives the mass-momentum-energy version. Equilibrium existence, uniqueness, streaming, and the continuum Boltzmann collision operator are outside these statements. Human scientific review pending.",
+   "areas": [
+    "upstream_CallensBGK"
    ]
   },
   {
@@ -7749,18 +8490,20 @@
     {
      "n": 46,
      "items": [
-      "CGLMP local bound for finite Bell tables"
+      "CGLMP local bound for finite Bell tables",
+      "Fourier-phase CGLMP score and uniform-noise violation threshold"
      ]
     }
    ],
    "paper": null,
    "evidence": [
+    "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/CGLMP/FourierAttain.lean#L80",
     "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/CGLMP/LocalBound.lean",
     "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/Defs/CGLMP.lean",
     "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/Defs/Scenario.lean",
     "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/Scenario/Local.lean"
    ],
-   "notes": "For d ≥ 2, two inputs per party and outcomes in ZMod d, a real probability table in the convex hull of deterministic local tables has CGLMP score at most two. The selection addresses the local bound. Quantum optima and the other branches of the upstream repository are outside its scope. Human scientific review pending.",
+   "notes": "For d ≥ 2, with two inputs per party and outcomes in ZMod d, every Bell-local table has CGLMP score at most two. The explicit Fourier-phase table on the d-dimensional maximally entangled state has the specified secant-sum score, strictly above two. The uniform-noise mixture exceeds two exactly when its Fourier-table weight exceeds two divided by that score. Quantum optimality and rigidity are outside the selected scope. Human scientific review pending.",
    "areas": [
     "upstream_CGLMPBounds"
    ]
@@ -8214,6 +8957,33 @@
    "paper": null
   },
   {
+   "name": "PDEAtlas (lean-dojo)",
+   "url": "https://github.com/lean-dojo/PDEAtlas",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "Cole–Hopf transformation on an open spacetime domain: a nonvanishing C³ heat profile gives a viscous Burgers solution."
+     ]
+    }
+   ],
+   "evidence": [
+    "https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/LICENSE",
+    "https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/PDE/Hyperbolic/ConservationLaw/Burgers/ColeHopf.lean"
+   ],
+   "notes": "The Atlas admission uses the selected theorem and its required dependency closure.",
+   "areas": [
+    "upstream_PDEAtlas"
+   ],
+   "size": null,
+   "paper": null
+  },
+  {
    "name": "peierls-argument (annamei1)",
    "url": "https://github.com/annamei1/peierls-argument",
    "kind": "library",
@@ -8532,7 +9302,7 @@
    ],
    "paper": "arXiv:2510.08672 (generalized quantum Stein's lemma in Lean)",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/QuantumInfo",
+    "QuantumInfo",
     "https://github.com/Timeroot/Lean-QuantumInfo (README: library moved into Physlib)"
    ],
    "notes": "Separate conventions from Physlib core (README). Importable now via Physlib dependency.",
@@ -8729,19 +9499,19 @@
    ],
    "paper": "Tooby-Smith, HepLean: Digitalising high energy physics, arXiv:2405.08863 (verified via arXiv API); index notation: arXiv:2411.07667",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/CondensedMatter",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/Particles",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QFT",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QuantumMechanics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/StatisticalMechanics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/StringTheory",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/Thermodynamics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/CondensedMatter",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/lakefile.toml",
+    "Physlib",
+    "Physlib/CondensedMatter",
+    "Physlib/Particles",
+    "Physlib/QFT",
+    "Physlib/QuantumMechanics",
+    "Physlib/StatisticalMechanics",
+    "Physlib/StringTheory",
+    "Physlib/Thermodynamics",
+    "PhyslibAlpha/CondensedMatter",
+    "README.md",
     "arXiv API queries all:HepLean, au:Tooby-Smith",
-    "https://github.com/leanprover-community/physlib"
+    "https://github.com/leanprover-community/physlib",
+    "lakefile.toml"
    ],
    "notes": "Full Physlib mapping belongs to the physics census; listed here only for directions 1, 15, 18, 19, 21, 24.",
    "areas": [
@@ -8860,12 +9630,12 @@
    ],
    "paper": "same as Physlib (arXiv:2405.08863)",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/Particles",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/ProbabilisticTheory",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/QuantumMechanics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md"
+    "PhyslibAlpha",
+    "PhyslibAlpha/Particles",
+    "PhyslibAlpha/ProbabilisticTheory",
+    "PhyslibAlpha/QuantumMechanics",
+    "PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean",
+    "README.md"
    ],
    "notes": "README: PhyslibAlpha has a 'one-look' review, accepts AI-generated content and may be dropped when it breaks; treat as less stable than Physlib proper.",
    "areas": [
@@ -9463,6 +10233,33 @@
    ]
   },
   {
+   "name": "QuantGrav",
+   "url": "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.37.0-rc1",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "Selected declarations checked",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "Conditional causal-diamond finite-dimensionality criteria from area projections and closed cuts"
+     ]
+    }
+   ],
+   "paper": "https://arxiv.org/abs/2611.34924v1",
+   "evidence": [
+    "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone/blob/dde5da5271694de9c5e31b7a017e3efd7264011f/QuantGrav/Diamond/AxiomFive.lean",
+    "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone/blob/dde5da5271694de9c5e31b7a017e3efd7264011f/QuantGrav/Diamond/ClosedCuts.lean"
+   ],
+   "notes": "Upstream context: QuantGrav is a critical formalization of Chandrasekaran's unrefereed preprint (arXiv:2611.34924v1). GR-40 is a sibling entry from the same preprint, and GR-39 a sibling from an independent author's draft in the same null-cone programme. No spacetime or null-cone geometry is defined; the diamond is a Hilbert space carrying supplied spectral families. GR-38.1 assumes a complete complex Hilbert space with the supplied DiamondSetup of clock and area spectral families and AreaBoundAt at the stated clock cutoff. Finite-dimensionality of the clock projection range is equivalent to a uniform bound on sums of squared area-projection norms over its finite orthonormal families. Under AreaBoundAt each such sum equals the family size, so the criterion reduces to: finite-dimensional if and only if orthonormal families have bounded size. Upstream concludes that the preprint's condition and its finite-dimension conclusion are one statement. GR-38.2 is a no-go counterexample: it exhibits open gluing for the identity on an infinite-dimensional complex Hilbert space with a Hilbert basis, while the closed partial traces are unbounded. Open gluing holds for every bounded operator, so it cannot bound partial traces. GR-38.3 assumes a uniformly positive squared-norm lower bound for the cut map. In the infinite-dimensional case it assumes arbitrarily large finite orthonormal cuts with a uniform negative response margin and a uniform lower bound on their modeled closed amplitudes. These hypotheses imply finite-dimensionality. That cut hypothesis is the upstream author's own (H3c, not stated in the preprint) and cannot hold in infinite dimension, so it is equivalent to the conclusion; the cut response Δ is a free real number. The formalization takes the spectral families, area bound and closed-cut inputs as hypotheses. Human scientific review pending.",
+   "areas": [
+    "upstream_QuantGrav"
+   ]
+  },
+  {
    "name": "Quantum algorithms/program verification cluster",
    "url": "https://github.com/google-deepmind/formal-quantum-computation",
    "kind": "library",
@@ -9762,6 +10559,37 @@
    ]
   },
   {
+   "name": "QuantumInformationStructures",
+   "url": "https://github.com/quantum-atlas-ai/quantum-information-structures",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0",
+   "last_push": "2026-12-11",
+   "size": "one selected Lean module",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "QI-97.1: The two specified SLD representatives commute",
+      "QI-97.2: The SLD-form QFI matrix of the specified certificate is the identity",
+      "QI-97.3: L₁ satisfies the SLD equation L₁ρ₀ + ρ₀L₁ = 2∂₁ρ for the specified certificate",
+      "QI-97.4: L₂ satisfies the SLD equation L₂ρ₀ + ρ₀L₂ = 2∂₂ρ for the specified certificate"
+     ]
+    }
+   ],
+   "evidence": [
+    "https://github.com/quantum-atlas-ai/quantum-information-structures/blob/c54b84ed6e50c8940b06a2a4586acf1a0f828123/NOTICE",
+    "https://github.com/quantum-atlas-ai/quantum-information-structures/blob/c54b84ed6e50c8940b06a2a4586acf1a0f828123/QuantumInformationStructures/QFIAttainability.lean",
+    "https://github.com/quantum-atlas-ai/quantum-information-structures/tree/c54b84ed6e50c8940b06a2a4586acf1a0f828123"
+   ],
+   "notes": "Fixed public export. A Mathlib-only module provides the particular rational SLD and QFI identities. Human scientific review pending.",
+   "areas": [
+    "upstream_QuantumInformationStructures"
+   ],
+   "paper": null
+  },
+  {
    "name": "QuantumLean-Bench",
    "url": "https://github.com/lean-dojo/QuantumLean-Bench",
    "kind": "benchmark",
@@ -9852,6 +10680,34 @@
    "notes": "Aggregator; builds on Physlib QuantumInfo. Older pin 4.33.0 than Atlas (4.37.0-rc2).",
    "areas": [
     "quantum"
+   ]
+  },
+  {
+   "name": "QuantumProver",
+   "url": "https://github.com/math-ysics/quantum_prover",
+   "kind": "library",
+   "license": "Apache-2.0 (Lean source); CC-BY-4.0 (papers)",
+   "lean_version": "v4.34.1",
+   "last_push": "2026-10-14",
+   "size": "seven selected Lean modules and their existing Mathlib dependency",
+   "sorry": "selected closure checked",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "QI-96.1: Entanglement of formation is additive for two isotropic states"
+     ]
+    }
+   ],
+   "paper": "https://github.com/math-ysics/quantum_prover/blob/27d3996dd9f9574811f695159c2cca6a995fef2f/pdfs/Entanglement-of-formation-for-two-isotropic-factors/paper.pdf",
+   "evidence": [
+    "https://github.com/math-ysics/quantum_prover/blob/27d3996dd9f9574811f695159c2cca6a995fef2f/lean/LICENSE",
+    "https://github.com/math-ysics/quantum_prover/blob/27d3996dd9f9574811f695159c2cca6a995fef2f/lean/QuantumProver/InformationTheory/IsotropicFormation/Additivity.lean#L1155",
+    "https://github.com/math-ysics/quantum_prover/tree/27d3996dd9f9574811f695159c2cca6a995fef2f"
+   ],
+   "notes": "The fixed revision provides the two-factor isotropic theorem. Atlas uses v4.37.0-rc2 with one documented proof-tactic compatibility edit. Human scientific review pending.",
+   "areas": [
+    "upstream_QuantumProver"
    ]
   },
   {
@@ -11595,6 +12451,32 @@
    ]
   },
   {
+   "name": "Tau Ceti",
+   "url": "https://github.com/TauCetiProject/TauCeti",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Independent products and disjoint coordinate blocks used in the CP-17 percolation argument."
+     ]
+    }
+   ],
+   "evidence": [
+    "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+   ],
+   "notes": "Three unchanged modules are vendored as dependencies.",
+   "areas": [
+    "upstream_TauCeti"
+   ],
+   "size": null,
+   "paper": null
+  },
+  {
    "name": "The Exceptional Universe",
    "url": "https://github.com/modemuser/physics",
    "kind": "library",
@@ -11739,6 +12621,33 @@
    "areas": [
     "chemistry",
     "classical"
+   ]
+  },
+  {
+   "name": "three-qubit-mub-entropy",
+   "url": "https://github.com/huangliangmengdie/three-qubit-mub-entropy",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "Selected declarations audited",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "Within-row orthonormality and cross-row unbiasedness of complex kets from a finite Pauli field system"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/huangliangmengdie/three-qubit-mub-entropy/blob/300226b72f1dd751a6dd82a73c43782b76aadf95/Proof/Spread/MUB.lean#L103",
+    "https://github.com/huangliangmengdie/three-qubit-mub-entropy/blob/300226b72f1dd751a6dd82a73c43782b76aadf95/Proof/Spread/MUB.lean#L14"
+   ],
+   "notes": "Selection covers the finite-field ket identities. The entropy bounds and a separate formal dimension-eight attainment statement are outside this selection. Human scientific review pending.",
+   "areas": [
+    "upstream_ThreeQubitMubEntropy"
    ]
   },
   {
@@ -12617,6 +13526,32 @@
    "notes": "For all two-symbol inputs the four output bits encode the two components of the specified Yang–Baxter map. The circuit also equals the explicit Boolean map recorded in the source and squares to identity. The 121 and 212 compositions produce exactly the same output tuple for all inputs. The results concern exact computational-basis bit maps. Statevector entanglement, perfect-tensor or AME properties, and gate-count optimality are outside the selection. Human scientific review pending.",
    "areas": [
     "upstream_YbeCircuitAtlas"
+   ]
+  },
+  {
+   "name": "z2-lgt-cmi-recoverability-v2",
+   "url": "https://github.com/lluiseriksson/z2-lgt-cmi-recoverability-v2",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "size": "1 selected source file",
+   "sorry": "none in named proof",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "On an open rectangular square lattice, a vertex star and an elementary plaquette share zero or two links"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/lluiseriksson/z2-lgt-cmi-recoverability-v2/blob/3a2ace951eaf46ae98709b32b9e3ab9208156b24/lean/Z2LgtCmiV2.lean#L107"
+   ],
+   "notes": "Horizontal and vertical links are represented by their natural-number coordinates. For a vertex and an elementary plaquette of an open rectangular square lattice, the shared-link count defined by these endpoint incidences is zero or two. Human scientific review pending.",
+   "areas": [
+    "upstream_Z2RectGaugeIncidence"
    ]
   },
   {

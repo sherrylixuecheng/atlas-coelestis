@@ -13,8 +13,9 @@ dimensionless **Lane–Emden equation**
 
   `θ'' + (2/ξ) θ' + θ^n = 0` for `ξ > 0`,  with `θ(0) = 1`, `θ'(0) = 0`,
 
-equivalently `(1/ξ²)(ξ² θ')' = −θ^n`. This entry **takes the equation as given**: its derivation
-from hydrostatic equilibrium and the polytropic law is AC-13 (not yet formalized).
+equivalently `(1/ξ²)(ξ² θ')' = −θ^n`. This entry assumes the equation. AC-13.5 uses a
+Lane–Emden solution to construct hydrostatic profiles. The derivation of the equation from
+hydrostatic equilibrium and a polytropic equation of state remains outside the formalization.
 
 `IsLaneEmdenSolution n θ` says: `θ(0) = 1`, `θ` has derivative `0` at `ξ = 0`, and on `ξ > 0`
 `θ` is differentiable and its derivative `θ'` has derivative `−(2/ξ) θ' − θ^n`. The index `n` is a
@@ -27,11 +28,12 @@ Exact solutions verified here:
 * `n = 5`: `θ₅(ξ) = (1 + ξ²/3)^(−1/2)` (real power), positive for every `ξ`, so the `n = 5`
   polytrope has no surface (infinite radius).
 
-The quantity `−ξ₁² θ'(ξ₁)` is the dimensionless mass `M = 4π a³ ρ_c (−ξ₁² θ'(ξ₁))`.
+The quantity `−ξ₁² θ'(ξ₁)` is the dimensionless mass. The physical mass is
+`M = 4π a³ ρ_c (−ξ₁² θ'(ξ₁))` in the polytropic model (AC-08.1).
 
-Not covered: the derivation of the equation (AC-13), existence and uniqueness of solutions for
-other `n` (the origin is a singular point), the numerical first zeros for other `n`, non-integer
-indices, the isothermal sphere, and the mass–radius relations built on these solutions (AC-08).
+Existence and uniqueness for other `n` at the singular origin, numerical first zeros,
+non-integer indices and the isothermal sphere are outside the scope. AC-08 treats mass and radius
+relations.
 
 Vendored stoodfast `Stoodfast.Fields.Astrophysics.laneEmden1_solves` checks the `n = 1`
 equation for `sin ξ / ξ` on `ξ > 0` only; here the solution is extended to `ξ = 0` with

@@ -1,5 +1,5 @@
 # Lean libraries to import, one entry per repository. Hand-curated; facts (licence, pin, directions)
-# come from census/sources.json (entry named by `census`). Rendered to docs/libraries.md by
+# come from census/sources.json (entry named by `census`). Rendered to docs/generated/libraries.md by
 # scripts/build_census.py. tier: 0 in use, 1 import next, 2 later, 3 selective or reference only.
 # plan: require | vendored | porting | port | dependency | reference | blocked.
 
@@ -247,11 +247,11 @@ license = "Apache-2.0"
 pin = "v4.34.1"
 commit = "7e41dfe34f43b0095be77a8ab85a2ae9def7adf2"
 directions = [32, 34, 43, 44, 52, 53]
-covers = "Noether, Kepler, Liouville; Korn, elastostatics, beams, constitutive laws"
+covers = "Noether, Kepler, Liouville, Routh reduction; Korn, elastostatics, beams, constitutive laws"
 tier = 1
 plan = "vendored"
 census = "https://github.com/raphos-com/lean-mechanics"
-note = "Vendored in vendor/lean-mechanics/: the 15 modules supplying catalogue entries and their closure; 2 files changed (PORTING.md)."
+note = "Vendored in vendor/lean-mechanics/: 18 modules supplying catalogue entries and their closure (PORTING.md)."
 
 [[library]]
 id = "ThermodynamicsLean"
@@ -292,7 +292,7 @@ tier = 0
 plan = "vendored"
 commit = "3dd75e7331b4fd7d5473d3ab213692556afd15a6"
 census = "https://github.com/LionSR/QICLean"
-note = "Release v4.37.0-rc2; selected unchanged for QI-39. See PORTING.md for the selected modules."
+note = "Release v4.37.0-rc2; selected unchanged for QI-39 and for QA-13 (GKSL theorem closure). See PORTING.md for the selected modules."
 
 [[library]]
 id = "TNLean"
@@ -530,11 +530,11 @@ license = "Apache-2.0"
 pin = "v4.36.0"
 commit = "55a95a5601becacd418cd8d382593e004fbf8a29"
 directions = [36, 37]
-covers = "Haag–Kastler, GNS, Reeh–Schlieder, unbounded spectral theory"
+covers = "Haag–Kastler, GNS, Reeh–Schlieder, wedge modular theory, unbounded spectral theory"
 tier = 2
 plan = "vendored"
 census = "https://github.com/hilbert6/hilbert6"
-note = "Vendored in vendor/hilbert6/: the 21-module closure of Stone's theorem (QA-04); 5 files changed (PORTING.md)."
+note = "Selected in vendor/hilbert6/ for Stone’s theorem (QA-04), Haag–Kastler results (QF-10, QF-12), and the partial wedge modular identification (QF-15). See PORTING.md."
 
 [[library]]
 id = "OSforGFF"
@@ -721,7 +721,7 @@ census = "https://github.com/mrdouglasny/markov-semigroups"
 note = "Not imported: functional inequalities for Markov semigroups (mathematics); the Dobrushin result ported in batch 3 matches CP-13 only under strong extra hypotheses."
 
 [[library]]
-id = "PDEAtlas"
+id = "BlowupZoo"
 name = "BlowupZoo + PDEAtlas"
 repo = "https://github.com/lean-dojo/BlowupZoo"
 license = "Apache-2.0"
@@ -740,11 +740,13 @@ repo = "https://github.com/uda-lab/leray-hopf"
 license = "Apache-2.0"
 pin = "v4.31.0-rc2"
 directions = [44]
-covers = "Leray–Hopf weak solutions of 3D Navier–Stokes"
-tier = 2
-plan = "reference"
+covers = "Global homogeneous Leray–Hopf weak existence on the periodic 3-torus"
+tier = 0
+plan = "vendored"
 census = "https://github.com/uda-lab/leray-hopf"
-note = "Not imported: Navier-Stokes weak-solution theory (mathematics); the rc2 port stalled at 27/86 modules and was dropped. FL-14 would be partial at best."
+commit = "e704400f2fb2f26b2ee7f4372c3e1ecbbc82f3dc"
+note = "Public v0.2.1 release. FL-14.1 is selected. The whole-space capstone is outside this admission."
+
 
 [[library]]
 id = "subcubic-huckel-nullity"
@@ -1071,9 +1073,10 @@ pin = "v4.32.0-rc1"
 directions = [35, 47]
 covers = "Borde–Guth–Vilenkin theorem"
 tier = 3
-plan = "reference"
+plan = "vendored"
 census = "https://github.com/Jrbecart-uo/bgv-lean"
-note = "Claude-written, not expert-reviewed."
+commit = "bbce92d9b7646c20cc9b7260251b06b0a03e782f"
+note = "AC-12.1 and AC-12.2: averaged bounds in BGV.General. Jean-Roch Bécart and Claude Fable 5.2. Atlas build and axiom checks passed. Human scientific review pending."
 
 [[library]]
 id = "FieldEquations"
@@ -1219,19 +1222,6 @@ tier = 3
 plan = "reference"
 census = "https://github.com/xiyin137/PhysicsLogic"
 note = "Physics enters as hypotheses."
-
-[[library]]
-id = "formal-papers"
-name = "formal-papers (DeepMind PaperLib)"
-repo = "https://github.com/google-deepmind/formal-papers"
-license = "Apache-2.0"
-pin = "v4.36.0"
-directions = [41, 46, 48, 50, 52]
-covers = "percolation, sphere packing, diffusion, elasticity"
-tier = 3
-plan = "reference"
-census = "https://github.com/google-deepmind/formal-papers"
-note = "AI-generated; audit megatheorem axioms first."
 
 [[library]]
 id = "lean-pool"
@@ -3721,6 +3711,19 @@ census = "https://github.com/garrylabs/garry-ultimate-oss"
 commit = "55a5c1eee87b348f44a0980009f199b2b4e071ea"
 
 [[library]]
+id = "NavierFormal"
+name = "navier-formal"
+repo = "https://github.com/itpplasma/navier-formal"
+license = "Apache-2.0"
+pin = "v4.34.0-rc2"
+directions = [44]
+covers = "Differential and integrated kinetic-energy balance for classical unforced incompressible Navier–Stokes flow on R³"
+tier = 0
+plan = "vendored"
+census = "https://github.com/itpplasma/navier-formal"
+commit = "a10bbb1a654035359ed2bf5bfc7013fc4dfa8e9a"
+
+[[library]]
 id = "KineticBalanceDirac"
 name = "kinetic-balance-pollution"
 repo = "https://github.com/Dcrr1717/kinetic-balance-pollution"
@@ -3947,7 +3950,7 @@ repo = "https://github.com/physical-superintelligence/oqp-batch-2026"
 license = "Apache-2.0"
 pin = "v4.35.0-rc4"
 directions = [46]
-covers = "CGLMP local bound for finite Bell tables"
+covers = "CGLMP local bound and Fourier-phase violation"
 tier = 0
 plan = "vendored"
 census = "https://github.com/physical-superintelligence/oqp-batch-2026"
@@ -4022,6 +4025,20 @@ tier = 0
 plan = "vendored"
 census = "https://github.com/lluiseriksson/z2-lgt-petz-wilson-benchmarks-v2"
 commit = "f868891ba3b9b09abac8f2627b6c9cade63cef88"
+
+[[library]]
+id = "Z2RectGaugeIncidence"
+name = "z2-lgt-cmi-recoverability-v2"
+repo = "https://github.com/lluiseriksson/z2-lgt-cmi-recoverability-v2"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Star–plaquette incidence on open rectangular Z2 lattices"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/z2-lgt-cmi-recoverability-v2"
+commit = "3a2ace951eaf46ae98709b32b9e3ab9208156b24"
+note = "Author tag v1.0.0. One selected declaration. See PORTING.md."
 
 [[library]]
 id = "PairMotion"
@@ -4329,8 +4346,8 @@ name = "efron-stein-polymer-influence-b6-v2"
 repo = "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2"
 license = "MIT"
 pin = "v4.36.0"
-directions = [37]
-covers = "Variance and single-link conditional variance on one Z₂ Wilson plaquette"
+directions = [37, 41]
+covers = "Variance and single-link conditional variance on one Z₂ Wilson plaquette; two-spin Ising Efron–Stein closed forms and sharp constant"
 tier = 0
 plan = "vendored"
 census = "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2"
@@ -4456,3 +4473,378 @@ tier = 0
 plan = "vendored"
 census = "https://github.com/vimohr/superchannel-amortization"
 commit = "9d6cfe0792e13e38967901812fc72d63e897ca18"
+
+[[library]]
+id = "BrockianBlochSphere"
+name = "Brockian Mathematics Bloch sphere selection"
+repo = "https://github.com/primaryhosting/brockian-mathematics"
+license = "MIT"
+pin = "v4.32.0"
+directions = [1]
+covers = "Bijection from pure single-qubit states modulo phase to the Bloch sphere"
+tier = 0
+plan = "vendored"
+census = "https://github.com/primaryhosting/brockian-mathematics"
+commit = "990b7af54325994760f2794dd728368ad79197ce"
+note = "Selected from release corpus-2026-08-18. The source credits the Aristotle theorem prover (Harmonic)."
+
+[[library]]
+id = "GravityInLean"
+name = "GravityInLean selected areal-chart Birkhoff theorem"
+repo = "https://github.com/flujo-app/gravity-in-lean"
+license = "Apache-2.0"
+pin = "paper-1-numbers"
+directions = [35]
+covers = "Time-dependent diagonal spherical areal-chart vacuum equations"
+tier = 0
+plan = "vendored"
+census = "https://github.com/flujo-app/gravity-in-lean"
+commit = "3b816ead3db8356b670d27c81983aa645b386c39"
+note = "Seven unchanged files; author tag identifies paper draft, with selected files unchanged from the draft’s printed commit."
+
+[[library]]
+id = "LSIWindowedDoob"
+name = "Two-spin Ising weighted variance identity"
+repo = "https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2"
+license = "MIT"
+pin = "v1.0.2"
+directions = [41]
+covers = "Four-configuration weighted-square identity"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2"
+commit = "093b33d8677d649f46ba9f737164fc760cc26e3d"
+note = "Paper explicitly cites author tag v1.0.2; only the selected finite identity is indexed."
+[[library]]
+id = "QuantumProver"
+name = "QuantumProver two-factor isotropic entanglement of formation"
+repo = "https://github.com/math-ysics/quantum_prover"
+license = "Apache-2.0"
+pin = "27d3996dd9f9574811f695159c2cca6a995fef2f"
+directions = [46]
+covers = "Finite convex-roof entanglement of formation is additive for two isotropic factors"
+tier = 0
+plan = "vendored"
+census = "https://github.com/math-ysics/quantum_prover"
+commit = "27d3996dd9f9574811f695159c2cca6a995fef2f"
+note = "The seven selected Lean modules carry Apache-2.0. One compatibility edit is recorded in PORTING.md. The upstream papers carry CC-BY-4.0."
+
+[[library]]
+id = "QuantumInformationStructures"
+name = "QuantumInformationStructures rational local SLD and QFI certificate"
+repo = "https://github.com/quantum-atlas-ai/quantum-information-structures"
+license = "Apache-2.0"
+pin = "c54b84ed6e50c8940b06a2a4586acf1a0f828123"
+directions = [46]
+covers = "Commuting SLD representatives and identity SLD-form QFI in a fixed rational two-parameter certificate"
+tier = 0
+plan = "vendored"
+census = "https://github.com/quantum-atlas-ai/quantum-information-structures"
+commit = "c54b84ed6e50c8940b06a2a4586acf1a0f828123"
+note = "Public export snapshot with provenance in NOTICE. One selected Mathlib-only module. See PORTING.md for local changes."
+
+[[library]]
+id = "ThreeQubitMubEntropy"
+name = "three-qubit-mub-entropy"
+repo = "https://github.com/huangliangmengdie/three-qubit-mub-entropy"
+license = "MIT"
+pin = "v4.36.0"
+directions = [46]
+covers = "Within-row orthonormality and cross-row unbiasedness of complex kets from a finite Pauli field system"
+tier = 0
+plan = "vendored"
+census = "https://github.com/huangliangmengdie/three-qubit-mub-entropy"
+commit = "300226b72f1dd751a6dd82a73c43782b76aadf95"
+note = "Pinned public source commit. The unchanged six-module Lean selection carries MIT. See PORTING.md for selected files and scope."
+
+[[library]]
+id = "AQFTLean"
+name = "AQFT Lean Lorentzian net causality"
+repo = "https://github.com/Deicyde/aqft-lean"
+license = "Apache-2.0"
+pin = "94dc7b2ba40cb197085daca2fd1a9a8433186326"
+directions = [37]
+covers = "Einstein causality in Lorentzian C*-algebra nets and its Minkowski specialization"
+tier = 0
+plan = "vendored"
+census = "https://github.com/Deicyde/aqft-lean"
+commit = "94dc7b2ba40cb197085daca2fd1a9a8433186326"
+note = "Fixed public commit with 15 unchanged Lean modules. GitHub lists no release or tag."
+
+[[library]]
+id = "CallensBGK"
+name = "OpenAI-NSE-Epistemic-Audit (finite-velocity BGK)"
+repo = "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit"
+license = "CC-BY-4.0"
+pin = "v4.34.0-rc2"
+directions = [42]
+covers = "H-function minimization and one-step H non-increase for finite-velocity BGK collisions"
+tier = 0
+plan = "vendored"
+census = "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit"
+commit = "0000a7d2d1332e1c1753c893cee28f67b41126d3"
+
+[[library]]
+id = "DynamicTheoryFEP"
+name = "Dynamic-Theory-FEP"
+repo = "https://github.com/dsteele3141/Dynamic-Theory-FEP"
+license = "MIT"
+pin = "v4.34.1"
+directions = [15]
+covers = "Free-energy decomposition and Gibbs minimizer for σ-finite reference measures"
+tier = 0
+plan = "vendored"
+census = "https://github.com/dsteele3141/Dynamic-Theory-FEP"
+commit = "1f8d731939c61f949c67d4ed330676aa0202e736"
+note = "Author git tag v1 at the recorded commit. Only selected Lean modules vendored. See PORTING.md."
+
+[[library]]
+id = "GaugeGapLean"
+name = "GaugeGap Foundry · Anomaly Forge"
+repo = "https://github.com/XioAISolutions/gaugegap-foundry"
+license = "Apache-2.0"
+pin = "v4.11.0"
+directions = [38]
+covers = "Division-free hypercharge relations and sufficiency of two local anomaly equations under Yukawa constraints"
+tier = 0
+plan = "vendored"
+census = "https://github.com/XioAISolutions/gaugegap-foundry"
+commit = "8e558e30f240bd8f6972f0ced69dfca4df2781df"
+
+[[library]]
+id = "DynamicTheoryGRSM"
+name = "Dynamic-Theory-GR-SM"
+repo = "https://github.com/dsteele3141/Dynamic-Theory-GR-SM"
+license = "MIT"
+pin = "v4.34.1"
+directions = [7]
+covers = "Five-dimensional Dirac Clifford relations, normalized Hamiltonian square, matrix realization and prescribed spin–field contraction"
+tier = 0
+plan = "vendored"
+census = "https://github.com/dsteele3141/Dynamic-Theory-GR-SM"
+commit = "026ed55e4510491b319909ad18a9e59ae574405e"
+note = "Public commit cited in the preprint’s data availability section. Only selected Lean modules vendored. See PORTING.md."
+
+[[library]]
+id = "MonochromaticQuantumGraphs"
+name = "monochromatic-quantum-graphs-lean"
+repo = "https://github.com/KitaKen1/monochromatic-quantum-graphs-lean"
+license = "Apache-2.0"
+pin = "v4.33.0-rc1"
+directions = [46]
+covers = "Integer-weight obstruction for monochromatic photonic GHZ graphs"
+tier = 0
+plan = "vendored"
+census = "https://github.com/KitaKen1/monochromatic-quantum-graphs-lean"
+commit = "d3ed1892ef181f5f5f5d61d9b5817f05b53a6675"
+note = "Pinned public commit cited by Formal Conjectures. No GitHub release or tag at selection. Standalone Lean4Web source ported to Atlas Lean v4.37.0-rc2."
+
+[[library]]
+id = "KrennGu"
+name = "krenn-conjecture"
+repo = "https://github.com/rrajasek95/krenn-conjecture"
+license = "Apache-2.0"
+pin = "v4.35.0"
+directions = [46]
+covers = "Complex-weight obstruction for even monochromatic photonic GHZ graphs"
+tier = 0
+plan = "vendored"
+census = "https://github.com/rrajasek95/krenn-conjecture"
+commit = "56f495ae11cf4729e6173477cb25afff7342c8cf"
+note = "Palomar proof commit cited by Formal Conjectures. No GitHub Release. The selected proof closure was ported to Atlas Lean v4.37.0-rc2."
+
+[[library]]
+id = "GravityLedger"
+name = "gravity-ledger-lean"
+repo = "https://github.com/dicipler-pixel/gravity-ledger-lean"
+license = "MIT"
+pin = "v4.33.0"
+directions = [36]
+covers = "Quadratic local trace overlap of constant-trace finite idempotents, including Hermitian quantum-subspace projectors"
+tier = 0
+plan = "vendored"
+census = "https://github.com/dicipler-pixel/gravity-ledger-lean"
+commit = "885932f0afc78daf4daad993ba475b24812b39f1"
+note = "One unchanged MIT Lean module from a fixed public commit. The archived GitHub release and tag lists were empty."
+
+[[library]]
+id = "GravityScreening"
+name = "GravityScreening Lorentzian massless spin-two symbol"
+repo = "https://github.com/stalex444/gravity-screening-mechanism"
+license = "MIT"
+pin = "e12402845f5cec5bb89f9f99b36b87b5dea24002"
+directions = [35]
+covers = "Ward identity and formal self-adjointness fix the coefficient ratios of the five-term Lorentzian massless spin-two symbol"
+tier = 0
+plan = "vendored"
+census = "https://github.com/stalex444/gravity-screening-mechanism"
+commit = "e12402845f5cec5bb89f9f99b36b87b5dea24002"
+note = "Fixed public commit without a GitHub release or tag. Three excerpts retain the selected declaration and its proof unchanged. The proposed physical screening mechanism is outside the selection."
+
+[[library]]
+id = "NonAbelianEnvelope4D"
+name = "Non-Abelian Envelope Rigidity"
+repo = "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Unitary three-cube holonomy identities, local saturation and four-cell defect rigidity"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4"
+commit = "db7c9829856c9db2b517e03758010df5493fd930"
+note = "Version tag v1.0.0 at the pinned public commit. See PORTING.md."
+
+[[library]]
+id = "AllDNonAbelianEnvelope"
+name = "All-Dimension Non-Abelian Envelope Rigidity"
+repo = "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4"
+license = "MIT"
+pin = "v4.36.0"
+directions = [37]
+covers = "Single-vertex unitary polygon-closure bound and local Z₂ cube and four-cell saturation"
+tier = 0
+plan = "vendored"
+census = "https://github.com/lluiseriksson/all-d-nonabelian-envelope-rigidity-lean4"
+commit = "b32e661a2defcd77ba56af0d80ec9b97f1c3f6aa"
+note = "Version tag v1.0.0 at the pinned public commit. Upstream lean/Envelope5/Core.lean is not vendored; TradingAllD builds against the patched Envelope4D/Core.lean of NonAbelianEnvelope4D (cross-library dependency). See PORTING.md."
+
+[[library]]
+id = "GravityWilsonHolonomy"
+name = "gravity (Wilson path holonomy)"
+repo = "https://github.com/StevenHrovat/gravity"
+license = "Apache-2.0"
+pin = "v4.34.0"
+directions = [37]
+covers = "Gauge covariance of oriented path holonomy and gauge invariance of closed real-trace Wilson loops"
+tier = 0
+plan = "vendored"
+census = "https://github.com/StevenHrovat/gravity"
+note = "Author tag d6-full. Selected modules are in docs/mass-gap/formal/AreaLaw. The formal subproject toolchain pins v4.34.0."
+commit = "eac8371b16fbb7cab3f97c3c9721b2c660db8506"
+
+[[library]]
+id = "QuantGrav"
+name = "QuantGrav selected causal-diamond dimension criteria"
+repo = "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone"
+license = "MIT"
+pin = "v4.37.0-rc1"
+directions = [35]
+covers = "Conditional causal-diamond finite-dimensionality criteria from area projections and closed cuts"
+tier = 0
+plan = "vendored"
+census = "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone"
+commit = "dde5da5271694de9c5e31b7a017e3efd7264011f"
+note = "Six unchanged modules at a fixed public commit. The results are conditional Hilbert-space statements based on the first version of Chandrasekaran's preprint."
+
+[[library]]
+id = "NullConeCornerClock"
+name = "Null-cone corner clock in a finite angular-cell model"
+repo = "https://github.com/shankch/null-cone-gravity-finiteness"
+license = "MIT"
+pin = "v4.36.0"
+directions = [35]
+covers = "Finite angular-cell bounds for a corner clock with real and integer areas"
+tier = 0
+plan = "vendored"
+census = "https://github.com/shankch/null-cone-gravity-finiteness"
+commit = "162cd57abb7e53d94b74db96c8f9699277074760"
+note = "One unchanged Lean module from formal/QGFormal. The author draft uses a finite corner cell regulator to study the normalized clock-admissible area configurations."
+
+[[library]]
+id = "Chandrasekaran2026"
+name = "OpenPhysicsForum causal-diamond dimension criteria"
+repo = "https://github.com/OpenPhysicsForum/null-cone-QG"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [35]
+covers = "Causal-diamond dimension bounds from boundary exchange and focusing budgets"
+tier = 0
+plan = "vendored"
+census = "https://github.com/OpenPhysicsForum/null-cone-QG"
+commit = "d50fdc9b58dd3040a1ef5cff1e637ea67705b3d5"
+note = "Five selected modules at a public commit. Reuses Atlas Physlib and the Mathlib Parseval lemma. See PORTING.md."
+
+[[library]]
+id = "PaperLib"
+name = "Google DeepMind Formal Papers shared library"
+repo = "https://github.com/google-deepmind/formal-papers"
+license = "Apache-2.0"
+pin = "v4.36.0 toolchain at 6fbdced1"
+commit = "6fbdced1be1cb1154052f19f5ca64052e32dc819"
+directions = [41, 46, 48, 50, 52]
+covers = "Supercritical Bernoulli bond percolation on the square lattice"
+tier = 0
+plan = "vendored"
+census = "https://github.com/google-deepmind/formal-papers"
+note = "Selected upper bound and supercritical probability estimate with 13 PaperLib dependencies; no GitHub Release. Reuses the pinned TauCeti product-measure files. Only direction 41 is mapped. Other surveyed topics, including sphere packing, diffusion and elasticity, remain reference material. Audit AI-generated megatheorem axioms before further selection."
+
+[[library]]
+id = "TauCeti"
+name = "Tau Ceti"
+repo = "https://github.com/TauCetiProject/TauCeti"
+license = "Apache-2.0"
+pin = "v4.36.0"
+commit = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+directions = [41]
+covers = "Infinite independent product measures"
+tier = 0
+plan = "dependency"
+census = "https://github.com/TauCetiProject/TauCeti"
+note = "Three unchanged probability modules required by PaperLib CP-17."
+
+[[library]]
+id = "GibbsMeasure"
+name = "GibbsMeasure (Cipollina)"
+repo = "https://github.com/or4nge19/GibbsMeasure"
+license = "Apache-2.0"
+pin = "v4.34.1"
+directions = [41]
+covers = "Dobrushin existence and uniqueness of a Gibbs measure for a quasilocal specification with weak dependence"
+tier = 0
+plan = "vendored"
+census = "https://github.com/or4nge19/GibbsMeasure"
+commit = "0be14fa913f7bbf29b27d72b104148430bb6e70d"
+note = "Selected theorem and its transitive module dependencies. See PORTING.md for Lean and Mathlib v4.37.0-rc2 compatibility changes."
+
+[[library]]
+id = "BettiPDE"
+name = "PDEAtlas"
+repo = "https://github.com/lean-dojo/PDEAtlas"
+license = "Apache-2.0"
+pin = "v4.36.0"
+directions = [44, 52]
+covers = "Selected PDEAtlas dependencies for Betti reciprocity and the Cole–Hopf transform"
+tier = 0
+plan = "vendored"
+commit = "5667695a5658fd715b2b0066e961f33fe056b258"
+census = "https://github.com/lean-dojo/PDEAtlas"
+note = "Only the necessary modules are copied into vendor/BettiPDE; see PORTING.md."
+
+[[library]]
+id = "AnalysisBase"
+name = "AnalysisBase-Public"
+repo = "https://github.com/Jacob24876/AnalysisBase-Public"
+license = "Apache-2.0"
+pin = "v4.29.1"
+directions = [45]
+covers = "Analysis and Fourier estimates required by the PL-16 Landau damping proof"
+tier = 3
+plan = "vendored"
+census = "https://github.com/Jacob24876/AnalysisBase-Public"
+commit = "a9f03762a62267ddfeddc2e5151c27ec637bf820"
+note = "Transitive dependency only, pinned by the LandauDamping-Public manifest. No independent Atlas proposition."
+
+[[library]]
+id = "LandauDamping"
+name = "LandauDamping-Public"
+repo = "https://github.com/Jacob24876/LandauDamping-Public"
+license = "Apache-2.0"
+pin = "v4.29.1"
+directions = [45]
+covers = "Nonlinear Landau damping on the torus for small data with analytic and Gevrey bounds"
+tier = 3
+plan = "vendored"
+census = "https://github.com/Jacob24876/LandauDamping-Public"
+commit = "6fc79bc704afe76a1782c4b9bbc52215343449f8"
+note = "The verified independent entry point is indexed as PL-16.1 with partial coverage. The moment and order restrictions are explicit. Human scientific review is pending."

@@ -131,7 +131,7 @@ theorem circleIntegral_of_tail {f : ℂ → ℂ} {A B : ℂ} {R : ℝ} (hR : 0 <
   rw [this, hr, circleIntegral_const_add_inv A B hR, zero_add]
 
 /-- `Γ/(2π i z) = (Γ/(2π i)) z⁻¹`. -/
-lemma tail_form (Γ : ℝ) (z : ℂ) : (Γ : ℂ) / (2 * π * I * z) = (Γ / (2 * π * I)) * z⁻¹ := by
+private lemma tail_form (Γ : ℝ) (z : ℂ) : (Γ : ℂ) / (2 * π * I * z) = (Γ / (2 * π * I)) * z⁻¹ := by
   field_simp
 
 /-- **FL-12.1 · Circulation of the far field.** If `W` is holomorphic outside the circle `|z| = R`
@@ -146,14 +146,14 @@ theorem circulation_eq {W : ℂ → ℂ} {U Γ R : ℝ} (hR : 0 < R)
   field_simp
 
 /-- `z⁻² = O(1)` at infinity. -/
-lemma isBigO_inv_sq_one : (fun z : ℂ => (z ^ 2)⁻¹) =O[cobounded ℂ] fun _ => (1 : ℂ) := by
+private lemma isBigO_inv_sq_one : (fun z : ℂ => (z ^ 2)⁻¹) =O[cobounded ℂ] fun _ => (1 : ℂ) := by
   refine IsBigO.of_bound 1 ?_
   filter_upwards [eventually_cobounded_le_norm 1] with z hz
   simp only [norm_inv, norm_pow, norm_one, one_mul]
   exact inv_le_one_of_one_le₀ (one_le_pow₀ hz)
 
 /-- `B z⁻¹ = O(1)` at infinity. -/
-lemma isBigO_inv_one (B : ℂ) : (fun z : ℂ => B * z⁻¹) =O[cobounded ℂ] fun _ => (1 : ℂ) := by
+private lemma isBigO_inv_one (B : ℂ) : (fun z : ℂ => B * z⁻¹) =O[cobounded ℂ] fun _ => (1 : ℂ) := by
   refine IsBigO.const_mul_left (IsBigO.of_bound 1 ?_) B
   filter_upwards [eventually_cobounded_le_norm 1] with z hz
   simp only [norm_inv, norm_one, one_mul]

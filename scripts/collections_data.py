@@ -23,9 +23,14 @@ def collections_data(theories, references, bib):
         for chunk in re.split(r"^@", path.read_text(), flags=re.M)[1:]:
             key = chunk.partition("\n")[0].partition("{")[2].rstrip(",").strip()
             originals[key] = "@" + chunk[:chunk.rfind("}") + 1]
+    roles = {}
+    for theory in theories:
+        for link in theory.get("references", []):
+            if link["roles"]:
+                roles.setdefault(link["key"], {})[theory["id"]] = link["roles"]
     papers = []
     for key, ids in references.items():
-        fields = {k: bib[key].get(k, "") for k in ("title", "author", "year", "doi", "eprint", "isbn")}
+        fields = {k: bib[key].get(k, "") for k in ("title", "author", "year", "doi", "eprint", "isbn", "openalex")}
         fields["title"] = fields["title"].replace("{", "").replace("}", "")
-        papers.append({**fields, "key": key, "bibtex": originals[key], "ids": ids})
+        papers.append({**fields, "key": key, "bibtex": originals[key], "ids": ids, "roles": roles.get(key, {})})
     return {"libraries": libraries, "papers": papers}

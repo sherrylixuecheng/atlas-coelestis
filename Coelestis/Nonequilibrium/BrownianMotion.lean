@@ -40,7 +40,7 @@ space. -/
 noncomputable def heatKernelEuclid (d : ℕ) (D t : ℝ) (r : EuclideanSpace ℝ (Fin d)) : ℝ :=
   Real.exp (-‖r‖ ^ 2 / (4 * D * t)) / Real.sqrt (4 * π * D * t) ^ d
 
-lemma heatKernel_eq_gaussianPDFReal {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+private lemma heatKernel_eq_gaussianPDFReal {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
     heatKernel D t = gaussianPDFReal 0 (Real.toNNReal (2 * D * t)) := by
   funext x
   have h : ((Real.toNNReal (2 * D * t) : NNReal) : ℝ) = 2 * D * t :=
@@ -86,7 +86,7 @@ theorem heatKernel_msd {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
   exact hv.symm
 
 
-lemma heatKernel_hasDerivAt_x {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (y : ℝ) :
+private lemma heatKernel_hasDerivAt_x {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (y : ℝ) :
     HasDerivAt (heatKernel D t) (-y / (2 * D * t) * heatKernel D t y) y := by
   have h1 : HasDerivAt (fun y : ℝ => -y ^ 2 / (4 * D * t)) (-(2 * y) / (4 * D * t)) y := by
     have := ((hasDerivAt_pow 2 y).neg).div_const (4 * D * t)
@@ -97,11 +97,11 @@ lemma heatKernel_hasDerivAt_x {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (y : ℝ) :
   field_simp
   ring
 
-lemma deriv_heatKernel_x {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+private lemma deriv_heatKernel_x {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
     deriv (heatKernel D t) = fun y => -y / (2 * D * t) * heatKernel D t y :=
   funext fun y => (heatKernel_hasDerivAt_x hD ht y).deriv
 
-lemma heatKernel_hasDerivAt_xx {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
+private lemma heatKernel_hasDerivAt_xx {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
     HasDerivAt (deriv (heatKernel D t))
       ((x ^ 2 / (4 * D ^ 2 * t ^ 2) - 1 / (2 * D * t)) * heatKernel D t x) x := by
   rw [deriv_heatKernel_x hD ht]
@@ -111,7 +111,7 @@ lemma heatKernel_hasDerivAt_xx {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
   field_simp
   ring
 
-lemma heatKernel_hasDerivAt_t {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
+private lemma heatKernel_hasDerivAt_t {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
     HasDerivAt (fun s => heatKernel D s x)
       ((x ^ 2 / (4 * D * t ^ 2) - 1 / (2 * t)) * heatKernel D t x) t := by
   have hc : 0 < 4 * π * D * t := by positivity
@@ -148,7 +148,7 @@ theorem heatKernel_diffusion_equation {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x :
     field_simp
 
 
-lemma heatKernelEuclid_toLp {d : ℕ} (D t : ℝ) (x : Fin d → ℝ) :
+private lemma heatKernelEuclid_toLp {d : ℕ} (D t : ℝ) (x : Fin d → ℝ) :
     heatKernelEuclid d D t (WithLp.toLp 2 x) = ∏ i, heatKernel D t (x i) := by
   rw [heatKernelEuclid, EuclideanSpace.real_norm_sq_eq]
   simp only [heatKernel, Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ,
@@ -163,11 +163,11 @@ theorem heatKernelEuclid_integral (d : ℕ) {D t : ℝ} (hD : 0 < D) (ht : 0 < t
   simp_rw [heatKernelEuclid_toLp]
   rw [integral_fintype_prod_volume_eq_pow, heatKernel_integral hD ht, one_pow]
 
-lemma integrable_heatKernel {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+private lemma integrable_heatKernel {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
     Integrable (heatKernel D t) :=
   Integrable.of_integral_ne_zero (by rw [heatKernel_integral hD ht]; exact one_ne_zero)
 
-lemma integrable_sq_mul_heatKernel {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+private lemma integrable_sq_mul_heatKernel {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
     Integrable (fun x => x ^ 2 * heatKernel D t x) :=
   Integrable.of_integral_ne_zero (by rw [heatKernel_msd hD ht]; positivity)
 

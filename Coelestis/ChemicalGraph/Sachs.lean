@@ -110,10 +110,10 @@ noncomputable def sachsCycles (S : Finset (Sym2 V)) : ℕ :=
 /-! ### Permutations along edges -/
 
 omit [Fintype V] [DecidableEq V] in
-lemma perm_apply_inv (σ : Perm V) (x : V) : σ (σ⁻¹ x) = x := (Perm.inv_eq_iff_eq.mp rfl).symm
+private lemma perm_apply_inv (σ : Perm V) (x : V) : σ (σ⁻¹ x) = x := (Perm.inv_eq_iff_eq.mp rfl).symm
 
 omit [Fintype V] [DecidableEq V] in
-lemma perm_inv_apply (σ : Perm V) (x : V) : σ⁻¹ (σ x) = x := Perm.inv_eq_iff_eq.mpr rfl
+private lemma perm_inv_apply (σ : Perm V) (x : V) : σ⁻¹ (σ x) = x := Perm.inv_eq_iff_eq.mpr rfl
 
 /-- The edges traversed by a permutation: `{i, σ i}` for every vertex `i` it moves. -/
 def permEdges (σ : Perm V) : Finset (Sym2 V) := σ.support.image (fun i => s(i, σ i))
@@ -137,7 +137,7 @@ lemma ne_of_mem_permEdges {σ : Perm V} {v w : V} (h : s(v, w) ∈ permEdges σ)
     rw [hwv] at h2
     exact h2 hv
 
-lemma permEdges_inv_subset (σ : Perm V) : permEdges σ⁻¹ ⊆ permEdges σ := by
+private lemma permEdges_inv_subset (σ : Perm V) : permEdges σ⁻¹ ⊆ permEdges σ := by
   intro e
   refine Sym2.ind (fun v w => ?_) e
   intro he
@@ -221,7 +221,7 @@ lemma apply_eq_self_iff_of_permEdges_eq {σ τ : Perm V} (h : permEdges σ = per
     · exact hσ (τ.injective (h1.trans hτ.symm))
   exact ⟨key h.symm, key h⟩
 
-lemma apply_apply_of_permEdges_eq {σ τ : Perm V} (h : permEdges σ = permEdges τ) {x : V}
+private lemma apply_apply_of_permEdges_eq {σ τ : Perm V} (h : permEdges σ = permEdges τ) {x : V}
     (hx : σ x = τ x) (hlong : τ (τ x) ≠ x) : σ (τ x) = τ (τ x) := by
   have hy : τ (τ x) ≠ τ x := fun e => hlong (by have h1 := τ.injective e; rw [h1, h1])
   have hm : s(τ x, τ (τ x)) ∈ permEdges σ := by
@@ -231,10 +231,10 @@ lemma apply_apply_of_permEdges_eq {σ τ : Perm V} (h : permEdges σ = permEdges
   · exact absurd (σ.injective (h1.trans hx.symm)) hlong
 
 omit [Fintype V] [DecidableEq V] in
-lemma pow_comm_apply (τ : Perm V) (n : ℕ) (y : V) : τ ((τ ^ n) y) = (τ ^ n) (τ y) := by
+private lemma pow_comm_apply (τ : Perm V) (n : ℕ) (y : V) : τ ((τ ^ n) y) = (τ ^ n) (τ y) := by
   rw [← Perm.mul_apply, ← pow_succ', pow_succ, Perm.mul_apply]
 
-lemma apply_pow_of_permEdges_eq {σ τ : Perm V} (h : permEdges σ = permEdges τ) {x : V}
+private lemma apply_pow_of_permEdges_eq {σ τ : Perm V} (h : permEdges σ = permEdges τ) {x : V}
     (hx : σ x = τ x) (hlong : τ (τ x) ≠ x) (n : ℕ) : σ ((τ ^ n) x) = τ ((τ ^ n) x) := by
   induction n with
   | zero => simpa using hx
@@ -277,7 +277,7 @@ lemma three_le_card_support_cycleOf_iff {τ : Perm V} {x : V} (hx : τ x ≠ x) 
     have h22 : (τ.cycleOf x).support.card = 2 := by omega
     rw [h22]
 
-lemma cycleOf_inv_apply_eq (τ : Perm V) (x : V) : τ.cycleOf (τ⁻¹ x) = τ.cycleOf x :=
+private lemma cycleOf_inv_apply_eq (τ : Perm V) (x : V) : τ.cycleOf (τ⁻¹ x) = τ.cycleOf x :=
   (Perm.SameCycle.cycleOf_eq (y := τ⁻¹ x)
     (Perm.sameCycle_symm_apply_right.2 (Perm.SameCycle.refl τ x))).symm
 
@@ -463,7 +463,7 @@ lemma ncard_supp_permEdges (σ : Perm V) (y : V) :
       Finset.mem_coe, Perm.mem_support_cycleOf_iff' hy]
     exact ⟨fun h => h.symm, fun h => h.symm⟩
 
-lemma card_image_eq_card_image {α β γ : Type*} [DecidableEq β] [DecidableEq γ] (s : Finset α)
+private lemma card_image_eq_card_image {α β γ : Type*} [DecidableEq β] [DecidableEq γ] (s : Finset α)
     (f : α → β) (g : α → γ) (h : ∀ x ∈ s, ∀ y ∈ s, f x = f y ↔ g x = g y) :
     (s.image f).card = (s.image g).card := by
   classical
@@ -574,7 +574,7 @@ lemma permEdges_subset_iff {σ : Perm V} {S : Finset (Sym2 V)} :
   simp [permEdges, Finset.image_subset_iff, Perm.mem_support]
 
 omit [Fintype V] in
-lemma eq_or_eq_of_card_eq_two {s : Finset V} (h : s.card = 2) {p q : V} (hp : p ∈ s) (hq : q ∈ s)
+private lemma eq_or_eq_of_card_eq_two {s : Finset V} (h : s.card = 2) {p q : V} (hp : p ∈ s) (hq : q ∈ s)
     (hpq : p ≠ q) {w : V} (hw : w ∈ s) : w = p ∨ w = q := by
   have hs : ({p, q} : Finset V) = s := Finset.eq_of_subset_of_card_le
     (by intro x hx; rw [Finset.mem_insert, Finset.mem_singleton] at hx
@@ -584,7 +584,7 @@ lemma eq_or_eq_of_card_eq_two {s : Finset V} (h : s.card = 2) {p q : V} (hp : p 
   simpa using hw
 
 omit [Fintype V] in
-lemma exists_ne_of_card_eq_two {s : Finset V} (h : s.card = 2) (p : V) : ∃ q ∈ s, q ≠ p := by
+private lemma exists_ne_of_card_eq_two {s : Finset V} (h : s.card = 2) (p : V) : ∃ q ∈ s, q ≠ p := by
   obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.1 h
   by_cases hx : x = p
   · exact ⟨y, by simp, fun e => hxy (hx.trans e.symm)⟩
@@ -609,7 +609,7 @@ lemma mem_shortcut_left {S : Finset (Sym2 V)} {u a b w : V} (hab : a ≠ b) (hau
   rw [mem_shortcut]
   simp [hab, hau]
 
-lemma shortcut_back {S : Finset (Sym2 V)} {u a b : V} {σ' : Perm V}
+private lemma shortcut_back {S : Finset (Sym2 V)} {u a b : V} {σ' : Perm V}
     (hσ' : permEdges σ' = shortcut S u a b) (hab : a ≠ b) (hau : a ≠ u) (hbu : b ≠ u)
     (ha2 : (sachsNbrs S a).card = 2) (hb2 : (sachsNbrs S b).card = 2)
     (huNb : u ∈ sachsNbrs S b) (hσa : σ' a = b) : σ' b = a ↔ s(a, b) ∈ S := by
@@ -638,7 +638,7 @@ lemma shortcut_back {S : Finset (Sym2 V)} {u a b : V} {σ' : Perm V}
       · exact absurd h hne
       · exact h
 
-lemma shortcut_step {S : Finset (Sym2 V)} {u a b : V} {σ' : Perm V}
+private lemma shortcut_step {S : Finset (Sym2 V)} {u a b : V} {σ' : Perm V}
     (hσ' : permEdges σ' = shortcut S u a b) (hu : σ' u = u) (hσa : σ' a = b)
     (hba : σ' b = a ↔ s(a, b) ∈ S) (hua : s(u, a) ∈ S) (hub : s(u, b) ∈ S)
     (hau : a ≠ u) (hbu : b ≠ u) (hab : a ≠ b) : permEdges (swap u b * σ') = S := by
@@ -689,7 +689,7 @@ lemma shortcut_step {S : Finset (Sym2 V)} {u a b : V} {σ' : Perm V}
     · exact key p q h hne hpq
     · rw [Sym2.eq_swap]; exact key q p h hne (by rw [Sym2.eq_swap]; exact hpq)
 
-lemma card_sachsNbrs_shortcut {S T : Finset (Sym2 V)} {u a b : V}
+private lemma card_sachsNbrs_shortcut {S T : Finset (Sym2 V)} {u a b : V}
     (hT : ∀ w, s(a, w) ∈ T ↔ w = b ∨ (w ≠ u ∧ s(a, w) ∈ S)) (huN : u ∈ sachsNbrs S a)
     (h2 : (sachsNbrs S a).card = 2) (hbu : b ≠ u) :
     (sachsNbrs T a).card = if b ∈ sachsNbrs S a then 1 else 2 := by
@@ -1105,7 +1105,7 @@ theorem sachs_coeff_two {R : Type*} [CommRing R] (G : SimpleGraph V) [DecidableR
   simp
 
 
-lemma isThreeCycle_apply_eq_or {σ : Perm V} (h3 : σ.IsThreeCycle) {p q : V}
+private lemma isThreeCycle_apply_eq_or {σ : Perm V} (h3 : σ.IsThreeCycle) {p q : V}
     (hp : p ∈ σ.support) (hq : q ∈ σ.support) (hpq : p ≠ q) : σ p = q ∨ σ q = p := by
   rw [(h3.support_eq_iff_mem_support).2 hp] at hq
   simp only [Finset.mem_insert, Finset.mem_singleton] at hq

@@ -1,0 +1,31 @@
+{
+  "area": "Chandrasekaran2026",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "Chandrasekaran2026",
+      "url": "https://github.com/OpenPhysicsForum/null-cone-QG",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations checked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Causal-diamond dimension bounds from boundary exchange and focusing budgets"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/2611.34924v1",
+      "evidence": [
+        "https://github.com/OpenPhysicsForum/null-cone-QG/blob/d50fdc9b58dd3040a1ef5cff1e637ea67705b3d5/Chandrasekaran2026/CausalDiamond/FiniteDimension/ExchangeTrace.lean",
+        "https://github.com/OpenPhysicsForum/null-cone-QG/blob/d50fdc9b58dd3040a1ef5cff1e637ea67705b3d5/Chandrasekaran2026/CausalDiamond/FiniteDimension/Basic.lean"
+      ],
+      "notes": "Upstream context: this is the upstream's conditional formalization, attributed to S. Pasterski, of arguments motivated by Chandrasekaran's unrefereed preprint (arXiv:2611.34924v1); the theorems are not statements from the preprint. GR-38 is a sibling entry from the same preprint, and GR-39 a sibling from an independent author's draft in the same null-cone programme. No causal-diamond geometry is defined; the statements concern an arbitrary complex Hilbert space or subspace. Boundary exchange is the inequality τ(a†bb†a) ≤ τ(a†a)τ(b†b) for a positive functional τ, and the focusing budget is a weighted Rayleigh-quotient bound. The boundary-exchange criterion (GR-40.1) assumes a positive functional on bounded operators of a complete complex Hilbert space, the exchange inequality, nonzero weight on every unit rank-one projection, and the operator lower bound exp(−s*) I ≤ C. It gives finite dimension and dim ≤ exp(s*) Re τ(C). The proof gives dim ≤ Re τ(1); C enters only through monotonicity, Re τ(1) ≤ exp(s*) Re τ(C). The independent focusing criterion (GR-40.2 and GR-40.3, the spectral-counting part) uses a Hilbert basis indexed by finitely supported occupation numbers, strictly positive mode costs with finitely many modes costing at most Q*, and a summable basis-weighted budget at most Q* times squared norm for every vector in the chosen subspace. This subspace has finite dimension bounded by the number of admitted occupations. The selected theorems assume these algebraic and spectral inputs. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

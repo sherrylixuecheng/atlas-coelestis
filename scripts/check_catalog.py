@@ -12,7 +12,8 @@ listed.  Exits non-zero on any error.
 Active propositions record `id`, `name` and `lean`, with optional `kind`, `source`, `file`, `reviewed` and
 `depends`. `file` specifies an exact file within a directory-backed source, relative to its library
 root. Each review and prerequisite list applies only to its own proposition. A retired proposition
-keeps its id with `retired = true` and a `note`.
+keeps its id with `retired = true` and a `note`. Use a theory-level `crosslist` of active
+proposition IDs to index another theory’s declarations without re-registering them.
 """
 import argparse
 import json
@@ -24,12 +25,13 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 
 import graph
+from reference_roles import check_references
 
 ROOT = Path(__file__).resolve().parent.parent
-STATUS = {"todo", "stated", "proved", "disputed", "imported", "imported-partial", "imported-statement"}
+STATUS = {"todo", "port-pending", "proof-written", "proved-partial", "stated", "proved", "disputed", "imported", "imported-improved", "imported-partial", "imported-statement", "imported-statement-extended"}
 SETTING = {"finite-dim", "discrete", "continuum", "assumption-based"}
 REQUIRED = {"id", "name", "who", "year", "setting", "status"}
-OPTIONAL = {"propositions", "contribution", "from", "depends", "generalizes", "approximates", "equivalent", "note", "ref", "module", "lean", "reviewed", "by"}
+OPTIONAL = {"port_sources", "draft_modules", "coverage", "extensions", "crosslist", "propositions", "contribution", "from", "depends", "generalizes", "approximates", "equivalent", "note", "ref", "ref_roles", "module", "lean", "reviewed", "by"}
 PROPOSITION_REQUIRED = {"id", "name", "lean"}
 PROPOSITION_OPTIONAL = {"kind", "source", "file", "reviewed", "depends"}
 # A `proved` entry names its module (`QuantumFoundations.Variational`) and theorems (`lean`). The statement
@@ -132,6 +134,20 @@ def upstream_line(library, path, line):
 
 
 def upstream_path(library, path):
+    if library == "KrennGu" and path.endswith(".lean"):
+        return "formal/all-orders/" + ("Solution.lean" if path == "KrennGu/Solution.lean" else path)
+    if library == "NullConeCornerClock" and (path.endswith(".lean") or path == "lean-toolchain"):
+        return "formal/QGFormal/" + path
+    if library == "GravityWilsonHolonomy" and (path.endswith(".lean") or path == "lean-toolchain"):
+        return "docs/mass-gap/formal/" + path
+    if library == "DynamicTheoryFEP" and path.endswith(".lean"):
+        return "code/lean/" + path
+    if library == "DynamicTheoryGRSM" and path.endswith(".lean"):
+        return "Layer2/Lean/" + path
+    if library == "CallensBGK":
+        return "03_Lean4_Topological_Censorship/src/" + path
+    if library == "LSIWindowedDoob":
+        return "lean/" + path
     if library == "SuperchannelOrderTwo":
         return "artifact/lean/" + path
     if library == "GarryNS3D":
@@ -154,7 +170,8 @@ def upstream_path(library, path):
         return "lean/" + path
     if library == "SupportLeakageSSH":
         return "lean/" + path
-    if library in {"ChiralWeylWitness", "ConstLinkSU2", "FiveQubitPauliWitness"}:
+    if library in {"ChiralWeylWitness", "ConstLinkSU2", "FiveQubitPauliWitness",
+                   "NonAbelianEnvelope4D", "AllDNonAbelianEnvelope"}:
         return "lean/" + path
     if library == "LoomSciPhys":
         return "lean/" + path
@@ -166,7 +183,7 @@ def upstream_path(library, path):
         return "theory/cDFT_Lean/" + path
     if library == "DaviesTwoLevelBalance":
         return "lean/" + path
-    if library == "Z2OpenGaugeIncidence":
+    if library in {"Z2OpenGaugeIncidence", "Z2RectGaugeIncidence"}:
         return "lean/" + path
     if library == "PairMotion":
         return "bloch_math/lean/" + path
@@ -273,11 +290,13 @@ def upstream_path(library, path):
                 "HubbardMoments": "lean/",
                 "AtomsLean": "lean/",
                 "FrameBus": "lean/",
+                "ThreeQubitMubEntropy": "Proof/",
                 "DoubleSlitPhase": "lean_project/",
                 "QuantumStorage": "lean/",
                 "ThermalizingUnitaries": "lean/",
                 "CliffordRadon": "lean/",
                 "WeylMagic": "lean/",
+                "GaugeGapLean": "formal/lean/",
                 "TorusLatticePhysics": "lean4/",
                 "PhysicsPRAudit": "lean/",
                 "ZeroOneCRNT": "formal/",
@@ -336,6 +355,55 @@ def retired_ids(path=ROOT / "catalog" / "retired" / "theories.toml"):
     if not path.exists():
         return {}
     return {t["id"]: t["merged_into"] for t in tomllib.loads(path.read_text())["theory"]}
+
+
+def check_port(t, sources):
+    """Keep unverified vendor anchors separate from admitted sources."""
+    if t.get("status") != "port-pending":
+        return "port_sources requires port-pending" if "port_sources" in t else None
+    if t.keys() & {"from", "propositions", "module", "lean", "reviewed", "draft_modules"}:
+        return "pending ports cannot carry admission or local draft fields"
+    refs = t.get("port_sources")
+    if not isinstance(refs, list) or not refs or not all(isinstance(r, str) for r in refs):
+        return "port-pending requires a non-empty port_sources list"
+    if len(set(refs)) != len(refs):
+        return "duplicate port source"
+    for ref in refs:
+        lib, _, anchor = ref.partition(":")
+        module, _, decl = anchor.partition("#")
+        if lib not in sources or not re.fullmatch(r"\w+(?:\.\w+)*", module) or not decl:
+            return f"invalid port source {ref!r}, expected library:Module#theorem"
+        folder = ROOT / "vendor" / lib
+        file = folder / (module.replace(".", "/") + ".lean")
+        if not file.is_file() or not file.resolve().is_relative_to(folder.resolve()) or not declaration_line(file, decl):
+            return f"missing vendored declaration for {ref!r}"
+    return None
+
+
+def draft_sources(t):
+    """Resolve only explicit draft records. Never infer admission from a build artifact."""
+    if t.get("status") not in ("proof-written", "proved-partial", "imported-partial") and not (
+            t.get("status") == "imported-improved" and t.get("coverage") == "partial"):
+        raise ValueError("draft_modules requires a draft or partial status")
+    modules = t.get("draft_modules", [])
+    if not isinstance(modules, list) or not modules or not all(
+            isinstance(m, str) and re.fullmatch(r"[A-Za-z_]\w*\.[A-Za-z_]\w*", m) for m in modules):
+        raise ValueError("draft_modules must list local Direction.Module names")
+    if len(modules) != len(set(modules)):
+        raise ValueError("duplicate draft module")
+    paths = []
+    for module in modules:
+        for tree in ("CoelestisStatements", "CoelestisTest", "Coelestis"):
+            base = ROOT / tree
+            path = base / (module.replace(".", "/") + ".lean")
+            if not path.is_file() or not path.resolve().is_relative_to(base.resolve()):
+                raise ValueError(f"missing or invalid draft file {path.relative_to(ROOT)}")
+        code = re.sub(r'/-.*?-/|--[^\n]*|"(?:\\.|[^"\\])*"', '', path.read_text(), flags=re.S)
+        if not re.search(r"(?m)^\s*(?:theorem|lemma)\s+", code) or re.search(
+                r"\b(?:sorry|admit|sorryAx|axiom)\b", code):
+            raise ValueError(f"{module} needs a theorem or lemma without proof placeholders")
+        paths.append(path)
+    return paths
 
 
 def check_proved(where, t):
@@ -445,7 +513,7 @@ def check_proposition_source(theory, prop, where, sources, registry):
     kind = prop.get("kind", "theorem")
     if kind not in ("theorem", "statement"):
         return [f"{where}: kind must be theorem or statement"]
-    if kind == "statement" and ("source" not in prop or theory.get("status") != "imported-statement"):
+    if kind == "statement" and ("source" not in prop or theory.get("status") not in ("imported-statement", "imported-statement-extended")):
         return [f"{where}: a Prop definition requires an imported-statement source"]
     if "source" not in prop:
         if "file" in prop:
@@ -511,7 +579,7 @@ def check_propositions(theory, where, sources, registry):
     return errors
 
 
-PROOF_MODELS = {"Claude Opus 5.5 medium", "GPT-6.2 Sol medium"}
+PROOF_MODELS = {"Claude Opus 5.5 medium", "GPT-6.2 Sol medium", "GPT-6 Luna"}
 
 
 PORT_MODELS = PROOF_MODELS | {"GPT-6.1 Sol medium", "GPT-6.1 Sol high", "GPT-6 Luna high", "unknown"}
@@ -525,6 +593,64 @@ def port_credits():
                 or not (ROOT / "vendor" / rel).is_file() or model not in PORT_MODELS):
             raise ValueError(f"Invalid port credit: {path} = {model!r}")
     return credits
+
+
+def check_declaration_ownership(theories):
+    """One active record per Lean constant. Other theories link to that record."""
+    errors, owners, active = [], {}, {}
+    local_results = set()
+    for tid, theory in sorted(theories.items()):
+        for prop in theory.get("propositions", []):
+            if prop.get("retired"):
+                continue
+            pid = prop["id"]
+            name = prop["lean"].removeprefix("_root_.")
+            if name in owners:
+                errors.append(f"{pid}: {name} already registered as {owners[name]}. "
+                              "Use crosslist for another theory.")
+            owners.setdefault(name, pid)
+            if prop.get("kind") != "statement":
+                active[pid] = tid
+                if (theory.get("status") == "proved" and theory.get("contribution") in ("direct", "derived")
+                        and not prop.get("source") and prop["lean"] in theory.get("lean", [])):
+                    local_results.add(pid)
+    for tid, theory in sorted(theories.items()):
+        statement_extended = theory.get("status") == "imported-statement-extended"
+        improved = theory.get("status") == "imported-improved" or statement_extended
+        if improved:
+            if theory.get("coverage") not in ("partial", "full"):
+                errors.append(f"{tid}: improved imports need partial or full coverage")
+            if not any(p.get("source") and not p.get("retired") and
+                       (statement_extended or p.get("kind") != "statement")
+                       for p in theory.get("propositions", [])):
+                errors.append(f"{tid}: extended imports need an active upstream declaration")
+            if any(k in theory for k in ("by", "module", "lean")):
+                errors.append(f"{tid}: keep local proof credits on the extension owner")
+        elif "coverage" in theory or "extensions" in theory:
+            errors.append(f"{tid}: coverage and extensions require an extended import")
+        refs = theory.get("crosslist", [])
+        if not isinstance(refs, list) or not all(isinstance(pid, str) for pid in refs):
+            errors.append(f"{tid}: crosslist must be a list of proposition IDs")
+            continue
+        if theory.get("status") == "proved-partial" and not any(
+                pid in active and active[pid] != tid and theories[active[pid]]["status"] == "proved"
+                for pid in refs):
+            errors.append(f"{tid}: proved-partial requires a crosslisted local proof")
+        if len(set(refs)) != len(refs):
+            errors.append(f"{tid}: duplicate crosslist entry")
+        if improved:
+            ext = theory.get("extensions")
+            if not isinstance(ext, list) or not ext or not all(isinstance(p, str) for p in ext):
+                errors.append(f"{tid}: extensions must be a nonempty list of proposition IDs")
+            elif len(ext) != len(set(ext)) or not set(ext) <= set(refs):
+                errors.append(f"{tid}: extensions must be distinct members of crosslist")
+            else:
+                for pid in sorted(set(ext) - local_results):
+                    errors.append(f"{tid}: {pid} must identify a direct or derived Atlas proof")
+        for pid in refs:
+            if pid not in active or active[pid] == tid:
+                errors.append(f"{tid}: crosslist target {pid} must be an active theorem or lemma in another theory")
+    return errors
 
 
 def check(catalogs, registry=None):
@@ -561,6 +687,15 @@ def check(catalogs, registry=None):
                 errors.append(f"{where}: an imported status needs a non-empty `from`")
             if t.get("from") and not (str(t.get("status", "")).startswith("imported") or t.get("status") == "proved"):
                 errors.append(f"{where}: `from` is only for imported entries or proofs built on the source")
+            if problem := check_port(t, sources):
+                errors.append(f"{where}: {problem}")
+            if t.get("status") == "proof-written" or "draft_modules" in t:
+                try:
+                    draft_sources(t)
+                except ValueError as exc:
+                    errors.append(f"{where}: {exc}")
+            if t.get("status") in ("proof-written", "proved-partial") and ("module" in t or "lean" in t):
+                errors.append(f"{where}: keep admitted declarations on their proved owner")
             if "contribution" in t:
                 if t.get("status") != "proved" or t["contribution"] not in ("direct", "derived", "wrapper", "prior-project"):
                     errors.append(f"{where}: invalid local proof contribution")
@@ -570,11 +705,7 @@ def check(catalogs, registry=None):
                 errors += check_propositions(t, where, sources, registry)
             if t.get("status") == "proved":
                 errors += check_proved(where, t)
-            ref = t.get("ref", [])
-            if not isinstance(ref, list):
-                errors.append(f"{where}: `ref` is a list of keys in catalog/refs/*.bib")
-            else:
-                errors += [f"{where}: ref {k!r} is not in catalog/refs/*.bib" for k in ref if k not in bib]
+            errors += check_references(t, bib, where)
             for src in t.get("from", []):
                 repo, _, entry = src.partition(":")
                 entry, _, decl = entry.partition("#")
@@ -603,6 +734,7 @@ def check(catalogs, registry=None):
                for where, repo, m in unbuilt if m not in imported]
     if not errors:  # links between theories: see scripts/graph.py
         theories = {t["id"]: {**t, "dir": d} for d, _, t, _ in entries}
+        errors += check_declaration_ownership(theories)
         errors += graph.check_links(theories)[0]
         errors += graph.check_proposition_links(theories)
     return errors, entries
@@ -663,15 +795,17 @@ def main():
         if new not in live:
             errors.append(f"retired/theories.toml:{old}: merged_into {new} is not a catalogue entry")
 
-    print(f"{'ph':>2} {'dir':>3}  {'title':45} {'total':>5} {'proved':>6} {'imported':>8} {'todo':>4}")
+    totals = Counter(t["status"] for _, _, t, _ in entries)
+    print("Ports pending:", totals["port-pending"], "Local drafts:", totals["proof-written"], "Partial local coverage:", totals["proved-partial"])
+    print(f"{'ph':>2} {'dir':>3}  {'title':45} {'total':>5} {'proved':>6} {'imported':>8} {'draft':>5} {'partial':>7} {'ports':>5} {'todo':>4}")
     by_dir = {}
     for d, title, t, ph in entries:
         by_dir.setdefault((ph, d, title), Counter())[t["status"]] += 1
     for (ph, d, title), c in sorted(by_dir.items()):
         imported = sum(v for k, v in c.items() if k.startswith("imported"))
-        print(f"{ph:>2} {d:>3}  {title:45} {sum(c.values()):>5} {c['proved']:>6} {imported:>8} {c['todo']:>4}")
-    unverified = sum(1 for _, _, t, _ in entries if not t.get("ref"))
-    print(f"\n{len(entries)} theories; {unverified} without a verified reference.")
+        print(f"{ph:>2} {d:>3}  {title:45} {sum(c.values()):>5} {c['proved']:>6} {imported:>8} {c['proof-written']:>5} {c['proved-partial']:>7} {c['port-pending']:>5} {c['todo']:>4}")
+    unlinked = sum(1 for _, _, t, _ in entries if not t.get("ref"))
+    print(f"\n{len(entries)} theories; {unlinked} without a bibliography link.")
     print(f"Explanations: {explained}/{len(entries)} written, {len(explain_reviewed)} reviewed.")
     if registry is not None:
         used = {s.partition(":")[2].partition("#")[0] for _, _, t, _ in entries for s in t.get("from", []) if s.startswith("FormalChem:")}

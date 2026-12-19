@@ -121,4 +121,18 @@ theorem franckCondon (d : ℝ) (ψ : FormalFock Unit ℂ) (hVac : lowerLowering 
       Real.exp (-huangRhys d) * huangRhys d ^ n / n.factorial := by
   sorry
 
+theorem poisson_hasSum (S : ℝ) :
+    HasSum (fun n : ℕ => Real.exp (-S) * S ^ n / n.factorial) 1 := by
+  sorry
+
+theorem poisson_factorialMoment (S : ℝ) (k : ℕ) :
+    HasSum (fun n : ℕ => ((n.descFactorial k : ℕ) : ℝ) *
+      (Real.exp (-S) * S ^ n / n.factorial)) (S ^ k) := by
+  sorry
+
+theorem eigen_coeff (α : ℂ) (v : ℕ → ℂ)
+    (hEig : ∀ n : ℕ, (Real.sqrt ((n : ℝ) + 1) : ℂ) * v (n + 1) = α * v n) (n : ℕ) :
+    v n = v 0 * α ^ n / (Real.sqrt n.factorial : ℂ) := by
+  sorry
+
 end Coelestis.VibrationRotation

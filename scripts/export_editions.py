@@ -14,6 +14,19 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
+def snapshot(theories):
+    statuses, coverage = {}, {}
+    for t in theories:
+        statuses[t["id"]] = t["status"]
+        if t["status"] in ("imported-improved", "imported-statement-extended"):
+            coverage[t["id"]] = t["coverage"]
+    return {"statuses": statuses, **({"coverage": coverage} if coverage else {})}
+
+
+def same_state(edition, state):
+    return all(edition.get(k, {}) == state.get(k, {}) for k in ("statuses", "coverage"))
+
+
 def main():
     if git("rev-parse", "--is-shallow-repository").strip() == b"true":
         raise SystemExit("A full history is needed for catalogue snapshots.")
@@ -24,19 +37,22 @@ def main():
                 if git("ls-tree", root, "--", "site/editions.json") else [])
     for row in revisions.decode().splitlines():
         commit, date = row.split()
-        statuses = {}
+        theories = []
         with tarfile.open(fileobj=io.BytesIO(git("archive", commit, "catalog"))) as archive:
             for f in archive:
                 if f.isfile() and Path(f.name).match("catalog/*.toml"):
                     data = tomllib.loads(archive.extractfile(f).read().decode())
-                    statuses.update({t["id"]: t["status"] for t in data["theory"]})
-        if statuses and (not editions or statuses != editions[-1]["statuses"]):
-            editions.append(dict(commit=commit, date=date, statuses=statuses))
+                    theories.extend(data["theory"])
+        state = snapshot(theories)
+        if theories and (not editions or not same_state(editions[-1], state)):
+            editions.append(dict(commit=commit, date=date, **state))
     # Archive past states only. The current catalogue is in sky.json and
     # cannot embed the ID of the commit that will contain this file.
-    current = {t["id"]: t["status"] for path in (ROOT / "catalog").glob("[0-9]*.toml")
-               for t in tomllib.loads(path.read_text())["theory"]}
-    if editions and editions[-1]["statuses"] == current:
+    current = snapshot(
+        t for path in (ROOT / "catalog").glob("[0-9]*.toml")
+        for t in tomllib.loads(path.read_text())["theory"]
+    )
+    if editions and same_state(editions[-1], current):
         editions.pop()
     (ROOT / "site/editions.json").write_text(json.dumps(editions, separators=(",", ":")))
     print([(e["commit"][:7], len(e["statuses"])) for e in editions])

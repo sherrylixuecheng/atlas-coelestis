@@ -17,14 +17,12 @@
   --ivory:#eee4d1;
   --ink-page:#182d44;
   --rubric:#823f2c;
-  --patina:#75a698;
   --display:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif;
   --display-zh:"Noto Serif SC","Songti SC",Georgia,serif;
   --serif:Georgia,"Songti SC","Noto Serif SC",serif;
   --script:Pinyon,MaShan,"Snell Roundhand",Georgia,serif;
   --body:Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --space:4px;
   --gutter:clamp(16px,3vw,32px);
   --tool-title:clamp(28px,4vw,36px);
   --brass-frame:inset 0 0 0 4px var(--sky),inset 0 0 0 5px var(--gold-soft),0 24px 84px #01060dc4;
@@ -43,3 +41,8 @@
   :root {--focus-time:0ms;--reveal-time:0ms;--turn-time:0ms}
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.proof-evidence, .sandbox-mark {display:block; margin:.35em 0; font:normal .91rem/1.55 var(--serif); overflow-wrap:anywhere}
+.proof-evidence summary {cursor:pointer; font-weight:600; text-decoration:underline dotted; text-underline-offset:.2em}
+.proof-evidence code {display:block; font:normal .78rem/1.5 var(--mono); overflow-wrap:anywhere}
+.proof-evidence details {margin:0 0 .35em; padding-inline-start:.75em; border-inline-start:1px solid currentColor}

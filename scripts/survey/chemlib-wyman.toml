@@ -6,7 +6,7 @@ id = "BC-13"
 name = "Wyman linkage relation for ligand binding"
 status = "imported"
 setting = "assumption-based"
-note = "In a finite binding model, n times the change in log median X activity equals the negative integral of the difference in mean Y uptake (X count n minus X count 0) over log Y activity. Both sectors must have positive support. The theorem does not assume n is the largest X count."
+note = "In a finite binding model, n times the change in log median X activity equals the negative integral of the difference in mean Y uptake (X count n minus X count 0) over log Y activity. Both sectors must have positive support. The theorem does not assume n is the largest X count. Source and scope. Chowdhury and Chanda, Eqs. 5, 11 and 24–25, describe binding free energy, median activity and heterotropic linkage. The finite-sector log-ratio identity here follows by differentiating the two sector weights and integrating over log effector activity."
 
 [upstream]
 repo = "https://github.com/FormalChem/chemlib"

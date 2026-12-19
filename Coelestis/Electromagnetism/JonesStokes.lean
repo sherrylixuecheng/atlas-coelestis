@@ -37,7 +37,8 @@ states) or, more generally, as any positive semidefinite `J`.
 
 Convention: the sign of `S₃` (handedness) follows the Jones-vector phase convention `E_j = a_j e^{iδ_j}`
 above, with `S₃ = 2a₁a₂ sin(δ₂ − δ₁)` as in Born & Wolf; authors with the opposite time convention
-`e^{+iωt}` get the opposite sign of `S₃`. No theorem below depends on this sign.
+`e^{+iωt}` get the opposite sign of `S₃`. The Stokes inequality and linear-polarizer
+formulas are unchanged by this sign change.
 
 **Not covered here.** The derivation of transverse plane waves from Maxwell's equations (EL-06; the
 Physlib harmonic-wave polarization ellipse is not linked formally), Mueller matrices as 4 × 4 real

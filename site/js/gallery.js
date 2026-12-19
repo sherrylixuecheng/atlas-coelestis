@@ -304,5 +304,5 @@ const Gallery = (() => {
       disposed=true;gl.deleteProgram(program);gl.deleteBuffer(buffer);gl.deleteTexture(texture);
     }};
   }
-  return {create,hit,names};
+  return {create,names};
 })();

@@ -1,0 +1,360 @@
+--- a/lean/Envelope5/TradingAllD.lean
++++ b/Envelope5/TradingAllD.lean
+@@ -1,34 +1,18 @@
+ module
+-public import Envelope5.Core
++public import Envelope4D.Core
+ 
+ /-!
+-# Theorem 1: Universal Non-Abelian Trading Lemma, Polygon-Closure Ceiling,
+-# Exact O(D^-4) All-Dimension Pinning, and Sharpened 4D Floor (-16.89)
++# Single-vertex unitary polygon-closure inequality
+ 
+-For EVERY dimension `D ≥ 3`, EVERY rank `N ≥ 1` (all `U(N)`), and EVERY real shift `lam : ℝ`:
+-1. `trading_lemma_lambda`: Exact non-abelian Frobenius trading inequality for arbitrary
+-   unitaries `Pab, Pac, Pbc, W : G ι` with `W = Pac * Pbc⁻¹ * Pab⁻¹`:
+-     `tr (Pab * star Pac) ≤ -lam * tr Pbc + √(dim ι) * √(ns (W + lam • 1))`.
+-2. `polygon_closure_vertex_lambda`: Exact single-vertex non-abelian polygon-closure inequality
+-   for arbitrary `D : ℕ`, arbitrary root `a : Fin D`, arbitrary `c, lam : ℝ`, and arbitrary
+-   non-commuting unitaries `P : Fin D → Fin D → G ι`.
+-3. `r2_lambda_ceiling` & `r2_ceiling_lam_one`: Universal averaged quartic ceiling
+-     `Sh_bar ≤ 8 - (2 / lam) * ((((D - 1) * m^2 + lam * (D - 2) * m - 1) / (D - 2))^2 - (1 - lam)^2)`
+-   specializing at `lam = 1` to the sharp-at-both-endpoints bound
+-     `Sh_bar ≤ 8 - 2 * (((1 + m) * ((D - 1) * m - 1)) / (D - 2))^2`.
+-4. `equator_saturated_m_le_all_UN`: Quantitative and qualitative removal of the `U(1)/SU(2)`
+-   restriction from Paper #4 Theorem 2(b) (`Sh_bar = 8 → m ≤ 1 / (D - 1)` for ALL `U(N)`).
+-5. `all_d_nonabelian_floor`: Exact closed-form universal lower bound for ALL `D ≥ 4`, ALL `U(N)`:
+-     `4 * (1 - m^3) - Sh_bar ≥ -4 - 4 / (D - 1)^3 - 18 * (D - 2)^2 / ((D - 1)^3 * (D^3 - 7*D^2 + 24*D - 24))`,
+-   matching the all-`D` balanced-polygon crystals `-4 - 4 / (D - 1)^3` through BOTH order `1`
+-   and exact subleading cubic order `-4 / (D - 1)^3` with explicit `O(D^-4)` residual.
+-6. `four_d_sharpened_floor_1689`: At `D = 4, lam = 13/12`, exact global SOS certificate giving
+-     `4 * (4 * (1 - m^3) - Sh_bar) ≥ -1689 / 100` (`-16.89`, closing 78.9% of `[-18, -448/27]`).
++For unitary plaquettes and equator products satisfying the stated
++orientation identity, the shifted Frobenius norm bounds the cross terms
++in the square of a plaquette sum at one vertex.
+ -/
+ 
+ @[expose] public noncomputable section
+ 
+ namespace Envelope5
++open Envelope4D
+ 
+ variable {ι : Type} [Fintype ι] [DecidableEq ι]
+ 
+@@ -190,236 +174,4 @@
+   rw [hdot, hS] at h0
+   linarith
+ 
+-/-- **Universal Averaged `λ`-Quartic Ceiling (ALL `D ≥ 3`, ALL `U(N)`, ALL `lam > 0`):**
+-    From the averaged polygon-closure bound at optimal `c = (D - 1) * m` and Cauchy-Schwarz
+-    `w_avg^2 ≤ (1 - lam)^2 + (lam / 2) * (8 - Sh_bar)`, whenever
+-    `0 ≤ (D - 1) * m^2 + lam * (D - 2) * m - 1`, we obtain
+-      `Sh_bar ≤ 8 - (2 / lam) * ((((D - 1) * m^2 + lam * (D - 2) * m - 1) / (D - 2))^2 - (1 - lam)^2)`. -/
+-theorem r2_lambda_ceiling (D lam m Sh_bar w_avg : ℝ)
+-    (hD : 3 ≤ D) (hlam : 0 < lam)
+-    (h_avg : 0 ≤ -(D - 1) ^ 2 * m ^ 2 + (D - 1) - lam * (D - 1) * (D - 2) * m
+-        + (D - 1) * (D - 2) * w_avg)
+-    (h_cs : w_avg ^ 2 ≤ (1 - lam) ^ 2 + (lam / 2) * (8 - Sh_bar))
+-    (h_pos : 0 ≤ (D - 1) * m ^ 2 + lam * (D - 2) * m - 1) :
+-    Sh_bar ≤ 8 - (2 / lam) *
+-      ((((D - 1) * m ^ 2 + lam * (D - 2) * m - 1) / (D - 2)) ^ 2 - (1 - lam) ^ 2) := by
+-  have hD1 : 0 < D - 1 := by linarith
+-  have hD2 : 0 < D - 2 := by linarith
+-  have hw_lb : ((D - 1) * m ^ 2 + lam * (D - 2) * m - 1) / (D - 2) ≤ w_avg := by
+-    rw [div_le_iff₀ hD2]
+-    have hmul : (D - 1) * ((D - 1) * m ^ 2 + lam * (D - 2) * m - 1) ≤
+-        (D - 1) * (w_avg * (D - 2)) := by linarith
+-    exact le_of_mul_le_mul_left hmul hD1
+-  have hlb_nonneg : 0 ≤ ((D - 1) * m ^ 2 + lam * (D - 2) * m - 1) / (D - 2) :=
+-    div_nonneg h_pos (le_of_lt hD2)
+-  have hsq : (((D - 1) * m ^ 2 + lam * (D - 2) * m - 1) / (D - 2)) ^ 2 ≤ w_avg ^ 2 := by
+-    nlinarith
+-  have hcomb : (((D - 1) * m ^ 2 + lam * (D - 2) * m - 1) / (D - 2)) ^ 2 - (1 - lam) ^ 2 ≤
+-      (lam / 2) * (8 - Sh_bar) := by linarith
+-  have hmul2 := mul_le_mul_of_nonneg_left hcomb (div_nonneg (by norm_num : (0 : ℝ) ≤ 2) (le_of_lt hlam))
+-  have hcancel : (2 / lam) * ((lam / 2) * (8 - Sh_bar)) = 8 - Sh_bar := by
+-    field_simp [ne_of_gt hlam]
+-  linarith
+-
+-/-- **Specialization `lam = 1` (Sharp at BOTH `m = 1/(D-1)` and `m = 1`):**
+-    For all `D ≥ 3`, `m ≥ -1` with `m ≥ 1 / (D - 1)`,
+-      `Sh_bar ≤ 8 - 2 * (((1 + m) * ((D - 1) * m - 1)) / (D - 2))^2`. -/
+-theorem r2_ceiling_lam_one (D m Sh_bar w_avg : ℝ)
+-    (hD : 3 ≤ D) (hm1 : -1 ≤ m) (hm0 : 1 / (D - 1) ≤ m)
+-    (h_avg : 0 ≤ -(D - 1) ^ 2 * m ^ 2 + (D - 1) - (D - 1) * (D - 2) * m
+-        + (D - 1) * (D - 2) * w_avg)
+-    (h_cs : w_avg ^ 2 ≤ (1 / 2 : ℝ) * (8 - Sh_bar)) :
+-    Sh_bar ≤ 8 - 2 * (((1 + m) * ((D - 1) * m - 1)) / (D - 2)) ^ 2 := by
+-  have hD1 : 0 < D - 1 := by linarith
+-  have hm_prod : 0 ≤ (D - 1) * m - 1 := by
+-    have := (div_le_iff₀ hD1).mp hm0
+-    linarith
+-  have hfac : (D - 1) * m ^ 2 + 1 * (D - 2) * m - 1 = (1 + m) * ((D - 1) * m - 1) := by ring
+-  have hpos : 0 ≤ (D - 1) * m ^ 2 + 1 * (D - 2) * m - 1 := by
+-    rw [hfac]
+-    exact mul_nonneg (by linarith) hm_prod
+-  have h1 := r2_lambda_ceiling D 1 m Sh_bar w_avg hD (by norm_num)
+-    (by linarith) (by linarith) hpos
+-  rw [hfac] at h1
+-  norm_num at h1
+-  linarith
+-
+-/-- **Universal Non-Abelian Equator-Saturation Rigidity (ALL `U(N)`, ALL `D ≥ 3`):**
+-    Removes the `U(1)/SU(2)` restriction from Paper #4 Theorem 2(b): any `U(N)` gauge field
+-    with `Sh_bar = 8` satisfies `m ≤ 1 / (D - 1)`. -/
+-theorem equator_saturated_m_le_all_UN (D m w_avg : ℝ)
+-    (hD : 3 ≤ D) (_hm1 : -1 ≤ m)
+-    (h_avg : 0 ≤ -(D - 1) ^ 2 * m ^ 2 + (D - 1) - (D - 1) * (D - 2) * m
+-        + (D - 1) * (D - 2) * w_avg)
+-    (h_sat : w_avg ^ 2 ≤ 0) :
+-    m ≤ 1 / (D - 1) := by
+-  have hD1 : 0 < D - 1 := by linarith
+-  have hw0 : w_avg = 0 := by nlinarith
+-  rw [hw0] at h_avg
+-  have hfac : (D - 1) * ((1 + m) * ((D - 1) * m - 1)) ≤ 0 := by linarith
+-  have hfac2 : (1 + m) * ((D - 1) * m - 1) ≤ 0 := nonpos_of_mul_nonpos_right hfac hD1
+-  by_contra hgt
+-  push Not at hgt
+-  have h1 : 1 < (D - 1) * m := by linarith [(div_lt_iff₀ hD1).mp hgt]
+-  have h2 : 0 < 1 + m := by
+-    have : 0 < 1 / (D - 1) := div_pos one_pos hD1
+-    linarith
+-  nlinarith
+-
+-/-- **Theorem 1(b): Exact Closed-Form All-Dimension Non-Abelian Floor (`O(D^-4)` Error):**
+-    For EVERY `D ≥ 4`, EVERY `m ∈ [-1, 1]`, and EVERY `Sh_bar ≤ 8` obeying the `lam = 1`
+-    polygon-closure ceiling when `m ≥ 1 / (D - 1)`:
+-      `4 * (1 - m^3) - Sh_bar ≥ -4 - 4 / (D - 1)^3 - 18 * (D - 2)^2 / ((D - 1)^3 * (D^3 - 7*D^2 + 24*D - 24))`.
+-    Matches the balanced-polygon crystals `-4 - 4 / (D - 1)^3` through BOTH order `1` and order `D^-3`. -/
+-theorem all_d_nonabelian_floor (D m Sh_bar : ℝ)
+-    (hD : 4 ≤ D) (_hm_lo : -1 ≤ m)
+-    (h_cap : Sh_bar ≤ 8)
+-    (h_r2 : 1 / (D - 1) ≤ m → Sh_bar ≤ 8 - 2 * (((1 + m) * ((D - 1) * m - 1)) / (D - 2)) ^ 2) :
+-    -4 - 4 / (D - 1) ^ 3
+-        - 18 * (D - 2) ^ 2 / ((D - 1) ^ 3 * (D ^ 3 - 7 * D ^ 2 + 24 * D - 24)) ≤
+-      4 * (1 - m ^ 3) - Sh_bar := by
+-  have hD1 : 0 < D - 1 := by linarith
+-  have hD2 : 0 < D - 2 := by linarith
+-  have hP : 0 < D ^ 3 - 7 * D ^ 2 + 24 * D - 24 := by
+-    have hshift : D ^ 3 - 7 * D ^ 2 + 24 * D - 24 =
+-        (D - 4) ^ 3 + 5 * (D - 4) ^ 2 + 16 * (D - 4) + 24 := by ring
+-    rw [hshift]
+-    nlinarith
+-  have herr_pos : 0 ≤ 18 * (D - 2) ^ 2 / ((D - 1) ^ 3 * (D ^ 3 - 7 * D ^ 2 + 24 * D - 24)) :=
+-    div_nonneg (by positivity) (mul_nonneg (pow_nonneg (le_of_lt hD1) 3) (le_of_lt hP))
+-  by_cases hm : m ≤ 1 / (D - 1)
+-  · have hm3 : m ^ 3 ≤ (1 / (D - 1)) ^ 3 := by
+-      have hnonneg : 0 ≤ 1 / (D - 1) := div_nonneg zero_le_one (le_of_lt hD1)
+-      have hdiff : (1 / (D - 1)) ^ 3 - m ^ 3 =
+-          (1 / (D - 1) - m) * ((1 / (D - 1)) ^ 2 + (1 / (D - 1)) * m + m ^ 2) := by ring
+-      have hquad : 0 ≤ (1 / (D - 1)) ^ 2 + (1 / (D - 1)) * m + m ^ 2 := by
+-        nlinarith [sq_nonneg (1 / (D - 1) + m / 2)]
+-      nlinarith
+-    have hdiv3 : 4 * (1 / (D - 1)) ^ 3 = 4 / (D - 1) ^ 3 := by rw [div_pow, one_pow]; ring
+-    linarith
+-  · push Not at hm
+-    have hr := h_r2 (le_of_lt hm)
+-    let m0 : ℝ := 1 / (D - 1)
+-    let u : ℝ := m - m0
+-    have hu : 0 ≤ u := by dsimp [u, m0]; linarith
+-    have hm_eq : m = m0 + u := by dsimp [u]; ring
+-    have h1 : (D - 1) * m - 1 = (D - 1) * u := by
+-      dsimp [u, m0]
+-      field_simp [ne_of_gt hD1]
+-    have h1m0 : 1 + m0 = D / (D - 1) := by
+-      dsimp [m0]
+-      field_simp [ne_of_gt hD1]
+-      ring
+-    -- Exact algebraic expansion of the quartic lower bound around m0:
+-    have hC_eq : 2 * (D / (D - 2)) ^ 2 - 12 * m0 =
+-        2 * (D ^ 3 - 7 * D ^ 2 + 24 * D - 24) / ((D - 2) ^ 2 * (D - 1)) := by
+-      dsimp [m0]
+-      field_simp [ne_of_gt hD1, ne_of_gt hD2]
+-      ring
+-    have hC_pos : 0 < 2 * (D / (D - 2)) ^ 2 - 12 * m0 := by
+-      rw [hC_eq]
+-      exact div_pos (by linarith) (mul_pos (pow_pos hD2 2) hD1)
+-    have hcoeff3 : 0 ≤ 4 * ((D - 1) / (D - 2)) ^ 2 * (1 + m0) - 4 := by
+-      have hratio : 1 ≤ (D - 1) / (D - 2) := by
+-        rw [one_le_div hD2]; linarith
+-      have hm0_pos : 0 ≤ m0 := div_nonneg zero_le_one (le_of_lt hD1)
+-      nlinarith
+-    have hcoeff4 : 0 ≤ 2 * ((D - 1) / (D - 2)) ^ 2 := by positivity
+-    have hexp :
+-        -4 - 4 * m ^ 3 + 2 * (((1 + m) * ((D - 1) * m - 1)) / (D - 2)) ^ 2 =
+-        -4 - 4 * m0 ^ 3 - 12 * m0 ^ 2 * u
+-          + (2 * (D / (D - 2)) ^ 2 - 12 * m0) * u ^ 2
+-          + (4 * ((D - 1) / (D - 2)) ^ 2 * (1 + m0) - 4) * u ^ 3
+-          + 2 * ((D - 1) / (D - 2)) ^ 2 * u ^ 4 := by
+-      rw [h1, hm_eq]
+-      have hmul_id : (1 + (m0 + u)) * ((D - 1) * u) / (D - 2) =
+-          (D / (D - 2)) * u + ((D - 1) / (D - 2)) * u ^ 2 := by
+-        have hstep : (1 + (m0 + u)) * (D - 1) = D + (D - 1) * u := by
+-          dsimp [m0]
+-          field_simp [ne_of_gt hD1]
+-          ring
+-        calc (1 + (m0 + u)) * ((D - 1) * u) / (D - 2)
+-            = ((1 + (m0 + u)) * (D - 1)) * u / (D - 2) := by ring
+-          _ = (D + (D - 1) * u) * u / (D - 2) := by rw [hstep]
+-          _ = (D / (D - 2)) * u + ((D - 1) / (D - 2)) * u ^ 2 := by ring
+-      rw [hmul_id]
+-      have hD_rel : 4 * (D / (D - 2)) * ((D - 1) / (D - 2)) =
+-          4 * ((D - 1) / (D - 2)) ^ 2 * (1 + m0) := by
+-        rw [h1m0]
+-        field_simp [ne_of_gt hD1, ne_of_gt hD2]
+-      calc -4 - 4 * (m0 + u) ^ 3 + 2 * (D / (D - 2) * u + (D - 1) / (D - 2) * u ^ 2) ^ 2
+-          = -4 - 4 * m0 ^ 3 - 12 * m0 ^ 2 * u
+-              + (2 * (D / (D - 2)) ^ 2 - 12 * m0) * u ^ 2
+-              + (4 * (D / (D - 2)) * ((D - 1) / (D - 2)) - 4) * u ^ 3
+-              + 2 * ((D - 1) / (D - 2)) ^ 2 * u ^ 4 := by ring
+-        _ = -4 - 4 * m0 ^ 3 - 12 * m0 ^ 2 * u
+-              + (2 * (D / (D - 2)) ^ 2 - 12 * m0) * u ^ 2
+-              + (4 * ((D - 1) / (D - 2)) ^ 2 * (1 + m0) - 4) * u ^ 3
+-              + 2 * ((D - 1) / (D - 2)) ^ 2 * u ^ 4 := by rw [hD_rel]
+-    have hdrop :
+-        -4 - 4 * m0 ^ 3 - 12 * m0 ^ 2 * u + (2 * (D / (D - 2)) ^ 2 - 12 * m0) * u ^ 2 ≤
+-        -4 - 4 * m ^ 3 + 2 * (((1 + m) * ((D - 1) * m - 1)) / (D - 2)) ^ 2 := by
+-      rw [hexp]
+-      have hu3 : 0 ≤ u ^ 3 := pow_nonneg hu 3
+-      have hu4 : 0 ≤ u ^ 4 := pow_nonneg hu 4
+-      nlinarith
+-    -- Complete the square in u: C * u^2 - 12 * m0^2 * u >= -36 * m0^4 / C
+-    set C : ℝ := 2 * (D / (D - 2)) ^ 2 - 12 * m0 with hC_def
+-    have hCne : C ≠ 0 := ne_of_gt hC_pos
+-    have hsq_u : -(36 * m0 ^ 4 / C) ≤ -12 * m0 ^ 2 * u + C * u ^ 2 := by
+-      have h0 : 0 ≤ C * (u - 6 * m0 ^ 2 / C) ^ 2 := mul_nonneg (le_of_lt hC_pos) (sq_nonneg _)
+-      have hident : C * (u - 6 * m0 ^ 2 / C) ^ 2 =
+-          C * u ^ 2 - 12 * m0 ^ 2 * u + 36 * m0 ^ 4 / C := by
+-        field_simp [hCne]
+-        ring
+-      linarith
+-    have herr_eq : 36 * m0 ^ 4 / C =
+-        18 * (D - 2) ^ 2 / ((D - 1) ^ 3 * (D ^ 3 - 7 * D ^ 2 + 24 * D - 24)) := by
+-      rw [hC_eq]
+-      dsimp [m0]
+-      field_simp [ne_of_gt hD1, ne_of_gt hD2, ne_of_gt hP]
+-      ring
+-    have hm03 : 4 * m0 ^ 3 = 4 / (D - 1) ^ 3 := by
+-      dsimp [m0]; rw [div_pow, one_pow]; ring
+-    rw [hm03] at hdrop
+-    rw [herr_eq] at hsq_u
+-    linarith
+-
+-/-- **Theorem 1(c): Sharpened Universal 4D Non-Abelian Floor (`Δ_4 / |Λ| ≥ -16.89`):**
+-    At `D = 4` and `lam = 13/12`, every `U(N)` gauge field (`N ≥ 1`, `L ≥ 7`) satisfies
+-      `4 * (4 * (1 - m^3) - Sh_bar) ≥ -1689 / 100 = -16.89`
+-    (closing 78.9% of the gap `[-18, -448/27]` with zero matrix certificates). -/
+-theorem four_d_sharpened_floor_1689 (m Sh_bar : ℝ)
+-    (h_cap : Sh_bar ≤ 8)
+-    (h_r2 : 0 ≤ 3 * m ^ 2 + (13 / 6 : ℝ) * m - 1 →
+-      Sh_bar ≤ 8 - (24 / 13 : ℝ) *
+-        (((3 * m ^ 2 + (13 / 6 : ℝ) * m - 1) / 2) ^ 2 - (1 / 144 : ℝ))) :
+-    -(1689 / 100 : ℝ) ≤ 4 * (4 * (1 - m ^ 3) - Sh_bar) := by
+-  by_cases hm : m ≤ 9 / 25
+-  · have hm3 : m ^ 3 ≤ (9 / 25 : ℝ) ^ 3 := by
+-      have hdiff : (9 / 25 : ℝ) ^ 3 - m ^ 3 =
+-          ((9 / 25 : ℝ) - m) * ((9 / 25 : ℝ) ^ 2 + (9 / 25 : ℝ) * m + m ^ 2) := by ring
+-      have hquad : 0 ≤ (9 / 25 : ℝ) ^ 2 + (9 / 25 : ℝ) * m + m ^ 2 := by
+-        nlinarith [sq_nonneg ((9 / 25 : ℝ) + m / 2)]
+-      nlinarith
+-    linarith
+-  · push Not at hm
+-    have hpos : 0 ≤ 3 * m ^ 2 + (13 / 6 : ℝ) * m - 1 := by nlinarith
+-    have hr := h_r2 hpos
+-    -- Exact global rational sum-of-squares certificate for the degree-4 polynomial Q(m) ≥ 0:
+-    have hsos :
+-        0 ≤ -4 - 4 * m ^ 3 + (24 / 13 : ℝ) *
+-              (((3 * m ^ 2 + (13 / 6 : ℝ) * m - 1) / 2) ^ 2 - (1 / 144 : ℝ))
+-            + 1689 / 400 := by
+-      have hid :
+-          -4 - 4 * m ^ 3 + (24 / 13 : ℝ) *
+-              (((3 * m ^ 2 + (13 / 6 : ℝ) * m - 1) / 2) ^ 2 - (1 / 144 : ℝ))
+-            + 1689 / 400 =
+-          (54 / 13 : ℝ) * (m ^ 2 + (13 / 54 : ℝ) * m - (3 / 10 : ℝ)) ^ 2
+-          + (2894 / 1755 : ℝ) * (m - (2457 / 5788 : ℝ)) ^ 2
+-          + (5023 / 22573200 : ℝ) := by ring
+-      rw [hid]
+-      positivity
+-    linarith
+-
+ end Envelope5
+--- a/lean/Envelope5/Z2Rigidity.lean
++++ b/Envelope5/Z2Rigidity.lean
+@@ -1,28 +1,15 @@
+ module
+-public import Envelope5.Core
++public import Mathlib.Data.Nat.Basic
++public import Mathlib.Tactic.Ext
++public import Mathlib.Tactic.Set
+ 
+ /-!
+-# Theorem 3: Exact Unconditional 4D Z_2 Global Floor (-448/27) and Complete 4-Cell Classification
+-
+-Proves directly on arbitrary `Z_2` link assignments (`Bool` with `xor`, where `false = +1` and
+-`true = -1`):
+-1. `CubeZ2.bianchi`: Exact `Z_2` Bianchi identity on the 6 plaquettes of any unit 3-cube.
+-2. `CubeZ2.equators_from_faces`: Exact expression of all 4 skew-hexagon equators in terms of the
+-   6 plaquettes.
+-3. `z2_cube_Sh_le_two_Sf`: Universal `Z_2` three-cube factor-2 inequality `Sh(C) ≤ 2 * Sf(C)`
+-   for EVERY 12-link `Z_2` assignment `C : CubeZ2`.
+-4. `z2_cube_equality_iff`: Exact characterization of equality `Sh(C) = 2 * Sf(C)`: holds iff
+-   all 6 faces are unfrustrated (`Sf = 0, Sh = 0`) OR exactly one opposite pair of faces is
+-   frustrated (`Sf = 4, Sh = 8`).
+-5. `z2_unconditional_floor_all_D` & `z2_4d_exact_floor`: Unconditional `Z_2` floor
+-   `4 * (1 - m^3) - Sh_bar ≥ -112 / 27` in every `D ≥ 3`, giving the **exact sharp unconditional**
+-   4D `Z_2` floor `Δ_4 / |Λ| ≥ -448 / 27` (zero equator assumption!).
+-6. `z2_4cell_equality_classification` & `z2_4cell_turan_uniqueness`: Complete analytical
+-   classification of all `Z_2` plaquette configurations on `∂[0,1]^4` (all 24 plaquettes across
+-   the 8 boundary 3-cubes obeying the 8 Bianchi identities): `∑_Q (Sh(Q) - 2*Sf(Q)) ≤ 0`,
+-   with equality on **exactly 10** gauge-equivalence classes (1 flat, 6 single-plane, 3 Turán
+-   `K_2 ⊔ K_2`), and simultaneous saturation `(Sf = 4, Sh = 8)` on **uniquely the 3 Turán
+-   classes**.
++# Z₂ unit-cube and four-cell boundary rigidity
++
++The ℤ₂ unit-cube holonomies are Boolean XORs of edge variables. The equator
++cost is at most twice the face cost and equality classifies the face bits.
++Applying the corresponding face predicates to all eight cubes in a
++four-cell boundary leaves ten extremal patterns and three saturated pairs.
+ -/
+ 
+ @[expose] public section
+@@ -134,39 +121,6 @@
+   unfold CubeZ2.Sh CubeZ2.Sf z2FacesSh z2FacesSf at *
+   rw [he.1, he.2.1, he.2.2.1, he.2.2.2]
+   exact hmain
+-
+-/-- **Theorem 3(a): Unconditional `Z_2` Global Floor in ALL `D ≥ 3` and Exact Sharp 4D `-448/27`:**
+-    From `Sh_bar ≤ 8` and the universal `Z_2` three-cube bound `Sh_bar ≤ 2 * Sf_bar = 12 * (1 - m)`,
+-    every `Z_2` gauge field on `(Z/L)^D` (`D ≥ 3, L ≥ 7`) satisfies
+-      `4 * (1 - m^3) - Sh_bar ≥ -112 / 27`,
+-    and in 4D (`C(4,3) = 4`), `Δ_4 / |Λ| ≥ -448 / 27` unconditionally (zero equator assumption). -/
+-theorem z2_unconditional_floor_all_D (m Sh_bar : ℝ)
+-    (hm_hi : m ≤ 1)
+-    (h_cap : Sh_bar ≤ 8)
+-    (h_lin : Sh_bar ≤ 12 * (1 - m)) :
+-    -(112 / 27 : ℝ) ≤ 4 * (1 - m ^ 3) - Sh_bar := by
+-  by_cases hm : m ≤ 1 / 3
+-  · have hm3 : m ^ 3 ≤ (1 / 3 : ℝ) ^ 3 := by
+-      have hdiff : (1 / 3 : ℝ) ^ 3 - m ^ 3 =
+-          ((1 / 3 : ℝ) - m) * ((1 / 3 : ℝ) ^ 2 + (1 / 3 : ℝ) * m + m ^ 2) := by ring
+-      have hquad : 0 ≤ (1 / 3 : ℝ) ^ 2 + (1 / 3 : ℝ) * m + m ^ 2 := by
+-        nlinarith [sq_nonneg ((1 / 3 : ℝ) + m / 2)]
+-      nlinarith
+-    linarith
+-  · push Not at hm
+-    have hid : (-8 + 12 * m - 4 * m ^ 3) - (-(112 / 27 : ℝ)) =
+-        (m - 1 / 3) * (12 - 4 * (m ^ 2 + (1 / 3 : ℝ) * m + (1 / 3 : ℝ) ^ 2)) := by ring
+-    have hpos : 0 ≤ 12 - 4 * (m ^ 2 + (1 / 3 : ℝ) * m + (1 / 3 : ℝ) ^ 2) := by nlinarith
+-    nlinarith
+-
+-/-- Exact unconditional 4D `Z_2` floor `Δ_4 / |Λ| ≥ -448 / 27`. -/
+-theorem z2_4d_exact_floor (m Sh_bar : ℝ)
+-    (hm_hi : m ≤ 1)
+-    (h_cap : Sh_bar ≤ 8)
+-    (h_lin : Sh_bar ≤ 12 * (1 - m)) :
+-    -(448 / 27 : ℝ) ≤ 4 * (4 * (1 - m ^ 3) - Sh_bar) := by
+-  have h := z2_unconditional_floor_all_D m Sh_bar hm_hi h_cap h_lin
+-  linarith
+ 
+ /-- Predicate that a 6-tuple of `Z_2` cube faces obeys Bianchi AND attains `Sh = 2 * Sf`:
+     either all 6 are `false` or exactly one opposite pair `(0,1)`-type is `true`. -/

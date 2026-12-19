@@ -10,8 +10,13 @@ const Atlas = (() => {
   const statuses = {
     proved: ['本库证明（含封装）','Local proofs incl. wrappers',0],
     imported: ['上游已形式化','Upstream proofs',1],
+    'imported-improved': ['✦ 引入并拓展','✦ Imported & extended',2],
     'imported-partial': ['部分覆盖','Partial coverage',2],
+    'imported-statement-extended': ['上游陈述与本库拓展','Statement with local extensions',2],
     'imported-statement': ['上游仅有陈述','Upstream statements',2],
+    'port-pending': ['源码已移植 · 待核验','Source ported · verification pending',2],
+    'proof-written': ['已有证明稿 · 待核验','Proof draft · verification pending',2],
+    'proved-partial': ['本库部分证明','Partial local proof',2],
     stated: ['本库陈述','Local statements',2],
     todo: ['待形式化','To be formalized',3],
     disputed: ['存疑','Disputed',2]
@@ -24,7 +29,12 @@ const Atlas = (() => {
     ctx.beginPath(); ctx.moveTo(x-4,y-3.5); ctx.lineTo(x+2,y); ctx.lineTo(x-4,y+3.5); ctx.stroke();
   };
   // Fully covered: proved here or imported with an upstream proof.
-  const covered = status => status === 'proved' || status === 'imported';
+  function covered(entry) {
+    const status = entry?.status ?? entry;
+    return status === 'proved' || status === 'imported' ||
+      (['imported-improved','imported-statement-extended'].includes(status) && entry.coverage === 'full');
+  }
+  const magnitude = t => ['imported-improved','imported-statement-extended'].includes(t.status) && covered(t) ? 1 : statuses[t.status]?.[2] ?? 3;
   const download = (name,text,type) => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text],{type}));
@@ -75,8 +85,8 @@ const Atlas = (() => {
     return {byId,neighbours,walk,shortest};
   }
   function hasProof(th, prop) {
-    return ['proved','imported','imported-partial','imported-statement'].includes(th.status)
+    return ['proved','imported','imported-improved','imported-partial','imported-statement','imported-statement-extended'].includes(th.status)
       && (prop ? prop.kind!=='statement' : th.propositions?.some(p=>p.kind!=='statement'));
   }
-  return {hasProof,plateRadius,fields,statuses,translator,statusLabel,covered,download,edgeColors,chevron,escape,graph};
+  return {hasProof,magnitude,plateRadius,fields,statuses,translator,statusLabel,covered,download,edgeColors,chevron,escape,graph};
 })();

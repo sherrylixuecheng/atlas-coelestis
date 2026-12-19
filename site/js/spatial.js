@@ -36,8 +36,13 @@ const AtlasSpatial = (() => {
       rays.push(ray);
       [node.x,node.y,node.z] = ray.map(value => value*distance);
     }
-    // Faint distant dust is never indexed, connected or pickable.
-    seed = 1609;
+    return stardust();
+  }
+
+  // Faint distant dust is never indexed, connected or pickable.
+  function stardust() {
+    let seed=1609;
+    const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
     return Array.from({length:5200}, (_,i) => {
       const t = random()*Math.PI*2;
       const y = i%2 ? random()*2-1 : .48*Math.sin(t+.15)+(random()+random()-1)*.29;
@@ -46,7 +51,7 @@ const AtlasSpatial = (() => {
     });
   }
 
-  function create({stars, graph, select, focus, open, immersive = false}) {
+  function create({stars, graph, select, focus, open, immersive = false, universe = false}) {
     const nodes = stars.map(({id,x,y,z,dir,status,mag}) => ({id,x,y,z:z ?? depthOf(dir),dir,status,mag}));
     const edges = [], seen = new Set();
     for (const star of stars) {
@@ -85,6 +90,10 @@ const AtlasSpatial = (() => {
       if (!record || typeof callback !== 'function') return false;
       callback(record);
       return true;
+    }
+    if (universe) {
+      const clusters=KG.universeLayout(nodes,edges);
+      return {nodes,edges,resolve,dispatch,clusters,dust:stardust()};
     }
     return {nodes,edges,resolve,dispatch,dust:immersive ? surround(nodes) : []};
   }

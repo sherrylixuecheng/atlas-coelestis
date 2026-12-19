@@ -128,5 +128,5 @@ window.SpatialRooms = (() => {
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open','');
     return {close};
   }
-  return {open, records, decade, shelfEntries, readNote};
+  return {open, decade, shelfEntries, readNote};
 })();

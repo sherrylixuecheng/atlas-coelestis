@@ -1,0 +1,31 @@
+{
+  "area": "QuantGrav",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "QuantGrav",
+      "url": "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.37.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations checked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Conditional causal-diamond finite-dimensionality criteria from area projections and closed cuts"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/2611.34924v1",
+      "evidence": [
+        "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone/blob/dde5da5271694de9c5e31b7a017e3efd7264011f/QuantGrav/Diamond/AxiomFive.lean",
+        "https://github.com/MBasala/lean_proof_an_algebraic_quantization_of_gravity_from_the_null_cone/blob/dde5da5271694de9c5e31b7a017e3efd7264011f/QuantGrav/Diamond/ClosedCuts.lean"
+      ],
+      "notes": "Upstream context: QuantGrav is a critical formalization of Chandrasekaran's unrefereed preprint (arXiv:2611.34924v1). GR-40 is a sibling entry from the same preprint, and GR-39 a sibling from an independent author's draft in the same null-cone programme. No spacetime or null-cone geometry is defined; the diamond is a Hilbert space carrying supplied spectral families. GR-38.1 assumes a complete complex Hilbert space with the supplied DiamondSetup of clock and area spectral families and AreaBoundAt at the stated clock cutoff. Finite-dimensionality of the clock projection range is equivalent to a uniform bound on sums of squared area-projection norms over its finite orthonormal families. Under AreaBoundAt each such sum equals the family size, so the criterion reduces to: finite-dimensional if and only if orthonormal families have bounded size. Upstream concludes that the preprint's condition and its finite-dimension conclusion are one statement. GR-38.2 is a no-go counterexample: it exhibits open gluing for the identity on an infinite-dimensional complex Hilbert space with a Hilbert basis, while the closed partial traces are unbounded. Open gluing holds for every bounded operator, so it cannot bound partial traces. GR-38.3 assumes a uniformly positive squared-norm lower bound for the cut map. In the infinite-dimensional case it assumes arbitrarily large finite orthonormal cuts with a uniform negative response margin and a uniform lower bound on their modeled closed amplitudes. These hypotheses imply finite-dimensionality. That cut hypothesis is the upstream author's own (H3c, not stated in the preprint) and cannot hold in infinite dimension, so it is equivalent to the conclusion; the cut response Δ is a free real number. The formalization takes the spectral families, area bound and closed-cut inputs as hypotheses. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

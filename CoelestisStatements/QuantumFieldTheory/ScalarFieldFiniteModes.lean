@@ -1,0 +1,33 @@
+import BosonicLean.Fock.Ladder
+import Mathlib.Algebra.Lie.Basic
+
+/-!
+# QF-65 · Commutator of a scalar field with finitely many modes
+
+On the formal bosonic Fock space, a finite-mode field is a sum of annihilation
+operators with complex weights and creation operators with the conjugate weights.
+The mode CCR reduce its commutator to a scalar multiple of the identity.
+The mode cutoff alone supplies no support statement in spacetime.
+-/
+
+namespace Coelestis.QuantumFieldTheory
+
+open BosonicLean.Fock
+open scoped BigOperators ComplexConjugate
+
+attribute [local instance] LieRing.ofAssociativeRing
+
+/-- The formal scalar field with annihilation coefficients `z` and conjugate
+creation coefficients, summed over a finite list of mode labels. -/
+noncomputable def scalarFieldModes {ι : Type*} (s : Finset ι) (z : ι → ℂ) :
+    Module.End ℂ (FormalFock ι ℂ) :=
+  ∑ i ∈ s, (z i • FormalFock.annihilate i + (conj (z i)) • FormalFock.create i)
+
+/-- The field commutator is the signed pairing of the two profiles times the identity. -/
+theorem scalarFieldModes_commutator {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (z w : ι → ℂ) :
+    ⁅scalarFieldModes s z, scalarFieldModes s w⁆ =
+      (∑ i ∈ s, (z i * conj (w i) - conj (z i) * w i)) • 1 := by
+  sorry
+
+end Coelestis.QuantumFieldTheory

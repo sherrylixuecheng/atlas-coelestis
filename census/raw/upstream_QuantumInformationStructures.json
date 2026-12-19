@@ -1,0 +1,34 @@
+{
+  "area": "QuantumInformationStructures",
+  "searched": "2026-12-16",
+  "entries": [
+    {
+      "name": "QuantumInformationStructures",
+      "url": "https://github.com/quantum-atlas-ai/quantum-information-structures",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0",
+      "last_push": "2026-12-11",
+      "size": "one selected Lean module",
+      "sorry": "selected closure checked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "QI-97.1: The two specified SLD representatives commute",
+            "QI-97.2: The SLD-form QFI matrix of the specified certificate is the identity",
+            "QI-97.3: L₁ satisfies the SLD equation L₁ρ₀ + ρ₀L₁ = 2∂₁ρ for the specified certificate",
+            "QI-97.4: L₂ satisfies the SLD equation L₂ρ₀ + ρ₀L₂ = 2∂₂ρ for the specified certificate"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/quantum-atlas-ai/quantum-information-structures/tree/c54b84ed6e50c8940b06a2a4586acf1a0f828123",
+        "https://github.com/quantum-atlas-ai/quantum-information-structures/blob/c54b84ed6e50c8940b06a2a4586acf1a0f828123/QuantumInformationStructures/QFIAttainability.lean",
+        "https://github.com/quantum-atlas-ai/quantum-information-structures/blob/c54b84ed6e50c8940b06a2a4586acf1a0f828123/NOTICE"
+      ],
+      "notes": "Fixed public export. A Mathlib-only module provides the particular rational SLD and QFI identities. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

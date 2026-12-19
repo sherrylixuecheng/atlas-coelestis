@@ -1,0 +1,38 @@
+import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Tactic
+
+/-!
+# QF-29 · Local gauge averaging with a Haar probability
+
+At zero source a gauge-invariant configuration measure gives zero expectation
+to any integrable orbit-centered observable. The local group may be infinite,
+with normalized Haar measure, and the configuration space may already be
+an infinite product. Fubini requires integrability of the joint observable.
+Construction of invariant Gibbs measures and source removal are separate steps.
+-/
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+namespace Coelestis.QuantumFieldTheory
+
+/-- An invariant probability measure only sees the local Haar average of the observable. -/
+theorem haar_localGauge_expectation_eq_average
+    {G Ω : Type*} [Group G] [MeasurableSpace G] [MeasurableSpace Ω] [MulAction G Ω]
+    (haar : Measure G) [IsProbabilityMeasure haar] (μ : Measure Ω) [IsFiniteMeasure μ]
+    (A : Ω → ℝ) (hInvariant : ∀ g : G, MeasurePreserving (fun x : Ω => g • x) μ μ)
+    (hJoint : Integrable (fun p : G × Ω => A (p.1 • p.2)) (haar.prod μ)) :
+    (∫ x, A x ∂μ) = ∫ x, (∫ g, A (g • x) ∂haar) ∂μ := by
+  sorry
+/-- Elitzur vanishing on a general configuration space under a local gauge symmetry. -/
+theorem haar_localGauge_expectation_zero
+    {G Ω : Type*} [Group G] [MeasurableSpace G] [MeasurableSpace Ω] [MulAction G Ω]
+    (haar : Measure G) [IsProbabilityMeasure haar] (μ : Measure Ω) [IsFiniteMeasure μ]
+    (A : Ω → ℝ) (hInvariant : ∀ g : G, MeasurePreserving (fun x : Ω => g • x) μ μ)
+    (hJoint : Integrable (fun p : G × Ω => A (p.1 • p.2)) (haar.prod μ))
+    (hCentered : ∀ᵐ x ∂μ, (∫ g, A (g • x) ∂haar) = 0) :
+    ∫ x, A x ∂μ = 0 := by
+  sorry
+end Coelestis.QuantumFieldTheory

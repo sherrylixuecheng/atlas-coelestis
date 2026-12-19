@@ -22,6 +22,9 @@ name = "Coelestis"
 # it proves exactly that statement (scripts/comparator.py and CONTRIBUTING.md).
 [[lean_lib]]
 name = "CoelestisStatements"
+# The Stark challenge uses verified witnesses from the proof tree. Build it independently
+# so the aggregate cannot import both copies of the Wannier–Stark declarations.
+globs = ["CoelestisStatements", "CoelestisStatements.SolidElectronic.StarkLadderMaximalDomain"]
 
 # Unit tests for definitions and statements: non-vacuity witnesses and known answers.
 [[lean_lib]]
@@ -171,7 +174,7 @@ leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
 [[lean_lib]]
 name = "LeanMechanics"
 srcDir = "vendor/lean-mechanics"
-roots = ["ClassicalMechanics.DimensionalAnalysis", "ClassicalMechanics.Hamiltonian", "ClassicalMechanics.LiouvilleFlow", "ClassicalMechanics.Noether", "ClassicalMechanics.NormalModes", "ClassicalMechanics.Particles", "ClassicalMechanics.SmallOscillations", "ClassicalMechanics.Vector", "ClassicalMechanics.Virial", "ContinuumMechanics.Elastostatics.Korn", "ContinuumMechanics.Elastostatics.NavierLame", "ContinuumMechanics.Elastostatics.Torsion", "ContinuumMechanics.Elastostatics.Variational", "ContinuumMechanics.Fluids.Ideal", "ContinuumMechanics.Fluids.Viscous"]
+roots = ["ClassicalMechanics.DimensionalAnalysis", "ClassicalMechanics.Hamiltonian", "ClassicalMechanics.Lagrangian", "ClassicalMechanics.LiouvilleFlow", "ClassicalMechanics.Noether", "ClassicalMechanics.NormalModes", "ClassicalMechanics.Particles", "ClassicalMechanics.Routh", "ClassicalMechanics.SmallOscillations", "ClassicalMechanics.Vector", "ClassicalMechanics.Virial", "ContinuumMechanics.Elastostatics.Korn", "ContinuumMechanics.Elastostatics.NavierLame", "ContinuumMechanics.Elastostatics.Torsion", "ContinuumMechanics.Elastostatics.Variational", "ContinuumMechanics.Fluids.Ideal", "ContinuumMechanics.Fluids.Viscous", "ContinuumMechanics.Contact.Hertz"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
 # crnt-lean: the modules supplying catalogue entries and their import closure.
@@ -218,12 +221,12 @@ roots = []
 globs = ["Ripple.CTMC.DTMC", "Ripple.CTMC.CTMC"]
 leanOptions = { autoImplicit = false }
 
-# hilbert6: Stone's theorem (QA-04) and Reeh-Schlieder (QF-10) with their closure (74 files).
+# hilbert6: Stone, Reeh–Schlieder, and wedge modular flow (QA-04, QF-10, QF-15).
 [[lean_lib]]
 name = "Hilbert6"
 srcDir = "vendor/hilbert6"
 roots = []
-globs = ["Hilbert6.AQFT.HaagKastler.EinsteinCausality", "Hilbert6.AQFT.HaagKastler.Isotony", "Hilbert6.AQFT.HaagKastler.LocalAlgebras", "Hilbert6.AQFT.HaagKastler.LocalCommutativity", "Hilbert6.AQFT.HaagKastler.LocalVonNeumann", "Hilbert6.AQFT.HaagKastler.LorentzCovariance", "Hilbert6.AQFT.HaagKastler.LorentzCovarianceAxiom", "Hilbert6.AQFT.HaagKastler.Net", "Hilbert6.AQFT.HaagKastler.QuasilocalAction", "Hilbert6.AQFT.HaagKastler.QuasilocalAlgebra", "Hilbert6.AQFT.HaagKastler.QuasilocalColimit", "Hilbert6.AQFT.HaagKastler.QuasilocalExistence", "Hilbert6.AQFT.HaagKastler.QuasilocalIntertwiner", "Hilbert6.AQFT.HaagKastler.QuasilocalObservable", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Additivity", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Correlations", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.CyclicSubspace", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Translations", "Hilbert6.AQFT.HaagKastler.VacuumState", "Hilbert6.AQFT.PositiveEnergy", "Hilbert6.AQFT.PositiveEnergyHolomorphic", "Hilbert6.Analysis.CStarCompletion", "Hilbert6.Analysis.CStarDenseExtend", "Hilbert6.Analysis.EdgeVanishing", "Hilbert6.Analysis.HorizontalLineRemovable", "Hilbert6.Analysis.StrongContinuity", "Hilbert6.GNS.Basic", "Hilbert6.GNS.CauchySchwarz", "Hilbert6.GNS.Construction", "Hilbert6.GNS.Covariance", "Hilbert6.GNS.ExtremeState", "Hilbert6.GNS.Irreducibility", "Hilbert6.GNS.RadonNikodym", "Hilbert6.GNS.UnitaryEquiv", "Hilbert6.GNS.UnitaryRepresentation", "Hilbert6.Geometry.PseudoRiemannian.Basic", "Hilbert6.Geometry.PseudoRiemannian.Flat", "Hilbert6.Geometry.PseudoRiemannian.LeviCivita", "Hilbert6.Operators.Conjugation", "Hilbert6.Operators.DensityTheorem", "Hilbert6.Operators.LpDiagonal", "Hilbert6.Operators.ReducingSubspace", "Hilbert6.Spacetime.AlongPath", "Hilbert6.Spacetime.Basic", "Hilbert6.Spacetime.CausalComplement", "Hilbert6.Spacetime.CausalStructure", "Hilbert6.Spacetime.Causality", "Hilbert6.Spacetime.Curves", "Hilbert6.Spacetime.LorentzCausality", "Hilbert6.Spacetime.LorentzianSpacetime", "Hilbert6.Spacetime.Minkowski", "Hilbert6.Spacetime.MinkowskiDirected", "Hilbert6.Spectral.Basic", "Hilbert6.Spectral.BorelCalculus", "Hilbert6.Spectral.BorelClasses", "Hilbert6.Spectral.ContinuousCalculus", "Hilbert6.Spectral.Forms", "Hilbert6.Spectral.OperatorIntegral", "Hilbert6.Spectral.ProjectionValuedMeasure", "Hilbert6.Spectral.SpectralTheorem", "Hilbert6.Spectral.Spectrum", "Hilbert6.Spectral.Stone.Basic", "Hilbert6.Spectral.Stone.Bounded", "Hilbert6.Spectral.Stone.Density", "Hilbert6.Spectral.Stone.Exponential", "Hilbert6.Spectral.Stone.Theorem", "Hilbert6.Spectral.Unbounded.AbstractCalculus", "Hilbert6.Spectral.Unbounded.Basic", "Hilbert6.Spectral.Unbounded.Cayley", "Hilbert6.Spectral.Unbounded.DirectSum", "Hilbert6.Spectral.Unbounded.FunctionalCalculus", "Hilbert6.Spectral.Unbounded.Integral", "Hilbert6.Spectral.Unbounded.Normal", "Hilbert6.Spectral.Unbounded.Spectrum"]
+globs = ["Hilbert6.AQFT.Borchers", "Hilbert6.AQFT.HaagKastler.BisognanoWichmann", "Hilbert6.AQFT.HaagKastler.CovariantVacuum", "Hilbert6.AQFT.HaagKastler.EinsteinCausality", "Hilbert6.AQFT.HaagKastler.GeometricCovariance", "Hilbert6.AQFT.HaagKastler.Isotony", "Hilbert6.AQFT.HaagKastler.LocalAlgebras", "Hilbert6.AQFT.HaagKastler.LocalCommutativity", "Hilbert6.AQFT.HaagKastler.LocalVonNeumann", "Hilbert6.AQFT.HaagKastler.LorentzCovariance", "Hilbert6.AQFT.HaagKastler.LorentzCovarianceAxiom", "Hilbert6.AQFT.HaagKastler.Net", "Hilbert6.AQFT.HaagKastler.QuasilocalAction", "Hilbert6.AQFT.HaagKastler.QuasilocalAlgebra", "Hilbert6.AQFT.HaagKastler.QuasilocalColimit", "Hilbert6.AQFT.HaagKastler.QuasilocalExistence", "Hilbert6.AQFT.HaagKastler.QuasilocalIntertwiner", "Hilbert6.AQFT.HaagKastler.QuasilocalObservable", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Additivity", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Correlations", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.CyclicSubspace", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Translations", "Hilbert6.AQFT.HaagKastler.RegionAlgebra", "Hilbert6.AQFT.HaagKastler.VacuumState", "Hilbert6.AQFT.HaagKastler.Wedges", "Hilbert6.AQFT.KMS", "Hilbert6.AQFT.PositiveEnergy", "Hilbert6.AQFT.PositiveEnergyHalfPlane", "Hilbert6.AQFT.PositiveEnergyHolomorphic", "Hilbert6.Analysis.CStarCompletion", "Hilbert6.Analysis.CStarDenseExtend", "Hilbert6.Analysis.EdgeVanishing", "Hilbert6.Analysis.HorizontalLineRemovable", "Hilbert6.Analysis.StripFormula", "Hilbert6.Analysis.StripPeriodicExtension", "Hilbert6.Analysis.StripRealBoundary", "Hilbert6.Analysis.StrongContinuity", "Hilbert6.GNS.Basic", "Hilbert6.GNS.CauchySchwarz", "Hilbert6.GNS.Construction", "Hilbert6.GNS.Covariance", "Hilbert6.GNS.ExtremeState", "Hilbert6.GNS.Irreducibility", "Hilbert6.GNS.RadonNikodym", "Hilbert6.GNS.UnitaryEquiv", "Hilbert6.GNS.UnitaryRepresentation", "Hilbert6.GNS.VectorState", "Hilbert6.Geometry.PseudoRiemannian.Basic", "Hilbert6.Geometry.PseudoRiemannian.Flat", "Hilbert6.Geometry.PseudoRiemannian.LeviCivita", "Hilbert6.Operators.Conjugation", "Hilbert6.Operators.DensityTheorem", "Hilbert6.Operators.LpDiagonal", "Hilbert6.Operators.Modular.Antiunitary", "Hilbert6.Operators.Modular.Intertwining", "Hilbert6.Operators.Modular.Modular", "Hilbert6.Operators.Modular.Takesaki", "Hilbert6.Operators.Modular.TakesakiKMS", "Hilbert6.Operators.Modular.Tomita", "Hilbert6.Operators.Modular.TomitaAdjoint", "Hilbert6.Operators.Modular.VanDaele", "Hilbert6.Operators.ReducingSubspace", "Hilbert6.Spacetime.AlongPath", "Hilbert6.Spacetime.Basic", "Hilbert6.Spacetime.CausalComplement", "Hilbert6.Spacetime.CausalStructure", "Hilbert6.Spacetime.Causality", "Hilbert6.Spacetime.Curves", "Hilbert6.Spacetime.LorentzCausality", "Hilbert6.Spacetime.LorentzianSpacetime", "Hilbert6.Spacetime.Minkowski", "Hilbert6.Spacetime.MinkowskiCausalCone", "Hilbert6.Spacetime.MinkowskiDirected", "Hilbert6.Spectral.Basic", "Hilbert6.Spectral.BorelCalculus", "Hilbert6.Spectral.BorelClasses", "Hilbert6.Spectral.ContinuousCalculus", "Hilbert6.Spectral.Forms", "Hilbert6.Spectral.OperatorIntegral", "Hilbert6.Spectral.ProjectionValuedMeasure", "Hilbert6.Spectral.SpectralTheorem", "Hilbert6.Spectral.Spectrum", "Hilbert6.Spectral.Stone.Basic", "Hilbert6.Spectral.Stone.Bounded", "Hilbert6.Spectral.Stone.Density", "Hilbert6.Spectral.Stone.Exponential", "Hilbert6.Spectral.Stone.Theorem", "Hilbert6.Spectral.Unbounded.AbstractCalculus", "Hilbert6.Spectral.Unbounded.Basic", "Hilbert6.Spectral.Unbounded.Cayley", "Hilbert6.Spectral.Unbounded.Commuting", "Hilbert6.Spectral.Unbounded.Composition", "Hilbert6.Spectral.Unbounded.DirectSum", "Hilbert6.Spectral.Unbounded.Eigenvector", "Hilbert6.Spectral.Unbounded.FunctionalCalculus", "Hilbert6.Spectral.Unbounded.Integral", "Hilbert6.Spectral.Unbounded.Normal", "Hilbert6.Spectral.Unbounded.Polar", "Hilbert6.Spectral.Unbounded.Spectrum", "Hilbert6.Spectral.Unbounded.UnitaryConjugation"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
 
 # biocore-lean: BioCore.Core only (conservation under reactions, FD-03).
@@ -242,13 +245,14 @@ roots = []
 globs = ["PhotoLean.Forster.Basic", "PhotoLean.Forster.Criterion", "PhotoLean.Sabatier.Basic", "PhotoLean.Sabatier.Criterion", "PhotoLean.Sabatier.Sharp"]
 leanOptions = { autoImplicit = true }
 
-# AxQMLib: the closure of the postulate modules, StateMajorization (QI-16), and detuned Rabi (AM-09).
+# AxQMLib: the closure of the postulate modules, StateMajorization (QI-16), detuned Rabi (AM-09),
+# and partial-trace monotonicity of the relative entropy (QI-123).
 # CHSH files left out (Lean-QIT supplies QI-11). Built as two libraries, as upstream.
 [[lean_lib]]
 name = "AxQMToMathlib"
 srcDir = "vendor/AxQMLib"
 roots = []
-globs = ["ToMathlib.Analysis.Normed.Algebra.ExponentialInvolution", "ToMathlib.Analysis.Normed.Algebra.MatrixExponential", "ToMathlib.Algebra.BigOperators.Fin", "ToMathlib.Algebra.Ring.Equiv", "ToMathlib.Analysis.CStarAlgebra.ApproximateUnit", "ToMathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Integral", "ToMathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order", "ToMathlib.Analysis.CStarAlgebra.ContinuousLinearMap", "ToMathlib.Analysis.Convex.Function", "ToMathlib.Analysis.Convex.FunctionTopology", "ToMathlib.Analysis.Convex.Majorization", "ToMathlib.Analysis.Convex.SierpinskiMidpoint", "ToMathlib.Analysis.InnerProductSpace.Adjoint", "ToMathlib.Analysis.InnerProductSpace.CFC", "ToMathlib.Analysis.InnerProductSpace.CFCTensor", "ToMathlib.Analysis.InnerProductSpace.Density", "ToMathlib.Analysis.InnerProductSpace.Dual", "ToMathlib.Analysis.InnerProductSpace.EntanglementFidelity", "ToMathlib.Analysis.InnerProductSpace.EntanglementFidelityBound", "ToMathlib.Analysis.InnerProductSpace.EuclideanConjVec", "ToMathlib.Analysis.InnerProductSpace.GeometricMeanMaximality", "ToMathlib.Analysis.InnerProductSpace.HSPairing", "ToMathlib.Analysis.InnerProductSpace.IdempotentDensityOp", "ToMathlib.Analysis.InnerProductSpace.JointEigenspace", "ToMathlib.Analysis.InnerProductSpace.LiebConcavityRpow", "ToMathlib.Analysis.InnerProductSpace.LiebConcavityTrace", "ToMathlib.Analysis.InnerProductSpace.LinearMap", "ToMathlib.Analysis.InnerProductSpace.Matricization", "ToMathlib.Analysis.InnerProductSpace.NormalOperator", "ToMathlib.Analysis.InnerProductSpace.OperatorSum", "ToMathlib.Analysis.InnerProductSpace.OperatorSumDilation", "ToMathlib.Analysis.InnerProductSpace.POVM", "ToMathlib.Analysis.InnerProductSpace.PartialTraceAbstract", "ToMathlib.Analysis.InnerProductSpace.PiL2", "ToMathlib.Analysis.InnerProductSpace.PiTensorProduct", "ToMathlib.Analysis.InnerProductSpace.PiTensorProductDensity", "ToMathlib.Analysis.InnerProductSpace.PiTensorProductMap", "ToMathlib.Analysis.InnerProductSpace.Polar", "ToMathlib.Analysis.InnerProductSpace.PolarNormal", "ToMathlib.Analysis.InnerProductSpace.PolarUnitary", "ToMathlib.Analysis.InnerProductSpace.Positive", "ToMathlib.Analysis.InnerProductSpace.PostMeasurement", "ToMathlib.Analysis.InnerProductSpace.Purification", "ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropy", "ToMathlib.Analysis.InnerProductSpace.RankOneProjector", "ToMathlib.Analysis.InnerProductSpace.RankOneSum", "ToMathlib.Analysis.InnerProductSpace.RankOneTrace", "ToMathlib.Analysis.InnerProductSpace.ReducedState", "ToMathlib.Analysis.InnerProductSpace.SchurComplement", "ToMathlib.Analysis.InnerProductSpace.SingularValues", "ToMathlib.Analysis.InnerProductSpace.Spectrum", "ToMathlib.Analysis.InnerProductSpace.TensorPower", "ToMathlib.Analysis.InnerProductSpace.TensorProduct", "ToMathlib.Analysis.InnerProductSpace.Trace", "ToMathlib.Analysis.InnerProductSpace.TraceNorm", "ToMathlib.Analysis.InnerProductSpace.Transpose", "ToMathlib.Analysis.InnerProductSpace.UnitaryExtension", "ToMathlib.Analysis.InnerProductSpace.UnitaryTwirl", "ToMathlib.Analysis.InnerProductSpace.VonNeumannEntropy", "ToMathlib.Analysis.Normed.Algebra.Spectrum", "ToMathlib.Analysis.RCLike.Basic", "ToMathlib.Analysis.SpecialFunctions.BinaryEntropy", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Order", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.GeometricMean", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder", "ToMathlib.Analysis.SpecialFunctions.Log.Basic", "ToMathlib.Analysis.SpecialFunctions.Log.NegMulLog", "ToMathlib.Analysis.SpecialFunctions.Log.RpowTendsto", "ToMathlib.Analysis.SpecialFunctions.ShannonEntropy", "ToMathlib.Data.Fintype.EquivOfMultisetMap", "ToMathlib.InformationTheory.IIDConcentration", "ToMathlib.InformationTheory.TypicalSequence", "ToMathlib.LinearAlgebra.Eigenspace.Idempotent", "ToMathlib.LinearAlgebra.Matrix.Trace", "ToMathlib.LinearAlgebra.PiTensorProduct.Finiteness", "ToMathlib.LinearAlgebra.TensorPower.Endomorphism", "ToMathlib.LinearAlgebra.Trace", "ToMathlib.Topology.Algebra.Module.FiniteDimension", "ToMathlib.Topology.UniformSpace.LocallyUniformConvergence"]
+globs = ["ToMathlib.Analysis.Normed.Algebra.ExponentialInvolution", "ToMathlib.Analysis.Normed.Algebra.MatrixExponential", "ToMathlib.Algebra.BigOperators.Fin", "ToMathlib.Algebra.Ring.Equiv", "ToMathlib.Analysis.CStarAlgebra.ApproximateUnit", "ToMathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Integral", "ToMathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order", "ToMathlib.Analysis.CStarAlgebra.ContinuousLinearMap", "ToMathlib.Analysis.Convex.Function", "ToMathlib.Analysis.Convex.FunctionTopology", "ToMathlib.Analysis.Convex.Majorization", "ToMathlib.Analysis.Convex.SierpinskiMidpoint", "ToMathlib.Analysis.InnerProductSpace.Adjoint", "ToMathlib.Analysis.InnerProductSpace.CFC", "ToMathlib.Analysis.InnerProductSpace.CFCTensor", "ToMathlib.Analysis.InnerProductSpace.Density", "ToMathlib.Analysis.InnerProductSpace.Dual", "ToMathlib.Analysis.InnerProductSpace.EntanglementFidelity", "ToMathlib.Analysis.InnerProductSpace.EntanglementFidelityBound", "ToMathlib.Analysis.InnerProductSpace.EuclideanConjVec", "ToMathlib.Analysis.InnerProductSpace.GeometricMeanMaximality", "ToMathlib.Analysis.InnerProductSpace.HSPairing", "ToMathlib.Analysis.InnerProductSpace.IdempotentDensityOp", "ToMathlib.Analysis.InnerProductSpace.JointEigenspace", "ToMathlib.Analysis.InnerProductSpace.LiebConcavityRpow", "ToMathlib.Analysis.InnerProductSpace.LiebConcavityTrace", "ToMathlib.Analysis.InnerProductSpace.LinearMap", "ToMathlib.Analysis.InnerProductSpace.Matricization", "ToMathlib.Analysis.InnerProductSpace.NormalOperator", "ToMathlib.Analysis.InnerProductSpace.OperatorSum", "ToMathlib.Analysis.InnerProductSpace.OperatorSumDilation", "ToMathlib.Analysis.InnerProductSpace.POVM", "ToMathlib.Analysis.InnerProductSpace.PartialTraceAbstract", "ToMathlib.Analysis.InnerProductSpace.PiL2", "ToMathlib.Analysis.InnerProductSpace.PiTensorProduct", "ToMathlib.Analysis.InnerProductSpace.PiTensorProductDensity", "ToMathlib.Analysis.InnerProductSpace.PiTensorProductMap", "ToMathlib.Analysis.InnerProductSpace.Polar", "ToMathlib.Analysis.InnerProductSpace.PolarNormal", "ToMathlib.Analysis.InnerProductSpace.PolarUnitary", "ToMathlib.Analysis.InnerProductSpace.Positive", "ToMathlib.Analysis.InnerProductSpace.PostMeasurement", "ToMathlib.Analysis.InnerProductSpace.Purification", "ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropy", "ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropyConvexNonfaithful", "ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropyMonotone", "ToMathlib.Analysis.InnerProductSpace.DepolarizingTwirl", "ToMathlib.Analysis.InnerProductSpace.DepolarizingPartialTrace", "ToMathlib.Analysis.InnerProductSpace.RankOneProjector", "ToMathlib.Analysis.InnerProductSpace.RankOneSum", "ToMathlib.Analysis.InnerProductSpace.RankOneTrace", "ToMathlib.Analysis.InnerProductSpace.ReducedState", "ToMathlib.Analysis.InnerProductSpace.SchurComplement", "ToMathlib.Analysis.InnerProductSpace.SingularValues", "ToMathlib.Analysis.InnerProductSpace.Spectrum", "ToMathlib.Analysis.InnerProductSpace.TensorPower", "ToMathlib.Analysis.InnerProductSpace.TensorProduct", "ToMathlib.Analysis.InnerProductSpace.Trace", "ToMathlib.Analysis.InnerProductSpace.TraceNorm", "ToMathlib.Analysis.InnerProductSpace.Transpose", "ToMathlib.Analysis.InnerProductSpace.UnitaryExtension", "ToMathlib.Analysis.InnerProductSpace.UnitaryTwirl", "ToMathlib.Analysis.InnerProductSpace.VonNeumannEntropy", "ToMathlib.Analysis.Normed.Algebra.Spectrum", "ToMathlib.Analysis.RCLike.Basic", "ToMathlib.Analysis.SpecialFunctions.BinaryEntropy", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Order", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.GeometricMean", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder", "ToMathlib.Analysis.SpecialFunctions.Log.Basic", "ToMathlib.Analysis.SpecialFunctions.Log.NegMulLog", "ToMathlib.Analysis.SpecialFunctions.Log.RpowTendsto", "ToMathlib.Analysis.SpecialFunctions.ShannonEntropy", "ToMathlib.Data.Fintype.EquivOfMultisetMap", "ToMathlib.InformationTheory.IIDConcentration", "ToMathlib.InformationTheory.TypicalSequence", "ToMathlib.LinearAlgebra.Eigenspace.Idempotent", "ToMathlib.LinearAlgebra.Matrix.Trace", "ToMathlib.LinearAlgebra.PiTensorProduct.Finiteness", "ToMathlib.LinearAlgebra.TensorPower.Endomorphism", "ToMathlib.LinearAlgebra.Trace", "ToMathlib.Topology.Algebra.Module.FiniteDimension", "ToMathlib.Topology.UniformSpace.LocallyUniformConvergence"]
 leanOptions = { autoImplicit = false, maxSynthPendingDepth = 3 }
 
 [[lean_lib]]
@@ -597,6 +601,34 @@ roots = [
   "QICLean.Analysis.Exponential.HermitianUnitaryPath",
   "QICLean.ManyBody.Sites.Placement.Basic",
   "QICLean.ManyBody.Sites.Product.ProductVector",
+  "QICLean.Algebra.Kronecker.MaximallyEntangled",
+  "QICLean.Algebra.Kronecker.TensorMap",
+  "QICLean.Algebra.Matrix.MatrixReindex",
+  "QICLean.Algebra.Matrix.MatrixTracePairing",
+  "QICLean.Algebra.PartialTrace",
+  "QICLean.Algebra.Unitary.MatrixGramUnitary",
+  "QICLean.Algebra.Unitary.MatrixIsometryEntries",
+  "QICLean.Analysis.Exponential.ProductFormula",
+  "QICLean.Analysis.Norm.MatrixOperatorSpace",
+  "QICLean.Analysis.Order.DensityMatrix",
+  "QICLean.Channel.Basic",
+  "QICLean.Channel.Choi.Jamiolkowski",
+  "QICLean.Channel.Choi.Rectangular",
+  "QICLean.Channel.KrausMap.CompletelyPositiveClosure",
+  "QICLean.Channel.KrausMap.KrausFreedom",
+  "QICLean.Channel.KrausMap.KrausRepresentation",
+  "QICLean.Channel.KrausMap.KrausUnitaryFreedom",
+  "QICLean.Channel.Semigroup.Basic",
+  "QICLean.Channel.Semigroup.CPClosure",
+  "QICLean.Channel.Semigroup.GeneratorDefs",
+  "QICLean.Channel.Semigroup.KossakowskiForm",
+  "QICLean.Channel.Semigroup.LindbladForm",
+  "QICLean.Channel.Semigroup.LindbladForm.Basic",
+  "QICLean.Channel.Semigroup.LindbladForm.EulerStep",
+  "QICLean.Channel.Semigroup.LindbladForm.GKSLTheorem",
+  "QICLean.Channel.Semigroup.LindbladForm.TraceBridge",
+  "QICLean.Channel.Semigroup.LindbladForm.Uniqueness",
+  "QICLean.Spectral.Eigenvalue.MatrixSpectralDecomp",
 ]
 
 [[lean_lib]]
@@ -1333,6 +1365,12 @@ srcDir = "vendor/GarryNS3D"
 roots = ["GarryNavierStokesMathlib", "Real3DVectorCalculus", "VorticityEquation3D", "LerayEnergyTorus3D", "LerayEnergyLaw3D"]
 
 [[lean_lib]]
+name = "NavierFormal"
+srcDir = "vendor/NavierFormal"
+roots = []
+globs = ["NavierFormal.+"]
+
+[[lean_lib]]
 name = "KineticBalanceDirac"
 srcDir = "vendor/KineticBalanceDirac"
 roots = ["FiberLemmas", "KineticBalance.SpectralProjector", "KineticBalance.GlobalDefect", "KineticBalance.Fiber", "KineticBalance.DiracMatrix"]
@@ -1431,7 +1469,7 @@ roots = ["GravBootstrap.Gegenbauer", "GravBootstrap.SumRules", "GravBootstrap.Bo
 name = "CGLMPBounds"
 srcDir = "vendor/CGLMPBounds"
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
-roots = ["CGLMPBounds.Defs.Scenario", "CGLMPBounds.Defs.CGLMP", "CGLMPBounds.Scenario.Local", "CGLMPBounds.CGLMP.LocalBound"]
+roots = ["CGLMPBounds.Defs.Scenario", "CGLMPBounds.Defs.CGLMP", "CGLMPBounds.Scenario.Local", "CGLMPBounds.CGLMP.LocalBound", "CGLMPBounds.Defs.Quantum", "CGLMPBounds.Defs.Fourier", "CGLMPBounds.Defs.StatisticalConstants", "CGLMPBounds.Fourier.LocalWeight", "CGLMPBounds.Fourier.Entries", "CGLMPBounds.Defs.CGLMPValue", "CGLMPBounds.CGLMP.FourierValue", "CGLMPBounds.CGLMP.FourierAttain"]
 
 [[lean_lib]]
 name = "DobrushinIsingState"
@@ -1462,6 +1500,11 @@ name = "Z2OpenGaugeIncidence"
 srcDir = "vendor/Z2OpenGaugeIncidence"
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
 roots = ["Z2LgtPetzWilsonV2"]
+
+[[lean_lib]]
+name = "Z2RectGaugeIncidence"
+srcDir = "vendor/Z2RectGaugeIncidence"
+roots = ["Z2LgtCmiV2"]
 
 [[lean_lib]]
 name = "PairMotion"
@@ -1726,3 +1769,159 @@ roots = [
   "OpenQ.Problems.MultiSlotOverheadVirtualChannel_06e9f0.GeneralCircuit",
   "OpenQ.Problems.MultiSlotOverheadVirtualChannel_06e9f0.PreparationCircuit",
 ]
+
+[[lean_lib]]
+name = "BrockianBlochSphere"
+srcDir = "vendor/BrockianBlochSphere"
+roots = ["aristotle.pr_ready.QC_bloch_sphere_bijection"]
+
+[[lean_lib]]
+name = "GravityInLean"
+srcDir = "vendor/GravityInLean"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["GravityInLean.TwoSlopes", "GravityInLean.Curvature", "GravityInLean.ClockRate", "GravityInLean.OneMass", "GravityInLean.RoundSpacetime", "GravityInLean.RoundChanging", "GravityInLean.Birkhoff"]
+
+[[lean_lib]]
+name = "LSIWindowedDoob"
+srcDir = "vendor/LSIWindowedDoob"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["OrderedFieldFoundations", "DiscreteLSIAndRothaus", "WindowedConditionalAssembly"]
+
+[[lean_lib]]
+name = "QuantumProver"
+srcDir = "vendor/QuantumProver"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["QuantumProver.InformationTheory.IsotropicFormation.Additivity"]
+globs = ["QuantumProver.InformationTheory.IsotropicFormation.+"]
+
+[[lean_lib]]
+name = "QuantumInformationStructures"
+srcDir = "vendor/QuantumInformationStructures"
+roots = ["QuantumInformationStructures.QFIAttainability"]
+
+[[lean_lib]]
+name = "ThreeQubitMubEntropy"
+srcDir = "vendor/ThreeQubitMubEntropy"
+globs = ["Spread.+"]
+
+[[lean_lib]]
+name = "AQFTLean"
+srcDir = "vendor/AQFTLean"
+roots = ["AQFT.Net.Minkowski"]
+globs = ["AQFT.+"]
+
+[[lean_lib]]
+name = "CallensBGK"
+srcDir = "vendor/CallensBGK"
+roots = ["NonlinearBGKEntropy"]
+
+[[lean_lib]]
+name = "DynamicTheoryFEP"
+srcDir = "vendor/DynamicTheoryFEP"
+roots = ["GibbsVariationalContinuous"]
+
+[[lean_lib]]
+name = "GaugeGapLean"
+srcDir = "vendor/GaugeGapLean"
+roots = ["GaugeGapLean.AnomalyForge.Proofs"]
+globs = ["GaugeGapLean.AnomalyForge.+"]
+
+[[lean_lib]]
+name = "DynamicTheoryGRSM"
+srcDir = "vendor/DynamicTheoryGRSM"
+roots = ["T2_7_DiracFactorisation", "T2_8_DiracWithFields"]
+
+[[lean_lib]]
+name = "MonochromaticQuantumGraphs"
+srcDir = "vendor/MonochromaticQuantumGraphs"
+roots = ["lean4web.QuantumGraphAllEvenLean4Web"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "KrennGu"
+srcDir = "vendor/KrennGu"
+roots = ["KrennGu.Solution"]
+globs = ["KrennGu.+"]
+
+[[lean_lib]]
+name = "GravityLedger"
+srcDir = "vendor/GravityLedger"
+roots = ["GravityOverlap"]
+
+[[lean_lib]]
+name = "GravityScreening"
+srcDir = "vendor/GravityScreening"
+roots = ["GravityScreening.PauliFierzUniqueness", "GravityScreening.PauliFierzSymbol", "GravityScreening.LorentzPauliFierzSymbol"]
+
+[[lean_lib]]
+name = "NonAbelianEnvelope4D"
+srcDir = "vendor/NonAbelianEnvelope4D"
+roots = ["Envelope4D.Core", "Envelope4D.Gap4D", "Envelope4D.Abelianization", "Envelope4D.Rigidity3D"]
+
+[[lean_lib]]
+name = "AllDNonAbelianEnvelope"
+srcDir = "vendor/AllDNonAbelianEnvelope"
+roots = ["Envelope5.TradingAllD", "Envelope5.Z2Rigidity"]
+
+[[lean_lib]]
+name = "GravityWilsonHolonomy"
+srcDir = "vendor/GravityWilsonHolonomy"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+roots = ["AreaLaw.Lattice", "AreaLaw.WilsonLoop"]
+
+[[lean_lib]]
+name = "QuantGrav"
+srcDir = "vendor/QuantGrav"
+roots = ["QuantGrav.Diamond.FiniteDim", "QuantGrav.Diamond.Setup", "QuantGrav.Hypotheses", "QuantGrav.Diamond.AxiomFive", "QuantGrav.OperatorAlgebra.CutSums", "QuantGrav.Diamond.ClosedCuts"]
+
+[[lean_lib]]
+name = "NullConeCornerClock"
+srcDir = "vendor/NullConeCornerClock"
+roots = ["QGFormal.Corner"]
+
+[[lean_lib]]
+name = "Chandrasekaran2026"
+srcDir = "vendor/Chandrasekaran2026"
+roots = ["Chandrasekaran2026.CausalDiamond.FiniteDimension.ExchangeTrace", "Chandrasekaran2026.ForMathlib.HilbertBasis.Sums", "Chandrasekaran2026.ForMathlib.OccupationNumbers", "Chandrasekaran2026.ForMathlib.ProbabilisticTheory.TraceClassBounds", "Chandrasekaran2026.CausalDiamond.FiniteDimension.Basic"]
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "vendor/TauCeti"
+globs = ["TauCeti.+"]
+
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "vendor/PaperLib"
+globs = ["PaperLib.+"]
+leanOptions = { maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "GibbsMeasure"
+srcDir = "vendor/GibbsMeasure"
+roots = []
+globs = ["GibbsMeasure.+"]
+
+[[lean_lib]]
+name = "LerayHopf"
+srcDir = "vendor/leray-hopf"
+globs = ["LerayHopf.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+# AC-12: one unchanged upstream module for the averaged chart-model bounds.
+[[lean_lib]]
+name = "BGV"
+srcDir = "vendor/bgv-lean"
+roots = ["BGV.General"]
+
+# PL-16: the admission module imports the selected proof and its analysis dependencies.
+[[lean_lib]]
+name = "AnalysisBase"
+srcDir = "vendor/AnalysisBase"
+globs = ["AnalysisBase.+"]
+leanOptions = { maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }
+
+[[lean_lib]]
+name = "LandauDamping"
+srcDir = "vendor/LandauDamping"
+globs = ["LandauDamping.+"]
+leanOptions = { maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }

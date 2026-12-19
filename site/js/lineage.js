@@ -3,7 +3,7 @@ window.Lineage=(()=>{
   const esc=Atlas.escape;
   const names={gravitas:['理论引力','Gravitas'],gaps:['未明之地','Open ground']};
   let api,tr,dialog,body,mode,ranked,metric,query,area,visible,rows;
-  const done=t=>Atlas.covered(t.status);
+  const done=t=>Atlas.covered(t);
   const star=id=>api.byId.get(id);
   const btn=(key,text,val='')=>`<button data-lg="${key}" value="${esc(val)}">${text}</button>`;
   const label=t=>esc(t.id+' · '+t.name);

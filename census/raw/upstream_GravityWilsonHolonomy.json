@@ -1,0 +1,31 @@
+{
+  "area": "GravityWilsonHolonomy",
+  "searched": "Author-tag archive and declaration-level Lean verification",
+  "gaps": [],
+  "entries": [
+    {
+      "name": "gravity (Wilson path holonomy)",
+      "url": "https://github.com/StevenHrovat/gravity",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.0",
+      "last_push": "unknown",
+      "size": "2 selected and dependency modules",
+      "sorry": "none in selected closure",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Gauge covariance of oriented path holonomy and gauge invariance of closed real-trace Wilson loops"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/StevenHrovat/gravity/blob/eac8371b16fbb7cab3f97c3c9721b2c660db8506/docs/mass-gap/formal/AreaLaw/WilsonLoop.lean#L71",
+        "https://github.com/StevenHrovat/gravity/blob/eac8371b16fbb7cab3f97c3c9721b2c660db8506/docs/mass-gap/formal/AreaLaw/WilsonLoop.lean#L94"
+      ],
+      "notes": "The first result gives endpoint gauge covariance for an oriented chain of forward or backward links on Fin d → ZMod N with any gauge group. The second adds a finite complex matrix representation and gives invariance of the closed-path real trace. The two unmodified modules compile and both selected declarations depend only on propext, Classical.choice and Quot.sound. Human scientific review pending."
+    }
+  ]
+}

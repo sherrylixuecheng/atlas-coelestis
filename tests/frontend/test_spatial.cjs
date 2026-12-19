@@ -7,7 +7,7 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '../..');
 const context = vm.createContext({});
-for (const file of ['atlas.js', 'layout.js', 'spatial.js', 'webxr.js']) {
+for (const file of ['atlas.js', 'layout.js', 'kg-layout.js', 'spatial.js', 'webxr.js']) {
   const source = fs.readFileSync(path.join(root, 'site', 'js', file), 'utf8');
   vm.runInContext(source, context, {filename: file});
 }
@@ -98,6 +98,27 @@ assert.deepEqual(field.nodes,api.AtlasSpatial.create({...realLayout,immersive:tr
 assert.equal(new Set(field.nodes.map(n=>[n.x>0,n.y>0,n.z>0].join())).size,8);
 assert.ok(field.nodes.every(n=>Math.hypot(n.x,n.y,n.z)>2.5 && Math.hypot(n.x,n.y,n.z)<=12));
 assert.ok(field.dust.length && !realApi.dust.length);
+// Both spatial viewers use the same volumetric scene and the same groups as 2D.
+const universe=api.AtlasSpatial.create({...realLayout,immersive:true,universe:true});
+assert.deepEqual(universe.edges,field.edges);
+assert.deepEqual(universe.dust,field.dust);
+assert.equal(universe.nodes.length,field.nodes.length);
+assert.ok(universe.nodes.every(n=>[n.x,n.y,n.z].every(Number.isFinite) &&
+  Math.hypot(n.x,n.y,n.z)>=2.599 && Math.hypot(n.x,n.y,n.z)<=12.001));
+assert.equal(new Set(universe.nodes.map(n=>[n.x>0,n.y>0,n.z>0].join())).size,8);
+const positions=new Map(universe.nodes.map(n=>[n.id,n]));
+const flat=field.nodes.map(n=>({...n}));
+const ids=new Map(flat.map(n=>[n.id,n]));
+const groups=context.KG.clusterLayout(flat,field.edges.map(e=>({a:ids.get(e.from),b:ids.get(e.to)})));
+assert.deepEqual(universe.clusters.map(c=>[c.id,c.ids]),groups.map(g=>[g.hub.id,g.stars.map(s=>s.id)]));
+const linked=new Set(field.edges.flatMap(e=>[e.from,e.to]));
+for(const c of universe.clusters){
+  assert.ok([c.x,c.y,c.z].every(Number.isFinite));
+  for(const id of c.ids)assert.equal(positions.get(id).cluster,c.id);
+}
+for(const n of universe.nodes)assert.equal(n.cluster===null,!linked.has(n.id));
+assert.deepEqual(api.AtlasSpatial.create({...first,universe:true}).resolve('T-1.1'),spatial.resolve('T-1.1'));
+assert.ok(realLayout.stars.every(n=>n.cluster===undefined));
 const names = real.theories.flatMap(t => t.propositions || []).filter(p => !p.retired).map(p => p.lean);
 assert.ok(names.length);
 for (const theory of real.theories) {

@@ -12,6 +12,8 @@ const originLabels = {
 };
 // What one source of an entry is: the proof's contribution for a local file, the file state upstream.
 function originLabel(th,s,tr) {
+  if (th.status==='port-pending') return Atlas.statusLabel(th.status,tr);
+  if (s.draft || th.status==='proof-written') return Atlas.statusLabel('proof-written',tr);
   if (!s.url && th.status==='stated') return Atlas.statusLabel(th.status,tr);
   if (!s.url) {
     const kind=tr(...originLabels[th.contribution||'unknown']);
@@ -28,6 +30,22 @@ function importCredit(source,model,state,tr) {
     return imported+tr(' · 含本地修改，修正者待核',' · Locally modified, fixer unknown');
   return !state || state==='external' ? imported : imported+' · '+tr(...originLabels[state]);
 }
+// Keep proof credit, machine evidence and human review independent.
+function proofEvidence(th, source, tr) {
+  if (th.status!=='proved' || source.url || source.draft) return '';
+  const esc=Atlas.escape, v=th.sandbox;
+  const machine=v ? `<details><summary lang="en">✓ Linux Sandbox Verified · ${esc(v.bundle.slice(0,12))}</summary>
+    <div>Lake Comparator · ${esc(v.toolchain)} · ${esc(v.checkedAt.slice(0,10))} UTC</div>
+    <div>${tr('仅以下声明在此冻结版本中通过验证。','Only these declarations were verified in this frozen bundle.')}</div>
+    ${v.declarations.map(name=>`<code>${esc(name)}</code>`).join('')}
+    <code>Bundle SHA-256 · ${esc(v.bundle)}</code>
+    <code>Receipt SHA-256 · ${esc(v.receipt)}</code></details>`
+    : tr('暂无匹配的验证记录','No matching verification record');
+  return `<div class="proof-evidence">
+    <div>${tr('机器验证','Machine verification')} · ${machine}</div>
+    <div>${tr('人工科学审核','Human scientific review')} · ${esc(th.reviewed || tr('待审核','Pending'))}</div>
+  </div>`;
+}
 function leanSources(th,zh) {
   const text=Atlas.translator(()=>zh?'zh':'en'), esc=Atlas.escape;
   const link=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} ↗</a>`;
@@ -37,8 +55,8 @@ function leanSources(th,zh) {
     const url=`source.html?id=${encodeURIComponent(th.id)}&lang=${zh?'zh':'en'}${i?'&source='+i:''}${s.line?'#L'+s.line:''}`;
     const read=directory?text('站内浏览目录','Browse local files'):text('站内读完整 Lean','Read full Lean here');
     const upstream=directory?text('上游目录','Upstream directory'):text('上游原文','Upstream source');
-    return `<div class="lean-source"><b>${esc(state)}</b>
-      <small>${esc(s.name)}${directory&&s.count?' · '+s.count+' .lean':''}</small>
+    return `<div class="lean-source"><b>${esc(state)}</b>${proofEvidence(th,s,text)}
+      <small>${esc(s.name)}${s.declaration?' · '+esc(s.declaration):''}${directory&&s.count?' · '+s.count+' .lean':''}</small>
       ${local||s.path?link(url,read):''} ${s.url?link(s.url,upstream):''}</div>`;
   }).join('');
 }

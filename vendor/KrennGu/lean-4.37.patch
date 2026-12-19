@@ -1,0 +1,353 @@
+--- a/KrennGu/Definitions.lean
++++ b/KrennGu/Definitions.lean
+@@ -25,7 +25,7 @@
+ 
+ @[expose] public section
+ 
+-namespace MonochromaticQuantumGraph
++namespace KrennGu.MonochromaticQuantumGraph
+ 
+ /-- Vertices of $K_N$. -/
+ abbrev V (N : Nat) := Fin N
+@@ -143,4 +143,4 @@
+     pmSumN N D W ι =
+       (if allEqual ι then (1 : α) else (0 : α))
+ 
+-end MonochromaticQuantumGraph
++end KrennGu.MonochromaticQuantumGraph
+--- a/KrennGu/MatchingModel.lean
++++ b/KrennGu/MatchingModel.lean
+@@ -30,7 +30,7 @@
+ 
+ open scoped BigOperators
+ 
+-export MonochromaticQuantumGraph (V EdgeN WeightsN mkEdge vertices allEqualList allEqual
++export KrennGu.MonochromaticQuantumGraph (V EdgeN WeightsN mkEdge vertices allEqualList allEqual
+   pmSumListAux pmSumList pmSumN EqSystemN)
+ 
+ abbrev SiteVariable (N D : ℕ) := V N × Fin D
+--- a/KrennGu/ReflectionResponses.lean
++++ b/KrennGu/ReflectionResponses.lean
+@@ -31,18 +31,18 @@
+   [AddCommGroup U] [Module R U]
+ 
+ /-- A two-slot multilinear map evaluated on its two labelled entries. -/
+-def pairValue (f : MultilinearMap R (fun _ : Fin 2 => F) U) (x y : F) : U :=
++def pairValue (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U) (x y : F) : U :=
+   f.curryLeft x (fun _ => y)
+ 
+-theorem pairValue_add_left (f : MultilinearMap R (fun _ : Fin 2 => F) U)
++theorem pairValue_add_left (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U)
+     (x y z : F) : pairValue f (x + y) z = pairValue f x z + pairValue f y z := by
+   simp [pairValue, map_add]
+ 
+-theorem pairValue_smul_left (f : MultilinearMap R (fun _ : Fin 2 => F) U)
++theorem pairValue_smul_left (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U)
+     (a : R) (x y : F) : pairValue f (a • x) y = a • pairValue f x y := by
+   simp [pairValue, map_smul]
+ 
+-theorem pairValue_add_right (f : MultilinearMap R (fun _ : Fin 2 => F) U)
++theorem pairValue_add_right (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U)
+     (x y z : F) : pairValue f x (y + z) = pairValue f x y + pairValue f x z := by
+   have h := (f.curryLeft x).map_update_add (fun _ => (0 : F)) 0 y z
+   have hu (w : F) : Function.update (fun _ : Fin 1 => (0 : F)) 0 w = (fun _ => w) := by
+@@ -52,7 +52,7 @@
+   rw [hu, hu, hu] at h
+   exact h
+ 
+-theorem pairValue_smul_right (f : MultilinearMap R (fun _ : Fin 2 => F) U)
++theorem pairValue_smul_right (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U)
+     (a : R) (x y : F) : pairValue f x (a • y) = a • pairValue f x y := by
+   have h := (f.curryLeft x).map_update_smul (fun _ => (0 : F)) 0 a y
+   have hu (w : F) : Function.update (fun _ : Fin 1 => (0 : F)) 0 w = (fun _ => w) := by
+@@ -63,13 +63,13 @@
+   exact h
+ 
+ /-- One local determinant contracted against a symmetric two-slot map. -/
+-def pairAlternation (f : MultilinearMap R (fun _ : Fin 2 => F) U)
++def pairAlternation (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U)
+     (l r : E →ₗ[R] F) (u v : E) : U :=
+   pairValue f (l u) (r v) - pairValue f (l v) (r u)
+ 
+ /-- Same-replica terms cancel by slot symmetry; the cross terms contribute
+ the literal determinant, for an arbitrary coefficient module. -/
+-theorem pairAlternation_determinant (f : MultilinearMap R (fun _ : Fin 2 => F) U)
++theorem pairAlternation_determinant (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U)
+     (hsym : ∀ x y, pairValue f x y = pairValue f y x)
+     (l r : E →ₗ[R] F) (a b c d : R) (u v : E) :
+     pairAlternation f (a • l + c • r) (b • l + d • r) u v =
+@@ -91,11 +91,11 @@
+   | succ n ih => exact inferInstanceAs (Fintype (Fin 2 ⊕ PairSlots n κ))
+ 
+ /-- Full symmetry in the labelled slots; actual centered moments satisfy it. -/
+-def SlotSymmetric {ι : Type} (f : MultilinearMap R (fun _ : ι => F) U) : Prop :=
++def SlotSymmetric {ι : Type} (f : MultilinearMap (RingHom.id R) (fun _ : ι => F) U) : Prop :=
+   ∀ (τ : Equiv.Perm ι) (z : ι → F), f (fun i => z (τ i)) = f z
+ 
+ @[simp]
+-theorem pairValue_eq (f : MultilinearMap R (fun _ : Fin 2 => F) U) (x y : F) :
++theorem pairValue_eq (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => F) U) (x y : F) :
+     pairValue f x y = f (fun i => if i = 0 then x else y) := by
+   unfold pairValue
+   rw [MultilinearMap.curryLeft_apply]
+@@ -104,7 +104,7 @@
+   fin_cases i <;> rfl
+ 
+ theorem pairValue_currySum_symmetric
+-    (f : MultilinearMap R (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
++    (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
+     (x y : F) : pairValue f.currySum x y = pairValue f.currySum y x := by
+   ext z
+   simp only [pairValue_eq, MultilinearMap.currySum_apply']
+@@ -121,7 +121,7 @@
+   exact h.symm
+ 
+ theorem currySum_symmetric_right
+-    (f : MultilinearMap R (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
++    (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
+     (z : Fin 2 → F) : SlotSymmetric (f.currySum z) := by
+   intro τ w
+   have h := hf (Equiv.sumCongr (Equiv.refl (Fin 2)) τ) (Sum.elim z w)
+@@ -133,12 +133,12 @@
+   exact h
+ 
+ /-- Contract one site determinant while retaining all other slots. -/
+-def contractSite (f : MultilinearMap R (fun _ : Fin 2 ⊕ κ => F) U)
+-    (l r : E →ₗ[R] F) (u v : E) : MultilinearMap R (fun _ : κ => F) U :=
++def contractSite (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ⊕ κ => F) U)
++    (l r : E →ₗ[R] F) (u v : E) : MultilinearMap (RingHom.id R) (fun _ : κ => F) U :=
+   pairAlternation f.currySum l r u v
+ 
+ theorem contractSite_symmetric
+-    (f : MultilinearMap R (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
++    (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
+     (l r : E →ₗ[R] F) (u v : E) : SlotSymmetric (contractSite f l r u v) := by
+   intro τ z
+   unfold contractSite pairAlternation
+@@ -146,14 +146,14 @@
+   rw [currySum_symmetric_right f hf _ τ z, currySum_symmetric_right f hf _ τ z]
+ 
+ theorem contractSite_determinant
+-    (f : MultilinearMap R (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
++    (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ⊕ κ => F) U) (hf : SlotSymmetric f)
+     (l r : E →ₗ[R] F) (a b c d : R) (u v : E) :
+     contractSite f (a • l + c • r) (b • l + d • r) u v =
+       (a * d - b * c) • contractSite f l r u v :=
+   pairAlternation_determinant f.currySum (pairValue_currySum_symmetric f hf) l r a b c d u v
+ 
+ theorem contractSite_smul
+-    (f : MultilinearMap R (fun _ : Fin 2 ⊕ κ => F) U)
++    (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ⊕ κ => F) U)
+     (a : R) (l r : E →ₗ[R] F) (u v : E) :
+     contractSite (a • f) l r u v = a • contractSite f l r u v := by
+   ext z
+@@ -161,15 +161,15 @@
+ 
+ /-- The complete product of local determinants, contracted in the actual slot map. -/
+ def contractSites : (n : ℕ) →
+-    MultilinearMap R (fun _ : PairSlots n κ => F) U →
++    MultilinearMap (RingHom.id R) (fun _ : PairSlots n κ => F) U →
+     (E →ₗ[R] F) → (E →ₗ[R] F) → (Fin n → E) → (Fin n → E) →
+-    MultilinearMap R (fun _ : κ => F) U
++    MultilinearMap (RingHom.id R) (fun _ : κ => F) U
+   | 0, f, _, _, _, _ => f
+   | n + 1, f, l, r, u, v =>
+       contractSites n (contractSite f l r (u 0) (v 0)) l r (Fin.tail u) (Fin.tail v)
+ 
+ theorem contractSites_smul (n : ℕ)
+-    (f : MultilinearMap R (fun _ : PairSlots n κ => F) U)
++    (f : MultilinearMap (RingHom.id R) (fun _ : PairSlots n κ => F) U)
+     (a : R) (l r : E →ₗ[R] F) (u v : Fin n → E) :
+     contractSites n (a • f) l r u v = a • contractSites n f l r u v := by
+   induction n with
+@@ -182,7 +182,7 @@
+ /-- A replica coordinate change multiplies the full determinant contraction
+ by one determinant per physical site. -/
+ theorem contractSites_determinant (n : ℕ)
+-    (f : MultilinearMap R (fun _ : PairSlots n κ => F) U) (hf : SlotSymmetric f)
++    (f : MultilinearMap (RingHom.id R) (fun _ : PairSlots n κ => F) U) (hf : SlotSymmetric f)
+     (l r : E →ₗ[R] F) (a b c d : R) (u v : Fin n → E) :
+     contractSites n f (a • l + c • r) (b • l + d • r) u v =
+       (a * d - b * c) ^ n • contractSites n f l r u v := by
+@@ -195,7 +195,7 @@
+     rw [smul_smul, pow_succ']
+ 
+ theorem contractSites_symmetric (n : ℕ)
+-    (f : MultilinearMap R (fun _ : PairSlots n κ => F) U) (hf : SlotSymmetric f)
++    (f : MultilinearMap (RingHom.id R) (fun _ : PairSlots n κ => F) U) (hf : SlotSymmetric f)
+     (l r : E →ₗ[R] F) (u v : Fin n → E) :
+     SlotSymmetric (contractSites n f l r u v) := by
+   induction n with
+@@ -204,7 +204,7 @@
+     exact ih _ (contractSite_symmetric f hf l r (u 0) (v 0)) _ _
+ 
+ theorem contractSite_compLinearMap
+-    (f : MultilinearMap R (fun _ : Fin 2 ⊕ κ => F) U)
++    (f : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ⊕ κ => F) U)
+     (T : F →ₗ[R] F) (l r : E →ₗ[R] F) (u v : E) :
+     contractSite (f.compLinearMap (fun _ => T)) l r u v =
+       (contractSite f (T.comp l) (T.comp r) u v).compLinearMap (fun _ => T) := by
+@@ -216,7 +216,7 @@
+   | inr i => rfl
+ 
+ theorem contractSites_compLinearMap (n : ℕ)
+-    (f : MultilinearMap R (fun _ : PairSlots n κ => F) U)
++    (f : MultilinearMap (RingHom.id R) (fun _ : PairSlots n κ => F) U)
+     (T : F →ₗ[R] F) (l r : E →ₗ[R] F) (u v : Fin n → E) :
+     contractSites n (f.compLinearMap (fun _ => T)) l r u v =
+       (contractSites n f (T.comp l) (T.comp r) u v).compLinearMap (fun _ => T) := by
+@@ -245,7 +245,7 @@
+ /-- The physical product of local alternating factors, contracted by the
+ explicit finite centered Wick construction. Auxiliary slots remain multilinear. -/
+ noncomputable def reflectedMoment [Fintype κ] (B : E →ₗ[R] E →ₗ[R] R)
+-    (n : ℕ) (u v : Fin n → E) : MultilinearMap R (fun _ : κ => E × E) R :=
++    (n : ℕ) (u v : Fin n → E) : MultilinearMap (RingHom.id R) (fun _ : κ => E × E) R :=
+   contractSites n (centeredMoment (ι := PairSlots n κ) (replicaCovariance B))
+     replicaLeft replicaRight u v
+ 
+@@ -278,7 +278,7 @@
+   have h := contractSites_compLinearMap n f T replicaLeft replicaRight u v
+   rw [hinv, replicaLinear_comp_left, replicaLinear_comp_right,
+     contractSites_determinant n f (centeredMoment_slotSymmetric B n)] at h
+-  have he := congrArg (fun g : MultilinearMap R (fun _ : κ => E × E) R => g z) h
++  have he := congrArg (fun g : MultilinearMap (RingHom.id R) (fun _ : κ => E × E) R => g z) h
+   simp only [MultilinearMap.compLinearMap_apply, smul_apply, smul_eq_mul] at he
+   have hdet : (a * d - b * c) ^ 2 = 1 := by
+     calc
+@@ -345,7 +345,7 @@
+ /-- The literal bivariate polynomial for repeated root input, obtained by
+ expanding the actual multilinear map over all choices of root replicas. -/
+ noncomputable def rootPolynomial [Fintype κ]
+-    (f : MultilinearMap R (fun _ : κ => F) R) (X Y : F) : MvPolynomial (Fin 2) R :=
++    (f : MultilinearMap (RingHom.id R) (fun _ : κ => F) R) (X Y : F) : MvPolynomial (Fin 2) R :=
+   ∑ A : Finset κ,
+     MvPolynomial.C (f (A.piecewise (fun _ => Y) (fun _ => X))) *
+       MvPolynomial.X 0 ^ (Fintype.card κ - A.card) * MvPolynomial.X 1 ^ A.card
+@@ -353,7 +353,7 @@
+ /-- Its evaluation equals the complete repeated-root moment, with no
+ polynomial coefficient or Wick identification supplied as a premise. -/
+ theorem eval_rootPolynomial [Fintype κ]
+-    (f : MultilinearMap R (fun _ : κ => F) R) (X Y : F) (s t : R) :
++    (f : MultilinearMap (RingHom.id R) (fun _ : κ => F) R) (X Y : F) (s t : R) :
+     MvPolynomial.eval (fun i => if i = 0 then s else t) (rootPolynomial f X Y) =
+       f (fun _ => s • X + t • Y) := by
+   classical
+@@ -377,6 +377,7 @@
+     have hA : Finset.univ.filter (fun i : κ => i ∈ A) = A := by ext i; simp
+     have hAc : Finset.univ.filter (fun i : κ => i ∉ A) = Aᶜ := by ext i; simp
+     rw [hA, hAc, Finset.prod_const, Finset.prod_const, Finset.card_compl]
++  simp only [RingHom.id_apply]
+   rw [hp, smul_eq_mul]
+   ring
+ 
+@@ -435,7 +436,7 @@
+ /-- The coefficient with exactly one second-replica root slot is the sum
+ of the corresponding literal one-slot replacements. -/
+ theorem coeff_rootPolynomial_one [Fintype κ]
+-    (f : MultilinearMap R (fun _ : κ => F) R) (X Y : F) :
++    (f : MultilinearMap (RingHom.id R) (fun _ : κ => F) R) (X Y : F) :
+     AddMonoidAlgebra.coeff (rootPolynomial f X Y) (twoExponent (Fintype.card κ - 1) 1) =
+       ∑ i : κ, f (Function.update (fun _ : κ => X) i Y) := by
+   classical
+@@ -474,7 +475,7 @@
+   simp
+ 
+ theorem symmetric_one_root_replacements
+-    (f : MultilinearMap R (fun _ : κ => F) R) (hf : SlotSymmetric f)
++    (f : MultilinearMap (RingHom.id R) (fun _ : κ => F) R) (hf : SlotSymmetric f)
+     (X Y : F) (i j : κ) :
+     f (Function.update (fun _ : κ => X) i Y) =
+       f (Function.update (fun _ : κ => X) j Y) := by
+--- a/KrennGu/ReflectionTensorBridge.lean
++++ b/KrennGu/ReflectionTensorBridge.lean
+@@ -48,7 +48,7 @@
+ 
+ /-- Expansion is proved for every multilinear slot map, not only Wick moments. -/
+ theorem contractSites_expansion (n : ℕ)
+-    (f : MultilinearMap R (fun _ : PairSlots n κ => F) U)
++    (f : MultilinearMap (RingHom.id R) (fun _ : PairSlots n κ => F) U)
+     (l r : E →ₗ[R] F) (u v : Fin n → E) (z : κ → F) :
+     contractSites n f l r u v z =
+       ∑ w : Words n, wordSign (R := R) n w • f (wordInputs n l r u v w z) := by
+--- a/KrennGu/Solution.lean
++++ b/KrennGu/Solution.lean
+@@ -23,7 +23,7 @@
+ 
+ @[expose] public section
+ 
+-namespace MonochromaticQuantumGraph
++namespace KrennGu.MonochromaticQuantumGraph
+ 
+ /-- Restricting the colours along `g` and applying a ring homomorphism `f` to the weights commutes
+ with the perfect-matching sum. -/
+@@ -65,4 +65,4 @@
+   exact eqSystem_no_solution_ge6_d3 hN heven
+     ⟨_, hW.map (RingHom.id ℂ) (Fin.castLE_injective hD)⟩
+ 
+-end MonochromaticQuantumGraph
++end KrennGu.MonochromaticQuantumGraph
+--- a/KrennGu/WickCovariance.lean
++++ b/KrennGu/WickCovariance.lean
+@@ -41,7 +41,7 @@
+ 
+ /-- One covariance pair, viewed as a genuine two-variable multilinear map. -/
+ def covariancePair (B : E →ₗ[R] E →ₗ[R] R) :
+-    MultilinearMap R (fun _ : Fin 2 => E) R where
++    MultilinearMap (RingHom.id R) (fun _ : Fin 2 => E) R where
+   toFun v := B (v 0) (v 1)
+   map_update_add' v i x y := by
+     fin_cases i <;> simp
+@@ -54,7 +54,7 @@
+ 
+ /-- The product attached to one reference pairing of the labelled slots. -/
+ def pairingProduct (B : E →ₗ[R] E →ₗ[R] R) (m : ℕ) :
+-    MultilinearMap R (fun _ : Slots m => E) R :=
++    MultilinearMap (RingHom.id R) (fun _ : Slots m => E) R :=
+   (MultilinearMap.mkPiAlgebra R (Fin m) R).compMultilinearMap fun _ => covariancePair B
+ 
+ @[simp]
+@@ -63,7 +63,7 @@
+ 
+ /-- The finite Wick moment. The denominator is `2^m m!`, not `(2m)!`. -/
+ noncomputable def wickMoment (B : E →ₗ[R] E →ₗ[R] R) (m : ℕ) :
+-    MultilinearMap R (fun _ : Slots m => E) R :=
++    MultilinearMap (RingHom.id R) (fun _ : Slots m => E) R :=
+   ((2 : R) ^ m * (m.factorial : R))⁻¹ •
+     ∑ σ : Equiv.Perm (Slots m), (pairingProduct B m).domDomCongr σ
+ 
+@@ -188,7 +188,7 @@
+ 
+ /-- A centered moment on any finite set of labels; odd moments are exactly zero. -/
+ noncomputable def centeredMoment (B : E →ₗ[R] E →ₗ[R] R) :
+-    MultilinearMap R (fun _ : ι => E) R :=
++    MultilinearMap (RingHom.id R) (fun _ : ι => E) R :=
+   if h : Even (Fintype.card ι) then
+     (wickMoment B (Fintype.card ι / 2)).domDomCongr (evenSlotsEquiv h)
+   else 0
+@@ -226,7 +226,7 @@
+   · simp only [centeredMoment_of_not_even _ h]
+ 
+ /-- The product of the deterministic means on a finite set of labels. -/
+-def meanProduct (μ : E →ₗ[R] R) : MultilinearMap R (fun _ : ι => E) R :=
++def meanProduct (μ : E →ₗ[R] R) : MultilinearMap (RingHom.id R) (fun _ : ι => E) R :=
+   (MultilinearMap.mkPiAlgebra R ι R).compLinearMap fun _ => μ
+ 
+ @[simp]
+@@ -236,7 +236,7 @@
+ /-- The contribution with exactly the labels in `s` replaced by deterministic
+ means; its complement is evaluated by the actual centered pairing sum. -/
+ noncomputable def shiftedTerm (B : E →ₗ[R] E →ₗ[R] R) (μ : E →ₗ[R] R)
+-    (s : Finset ι) : MultilinearMap R (fun _ : ι => E) R := by
++    (s : Finset ι) : MultilinearMap (RingHom.id R) (fun _ : ι => E) R := by
+   classical
+   exact ((meanProduct (ι := {i // i ∈ s}) μ).smulRight
+     (centeredMoment (ι := {i // i ∉ s}) B)).uncurrySum.domDomCongr
+@@ -250,7 +250,7 @@
+ /-- The complete finite shifted Wick moment, expanding every choice of mean or
+ centered variable. It is a multilinear map by construction. -/
+ noncomputable def shiftedMoment (B : E →ₗ[R] E →ₗ[R] R) (μ : E →ₗ[R] R) :
+-    MultilinearMap R (fun _ : ι => E) R :=
++    MultilinearMap (RingHom.id R) (fun _ : ι => E) R :=
+   ∑ s : Finset ι, shiftedTerm B μ s
+ 
+ theorem shiftedMoment_apply (B : E →ₗ[R] E →ₗ[R] R) (μ : E →ₗ[R] R) (v : ι → E) :

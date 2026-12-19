@@ -32,3 +32,19 @@ No theorem statement was changed. Deprecation and linter warnings are left.
 - `lake build +AxQM.Concrete.DetunedRabiAbsorption` builds the three modules with Lean v4.37.0-rc2.
   The two catalogued theorems, `detunedBlock_absorptionProb` and
   `detunedBlock_exp_apply_zero_zero`, use only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Partial-trace monotonicity of the relative entropy (QI-123)
+
+- Added verbatim from the pinned upstream commit `1bc3602`, 2026-12-17:
+  `ToMathlib.Analysis.InnerProductSpace.DepolarizingTwirl`,
+  `ToMathlib.Analysis.InnerProductSpace.DepolarizingPartialTrace`,
+  `ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropyConvexNonfaithful` and
+  `ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropyMonotone` (1,139 lines).
+  Registered all four in the existing `AxQMToMathlib` library.
+- Their AxQMLib imports (`UnitaryTwirl`, `Trace`, `PartialTraceAbstract`, `QuantumRelativeEntropy`,
+  `ReducedState`, `Log.NegMulLog`) were already vendored and are byte-identical to upstream.
+  Upstream scan: 0 `sorry`, 0 `axiom`, 0 `native_decide`.
+- Used by `Coelestis.QuantumInformation.RelativeEntropyDataProcessing` through
+  `ContinuousLinearMap.quantumRelativeEntropy_partialTraceRight_le_of_hasSupportLE`.
+- Not yet built with Lean v4.37.0-rc2 (owner's unified build pending). No changes against upstream so far;
+  record any porting fix here.

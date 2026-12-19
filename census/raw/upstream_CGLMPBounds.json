@@ -15,7 +15,8 @@
         {
           "n": 46,
           "items": [
-            "CGLMP local bound for finite Bell tables"
+            "CGLMP local bound for finite Bell tables",
+            "Fourier-phase CGLMP score and uniform-noise violation threshold"
           ]
         }
       ],
@@ -24,9 +25,10 @@
         "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/Defs/Scenario.lean",
         "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/Defs/CGLMP.lean",
         "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/Scenario/Local.lean",
-        "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/CGLMP/LocalBound.lean"
+        "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/CGLMP/LocalBound.lean",
+        "https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp27-cglmp-inequalities/lean/CGLMPBounds/CGLMP/FourierAttain.lean#L80"
       ],
-      "notes": "For d ≥ 2, two inputs per party and outcomes in ZMod d, a real probability table in the convex hull of deterministic local tables has CGLMP score at most two. The selection addresses the local bound. Quantum optima and the other branches of the upstream repository are outside its scope. Human scientific review pending."
+      "notes": "For d ≥ 2, with two inputs per party and outcomes in ZMod d, every Bell-local table has CGLMP score at most two. The explicit Fourier-phase table on the d-dimensional maximally entangled state has the specified secant-sum score, strictly above two. The uniform-noise mixture exceeds two exactly when its Fourier-table weight exceeds two divided by that score. Quantum optimality and rigidity are outside the selected scope. Human scientific review pending."
     }
   ],
   "gaps": []

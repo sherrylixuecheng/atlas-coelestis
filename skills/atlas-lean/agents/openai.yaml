@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atlas Lean"
+  short_description: "Review and formalize physical sciences in Atlas Coelestis"
+  default_prompt: "Use $atlas-lean for Atlas Coelestis. Keep the model and reasoning effort selected at proof task launch across all modules and retries. Respect the build queue and report pending checks."

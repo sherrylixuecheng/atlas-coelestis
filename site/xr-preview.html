@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
+<link rel="icon" href="assets/moon.webp">
 <title>Seated Observatory · Atlas Coelestis</title>
 <link rel="stylesheet" href="css/design.css">
 <link rel="stylesheet" href="css/xr-preview.css">
@@ -16,10 +17,16 @@
     <p class="lead"><span lang="zh">请坐下，环顾星空，用控制器指向一颗星。</span><br>Stay seated, look around and point at a star.</p>
   </header>
 
+  <nav class="xr-layout" aria-label="Star-field layout · 星图布局">
+    <a id="xr-atlas-mode" href="?lang=en" aria-current="page"><span lang="zh">天穹星图</span> · Atlas</a>
+    <a id="xr-universe-mode" href="?lang=en&amp;layout=universe"><span lang="zh">知识宇宙</span> · Knowledge Universe</a>
+  </nav>
+
   <section class="preview" aria-labelledby="preview-title">
     <div class="preview-copy">
       <p class="eyebrow" id="preview-title"><span lang="zh">观星指引</span> · OBSERVER’S GUIDE</p>
       <p><span lang="zh">选星后，轻点卡片正文即可收起。点「阅读」退出头显，翻开这颗星的二维手稿。星距仅用于布局。</span><br>Select the card to close it, or choose “Read” to leave VR and open the manuscript in 2D. Distances are illustrative.</p>
+      <p id="xr-universe-guide" hidden><span lang="zh">握压控制器，或从星卡打开「宇宙」，即可浏览星团。星团由目录关系决定。</span><br>Squeeze a controller or open “Universe” on a star card to browse clusters formed by catalogue links.</p>
     </div>
     <canvas id="xr-canvas" aria-label="WebXR star field; use a controller to select a theory" aria-describedby="canvas-note"></canvas>
     <p id="canvas-note" class="canvas-note"><span lang="zh">头显专用渲染区域：仅在 WebXR 会话启动后显示星图；桌面端请使用下方 3D 原型。</span> Headset-only rendering: the star field appears after a WebXR session starts. On desktop, use the 3D preview below.</p>
@@ -32,12 +39,19 @@
       <datalist id="xr-options"></datalist>
       <button type="submit">定位 · Locate</button>
     </form>
+    <form id="xr-cluster-form" hidden>
+      <label for="xr-cluster">星团 · Cluster</label>
+      <select id="xr-cluster" required></select>
+      <button type="submit">前往枢纽 · Jump to hub</button>
+      <p id="xr-cluster-count"></p>
+    </form>
     <label><input type="checkbox" id="xr-gallery"> 从观象台出发 · Start inside the observatory</label>
     <span id="xr-music"></span>
     <button id="enter-xr" type="button" disabled><span lang="zh">进入头显</span> · Enter headset</button>
     <button id="exit-xr" type="button" disabled><span lang="zh">退出头显</span> · Exit headset</button>
     <p id="xr-status" role="status" aria-live="polite"><span lang="zh">正在检查 WebXR 支持…</span> · Checking WebXR support…</p>
     <a class="desktop-link" href="./spatial-3d.html"><span lang="zh">打开桌面 3D 原型</span> · Open desktop 3D preview ↗</a>
+    <a id="xr-graph" class="desktop-link" href="./graph.html"><span lang="zh">知识图谱</span> · Knowledge Graph ↗</a>
   </section>
 
   <aside class="reading" aria-live="polite">
@@ -45,7 +59,11 @@
     <h2 id="selected-title">尚未选星 · No star selected</h2>
     <p id="selected-meta"><span lang="zh">进入头显并指向一颗星，或返回二维星图阅读。</span> Enter the headset and point at a star, or return to the 2D atlas.</p>
     <p id="selected-summary" class="selected-summary" hidden></p>
-    <a id="open-entry" href="./" hidden><span lang="zh">在二维星图中打开手稿</span> · Open manuscript in 2D atlas ↗</a>
+    <div class="xr-reading-links">
+      <a id="open-entry" href="./" hidden><span lang="zh">在二维星图中打开手稿</span> · Open manuscript in 2D atlas ↗</a>
+      <a id="xr-science" href="./graph.html" hidden><span lang="zh">目录关系</span> · Catalogue relations ↗</a>
+      <a id="xr-lean" href="./graph.html" hidden><span lang="zh">Lean 证明</span> · Lean proofs ↗</a>
+    </div>
   </aside>
 
   <footer><span lang="zh">本实验不改变稳定版星图，也不要求账号或服务端。</span> This experiment does not alter the stable atlas and requires no account or server.</footer>
@@ -53,6 +71,7 @@
 <script src="js/atlas.js"></script>
 <script src="js/star-glyphs.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/kg-layout.js"></script>
 <script src="js/spatial.js"></script>
 <script src="js/spatial-titles.js"></script>
 <script src="js/webxr.js"></script>

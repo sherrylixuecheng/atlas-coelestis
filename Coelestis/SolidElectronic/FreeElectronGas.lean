@@ -89,23 +89,23 @@ namespace FreeElectron
 /-- Euclidean length of a vector of `ℝ³` written in coordinates. -/
 def euclidLen (x : Fin 3 → ℝ) : ℝ := √(∑ i, x i ^ 2)
 
-lemma euclidLen_nonneg (x : Fin 3 → ℝ) : 0 ≤ euclidLen x := Real.sqrt_nonneg _
+private lemma euclidLen_nonneg (x : Fin 3 → ℝ) : 0 ≤ euclidLen x := Real.sqrt_nonneg _
 
-lemma continuous_euclidLen : Continuous euclidLen := by unfold euclidLen; fun_prop
+private lemma continuous_euclidLen : Continuous euclidLen := by unfold euclidLen; fun_prop
 
-lemma euclidLen_eq_rpow (x : Fin 3 → ℝ) :
+private lemma euclidLen_eq_rpow (x : Fin 3 → ℝ) :
     euclidLen x = (∑ i, |x i| ^ (2 : ℝ)) ^ (1 / (2 : ℝ)) := by
   rw [euclidLen, Real.sqrt_eq_rpow]
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Real.rpow_two, sq_abs]
 
-lemma euclidLen_smul {r : ℝ} (hr : 0 ≤ r) (x : Fin 3 → ℝ) : euclidLen (r • x) = r * euclidLen x := by
+private lemma euclidLen_smul {r : ℝ} (hr : 0 ≤ r) (x : Fin 3 → ℝ) : euclidLen (r • x) = r * euclidLen x := by
   unfold euclidLen
   simp only [Pi.smul_apply, smul_eq_mul, mul_pow]
   rw [← Finset.mul_sum, Real.sqrt_mul (sq_nonneg r), Real.sqrt_sq hr]
 
-lemma abs_le_euclidLen (x : Fin 3 → ℝ) (i : Fin 3) : |x i| ≤ euclidLen x :=
+private lemma abs_le_euclidLen (x : Fin 3 → ℝ) (i : Fin 3) : |x i| ≤ euclidLen x :=
   Real.abs_le_sqrt (Finset.single_le_sum (f := fun j => x j ^ 2)
     (fun j _ => sq_nonneg (x j)) (Finset.mem_univ i))
 
@@ -158,7 +158,7 @@ lemma covolume_intLattice : ZLattice.covolume intLattice = 1 := by
     simp [Matrix.one_apply, Pi.single_apply, eq_comm]
   rw [this, Matrix.det_one, abs_one]
 
-lemma mem_intLattice_iff (x : Fin 3 → ℝ) :
+private lemma mem_intLattice_iff (x : Fin 3 → ℝ) :
     x ∈ intLattice ↔ ∃ m : Fin 3 → ℤ, (fun i => (m i : ℝ)) = x := by
   rw [Basis.mem_span_iff_repr_mem]
   simp only [Pi.basisFun_repr, Set.mem_range, algebraMap_int_eq, eq_intCast]
@@ -274,7 +274,7 @@ theorem density_eq_iff_fermiWavevector {n kF : ℝ} (hn : 0 ≤ n) (hkF : 0 ≤ 
     rw [fermiWavevector, cube _ (by positivity)]
     field_simp
 
-lemma stateCount_set {m hbar E : ℝ} (hm : 0 < m) (hhbar : 0 < hbar) (hE : 0 ≤ E) :
+private lemma stateCount_set {m hbar E : ℝ} (hm : 0 < m) (hhbar : 0 < hbar) (hE : 0 ≤ E) :
     {k : EuclideanSpace ℝ (Fin 3) | hbar ^ 2 * ‖k‖ ^ 2 / (2 * m) ≤ E} =
       Metric.closedBall 0 (√(2 * m * E) / hbar) := by
   ext k

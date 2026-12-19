@@ -1,0 +1,179 @@
+---
+name: atlas-lean
+description: 物质科学 Lean 形式化、科学预审、排队构建与入库。 Write, verify and register Lean 4 / Mathlib proofs in the Atlas Coelestis repository. Use for any task here that writes or repairs a Lean file in Coelestis/, CoelestisStatements/ or CoelestisTest/, builds or checks a module, writes an assembly module over existing drafts, or registers, promotes or splits a catalogue entry. Covers the Lean build-slot runner, the verification gate (forbidden tokens, statement/proof signature match, axiom checks), proving practice for this Mathlib version, and the registration checklist.
+---
+
+# Atlas Coelestis: Lean work
+
+`AGENTS.md` is the authority; this skill is the working procedure that has been settled on top of it.
+Read the pinned toolchain and Mathlib revision in this checkout. Use Python 3.11.
+Use only in the intended Atlas Coelestis checkout. In Codex and Claude, start at that repository
+root, check `AGENTS.md`, `lean-toolchain` and the catalogue, then set `export ATLAS_ROOT="$PWD"`.
+Set `S` to the absolute path of the `scripts` directory beside this SKILL.md.
+For the repository copy, use `S="$ATLAS_ROOT/skills/atlas-lean/scripts"`. Never silently switch to the installation checkout.
+
+## One writer configuration per proof task · 每个证明任务独立选定模型
+
+Before writing Lean, identify the task by its ID and scope. For a new task use the user's
+selection for that task or batch. Otherwise use the confirmed model and reasoning effort
+selected at launch. If unclear, ask once before writing. Never inherit a previous task's choice.
+
+- Record the exact pair in the task handoff, including when work pauses for a build.
+  Use the existing local queue row when authorized, otherwise the conversation handoff.
+  This records assignment only. On completion, identify the modules and declarations actually
+  written, the confirmed runtime pair and the writing evidence in the handoff.
+  `Task <ID + scope> | writer <model ID> | effort <level> | modules <paths> | next <step>`
+- Keep this pair for all new statement, proof, helper, assembly and test modules, including
+  repairs after review or build failures. On resume, recover the original pair before editing.
+  A new session, worker, module or retry does not start a new task.
+- Check the actual runtime selection before writing. For authorized delegation, pass **both**
+  model and effort through the scheduler and confirm the selection. A prompt alone cannot
+  select a model. A different coordinator may review, build or report diagnostics, but must
+  route code changes back to the selected writer.
+- If the pair is unavailable or cannot be confirmed, preserve progress and pause writing.
+  Do not silently fall back. Change the pair only on explicit user instruction and preserve
+  attribution for earlier work. Existing dependencies keep their original authors.
+
+## Choose the task before starting
+
+- **P2 / read-only review** — follow [scientific scope](reference/scientific-scope.md).
+  Read files only. No queue, catalogue, review, snapshot or generated-file edits.
+- **Draft / centralized build queue** — if the owner defers builds, tell every worker. Do not start
+  Lean, Lake, the comparator or a background waiter. After writing, run only
+  `python3.11 -B "$S/verify_module.py" --static Dir/File`. Hand off ID, exact modules, dependencies,
+  author evidence and unresolved risks as unbuilt. Preserve claims and status.
+- **Build or repair** — check live queue, running targets and recent results first. Reuse an active
+  run. Respect narrower requests (e.g. only missing targets, first error only, no edits).
+  If waiting is undesirable, prefix the slot command with `ATLAS_NO_WAIT=1`. Exit 75 from
+  the slot runner with “No Atlas slot available” means deferred, not a failed proof.
+  For a single missing target use `"$S/lean_slot.sh" build CoelestisTest.Dir.File`.
+  A root build can omit drafts and Statements. An existing .olean alone is insufficient evidence.
+- **Admission** — separate authorization and checks below. Reverification alone never changes
+  author attribution, pre-review notes, ratings or snapshots.
+
+## Hard limits
+- **Builds only through `"$S/lean_slot.sh"`** (`lean <file>` or `build <Module> …`). Three slots limit cooperating invocations, not Lake worker threads. Each slot records its owner's PID; the runner itself reclaims a slot whose recorded process has exited. Never delete a slot by hand. Never run a bare whole-project `lake build`, `scripts/check.sh`,
+  or the exporters (`export_sky.py`, `export_interior`, `export_anatomia`, `readme_progress`,
+  `build_census.py`, `source_licenses.py`); the owner regenerates those.
+- No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` in `Coelestis/` or `CoelestisTest/`.
+  Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- **Statements are a contract.** Never weaken, strengthen or reword a statement to make a proof go
+  through; if the drafts prove less than the entry name, state exactly what they prove and report the
+  gap. Changing a reviewed statement needs a new human review. Ambiguous mathematics: stop and ask.
+- **Other authors' drafts are theirs.** Don't edit claimed drafts (other sessions, Codex/GPT) unless the
+  owner approved that specific batch; import them and build on top in a new file instead.
+- No downloads or clones; no git commits unless asked; never set `reviewed`.
+
+## Workflow
+1. **Find what exists.** Check `docs/proof-queue.md` for live claims and pending verification, including overlapping modules under other IDs. Search `catalog/`, `Coelestis/`, `vendor/`, `docs/generated/census.md`, `docs/imports.md` for the entry,
+   its `draft_modules`, crosslisted propositions and the theorems you can reuse. Read the entry `note`
+   for the owner's chosen version (and any "Reading fixed by the project owner").
+   Prefer an existing licensed result. For ports follow `scripts/survey/ADMISSION.md`, select just
+   the required import closure, preserve source and licence, log edits in PORTING.md and fixes.toml.
+2. **Fix the scope** with [scientific scope](reference/scientific-scope.md). Write the statement first.
+3. **Write three files** per [module template](reference/module-template.md). In build-enabled work,
+   build imported drafts first. Report the first failing dependency with file, line and diagnostic.
+4. **Prove** using the practices below. Run the routine import and split review below
+   before verification or a queued static handoff. When builds are queued, stop at that handoff.
+5. **Verify when authorized** with `python3.11 -B "$S/verify_module.py" Dir/File`. It screens the
+   trio, targets all three builds and probes axioms of recognized public theorems. Inspect warnings
+   and compare the detected names against the intended declarations. Text matching can miss notation,
+   section context, changed definition bodies and unusual syntax. Only the comparator checks the
+   registered contract. Inspect proof-only helpers before changing visibility. Never copy extra
+   lemmas into a reviewed contract just to silence the screen. If files change during verification,
+   discard stale results and coordinate with the author. Report local and Linux sandbox results separately.
+   Read the `REVIEW` notices in every static handoff. For a proof-only lemma, check downstream
+   references, attributes and independent scientific value before deciding its visibility. For
+   a public theorem or a lemma mirrored in Statements, check its active local proposition ID.
+   A numbered declaration missing its mirror also needs review. The notices are advisory and
+   perform no edits. Preserve existing IDs and use the registration workflow for new ones.
+6. **Register only with owner approval** following [registration](reference/registration.md).
+   Full registration includes proposition pre-review notes and title ratings unless deferred.
+   These do not grant human review. Compare `"$S/checks.sh" <theory-or-proposition-ID> …`
+   before and after editing. Imported dependencies alone never determine draft ownership.
+
+## How far to split a proof · 证明拆到哪一步
+
+Keep one coherent argument together by default. Preserve the original hypotheses, quantifiers
+and target before restructuring. Choose the first option that solves the actual problem.
+
+1. **Inside the theorem** — use `have` or `calc` for a local estimate, substitution or algebraic
+   step. Length, a generic timeout suggestion or the number of available workers alone never
+   justifies a new file. Diagnose the expensive expression before splitting for performance.
+2. **Same file** — use a `private lemma` for a substantial subargument when a short statement
+   makes the main proof easier to follow or isolates a measured bottleneck. Keep related results
+   together. Expose a public result when independently meaningful or needed by another caller.
+3. **Separate module** — identify a concrete benefit such as reuse across existing files or a
+   demonstrated dependency or compilation problem that local lemmas cannot solve. Keep the
+   original writer configuration. Avoid one file per tactic, wrapper or intermediate inequality.
+
+Stop when the main argument reads clearly and the original obstacle is resolved. Inline new
+one-use helpers that merely repeat their callers' context without clarifying a step. Preserve
+existing public contracts. When builds are deferred, report any performance benefit as untested.
+
+For a single target, show how the parts prove it under the original assumptions. If a step is
+missing, state the exact implication still needed. Never assume it to close the proof. For several
+independent targets, check each directly without manufacturing a conjunction to count another result.
+
+## Routine import and split review
+
+For every new or changed trio, including repairs and assembly files, check just the touched
+modules and their consumers before handoff. Keep this step read-only during reviews.
+
+1. Compare proof, statement and test imports. Check the corresponding root files for a
+   repeated import of the target, especially after parallel edits. Do not insert a second
+   copy. Statements must remain independent of proofs. Flag even a definition-only provider
+   under the proof tree for shared-definition review. Do not relax the static gate.
+2. For each suspect edge, identify what it supplies, including indirect definitions, instances
+   and notation. Trace downstream uses before removing a re-export. Keep direct dependencies
+   on APIs actually used. If only a prerequisite is needed, test its defining module.
+3. For a new or touched split, ask whether the helper has an independent scientific statement,
+   a distinct hypothesis or dependency boundary, another consumer, or measured build value.
+   Prefer a local lemma for a single intermediate step. Preserve useful boundaries even in
+   short files. Report potential changes to existing modules separately unless authorized.
+4. Report unresolved edges or deferred checks with the handoff. A name search alone never
+   establishes removability. Run the full scan only for batch reviews or explicit audits
+   with `python3.11 -B "$S/audit_imports.py"`. It does not invoke Lean or write snapshots.
+
+## Reviewing imports and merging modules · 先查实际依赖
+
+For import cleanup use the [dependency audit](reference/imports.md). Distinguish an import
+that can be removed outright from one that must be replaced or moved to a downstream caller.
+Keep module dependencies separate from scientific prerequisites in the catalogue.
+
+For a review, report candidates without editing. Before an authorized merge follow the
+[module consolidation checklist](reference/consolidation.md). Trace uses of declarations through
+indirect imports. One direct importer can expose a result to many downstream proofs. A short
+file or an unused-looking import alone is insufficient reason to merge or delete it.
+
+## Proving practice
+- **Hardest step first.** Isolate the risky implication and prove helpers bottom-up. Only Statements may use `sorry`.
+- **When local compilation is enabled**, isolate the first error. Fix errors in order: syntax → type errors → the tactic error *below* an
+  "unsolved goals" report (which is attached to the `by` line). Don't stack edits on a failing file.
+- **Cheap tactics before thinking hard**: `rfl`, `simp`, `norm_num`, `ring`, `field_simp`, `linarith`,
+  `nlinarith`, `positivity`, `gcongr`, `omega`, `exact?`/`apply?` (slow; use once, then paste the result).
+  `aesop`/heavy `simp` can time out; prefer `simp only [...]` once a proof works.
+- **Search Mathlib locally** with `rg` over `.lake/packages/mathlib/Mathlib` for names and statement
+  shapes before writing a lemma; follow Mathlib naming (`foo_le_bar`, `.mono`, `_iff`).
+- **API drift in this Mathlib version** (seen repeatedly here): check inequality direction before choosing `le_of_tendsto` or `ge_of_tendsto`, inspect `.div` vs `.fun_div`, `Pi.div_def`, `one_div` normal forms,
+  `exact_mod_cast` failing where `Nat.cast_pos.mpr` works, `fourier` needing the `AddCircle.` prefix,
+  `λ` as an identifier needing `«λ»`. When a name is missing, `rg` for the new one rather than guessing.
+- **Port failures** — check the pinned definition. For `eLpNorm` inspect the non-measurable
+  branch (⊤). Derive measurability from existing premises or handle that branch explicitly.
+  For kernel timeouts, give Tonelli its integrand explicitly, type intermediate equalities and
+  isolate scalar arithmetic before `linarith`. Avoid unlimited heartbeats.
+- **Physical assumptions are explicit hypotheses** named by meaning (`hPos`, `hUnit`, `hSub`), never
+  hidden in definitions. `autoImplicit` is off.
+- **Assembly modules** (one file gathering results spread over drafts so an entry can name one `module`):
+  expose only scientifically relevant results with hypotheses intact. Combine them only when
+  the combined conclusion is meaningful. Distinguish wrappers from new implications. `check_catalog.py` requires every `lean` name to be declared in the `module` file.
+
+## Reporting
+Give paths, the headline statements verbatim, which draft theorems were used, the verify output
+(forbidden tokens, signature count, axiom count), and every gap between what is proved and the entry
+name. Never claim a check passed without running it.
+
+## Maintenance
+Run `python3.11 -B "$S/../tests/regression.py"` to test links, static screening, slot routing and
+error handling with fake executables. It checks that visibility and numbering notices leave
+source and catalogue bytes unchanged. This starts no Lean process and writes no project data.

@@ -1,0 +1,31 @@
+{
+  "area": "GravityScreening",
+  "searched": "Pinned public commit module inspection",
+  "entries": [
+    {
+      "name": "GravityScreening",
+      "url": "https://github.com/stalex444/gravity-screening-mechanism",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.31.0",
+      "last_push": "unknown",
+      "size": "three selected Lean excerpts",
+      "sorry": "selected closure checked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "GR-37.1: coefficient uniqueness in a five-term Minkowski massless spin-two Fourier symbol"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/stalex444/gravity-screening-mechanism/blob/e12402845f5cec5bb89f9f99b36b87b5dea24002/GravityScreening/LorentzPauliFierzSymbol.lean#L183",
+        "https://github.com/stalex444/gravity-screening-mechanism/blob/e12402845f5cec5bb89f9f99b36b87b5dea24002/LICENSE"
+      ],
+      "notes": "Fixed public commit checked against upstream Git blobs. No GitHub release or tag. The selected declaration is conventional coefficient algebra within the given ansatz. Human scientific review is pending."
+    }
+  ],
+  "gaps": []
+}

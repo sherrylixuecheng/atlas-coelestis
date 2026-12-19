@@ -1,4 +1,5 @@
 import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Combinatorics.SimpleGraph.Hasse
 
 /-!
@@ -55,6 +56,10 @@ variable {V : Type*} [Fintype V]
 over unordered pairs of distinct vertices. Unreachable pairs contribute `0` (Mathlib convention). -/
 def wienerIndex (G : SimpleGraph V) : ℕ := (∑ u, ∑ v, G.dist u v) / 2
 
+/-- Formalization result · The ordered sum of pairwise graph distances is even. -/
+theorem two_dvd_sum_dist (G : SimpleGraph V) : 2 ∣ ∑ u, ∑ v, G.dist u v := by
+  sorry
+
 /-- CG-09.1. Twice the Wiener index is the sum of all entries of the distance matrix. -/
 theorem two_mul_wienerIndex (G : SimpleGraph V) :
     2 * wienerIndex G = ∑ u, ∑ v, G.dist u v := by
@@ -65,9 +70,28 @@ theorem wienerIndex_top :
     2 * wienerIndex (⊤ : SimpleGraph V) = Fintype.card V * (Fintype.card V - 1) := by
   sorry
 
+/-- Proof auxiliary · Constructed path-graph walk has the prescribed length. -/
+theorem pathGraph_walk_length {n : ℕ} {u v : Fin n} (p : (pathGraph n).Walk u v) :
+    u.val ≤ v.val + p.length ∧ v.val ≤ u.val + p.length := by
+  sorry
+
+/-- Proof auxiliary · Path-graph distance is bounded by index separation. -/
+theorem pathGraph_dist_le {n : ℕ} (u v : Fin n) (huv : u.val ≤ v.val) :
+    (pathGraph n).dist u v ≤ v.val - u.val := by
+  sorry
+
 /-- CG-09.3. In the path graph `P_n` the distance between `i` and `j` is `|i - j|`. -/
 theorem pathGraph_dist {n : ℕ} (u v : Fin n) :
     (pathGraph n).dist u v = Int.natAbs ((u.val : ℤ) - v.val) := by
+  sorry
+
+/-- Proof auxiliary · Paired finite sum of natural-number differences. -/
+theorem two_mul_sum_range_sub (n : ℕ) : 2 * ∑ j ∈ range n, (n - j) = n * (n + 1) := by
+  sorry
+
+/-- Formalization result · Sum of absolute index separations on a finite interval. -/
+theorem sum_natAbs_range (n : ℕ) :
+    3 * (∑ i ∈ range n, ∑ j ∈ range n, Int.natAbs ((i : ℤ) - j)) + n = n ^ 3 := by
   sorry
 
 /-- CG-09.4. Path graph (n-alkane skeleton): `6 W(P_n) = n³ - n`. -/

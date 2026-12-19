@@ -80,9 +80,9 @@
    ],
    "paper": "Tooby-Smith, HepLean: Digitalising high energy physics, arXiv:2405.08863 (verified via arXiv API); index notation: arXiv:2411.07667",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/lakefile.toml",
+    "Physlib",
+    "README.md",
+    "lakefile.toml",
     "https://github.com/leanprover-community/physlib"
    ],
    "notes": "Units/dimensional analysis also present (Physlib/Units: dimensions, ISQ basis, SI unit choices, dimensional invariance of fderiv/integral; 272 theorems). Already a transitive dependency of atlas-coelestis per imports.md. The `sorry` count is 0 but Physlib uses informal_lemma placeholders instead; TODO markers abound in Relativity/Cosmology."
@@ -143,8 +143,8 @@
    ],
    "paper": "same as Physlib (arXiv:2405.08863)",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md"
+    "PhyslibAlpha",
+    "README.md"
    ],
    "notes": "README: PhyslibAlpha has a 'one-look' review, accepts AI-generated content and may be dropped when it breaks; treat as less stable than Physlib proper."
   },

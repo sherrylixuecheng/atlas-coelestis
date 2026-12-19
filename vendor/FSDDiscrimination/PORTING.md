@@ -11,4 +11,4 @@ Compatibility edits for Lean and Mathlib 4.37.0-rc2 are recorded in atlas-v4.37.
 - Attainment.lean updates finite-sum continuity and the CFC square-root witness and unfolds kerMeasurement at the existing optimality step.
 - OptimalContacts.lean updates the PSD square-root witness and its CFC laws.
 
-The named audits of WordDecisions.attainedDual and Recovery.projectiveThreshold produced propext, Classical.choice and Quot.sound.
+The named audits of WordDecisions.attainedDual, Recovery.projectiveThreshold and MeasurementGeometry.optimalPOVM produced propext, Classical.choice and Quot.sound.

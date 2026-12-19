@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from check_site_data import js_object
+
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = Path("Coelestis/QuantumFoundations/Variational.lean")
 
@@ -43,8 +45,7 @@ def add_proof(lines, start, name, output, markers, *, local=False):
 
 
 def main():
-    raw = (ROOT / "site/js/concordance.js").read_text().split("const concordance = ", 1)[1]
-    index = json.loads(raw.strip().removesuffix(";"))
+    index = js_object(ROOT / "site/js/concordance.js", "const concordance = ")
     js = (ROOT / "site/js/anatomia.js").read_text()
     lessons = json.loads(js.split("const notes = ", 1)[1].split(";\n", 1)[0])
     local = (ROOT / LOCAL).read_text().splitlines()

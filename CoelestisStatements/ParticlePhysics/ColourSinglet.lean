@@ -109,4 +109,8 @@ theorem finrank_colourInvariants :
         ∀ U ∈ specialUnitaryGroup (Fin 3) ℂ, colourTripleAct U T = T}) = 1 := by
   sorry
 
+/-- Proof auxiliary · The colour antisymmetric tensor is nonzero. -/
+theorem colourEpsilon_ne_zero : colourEpsilon ≠ 0 := by
+  sorry
+
 end Coelestis.ParticlePhysics

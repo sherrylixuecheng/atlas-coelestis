@@ -14,7 +14,6 @@ import gzip
 import json
 import re
 import tomllib
-from pathlib import Path
 
 from check_catalog import ROOT, lake_packages
 

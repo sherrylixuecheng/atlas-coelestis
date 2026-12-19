@@ -1,0 +1,37 @@
+{
+  "area": "DynamicTheoryGRSM",
+  "searched": "Pinned public commit and author-tag module inspection",
+  "entries": [
+    {
+      "name": "Dynamic-Theory-GR-SM",
+      "url": "https://github.com/dsteele3141/Dynamic-Theory-GR-SM",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "2 selected Lean module(s)",
+      "sorry": "selected closure checked",
+      "directions": [
+        {
+          "n": 7,
+          "items": [
+            "RQ-13.1: Five-dimensional gamma elements satisfy the Clifford relations for signature (+,−,−,−,−)",
+            "RQ-13.2: Normalized Dirac Hamiltonian square for four commuting spatial momenta",
+            "RQ-13.3: An 8×8 complex matrix realization of the five-dimensional Dirac ansatz",
+            "RQ-13.4: Prescribed five-dimensional spin–field contraction splits into magnetic, electric and fifth-coordinate terms"
+          ]
+        }
+      ],
+      "paper": "https://www.preprints.org/manuscript/202611.0932",
+      "evidence": [
+        "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/tree/026ed55e4510491b319909ad18a9e59ae574405e",
+        "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/LICENSE",
+        "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/Layer2/Lean/T2_7_DiracFactorisation.lean",
+        "https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/Layer2/Lean/T2_8_DiracWithFields.lean",
+        "https://www.preprints.org/manuscript/202611.0932"
+      ],
+      "notes": "Public commit cited in the preprint’s data availability section. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

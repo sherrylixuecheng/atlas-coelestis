@@ -1,5 +1,5 @@
 import Coelestis.DefectsDiffusion.DiffusionSolutions
-import Coelestis.ChemicalEngineering.Fick
+import Coelestis.DefectsDiffusion.Darken
 import Mathlib.Analysis.Calculus.LHopital
 
 /-!
@@ -93,35 +93,35 @@ noncomputable def sandProfile (cStar j D t x : ℝ) : ℝ :=
 noncomputable def sandTransitionTime (n F i cStar D : ℝ) : ℝ :=
   π * D * (n * F * cStar) ^ 2 / (4 * i ^ 2)
 
-lemma sqrt_div_pi_mul {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+private lemma sqrt_div_pi_mul {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
     √(t / (π * D)) = t / √(π * D * t) := by
   have hs : 0 < √(π * D * t) := Real.sqrt_pos.mpr (by positivity)
   rw [eq_div_iff hs.ne', ← Real.sqrt_mul (by positivity)]
   rw [show t / (π * D) * (π * D * t) = t ^ 2 by field_simp, Real.sqrt_sq ht.le]
 
-lemma sandProfile_eq {cStar j D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
+private lemma sandProfile_eq {cStar j D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
     sandProfile cStar j D t x = cStar - 2 * j * t * thinFilmProfile 1 D t x +
       j * x / D * (1 - erf (x / (2 * √(D * t)))) := by
   rw [sandProfile, thinFilmProfile, sqrt_div_pi_mul hD ht]
   ring
 
-lemma erf_scaled_hasDerivAt_x {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
+private lemma erf_scaled_hasDerivAt_x {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
     HasDerivAt (fun y => erf (y / (2 * √(D * t)))) (thinFilmProfile 1 D t x) x := by
   have h := diffusionCoupleProfile_hasDerivAt_x (c₁ := -1) (c₂ := 1) hD ht x
   convert h using 1
   · funext y; simp only [diffusionCoupleProfile]; ring
   · norm_num
 
-lemma erf_scaled_hasDerivAt_t {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
+private lemma erf_scaled_hasDerivAt_t {D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
     HasDerivAt (fun s => erf (x / (2 * √(D * s)))) (-x / (2 * t) * thinFilmProfile 1 D t x) t := by
   have h := diffusionCoupleProfile_hasDerivAt_t (c₁ := -1) (c₂ := 1) hD ht x
   convert h using 1
   · funext s; simp only [diffusionCoupleProfile]; ring
   · norm_num
 
-lemma erf_zero : erf 0 = 0 := by simp [erf]
+private lemma erf_zero : erf 0 = 0 := by simp [erf]
 
-lemma sandProfile_hasDerivAt_x {cStar j D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
+private lemma sandProfile_hasDerivAt_x {cStar j D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x : ℝ) :
     HasDerivAt (sandProfile cStar j D t) (diffusionCoupleProfile (2 * j / D) 0 D t x) x := by
   have e : sandProfile cStar j D t = fun y => cStar - 2 * j * t * thinFilmProfile 1 D t y +
       j * y / D * (1 - erf (y / (2 * √(D * t)))) := funext (sandProfile_eq hD ht)
@@ -135,7 +135,7 @@ lemma sandProfile_hasDerivAt_x {cStar j D t : ℝ} (hD : 0 < D) (ht : 0 < t) (x 
     field_simp
     ring
 
-lemma deriv_sandProfile_x {cStar j D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+private lemma deriv_sandProfile_x {cStar j D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
     deriv (sandProfile cStar j D t) = diffusionCoupleProfile (2 * j / D) 0 D t :=
   funext fun x => (sandProfile_hasDerivAt_x hD ht x).deriv
 
@@ -187,7 +187,7 @@ theorem sand_flux_boundary {n F i cStar D t : ℝ} (hD : 0 < D) (ht : 0 < t) (hn
   exact mul_div_cancel₀ i hnF
 
 /-- `z · erfc z → 0` as `z → ∞` (L'Hôpital with `1/z`). -/
-lemma tendsto_mul_one_sub_erf : Tendsto (fun z => z * (1 - erf z)) atTop (𝓝 0) := by
+private lemma tendsto_mul_one_sub_erf : Tendsto (fun z => z * (1 - erf z)) atTop (𝓝 0) := by
   have hpi : 0 < √π := Real.sqrt_pos.mpr pi_pos
   have hf : ∀ z : ℝ, HasDerivAt (fun z => 1 - erf z) (-(2 / √π * rexp (-z ^ 2))) z :=
     fun z => by simpa using (erf_hasDerivAt z).const_sub 1

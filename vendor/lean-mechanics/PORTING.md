@@ -45,3 +45,21 @@ Regenerate the diff (upstream checkout at the commit above in `src/lean-mechanic
       diff -u src/lean-mechanics/$f vendor/lean-mechanics/$f; done
 
 - `ClassicalMechanics/Vector.lean`: reuse the Atlas cross-product derivative lemma; the public statement is unchanged. Fixer: unknown.
+
+## CM-24 · Routh reduction
+
+- Added the upstream `ClassicalMechanics/Routh.lean` from the same pinned commit
+  `7e41dfe34f43b0095be77a8ab85a2ae9def7adf2`, with its dependency
+  `ClassicalMechanics/Lagrangian.lean`. Both files are unchanged from upstream.
+- The existing `ClassicalMechanics.Noether` and `ClassicalMechanics.Vector` modules complete
+  the retained upstream closure. `CoelestisImports/Admissions/CM_24.lean` imports the
+  selected module; the `LeanMechanics` library now retains 17 modules.
+
+## EA-22 · Hertz sphere contact
+
+- Added `ContinuumMechanics/Contact/Hertz.lean` from the existing pinned revision
+  `7e41dfe34f43b0095be77a8ab85a2ae9def7adf2`, unchanged. Its sole local
+  dependency, `ContinuumMechanics.Elastostatics.Torsion`, is already retained.
+- `CoelestisImports/Admissions/EA_22.lean` imports the module. The mapped
+  declarations concern the prescribed radius law and spherical pressure
+  force balance. Other results in the upstream module are left unmapped.

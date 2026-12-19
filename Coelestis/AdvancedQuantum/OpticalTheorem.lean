@@ -67,7 +67,7 @@ theorem continuous_legendreP (l : ℕ) : Continuous (legendreP l) := by
   have : legendreP l = fun u => (legendrePoly l).eval u := funext fun u => (legendrePoly_eval l u).symm
   rw [this]; exact (legendrePoly l).continuous
 
-lemma rodrigues_eval_one (l n : ℕ) (hn : n < l) :
+private lemma rodrigues_eval_one (l n : ℕ) (hn : n < l) :
     (derivative^[n] ((X ^ 2 - 1 : ℝ[X]) ^ l)).eval 1 = 0 := by
   have hp : ((X ^ 2 - 1 : ℝ[X]) ^ l).map (algebraMap ℝ ℝ) = (X - C 1) ^ l * (X + 1) ^ l := by
     simp only [Algebra.algebraMap_self, map_id, map_one, ← mul_pow]
@@ -75,7 +75,7 @@ lemma rodrigues_eval_one (l n : ℕ) (hn : n < l) :
   have h := aeval_iterate_derivative_of_lt _ l (1 : ℝ) hp hn
   simpa [aeval_def] using h
 
-lemma rodrigues_eval_neg_one (l n : ℕ) (hn : n < l) :
+private lemma rodrigues_eval_neg_one (l n : ℕ) (hn : n < l) :
     (derivative^[n] ((X ^ 2 - 1 : ℝ[X]) ^ l)).eval (-1) = 0 := by
   have hp : ((X ^ 2 - 1 : ℝ[X]) ^ l).map (algebraMap ℝ ℝ) = (X - C (-1)) ^ l * (X - 1) ^ l := by
     simp only [Algebra.algebraMap_self, map_id, map_neg, map_one, ← mul_pow]

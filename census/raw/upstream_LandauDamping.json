@@ -1,0 +1,30 @@
+{
+  "area": "LandauDamping",
+  "searched": "PL-16 pinned source and transitive import inspection, 2026-12-17",
+  "entries": [
+    {
+      "name": "LandauDamping-Public",
+      "url": "https://github.com/Jacob24876/LandauDamping-Public",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.29.1",
+      "last_push": "unknown",
+      "size": "747 selected Lean files",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 45,
+          "items": [
+            "Nonlinear Landau damping on the torus for small data with analytic and Gevrey bounds"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/LandauDamping/Book/PublicAssembly/IndependentTheorem.lean#L18",
+        "https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/LandauDamping/Book/Independent/Statement.lean#L74"
+      ],
+      "notes": "The independent entry point has explicit moment and order restrictions. Atlas built the selected closure and verified the selected theorem uses only the three standard axioms on 2026-12-18. PL-16.1 is indexed with partial coverage. Human scientific review is pending."
+    }
+  ],
+  "gaps": []
+}

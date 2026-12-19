@@ -1,0 +1,29 @@
+{
+ "area": "PDEAtlas source for the Cole–Hopf admission",
+ "searched": "Pinned source and licence checked at 5667695a5658fd715b2b0066e961f33fe056b258.",
+ "entries": [
+  {
+   "name": "PDEAtlas (lean-dojo)",
+   "url": "https://github.com/lean-dojo/PDEAtlas",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "Cole–Hopf transformation on an open spacetime domain: a nonvanishing C³ heat profile gives a viscous Burgers solution."
+     ]
+    }
+   ],
+   "evidence": [
+    "https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/PDE/Hyperbolic/ConservationLaw/Burgers/ColeHopf.lean",
+    "https://github.com/lean-dojo/PDEAtlas/blob/5667695a5658fd715b2b0066e961f33fe056b258/LICENSE"
+   ],
+   "notes": "The Atlas admission uses the selected theorem and its required dependency closure."
+  }
+ ],
+ "gaps": []
+}

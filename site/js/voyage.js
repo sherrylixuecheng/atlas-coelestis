@@ -153,7 +153,7 @@
       const point = s => [cx + s.x * scale, cy + s.y * scale];
       g.strokeStyle = 'rgba(201,174,120,.38)'; g.lineWidth = 1.4;
       for (const d of dirs) for (const [a,b] of d.figure || []) { const [x,y] = point(a), [u,v] = point(b); g.beginPath(); g.moveTo(x,y); g.lineTo(u,v); g.stroke(); }
-      for (const s of stars) { if (!Number.isFinite(s.x) || !Number.isFinite(s.y)) continue; const [x,y] = point(s); const m = Atlas.statuses[s.status]?.[2] ?? 3; g.fillStyle = m <= 1 ? '#f5d28c' : m === 2 ? '#c9ae78' : '#d4d9dc'; g.beginPath(); g.arc(x,y,[5,4.5,4,3.5][m],0,2*Math.PI); g.fill(); }
+      for (const s of stars) { if (!Number.isFinite(s.x) || !Number.isFinite(s.y)) continue; const [x,y] = point(s); const m = Atlas.magnitude(s); g.fillStyle = m <= 1 ? '#f5d28c' : m === 2 ? '#c9ae78' : '#d4d9dc'; g.beginPath(); g.arc(x,y,[5,4.5,4,3.5][m],0,2*Math.PI); g.fill(); }
       g.textAlign='center';
       for(const d of dirs){
         const x=cx+d.cx*scale,y=cy+d.cy*scale;

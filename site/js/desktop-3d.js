@@ -39,6 +39,7 @@ const AtlasDesktop3D = (() => {
     let width = 0, height = 0, drag = null, moved = false, destroyed = false;
     let points = [], planetPoints = [], focusedId = null, focusedProposition = null, hoveredId = null, flight = null, motionFrame = null, approached = false;
     let paused=false;
+    const nodesById = new Map(scene.nodes.map(node => [node.id, node]));
     let motion = !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches, time = 0, selectedAt = 0;
     const allowLean = !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let lean = 0, desiredLean = 0, animation;
@@ -134,9 +135,11 @@ const AtlasDesktop3D = (() => {
         const a = projected.get(edge.from), b = projected.get(edge.to);
         if (!a || !b) continue;
         const lit = edge.from === focusedId || edge.to === focusedId;
+        const bridge = nodesById.get(edge.from).cluster !== nodesById.get(edge.to).cluster;
+        const distantAlpha = (bridge ? .16 : .28) / (1 + Math.hypot(a.x-b.x,a.y-b.y)/320);
         ctx.lineWidth = lit ? 1.3 : .8;
         ctx.strokeStyle = lit ? '#ffdfa7' : edge.type === 'depends' ? '#b5dcff' : '#ffd48a';
-        ctx.globalAlpha = lit ? (motion ? Math.min(.94, .15 + Math.max(0,time-selectedAt)/800) : .94) : focusedId ? .08 : .28 / (1 + Math.hypot(a.x-b.x,a.y-b.y)/320);
+        ctx.globalAlpha = lit ? (motion ? Math.min(.94, .15 + Math.max(0,time-selectedAt)/800) : .94) : focusedId ? .08 : distantAlpha;
         ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
       }
       // Theory-level special cases and editorial examples keep separate identities.
@@ -188,7 +191,7 @@ const AtlasDesktop3D = (() => {
           ctx.fillRect(x-halo,y-halo,halo*2,halo*2);
           drawOpticalRays(ctx,x,y,halo*1.25,scale*1.65,"#ffecc7d6");
         }
-        drawGlyph(ctx,x,y,node.mag ?? Atlas.statuses[node.status]?.[2] ?? 3,scale,
+        drawGlyph(ctx,x,y,node.mag ?? Atlas.magnitude(node),scale,
           selected ? 1 : Math.min(1,.42+3.5/distance));
       }
       for (const {screen,node} of planetPoints.sort((a,b) => b.screen.depth-a.screen.depth)) {
@@ -208,6 +211,10 @@ const AtlasDesktop3D = (() => {
         if (!p || p.x < 8 || p.x > width-105 || p.y < 72 || p.y > height-55) continue;
         if (occupied.some(q => Math.abs(q.x-p.x)<175 && Math.abs(q.y-p.y)<38)) continue;
         occupied.push(p);
+        if (label.ids) {
+          ctx.globalAlpha = label.id === nodesById.get(focusedId)?.cluster ? 1 : .78;
+          ctx.font = "bold 13px serif";
+        }
         ctx.fillText(label.text, p.x + 8, p.y - 10, 165);
       }
       ctx.globalAlpha = 1;
@@ -236,7 +243,7 @@ const AtlasDesktop3D = (() => {
       if (!paused && motion && motionFrame == null && typeof requestAnimationFrame === "function") motionFrame = requestAnimationFrame(tick);
     }
     function focus(id, propositionId = null) {
-      const node = scene.nodes.find(item => item.id === id);
+      const node = nodesById.get(id);
       if (!node) return false;
       focusedId = id; focusedProposition = (theories.find(t => t.id === id)?.propositions || []).some(p => !p.retired && p.id === propositionId) ? propositionId : null;
       selectedAt = time; approached = false;
@@ -264,7 +271,7 @@ const AtlasDesktop3D = (() => {
       // Stay within the explorable volume; Home always returns to the centre.
       const divisor=Math.max(1, Math.hypot(camera.x,camera.y,camera.z)/10.5);
       camera.x/=divisor; camera.y/=divisor; camera.z/=divisor;
-      const selected = scene.nodes.find(node => node.id === focusedId);
+      const selected = nodesById.get(focusedId);
       if (selected) {
         const distance = Math.hypot(selected.x-camera.x,selected.y-camera.y,selected.z-camera.z);
         if (distance > 2.5) approached = false;

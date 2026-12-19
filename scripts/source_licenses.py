@@ -4,7 +4,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/source-licenses.md"
+OUT = ROOT / "docs/generated/source-licenses.md"
 
 
 def rights_files(folder):
@@ -23,10 +23,10 @@ def render(root=ROOT):
         "许可为登记信息，具体授权以对应版本的 LICENSE、NOTICE 和文件声明为准。",
         "登记来源不代表代码已引入，代码引入也不代表该库全部定理已映射。", "",
         "Recorded licence metadata is not a blanket licence grant. Check the pinned",
-        "upstream files and notices before copying. See [porting records](imports.md)",
+        "upstream files and notices before copying. See [porting records](../imports.md)",
         "for selected files and local changes.", "",
-        "[候选筛选及许可状态](../census/survey/screen-merged.csv) · "
-        "[Candidate evidence and licence status](../scripts/survey/README-sweep.md)", "",
+        "[候选筛选及许可状态](../../census/survey/screen-merged.csv) · "
+        "[Candidate evidence and licence status](../../scripts/survey/README-sweep.md)", "",
         "| Library | Recorded licence | Revision | Status | Local attribution |",
         "|---|---|---|---|---|",
     ]
@@ -37,7 +37,7 @@ def render(root=ROOT):
         folder = root / "vendor" / lib["id"]
         files = []
         for filename in rights_files(folder):
-            files.append(f"[{filename}](../vendor/{lib['id']}/{filename})")
+            files.append(f"[{filename}](../../vendor/{lib['id']}/{filename})")
         local = ", ".join(files) or "—"
         rev = f"`{revision[:12]}`" if revision else lib["pin"]
         esc = lambda s: str(s).replace("|", "\\|").replace("\n", " ")
@@ -50,7 +50,7 @@ def render(root=ROOT):
         lines += ["", "## Other vendored directories", "",
                   "These directories are not library registry entries; consult their own rights documents.", ""]
         for folder in auxiliary:
-            links = ", ".join(f"[{name}](../vendor/{folder.name}/{name})" for name in rights_files(folder))
+            links = ", ".join(f"[{name}](../../vendor/{folder.name}/{name})" for name in rights_files(folder))
             lines.append(f"- {folder.name}: {links}")
     return "\n".join(lines) + "\n"
 

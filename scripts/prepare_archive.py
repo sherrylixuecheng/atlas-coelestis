@@ -22,25 +22,29 @@ CORE = [
     "vendor/openmaterials-ai/THIRD_PARTY_NOTICES",
 ]
 WEB_FILES = {
+    "graph.html", "css/graph.css",
     "index.html", "source.html", "nocturne.html", "spatial-3d.html", "xr-preview.html", "sky.json", "explain.json", "concepts.json",
     "js/atomic-storage.js", "js/layout.js", "js/spatial.js", "js/manuscript.js", "js/reading-notes.js", "css/reading-notes.css",
     "editions.json", "collections.json", "anatomia.json", "formalchem.gz", "interior.gz",
     "assets/moon.webp", "assets/nebula.webp", "assets/galactic-dust.webp", "assets/notebook-calf.webp", "assets/notebook-leaf.webp",
-    "assets/observatory.webp", "assets/bibliotheca-hall.webp", "assets/scholars.webp",
+    "assets/observatory.webp", "assets/bibliotheca-hall.webp",
     "fonts/pinyon.woff2", "fonts/pinyon-LICENSE.txt", "fonts/ma-shan-zheng.woff2",
     "fonts/ma-shan-zheng-LICENSE.txt",
 }
 WEB_MODULES = """
-guide annals-scene stacks-scene desk-scene almanac anatomia artistry atlas bibliotheca branches celestial codex concordance cosmos
-design editions excerpts experimentum folio foundations instruments ivy lexicon library lineage
-metamorphosis modes nocturne notation plates provenance reader research scholars selection sky
-skyflow study surfaces voyage
+guide annals-scene stacks-scene desk-scene anatomia artistry bibliotheca branches celestial codex cosmos
+editions experimentum folio foundations instruments lexicon library lineage
+metamorphosis modes nocturne reader research
+skyflow study voyage
 """
 WEB_FILES.update(f"{ext}/{stem}.{ext}" for stem in WEB_MODULES.split() for ext in ("js", "css"))
-WEB_FILES.update("js/" + name + ".js" for name in """desktop-3d gallery gallery-walk journal-data orbit-data
-personal-archive proof-space reading-notes-bridge satchel sky-time spatial-experience spatial-proof
+WEB_FILES.update("js/" + name + ".js" for name in """almanac atlas concordance excerpts notation plates provenance selection
+desktop-3d gallery gallery-walk journal-data orbit-data
+kg-dual kg-global kg-layout kg-lean kg-science kg-view
+personal-archive proof-space reading-notes-bridge references satchel sky-time spatial-experience spatial-proof
 spatial-rooms spatial-titles star-glyphs stellar-orbits webxr xr-preview xr-reading xr-renderer""".split())
-WEB_FILES.update("css/" + name + ".css" for name in """gallery proof-space satchel sky-time spatial-3d
+WEB_FILES.update("css/" + name + ".css" for name in """design ivy sky surfaces
+gallery proof-space satchel sky-time spatial-3d
 spatial-experience spatial-finish spatial-rooms stellar-orbits xr-preview""".split())
 
 
@@ -97,7 +101,7 @@ def main():
         "state": "LOCAL WORK IN PROGRESS / 研究中",
         "source_commit": commit,
         "scope": ("Selected sources only, not a standalone build or verification package. "
-                  "Upstream libraries, verification scripts, docs/formalchem-blobs.json and "
+                  "Upstream libraries, verification scripts, docs/generated/formalchem-blobs.json and "
                   "vendor/FormalChem/formalization.yaml are omitted. No build or proof claim."),
         "attachments": ({
             "site": {

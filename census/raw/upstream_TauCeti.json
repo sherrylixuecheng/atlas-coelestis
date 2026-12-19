@@ -1,0 +1,23 @@
+{
+ "area": "Probability dependency for square-lattice percolation",
+ "searched": "Pinned source and licence recorded in vendor/TauCeti/PORTING.md.",
+ "entries": [
+  {
+   "name": "Tau Ceti",
+   "url": "https://github.com/TauCetiProject/TauCeti",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {"n": 41, "items": ["Independent products and disjoint coordinate blocks used in the CP-17 percolation argument."]}
+   ],
+   "evidence": [
+    "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+   ],
+   "notes": "Three unchanged modules are vendored as dependencies."
+  }
+ ],
+ "gaps": []
+}

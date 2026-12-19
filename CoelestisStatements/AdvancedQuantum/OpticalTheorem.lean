@@ -76,10 +76,48 @@ noncomputable def legendrePoly (l : ℕ) : ℝ[X] :=
 /-- Normalization `P_l(1) = 1`. -/
 theorem legendreP_one (l : ℕ) : legendreP l 1 = 1 := sorry
 
+/-- Formalization result · Orthogonality of Legendre polynomials of strictly ordered degree. -/
+theorem integral_legendreP_mul_legendreP_of_lt {l m : ℕ} (hml : m < l) :
+    ∫ u in (-1 : ℝ)..1, legendreP l u * legendreP m u = 0 := by
+  sorry
+
 /-- **Legendre orthogonality** `∫₋₁¹ P_l P_m du = 2 δ_{lm} / (2l + 1)`. -/
 theorem integral_legendreP_mul_legendreP (l m : ℕ) :
     ∫ u in (-1 : ℝ)..1, legendreP l u * legendreP m u =
       if l = m then 2 / (2 * (l : ℝ) + 1) else 0 := sorry
+
+theorem legendrePoly_eval (l : ℕ) (u : ℝ) : (legendrePoly l).eval u = legendreP l u := by
+  sorry
+
+theorem continuous_legendreP (l : ℕ) : Continuous (legendreP l) := by
+  sorry
+
+theorem integral_mul_iterate_derivative_rodrigues (l : ℕ) {n : ℕ} (hn : n ≤ l) (q : ℝ[X]) :
+    ∫ x in (-1 : ℝ)..1, q.eval x * (derivative^[n] ((X ^ 2 - 1 : ℝ[X]) ^ l)).eval x =
+      (-1) ^ n * ∫ x in (-1 : ℝ)..1, (derivative^[n] q).eval x * ((X ^ 2 - 1 : ℝ[X]) ^ l).eval x := by
+  sorry
+
+theorem natDegree_legendrePoly_le (l : ℕ) : (legendrePoly l).natDegree ≤ l := by
+  sorry
+
+theorem integral_mul_legendrePoly (l : ℕ) (q : ℝ[X]) :
+    ∫ x in (-1 : ℝ)..1, q.eval x * (legendrePoly l).eval x =
+      ((2 : ℝ) ^ l * (l ! : ℝ))⁻¹ * (-1) ^ l *
+        ∫ x in (-1 : ℝ)..1, (derivative^[l] q).eval x * ((X ^ 2 - 1 : ℝ[X]) ^ l).eval x := by
+  sorry
+
+theorem iterate_derivative_two_mul_rodrigues (l : ℕ) :
+    derivative^[2 * l] ((X ^ 2 - 1 : ℝ[X]) ^ l) = C ((2 * l)! : ℝ) := by
+  sorry
+
+theorem integral_sq_sub_one_pow (l : ℕ) :
+    ∫ x in (-1 : ℝ)..1, (x ^ 2 - 1) ^ l =
+      (-1) ^ l * 2 ^ (2 * l + 1) * (l ! : ℝ) ^ 2 / ((2 * l + 1)! : ℝ) := by
+  sorry
+
+theorem integral_legendreP_sq (l : ℕ) :
+    ∫ u in (-1 : ℝ)..1, legendreP l u * legendreP l u = 2 / (2 * l + 1) := by
+  sorry
 
 end Legendre
 
@@ -119,10 +157,47 @@ section of `sMatrixAmplitude`. -/
 noncomputable def totalCrossSection (k : ℝ) (L : ℕ) (S : ℕ → ℂ) : ℝ :=
   angularCrossSection (sMatrixAmplitude k L S) + inelasticCrossSection k L S
 
+/-- Proof auxiliary · Expansion of the finite phase-shift amplitude. -/
+theorem phaseShiftAmplitude_eq (k : ℝ) (L : ℕ) (δ : ℕ → ℝ) :
+    phaseShiftAmplitude k L δ =
+      partialWaveAmplitude L (fun l => Complex.exp (δ l * I) * Real.sin (δ l) / k) := by
+  sorry
+
+/-- Proof auxiliary · Expansion of the finite scattering-matrix amplitude. -/
+theorem sMatrixAmplitude_eq (k : ℝ) (L : ℕ) (S : ℕ → ℂ) :
+    sMatrixAmplitude k L S = partialWaveAmplitude L (fun l => (S l - 1) / (2 * I * k)) := by
+  sorry
+
+/-- Proof auxiliary · Complex coefficient formula for a phase shift. -/
+theorem phaseShift_coeff_eq (k x : ℝ) :
+    Complex.exp (x * I) * (Real.sin x : ℂ) / k = (Complex.exp (2 * x * I) - 1) / (2 * I * k) := by
+  sorry
+
+/-- Formalization result · Integral of the squared Legendre expansion. -/
+theorem integral_sq_sum_legendreP (s : Finset ℕ) (x : ℕ → ℝ) :
+    ∫ u in (-1 : ℝ)..1, (∑ l ∈ s, x l * legendreP l u) ^ 2 =
+      ∑ l ∈ s, x l ^ 2 * (2 / (2 * (l : ℝ) + 1)) := by
+  sorry
+
+/-- Proof auxiliary · Norm of the weighted phase-shift coefficient. -/
+theorem norm_two_mul_add_one_mul (l : ℕ) (z : ℂ) :
+    ‖(2 * (l : ℂ) + 1) * z‖ = (2 * (l : ℝ) + 1) * ‖z‖ := by
+  sorry
+
 /-- Cross section of a general partial-wave series: `σ = 4π ∑_{l ≤ L} (2l + 1) |a_l|²`. -/
 theorem angularCrossSection_partialWaveAmplitude (L : ℕ) (a : ℕ → ℂ) :
     angularCrossSection (partialWaveAmplitude L a) =
       4 * Real.pi * ∑ l ∈ range (L + 1), (2 * (l : ℝ) + 1) * ‖a l‖ ^ 2 := sorry
+
+/-- Formalization result · Forward amplitude of a finite Legendre expansion. -/
+theorem partialWaveAmplitude_zero (L : ℕ) (a : ℕ → ℂ) :
+    partialWaveAmplitude L a 0 = ∑ l ∈ range (L + 1), (2 * (l : ℂ) + 1) * a l := by
+  sorry
+
+/-- Proof auxiliary · Imaginary part of the forward amplitude. -/
+theorem partialWaveAmplitude_zero_im (L : ℕ) (a : ℕ → ℂ) :
+    (partialWaveAmplitude L a 0).im = ∑ l ∈ range (L + 1), (2 * (l : ℝ) + 1) * (a l).im := by
+  sorry
 
 /-- Elastic cross section from phase shifts: `σ = (4π/k²) ∑_{l ≤ L} (2l + 1) sin² δ_l`. -/
 theorem angularCrossSection_phaseShiftAmplitude {k : ℝ} (hk : 0 < k) (L : ℕ) (δ : ℕ → ℝ) :
@@ -138,6 +213,16 @@ theorem optical_theorem_phaseShift {k : ℝ} (hk : 0 < k) (L : ℕ) (δ : ℕ �
 `S_l = e^{2iδ_l}`, since `(e^{2iδ} − 1)/(2ik) = e^{iδ} sin δ / k`. -/
 theorem phaseShiftAmplitude_eq_sMatrixAmplitude (k : ℝ) (L : ℕ) (δ : ℕ → ℝ) :
     phaseShiftAmplitude k L δ = sMatrixAmplitude k L (fun l => Complex.exp (2 * δ l * I)) :=
+  sorry
+
+/-- Proof auxiliary · Squared norm of the scattering-matrix coefficient. -/
+theorem sMatrix_coeff_norm_sq {k : ℝ} (hk : 0 < k) (z : ℂ) :
+    ‖(z - 1) / (2 * I * k)‖ ^ 2 = ‖1 - z‖ ^ 2 / (4 * k ^ 2) := by
+  sorry
+
+/-- Proof auxiliary · Imaginary part of the scattering-matrix coefficient. -/
+theorem sMatrix_coeff_im {k : ℝ} (hk : 0 < k) (z : ℂ) :
+    ((z - 1) / (2 * I * k)).im = (1 - z.re) / (2 * k) := by
   sorry
 
 /-- Elastic cross section with absorption: `σ_el = (π/k²) ∑_{l ≤ L} (2l + 1) |1 − S_l|²`. -/
@@ -163,6 +248,10 @@ theorem angularCrossSection_le_optical {k : ℝ} (hk : 0 < k) (L : ℕ) (S : ℕ
 theorem angularCrossSection_le_totalCrossSection (k : ℝ) (L : ℕ) (S : ℕ → ℂ)
     (hS : ∀ l ∈ range (L + 1), ‖S l‖ ≤ 1) :
     angularCrossSection (sMatrixAmplitude k L S) ≤ totalCrossSection k L S := sorry
+
+theorem integral_cos_mul_sin (g : ℝ → ℝ) (hg : Continuous g) :
+    ∫ θ in (0 : ℝ)..Real.pi, g (Real.cos θ) * Real.sin θ = ∫ u in (-1 : ℝ)..1, g u := by
+  sorry
 
 end PartialWaves
 

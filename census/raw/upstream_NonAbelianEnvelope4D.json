@@ -1,0 +1,40 @@
+{
+  "area": "NonAbelianEnvelope4D",
+  "searched": "Fixed Git tree and Lean declarations verified",
+  "entries": [
+    {
+      "name": "Non-Abelian Envelope Rigidity",
+      "url": "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected declarations",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "Twelve unitary cube links determine six face holonomies and four equator holonomies",
+            "The two unitary three-cube cost deficits sum to squared Frobenius residuals",
+            "A shared-plaquette trace deficit gives a lower bound on the weighted sum of four cube cost deficits",
+            "Four compatible positive-rank corner cubes cannot saturate both cost bounds simultaneously",
+            "Four equator holonomies equal to −I force the three corner plaquettes to commute",
+            "Signed and commuting triangle relations at a unitary vertex give a commuting plaquette cocycle",
+            "Simultaneous three-cube saturation forces a quadratic relation for its corner plaquette",
+            "The three-cube saturation quadratic excludes odd rank at determinant one"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Core.lean",
+        "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Gap4D.lean",
+        "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Abelianization.lean",
+        "https://github.com/lluiseriksson/nonabelian-envelope-rigidity-lean4/blob/db7c9829856c9db2b517e03758010df5493fd930/lean/Envelope4D/Rigidity3D.lean"
+      ],
+      "notes": "Unitary three-cube holonomy identities, local saturation and four-cell defect rigidity. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

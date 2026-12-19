@@ -11,15 +11,15 @@ import Mathlib.Tactic.Linarith
 **Theory.** For a two-phase composite of isotropic phases with bulk moduli `K₁, K₂`, shear
 moduli `G₁, G₂` and volume fractions `f₁ + f₂ = 1`, the Hashin–Shtrikman bulk bounds are
 `K_HS⁻ = K₁ + f₂ / (1 / (K₂ − K₁) + 3 f₁ / (3K₁ + 4G₁))` and `K_HS⁺`, the same expression with
-phases 1 and 2 interchanged (the formula as written in `docs/proof-queue.md`). This file proves
+phases 1 and 2 interchanged (the standard reciprocal form). This file proves
 the algebraic facts about these closed forms: Reuss ≤ K_HS⁻ ≤ K_HS⁺ ≤ Voigt, all four coincide
 at `f₂ = 0` (value `K₁`) and `f₂ = 1` (value `K₂`), and `K_HS⁻ = K_HS⁺` when `G₁ = G₂`.
 
-**Form of the definition.** The queue form divides by `K₂ − K₁`, which Lean evaluates as
+**Form of the definition.** The reciprocal form divides by `K₂ − K₁`, which Lean evaluates as
 `1 / 0 = 0` when `K₁ = K₂`. We therefore define the division-safe equivalent
 `K_HS⁻ = K₁ + f₂ (K₂ − K₁)(3K₁ + 4G₁) / (3K₁ + 4G₁ + 3 f₁ (K₂ − K₁))` (and the 1 ↔ 2 swap for
 `K_HS⁺`); its denominator equals `4G₁ + 3(f₂K₁ + f₁K₂) > 0`. `hsBulkLower_eq_of_ne` and
-`hsBulkUpper_eq_of_ne` show that it agrees with the queue form whenever `K₁ ≠ K₂`.
+`hsBulkUpper_eq_of_ne` show that it agrees with the reciprocal form whenever `K₁ ≠ K₂`.
 
 **Setting and assumptions.** Real numbers `0 < K₁, K₂`, `0 < G₁, G₂`, `0 ≤ f₁, f₂`,
 `f₁ + f₂ = 1`, and `G₁ ≤ G₂` for the ordering. The ordering does not need `K₁ ≤ K₂`: the
@@ -58,7 +58,7 @@ noncomputable def hsBulkLower (f₁ f₂ K₁ K₂ G₁ : ℝ) : ℝ :=
 noncomputable def hsBulkUpper (f₁ f₂ K₁ K₂ G₂ : ℝ) : ℝ :=
   K₂ + f₁ * (K₁ - K₂) * (3 * K₂ + 4 * G₂) / (3 * K₂ + 4 * G₂ + 3 * f₂ * (K₁ - K₂))
 
-/-- For `K₁ ≠ K₂`, `hsBulkLower` agrees with the queue form
+/-- For `K₁ ≠ K₂`, `hsBulkLower` agrees with the reciprocal form
 `K₁ + f₂ / (1 / (K₂ − K₁) + 3 f₁ / (3K₁ + 4G₁))`. -/
 theorem hsBulkLower_eq_of_ne (f₁ f₂ K₁ K₂ G₁ : ℝ)
     (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hG₁ : 0 < G₁)
@@ -133,7 +133,7 @@ theorem hashinShtrikman_bulk_bounds (f₁ f₂ K₁ K₂ G₁ G₂ : ℝ)
   · rw [← sub_nonneg, hVU]; positivity
 
 
-/-- For `K₁ ≠ K₂`, `hsBulkUpper` agrees with the queue form
+/-- For `K₁ ≠ K₂`, `hsBulkUpper` agrees with the reciprocal form
 `K₂ + f₁ / (1 / (K₁ − K₂) + 3 f₂ / (3K₂ + 4G₂))`. -/
 theorem hsBulkUpper_eq_of_ne (f₁ f₂ K₁ K₂ G₂ : ℝ)
     (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hG₂ : 0 < G₂)

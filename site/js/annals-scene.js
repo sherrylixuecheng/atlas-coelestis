@@ -2,7 +2,6 @@
 window.AnnalsScene = (() => {
   const tools = [
     ['almanac','星河年鉴 · 理论谱系','Almanac · Theory families'],
-    ['scholars','群贤星座','Scholars'],
     ['clocks','项目历史','Project history']
   ];
 

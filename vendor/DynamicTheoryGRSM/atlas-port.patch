@@ -1,0 +1,63 @@
+--- a/T2_7_DiracFactorisation.lean
++++ b/T2_7_DiracFactorisation.lean
+@@ -368,25 +368,36 @@
+     · exact kron_invol Pauli.sz_sq Pauli.sx_sq
+     · exact kron_invol Pauli.sz_sq Pauli.sy_sq
+   α_anticomm i j h := by
+-    fin_cases i <;> fin_cases j <;>
+-      first
+-        | exact absurd rfl h
+-        | exact kron_anti1 Pauli.sxy rfl
+-        | (rw [add_comm]; exact kron_anti1 Pauli.sxy rfl)
+-        | exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul])
+-        | (rw [add_comm]; exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul]))
+-        | exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul])
+-        | (rw [add_comm]; exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul]))
+-        | exact kron_anti2 rfl Pauli.sxy
+-        | (rw [add_comm]; exact kron_anti2 rfl Pauli.sxy)
++    fin_cases i <;> fin_cases j
++    · exact absurd rfl h
++    · exact kron_anti1 Pauli.sxy rfl
++    · exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul])
++    · exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul])
++    · rw [add_comm]
++      exact kron_anti1 Pauli.sxy rfl
++    · exact absurd rfl h
++    · exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul])
++    · exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul])
++    · rw [add_comm]
++      exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul])
++    · rw [add_comm]
++      exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul])
++    · exact absurd rfl h
++    · exact kron_anti2 rfl Pauli.sxy
++    · rw [add_comm]
++      exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul])
++    · rw [add_comm]
++      exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul])
++    · rw [add_comm]
++      exact kron_anti2 rfl Pauli.sxy
++    · exact absurd rfl h
+   β_sq := kron_invol Pauli.sz_sq Pauli.sz_sq
+   αβ_anticomm i := by
+-    fin_cases i <;>
+-      first
+-        | exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul])
+-        | exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul])
+-        | exact kron_anti2 rfl Pauli.sxz
+-        | exact kron_anti2 rfl Pauli.syz
++    fin_cases i
++    · exact kron_anti1 Pauli.sxz (by rw [mul_one, one_mul])
++    · exact kron_anti1 Pauli.syz (by rw [mul_one, one_mul])
++    · exact kron_anti2 rfl Pauli.sxz
++    · exact kron_anti2 rfl Pauli.syz
+ 
+ /-- Doubling ring homomorphism `g ↦ 1₂ ⊗ₖ g` (block-diagonal embedding
+     M₄(ℂ) ↪ M₈(ℂ)), used to reach Williams' reducible 8×8 form of eq (109). -/
+@@ -425,4 +436,4 @@
+     (∀ i j, D.γ i * D.γ j + D.γ j * D.γ i = 2 * gMetric R i j) :=
+   fun i j => gamma_clifford D i j
+ 
+-end DTWilliams.DiracFactorisation
++end DTWilliams.DiracFactorisation
+\ No newline at end of file

@@ -115,3 +115,14 @@
   .reading:has(.bib-guide:not([hidden])) :is(.masthead,#modePick) {visibility:hidden}
   .bib-guide:not([hidden]) {top:7px;width:94%;max-width:none;justify-content:space-between;font-size:14px}
 }
+
+/* Marginal source notes in the folio and the reading room. */
+.citation-list {margin:1em 0;line-height:1.55;font-size:.94em;overflow-wrap:anywhere}
+.citation-list > div {margin:.65em 0;padding-inline-start:.8em;border-inline-start:1px solid currentColor}
+.citation-list small,.citation-role cite,.citation-role span {display:block}
+.citation-role {max-width:100%;font-size:.95em;overflow-wrap:anywhere;line-height:1.5}
+.citation-role summary {cursor:pointer;padding:.32em 0;font-style:italic;text-decoration:underline;text-underline-offset:.2em}
+.citation-role summary:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.citation-role cite {margin:.25em 0}
+.citation-role span {margin-bottom:.55em}
+.bib-short > div {max-width:100%;min-width:0}

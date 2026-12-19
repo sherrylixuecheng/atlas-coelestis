@@ -1,0 +1,30 @@
+import Mathlib
+import Physlib.Relativity.Fermions.Dirac.GammaMatrices
+
+/-!
+# PP-24 · Parton current trace in the chiral Dirac representation
+
+Apply the Clifford trace identity to the actual Physlib slash matrices.
+The Minkowski scalar product carries signature (+,−,−,−).
+The result is the numerator before phase-space normalization.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.ParticlePhysics
+open Fermion.Dirac
+open scoped Lorentz.Vector
+
+noncomputable def partonSlash (v : Lorentz.Vector) : Matrix (Fin 4) (Fin 4) ℂ :=
+  LinearMap.toMatrix chiralBasis chiralBasis (gammaMatrix v)
+
+theorem parton_slash_anticomm (v w : Lorentz.Vector) :
+    partonSlash v * partonSlash w + partonSlash w * partonSlash v =
+      (2 * (⟪v, w⟫ₘ : ℂ)) • 1 := by
+  sorry
+theorem parton_dirac_current_trace (p p' j k : Lorentz.Vector) :
+    Matrix.trace (partonSlash p' * partonSlash j * partonSlash p * partonSlash k) =
+      4 * ((⟪p', j⟫ₘ : ℂ) * ⟪p, k⟫ₘ - (⟪p', p⟫ₘ : ℂ) * ⟪j, k⟫ₘ +
+        (⟪p', k⟫ₘ : ℂ) * ⟪j, p⟫ₘ) := by
+  sorry
+end Coelestis.ParticlePhysics

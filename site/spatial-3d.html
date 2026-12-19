@@ -17,8 +17,11 @@
 <main class="atlas-room">
   <header>
     <a class="back" href="./index.html?lang=en">← <span lang="zh">返回二维星图</span> · Return to 2D atlas</a>
-    <a class="back" id="vr-entry" href="./xr-preview.html?lang=en"><span lang="zh">进入 VR 预览</span> · Open VR preview ↗</a>
     <h1><span lang="zh">群星之间</span> <i>Between the Stars</i></h1>
+    <div class="chart-views">
+      <a id="graph-entry" href="./graph.html?lang=en">Knowledge graph ↗</a>
+      <a id="vr-entry" href="./xr-preview.html?lang=en">Open VR ↗</a>
+    </div>
     <details><summary>图例 · Key</summary>
     <ul class="legend" aria-label="Chart legend">
       <li><i data-mag="0" aria-hidden="true"></i><span lang="zh">本库证明</span> · Local proof</li>
@@ -27,7 +30,11 @@
       <li><i data-mag="3" aria-hidden="true"></i><span lang="zh">待形式化</span> · To be formalized</li>
       <li><i class="legend-line"></i><span lang="zh">目录关系线</span> · Catalogue relation</li>
     </ul>
-    <p>星距仅用于布局。<br>Distances are illustrative.</p></details>
+    <p id="layout-description">Distances are illustrative.</p></details>
+    <nav class="chart-layout" aria-label="3D layout">
+      <a id="atlas-layout" href="./spatial-3d.html?lang=en" aria-current="page">Atlas</a>
+      <a id="universe-layout" href="./spatial-3d.html?lang=en&amp;layout=universe">Knowledge Universe</a>
+    </nav>
   </header>
   <section class="instrument" aria-label="Interactive 3D star chart">
     <canvas id="chart" tabindex="0" aria-label="Interactive three-dimensional star chart"></canvas>
@@ -38,7 +45,16 @@
     <button id="home">归位 · Home</button>
     <button id="advance" aria-label="前进 · Forward">＋</button>
   </nav>
-  <div class="finder"><label for="search">搜索星图 · Search the atlas</label><input id="search" type="search" autocomplete="off" placeholder="Theory, proposition, direction"><div id="results" role="list" aria-live="polite"></div></div>
+  <div class="finder">
+    <label for="search">搜索星图 · Search the atlas</label>
+    <input id="search" type="search" autocomplete="off" placeholder="Theory, proposition, direction">
+    <div id="results" role="list" aria-live="polite"></div>
+    <form id="cluster-picker" hidden>
+      <label for="cluster-select"></label>
+      <select id="cluster-select" required></select>
+      <button type="submit"></button>
+    </form>
+  </div>
   <div id="spatial-tools"></div>
   <div id="hover-preview" hidden></div>
   <div class="compass" aria-hidden="true"><span>▲</span><small>ATLAS<br>COELESTIS</small></div>
@@ -49,6 +65,7 @@
     <p class="eyebrow"><span lang="zh">当前选中</span> · SELECTED THEORY</p>
     <h2 id="title">选一颗星 · Choose a star</h2>
     <p id="description"><span lang="zh">每颗星代表一条理论。选中后，沿亮起的连线探索相关条目。</span> Each star is a theory. Select one to trace its catalogue links.</p>
+    <p id="cluster-membership" hidden></p>
     <div id="star-tools"></div>
     <a id="open-entry" href="./" hidden><span lang="zh">在星图中打开手稿</span> · Open manuscript in the atlas ↗</a>
   </aside>
@@ -56,6 +73,7 @@
 <script src="js/atlas.js"></script>
 <script src="js/star-glyphs.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/kg-layout.js"></script>
 <script src="js/spatial.js"></script>
 <script src="js/spatial-titles.js"></script>
 <script src="js/desktop-3d.js"></script>
@@ -82,27 +100,47 @@
   }
   const params = new URLSearchParams(location.search);
   const initialStar = params.get('star');
+  const universe = params.get('layout') === 'universe';
+  if (universe) document.querySelector('.atlas-room').dataset.layout = 'universe';
   const back = document.querySelector('.back'), vr = document.getElementById('vr-entry');
+  const graphLink = document.getElementById('graph-entry');
+  const atlasLayout = document.getElementById('atlas-layout'), universeLayout = document.getElementById('universe-layout');
   function syncLinks(id) {
     const query = new URLSearchParams({lang});
     if (id) query.set('star', id);
+    const universeQuery = new URLSearchParams(query);
+    universeQuery.set('layout', 'universe');
     back.href = './index.html?' + query;
-    vr.href = './xr-preview.html?' + query;
-    history.replaceState(null, '', location.pathname + '?' + query + location.hash);
+    graphLink.href = './graph.html?view=global&' + query;
+    vr.href = './xr-preview.html?' + (universe ? universeQuery : query);
+    atlasLayout.href = './spatial-3d.html?' + query;
+    universeLayout.href = './spatial-3d.html?' + universeQuery;
+    history.replaceState(null, '', location.pathname + '?' + (universe ? universeQuery : query) + location.hash);
   }
   syncLinks(initialStar);
   const translate = Atlas.translator(() => lang);
   back.textContent = translate('← 二维星图','← 2D atlas');
   vr.textContent = translate('进入 VR ↗','Open VR ↗');
+  graphLink.textContent = translate('知识图谱 ↗','Knowledge graph ↗');
+  atlasLayout.textContent = translate('星图','Atlas');
+  universeLayout.textContent = translate('知识宇宙','Knowledge Universe');
+  document.querySelector('.chart-layout').setAttribute('aria-label', translate('三维布局','3D layout'));
+  if (universe) {
+    atlasLayout.removeAttribute('aria-current');
+    universeLayout.setAttribute('aria-current', 'page');
+    document.title = translate('知识宇宙','Knowledge Universe') + ' · Atlas Coelestis';
+  }
+  document.getElementById('layout-description').textContent = universe
+    ? translate('依据目录关系划分星团。星距仅用于布局。','Clusters are derived from catalogue relations. Distances are illustrative.')
+    : translate('星距仅用于布局。','Distances are illustrative.');
   document.querySelector('summary').textContent = translate('图例','Key');
   document.querySelector('.finder label').textContent = translate('搜索星图','Search the atlas');
   document.getElementById('guide').textContent = translate('拖动环顾 · 滚轮前后移动 · A / D 侧移 · 点星阅读','Drag to look around · Scroll to travel · A / D to strafe · Select a star');
   fetch('sky.json').then(r => { if (!r.ok) throw new Error(`sky.json: ${r.status}`); return r.json(); })
     .then(data => {
       const {stars, graph} = AtlasLayout.compute(data);
-      const scene = AtlasSpatial.create({stars, graph, immersive:true});
+      const scene = AtlasSpatial.create({stars, graph, immersive:true, universe});
       if (!scene.nodes.length) throw new Error('The chart has no theory nodes.');
-      document.getElementById('load-state').hidden = true;
       const byId = new Map(data.theories.map(t => [t.id, t]));
       const directions = new Map(data.directions.map(d => [d.n, d]));
       const title = document.getElementById('title');
@@ -110,13 +148,19 @@
       const link = document.getElementById('open-entry');
       const chart = document.getElementById('chart');
       const reading = document.querySelector('.reading');
-      const labels = [...directions.keys()].map(dir => {
+      const clusters = universe ? scene.clusters : [];
+      const clustersById = new Map(clusters.map(cluster => [cluster.id, cluster]));
+      const membership = document.getElementById('cluster-membership');
+      const labels = universe ? clusters.map(cluster => ({
+        ...cluster, text: cluster.id + ' · ' + cluster.ids.length
+      })) : [...directions.keys()].map(dir => {
         const node = scene.nodes.find(n => n.dir === dir), direction = directions.get(dir);
         return node && direction ? {...node, text: direction[lang] || direction.en} : null;
       }).filter(Boolean);
       const preview = document.getElementById('hover-preview');
       let experience, currentTheoryId=null;
       function clear() {
+        if(universe)document.getElementById('cluster-select').value='';
         currentTheoryId=null; reading.hidden = true; viewer.clear(); experience.show(null); syncLinks(null);
       }
       const time = SkyTime.mount({data,scene,lang,host:document.getElementById('spatial-tools'),
@@ -135,7 +179,7 @@
         preview.hidden = !theory;
         if (theory) { preview.textContent = example ? translate(...example[2])+' · '+example[1] :
           (node.specialCase?translate('特例或极限 · ','Special case or limit · '):'')+theory.id+' · '+spatialTitle(theory,lang); preview.style.left = `${pos.x + 15}px`; preview.style.top = `${pos.y + 15}px`; }
-      }, onApproach: node => { const theory = byId.get(node.id); if (theory) experience?.approach(theory); }, onSelect: ({theoryId,propositionId}) => {
+      }, onApproach: node => { const theory = byId.get(node.id); if (theory) experience?.approach(theory); }, onSelect: ({theoryId,propositionId,cluster}) => {
         currentTheoryId=theoryId;
         reading.hidden = false;
         const theory = byId.get(theoryId);
@@ -144,6 +188,14 @@
         const direction = directions.get(theory.dir);
         const directionName = direction ? (direction[lang] || direction.en) : `Direction ${theory.dir}`;
         description.textContent = `${propositionId || theory.id} · ${directionName} · ${Atlas.statusLabel(theory.status, translate)}`;
+        if (universe) {
+          const group = clustersById.get(cluster);
+          document.getElementById('cluster-select').value = group?.id || '';
+          membership.hidden = false;
+          membership.textContent = group
+            ? translate(`星团 ${group.id} · ${group.ids.length} 项理论`, `Cluster ${group.id} · ${group.ids.length} theories`)
+            : translate('无目录关系线','No catalogue relations');
+        }
         link.href = `./?lang=${lang}&star=${encodeURIComponent(propositionId || theory.id)}`;
         link.hidden = false;
         syncLinks(propositionId || theory.id);
@@ -155,6 +207,27 @@
           if(id)params.set('star',id);
           location.assign('./?'+params);
         }});
+      if (universe) {
+        const clusterPicker = document.getElementById('cluster-picker');
+        const clusterSelect = document.getElementById('cluster-select');
+        const clusterLabel = clusterPicker.querySelector('label');
+        clusterPicker.hidden = false;
+        clusterLabel.textContent = translate(
+          `星团（${clusters.length}）`, `Clusters (${clusters.length})`);
+        const jump = clusterPicker.querySelector('button');
+        jump.textContent = translate('前往','Jump');
+        jump.disabled = !clusters.length;
+        clusterSelect.disabled = !clusters.length;
+        clusterSelect.add(new Option(translate('选择星团','Choose a cluster'), ''));
+        for (const {id, ids} of clusters) {
+          const count = translate(`${ids.length} 项理论`, `${ids.length} theories`);
+          clusterSelect.add(new Option(`${id} · ${spatialTitle(byId.get(id),lang)} · ${count}`, id));
+        }
+        clusterPicker.addEventListener('submit', event => {
+          event.preventDefault();
+          if (locate(clusterSelect.value)) chart.focus();
+        });
+      }
       // Stop redrawing the sky behind any of the native reading dialogs.
       const updateVisibility=()=>{
         const paused=document.hidden || !!document.querySelector('dialog[open]');
@@ -166,18 +239,23 @@
       document.addEventListener('visibilitychange',updateVisibility);
       updateVisibility();
       const search = document.getElementById('search'), results = document.getElementById('results');
-      search.placeholder = translate('理论、命题或领域', 'Theory, proposition, direction');
+      search.placeholder = translate('理论、命题、领域或 Lean 声明', 'Theory, proposition, direction, or Lean declaration');
       search.addEventListener('input', () => {
         const query = search.value.trim().toLocaleLowerCase();
         results.replaceChildren();
         if (!query) return;
+        const exact = scene.resolve(search.value.trim());
         const matches = data.theories.filter(theory => {
           const direction = directions.get(theory.dir) || {};
           return [theory.id, theory.name, spatialTitle(theory, 'zh'), spatialTitle(theory, 'en'), direction.zh, direction.en,
-            ...(theory.propositions || []).flatMap(p => [p.id, p.name, p.lean])].some(value => String(value || '').toLocaleLowerCase().includes(query));
-        }).slice(0, 12);
+            ...(theory.propositions || []).filter(p => !p.retired).flatMap(p => [p.id, p.name, p.lean])].some(value => String(value || '').toLocaleLowerCase().includes(query));
+        });
+        if (exact) {
+          const index = matches.findIndex(theory => theory.id === exact.theoryId);
+          if (index > 0) matches.unshift(...matches.splice(index, 1));
+        }
         if (!matches.length) { results.textContent = translate('没有匹配结果', 'No matching stars'); return; }
-        for (const theory of matches) {
+        for (const theory of matches.slice(0, 12)) {
           const button = document.createElement('button');
           button.type = 'button'; button.setAttribute('role', 'listitem');
           const prop=(theory.propositions || []).find(p=>!p.retired && [p.id,p.name,p.lean].some(v=>v?.toLocaleLowerCase()===query));
@@ -199,6 +277,7 @@
       document.getElementById('retreat').onclick = () => viewer.move(-.65);
       document.getElementById('home').onclick = () => viewer.reset();
       document.getElementById('dismiss').onclick = () => { clear(); chart.focus(); };
+      document.getElementById('load-state').hidden = true;
     })
     .catch(error => {
       const state = document.getElementById('load-state');

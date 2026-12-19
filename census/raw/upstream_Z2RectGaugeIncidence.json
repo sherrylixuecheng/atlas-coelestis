@@ -1,0 +1,30 @@
+{
+  "area": "Z2RectGaugeIncidence",
+  "searched": "Pinned source and declarations",
+  "entries": [
+    {
+      "name": "z2-lgt-cmi-recoverability-v2",
+      "url": "https://github.com/lluiseriksson/z2-lgt-cmi-recoverability-v2",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "1 selected source file",
+      "sorry": "none in named proof",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "On an open rectangular square lattice, a vertex star and an elementary plaquette share zero or two links"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/lluiseriksson/z2-lgt-cmi-recoverability-v2/blob/3a2ace951eaf46ae98709b32b9e3ab9208156b24/lean/Z2LgtCmiV2.lean#L107"
+      ],
+      "notes": "Horizontal and vertical links are represented by their natural-number coordinates. For a vertex and an elementary plaquette of an open rectangular square lattice, the shared-link count defined by these endpoint incidences is zero or two. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

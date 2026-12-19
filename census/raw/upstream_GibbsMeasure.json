@@ -1,0 +1,29 @@
+{
+  "area": "GibbsMeasure",
+  "searched": "Pinned upstream module inspection and proof audit",
+  "entries": [
+    {
+      "name": "GibbsMeasure (Cipollina)",
+      "url": "https://github.com/or4nge19/GibbsMeasure",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declaration audited",
+      "directions": [
+        {
+          "n": 41,
+          "items": [
+            "A quasilocal specification with Dobrushin row sums uniformly below one has exactly one Gibbs measure"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/or4nge19/GibbsMeasure/blob/0be14fa913f7bbf29b27d72b104148430bb6e70d/GibbsMeasure/Specification/DobrushinUniqueness.lean"
+      ],
+      "notes": "Georgii Theorem (8.7), in infinite volume. For configurations S → E over an arbitrary site type S and a nonempty standard Borel spin space E, a quasilocal specification with a uniform bound c < 1 on the row sums of its single-site interdependence matrix admits exactly one compatible Gibbs probability measure. Each coefficient takes the supremum of half total variation between the single-site laws when only the indicated boundary coordinate changes. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

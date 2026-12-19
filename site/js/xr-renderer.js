@@ -20,7 +20,7 @@ const AtlasXRRenderer = (() => {
       gl_Position = uProjection * viewPosition;
       float distanceToEye = max(0.1, length(viewPosition.xyz));
       gl_PointSize = uCatalogue > 0.5
-        ? 34.0 * clamp(0.35 + 6.0 / distanceToEye, 0.9, 2.2) * uSizeMultiplier
+        ? 34.0 * clamp(0.35 + 6.0 / distanceToEye, 0.9, 2.2) * uSizeMultiplier * (1.0 + aColor.g * 0.28)
         : clamp(aSize * uSizeMultiplier / distanceToEye, 2.0, 36.0);
       vColor = aColor;
       if (uCatalogue > 0.5 && uPhase > 0.0)
@@ -48,7 +48,7 @@ const AtlasXRRenderer = (() => {
         vec2 uv = vec2(vColor.r + gl_PointCoord.x * 0.25, gl_PointCoord.y);
         vec4 glyph = texture2D(uStars, uv);
         if (glyph.a < 0.01) discard;
-        gl_FragColor = vec4(glyph.rgb,glyph.a*vColor.a);
+        gl_FragColor = vec4(mix(glyph.rgb,vec3(1.0,0.86,0.57),vColor.g*0.22),glyph.a*vColor.a);
       } else {
         float core = 1.0 - smoothstep(0.04, 0.31, radius);
         gl_FragColor = vec4(mix(vColor.rgb, vec3(1.0, 0.98, 0.91), core * 0.65),
@@ -151,6 +151,12 @@ const AtlasXRRenderer = (() => {
     const length = Math.hypot(v[0], v[1], v[2]) || 1;
     return [v[0] / length, v[1] / length, v[2] / length];
   }
+  function basis(target) {
+    const forward = normalize(target);
+    const right = Math.hypot(forward[0],forward[2]) < .0001 ? [1,0,0] : normalize([-forward[2],0,forward[0]]);
+    const up = [-right[2]*forward[1],right[2]*forward[0]-right[0]*forward[2],right[0]*forward[1]];
+    return [forward, right, up];
+  }
 
   function wrapText(context, value, maxWidth, maxLines) {
     const text = String(value ?? '').trim();
@@ -219,7 +225,7 @@ const AtlasXRRenderer = (() => {
     context.fillText(card.readLabel || 'Read in the 2D atlas ↗', width / 2, height - 31, width - margin * 2 - 12);
   }
 
-  function mount(canvas, scene, {onSelect, onRead, galleryOptions} = {}) {
+  function mount(canvas, scene, {onSelect, onRead, onBrowse, galleryOptions} = {}) {
     const gl = canvas.getContext('webgl', {alpha: false, antialias: true, xrCompatible: true});
     if (!gl) throw new Error('WebGL is unavailable in this browser.');
     if (typeof gl.makeXRCompatible !== 'function') throw new Error('This WebGL context cannot be used with WebXR.');
@@ -234,13 +240,18 @@ const AtlasXRRenderer = (() => {
     const nodeById = new Map(scene.nodes.map(node => [node.id, node]));
     const nodeIndexById = new Map(scene.nodes.map((node, index) => [node.id, index]));
     const worldById = new Map();
+    const hubs = new Set(scene.clusters?.map(cluster => cluster.id));
+    const universeColors = {
+      depends:[.64,.87,1,.27], generalizes:[.93,.73,.47,.25],
+      approximates:[.91,.66,.58,.25], equivalent:[.8,.72,.94,.25]
+    };
     const points = [];
     for (const node of scene.nodes) {
       const world = [node.x,node.y,node.z];
       worldById.set(node.id, world);
-      const mag = node.mag ?? Atlas.statuses[node.status]?.[2] ?? 3;
+      const mag = node.mag ?? Atlas.magnitude(node);
       // Catalogue points carry the left texture coordinate in the colour slot.
-      packVertex(points,world,[mag/4,0,0,1],1);
+      packVertex(points,world,[mag/4,hubs.has(node.id) ? 1 : 0,0,1],1);
     }
     for (const d of scene.dust || []) {
       packVertex(points,[d.x,d.y,d.z],[.74,.82,1,.18+d.light*.48],(1+d.light*2)*Math.hypot(d.x,d.y,d.z));
@@ -249,6 +260,13 @@ const AtlasXRRenderer = (() => {
     for (const edge of scene.edges) {
       const from = worldById.get(edge.from), to = worldById.get(edge.to);
       if (!from || !to) continue;
+      const cluster = nodeById.get(edge.from).cluster;
+      if (cluster && cluster === nodeById.get(edge.to).cluster) {
+        const color = universeColors[edge.type] || universeColors.depends;
+        packVertex(lines,from,color,1);
+        packVertex(lines,to,color,1);
+        continue;
+      }
       const color = edge.type === 'depends' ? [0.64, 0.87, 1, 0.14] : [0.88, 0.76, 0.54, 0.12];
       // Long chords across the sphere would slice through the observer.
       // Follow the shorter arc, interpolating radius between the actual stars.
@@ -279,7 +297,8 @@ const AtlasXRRenderer = (() => {
     let gallery, bay = 1;
     const offset = () => [(bay-1)*6,0,.85];
     let active = null, referenceSpace = null, layer = null, selectedId = null;
-    const hoverBySource = new WeakMap(), rings = new Set();
+    let hoverBySource = new WeakMap();
+    const rings = new Set();
     let pointerVertices = [], pointerData = new Float32Array(0);
     let destroyed = false;
 
@@ -318,6 +337,9 @@ const AtlasXRRenderer = (() => {
         pose=frame.getViewerPose(referenceSpace);
       }
       if (!pose) return;
+      // Input event frames expose controller poses, but only animation frames expose the viewer pose.
+      const matrix = onBrowse && pose.transform?.matrix;
+      if (matrix) record.look = [-matrix[8],-matrix[9],-matrix[10]];
       const count = updatePointers(frame);
       gl.bindFramebuffer(gl.FRAMEBUFFER, layer.framebuffer);
       gl.useProgram(shader.program);
@@ -383,9 +405,7 @@ const AtlasXRRenderer = (() => {
     let forward, right, up;
     const cardDepth = 1.8, top = -.08;
     function positionCard(target) {
-      forward = normalize(target);
-      right = Math.hypot(forward[0],forward[2]) < .0001 ? [1,0,0] : normalize([-forward[2],0,forward[0]]);
-      up = [-right[2]*forward[1],right[2]*forward[0]-right[0]*forward[2],right[0]*forward[1]];
+      [forward,right,up] = basis(target);
       const data = [];
       for (const v of [0,1]) for (const u of [0,1]) {
         const center = forward.map(x=>x*cardDepth);
@@ -395,15 +415,16 @@ const AtlasXRRenderer = (() => {
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
     }
     const pointer = gl.createBuffer();
-    let panel, texture, sheet, cardId, actions = [];
+    let panel, texture, sheet, cardId, primaryAction, actions = [];
 
-    function setCard(card,anchorId) {
+    function setCard(card,anchorId,direction) {
       if (destroyed) return;
       actions = card?.actions || [];
       cardId = card?.id;
-      if (cardId) selectedId = cardId;
+      primaryAction = card?.primaryAction;
+      if (cardId && !direction) selectedId = cardId;
       if (!cardId) return;
-      positionCard(gallery ? [0,.21,-1] : worldById.get(anchorId || cardId));
+      positionCard(direction || (gallery ? [0,.21,-1] : worldById.get(anchorId || cardId)) || [0,0,-1]);
       if (!sheet) {
         sheet = document.createElement('canvas');
         sheet.width = 540;
@@ -493,11 +514,15 @@ const AtlasXRRenderer = (() => {
       return {origin,end:add(origin,dir,reach),hit};
     }
 
+    function browse() {
+      if (referenceSpace && !active?.floor) onBrowse(active.look);
+    }
+
     function raySelect(event) {
       if (active?.floor) return;
       const target = aim(event.frame,event.inputSource);
-      if (target?.action === 'turn') return target.run();
-      if (target?.action === 'read') return onRead?.(cardId);
+      if (target?.action === 'turn') return target.run(active.look);
+      if (target?.action === 'read') return primaryAction ? primaryAction(active.look) : onRead?.(cardId);
       if (target?.action === 'close') return setCard(null);
       if (target?.hit) {
         selectedId = target.hit.id;
@@ -536,40 +561,53 @@ const AtlasXRRenderer = (() => {
       const {session, endListener, frame} = record;
       if (frame !== null) session.cancelAnimationFrame?.(frame);
       session.removeEventListener?.('select', raySelect);
+      if (onBrowse) session.removeEventListener?.('squeeze', browse);
       session.removeEventListener?.('end', endListener);
       referenceSpace = null;
       layer = null;
     }
 
-    // Align the initial sightline once, before rendering. Never steer the viewer during a session.
-    function faceStar(id) {
+    // Rotate the sky around the seated origin at session entry or on an explicit jump.
+    function alignStar(id, direction = [0,0,-1]) {
       const node = nodeById.get(id);
-      if (!node) return;
-      positionCard(worldById.get(id));
+      const [fromFront,fromRight,fromUp] = basis(node ? [node.x,node.y,node.z] : [0,0,-1]);
+      const [toFront,toRight,toUp] = basis(direction);
       function rotate(values) {
+        const rotated = new Float32Array(values);
         for (let i=0; i<values.length; i+=floatsPerVertex) {
           const v = values.slice(i,i+3);
-          values[i] = dot(v,right);
-          values[i+1] = dot(v,up);
-          values[i+2] = -dot(v,forward);
+          const x = dot(v,fromRight), y = dot(v,fromUp), z = dot(v,fromFront);
+          for (let j=0; j<3; j++) rotated[i+j] = x*toRight[j] + y*toUp[j] + z*toFront[j];
         }
+        return rotated;
       }
-      for (const [values,buf] of [[points,pointBuffer],[lines,lineBuffer]]) {
-        rotate(values);
+      const rotatedPoints = rotate(points);
+      for (const [values,buf] of [[rotatedPoints,pointBuffer],[rotate(lines),lineBuffer]]) {
         gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);
+        gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
       }
-      for (const [key,i] of nodeIndexById) worldById.set(key,points.slice(i*floatsPerVertex,i*floatsPerVertex+3));
+      for (const [key,i] of nodeIndexById) worldById.set(key,rotatedPoints.slice(i*floatsPerVertex,i*floatsPerVertex+3));
+      hoverBySource = new WeakMap();
+    }
+
+    function focusStar(id, direction) {
+      if (!active || !nodeById.has(id)) return;
+      gallery?.dispose();
+      gallery = null;
+      setCard(null);
+      alignStar(id, direction);
+      selectedId = id;
     }
 
     async function attachSession(session, initialId, inside) {
       if (destroyed) throw new Error('The WebXR renderer has been destroyed.');
       if (!session || typeof session.requestAnimationFrame !== 'function') throw new TypeError('A valid XRSession is required.');
       onSessionEnd(active);
-      selectedId = cardId = null;
-      faceStar(initialId);
+      setCard(null);
+      selectedId = null;
+      alignStar(initialId);
       bay=1;
-      const record = {session, frame: null, endListener: null};
+      const record = {session, frame: null, endListener: null, look:[0,0,-1]};
       record.endListener = () => onSessionEnd(record);
       record.render = renderFrame.bind(null, record);
       active = record;
@@ -592,6 +630,7 @@ const AtlasXRRenderer = (() => {
         referenceSpace = acquiredSpace;
         if(inside && galleryOptions) gallery=Gallery.create(gl,galleryOptions.books,galleryOptions.lang);
         session.addEventListener?.('select', raySelect);
+        if (onBrowse) session.addEventListener?.('squeeze', browse);
         record.frame = session.requestAnimationFrame(record.render);
       } catch (error) {
         onSessionEnd(record);
@@ -613,7 +652,7 @@ const AtlasXRRenderer = (() => {
       gl.deleteProgram(shader.program);
     }
 
-    return {attachSession, setCard, destroy};
+    return {attachSession, setCard, focusStar, destroy};
   }
 
   return {mount};

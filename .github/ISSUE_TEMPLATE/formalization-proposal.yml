@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this template to coordinate a Lean 4 formalization or suggest an existing open-source Lean repository (see `docs/census.md` and `docs/libraries.md` first).
+        Use this template to coordinate a Lean 4 formalization or suggest an existing open-source Lean repository (see `docs/generated/census.md` and `docs/generated/libraries.md` first).
         可用此模板认领一条待证条目，或推荐尚未收录的社区开源 Lean 项目。
   - type: input
     id: target

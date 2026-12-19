@@ -1,0 +1,31 @@
+{
+  "area": "MonochromaticQuantumGraphs",
+  "searched": "Pinned public source inspection and targeted Lean verification",
+  "entries": [
+    {
+      "name": "monochromatic-quantum-graphs-lean",
+      "url": "https://github.com/KitaKen1/monochromatic-quantum-graphs-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.33.0-rc1",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declaration axioms audited",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "Integer-weight obstruction for monochromatic photonic GHZ graphs"
+          ]
+        }
+      ],
+      "paper": "https://arxiv.org/abs/1902.06023",
+      "evidence": [
+        "https://github.com/KitaKen1/monochromatic-quantum-graphs-lean/blob/d3ed1892ef181f5f5f5d61d9b5817f05b53a6675/lean4web/QuantumGraphAllEvenLean4Web.lean#L6793",
+        "https://github.com/google-deepmind/formal-conjectures/blob/f7349f32ba6df6e7b7baf77467a3c6c7777a634d/FormalConjectures/Paper/MonochromaticQuantumGraph.lean"
+      ],
+      "notes": "For even N ≥ 6 and D ≥ 3, assign integer weights to edges of the complete graph, indexed by one colour at each endpoint. For each vertex colouring, sum the products of compatible edge weights over perfect matchings. No weights make these amplitudes equal to one for constant colourings and zero for all others. This is the normalized integer-coefficient case of the postselected photonic GHZ graph model. With integer coefficients, requiring the constant-colouring amplitudes to equal exactly one is a genuine restriction: over the complex numbers a common nonzero amplitude could be rescaled to one, over the integers it cannot. Odd N is trivial because the complete graph then has no perfect matchings; N = 4 and D = 2 are not covered. Real or complex coefficients and the physical derivation from optical dynamics lie outside this declaration. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

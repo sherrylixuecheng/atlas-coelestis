@@ -7,8 +7,11 @@ import Mathlib.Tactic.NormNum
 
 This file states algebraic consequences of fixed-inverse-mass kick–drift–kick equations with
 position constraints `g q = 0`, a separately supplied normal field, and a separately supplied
-force field `gradU`. It matches RATTLE for a separable Hamiltonian when these fields are the
-gradients of the constraint and potential; neither gradient relation is encoded here. A
+force field `gradU`. For nonzero `h`, these are the usual RATTLE equations for a separable
+Hamiltonian when `invMass` is the inverse of a fixed positive-definite mass and the supplied
+fields are the constraint and potential gradients. The coefficients `lam` and `μ` absorb `h / 2`
+from the force multipliers. These identifications are not imposed; at `h = 0` the relation can
+still admit nonzero impulses. A
 `RattleStep` already assumes a solution whose initial and terminal position and velocity
 constraints hold, so no multiplier existence, uniqueness, or iterative projection result is
 stated. `RattleVariation` is likewise a relation specified by linear equations, not a derivative

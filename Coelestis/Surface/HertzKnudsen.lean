@@ -85,7 +85,7 @@ def langmuirSticking (s₀ θ : ℝ) : ℝ := s₀ * (1 - θ)
 /-- Adsorption rate per unit area: sticking coefficient times impingement flux. -/
 def adsorptionRate (s Z : ℝ) : ℝ := s * Z
 
-lemma maxwellDensity_toLp (m k T : ℝ) (x : Fin 3 → ℝ) :
+private lemma maxwellDensity_toLp (m k T : ℝ) (x : Fin 3 → ℝ) :
     maxwellDensity m k T (WithLp.toLp 2 x) = ∏ i, maxwellDensity1 m k T (x i) := by
   have h := EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 x : VelocitySpace)
   simp only [maxwellDensity, maxwellDensity1, h, Fin.prod_univ_three, Fin.sum_univ_three]
@@ -94,7 +94,7 @@ lemma maxwellDensity_toLp (m k T : ℝ) (x : Fin 3 → ℝ) :
         -(m * x 2 ^ 2) / (2 * k * T) by ring, exp_add, exp_add]
   ring
 
-lemma integral_maxwellDensity1 {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 < T) :
+private lemma integral_maxwellDensity1 {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 < T) :
     ∫ u, maxwellDensity1 m k T u = 1 := by
   have he (u : ℝ) : -(m * u ^ 2) / (2 * k * T) = -(m / (2 * k * T)) * u ^ 2 := by ring
   simp only [maxwellDensity1, he, integral_const_mul, integral_gaussian]
@@ -104,7 +104,7 @@ lemma integral_maxwellDensity1 {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 <
 
 /-- The one-dimensional half-range moment
 `∫₀^∞ u √(m / 2π k T) e^{-m u² / 2 k T} du = √(k T / 2π m)`. -/
-lemma integral_Ioi_mul_maxwellDensity1 {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 < T) :
+private lemma integral_Ioi_mul_maxwellDensity1 {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 < T) :
     ∫ u in Set.Ioi (0 : ℝ), u * maxwellDensity1 m k T u = √(k * T / (2 * π * m)) := by
   have hb : 0 < m / (2 * k * T) := by positivity
   have he (u : ℝ) : u * maxwellDensity1 m k T u =
@@ -119,7 +119,7 @@ lemma integral_Ioi_mul_maxwellDensity1 {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (
   congr 1
   field_simp
 
-lemma integral_velocitySpace (f : VelocitySpace → ℝ) :
+private lemma integral_velocitySpace (f : VelocitySpace → ℝ) :
     ∫ v : VelocitySpace, f v = ∫ x : Fin 3 → ℝ, f (WithLp.toLp 2 x) :=
   ((EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)).symm.integral_comp' f).symm
 
@@ -157,7 +157,7 @@ theorem impingementFlux_eq {n m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 < T
 open ChemPaperLib.Kinetics.CollisionTheory in
 /-- The three-dimensional mean speed is FormalChem's Maxwell–Boltzmann mean speed (ratio of speed
 moments) with mass `m`. -/
-lemma meanSpeed_eq_meanRelativeSpeed {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 < T) :
+private lemma meanSpeed_eq_meanRelativeSpeed {m k T : ℝ} (hm : 0 < m) (hk : 0 < k) (hT : 0 < T) :
     meanSpeed m k T = meanRelativeSpeed k T m := by
   set C := √(m / (2 * π * k * T)) ^ 3
   have hrad := integral_fun_norm_addHaar (volume : Measure VelocitySpace)

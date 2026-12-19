@@ -66,13 +66,51 @@ def cegBasis : Fin 9 → Fin 4 → Fin 18 :=
   ![![0, 1, 2, 3], ![0, 4, 5, 6], ![7, 8, 2, 9], ![7, 10, 6, 11], ![1, 4, 12, 13],
     ![8, 10, 13, 14], ![15, 16, 3, 9], ![15, 17, 5, 11], ![16, 17, 12, 14]]
 
+theorem cegBasis_orthogonal : ∀ b : Fin 9, ∀ i j : Fin 4, i ≠ j →
+    ∑ l, cegVec (cegBasis b i) l * cegVec (cegBasis b j) l = 0 := by
+  sorry
+
+/-- Proof auxiliary · QA-12.3. -/
+theorem cegVec_normSq_ne_zero : ∀ k : Fin 18, ∑ l, cegVec k l ^ 2 ≠ 0 := by
+  sorry
+
 /-- **QA-12.2 · The CEG set admits no Kochen–Specker colouring.** There is no assignment of
 values `w k ∈ ℕ` to the 18 CEG vectors with exactly value-sum 1 in each of the 9 bases (in
 particular no 0/1 assignment with exactly one 1 per basis). -/
 theorem ceg_no_coloring (w : Fin 18 → ℕ) : ¬ ∀ b, ∑ i, w (cegBasis b i) = 1 := by
   sorry
 
+noncomputable def cegCoeff (k : Fin 18) (l : Fin 4) : ℝ :=
+  (cegVec k l : ℝ) / √(∑ l, (cegVec k l : ℝ) ^ 2)
+
+/-- Formalization result · QA-12.4. -/
+theorem cegCoeff_inner (b : Fin 9) (i j : Fin 4) :
+    ∑ l, cegCoeff (cegBasis b i) l * cegCoeff (cegBasis b j) l = if i = j then 1 else 0 := by
+  sorry
+
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+
+noncomputable def cegEmb (e : Fin 4 → E) (k : Fin 18) : E :=
+  ∑ l, ((cegCoeff k l : ℝ) : 𝕜) • e l
+
+/-- Formalization result · QA-12.5. -/
+theorem inner_cegEmb {e : Fin 4 → E} (he : Orthonormal 𝕜 e) (k k' : Fin 18) :
+    inner 𝕜 (cegEmb (𝕜 := 𝕜) e k) (cegEmb (𝕜 := 𝕜) e k') =
+      ((∑ l, cegCoeff k l * cegCoeff k' l : ℝ) : 𝕜) := by
+  sorry
+
+noncomputable def cegFamily {m : ℕ} (e : Fin 4 ⊕ Fin m → E) (b : Fin 9) : Fin 4 ⊕ Fin m → E :=
+  Sum.elim (fun i => cegEmb (𝕜 := 𝕜) (e ∘ Sum.inl) (cegBasis b i)) (e ∘ Sum.inr)
+
+/-- Scientific result · QA-12.6. -/
+theorem cegFamily_orthonormal {m : ℕ} {e : Fin 4 ⊕ Fin m → E} (he : Orthonormal 𝕜 e)
+    (b : Fin 9) : Orthonormal 𝕜 (cegFamily (𝕜 := 𝕜) e b) := by
+  sorry
+
+theorem IsKSAssignment.sum_eq_one {v : E → ℕ} (hv : IsKSAssignment 𝕜 v) {ι : Type*}
+    [Fintype ι] {f : ι → E} (hf : Orthonormal 𝕜 f) (hcard : Fintype.card ι = finrank 𝕜 E) :
+    ∑ i, v (f i) = 1 := by
+  sorry
 
 /-- **QA-12.1 · Kochen–Specker theorem, `dim ≥ 4`.** On a real or complex inner-product space of
 finite dimension at least 4 there is no Kochen–Specker value assignment. -/

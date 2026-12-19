@@ -66,10 +66,10 @@ def AlfvenMode (μ₀ ρ₀ ω : ℝ) (B₀ k : EuclideanSpace ℝ (Fin 3))
   ∑ i, (k i : ℂ) * δv i = 0 ∧
   ∑ i, (k i : ℂ) * δb i = 0
 
-lemma alfven_inner_eq_sum (k B : EuclideanSpace ℝ (Fin 3)) : inner ℝ k B = ∑ i, k i * B i := by
+private lemma alfven_inner_eq_sum (k B : EuclideanSpace ℝ (Fin 3)) : inner ℝ k B = ∑ i, k i * B i := by
   simp [PiLp.inner_apply, mul_comm]
 
-lemma alfven_pressure_mul_inner_self {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanSpace ℝ (Fin 3)}
+private lemma alfven_pressure_mul_inner_self {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanSpace ℝ (Fin 3)}
     {δv δb : Fin 3 → ℂ} {δp : ℂ} (hMode : AlfvenMode μ₀ ρ₀ ω B₀ k δv δb δp) :
     ((inner ℝ k k : ℝ) : ℂ) * δp = 0 := by
   obtain ⟨hMom, -, hv, hb⟩ := hMode
@@ -81,7 +81,7 @@ lemma alfven_pressure_mul_inner_self {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanS
       I * ω * ρ₀ * hv + I * ((inner ℝ k B₀ / μ₀ : ℝ) : ℂ) * hb
   simpa [I_ne_zero] using h
 
-lemma alfven_k_mul_pressure {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanSpace ℝ (Fin 3)}
+private lemma alfven_k_mul_pressure {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanSpace ℝ (Fin 3)}
     {δv δb : Fin 3 → ℂ} {δp : ℂ} (hMode : AlfvenMode μ₀ ρ₀ ω B₀ k δv δb δp) (i : Fin 3) :
     (k i : ℂ) * δp = 0 := by
   by_cases hk : k = 0
@@ -101,7 +101,7 @@ theorem alfven_pressure_vanishes (μ₀ ρ₀ ω : ℝ) (B₀ k : EuclideanSpace
   exact (mul_eq_zero.mp h).resolve_left hkk
 
 /-- The two reduced component equations, after the pressure term drops out. -/
-lemma alfven_reduced {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanSpace ℝ (Fin 3)}
+private lemma alfven_reduced {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanSpace ℝ (Fin 3)}
     {δv δb : Fin 3 → ℂ} {δp : ℂ} (hμ₀ : μ₀ ≠ 0) (hMode : AlfvenMode μ₀ ρ₀ ω B₀ k δv δb δp)
     (i : Fin 3) :
     -((ω : ℂ) * ρ₀ * μ₀) * δv i = (inner ℝ k B₀ : ℂ) * δb i ∧
@@ -117,7 +117,7 @@ lemma alfven_reduced {μ₀ ρ₀ ω : ℝ} {B₀ k : EuclideanSpace ℝ (Fin 3)
         μ₀ * (k i : ℂ) * δp) * I_sq + δb i * hc - μ₀ * hp
   · linear_combination I * hInd i + ((ω : ℂ) * δb i + (inner ℝ k B₀ : ℂ) * δv i) * I_sq
 
-lemma inner_alfvenVelocity_sq {μ₀ ρ₀ : ℝ} (hμ₀ : 0 < μ₀) (hρ₀ : 0 < ρ₀)
+private lemma inner_alfvenVelocity_sq {μ₀ ρ₀ : ℝ} (hμ₀ : 0 < μ₀) (hρ₀ : 0 < ρ₀)
     (B₀ k : EuclideanSpace ℝ (Fin 3)) :
     inner ℝ k (alfvenVelocity μ₀ ρ₀ B₀) ^ 2 = inner ℝ k B₀ ^ 2 / (μ₀ * ρ₀) := by
   have hpos : 0 < μ₀ * ρ₀ := mul_pos hμ₀ hρ₀
@@ -127,7 +127,7 @@ lemma inner_alfvenVelocity_sq {μ₀ ρ₀ : ℝ} (hμ₀ : 0 < μ₀) (hρ₀ :
   field_simp
 
 /-- A transverse direction: a nonzero complex vector orthogonal to a real wavevector. -/
-lemma exists_transverse_amplitude (k : EuclideanSpace ℝ (Fin 3)) :
+private lemma exists_transverse_amplitude (k : EuclideanSpace ℝ (Fin 3)) :
     ∃ u : Fin 3 → ℂ, u ≠ 0 ∧ ∑ i, (k i : ℂ) * u i = 0 := by
   by_cases h : k 0 = 0 ∧ k 1 = 0
   · refine ⟨![1, 0, 0], fun h1 => by simpa using congrFun h1 0, ?_⟩

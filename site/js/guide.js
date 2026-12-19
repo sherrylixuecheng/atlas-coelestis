@@ -17,8 +17,8 @@ window.AtlasGuide=(()=>{
     year:['把预览的理论带到其他空间。若已选中，点上方编号返回手稿。','Select this entry across spaces. Use the ID above to return to its folio.']
   };
   const groups=[
-    ['sky','cosmos tours plates art roam ripple relations gemini gravitas'],
-    ['annals','almanac sands scholars clocks'],
+    ['sky','cosmos tours plates art roam ripple graph relations gemini gravitas'],
+    ['annals','almanac sands clocks'],
     ['stacks','papers shelves formula interior foundations anatomia variants lab hypotheses limitsLab symbols frontier gaps'],
     ['desk','letters notes routes music']
   ];

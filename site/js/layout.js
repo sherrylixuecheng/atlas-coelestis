@@ -77,7 +77,7 @@ const AtlasLayout = (() => {
           if (md > bestD) { bestD = md; best = { x, y }; }
           if (md > 26) break;
         }
-        th.x = best.x; th.y = best.y; th.mag = Atlas.statuses[th.status]?.[2] ?? 3;
+        th.x = best.x; th.y = best.y; th.mag = Atlas.magnitude(th);
         th.driftX=(d.cx-th.x)*.30;th.driftY=(d.cy-th.y)*.30;
         th.tw = R() * Math.PI * 2; placed.push(th); stars.push(th);
       }

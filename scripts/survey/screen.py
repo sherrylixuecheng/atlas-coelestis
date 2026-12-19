@@ -4,7 +4,6 @@ import json
 import re
 import tomllib
 from collections import Counter, defaultdict
-from pathlib import Path
 
 from sweep import ROOT, OUT
 

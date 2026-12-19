@@ -5,8 +5,12 @@ The checked-in sky is ready to browse. From the project root, run the command be
 仓库已附浏览数据。在仓库根目录运行下方命令，打开[中文星图](http://127.0.0.1:8731/?lang=zh)。只有在更新目录后需要刷新星图数据时，才需先运行 `python3.11 scripts/export_sky.py`。
 
 ```bash
-python3 -m http.server 8731 --bind 127.0.0.1 --directory site
+python3 scripts/serve_site.py --port 8731
 ```
+
+If startup reports an undefined object such as `Atlas`, check the first failed script in the browser’s Network panel. The preview server above listens only on loopback and allows a larger queue of pending connections for parallel asset requests.
+
+若启动时报 `Atlas is not defined` 等错误，先在浏览器的网络面板检查最早失败的脚本。上面的预览服务只监听本机地址，并为同时请求的脚本和样式表预留更长的连接队列。
 
 ## Proposition orbits · 命题轨道
 
@@ -18,9 +22,9 @@ Gold companions follow the [editorial triage](../docs/proposition-candidates/ven
 
 ## Discover and reflect · 探寻与思考
 
-Selected folios offer Read, Explore, Reconstruct and Lean practice with local drafts and prewritten hints. The site does not execute Lean or provide live AI. In the laboratory, **The limits of assumptions** asks for a conjecture before a curated result, while **Uncharted stars** explain gaps in the catalogue. The Almanac offers historical paths. In My Atlas, readers can record reasons between stops and compare them with catalogue relations. The private study keeps research entries locally and supports JSON backup and import. Share links include reasons only when explicitly selected. See the [user manual](../docs/guides/user-manual.md) and [discovery design](../docs/design/discovery-experience.md).
+Selected folios offer Read, Explore, Reconstruct and Lean practice with local drafts and prewritten hints. The site does not execute Lean or provide live AI. In the laboratory, **The limits of assumptions** asks for a conjecture before a curated result, while **Uncharted stars** explain gaps in the catalogue. The Almanac offers historical paths. In My Atlas, readers can record reasons between stops and compare them with catalogue relations. The private study keeps research entries locally and supports JSON backup and import. Share links include reasons only when explicitly selected. See the [user manual](../docs/guides/user-manual.md) and [discovery design](../docs/design/experience.md#discovery).
 
-部分手稿提供阅览、探寻、重构与 Lean 草稿练习，提示由编辑预先写好。网页不运行 Lean，也没有接入实时 AI。数学实验室的「假设的边界」邀请读者先记录猜想，「暗星探索」说明目录空缺。星河年鉴提供历史学习路径，私人星图可记录连线理由并对照已有目录关系。私人书房的研究手记保存在本地，支持 JSON 备份与导入。分享链接仅在主动勾选时包含连线理由。详见[用户手册](../docs/guides/user-manual.zh-CN.md)与[探索设计](../docs/design/discovery-experience.md)。
+部分手稿提供阅览、探寻、重构与 Lean 草稿练习，提示由编辑预先写好。网页不运行 Lean，也没有接入实时 AI。数学实验室的「假设的边界」邀请读者先记录猜想，「暗星探索」说明目录空缺。星河年鉴提供历史学习路径，私人星图可记录连线理由并对照已有目录关系。私人书房的研究手记保存在本地，支持 JSON 备份与导入。分享链接仅在主动勾选时包含连线理由。详见[用户手册](../docs/guides/user-manual.zh-CN.md)与[探索设计](../docs/design/experience.md#discovery)。
 
 <a id="guide"></a>
 ## What does this do? · 这是什么？
@@ -41,12 +45,26 @@ Hover over the crescent, a room, a painted object or a tool to read its gloss. T
 | Understand a line · 读懂连线 | Ripples / Within a proof · 理论涟漪 / 证明的内部星空 | Ripples follows curated dependencies. Within a proof follows recorded Lean references. 前者沿人工标注的依赖，后者沿编译后的证明引用。星座轮廓仅供辨认。 |
 | Find unfinished work · 找待补条目 | Terra Incognita / Open ground · 知识疆界 / 未明之地 | Sort by unfinished dependents or inspect prerequisite coverage. 前者看有多少后续工作，后者看前置是否已覆盖。 |
 | Check a date · 核对年份 | Almanac → Project history · 星河年鉴 → 项目历史 | Compare publication and catalogue dates. 所引文献出版、理论首创、目录收录可能发生在不同年份。 |
-| Export selected notes · 选择导出 | Study → quill → Scholar’s Satchel · 私人书房 → 羽毛笔 → 行囊 | [Personal archive · 个人知识档案](../docs/guides/personal-archive.md) · JSON / Markdown |
+| Read the formalization guide · 读形式化手册 | Study → The Art of Formalization · 私人书房 → 治学之法 | [atlas-lean Agent Skill · 智能体技能](../skills/atlas-lean/README.md) · Read locally, then follow the links to GitHub. 先在书房试读，再去 GitHub 查阅源码。 |
+| Export selected notes · 选择导出 | Study → quill → Scholar’s Satchel · 私人书房 → 羽毛笔 → 行囊 | [Personal archive · 个人知识档案](../docs/guides/user-manual.md#scholars-satchel-export-format) · JSON / Markdown |
 | Revisit my notes · 找回手记 | Study → quill · 私人书房 → 羽毛笔 | Export Markdown before clearing browser data. 换设备或清空站点数据前先导出 Markdown。 |
+
+**知识图谱 · Knowledge graph**　从星图右下角「图谱」、观象台或手稿页眉进入。输入编号、名称或已编目的 Lean 声明，点选星点可重新定心，悬停或键盘聚焦可突出相关边。拖动放大后的图面，按 ◎ 查看全图。网址保存视图与条目，可直接分享。
+
+* [全图 · Overview](graph.html?view=global)　默认显示全部理论及四类目录关系，保留孤点。星位由目录关系决定。选择星团放大，切换到学科索引可突出分散在不同星团的同方向理论。外围保留没有目录连线的条目。再次点击选中的星，进入局部关系。可勾选跨理论 Lean 引用作为独立图层。The full map retains isolates. It collapses the four catalogue relation types into a simple undirected graph for greedy modularity clustering. A two-level force layout places communities and their members, with inter-community attraction weighted by the square root of the number of bridging pairs. Each cluster takes its label from its highest-degree member. Distances are illustrative. Neither direction labels nor optional Lean links affect positions. Zoom with the mouse wheel, pinch or +/−, pan by dragging or using arrows, and press Home to fit. Select a star twice to open its neighbourhood. The optional Lean overlay collapses direct numbered references to ordered pairs of distinct, uniquely assigned parent theories. It omits truncated roots. Browser Back restores the previous camera and layers.
+* [科学关系 · Science](graph.html?view=science&star=MB-07.2)　展示两步内的理论。箭头从目录条目指向其依赖、所推广或所近似的理论。等价关系没有方向。The list includes neighbours omitted from the bounded drawing.
+* [Lean 证明 · Lean proofs](graph.html?view=lean&star=MB-07.2)　左侧引用中心，中心引用右侧。选中理论时从首个精确匹配的编号命题开始。下方或右侧可分批查看快照记录的全部直接邻居。Calls point from caller to referenced declaration. Missing and truncated evidence is labelled.
+* [双层对照 · Compare](graph.html?view=dual&star=CE-06.6)　上层是理论关系，下层是编号声明的直接引用。金色虚线仅表示归属。Counts cover the local neighbourhood before display limits. The comparison separates same-order, reverse-only and unlinked theory pairs, excluding ambiguous assignments from that projection.
+
+The page reads `sky.json` and loads `interior.gz` on demand. It needs no graph server. All positions are illustrative. See [analysis and evidence boundaries](../docs/knowledge-graph.md).
 
 The 2D star chart offers a **3D** button beside the zoom controls. It opens the desktop spatial preview in the current language. The preview links back to the 2D chart and onward to the VR preview.
 
 二维星图的缩放控件旁有 **3D** 按钮，可按当前语言打开桌面三维预览。预览页提供返回二维星图和前往 VR 预览的入口。
+
+**知识宇宙 · Knowledge Universe**　[桌面 3D](spatial-3d.html?lang=zh&layout=universe) 和 [坐观星图 VR](xr-preview.html?lang=zh&layout=universe) 都可在「天穹星图」和「知识宇宙」之间切换。也可从知识图谱右栏带着当前条目进入。选择星团，前往连接最多的理论，再沿目录连线探索。未连线的理论保留在外围。桌面端可以拖动环顾、滚轮前后移动。头显中可握压控制器或从星卡打开星团目录，选择后将目标转至视线前方，观察者原地不动。VR 需要支持沉浸式 WebXR 的设备和 HTTPS 或本机安全上下文。
+
+Both views use `layout=universe` and accept `lang` and `star`. The 2D overview and spatial universe share catalogue community membership and hub IDs. A 3D force layout positions each cluster around the observer and arranges its stars in depth. The opening view faces the largest cluster. Small angular offsets separate controller targets. Distances are illustrative. Lean references do not define the clusters. The desktop chart supports free travel. In the seated headset, squeeze or use the star card’s Universe action, then explicitly jump to a hub. This turns the sky without moving the viewer.
 
 **Spatial interface · 空间接口**　[群星之间](spatial-3d.html?lang=zh&star=AN-02.2)可按理论编号、命题编号或唯一的 Lean 声明定位。选中理论后，蓝环行星代表目录明确记载的特例或极限，金色行星代表编辑选例。点击「证明与路径」可以查找两个理论间的最短目录路径，或逐层展开匹配命题的编译证明引用。目录邻边每页显示 18 条，编译引用每页显示 35 条。时光星图按所引文献最早出版年点亮星辰，未纪年另列。
 
@@ -54,7 +72,7 @@ The 2D star chart offers a **3D** button beside the zoom controls. It opens the 
 
 [Between the Stars](spatial-3d.html?lang=en&star=AN-02.2) accepts a theory ID, proposition ID or unambiguous Lean name. Blue-ringed planets mark catalogue special cases or limits. Gold planets identify editorial examples. Open **Proofs & paths** to trace a shortest catalogue route or inspect the compiled references of a matched proposition. The graph shows 18 catalogue edges or 35 direct proof references per page. **Time sky** uses the earliest cited publication year, with a separate option for undated entries.
 
-Drag to look around the observatory. Use WASD to walk and Q/E to turn, or choose a room on screen. Pick a spine, turn to another volume and select a declaration to return to its proposition. The study previews the same theory’s 2D annotation. In the 2D journal you can compare and explicitly append your 3D note. Both originals stay in separate browser stores. Spatial notes retain legacy data and use browser locks to protect concurrent edits. The reading index remains available without WebGL. In [WebXR](xr-preview.html?lang=en&star=AN-02.2), choose **Start inside the observatory** and point at plaques or books. Seated transitions await physical headset validation. See the [scene contract](../docs/design/spatial-extension.md).
+Drag to look around the observatory. Use WASD to walk and Q/E to turn, or choose a room on screen. Pick a spine, turn to another volume and select a declaration to return to its proposition. The study previews the same theory’s 2D annotation. In the 2D journal you can compare and explicitly append your 3D note. Both originals stay in separate browser stores. Spatial notes retain legacy data and use browser locks to protect concurrent edits. The reading index remains available without WebGL. In [WebXR](xr-preview.html?lang=en&star=AN-02.2), choose **Start inside the observatory** and point at plaques or books. Seated transitions await physical headset validation. See the [scene contract](../docs/design/experience.md#theatrum-coeleste).
 
 Both previews share a 360° field of stars and [Chinese UI titles](js/spatial-titles.js). Open [desktop 3D](spatial-3d.html?lang=zh) or [WebXR](xr-preview.html?lang=zh) in Chinese. New or renamed theories fall back to the original title until translated. Drag to look around, scroll or use W/S to move, and use A/D to strafe. Home restores the initial view. Each controller keeps its own hover target. If leaving VR fails, retry before opening the manuscript.
 
@@ -71,10 +89,6 @@ In The Celestial Atlas, switch between Charted and Organic layouts or start Guid
 「藏书阁 → 实验室」的万象符号志按物理含义串联公式。同一室的假设图谱和理论极限帮助核对条件。数值演示与 Lean 已证明的结论分别标示。
 
 In Bibliotheca, the laboratory links symbols by physical meaning. There you can explore hypotheses and limiting cases. Numerical illustrations and Lean results have separate labels.
-
-「星河年鉴」的群贤星座按所引版本的署名关联人物与条目。同一条目引用两位作者的作品，不代表两人合著。肖像为 AI 艺术重绘，可保存为 SVG 藏书票。
-
-Scholars in The Celestial Almanac follows the author credits of cited editions. Shared entries and coauthored works are labelled separately. The AI-illustrated portraits can be saved as SVG bookplates.
 
 ## Observing modes · 观察模式
 
@@ -98,9 +112,9 @@ Both views use the earliest publication year among the references cited for an e
 
 ## Observatory · 观象台
 
-Open the crescent, the Observatory button or the matching control on a folio. The four spaces share the selected catalogue ID. Search in either language. [Earlier tool names](../docs/design/navigation-review.md) still lead to their views. The central seal opens the bookplate. Close the Observatory to return to the chart.
+Open the crescent, the Observatory button or the matching control on a folio. The four spaces share the selected catalogue ID. Search in either language. [Earlier tool names](../docs/design/experience.md#finding-a-familiar-tool) still lead to their views. The central seal opens the bookplate. Close the Observatory to return to the chart.
 
-点弦月、观象台按钮或手稿上的同名入口，带着当前条目穿行四处。可用中英文搜索工具，[原来的名字](../docs/design/navigation-review.md)也能直达相应视图。中央印记可读卷首语。关闭观象台回到星盘。
+点弦月、观象台按钮或手稿上的同名入口，带着当前条目穿行四处。可用中英文搜索工具，[原来的名字](../docs/design/experience.md#finding-a-familiar-tool)也能直达相应视图。中央印记可读卷首语。关闭观象台回到星盘。
 
 | Space · 空间 | Reading path | 阅读路径 |
 |---|---|---|
@@ -184,7 +198,7 @@ Search for `SM-01`. As the camera approaches, the clouds resolve into individual
 
 星图上的射线、实心圆、点环和方框依次表示本库证明（含封装）、上游证明、部分覆盖或仅陈述或存疑、待形式化。打开手稿核对确切状态。方向跨越多个学科时，星图上只出现一次。
 
-See [scale and zoom conventions](../docs/design/visual-identity.md#interactive-sky--交互星图) for sector widths, label thresholds and the source reader.
+See [scale and zoom conventions](../docs/design/visual-design-system.md#interactive-sky) for sector widths, label thresholds and the source reader.
 
 - Chemistry, Physics and Materials science share one sky. Directions with two fields straddle their common boundary. Those with three sit near the pole. Each direction appears once on the map and in every relevant menu.
 - The map and legend share one glyph renderer. Rays mark local proofs including wrappers, a disc marks upstream proofs, a dotted ring marks partial results, statements or disputed entries, and a square marks open work. The folio gives the exact status.
@@ -237,6 +251,12 @@ Try `QM-04`. Open a complete local file, jump by declaration or line number, ins
 
 ## Browser data contract · 前端数据契约
 
+Historical editions retain the optional `coverage` map by theory ID so an extension can reach full coverage without changing its provenance.
+
+For `imported-improved`, `coverage` is `partial` or `full`. The proof filter **✦ Imported & extended** includes both. The folio resolves each ID in `extensions` against its owning local proposition, retaining its source line, credit and review flag. See [provenance](../docs/provenance.md#extensions).
+
+在证明筛选器中选「✦ 引入并拓展」，可查阅 Atlas 对已有证明补充的结论。部分覆盖的条目也可从「部分覆盖」找到。手稿中「Atlas 补证」的编号直接链接到本库源码，原有命题仍指向原库。
+
 Optional `propositions[]` maps stable child IDs to names and Lean declarations. Local declarations open in the source reader. Imported declarations link to pinned upstream source. Optional `reviewed` records an independent statement review, and `depends` links other active proposition IDs. Missing review means pending. The theory graph remains separate. A child with `kind="statement"` is a Prop definition without a proof. Other indexed declarations are theorems or lemmas. See the [audit procedure](../docs/proposition-candidates/).
 
 可选的 `propositions[]` 将稳定子编号映射到名称和 Lean 声明。本库声明在站内阅读器打开，上游声明链接到固定版本的上游源码。可选的 `reviewed` 独立记录命题审核，`depends` 连接其他有效命题编号。没有审核记录表示待审核。理论关系图仍独立保留。标有 `kind="statement"` 的子命题仅定义了 Prop，不含证明。其余编号对应定理或引理。详见[核验流程](../docs/proposition-candidates/)。
@@ -248,7 +268,11 @@ Export `sky.json` and `formalchem.gz` together. Only a vendored excerpt or sourc
 | Record | Fields and meaning |
 |---|---|
 | `directions[]` | `n`, `en`, `zh`, `scope`, `charted`, nullable `namespace`, bilingual `topics[]` and `fields[]` with one or more of `Chemistry`, `Physics`, `Materials`. Sector geometry lives in [atlas.js](js/atlas.js). New three-field directions get a deterministic position near the centre. |
+| `theories[].references[]` | `key`, formatted `citation` and `roles[]` with `role`, `locator`, `scope` and optional `propositions`. Empty roles mean unclassified. [Schema · 七类文献关联](../literature/README.md). |
+| `collections.json → papers[].roles` | Maps theory IDs to the same role arrays. Missing IDs are unclassified. The bibliography filters by the selected theory’s role. 文献角色按理论编号区分，保留旧版 `ref` 和最早引用年份。 |
 | `theories[]` | `id`, `name`, `dir` (direction number), `setting`, `status`, nullable `note`, `who`, `year` and formatted bibliography `ref`. `referenceYear` is the earliest cited publication year or null. The draft `year` never substitutes for it. |
+| Pending upstream ports | `port-pending` → 源码已移植，待核验。Each `sources[]` record carries a pinned upstream URL, `declaration` and `state: "port-pending"`. These records are excluded from admitted imports and proof coverage. |
+| Draft and partial evidence | `proof-written` exports local drafts in `sources[]` with verification pending. `proved-partial` links via `crosslist[]` to numbered results on their owning entries. Partial entries can also carry drafts. A source marked `draft: true` always awaits verification, even alongside an admitted result. Neither status counts as full coverage. |
 | Coverage and credit | `status` selects the shared label and glyph in [atlas.js](js/atlas.js). Local proofs carry `by` and optional `contribution`. Imported sources and propositions carry optional `fixed_by` for the exact file. `unknown` indicates a recorded edit with no confirmed model. File identity is separate. |
 | Reading notes | Optional `explained` indicates an available explanation. Optional `conceptIds[]` lists linked concepts. Both datasets load on expansion. |
 | Catalogue graph | `depends[]`, optional `generalizes[]`, `approximates[]`, `equivalent[]`. These are curated theory IDs. See [graph.py](../scripts/graph.py) for direction and meaning. The interactive map has no separate graph file. |
@@ -329,3 +353,19 @@ python3.11 -m unittest discover -s tests -p 'test_concepts.py'
 The static site keeps browser scripts in `js/`, styles in `css/`, artwork in `assets/` and fonts in `fonts/`. HTML entry points and exported datasets remain at the site root.
 
 网站脚本、样式、插画与字体分别存放在 `js/`、`css/`、`assets/` 和 `fonts/`。HTML 入口与导出的数据仍位于站点根目录。
+
+### Linux Sandbox Verified
+
+The manuscript and Lean reader show proof credit, machine verification and human
+scientific review separately. An optional `theories[].sandbox` in `sky.json` identifies
+the frozen input bundle, toolchain, UTC check time and exact declarations. An
+unmatched entry has no badge. An individual proposition needs an exact local
+Lean name match. Neither an author's name nor a successful machine check
+establishes human scientific review.
+
+Use `python3 scripts/sandbox_receipts.py <accepted-receipt.json> ...` to update
+`catalog/verification/linux.json`, then regenerate the site. See [receipt provenance](../docs/provenance.md#linux-sandbox-receipts).
+The exporter checks the direct statement, proof, build configuration and declaration
+list before displaying a result. The badge explicitly identifies the historical
+bundle because transitive dependencies may differ across revisions. Keep raw
+receipts, job paths and private logs outside the website.

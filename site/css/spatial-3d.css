@@ -52,7 +52,28 @@ button {border:none;background:none;padding:8px 12px;min-width:42px;min-height:4
 .compass span {font-size:22px;line-height:1;display:block}.compass small {font-size:7px;letter-spacing:.12em}
 .motion {position:fixed;z-index:2;right:3vw;top:178px;padding:4px 10px;border:1px solid #ae9069;background:#071425d9;font-size:12px}
 @media(max-width:760px){.finder {top:70px;left:12px;width:min(280px,70vw)} .compass {top:72px;right:12px;width:48px;height:48px}.compass small {font-size:5px}.motion {top:126px;right:12px} #hover-preview {display:none}}
-#vr-entry {margin-left:auto;margin-right:2vw}
+.chart-views {display:flex;align-items:center;gap:clamp(10px,2vw,24px);margin-left:auto;margin-right:2vw}
+.chart-layout {position:absolute;top:58px;left:50%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap;font-size:13px}
+.chart-layout a {padding:3px 9px;border:1px solid transparent}
+.chart-layout [aria-current] {color:var(--ivory);border-color:var(--gold-soft);background:#071425e8}
+.chart-layout a:focus-visible,.chart-views a:focus-visible,#cluster-picker :is(select,button):focus-visible {outline:2px solid #f4d39b}
+#cluster-picker:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 5px;margin-top:8px}
+#cluster-picker label {grid-column:1/-1}
+#cluster-picker select,#cluster-picker button {
+  min-width:0;min-height:34px;padding:4px 8px;border:1px solid #ae9069;border-radius:3px;
+  background:#071425ed;color:var(--gold);font:13px var(--serif)
+}
+#cluster-picker select {width:100%;text-overflow:ellipsis}
+#cluster-picker button:disabled {opacity:.5;cursor:default}
+#cluster-membership {color:var(--gold);font-size:13px}
 .atlas-room > header:has(details[open]) {z-index:5;align-items:flex-start}
 @media(max-width:960px){h1 i {display:none}}
-@media(max-width:540px){h1 {display:none}}
+@media(max-width:1030px){.atlas-room[data-layout="universe"] #spatial-tools {top:217px}}
+@media(max-width:760px){
+  .chart-layout {top:42px}
+  .atlas-room[data-layout="universe"] #spatial-tools {top:192px}
+}
+@media(max-width:620px){
+  h1 {display:none}
+  .chart-views {gap:10px}
+}

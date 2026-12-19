@@ -1,0 +1,8 @@
+# RQ-13 · DynamicTheoryGRSM
+
+[Upstream](https://github.com/dsteele3141/Dynamic-Theory-GR-SM) and [pinned source](https://github.com/dsteele3141/Dynamic-Theory-GR-SM/tree/026ed55e4510491b319909ad18a9e59ae574405e), public commit cited in the preprint’s Data Availability section. The pinned root [MIT license](https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/LICENSE) is reproduced with Douglas Steele’s copyright. Upstream Lean v4.34.1.
+
+- [T2_7_DiracFactorisation.lean](https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/Layer2/Lean/T2_7_DiracFactorisation.lean)
+- [T2_8_DiracWithFields.lean](https://github.com/dsteele3141/Dynamic-Theory-GR-SM/blob/026ed55e4510491b319909ad18a9e59ae574405e/Layer2/Lean/T2_8_DiracWithFields.lean)
+
+The [preprint](https://www.preprints.org/manuscript/202611.0932) cites this commit. The selected files and MIT license have identical Git blobs at author tag v1.1-cpc (c8972a5cd75942a2b9550bb85be1496f22c163b1), which is a Git tag. Both files depend only on Mathlib. The field module is byte-identical to upstream. In the factorization module, GPT-6.2 Sol medium’s [recorded port](atlas-port.patch) replaces tactic search in the anticommutation fields of the intermediate D4 matrix with explicit index cases. It also drops the trailing newline at the end of the file. This keeps the theorem statements unchanged and builds with the default heartbeat budget on Atlas Lean v4.37.0-rc2. The four selected declarations use only propext, Classical.choice, and Quot.sound. The 5D spin and field arrays are prescribed; their contraction alone supplies no dynamical or empirical claim.

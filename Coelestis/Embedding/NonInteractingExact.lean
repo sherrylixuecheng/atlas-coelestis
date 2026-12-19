@@ -91,7 +91,7 @@ lemma herm_eq_sum_eigen [DecidableEq ι] {X : Matrix ι ι 𝕜} (hX : X.IsHermi
     RCLike.real_smul_eq_coe_smul (K := 𝕜), smul_comm]
 
 /-- `Re tr(A B) = Σ_j λ_j Re ⟨b_j, A b_j⟩` over the eigenpairs of a Hermitian `B`. -/
-lemma re_trace_mul_eq_sum [DecidableEq ι] (X : Matrix ι ι 𝕜) {B : Matrix ι ι 𝕜} (hB : B.IsHermitian) :
+private lemma re_trace_mul_eq_sum [DecidableEq ι] (X : Matrix ι ι 𝕜) {B : Matrix ι ι 𝕜} (hB : B.IsHermitian) :
     RCLike.re (X * B).trace = ∑ j, hB.eigenvalues j *
       RCLike.re (star ⇑(hB.eigenvectorBasis j) ⬝ᵥ (X *ᵥ ⇑(hB.eigenvectorBasis j))) := by
   conv_lhs => rw [herm_eq_sum_eigen hB]
@@ -355,7 +355,7 @@ lemma fragBath_orthonormal {P : Matrix (A ⊕ E) (A ⊕ E) 𝕜} (hP : P.IsHermi
     split_ifs with h3 h4 h4 <;> simp_all [Subtype.ext_iff]
 
 /-- The impurity projector facts, packaged for reuse. -/
-lemma impurity_projector_aux0 {P : Matrix (A ⊕ E) (A ⊕ E) 𝕜} (hP : P.IsHermitian)
+private lemma impurity_projector_aux0 {P : Matrix (A ⊕ E) (A ⊕ E) 𝕜} (hP : P.IsHermitian)
     (hidem : P * P = P) :
     let ev := (hP.submatrix Sum.inr).eigenvalues
     let u : E → A ⊕ E → 𝕜 := fun i => Sum.elim 0 ⇑((hP.submatrix Sum.inr).eigenvectorBasis i)
@@ -398,7 +398,7 @@ lemma impurity_projector_aux0 {P : Matrix (A ⊕ E) (A ⊕ E) 𝕜} (hP : P.IsHe
   rwa [conjTranspose_mul, hP.eq, hherm.eq, hPQh.eq] at h1
 
 /-- `impurity_projector_aux0` with the objects as variables (for use after `intro`). -/
-lemma impurity_projector_aux {P : Matrix (A ⊕ E) (A ⊕ E) 𝕜} (hP : P.IsHermitian)
+private lemma impurity_projector_aux {P : Matrix (A ⊕ E) (A ⊕ E) 𝕜} (hP : P.IsHermitian)
     (hidem : P * P = P) (u : E → A ⊕ E → 𝕜)
     (hu : u = fun i => (Sum.elim 0 ⇑((hP.submatrix Sum.inr).eigenvectorBasis i) : A ⊕ E → 𝕜))
     (f : A ⊕ {i : E // (hP.submatrix Sum.inr).eigenvalues i ≠ 0 ∧
@@ -577,7 +577,7 @@ lemma inner_oneBody_eq_trace {M : ℕ} (H : Matrix (Fin M) (Fin M) ℂ) (Φ : Fo
   rfl
 
 /-- The density matrix `(rdm1 Φ)ᵀ` in the ordering `e` is an admissible density matrix. -/
-lemma rdm1_reindex_admissible {M n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι ≃ Fin M)
+private lemma rdm1_reindex_admissible {M n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι ≃ Fin M)
     {Φ : Fock M} (hΦ : IsNState n Φ) :
     ((rdm1 Φ)ᵀ.submatrix e e).PosSemidef ∧ (1 - (rdm1 Φ)ᵀ.submatrix e e).PosSemidef ∧
       ((rdm1 Φ)ᵀ.submatrix e e).trace = n := by

@@ -1,0 +1,32 @@
+{
+  "area": "QuantumProver",
+  "searched": "2026-12-16",
+  "entries": [
+    {
+      "name": "QuantumProver",
+      "url": "https://github.com/math-ysics/quantum_prover",
+      "kind": "library",
+      "license": "Apache-2.0 (Lean source); CC-BY-4.0 (papers)",
+      "lean_version": "v4.34.1",
+      "last_push": "2026-10-14",
+      "size": "seven selected Lean modules and their existing Mathlib dependency",
+      "sorry": "selected closure checked",
+      "directions": [
+        {
+          "n": 46,
+          "items": [
+            "QI-96.1: Entanglement of formation is additive for two isotropic states"
+          ]
+        }
+      ],
+      "paper": "https://github.com/math-ysics/quantum_prover/blob/27d3996dd9f9574811f695159c2cca6a995fef2f/pdfs/Entanglement-of-formation-for-two-isotropic-factors/paper.pdf",
+      "evidence": [
+        "https://github.com/math-ysics/quantum_prover/tree/27d3996dd9f9574811f695159c2cca6a995fef2f",
+        "https://github.com/math-ysics/quantum_prover/blob/27d3996dd9f9574811f695159c2cca6a995fef2f/lean/QuantumProver/InformationTheory/IsotropicFormation/Additivity.lean#L1155",
+        "https://github.com/math-ysics/quantum_prover/blob/27d3996dd9f9574811f695159c2cca6a995fef2f/lean/LICENSE"
+      ],
+      "notes": "The fixed revision provides the two-factor isotropic theorem. Atlas uses v4.37.0-rc2 with one documented proof-tactic compatibility edit. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

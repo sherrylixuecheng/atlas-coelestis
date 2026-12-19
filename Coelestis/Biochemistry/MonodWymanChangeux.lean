@@ -66,13 +66,13 @@ noncomputable def mwcHillCoefficient (n : ℕ) (L c α : ℝ) : ℝ :=
   deriv (fun u => Real.log (mwcSaturation n L c (Real.exp u) /
     (1 - mwcSaturation n L c (Real.exp u)))) (Real.log α)
 
-lemma mwc_sum_choose_pow (n : ℕ) (x : ℝ) :
+private lemma mwc_sum_choose_pow (n : ℕ) (x : ℝ) :
     ∑ i ∈ range (n + 1), (n.choose i : ℝ) * x ^ i = (1 + x) ^ n := by
   rw [add_comm 1 x, add_pow]
   refine sum_congr rfl fun i _ => ?_
   simp [mul_comm]
 
-lemma mwc_sum_mul_choose_pow (n : ℕ) (x : ℝ) :
+private lemma mwc_sum_mul_choose_pow (n : ℕ) (x : ℝ) :
     ∑ i ∈ range (n + 1), (i : ℝ) * (n.choose i : ℝ) * x ^ i =
       n * x * (1 + x) ^ (n - 1) := by
   cases n with
@@ -129,7 +129,7 @@ theorem mwc_saturation_one (L c α : ℝ) (hL : 0 ≤ L) :
   field_simp
   ring
 
-lemma mwc_bounds_aux (m : ℕ) (L c α : ℝ) (hL : 0 ≤ L) (hc : 0 ≤ c) (hα : 0 ≤ α) :
+private lemma mwc_bounds_aux (m : ℕ) (L c α : ℝ) (hL : 0 ≤ L) (hc : 0 ≤ c) (hα : 0 ≤ α) :
     0 ≤ α * (1 + α) ^ m + L * c * α * (1 + c * α) ^ m ∧
     0 < (1 + α) ^ (m + 1) + L * (1 + c * α) ^ (m + 1) ∧
     0 < (1 + α) ^ m + L * (1 + c * α) ^ m := by
@@ -147,7 +147,7 @@ theorem mwc_saturation_nonneg_lt_one (n : ℕ) (hn : 1 ≤ n) (L c α : ℝ) (hL
       (α * (1 + α) ^ m + L * c * α * (1 + c * α) ^ m) =
       (1 + α) ^ m + L * (1 + c * α) ^ m by ring]
 
-lemma mwc_saturation_pos (n : ℕ) (hn : 1 ≤ n) (L c α : ℝ) (hL : 0 ≤ L)
+private lemma mwc_saturation_pos (n : ℕ) (hn : 1 ≤ n) (L c α : ℝ) (hL : 0 ≤ L)
     (hc : 0 ≤ c) (hα : 0 < α) : 0 < mwcSaturation n L c α := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   rw [mwc_saturation_closed_form _ hn, Nat.add_sub_cancel]
@@ -155,7 +155,7 @@ lemma mwc_saturation_pos (n : ℕ) (hn : 1 ≤ n) (L c α : ℝ) (hL : 0 ≤ L)
   exact div_pos (by positivity) hD
 
 /-- The logit of the saturation in log-concentration coordinates. -/
-lemma mwc_log_logit (m : ℕ) (L c : ℝ) (hL : 0 ≤ L) (hc : 0 ≤ c) (u : ℝ) :
+private lemma mwc_log_logit (m : ℕ) (L c : ℝ) (hL : 0 ≤ L) (hc : 0 ≤ c) (u : ℝ) :
     Real.log (mwcSaturation (m + 1) L c (Real.exp u) /
       (1 - mwcSaturation (m + 1) L c (Real.exp u))) =
     u + Real.log ((1 + Real.exp u) ^ m + L * c * (1 + c * Real.exp u) ^ m) -
@@ -177,7 +177,7 @@ lemma mwc_log_logit (m : ℕ) (L c : ℝ) (hL : 0 ≤ L) (hc : 0 ≤ c) (u : ℝ
   rw [hlogit, Real.log_div (by positivity) hG.ne', Real.log_mul hα.ne' hF.ne', hαdef,
     Real.log_exp]
 
-lemma mwc_log_logit_hasDerivAt (m : ℕ) (L c : ℝ) (u : ℝ) (hL : 0 ≤ L) (hc : 0 ≤ c) :
+private lemma mwc_log_logit_hasDerivAt (m : ℕ) (L c : ℝ) (u : ℝ) (hL : 0 ≤ L) (hc : 0 ≤ c) :
     HasDerivAt (fun u => u + Real.log ((1 + Real.exp u) ^ m + L * c * (1 + c * Real.exp u) ^ m) -
       Real.log ((1 + Real.exp u) ^ m + L * (1 + c * Real.exp u) ^ m))
       (1 + ((m : ℝ) * (1 + Real.exp u) ^ (m - 1) * Real.exp u +

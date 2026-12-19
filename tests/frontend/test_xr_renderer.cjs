@@ -243,6 +243,45 @@ const api = vm.runInContext('AtlasXRRenderer', context);
   assert.equal(replacement.frames.size, 0);
   assert.equal(replacement.listeners.size, 0);
   assert.equal(newSession.listeners.size, 0);
+
+  const hub = {id:'hub',x:5,y:0,z:0,cluster:'hub',mag:0};
+  const clusterScene = {...scene, nodes:[...scene.nodes,hub], clusters:[{id:hub.id,ids:[hub.id]}]};
+  const picked = [], browsed = [];
+  const clusterRenderer = api.mount(canvas, clusterScene, {
+    onSelect: node => picked.push(node.id),
+    onBrowse: look => {
+      browsed.push(Array.from(look));
+      clusterRenderer.setCard({
+        id:hub.id,title:'Cluster',readLabel:'Jump to hub',
+        primaryAction:direction => clusterRenderer.focusStar(hub.id, direction)
+      },null,look);
+    }
+  });
+  const clusterSession = new FakeSession();
+  await clusterRenderer.attachSession(clusterSession);
+  const headMatrix = new Float32Array(16);
+  headMatrix[8] = 1; // Headset is facing -X.
+  const controllerMatrix = headMatrix.slice();
+  const clusterFrame = {
+    getViewerPose: () => { throw Error('viewer pose is unavailable on WebXR input event frames'); },
+    getPose: () => ({transform:{matrix:controllerMatrix}})
+  };
+  clusterSession.frames.values().next().value(0,{
+    getViewerPose: () => ({transform:{matrix:headMatrix},views:[]})
+  });
+  const clusterEvent = {frame:clusterFrame,inputSource:source};
+  clusterSession.fire('select',clusterEvent);
+  assert.deepEqual(picked,[],'the hub begins outside this sightline');
+  clusterSession.fire('squeeze',clusterEvent);
+  assert.deepEqual(browsed.map(v => v.map(x => x || 0)),[[-1,0,0]]);
+  assert.ok(labels.includes('Jump to hub'));
+  controllerMatrix[13] = -.69;
+  clusterSession.fire('select',clusterEvent);
+  controllerMatrix[13] = 0;
+  clusterSession.fire('select',clusterEvent);
+  assert.deepEqual(picked,['hub'],'explicit jump brings the hub into the current headset sightline');
+  clusterRenderer.destroy();
+  assert.equal(clusterSession.listeners.has('squeeze'),false);
   console.log('WebXR renderer checks passed');
 })().catch(error => {
   console.error(error);

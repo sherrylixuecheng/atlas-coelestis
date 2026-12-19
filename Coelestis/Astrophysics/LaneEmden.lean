@@ -13,8 +13,9 @@ dimensionless **Lane–Emden equation**
 
   `θ'' + (2/ξ) θ' + θ^n = 0` for `ξ > 0`,  with `θ(0) = 1`, `θ'(0) = 0`,
 
-equivalently `(1/ξ²)(ξ² θ')' = −θ^n`. This entry **takes the equation as given**: its derivation
-from hydrostatic equilibrium and the polytropic law is AC-13 (not yet formalized).
+equivalently `(1/ξ²)(ξ² θ')' = −θ^n`. This entry assumes the equation. AC-13.5 uses a
+Lane–Emden solution to construct hydrostatic profiles. The derivation of the equation from
+hydrostatic equilibrium and a polytropic equation of state remains outside the formalization.
 
 `IsLaneEmdenSolution n θ` says: `θ(0) = 1`, `θ` has derivative `0` at `ξ = 0`, and on `ξ > 0`
 `θ` is differentiable and its derivative `θ'` has derivative `−(2/ξ) θ' − θ^n`. The index `n` is a
@@ -27,13 +28,14 @@ Exact solutions verified here:
 * `n = 5`: `θ₅(ξ) = (1 + ξ²/3)^(−1/2)` (real power), positive for every `ξ`, so the `n = 5`
   polytrope has no surface (infinite radius).
 
-The quantity `−ξ₁² θ'(ξ₁)` is the dimensionless mass `M = 4π a³ ρ_c (−ξ₁² θ'(ξ₁))`.
+The quantity `−ξ₁² θ'(ξ₁)` is the dimensionless mass. The physical mass is
+`M = 4π a³ ρ_c (−ξ₁² θ'(ξ₁))` in the polytropic model (AC-08.1).
 Proof sketch: explicit derivatives (`HasDerivAt` calculus), with the derivative of `sinc` at `0`
 from the bound `|sin h − h| ≤ |h|³` near `0`.
 
-Not covered: the derivation of the equation (AC-13), existence and uniqueness of solutions for
-other `n` (the origin is a singular point), the numerical first zeros for other `n`, non-integer
-indices, the isothermal sphere, and the mass–radius relations built on these solutions (AC-08).
+Existence and uniqueness for other `n` at the singular origin, numerical first zeros,
+non-integer indices and the isothermal sphere are outside the scope. AC-08 treats mass and radius
+relations.
 
 Vendored stoodfast `Stoodfast.Fields.Astrophysics.laneEmden1_solves` checks the `n = 1`
 equation for `sin ξ / ξ` on `ξ > 0` only; here the solution is extended to `ξ = 0` with
@@ -113,7 +115,7 @@ theorem laneEmden0_surface :
     ring
 
 /-- The derivative of `sinc` at `0` is `0`. -/
-lemma hasDerivAt_sinc_zero : HasDerivAt sinc 0 0 := by
+private lemma hasDerivAt_sinc_zero : HasDerivAt sinc 0 0 := by
   rw [hasDerivAt_iff_isLittleO_nhds_zero]
   have hO : (fun h : ℝ => sinc (0 + h) - sinc 0 - h • (0 : ℝ)) =O[𝓝 0] fun h => h ^ 2 := by
     refine Asymptotics.IsBigO.of_bound 1 ?_
@@ -144,7 +146,7 @@ lemma hasDerivAt_sinc_zero : HasDerivAt sinc 0 0 := by
   exact hO.trans_isLittleO (Asymptotics.isLittleO_pow_id (by norm_num))
 
 /-- Derivative of `sinc` away from `0`. -/
-lemma hasDerivAt_sinc_of_ne {x : ℝ} (hx : x ≠ 0) :
+private lemma hasDerivAt_sinc_of_ne {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt sinc ((x * cos x - sin x) / x ^ 2) x := by
   have h := (hasDerivAt_sin x).div (hasDerivAt_id x) hx
   have heq : (fun y => sin y / id y) =ᶠ[𝓝 x] sinc := by
@@ -187,7 +189,7 @@ theorem sinc_surface :
     ring
 
 /-- Derivative of `θ₅`. -/
-lemma hasDerivAt_laneEmden5 (x : ℝ) :
+private lemma hasDerivAt_laneEmden5 (x : ℝ) :
     HasDerivAt laneEmden5 (-(x / 3) * (1 + x ^ 2 / 3) ^ (-(3 / 2 : ℝ))) x := by
   have hu : HasDerivAt (fun y : ℝ => 1 + y ^ 2 / 3) (2 * x / 3) x := by
     have := ((hasDerivAt_pow 2 x).div_const 3).const_add 1

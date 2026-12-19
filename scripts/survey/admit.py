@@ -423,7 +423,6 @@ def proposal(r, lib, files):
     start = (r["direction"] - 1) // 20 * 20 + 1
     for batch, suffix in [(f"directions-{start:02}-{min(55, start + 19):02}", "notes"), ("titles", "titles")]:
         file = "docs/proposition-review/" + batch + ".json"
-        original = (ROOT / file).read_text()
         rows = []
         for p in r["proposition"]:
             require(
@@ -441,6 +440,11 @@ def proposal(r, lib, files):
             else:
                 require(p["title"] == "accurate", "Resolve title discrepancies before admission")
                 rows.append({"id": p["id"], "title": p["title"]})
+        # Public checkouts omit the private review ledger. Validate the recipe
+        # above in either case, and fail on an incomplete local ledger.
+        if not (ROOT / "docs/proposition-review").exists():
+            continue
+        original = (ROOT / file).read_text()
         old = json.loads(original)
         require(not ({x["id"] for x in old} & {x["id"] for x in rows}), "Duplicate review ID")
         result[file] = (

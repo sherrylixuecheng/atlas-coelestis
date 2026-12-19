@@ -10,7 +10,6 @@ window.Instruments = (() => {
     symbols:['万象符号志','Symbols','从物理量走向不同理论','Follow a quantity across theories','M32 14H15l10 10-10 10h17M32 11v6m0 14v6'],
     hypotheses:['假设图谱','Hypotheses','循条件寻找结论','Explore the scope of a result','M13 11v26M35 11v26M13 24h22M20 17l7 7-7 7'],
     limitsLab:['理论极限','Limiting cases','两种描述在何处相遇','Compare predictions as a parameter varies','M10 10v27h29M14 15q4 19 24 19M14 28l24 6'],
-    scholars:['群贤星座','Scholars','从人物、著作与合著关系寻星','Follow authors, works and coauthorship','M24 9a15 15 0 1 0 0 30 15 15 0 1 0 0-30M15 34q9-16 18 0M19 19a5 5 0 1 0 10 0 5 5 0 1 0-10 0'],
     genealogy:['知识血缘','Genealogy','选两条理论，分别查找共同的前置理论和 Lean 引理。','Compare two theories for shared prerequisites and Lean lemmas.',
       'M9 35l15-12 15 12M24 23V10M9 35h30M21 10h6v6h-6z'],
     gravitas:['理论引力','Gravitas','按后续条目数或跨学科联系，找出连接不同方向的理论。','Rank theories by their dependents or links across fields.',
@@ -41,6 +40,8 @@ window.Instruments = (() => {
       'M18 9h12m-10 0v12L11 35q-1 3 3 3h20q4 0 3-3l-9-14V9M16 28q4-3 8 0t8 0M20 32h2m4 2h2M24 16h4'],
     limits:['假设的边界','Quid Si','撤去一个条件，猜想结论，再查看已核对的证据。','Predict what happens when a hypothesis is removed, then inspect the available evidence.',
       'M9 31h30M14 36V11m3 16q6-24 16-8m2 3 1 2m1 3 1 2M24 10v28'],
+    graph:['知识图谱','Knowledge graph','对照理论关系与 Lean 证明引用。','Compare scientific relations with Lean proof references.',
+      'M10 31l13-17 15 15-17 7L10 31M23 14l-2 22M6 31h8m9-21v8m11 11h8M21 32v8'],
     relations:['理论变形','Metamorphosis','沿依赖、推广、近似与等价四类关系查找相关理论。','Trace dependencies, generalizations, approximations and equivalences.',
       'M11 32 24 13l13 19H11m13-19v19m-3-3 3 3 3-3M8 32a3 3 0 1 0 6 0 3 3 0 1 0-6 0M21 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0'],
     interior:['证明的内部星空','Within a proof','查看编译后的 Lean 证明实际引用了哪些定理和公理。','See which theorems and axioms a compiled Lean proof uses.',
@@ -124,6 +125,10 @@ window.Instruments = (() => {
     // Dialog tools stack above a chamber. Map actions must expose the canvas.
     if(['ripple','roam','cosmos','art','tours','plates','gemini','relations','genealogy','gravitas'].includes(key))leave();
     star=star||undefined;
+    if(key==='graph'){
+      location.href='graph.html?lang='+api.tr('zh','en')+(star?'&star='+encodeURIComponent(star.id):'');
+      return;
+    }
     if(key==='sky'){leave();return;}
     if(key==='study'){
       if(desk.open&&room==='desk'){
@@ -145,7 +150,6 @@ window.Instruments = (() => {
     else if(key==='almanac')api.openAlmanac(star);
     else if(key==='cosmos')Cosmos.open();
     else if(key==='roam')Artistry.roam();
-    else if(key==='scholars')Scholars.open();
     else if(['symbols','hypotheses','limitsLab'].includes(key))Lexicon.open(key,star);
     else if(key==='art')Artistry.open();
     else if(key==='editions')Editions.open(star);
@@ -164,7 +168,7 @@ window.Instruments = (() => {
     const {tr}=api;
     root.innerHTML=`<div class="sky-tools">
       <div><h3>${tr('观星','Observe')}</h3>${['cosmos','tours','plates','art','roam'].map(tool).join('')}</div>
-      <div><h3>${tr('理论关系','Connections')}</h3>${['ripple','relations','gemini','gravitas'].map(tool).join('')}</div>
+      <div><h3>${tr('理论关系','Connections')}</h3>${['graph','ripple','relations','gemini','gravitas'].map(tool).join('')}</div>
       </div><button class="sky-resume" data-dismiss>✧　${tr('回到星盘','Return to the sky')}</button>`;
   }
   function draw(next){
@@ -270,5 +274,5 @@ window.Instruments = (() => {
     }
     AtlasGuide.folioRoute(nav,th);
   }
-  return {init,refresh,mount,open,siblings,leave,showSpace:key=>show(key)};
+  return {init,refresh,mount,siblings,leave,showSpace:key=>show(key)};
 })();

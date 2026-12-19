@@ -1,0 +1,30 @@
+{
+  "area": "NullConeCornerClock",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "NullConeCornerClock",
+      "url": "https://github.com/shankch/null-cone-gravity-finiteness",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations checked",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Finite angular-cell bounds for a corner clock with real and integer areas"
+          ]
+        }
+      ],
+      "paper": "https://github.com/shankch/null-cone-gravity-finiteness/blob/162cd57abb7e53d94b74db96c8f9699277074760/manuscript/sec7_corner_test.tex",
+      "evidence": [
+        "https://github.com/shankch/null-cone-gravity-finiteness/blob/162cd57abb7e53d94b74db96c8f9699277074760/formal/QGFormal/QGFormal/Corner.lean"
+      ],
+      "notes": "Upstream context: an individual author's draft analysis in the null-cone quantum-gravity programme of Chandrasekaran's unrefereed preprint (arXiv:2611.34924v1); GR-38 and GR-40 are sibling entries formalized from that preprint. The draft's trace-formula, Paley–Wiener and Chernoff steps are not formalized. No cell, corner or clock object is defined in Lean. The four results are elementary inequalities on finite families of nonnegative reals tᵢ or naturals mᵢ: t ≤ √t on [0,1], Cauchy–Schwarz for the total, √m ≤ m for m ≥ 1, and equality for 0/1 values. Upstream's finite angular-cell model motivates the normalized clock condition Σ tᵢ ≤ Σ √tᵢ on nonnegative real cell areas. The condition includes the unit box and confines the total area to at most the number of cells. In the integer-area variant the right side is multiplied by a given constant c. For 0 ≤ c < 1 only the zero configuration satisfies the bound. Every zero-or-one configuration attains equality at c = 1. The clock inequalities and the choice of cell spectra are given as hypotheses, not derived. The selected results concern the allowed configurations at fixed finite resolution. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

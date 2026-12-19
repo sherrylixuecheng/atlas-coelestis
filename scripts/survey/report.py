@@ -1,8 +1,6 @@
 """Package local read-only survey results. Keep raw GitHub data out of git."""
-from collections import Counter
 import csv
 import json
-from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from sweep import OUT
 from screen import report

@@ -1,0 +1,30 @@
+{
+  "area": "AnalysisBase",
+  "searched": "PL-16 pinned source and transitive import inspection, 2026-12-17",
+  "entries": [
+    {
+      "name": "AnalysisBase-Public",
+      "url": "https://github.com/Jacob24876/AnalysisBase-Public",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.29.1",
+      "last_push": "unknown",
+      "size": "75 selected Lean files",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 45,
+          "items": [
+            "Analysis and Fourier estimates required by the PL-16 Landau damping proof"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/Jacob24876/LandauDamping-Public/blob/6fc79bc704afe76a1782c4b9bbc52215343449f8/lake-manifest.json",
+        "https://github.com/Jacob24876/AnalysisBase-Public/tree/a9f03762a62267ddfeddc2e5151c27ec637bf820/AnalysisBase"
+      ],
+      "notes": "Transitive dependency only, pinned by the LandauDamping-Public manifest. No independent Atlas proposition."
+    }
+  ],
+  "gaps": []
+}

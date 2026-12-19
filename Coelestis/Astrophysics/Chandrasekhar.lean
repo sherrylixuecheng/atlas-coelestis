@@ -96,7 +96,7 @@ theorem IsLaneEmdenSolution.deriv_nonpos_of_firstZero {n : ℕ} {θ : ℝ → �
   linarith
 
 /-- On `[0, ξ₁]` a Lane–Emden solution with first zero `ξ₁` is non-negative. -/
-lemma nonneg_of_firstZero {θ : ℝ → ℝ} {ξ₁ : ℝ} (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ)
+private lemma nonneg_of_firstZero {θ : ℝ → ℝ} {ξ₁ : ℝ} (hpos : ∀ ξ ∈ Ico 0 ξ₁, 0 < θ ξ)
     (hzero : θ ξ₁ = 0) {ξ : ℝ} (hξ : ξ ∈ Icc 0 ξ₁) : 0 ≤ θ ξ := by
   rcases hξ.2.lt_or_eq with hlt | heq
   · exact (hpos ξ ⟨hξ.1, hlt⟩).le
@@ -168,7 +168,7 @@ theorem chandrasekhar_mass_scaling {ρc α ξ₁ : ℝ} {θ ρ : ℝ → ℝ} (h
   ring
 
 /-- `α³ ρ_c = (K/(πG))^(3/2)` when `α² = K ρ_c^(−2/3)/(π G)`. -/
-lemma chandrasekhar_scale_cube {K G ρc α : ℝ} (hρc : 0 < ρc) (hα : 0 < α)
+private lemma chandrasekhar_scale_cube {K G ρc α : ℝ} (hρc : 0 < ρc) (hα : 0 < α)
     (hαsq : α ^ 2 = K * ρc ^ (-(2 / 3 : ℝ)) / (π * G)) :
     K / (π * G) = α ^ 2 * ρc ^ (2 / 3 : ℝ) ∧ α ^ 3 * ρc = (K / (π * G)) ^ (3 / 2 : ℝ) := by
   have hc : K / (π * G) = α ^ 2 * ρc ^ (2 / 3 : ℝ) := by

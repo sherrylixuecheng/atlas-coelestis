@@ -159,7 +159,7 @@ lemma grahame_nonpos {eps0 eps_r c N_A z e k_B T ψ : ℝ}
 
 /-- A local left inverse of a strictly increasing continuous surjection `f : ℝ → ℝ` with nonzero
 derivative is differentiable with derivative `f'⁻¹`. -/
-lemma hasDerivAt_of_eventually_left_inverse {f g : ℝ → ℝ} {f' a : ℝ} (hmono : StrictMono f)
+private lemma hasDerivAt_of_eventually_left_inverse {f g : ℝ → ℝ} {f' a : ℝ} (hmono : StrictMono f)
     (hsurj : Function.Surjective f) (hfg : ∀ᶠ y in 𝓝 a, f (g y) = y)
     (hf : HasDerivAt f f' (g a)) (hf' : f' ≠ 0) : HasDerivAt g f'⁻¹ a := by
   set ι := StrictMono.orderIsoOfSurjective f hmono hsurj

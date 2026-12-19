@@ -139,7 +139,7 @@ theorem ouStationaryDensity_pos {γ D : ℝ} (hγ : 0 < γ) (hD : 0 < D) (x : �
   have : 0 < 2 * π * D / γ := by positivity
   positivity
 
-lemma ouStationaryDensity_eq_gaussianPDFReal {γ D : ℝ} (hγ : 0 < γ) (hD : 0 < D) :
+private lemma ouStationaryDensity_eq_gaussianPDFReal {γ D : ℝ} (hγ : 0 < γ) (hD : 0 < D) :
     ouStationaryDensity γ D = gaussianPDFReal 0 (Real.toNNReal (D / γ)) := by
   funext x
   have h : ((Real.toNNReal (D / γ) : NNReal) : ℝ) = D / γ := Real.coe_toNNReal _ (by positivity)
@@ -151,7 +151,7 @@ lemma ouStationaryDensity_eq_gaussianPDFReal {γ D : ℝ} (hγ : 0 < γ) (hD : 0
 private lemma var_ne_zero {γ D : ℝ} (hγ : 0 < γ) (hD : 0 < D) : Real.toNNReal (D / γ) ≠ 0 := by
   simp only [ne_eq, Real.toNNReal_eq_zero, not_le]; positivity
 
-lemma ouStationaryDensity_hasDerivAt {γ D : ℝ} (hD : 0 < D) (x : ℝ) :
+private lemma ouStationaryDensity_hasDerivAt {γ D : ℝ} (hD : 0 < D) (x : ℝ) :
     HasDerivAt (ouStationaryDensity γ D) (-(γ / D) * x * ouStationaryDensity γ D x) x := by
   have h1 : HasDerivAt (fun y : ℝ => -γ * y ^ 2 / (2 * D)) (-γ * (2 * x) / (2 * D)) x := by
     have := ((hasDerivAt_pow 2 x).const_mul (-γ)).div_const (2 * D)

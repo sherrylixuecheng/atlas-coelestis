@@ -17,6 +17,13 @@
           "items": [
             "Variance and single-link conditional variance on one Z₂ Wilson plaquette"
           ]
+        },
+        {
+          "n": 41,
+          "items": [
+            "CP-32.2: two-spin Ising variance and Efron–Stein sum closed forms for −1 ≤ τ ≤ 1",
+            "CP-32.3: sharp two-spin Ising Efron–Stein constant 1/(1−τ) for 0 ≤ τ < 1"
+          ]
         }
       ],
       "evidence": [
@@ -26,7 +33,7 @@
         "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/ConditionalB6Closure.lean",
         "https://github.com/lluiseriksson/efron-stein-polymer-influence-b6-v2/blob/49d31c6dd3360c6f69f5710204d8b4cde6742e2e/lean/SharpObstructionsAndGauge.lean"
       ],
-      "notes": "The 16 configurations have four binary links, weight (1 + u·s₁s₂s₃s₄)/16, and coefficients in the upstream bundled ordered field. The selected results compute the variance and sum of averaged single-link conditional variances for one link, a coupled one-link and three-link observable, and the plaquette loop. The selection is confined to this plaquette and these observables. Human scientific review pending."
+      "notes": "The 16 configurations have four binary links, weight (1 + u·s₁s₂s₃s₄)/16, and coefficients in the upstream bundled ordered field. The selected results compute the variance and sum of averaged single-link conditional variances for one link, a coupled one-link and three-link observable, and the plaquette loop. The selection is confined to this plaquette and these observables, plus the two-spin Ising closed forms and sharp constant used by CP-32.2 and CP-32.3. Human scientific review pending."
     }
   ],
   "gaps": []

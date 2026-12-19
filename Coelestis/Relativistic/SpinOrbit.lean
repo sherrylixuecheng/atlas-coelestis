@@ -65,7 +65,7 @@ def upperLevel (ξ : K) (n : ℕ) : K := ξ * ((n : K) / 4)
 /-- The fine-structure level `−ξ(l + 1)/2 = −ξ(n/2 + 1)/2` of the multiplet `j = l − ½`. -/
 def lowerLevel (ξ : K) (n : ℕ) : K := ξ * (-((n : K) / 2 + 1) / 2)
 
-lemma spinOrbitHamiltonian_coupledVec {n : ℕ} (hn : 1 ≤ n) (ξ : K) {p : ℕ} (hp : p ≤ 1)
+private lemma spinOrbitHamiltonian_coupledVec {n : ℕ} (hn : 1 ≤ n) (ξ : K) {p : ℕ} (hp : p ≤ 1)
     (k : ℕ) :
     spinOrbitHamiltonian ξ n (coupledVec n p k) =
       (ξ * (if p = 0 then (n : K) / 4 else -((n : K) / 2 + 1) / 2)) • coupledVec n p k := by

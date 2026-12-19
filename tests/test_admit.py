@@ -116,6 +116,11 @@ class ImportTests(unittest.TestCase):
             )
             files = admit.collect(r, lib, tree)
             changes = admit.proposal(r, lib, files)
+            self.assertEqual("docs/proposition-review/titles.json" in changes,
+                             (ROOT / "docs/proposition-review").exists())
+            r["proposition"][0]["title"] = "wrong"
+            with self.assertRaisesRegex(ValueError, "Resolve title discrepancies"):
+                admit.proposal(r, lib, files)
             self.assertIn("census/raw/upstream_TestNewPhysicalLibrary.json", changes)
             self.assertNotIn("vendor/TestNewPhysicalLibrary/lean-toolchain", changes)
             self.assertNotIn(b'by="', changes["catalog/44_ContinuumMechanics.toml"].splitlines()[-2])

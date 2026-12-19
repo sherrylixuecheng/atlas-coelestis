@@ -1,5 +1,5 @@
 import CoelestisStatements.DefectsDiffusion.DiffusionSolutions
-import CoelestisStatements.ChemicalEngineering.Fick
+import CoelestisStatements.DefectsDiffusion.Darken
 
 /-!
 # EC-18 · Sand equation for the chronopotentiometric transition time (statement)

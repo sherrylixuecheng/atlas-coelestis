@@ -2,7 +2,7 @@
 
 `census/raw/<area>.json` holds one survey area each (`chemistry`, `quantum`, `classical`, and
 `materials_sweep` for materials plus a cross-cutting sweep). `scripts/build_census.py` merges them into `census/sources.json` and
-`docs/census.md`; never edit those two by hand.
+`docs/generated/census.md`; never edit those two by hand.
 
 Each raw file:
 
@@ -39,7 +39,7 @@ The first census (2026-12-12) was run as four parallel surveys with the shared b
 `sources.json` entry the facts come from), optional `note`, and `commit`: the full upstream commit
 copied into `vendor/`, required for `vendored` and `porting` and recorded nowhere else (a `require`d
 library's commit is in `lake-manifest.json`). `scripts/build_census.py` checks it and
-renders `docs/libraries.md`.
+renders `docs/generated/libraries.md`.
 
 ## Public release surveys
 
@@ -48,7 +48,7 @@ from the curated inputs. A search hit, a static scan and a successful upstream
 job do not authorize a `from` link. Record only the physical statements actually
 checked in a local build. Cite unchanged imports through the original library.
 
-For recurring discovery, the [monitor](../scripts/survey/README.md) checks
+For recurring discovery, the [monitor](../scripts/survey/README-sweep.md#release-monitor) checks
 changes in repositories and releases. The [sweep](../scripts/survey/README-sweep.md)
 supports offline `--refresh` and a new public `--full` scan. No schedule is installed. Review shortlisted declarations against
 their sources and existing entries before using the

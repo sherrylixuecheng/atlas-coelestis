@@ -62,18 +62,18 @@ variable `η = x/√t` (meaningful for `t > 0`). -/
 noncomputable def similarityProfile (f : ℝ → ℝ) (t x : ℝ) : ℝ :=
   f (x / Real.sqrt t)
 
-lemma hasDerivAt_similarityProfile_x {f : ℝ → ℝ} (hf : Differentiable ℝ f) (t x : ℝ) :
+private lemma hasDerivAt_similarityProfile_x {f : ℝ → ℝ} (hf : Differentiable ℝ f) (t x : ℝ) :
     HasDerivAt (similarityProfile f t) (deriv f (x / Real.sqrt t) / Real.sqrt t) x := by
   have h := (hf (x / Real.sqrt t)).hasDerivAt.comp x ((hasDerivAt_id x).div_const (Real.sqrt t))
   convert h using 1
   · funext y; rfl
   · ring
 
-lemma deriv_similarityProfile_x {f : ℝ → ℝ} (hf : Differentiable ℝ f) (t : ℝ) :
+private lemma deriv_similarityProfile_x {f : ℝ → ℝ} (hf : Differentiable ℝ f) (t : ℝ) :
     deriv (similarityProfile f t) = fun x => deriv f (x / Real.sqrt t) / Real.sqrt t :=
   funext fun x => (hasDerivAt_similarityProfile_x hf t x).deriv
 
-lemma hasDerivAt_similarityProfile_t {f : ℝ → ℝ} (hf : Differentiable ℝ f) {t : ℝ} (ht : 0 < t)
+private lemma hasDerivAt_similarityProfile_t {f : ℝ → ℝ} (hf : Differentiable ℝ f) {t : ℝ} (ht : 0 < t)
     (x : ℝ) :
     HasDerivAt (fun s => similarityProfile f s x)
       (-(x / Real.sqrt t / 2) * deriv f (x / Real.sqrt t) / t) t := by
@@ -89,14 +89,14 @@ lemma hasDerivAt_similarityProfile_t {f : ℝ → ℝ} (hf : Differentiable ℝ 
     ring
 
 /-- the flux `D(c) ∂ₓc` of the profile at time t, as a rescaled flux of f -/
-lemma flux_similarityProfile {D f : ℝ → ℝ} (hf : Differentiable ℝ f) (t : ℝ) :
+private lemma flux_similarityProfile {D f : ℝ → ℝ} (hf : Differentiable ℝ f) (t : ℝ) :
     (fun y => D (similarityProfile f t y) * deriv (similarityProfile f t) y) =
       fun y => D (f (y / Real.sqrt t)) * deriv f (y / Real.sqrt t) / Real.sqrt t := by
   funext y
   rw [deriv_similarityProfile_x hf, similarityProfile]
   ring
 
-lemma hasDerivAt_flux_similarityProfile {D f : ℝ → ℝ} (hf : Differentiable ℝ f)
+private lemma hasDerivAt_flux_similarityProfile {D f : ℝ → ℝ} (hf : Differentiable ℝ f)
     (hF : Differentiable ℝ (fun η => D (f η) * deriv f η)) (t x : ℝ) :
     HasDerivAt (fun y => D (similarityProfile f t y) * deriv (similarityProfile f t) y)
       (deriv (fun η => D (f η) * deriv f η) (x / Real.sqrt t) / Real.sqrt t / Real.sqrt t) x := by

@@ -73,6 +73,16 @@ noncomputable def dexterMismatchDensity (fD εA : ℝ → ℝ) (E : ℝ) : ℝ :
 /-- Dexter rate law `k(R) = K · J · exp(−2R/L)`. -/
 noncomputable def dexterRate (K J L R : ℝ) : ℝ := K * J * Real.exp (-2 * R / L)
 
+/-- Proof auxiliary · Density normalization cancels positive rescaling. -/
+theorem dexterNormalize_smul (f : ℝ → ℝ) {c : ℝ} (hc : c ≠ 0) :
+    dexterNormalize (fun E => c * f E) = dexterNormalize f := by
+  sorry
+
+/-- Proof auxiliary · Normalized density is nonnegative. -/
+theorem dexterNormalize_nonneg {f : ℝ → ℝ} (hf : ∀ E, 0 ≤ f E) (E : ℝ) :
+    0 ≤ dexterNormalize f E := by
+  sorry
+
 /-- **SP-14.1 · Normalized spectra have unit area.** If `∫ f > 0` then `∫ f̂ = 1`. -/
 theorem integral_dexterNormalize (f : ℝ → ℝ) (hArea : 0 < ∫ x, f x) :
     ∫ E, dexterNormalize f E = 1 := by
@@ -82,6 +92,13 @@ theorem integral_dexterNormalize (f : ℝ → ℝ) (hArea : 0 < ∫ x, f x) :
 `ρ(0) = J`. -/
 theorem dexterMismatchDensity_zero (fD εA : ℝ → ℝ) :
     dexterMismatchDensity fD εA 0 = dexterOverlap fD εA := by
+  sorry
+
+/-- Dexter mismatch density equals a reflected convolution. -/
+theorem dexterMismatchDensity_eq_convolution (fD εA : ℝ → ℝ) :
+    dexterMismatchDensity fD εA =
+      convolution (fun t => dexterNormalize fD (-t)) (dexterNormalize εA)
+        (ContinuousLinearMap.mul ℝ ℝ) volume := by
   sorry
 
 /-- **SP-14.3 · Dexter rate from the Fermi golden rule.** With `ħ > 0`, an exchange matrix

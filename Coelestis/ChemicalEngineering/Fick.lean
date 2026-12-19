@@ -53,7 +53,7 @@ theorem fick_second_law_const {D : ℝ} {c : ℝ → ℝ → ℝ} {t x : ℝ}
   have h := fick_second_law (D := fun _ _ => D) hcont
   rwa [deriv_const_mul_field] at h
 
-lemma deriv_intrinsicFlux_const (D : ℝ) (c : ℝ → ℝ) (x : ℝ) :
+private lemma deriv_intrinsicFlux_const (D : ℝ) (c : ℝ → ℝ) (x : ℝ) :
     deriv (intrinsicFlux (fun _ => D) c) x = -D * deriv (deriv c) x := by
   have hJ : intrinsicFlux (fun _ => D) c = fun y => -D * deriv c y := by
     funext y; simp [intrinsicFlux]

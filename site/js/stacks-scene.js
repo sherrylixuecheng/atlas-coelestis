@@ -67,7 +67,7 @@ window.StacksScene = (() => {
     };
   }
 
-  const unfinished = star => star.status !== "proved" && star.status !== "imported";
+  const unfinished = star => !Atlas.covered(star);
 
   function renderContext(room, star, api, tr) {
     const esc = Atlas.escape;
@@ -81,7 +81,7 @@ window.StacksScene = (() => {
     if (room.key === "archives") {
       const author = [star.who, star.year].filter(Boolean).join(" · ");
       context = `${author ? `<p class="stacks-byline">${esc(author)}</p>` : ""}
-        <p>${star.ref ? esc(star.ref) : tr("目录尚未登记书目。", "The catalogue has no bibliographic entry for this theory.")}</p>`;
+        ${AtlasReferences.render(star,tr) || `<p>${tr("目录尚未登记书目。", "The catalogue has no bibliographic entry for this theory.")}</p>`}`;
     }
     if (room.key === "proof") {
       context = `<p>${sources.length

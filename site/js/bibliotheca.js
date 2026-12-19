@@ -162,19 +162,25 @@ window.Bibliotheca = (() => {
     const years=[...new Set(records.map(r=>r.year).filter(Boolean))];
     sheet.innerHTML=`<div class="bib-tools">${field(tr('作者、篇名、DOI 或条目编号','Author, title, DOI or catalogue ID'),'paper-search')}
       <select aria-label="${tr('出版年','Publication year')}"><option value="">${tr('全部年份','All years')}</option>
-      ${years.map(y=>`<option>${esc(y)}</option>`).join('')}</select>${button('reset',tr('重置','Reset'))}</div>
+      ${years.map(y=>`<option>${esc(y)}</option>`).join('')}</select>
+      <select data-role-filter aria-label="${tr('文献角色','Citation role')}">
+        <option value="">${tr('全部角色','All roles')}</option>
+        ${[...AtlasReferences.keys,'unclassified'].map(k=>`<option value="${k}">${AtlasReferences.label(k,tr)}</option>`).join('')}
+      </select>${button('reset',tr('重置','Reset'))}</div>
       <div class="bib-river"></div>
       <small>${tr('星点高度表示该年所引文献数。目录已收录来源，未标明逐篇全文复核。','Height counts cited works per publication year. A source record does not certify full-text review.')}</small>
       <div class="bib-tools"><output></output>${button('batch',tr('导出筛选结果 · BibTeX','Export results · BibTeX'))}</div>
       <div class="bib-papers"></div>${button('more',tr('再读十篇','Ten more'))}`;
     const search=sheet.querySelector('input'),year=sheet.querySelector('select'),list=sheet.querySelector('.bib-papers');
+    const role=sheet.querySelector('[data-role-filter]');
     if(star && records.some(r=>r.ids.includes(star.id)))search.value=star.id;
     const batch=sheet.querySelector('[data-bib=batch]'),more=sheet.querySelector('[data-bib=more]');
     let results;
     function update(){
       const q=fold(search.value);
-      const filtered=records.filter(p=>!q || (api.byId.has(q.toUpperCase()) ? p.ids.includes(q.toUpperCase()) :
-        fold([p.author,p.title,p.doi,p.isbn,p.eprint,p.key,p.year,...p.ids].join(' ')).includes(q)));
+      const theoryId=api.byId.has(q.toUpperCase()) ? q.toUpperCase() : null;
+      const filtered=records.filter(p=>AtlasReferences.matches(p,role.value,theoryId) && (!q || (theoryId ? p.ids.includes(theoryId) :
+        fold([p.author,p.title,p.doi,p.isbn,p.eprint,p.key,p.year,...p.ids].join(' ')).includes(q))));
       sheet.querySelector('.bib-river').innerHTML=river(filtered);
       results=filtered.filter(p=>!year.value||year.value===p.year);
       sheet.querySelector('output').textContent=tr('所引文献','References')+' · '+results.length+' / '+records.length;
@@ -186,11 +192,11 @@ window.Bibliotheca = (() => {
       for(const p of results.slice(start,start+10)){
         const row=document.createElement('article');
         const doi=p.doi?urlLink('https://doi.org/'+p.doi,'DOI '+p.doi):'';
-        const arxiv=p.eprint?urlLink('https://arxiv.org/abs/'+encodeURIComponent(p.eprint),'arXiv '+p.eprint):'';
+        const arxiv=p.eprint?urlLink('https://arxiv.org/abs/'+p.eprint.split('/').map(encodeURIComponent).join('/'),'arXiv '+p.eprint):'';
         row.innerHTML=`<time>${esc(p.year||'—')}</time><section><h3>${esc(tidy(p.title))}</h3>
           <p>${tidy(p.author).split(' and ').map(name=>`<button data-author title="${tr('按作者查找','Find by author')}">${esc(name)}</button>`).join(' · ')}</p>
-          <div class="bib-tools">${doi} ${arxiv} ${p.isbn?'ISBN '+esc(p.isbn):''} ${button('bibtex','BibTeX ↓')}</div>
-          <div class="bib-short">${p.ids.map(id=>button('star',id,'data-star="'+esc(id)+'"')).join('')}</div></section>`;
+          <div class="bib-tools">${doi} ${arxiv} ${p.openalex?urlLink('https://openalex.org/'+encodeURIComponent(p.openalex),'OpenAlex'):''} ${p.isbn?'ISBN '+esc(p.isbn):''} ${button('bibtex','BibTeX ↓')}</div>
+          <div class="bib-short">${p.ids.map(id=>`<div>${button('star',id,'data-star="'+esc(id)+'"')}${AtlasReferences.details(p.roles?.[id],tr)}</div>`).join('')}</div></section>`;
         row.querySelector('[data-bib=bibtex]').onclick=()=>download(p.key+'.bib',p.bibtex,'application/x-bibtex;charset=utf-8');
         list.append(row);
       }
@@ -202,8 +208,8 @@ window.Bibliotheca = (() => {
       if(!author)return;
       search.value=author.textContent;year.value='';update();sheet.scrollTop=0;search.focus();
     };
-    sheet.querySelector('[data-bib=reset]').onclick=()=>{search.value='';year.value='';update();search.focus();};
-    search.oninput=year.onchange=update;
+    sheet.querySelector('[data-bib=reset]').onclick=()=>{search.value='';year.value='';role.value='';update();search.focus();};
+    search.oninput=year.onchange=role.onchange=update;
     more.onclick=append;
     batch.onclick=()=>download('Atlas-Fontes.bib',results.map(p=>p.bibtex).join('\n\n'),'application/x-bibtex;charset=utf-8');
     update();

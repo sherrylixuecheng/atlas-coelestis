@@ -100,9 +100,9 @@ open scoped FourierTransform
 /-- The triangle function `Λ(x) = max(0, 1 − |x|)`, whose Fourier transform is `sinc²`. -/
 noncomputable def triangle (x : ℝ) : ℂ := ((max 0 (1 - |x|) : ℝ) : ℂ)
 
-lemma continuous_triangle : Continuous triangle := by unfold triangle; fun_prop
+private lemma continuous_triangle : Continuous triangle := by unfold triangle; fun_prop
 
-lemma triangle_eq_zero {x : ℝ} (hx : x ∉ Set.Icc (-1:ℝ) 1) : triangle x = 0 := by
+private lemma triangle_eq_zero {x : ℝ} (hx : x ∉ Set.Icc (-1:ℝ) 1) : triangle x = 0 := by
   have : 1 ≤ |x| := by
     rw [Set.mem_Icc, not_and_or, not_le, not_le] at hx
     rcases hx with h | h
@@ -110,11 +110,11 @@ lemma triangle_eq_zero {x : ℝ} (hx : x ∉ Set.Icc (-1:ℝ) 1) : triangle x = 
     · rw [abs_of_pos (by linarith)]; linarith
   simp [triangle, max_eq_left (by linarith : 1 - |x| ≤ 0)]
 
-lemma integrable_triangle : Integrable triangle :=
+private lemma integrable_triangle : Integrable triangle :=
   continuous_triangle.integrable_of_hasCompactSupport
     (HasCompactSupport.intro isCompact_Icc fun _ hx => triangle_eq_zero hx)
 
-lemma hasDerivAt_primitive_one_sub (a : ℂ) (ha : a ≠ 0) (z : ℂ) :
+private lemma hasDerivAt_primitive_one_sub (a : ℂ) (ha : a ≠ 0) (z : ℂ) :
     HasDerivAt (fun z : ℂ => (1 - z) * Complex.exp (a * z) / a + Complex.exp (a * z) / a ^ 2)
       (Complex.exp (a * z) * (1 - z)) z := by
   have h1 : HasDerivAt (fun z : ℂ => Complex.exp (a * z)) (Complex.exp (a * z) * a) z := by
@@ -123,7 +123,7 @@ lemma hasDerivAt_primitive_one_sub (a : ℂ) (ha : a ≠ 0) (z : ℂ) :
   have h3 := h1.div_const (a ^ 2)
   exact (h2.add h3).congr_deriv (by simp only [id]; field_simp; ring)
 
-lemma hasDerivAt_primitive_one_add (a : ℂ) (ha : a ≠ 0) (z : ℂ) :
+private lemma hasDerivAt_primitive_one_add (a : ℂ) (ha : a ≠ 0) (z : ℂ) :
     HasDerivAt (fun z : ℂ => (1 + z) * Complex.exp (a * z) / a - Complex.exp (a * z) / a ^ 2)
       (Complex.exp (a * z) * (1 + z)) z := by
   have h1 : HasDerivAt (fun z : ℂ => Complex.exp (a * z)) (Complex.exp (a * z) * a) z := by
@@ -132,7 +132,7 @@ lemma hasDerivAt_primitive_one_add (a : ℂ) (ha : a ≠ 0) (z : ℂ) :
   have h3 := h1.div_const (a ^ 2)
   exact (h2.sub h3).congr_deriv (by simp only [id]; field_simp; ring)
 
-lemma integral_exp_mul_one_sub (a : ℂ) (ha : a ≠ 0) :
+private lemma integral_exp_mul_one_sub (a : ℂ) (ha : a ≠ 0) :
     ∫ v in (0:ℝ)..1, Complex.exp (a * v) * (1 - v) = Complex.exp a / a ^ 2 - 1 / a - 1 / a ^ 2 := by
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := fun x : ℝ => (1 - (x:ℂ)) * Complex.exp (a * x) / a + Complex.exp (a * x) / a ^ 2)]
@@ -140,7 +140,7 @@ lemma integral_exp_mul_one_sub (a : ℂ) (ha : a ≠ 0) :
   · intro x _; exact (hasDerivAt_primitive_one_sub a ha x).comp_ofReal
   · exact (by fun_prop : Continuous fun v : ℝ => Complex.exp (a * v) * (1 - v)).intervalIntegrable _ _
 
-lemma integral_exp_mul_one_add (a : ℂ) (ha : a ≠ 0) :
+private lemma integral_exp_mul_one_add (a : ℂ) (ha : a ≠ 0) :
     ∫ v in (-1:ℝ)..0, Complex.exp (a * v) * (1 + v) =
       1 / a - 1 / a ^ 2 + Complex.exp (-a) / a ^ 2 := by
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -149,11 +149,11 @@ lemma integral_exp_mul_one_add (a : ℂ) (ha : a ≠ 0) :
   · intro x _; exact (hasDerivAt_primitive_one_add a ha x).comp_ofReal
   · exact (by fun_prop : Continuous fun v : ℝ => Complex.exp (a * v) * (1 + v)).intervalIntegrable _ _
 
-lemma triangle_of_nonpos {v : ℝ} (h1 : -1 ≤ v) (h0 : v ≤ 0) : triangle v = 1 + v := by
+private lemma triangle_of_nonpos {v : ℝ} (h1 : -1 ≤ v) (h0 : v ≤ 0) : triangle v = 1 + v := by
   simp only [triangle, abs_of_nonpos h0]
   rw [max_eq_right (by linarith)]; push_cast; ring
 
-lemma triangle_of_nonneg {v : ℝ} (h0 : 0 ≤ v) (h1 : v ≤ 1) : triangle v = 1 - v := by
+private lemma triangle_of_nonneg {v : ℝ} (h0 : 0 ≤ v) (h1 : v ≤ 1) : triangle v = 1 - v := by
   simp only [triangle, abs_of_nonneg h0]
   rw [max_eq_right (by linarith)]; push_cast; ring
 
@@ -203,7 +203,7 @@ lemma fourier_triangle {ξ : ℝ} (hξ : ξ ≠ 0) :
       field_simp
       ring
 
-lemma sinc_sq_le_two_mul_inv (x : ℝ) : sinc x ^ 2 ≤ 2 * (1 + x ^ 2)⁻¹ := by
+private lemma sinc_sq_le_two_mul_inv (x : ℝ) : sinc x ^ 2 ≤ 2 * (1 + x ^ 2)⁻¹ := by
   rcases le_or_gt (x ^ 2) 1 with hx | hx
   · have h1 : sinc x ^ 2 ≤ 1 := by
       rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg _) (abs_sinc_le_one x)

@@ -59,7 +59,7 @@ lemma thinFilmProfile_hasDerivAt_x {M D t : ℝ} (hD : 0 < D) (ht : 0 < t) (y : 
   field_simp
   ring
 
-lemma deriv_thinFilmProfile_x {M D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+private lemma deriv_thinFilmProfile_x {M D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
     deriv (thinFilmProfile M D t) = fun y => -y / (2 * D * t) * thinFilmProfile M D t y :=
   funext fun y => (thinFilmProfile_hasDerivAt_x hD ht y).deriv
 
@@ -137,7 +137,7 @@ lemma erf_hasDerivAt (z : ℝ) : HasDerivAt erf (2 / √π * rexp (-z ^ 2)) z :=
   (((show Continuous fun s : ℝ => rexp (-s ^ 2) by fun_prop).integral_hasStrictDerivAt
     0 z).hasDerivAt).const_mul (2 / √π)
 
-lemma erf_hasDerivAt_comp {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) :
+private lemma erf_hasDerivAt_comp {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) :
     HasDerivAt (fun y => erf (f y)) (2 / √π * rexp (-f x ^ 2) * f') x :=
   (erf_hasDerivAt (f x)).comp x hf
 

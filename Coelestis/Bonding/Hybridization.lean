@@ -119,7 +119,7 @@ lemma spHybrid_inner (n m : ℝ) (hn : 0 ≤ n) (hm : 0 ≤ m) (u₁ u₂ : Eucl
   field_simp
 
 /-- For an angle in `[0, π]`, `cos θ = x ↔ θ = arccos x`. -/
-lemma cos_angle_eq_iff (u₁ u₂ : EuclideanSpace ℝ (Fin 3)) {x : ℝ} (hx₁ : -1 ≤ x) (hx₂ : x ≤ 1) :
+private lemma cos_angle_eq_iff (u₁ u₂ : EuclideanSpace ℝ (Fin 3)) {x : ℝ} (hx₁ : -1 ≤ x) (hx₂ : x ≤ 1) :
     Real.cos (angle u₁ u₂) = x ↔ angle u₁ u₂ = Real.arccos x := by
   constructor
   · intro h; rw [← h, Real.arccos_cos (angle_nonneg _ _) (angle_le_pi _ _)]
@@ -172,7 +172,7 @@ theorem sp_orthogonal_iff (u₁ u₂ : EuclideanSpace ℝ (Fin 3)) (hu₁ : ‖u
   norm_num
 
 /-- The sp³ hybrid has s-coefficient `1/2` and p-coefficient `√3/2`. -/
-lemma spHybrid_three (u : EuclideanSpace ℝ (Fin 3)) :
+private lemma spHybrid_three (u : EuclideanSpace ℝ (Fin 3)) :
     spHybrid 3 u = !₂[1 / 2, √3 / 2 * u 0, √3 / 2 * u 1, √3 / 2 * u 2] := by
   have h4 : √(1 + 3 : ℝ) = 2 := by
     rw [show (1 + 3 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]

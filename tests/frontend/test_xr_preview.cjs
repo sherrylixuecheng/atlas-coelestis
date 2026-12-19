@@ -8,6 +8,7 @@ const source = fs.readFileSync(path.resolve(__dirname, '../../site/js/xr-preview
 const page = fs.readFileSync(path.resolve(__dirname, '../../site/xr-preview.html'), 'utf8');
 assert.match(page, /Headset-only rendering/);
 assert.match(page, /spatial-3d\.html/);
+assert.match(page, /layout\.js"><\/script>\s*<script src="js\/kg-layout\.js"><\/script>\s*<script src="js\/spatial\.js"/);
 
 const stable = fs.readFileSync(path.resolve(__dirname, '../../site/index.html'), 'utf8');
 assert.doesNotMatch(stable, /webxr-enter|js\/webxr\.js|css\/webxr\.css|js\/spatial-titles\.js/);
@@ -21,25 +22,45 @@ assert.equal(getTitle({...actual, name: 'Changed scope'}, 'zh'), 'Changed scope'
 assert.equal(getTitle({...actual, zh: '目录标题'}, 'zh'), '目录标题');
 
 class Element {
-  constructor() { this.listeners = new Map(); this.disabled = false; this.hidden = true; this.textContent = ''; this.href = ''; }
+  constructor() {
+    this.listeners = new Map(); this.attributes = new Map(); this.children = [];
+    this.disabled = false; this.hidden = true; this.textContent = ''; this.href = ''; this.value = '';
+  }
   addEventListener(name, callback) { this.listeners.set(name, callback); }
   removeEventListener(name, callback) { if (this.listeners.get(name) === callback) this.listeners.delete(name); }
   click() { this.listeners.get('click')?.(); }
+  append(child) { this.children.push(child); }
+  setAttribute(key,value) { this.attributes.set(key,value); }
+  removeAttribute(key) { this.attributes.delete(key); }
 }
 function makeDocument() {
-  const elements = new Map(['xr-canvas','enter-xr','exit-xr','xr-status','selected-title','selected-meta','selected-summary','open-entry']
+  const elements = new Map(['xr-canvas','enter-xr','exit-xr','xr-status','selected-title','selected-meta','selected-summary','open-entry',
+    'xr-atlas-mode','xr-universe-mode','xr-universe-guide','xr-graph','xr-science','xr-lean','xr-cluster-form','xr-cluster','xr-cluster-count',
+    'xr-search','xr-query','xr-options','a.back','a.desktop-link']
     .map(id => [id, new Element()]));
-  return {elements, documentElement: {lang: ''}, getElementById: id => elements.get(id)};
+  elements.get('xr-atlas-mode').setAttribute('aria-current','page');
+  return {elements, documentElement: {lang: ''}, getElementById: id => elements.get(id),
+    createElement: () => new Element(), querySelector: selector => elements.get(selector)};
 }
-function dependencies({supported = true, onEnter, startFailure, explanations = {}, attachSession, endFailure} = {}) {
+function dependencies({supported = true, onEnter, startFailure, explanations = {}, attachSession, endFailure,
+  search = '?lang=zh'} = {}) {
   const doc = makeDocument();
+  const universe = new URLSearchParams(search).get('layout') === 'universe';
   const direction = {n: 8, en: 'Quantum foundations', zh: '量子基础'};
-  const theory = {id: 'QM-02', dir: 8, status: 'proved', en: 'Rayleigh–Ritz', zh: '瑞利–里茨原理'};
-  const secondTheory = {id: 'QM-03', dir: 8, status: 'todo', en: 'Second theory', zh: '第二条理论'};
+  const theory = {id: 'QM-02', dir: 8, status: 'proved', name: 'Rayleigh–Ritz', zh: '瑞利–里茨原理'};
+  if (universe) theory.propositions = [{id:'QM-02.1',name:'The claim',lean:'Example.claim'}];
+  const secondTheory = {id: 'QM-03', dir: 8, status: 'todo', name: 'Second theory', zh: '第二条理论'};
   const theories = [theory, secondTheory];
   const stars = theories.map((item, i) => ({...item, x: i + 1, y: 2, z: 0, mag: i}));
   const scene = {nodes: stars};
-  let selection, read, lastCard = null;
+  if (universe) {
+    for (const node of scene.nodes) node.cluster = theory.id;
+    scene.clusters = [{id:theory.id,ids:theories.map(item => item.id)}];
+    scene.edges = [{from:theory.id,to:secondTheory.id,type:'approximates'}];
+    scene.resolve = key => key === 'QM-02.1' ? {theoryId:theory.id,propositionId:key} : null;
+  }
+  let selection, read, browse, lastCard = null;
+  const jumps = [];
   let attachCount = 0, destroyCount = 0, startCount = 0, ended = 0, sessionNumber = 0;
   let inGesture = false;
   const renderer = {
@@ -48,9 +69,11 @@ function dependencies({supported = true, onEnter, startFailure, explanations = {
       assert.equal(snapshot.nodes.length, 2);
       selection = options.onSelect;
       read = options.onRead;
+      browse = options.onBrowse;
       return {
         attachSession: session => { attachCount++; return attachSession?.(session) ?? Promise.resolve(); },
         setCard: card => { lastCard = card; },
+        focusStar: (id, direction) => jumps.push([id,direction]),
         destroy: () => destroyCount++
       };
     }
@@ -79,7 +102,8 @@ function dependencies({supported = true, onEnter, startFailure, explanations = {
   };
   const els = doc.elements;
   els.get('enter-xr').click = () => { inGesture = true; els.get('enter-xr').listeners.get('click')?.(); inGesture = false; };
-  const context = vm.createContext({URLSearchParams, console: {error() {}}});
+  const context = vm.createContext({URLSearchParams, Option:class {}, Nocturne:{init() {}},
+    OrbitData:{companions:{}}, console: {error() {}}});
   vm.runInContext(atlasScript, context);
   vm.runInContext(titleScript, context);
   vm.runInContext(fs.readFileSync(path.resolve(__dirname, '../../site/js/xr-reading.js'), 'utf8'), context);
@@ -87,17 +111,21 @@ function dependencies({supported = true, onEnter, startFailure, explanations = {
   const init = vm.runInContext('AtlasXRPreview.init', context);
   const navigation = [];
   const controller = init({
-    doc, loc: {search: '?lang=zh', assign: href => navigation.push(href)},
+    doc, loc: {search, assign: href => navigation.push(href)},
     fetcher: async resource => resource === 'sky.json'
       ? ({ok: true, json: async () => ({theories, directions: [direction]})})
       : ({ok: true, json: async () => explanations}),
-    xr, spatial: {create: () => scene}, layout: {compute: () => ({stars, graph: {}})}, rendererFactory: renderer,
-    atlas: {translator: () => (zh, en) => zh, statusLabel: key => key}, nav: {}, clone: value => value
+    xr, spatial: {create: options => {
+      assert.equal(options.immersive, true);
+      assert.equal(options.universe, universe);
+      return scene;
+    }}, layout: {compute: () => ({stars, graph: {}})}, rendererFactory: renderer,
+    atlas: {translator: language => (zh, en) => language() === 'zh' ? zh : en, statusLabel: key => key}, nav: {}, clone: value => value
   });
   return {
-    doc, controller, els, navigation,
+    doc, controller, els, navigation, jumps,
     get stats() { return {attachCount, destroyCount, startCount, ended}; },
-    get selection() { return selection; }, get read() { return read; }, get card() { return lastCard; }
+    get selection() { return selection; }, get read() { return read; }, get browse() { return browse; }, get card() { return lastCard; }
   };
 }
 
@@ -145,6 +173,34 @@ async function flush() { await new Promise(resolve => setImmediate(resolve)); }
   assert.equal(app.els.get('enter-xr').disabled, false);
   app.controller.destroy();
   assert.equal(app.stats.destroyCount, 1);
+
+  const universe = dependencies({search:'?lang=en&layout=universe&star=QM-02.1'});
+  await universe.controller.ready;
+  assert.equal(universe.els.get('xr-universe-mode').attributes.get('aria-current'),'page');
+  assert.equal(universe.els.get('xr-atlas-mode').href,'?lang=en&star=QM-02.1');
+  assert.equal(universe.els.get('a.desktop-link').href,'./spatial-3d.html?lang=en&layout=universe&star=QM-02.1');
+  assert.equal(universe.els.get('xr-graph').href,'./graph.html?lang=en&view=global&star=QM-02.1');
+  assert.equal(universe.els.get('xr-lean').href,'./graph.html?lang=en&view=lean&star=QM-02.1');
+  assert.match(universe.els.get('xr-cluster-count').textContent, /1 clusters · 1 catalogue links/);
+  assert.match(universe.els.get('xr-cluster').children[1].textContent, /QM-02 · Rayleigh–Ritz \(2\)/);
+  universe.els.get('enter-xr').click();
+  await flush();
+  assert.equal(universe.card.summary,'Example.claim');
+  const choose = label => universe.card.actions.find(action => action.label === label).run([0,0,-1]);
+  choose('Universe');
+  choose('Links · 1');
+  assert.equal(universe.card.summary,'QM-02 → QM-03');
+  universe.card.primaryAction();
+  assert.equal(universe.els.get('xr-science').href,'./graph.html?lang=en&view=science&star=QM-03');
+  const look = [1,0,0];
+  universe.browse(look);
+  assert.equal(universe.card.summary,'2 theories');
+  assert.equal(universe.jumps.length,0,'opening the directory leaves the scene in place');
+  universe.card.primaryAction(look);
+  assert.deepEqual(universe.jumps,[['QM-02',look]]);
+  universe.els.get('xr-cluster-form').onsubmit({preventDefault() {}});
+  assert.equal(universe.jumps.length,2,'the native cluster selector can also start a jump');
+  universe.controller.destroy();
 
   const unsupported = dependencies({supported: false});
   await unsupported.controller.ready;

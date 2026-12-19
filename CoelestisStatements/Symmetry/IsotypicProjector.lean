@@ -82,11 +82,33 @@ section
 variable {W : Type v} {V : Type u} {U : Type w} [AddCommGroup W] [Module ℂ W]
     [AddCommGroup V] [Module ℂ V] [AddCommGroup U] [Module ℂ U]
 
+theorem char_inv_eq_star [FiniteDimensional ℂ W] (σ : Representation ℂ G W) (g : G) :
+    σ.character g⁻¹ = starRingEnd ℂ (σ.character g) := by
+  sorry
+
 /-- **SY-03.1 (equivariance).** `P_χ` commutes with every symmetry operation:
 `P_χ ∘ ρ(h) = ρ(h) ∘ P_χ` for all `h ∈ G`. Only uses that `χ` is a class function, so it holds for
 any representation `σ` (not necessarily irreducible). -/
 theorem isotypicProjector_comp_rho (σ : Representation ℂ G W) (ρ : Representation ℂ G V) (h : G) :
     isotypicProjector σ ρ ∘ₗ ρ h = ρ h ∘ₗ isotypicProjector σ ρ := by
+  sorry
+
+-- Proof auxiliary · SY-03.10.
+omit [Fintype G] in
+/-- The underlying space of an irreducible representation is nonzero. -/
+theorem nontrivial_of_isIrreducible (τ : Representation ℂ G U) [τ.IsIrreducible] : Nontrivial U := by
+  sorry
+
+/-- Formalization result · SY-03.11. -/
+theorem isotypicProjector_subrep (σ : Representation ℂ G W) {ρ : Representation ℂ G V}
+    (S : Subrepresentation ρ) (v : S.toSubmodule) :
+    isotypicProjector σ ρ v = (isotypicProjector σ S.toRepresentation v : V) := by
+  sorry
+
+/-- Formalization result · SY-03.12. -/
+theorem isotypicProjector_equiv (σ : Representation ℂ G W) {ρ : Representation ℂ G V}
+    {τ : Representation ℂ G U} (e : ρ.Equiv τ) (v : V) :
+    isotypicProjector σ τ (e v) = e (isotypicProjector σ ρ v) := by
   sorry
 
 open scoped Classical in
@@ -96,6 +118,57 @@ when `τ ≅ σ` and zero otherwise (Schur's lemma plus character orthogonality)
 theorem isotypicProjector_of_isIrreducible [FiniteDimensional ℂ W] [FiniteDimensional ℂ U]
     (σ : Representation ℂ G W) (τ : Representation ℂ G U) [σ.IsIrreducible] [τ.IsIrreducible] :
     isotypicProjector σ τ = if Nonempty (σ.Equiv τ) then LinearMap.id else 0 := by
+  sorry
+
+omit [Fintype G] in
+theorem subrep_le_iff {ρ : Representation ℂ G V} {A B : Subrepresentation ρ} :
+    A ≤ B ↔ A.toSubmodule ≤ B.toSubmodule := by
+  sorry
+
+-- Proof auxiliary · SY-03.13.
+omit [Fintype G] in
+theorem subrep_eq_bot_iff {ρ : Representation ℂ G V} {A : Subrepresentation ρ} :
+    A = ⊥ ↔ A.toSubmodule = ⊥ := by
+  sorry
+
+-- Formalization result · SY-03.14.
+omit [Fintype G] in
+/-- Every nonzero subrepresentation of a finite-dimensional representation contains a minimal
+nonzero one. -/
+theorem exists_minimal_le [FiniteDimensional ℂ V] {ρ : Representation ℂ G V} :
+    ∀ (n : ℕ) (C : Subrepresentation ρ), finrank ℂ C.toSubmodule = n → C ≠ ⊥ →
+      ∃ A ≤ C, A ≠ ⊥ ∧ ∀ B : Subrepresentation ρ, B ≤ A → B = ⊥ ∨ B = A := by
+  sorry
+
+-- Formalization result · SY-03.15.
+omit [Fintype G] in
+/-- A minimal nonzero subrepresentation is irreducible. -/
+theorem isIrreducible_of_minimal {ρ : Representation ℂ G V} (A : Subrepresentation ρ)
+    (hA : A ≠ ⊥) (hmin : ∀ B : Subrepresentation ρ, B ≤ A → B = ⊥ ∨ B = A) :
+    A.toRepresentation.IsIrreducible := by
+  sorry
+
+/-- Formalization result · SY-03.16. -/
+theorem eq_top_of_forall_irreducible_le [FiniteDimensional ℂ V] {ρ : Representation ℂ G V}
+    (K : Subrepresentation ρ)
+    (h : ∀ A : Subrepresentation ρ, A.toRepresentation.IsIrreducible → A ≤ K) : K = ⊤ := by
+  sorry
+
+-- Formalization result · SY-03.17.
+open scoped Classical in
+/-- On an irreducible subrepresentation `S`, `P_χ` acts as the identity if `S ≅ W`, as zero
+otherwise. -/
+theorem isotypicProjector_apply_of_mem [FiniteDimensional ℂ W] [FiniteDimensional ℂ V]
+    (σ : Representation ℂ G W) [σ.IsIrreducible] {ρ : Representation ℂ G V}
+    (S : Subrepresentation ρ) [S.toRepresentation.IsIrreducible] {v : V} (hv : v ∈ S) :
+    isotypicProjector σ ρ v = if Nonempty (σ.Equiv S.toRepresentation) then v else 0 := by
+  sorry
+
+/-- Formalization result · SY-03.18. -/
+theorem ext_of_irreducible [FiniteDimensional ℂ V] {ρ : Representation ℂ G V}
+    (f₁ f₂ : V →ₗ[ℂ] V) (h₁ : ∀ g, f₁ ∘ₗ ρ g = ρ g ∘ₗ f₁) (h₂ : ∀ g, f₂ ∘ₗ ρ g = ρ g ∘ₗ f₂)
+    (h : ∀ S : Subrepresentation ρ, S.toRepresentation.IsIrreducible → ∀ v ∈ S, f₁ v = f₂ v) :
+    f₁ = f₂ := by
   sorry
 
 /-- **SY-03.3 (idempotency).** `P_χ ∘ P_χ = P_χ` on every finite-dimensional

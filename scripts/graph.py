@@ -34,7 +34,11 @@ ROOT = Path(__file__).resolve().parent.parent
 # relation -> True if the edge points from child to parent (A rel B means B comes first)
 LINKS = {"depends": True, "generalizes": False, "approximates": True, "equivalent": None}
 DONE = {"proved", "imported"}          # counts as formalized for `ready`
-PARTIAL = {"imported-partial", "imported-statement", "stated"}
+
+
+def fully_covered(theory):
+    return theory["status"] in DONE or (
+        theory["status"] in ("imported-improved", "imported-statement-extended") and theory.get("coverage") == "full")
 
 
 def load(catalog=ROOT / "catalog"):
@@ -211,6 +215,12 @@ def path(kids, a, b):
 def export(theories, out):
     nodes = [{"id": i, "kind": "theory", "name": t["name"], "dir": t["dir"], "status": t["status"]}
              for i, t in theories.items()]
+    for node in nodes:
+        if refs := theories[node["id"]].get("crosslist"):
+            node["crosslist"] = sorted(refs)
+        if extensions := theories[node["id"]].get("extensions"):
+            node["extensions"] = sorted(extensions)
+            node["coverage"] = theories[node["id"]]["coverage"]
     links = [{"source": a, "target": b, "rel": rel} for a, rel, b in edges(theories)]
     sources = sorted({s for t in theories.values() for s in t.get("from", [])})
     nodes += [{"id": s, "kind": "source", "repo": s.partition(":")[0]} for s in sources]
@@ -278,7 +288,7 @@ def main(argv):
         up = parents(kids)
         for i, t in theories.items():
             pre = [p for p, rel in up[i].items() if rel == "depends"]
-            if t["status"] == "todo" and pre and all(theories[p]["status"] in DONE for p in pre):
+            if t["status"] == "todo" and pre and all(fully_covered(theories[p]) for p in pre):
                 print(f"{label(theories, i)}   <- {', '.join(pre)}")
         return 0
     if cmd == "export":

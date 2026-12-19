@@ -31,7 +31,8 @@ window.initSkyModes = ({stars,byId,walk,shortest,tr,select,reset,redraw,selected
   ];
   function matches(t,k){
     if(k==='all')return true;
-    if(k==='with-proof')return Atlas.covered(t.status)||t.status==='imported-partial'||Atlas.hasProof(t);
+    if(k==='with-proof')return Atlas.covered(t)||['proved-partial','imported-partial'].includes(t.status)||Atlas.hasProof(t);
+    if(k==='imported-partial')return t.status===k||t.status==='proved-partial'||t.coverage==='partial';
     return t.status===k||t.contribution===k||t.sources.some(s=>s.state===k);
   }
   function updateYear(){

@@ -84,15 +84,30 @@ def andersonMatrix [DecidableEq L] (μ : ℝ) (ε : L → ℝ) (V : L → ℂ) :
   Matrix.fromBlocks (Matrix.of fun _ _ => -(μ : ℂ)) (Matrix.of fun _ l => V l)
     (Matrix.of fun l _ => star (V l)) (Matrix.diagonal fun l => (ε l : ℂ))
 
+theorem hybridization_im (ε : L → ℝ) (V : L → ℂ) (z : ℂ) :
+    (hybridization ε V z).im = -z.im * ∑ l, Complex.normSq (V l) / Complex.normSq (z - ε l) := by
+  sorry
+
 /-- **EM-07.1 · The hybridization function is anti-Herglotz.** For `Im z > 0`, `Im Δ(z) ≤ 0`. -/
 theorem hybridization_im_nonpos (ε : L → ℝ) (V : L → ℂ) {z : ℂ} (hz : 0 < z.im) :
     (hybridization ε V z).im ≤ 0 := by
+  sorry
+
+/-- Scientific result · EM-07.7. -/
+theorem weissInv_im (μ : ℝ) (ε : L → ℝ) (V : L → ℂ) (z : ℂ) :
+    (weissInv μ ε V z).im = z.im * (1 + ∑ l, Complex.normSq (V l) / Complex.normSq (z - ε l)) := by
   sorry
 
 /-- **EM-07.2 · The Weiss function is finite off the real axis.** For `Im z ≠ 0` and real `μ`,
 `z + μ − Δ(z) ≠ 0`. -/
 theorem weissInv_ne_zero (μ : ℝ) (ε : L → ℝ) (V : L → ℂ) {z : ℂ} (hz : z.im ≠ 0) :
     weissInv μ ε V z ≠ 0 := by
+  sorry
+
+/-- Scientific result · EM-07.8. -/
+theorem anderson_resolvent_isUnit [DecidableEq L] (μ : ℝ) (ε : L → ℝ) (V : L → ℂ) {z : ℂ}
+    (hz : z.im ≠ 0) :
+    IsUnit (z • (1 : Matrix (Unit ⊕ L) (Unit ⊕ L) ℂ) - andersonMatrix μ ε V) := by
   sorry
 
 /-- **EM-07.3 · Integrating out a finite bath (Schur complement).** For `Im z ≠ 0`, the

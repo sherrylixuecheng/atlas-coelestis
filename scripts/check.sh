@@ -12,6 +12,7 @@ cd "$(dirname "$0")/.."
 python3 scripts/check_catalog.py > /dev/null
 echo "catalogue: ok"
 python3 scripts/check_proposition_review.py
+python3 scripts/sandbox_receipts.py
 python3 scripts/export_sky.py
 python3 scripts/check_site_data.py
 # Verify the committed proof graph without compiling Lean.

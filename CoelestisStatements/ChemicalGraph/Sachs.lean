@@ -109,6 +109,9 @@ noncomputable def sachsCycles (S : Finset (Sym2 V)) : ℕ :=
 
 /-! ### Statements -/
 
+/-- The edges traversed by a permutation: `{i, σ i}` for every vertex `i` it moves. -/
+def permEdges (σ : Perm V) : Finset (Sym2 V) := σ.support.image (fun i => s(i, σ i))
+
 /-- **Leibniz expansion of the characteristic polynomial over edge permutations.**
 `det(x I - A) = Σ_σ (-1)^{(number of cycles of σ)} x^{n - (number of moved vertices)}`, the sum over
 the permutations `σ` of the vertices that move every moved vertex `i` to a neighbour `σ i` of `i`
@@ -118,6 +121,23 @@ theorem charpoly_adjMatrix_eq_sum_perm {R : Type*} [CommRing R] (G : SimpleGraph
     (G.adjMatrix R).charpoly =
       ∑ σ ∈ univ.filter (fun σ : Perm V => ∀ i, σ i ≠ i → G.Adj (σ i) i),
         C ((-1 : R) ^ Multiset.card σ.cycleType) * X ^ (Fintype.card V - σ.support.card) := by
+  sorry
+
+/-- The cycles of `σ₀` of length at least three (as cycle factors `σ₀.cycleOf x`). -/
+def longCycles (σ₀ : Perm V) : Finset (Perm V) :=
+  (σ₀.support.filter (fun x => σ₀ (σ₀ x) ≠ x)).image σ₀.cycleOf
+
+/-- Formalization result · The permutation fiber has size two to the number of long cycles. -/
+theorem card_filter_permEdges_eq (σ₀ : Perm V) :
+    (univ.filter (fun σ : Perm V => permEdges σ = permEdges σ₀)).card =
+      2 ^ (longCycles σ₀).card := by
+  sorry
+
+/-- Formalization result · Loopless degree-compatible edge sets of maximum degree two admit a permutation. -/
+theorem exists_perm_permEdges_eq_aux (n : ℕ) : ∀ S : Finset (Sym2 V), S.card = n →
+    (∀ e ∈ S, ¬ e.IsDiag) → (∀ v, (sachsNbrs S v).card ≤ 2) →
+    (∀ v w, s(v, w) ∈ S → (sachsNbrs S v).card = (sachsNbrs S w).card) →
+    ∃ σ : Perm V, permEdges σ = S := by
   sorry
 
 /-- **Sachs' theorem** (1964). The characteristic polynomial `det(x I - A)` of the adjacency

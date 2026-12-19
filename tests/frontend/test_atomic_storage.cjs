@@ -1,8 +1,9 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
+const path = require('node:path');
 const vm = require('node:vm');
-const source = readFileSync('site/js/atomic-storage.js', 'utf8');
+const source = readFileSync(path.join(__dirname, '../../site/js/atomic-storage.js'), 'utf8');
 function setup(locks) {
   const values = new Map();
   const context = {window: {}, navigator: {locks}, localStorage: {

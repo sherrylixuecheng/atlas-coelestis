@@ -57,11 +57,11 @@
    ],
    "paper": "arXiv:2405.08863 (HepLean); arXiv:2505.07939 (Wick); arXiv:2411.07667 (index notation); arXiv:2603.08139 (2HDM); arXiv:2603.28406 (SU(5)/F-theory)",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QuantumMechanics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QFT",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/Particles",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/StringTheory",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md",
+    "Physlib/QuantumMechanics",
+    "Physlib/QFT",
+    "Physlib/Particles",
+    "Physlib/StringTheory",
+    "README.md",
     "arXiv API queries all:HepLean, au:Tooby-Smith"
    ],
    "notes": "Already a transitive dependency of Atlas Coelestis, so directly importable. Particle physics core is the most mature Lean particle-physics library anywhere. No nuclear physics. Scattering limited to 1D exactly solvable Poeschl-Teller; RectangularBarrier has setup but tunnelling coefficient not stated in key results."
@@ -132,10 +132,10 @@
    ],
    "paper": null,
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/QuantumMechanics",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/Particles",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/ProbabilisticTheory",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean"
+    "PhyslibAlpha/QuantumMechanics",
+    "PhyslibAlpha/Particles",
+    "PhyslibAlpha/ProbabilisticTheory",
+    "PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean"
    ],
    "notes": "Lower review bar (README): may break and is not maintained when broken. Same repo/pin as Physlib so importable. Substantial AI-generated content."
   },
@@ -165,7 +165,7 @@
    ],
    "paper": "arXiv:2510.08672 (generalized quantum Stein's lemma in Lean)",
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/QuantumInfo",
+    "QuantumInfo",
     "https://github.com/Timeroot/Lean-QuantumInfo (README: library moved into Physlib)"
    ],
    "notes": "Separate conventions from Physlib core (README). Importable now via Physlib dependency."

@@ -1,0 +1,31 @@
+{
+  "area": "CallensBGK",
+  "searched": "Pinned release and selected Lean declarations",
+  "entries": [
+    {
+      "name": "OpenAI-NSE-Epistemic-Audit (finite-velocity BGK)",
+      "url": "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit",
+      "kind": "library",
+      "license": "CC-BY-4.0",
+      "lean_version": "v4.34.0-rc2",
+      "last_push": "unknown",
+      "size": "1 Lean module selected",
+      "sorry": "none in audited declarations",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "H-function minimization and one-step H non-increase for finite-velocity BGK collisions"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit/blob/0000a7d2d1332e1c1753c893cee28f67b41126d3/03_Lean4_Topological_Censorship/src/NonlinearBGKEntropy.lean#L114",
+        "https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit/blob/0000a7d2d1332e1c1753c893cee28f67b41126d3/03_Lean4_Topological_Censorship/src/NonlinearBGKEntropy.lean#L180"
+      ],
+      "notes": "Positive populations on a finite velocity set and strictly positive weights. A supplied exponential equilibrium shares mass and each component of momentum with the population. It minimizes the weighted H functional H = Σ f log(f/w), which is minus the entropy, on this positive moment slice, and affine relaxation toward it with parameter in [0,1] does not increase H. Energy is not constrained separately; appending |v_i|² as an extra coordinate of v gives the mass-momentum-energy version. Equilibrium existence, uniqueness, streaming, and the continuum Boltzmann collision operator are outside these statements. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

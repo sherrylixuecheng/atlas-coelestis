@@ -93,6 +93,7 @@ async function load(){
   const state=k=>originLabels[k][zh?0:1];
   if(s.text){
     info.textContent=originLabel(th,s,tr);
+    info.insertAdjacentHTML("beforeend",proofEvidence(th,s,tr));
     return showFile(th.id,s.name,s.text,s.line);
   }
   const original=document.createElement('a');

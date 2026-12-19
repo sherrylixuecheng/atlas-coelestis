@@ -1,0 +1,40 @@
+--- a/QuantumInformationStructures/QFIAttainability.lean
++++ b/QuantumInformationStructures/QFIAttainability.lean
+@@ -1,6 +1,5 @@
+ module
+ 
+-public import QuantumInformationStructures.Foundations.Matrix.OneDimKernel
+ public import Mathlib.LinearAlgebra.Matrix.Notation
+ public import Mathlib.LinearAlgebra.Matrix.Trace
+ public import Mathlib.Tactic.FieldSimp
+@@ -10,11 +9,9 @@
+ 
+ /-!
+ 
+-# One-dimensional-kernel commuting completion in block form
++# Rational local SLD and QFI certificates
+ 
+-This module records the algebraic core of the two-parameter, one-dimensional
+-original-kernel commuting-completion criterion, together with the rational
+-SLD and QFI equations of the first local certificate and the rational
++This module records the rational SLD and QFI equations of the first local certificate and the rational
+ Hadamard POVM/estimator bridge.  The POVM layer checks the algebraic
+ projection, probability, score, unbiasedness, and covariance identities; it
+ does not formalize matrix positive-semidefiniteness.  It also does not
+@@ -288,7 +285,7 @@
+   funext i
+   fin_cases i <;>
+     simp [round6Estimate, Fin.sum_univ_four]
+-  all_goals norm_num
++  norm_num
+ 
+ /-- The Hadamard estimator is locally unbiased. -/
+ theorem round6_estimator_local_unbiased :
+@@ -316,7 +313,4 @@
+   all_goals field_simp
+   all_goals ring
+ 
+-export QuantumInformationStructures.Foundations.Matrix.OneDimKernel
+-  (k1Scalar k1Block k1Vec_mul_scalar k1Scalar_mul_vec k1Block_commute_iff)
+-
+ end QuantumInformationStructures.QFIAttainability

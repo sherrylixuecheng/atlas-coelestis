@@ -1,0 +1,30 @@
+{
+  "area": "NavierFormal",
+  "searched": "Pinned author public tag and selected source inspection",
+  "entries": [
+    {
+      "name": "navier-formal",
+      "url": "https://github.com/itpplasma/navier-formal",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.34.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 44,
+          "items": ["Differential and integrated kinetic-energy balance for classical unforced incompressible Navier–Stokes flow on R^3"]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/itpplasma/navier-formal/tree/public-2026-09-08",
+        "https://github.com/itpplasma/navier-formal/blob/a10bbb1a654035359ed2bf5bfc7013fc4dfa8e9a/NavierFormal/EnergyIdentity.lean#L102",
+        "https://github.com/itpplasma/navier-formal/blob/a10bbb1a654035359ed2bf5bfc7013fc4dfa8e9a/NavierFormal/EnergyIdentity.lean#L144"
+      ],
+      "notes": "Two energy-balance declarations assume an existing classical solution and explicit integrability on the whole space. The author published a public Git tag without a formal GitHub Release. Both selected declarations build under Atlas Lean and use only the standard axioms. Human scientific review is pending."
+    }
+  ],
+  "gaps": []
+}

@@ -110,4 +110,50 @@ theorem cylinder_pressure_force {ρ U a Γ pInf : ℝ} (ha : 0 < a) (p : ℂ →
     pressureForceOnCircle p a = -(I * (ρ * U * Γ)) := by
   sorry
 
+section
+
+open scoped ComplexConjugate
+open Real Complex MeasureTheory Filter Asymptotics Metric Bornology Topology
+
+/-- Formalization result · Exterior holomorphic tails of inverse-square decay have zero circle integral. -/
+theorem circleIntegral_eq_zero_of_isBigO {f : ℂ → ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : DifferentiableOn ℂ f {z | R ≤ ‖z‖})
+    (hO : f =O[cobounded ℂ] fun z => (z ^ 2)⁻¹) :
+    (∮ z in C(0, R), f z) = 0 := by
+  sorry
+
+/-- Formalization result · Circle integral of a constant plus a simple pole. -/
+theorem circleIntegral_const_add_inv (A B : ℂ) {R : ℝ} (hR : 0 < R) :
+    (∮ z in C(0, R), (A + B * z⁻¹)) = 2 * π * I * B := by
+  sorry
+
+/-- Formalization result · Circle integral selects the simple-pole coefficient of an exterior expansion. -/
+theorem circleIntegral_of_tail {f : ℂ → ℂ} {A B : ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : DifferentiableOn ℂ f {z | R ≤ ‖z‖})
+    (hO : (fun z => f z - (A + B * z⁻¹)) =O[cobounded ℂ] fun z => (z ^ 2)⁻¹) :
+    (∮ z in C(0, R), f z) = 2 * π * I * B := by
+  sorry
+
+/-- Formalization result · Circle integral of squared complex velocity from its velocity–circulation tail. -/
+theorem circleIntegral_sq_eq {W : ℂ → ℂ} {U Γ R : ℝ} (hR : 0 < R)
+    (hW : DifferentiableOn ℂ W {z | R ≤ ‖z‖})
+    (hTail : (fun z => W z - (U + Γ / (2 * π * I * z))) =O[cobounded ℂ] fun z => (z ^ 2)⁻¹) :
+    (∮ z in C(0, R), W z ^ 2) = 2 * (U * Γ) := by
+  sorry
+
+theorem cylinder_differentiableOn {U a Γ : ℝ} (ha : 0 < a) :
+    DifferentiableOn ℂ (cylinderW U a Γ) {z | a ≤ ‖z‖} := by
+  sorry
+
+theorem cylinder_tail (U a Γ : ℝ) :
+    (fun z => cylinderW U a Γ z - (U + Γ / (2 * π * I * z))) =O[cobounded ℂ]
+      fun z => (z ^ 2)⁻¹ := by
+  sorry
+
+theorem cylinder_kutta_joukowski {ρ U a Γ : ℝ} (ha : 0 < a) :
+    blasiusForce ρ (cylinderW U a Γ) a = I * (ρ * U * Γ) := by
+  sorry
+
+end
+
 end Coelestis.ContinuumMechanics

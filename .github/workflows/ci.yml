@@ -29,6 +29,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Resolve comparison base
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:
@@ -39,10 +42,6 @@ jobs:
             git cat-file -e "${BASE_REV}^{commit}"
           fi
           echo "BASE_REV=$BASE_REV" >> "$GITHUB_ENV"
-      - name: Test proposition history checks
-        run: python3 -m unittest discover -s tests -p 'test_proposition*.py'
-      - name: Test vendor source census
-        run: python3 -m unittest discover -s tests -p 'test_vendor_declaration_census.py'
       - name: Inventory upstream declarations on vendor changes
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         run: |
@@ -57,21 +56,6 @@ jobs:
             build/vendor-declarations.json
             build/vendor-candidates.tsv
           retention-days: 7
-      - name: Test comparator selection
-        run: python3 -m unittest discover -s tests -p 'test_comparator_selection.py'
-      - name: Test physical release and source licence audits
-        run: |
-          python3 -m unittest discover -s tests -p 'test_physical_releases.py'
-          python3 -m unittest discover -s tests -p 'test_source_licenses.py'
-      - name: Test check script failure handling
-        run: python3 -m unittest discover -s tests -p 'test_check_script.py'
-      - name: Test lightweight tooling edge cases
-        run: python3 -m unittest discover -s tests -p 'test_site_tooling.py'
-      - name: Test source export and archive selection
-        run: |
-          python3 -m unittest discover -s tests -p 'test_export_sky.py'
-          python3 -m unittest discover -s tests -p 'test_prepare_archive.py'
-          python3 -m unittest discover -s tests -p 'test_build_pages_preflight.py'
       - name: Check permanent proposition IDs
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         run: python3 scripts/check_proposition_history.py --base "$BASE_REV" --head HEAD
@@ -81,40 +65,49 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - uses: leanprover/lean-action@v1
         with:
           build: false
           test: false
           lint: false
       - run: bash scripts/check.sh
-      - name: Test concept export
-        run: |
-          python3 -m unittest discover -s tests -p 'test_concepts.py'
       - name: Check generated files are current
-        run: git diff --exit-code -- site/sky.json site/collections.json site/concepts.json site/formalchem.gz site/explain.json census/sources.json docs/census.md docs/libraries.md README.md README.zh-CN.md docs/assets/progress-en.svg docs/assets/progress-zh.svg docs/assets/libraries-en.svg docs/assets/libraries-zh.svg
+        run: git diff --exit-code -- site/sky.json site/collections.json site/concepts.json site/formalchem.gz site/explain.json census/sources.json docs/generated/census.md docs/generated/libraries.md README.md README.zh-CN.md docs/assets/progress-en.svg docs/assets/progress-zh.svg docs/assets/libraries-en.svg docs/assets/libraries-zh.svg
       - name: Check frontend JavaScript syntax
         run: for file in site/js/*.js; do node --check "$file"; done
-      - name: Test browser storage
-        run: node --test tests/frontend/test_library.cjs tests/frontend/test_personal_archive.cjs tests/frontend/test_browser_storage.cjs tests/frontend/test_atomic_storage.cjs tests/frontend/test_manuscript_atomic.cjs tests/frontend/test_journal_atomic.cjs
-      - name: Test spatial and WebXR interfaces
+      # Every Python test except test_interior, which scripts/check.sh above already runs.
+      - name: Test Python tools
+        if: ${{ !cancelled() }}
+        run: PYTHONPATH=tests python3 -m unittest $(cd tests && ls test_*.py | grep -vx test_interior.py | sed 's/\.py$//')
+      - name: Test front end
+        if: ${{ !cancelled() }}
+        run: node --test tests/frontend/*.cjs tests/test-*.js
+
+  # The skill's runners are zsh scripts; the tests use fake lake and python3.11.
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y zsh
+      - name: Test the atlas-lean skill
         run: |
-          node tests/frontend/test_spatial.cjs
-          node tests/frontend/test_desktop_3d.cjs
-          node tests/frontend/test_webxr.cjs
-          node tests/frontend/test_xr_renderer.cjs
-          node tests/frontend/test_xr_preview.cjs
-          node tests/frontend/test_stellar_orbits.cjs
-          node tests/frontend/test_spatial_rooms.cjs
-          node tests/frontend/test_sky_time.cjs
-          node tests/frontend/test_proof_space.cjs
-          node tests/frontend/test_gallery.cjs
-          python3 -m unittest discover -s tests -p 'test_orbit_sources.py'
+          python3 -B skills/atlas-lean/tests/regression.py
+          python3 -B skills/atlas-lean/tests/test_import_audit.py
 
   comparator:
     if: github.event_name == 'workflow_dispatch' && inputs.comparator
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - uses: leanprover/lean-action@v1
         with:
@@ -132,6 +125,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL

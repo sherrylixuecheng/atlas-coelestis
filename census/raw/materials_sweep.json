@@ -51,8 +51,8 @@
    ],
    "paper": null,
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/CondensedMatter",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/CondensedMatter"
+    "Physlib/CondensedMatter",
+    "PhyslibAlpha/CondensedMatter"
    ],
    "notes": "Read locally (v4.36.0 snapshot). Sorry count from grep -w sorry = 0 in every condensed-matter file. PhyslibAlpha is the unstable staging namespace. No space groups (only point groups of periodic graphs, defined combinatorially via bonds, not metric), no defects, diffusion, elasticity, phase diagrams, polymers. Already a transitive dependency of lean_dft."
   },
@@ -84,8 +84,8 @@
    ],
    "paper": null,
    "evidence": [
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM/Finite/Bands",
-    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM/Finite/Topology"
+    "QM/Finite/Bands",
+    "QM/Finite/Topology"
    ],
    "notes": "Already catalogued for phase 1; listed here only for its solid-state content (direction 49). Finite-dimensional only."
   },

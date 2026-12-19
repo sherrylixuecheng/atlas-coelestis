@@ -217,4 +217,23 @@ theorem impurity_determinant_ground_state {M N : ℕ} {A E : Type*} [Fintype A] 
           γ Φ = P - Q ∧ (γ Φ).submatrix Sum.inl Sum.inl = P.submatrix Sum.inl Sum.inl) := by
   sorry
 
+section General
+
+variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι]
+
+/-- Subspace-constrained Aufbau trace minimization and uniqueness. -/
+theorem aufbau_core [DecidableEq ι] {P h Pi R : Matrix ι ι 𝕜} (hP : P.IsHermitian)
+    (hidem : P * P = P) (hcomm : h * P = P * h) (μ : ℝ)
+    (hocc : ∀ v, P *ᵥ v = v → RCLike.re (star v ⬝ᵥ (h *ᵥ v)) ≤ μ * RCLike.re (star v ⬝ᵥ v))
+    (hvir : ∀ w, P *ᵥ w = 0 → w ≠ 0 →
+      μ * RCLike.re (star w ⬝ᵥ w) < RCLike.re (star w ⬝ᵥ (h *ᵥ w)))
+    (hPi : Pi.IsHermitian) (hPiPi : Pi * Pi = Pi) (hPiP : Pi * P = P * Pi)
+    (hR : R.PosSemidef) (hR1 : (1 - R).PosSemidef) (hPiR : Pi * R = R)
+    (htr : R.trace = (Pi * P).trace) :
+    RCLike.re (h * (Pi * P)).trace ≤ RCLike.re (h * R).trace ∧
+      (RCLike.re (h * R).trace ≤ RCLike.re (h * (Pi * P)).trace → R = Pi * P) := by
+  sorry
+
+end General
+
 end Coelestis.Embedding

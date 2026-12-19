@@ -1,0 +1,35 @@
+{
+  "area": "AQFTLean",
+  "searched": "2026-12-16",
+  "entries": [
+    {
+      "name": "AQFTLean",
+      "url": "https://github.com/Deicyde/aqft-lean",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.33.1",
+      "last_push": "unknown",
+      "size": "15 selected closure modules",
+      "sorry": "selected closure checked",
+      "directions": [
+        {
+          "n": 37,
+          "items": [
+            "QF-12.8: Lorentzian net causality is equivalent to relative commutant inclusion",
+            "QF-12.9: The empty-region algebra of a causal Lorentzian net commutes with every local algebra",
+            "QF-12.10: Minkowski spacelike separation by regular causal curves is equivalent to positive displacement squares",
+            "QF-12.11: Einstein causality of a Minkowski net is equivalent to commutation for positive-square displacements"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/Deicyde/aqft-lean/tree/94dc7b2ba40cb197085daca2fd1a9a8433186326",
+        "https://github.com/Deicyde/aqft-lean/blob/94dc7b2ba40cb197085daca2fd1a9a8433186326/LICENSE",
+        "https://github.com/Deicyde/aqft-lean/blob/94dc7b2ba40cb197085daca2fd1a9a8433186326/NOTICE"
+      ],
+      "notes": "Selected unchanged closure from a fixed public commit without a GitHub release or tag. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

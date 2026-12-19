@@ -1,0 +1,230 @@
+--- a/lean4web/QuantumGraphAllEvenLean4Web.lean
++++ b/lean4web/QuantumGraphAllEvenLean4Web.lean
+@@ -41,7 +41,7 @@
+ -/
+ 
+ -- Required public runtime check for the Lean4Web edition.
+-#eval Lean.versionString
++-- Atlas omits the version display when building this module as a library.
+ 
+ open scoped Matrix
+ open scoped NNReal
+@@ -477,7 +477,7 @@
+     pmSumList (rankTwoVertexWeights (D := D) P Q) ι L = 0 := by
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       by_cases hn4 : n = 4
+       · have hLengthFour : L.length = 4 := hn.trans hn4
+         obtain ⟨a, b, c, d, rfl⟩ := List.length_eq_four.mp hLengthFour
+@@ -532,7 +532,7 @@
+             (fun u => P u (ι u)) (fun u => Q u (ι u))) ι n L := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro L
+       cases n with
+       | zero => rfl
+@@ -757,7 +757,7 @@
+       pmSumListAux W ι n L = pmSumListAux W κ n L := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro L hColor
+       cases n with
+       | zero => rfl
+@@ -881,7 +881,7 @@
+       pmSumList (colorSumWeights W) (fun _ => 0) L := by
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       cases L with
+       | nil =>
+           simp only [pmSumList, List.length_nil, pmSumListAux]
+@@ -1277,7 +1277,7 @@
+       markedPmSumListAux W R ι 0 n L = pmSumListAux W ι n L := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro L
+       cases n with
+       | zero => simp [markedPmSumListAux, pmSumListAux]
+@@ -1390,7 +1390,7 @@
+     ∀ n k L, n < k → markedPmSumListAux W R ι k n L = 0 := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro k L hnk
+       cases n with
+       | zero =>
+@@ -1433,7 +1433,7 @@
+     ∀ n k L, n < 2 * k → markedPmSumListAux W R ι k n L = 0 := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro k L hnk
+       cases n with
+       | zero =>
+@@ -1531,7 +1531,7 @@
+           markedPmSumListAux W R ι k n L := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro L
+       cases n with
+       | zero =>
+@@ -1819,7 +1819,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro hL
+       cases L with
+       | nil => simp
+@@ -1924,7 +1924,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro hL hv hEven
+       cases L with
+       | nil => simp [markedPmSumList, markedPmSumListAux]
+@@ -2156,7 +2156,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro hL hOdd
+       cases L with
+       | nil => simp
+@@ -2388,7 +2388,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro hL hEven
+       cases L with
+       | nil => rfl
+@@ -2531,7 +2531,7 @@
+       intro L hL hEven
+       generalize hn : L.length = n
+       induction n using Nat.strong_induction_on generalizing L with
+-      | h n ih =>
++      | ind n ih =>
+           cases L with
+           | nil => rfl
+           | cons v S =>
+@@ -2646,7 +2646,7 @@
+             (fun u => P u (ι u)) (fun u => Q u (ι u))) ι k n L := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro k L
+       cases n with
+       | zero =>
+@@ -2699,7 +2699,7 @@
+                 (fun u => P u (ι u)) (fun u => Q u (ι u)) e) ι n L := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro L
+       cases n with
+       | zero => rfl
+@@ -2761,7 +2761,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro hL hEven
+       cases L with
+       | nil =>
+@@ -3036,7 +3036,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro hPair
+       cases L with
+       | nil => rfl
+@@ -3221,7 +3221,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro K hL hPerm
+       induction hPerm with
+       | nil => rfl
+@@ -3589,7 +3589,7 @@
+   intro L
+   generalize hn : L.length = m
+   induction m using Nat.strong_induction_on generalizing L with
+-  | h m ih =>
++  | ind m ih =>
+       intro hPair
+       cases L with
+       | nil => rfl
+@@ -3936,7 +3936,7 @@
+   intro L
+   generalize hn : L.length = m
+   induction m using Nat.strong_induction_on generalizing L with
+-  | h m ih =>
++  | ind m ih =>
+       cases L with
+       | nil => rfl
+       | cons v S =>
+@@ -4982,7 +4982,7 @@
+   intro L
+   generalize hn : L.length = n
+   induction n using Nat.strong_induction_on generalizing L with
+-  | h n ih =>
++  | ind n ih =>
+       intro hSum
+       cases L with
+       | nil => exact UnitMatching.nil
+@@ -6869,29 +6869,3 @@
+ 
+ 
+ /-! # Twelve final theorem checks and axiom audits -/
+-
+-#check QuantumLean.eqSystem6_no_solution_d3_int
+-#check QuantumLean.eqSystem6_no_solution_d5_int
+-#check QuantumLean.eqSystem6_no_solution_ge3_int
+-#check QuantumLean.eqSystem8_no_solution_d3_int
+-#check QuantumLean.eqSystem10_no_solution_d3_int
+-#check QuantumLean.eqSystem_no_solution_ge6_ge3_int
+-#check QuantumLean.eqSystem6_no_solution_d3_trinary_int
+-#check QuantumLean.eqSystem6_no_solution_d5_trinary_int
+-#check QuantumLean.eqSystem6_no_solution_ge3_trinary_int
+-#check QuantumLean.eqSystem8_no_solution_d3_trinary_int
+-#check QuantumLean.eqSystem10_no_solution_d3_trinary_int
+-#check QuantumLean.eqSystem_no_solution_ge6_ge3_trinary_int
+-
+-#print axioms QuantumLean.eqSystem6_no_solution_d3_int
+-#print axioms QuantumLean.eqSystem6_no_solution_d5_int
+-#print axioms QuantumLean.eqSystem6_no_solution_ge3_int
+-#print axioms QuantumLean.eqSystem8_no_solution_d3_int
+-#print axioms QuantumLean.eqSystem10_no_solution_d3_int
+-#print axioms QuantumLean.eqSystem_no_solution_ge6_ge3_int
+-#print axioms QuantumLean.eqSystem6_no_solution_d3_trinary_int
+-#print axioms QuantumLean.eqSystem6_no_solution_d5_trinary_int
+-#print axioms QuantumLean.eqSystem6_no_solution_ge3_trinary_int
+-#print axioms QuantumLean.eqSystem8_no_solution_d3_trinary_int
+-#print axioms QuantumLean.eqSystem10_no_solution_d3_trinary_int
+-#print axioms QuantumLean.eqSystem_no_solution_ge6_ge3_trinary_int

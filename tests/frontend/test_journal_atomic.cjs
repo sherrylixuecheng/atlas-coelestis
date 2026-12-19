@@ -1,10 +1,11 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
+const path = require('node:path');
 const {webcrypto} = require('node:crypto');
 const vm = require('node:vm');
-const core = readFileSync('site/js/atomic-storage.js', 'utf8');
-const source = readFileSync('site/js/library.js', 'utf8');
+const core = readFileSync(path.join(__dirname, '../../site/js/atomic-storage.js'), 'utf8');
+const source = readFileSync(path.join(__dirname, '../../site/js/library.js'), 'utf8');
 const key = 'atlas-observationes-v1';
 const star = {id:'QM-01', name:'First', dir:1};
 function environment(withLocks = true) {
@@ -33,7 +34,7 @@ function environment(withLocks = true) {
     const context = vm.createContext({window,navigator:{locks},localStorage:storage,Event,crypto:webcrypto,
       Atlas:{escape:v=>String(v??''),download:(name,content)=>downloads.push({name,content})},
       document:{createElement:tag=>tag==='dialog'?dialog:{},body:{append(){}}}});
-    vm.runInContext(core,context); vm.runInContext(readFileSync('site/js/journal-data.js','utf8'),context); vm.runInContext(source,context);
+    vm.runInContext(core,context); vm.runInContext(readFileSync(path.join(__dirname, '../../site/js/journal-data.js'),'utf8'),context); vm.runInContext(source,context);
     const lib=context.window.Library;
     lib.init({stars:[star],dirs:[{n:1}],byId:new Map([[star.id,star]]),selected:()=>star,tr:(_,en)=>en,voyage:{isFavorite:()=>false}});
     lib.open('notes');

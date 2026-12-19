@@ -82,7 +82,7 @@ theorem film_profile_linear {D δ cᵢ c_b : ℝ} {c : ℝ → ℝ} (hD : 0 < D)
   field_simp
   linarith
 
-lemma penetrationProfile_eq (cᵢ c_b D t : ℝ) :
+private lemma penetrationProfile_eq (cᵢ c_b D t : ℝ) :
     penetrationProfile cᵢ c_b D t = fun x => cᵢ + cottrellProfile (c_b - cᵢ) D t x := by
   funext x; rfl
 
@@ -152,7 +152,7 @@ theorem penetration_surface_flux {cᵢ c_b D t : ℝ} (hD : 0 < D) (_ht : 0 < t)
   penetration_flux_all hD t
 
 /-- `√(D/(π t)) = √(D/π) · t^(−1/2)` for `t ≥ 0` (both sides vanish at `t = 0`). -/
-lemma sqrt_div_pi_mul_eq_rpow {D t : ℝ} (hD : 0 ≤ D) (ht : 0 ≤ t) :
+private lemma sqrt_div_pi_mul_eq_rpow {D t : ℝ} (hD : 0 ≤ D) (ht : 0 ≤ t) :
     Real.sqrt (D / (π * t)) = Real.sqrt (D / π) * t ^ (-(1 / 2 : ℝ)) := by
   rw [show D / (π * t) = D / π / t by rw [div_div], Real.sqrt_div (div_nonneg hD pi_pos.le),
     Real.rpow_neg ht, ← Real.sqrt_eq_rpow, div_eq_mul_inv]

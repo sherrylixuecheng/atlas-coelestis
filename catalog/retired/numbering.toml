@@ -1,0 +1,3 @@
+# Append migration batches during curation. See docs/numbering.md.
+# Set to "frozen" in a separate revision when the owner freezes the catalogue.
+stage = "curation"

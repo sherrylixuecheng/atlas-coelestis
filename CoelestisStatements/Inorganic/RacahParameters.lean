@@ -127,6 +127,130 @@ noncomputable def racahB (_F0 F2 F4 : ℝ) : ℝ := F2 / 49 - 5 * (F4 / 441)
 /-- Racah's `C = 35 F₄` with `F₄ = F⁴/441`. -/
 noncomputable def racahC (_F0 _F2 F4 : ℝ) : ℝ := 35 * (F4 / 441)
 
+def dThreeJSqQ (k : ℕ) (m m' : ℤ) : ℚ :=
+  if k ≤ 4 ∧ |m| ≤ 2 ∧ |m'| ≤ 2 ∧ |m - m'| ≤ k then threeJRSqQ (dReggeSquare k m m') else 0
+
+def dThreeJSgnSqQ (k : ℕ) (m m' : ℤ) : ℚ :=
+  if k ≤ 4 ∧ |m| ≤ 2 ∧ |m'| ≤ 2 ∧ |m - m'| ≤ k then threeJRSgnSqQ (dReggeSquare k m m') else 0
+
+/-- Proof auxiliary · IC-02.6. -/
+theorem cast_dThreeJSqQ (k : ℕ) (m m' : ℤ) : (dThreeJSqQ k m m' : ℝ) = dThreeJ k m m' ^ 2 := by
+  sorry
+
+/-- Proof auxiliary · IC-02.7. -/
+theorem cast_dThreeJSgnSqQ (k : ℕ) (m m' : ℤ) :
+    (dThreeJSgnSqQ k m m' : ℝ) = dThreeJ k m m' * |dThreeJ k m m'| := by
+  sorry
+
+/-- Proof auxiliary · IC-02.8. -/
+theorem neg_one_zpow_sq (m : ℤ) : ((-1 : ℝ) ^ m) ^ 2 = 1 := by
+  sorry
+
+theorem dGaunt_sq (k : ℕ) (m m' : ℤ) :
+    dGaunt k m m' ^ 2 = ((25 * dThreeJSqQ k 0 0 * dThreeJSqQ k m m' : ℚ) : ℝ) := by
+  sorry
+
+/-- Formalization result · IC-02.9. -/
+theorem dGaunt_sgnSq (k : ℕ) (m m' : ℤ) :
+    dGaunt k m m' * |dGaunt k m m'| =
+      ((negOnePowQ m * 25 * dThreeJSgnSqQ k 0 0 * dThreeJSgnSqQ k m m' : ℚ) : ℝ) := by
+  sorry
+
+/-- Formalization result · IC-02.10. -/
+theorem eq_of_mul_abs_eq {x y : ℝ} (h : x * |x| = y * |y|) : x = y := by
+  sorry
+
+def dGauntDiagQ (k : ℕ) (i : Fin 5) : ℚ :=
+  if k = 0 then 1 else if k = 2 then ![-2, 1, 2, 1, -2] i / 7
+  else if k = 4 then ![1, -4, 6, -4, 1] i / 21 else 0
+
+/-- Proof auxiliary · IC-02.11. -/
+theorem dGauntDiagQ_check : ∀ k ∈ ({0, 2, 4} : Finset ℕ), ∀ i : Fin 5,
+    negOnePowQ ((i : ℤ) - 2) * 25 * dThreeJSgnSqQ k 0 0 * dThreeJSgnSqQ k ((i : ℤ) - 2) ((i : ℤ) - 2) =
+      dGauntDiagQ k i * |dGauntDiagQ k i| := by
+  sorry
+
+theorem dGaunt_diag_eq {k : ℕ} (hk : k ∈ ({0, 2, 4} : Finset ℕ)) (o : SpinOrbital 2) :
+    dGaunt k o.ml o.ml = dGauntDiagQ k o.1 := by
+  sorry
+
+def dGauntSqQ (k : ℕ) (i j : Fin (2 * 2 + 1)) : ℚ :=
+  if k = 0 then (if i = j then 1 else 0)
+  else if k = 2 then !![4, 6, 4, 0, 0; 6, 1, 1, 6, 0; 4, 1, 4, 1, 4; 0, 6, 1, 1, 6; 0, 0, 4, 6, 4] i j / 49
+  else if k = 4 then !![1, 5, 15, 35, 70; 5, 16, 30, 40, 35; 15, 30, 36, 30, 15; 35, 40, 30, 16, 5;
+    70, 35, 15, 5, 1] i j / 441 else 0
+
+/-- Proof auxiliary · IC-02.12. -/
+theorem dGauntSqQ_check : ∀ k ∈ ({0, 2, 4} : Finset ℕ), ∀ i j : Fin (2 * 2 + 1),
+    25 * dThreeJSqQ k 0 0 * dThreeJSqQ k ((i : ℤ) - 2) ((j : ℤ) - 2) = dGauntSqQ k i j := by
+  sorry
+
+/-- Formalization result · IC-02.13. -/
+theorem dGaunt_sq_eq {k : ℕ} (hk : k ∈ ({0, 2, 4} : Finset ℕ)) (o o' : SpinOrbital 2) :
+    dGaunt k o.ml o'.ml ^ 2 = dGauntSqQ k o.1 o'.1 := by
+  sorry
+
+def coulQ (k : ℕ) (o o' : SpinOrbital 2) : ℚ :=
+  dGauntDiagQ k o.1 * dGauntDiagQ k o'.1 - if o.2 = o'.2 then dGauntSqQ k o.1 o'.1 else 0
+
+/-- Scientific result · IC-02.14. -/
+theorem dCoulombExchange_eq {k : ℕ} (hk : k ∈ ({0, 2, 4} : Finset ℕ)) (o o' : SpinOrbital 2) :
+    dCoulombExchange k o o' = coulQ k o o' := by
+  sorry
+
+def repQ (k : ℕ) (s : Finset (SpinOrbital 2)) : ℚ :=
+  (1 / 2) * ∑ o ∈ s, ∑ o' ∈ s.erase o, coulQ k o o'
+
+/-- Scientific result · IC-02.15. -/
+theorem microstateRepulsion_eq (F0 F2 F4 : ℝ) (s : Finset (SpinOrbital 2)) :
+    microstateRepulsion F0 F2 F4 s = F0 * repQ 0 s + F2 * repQ 2 s + F4 * repQ 4 s := by
+  sorry
+
+def blockQ (k : ℕ) (a b : ℤ) : ℚ :=
+  ∑ s ∈ (microstates 2 2).filter (fun s => (totalML s, totalTwoMS s) = (a, b)), repQ k s
+
+theorem d2BlockSum_eq (F0 F2 F4 : ℝ) (a b : ℤ) :
+    d2BlockSum F0 F2 F4 a b = F0 * blockQ 0 a b + F2 * blockQ 2 a b + F4 * blockQ 4 a b := by
+  sorry
+
+def eQ (k : ℕ) (t : ℕ × ℕ) : ℚ :=
+  if k = 0 then 1
+  else if k = 2 then
+    (if t = (3, 2) then -8 else if t = (1, 2) then 7 else if t = (4, 0) then 4
+      else if t = (2, 0) then -3 else if t = (0, 0) then 14 else 0) / 49
+  else if k = 4 then
+    (if t = (3, 2) then -9 else if t = (1, 2) then -84 else if t = (4, 0) then 1
+      else if t = (2, 0) then 36 else if t = (0, 0) then 126 else 0) / 441
+  else 0
+
+def rhsQ (k : ℕ) (a b : ℤ) : ℚ :=
+  (d2Terms.map fun t => ((termBox t).count (a, b) : ℚ) * eQ k t).sum
+
+/-- Proof auxiliary · IC-02.16. -/
+theorem d2Terms_sum {M : Type*} [AddCommMonoid M] (f : ℕ × ℕ → M) :
+    (d2Terms.map f).sum = f (0, 0) + f (2, 0) + f (4, 0) + f (1, 2) + f (3, 2) := by
+  sorry
+
+/-- Proof auxiliary · IC-02.17. -/
+theorem blockQ_eq_rhsQ_of_mem : ∀ k ∈ ({0, 2, 4} : Finset ℕ), ∀ a ∈ Finset.Icc (-4 : ℤ) 4,
+    ∀ b ∈ Finset.Icc (-2 : ℤ) 2, blockQ k a b = rhsQ k a b := by
+  sorry
+
+/-- Proof auxiliary · IC-02.18. -/
+theorem microstate_key_mem : ∀ s ∈ microstates 2 2,
+    totalML s ∈ Finset.Icc (-4 : ℤ) 4 ∧ totalTwoMS s ∈ Finset.Icc (-2 : ℤ) 2 := by
+  sorry
+
+/-- Proof auxiliary · IC-02.19. -/
+theorem termBox_key_mem : ∀ t ∈ d2Terms, ∀ p ∈ termBox t,
+    p.1 ∈ Finset.Icc (-4 : ℤ) 4 ∧ p.2 ∈ Finset.Icc (-2 : ℤ) 2 := by
+  sorry
+
+/-- Formalization result · IC-02.20. -/
+theorem blockQ_eq_rhsQ {k : ℕ} (hk : k ∈ ({0, 2, 4} : Finset ℕ)) (a b : ℤ) :
+    blockQ k a b = rhsQ k a b := by
+  sorry
+
 /-- **Term energies of `d²` from the diagonal-sum rule.** For any Slater–Condon integrals
 `F⁰, F², F⁴`, an assignment `E` of energies to terms `(L, 2S)` reproduces, in every
 `(M_L, 2 M_S)` block, the sum of the diagonal determinant repulsions as the sum of `E` over the
@@ -157,6 +281,11 @@ theorem d2_hund_ground (F0 F2 F4 : ℝ) (E : ℕ × ℕ → ℝ)
         (d2Terms.map fun t => ((termBox t).count (a, b) : ℝ) * E t).sum)
     (hB : 0 < racahB F0 F2 F4) (hC : 0 ≤ racahC F0 F2 F4) :
     ∀ t ∈ d2Terms, t ≠ (3, 2) → E (3, 2) < E t := by
+  sorry
+
+/-- Formalization result · IC-02.21. -/
+theorem repQ_total : ∀ k ∈ ({0, 2, 4} : Finset ℕ),
+    ∑ s ∈ microstates 2 2, repQ k s = if k = 0 then 45 else if k = 2 then -70 / 49 else -630 / 441 := by
   sorry
 
 /-- **Barycentre of `d²`.** The diagonal repulsions of the 45 microstates add up to

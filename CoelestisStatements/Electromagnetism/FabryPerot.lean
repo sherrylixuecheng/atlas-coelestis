@@ -9,17 +9,18 @@ import CoelestisStatements.Electromagnetism.Fresnel
 **Theory.** A Fabry–Pérot etalon is a pair of parallel, partially reflecting mirrors. A plane
 monochromatic wave entering it is reflected back and forth; each round trip multiplies the
 amplitude by `q = ρ² e^{iδ}`, where `ρ` is the amplitude reflection coefficient of a mirror seen from
-inside and `δ` the round-trip phase (`δ = 4π n d cos θ / λ` for a gap of index `n`, thickness `d`,
+inside and `δ` the round-trip propagation phase (`δ = 4π n d cos θ / λ` for a gap of index `n`, thickness `d`,
 internal angle `θ`). The transmitted beams are `τ, τq, τq², …`, with `τ` the product of the entrance
 and exit transmission amplitudes. Summing the geometric series gives `τ/(1 − q)` and, for lossless
 mirrors of intensity reflectance `R = |ρ|²` and `|τ| = 1 − R`, the transmittance is the Airy function
 
-  `T = 1/(1 + F sin²(δ/2))`,  `F = 4R/(1 − R)²` (coefficient of finesse),
+  `T = 1/(1 + F sin²(ψ/2))`,  `F = 4R/(1 − R)²` (coefficient of finesse),
 
-with the reflection phase `2 arg ρ` added to `δ`. `T` is `2π`-periodic (free spectral range `2π`),
-has peaks of height `1` exactly at `δ = 2πm`, minima `(1 − R)²/(1 + R)²` half-way between, and falls
-to one half at `δ = ±δ½`, `δ½ = 2 arcsin(1/√F)` (when `F ≥ 1`). The finesse, free spectral range over
-full width at half maximum, is `2π/(2δ½)`; for `R → 1` it approaches `𝓕 = π√F/2 = π√R/(1 − R)`.
+where `ψ = δ + 2 arg ρ` includes the reflection phase. `T` is `2π`-periodic in `ψ` (free spectral
+range `2π`), has peaks of height `1` at `ψ = 2πm` for `0 < R < 1`, minima `(1 − R)²/(1 + R)²`
+half-way between, and falls to one half at `ψ = ±δ½`, `δ½ = 2 arcsin(1/√F)` (when `F ≥ 1`).
+The finesse, free spectral range over full width at half maximum, is `2π/(2δ½)`; its ratio to
+`𝓕 = π√F/2 = π√R/(1 − R)` tends to `1` as `R → 1⁻`.
 For an uncoated dielectric slab, the mirrors are the two faces: with the EL-04 Fresnel coefficients
 the Stokes relations `r' = −r`, `t t' = 1 − r²` hold, and the slab transmits `T = airy(r², δ)` for
 either polarization.
@@ -27,11 +28,11 @@ either polarization.
 **Setting.** Finite-dimensional: amplitudes are complex numbers, phases real numbers. `R` is a real
 parameter with `0 ≤ R < 1` (or `0 < R < 1` where `F > 0` is needed); the hypothesis `|τ|² = (1 − R)²`
 is losslessness of identical mirrors (`T_mirror = 1 − R`). The Airy function is Stoodfast's
-`Stoodfast.Fields.Optics.Interference.airy R δ = 1/(1 + 4R/(1 − R)² sin²(δ/2))` and the Fresnel
+`Stoodfast.Fields.Optics.Interference.airy R ψ = 1/(1 + 4R/(1 − R)² sin²(ψ/2))` and the Fresnel
 coefficients are EL-04's `fresnelRs`, `fresnelTs`, `fresnelRp`, `fresnelTp`; the slab results assume
-positive indices and positive cosines of the outside and inside angles. A common one-pass phase factor
-of the transmitted amplitude has modulus one and is left out of `τ`. The catalogue's finesse
-`π√F/2` is the high-reflectance limit, stated as the limit of the ratio to the exact finesse.
+positive indices and positive cosines of the outside and inside angles. In the propagating-wave
+interpretation the angles obey `n₁ sin θi = n₂ sin θt`; the algebraic slab identities do not require
+this relation. The definition of `τ` omits a common one-pass phase factor of modulus one.
 
 **Not covered here.** Absorbing mirrors or an absorbing gap, unequal mirrors (`R₁ ≠ R₂`), the
 reflected intensity `1 − T` as a separate multiple-beam sum, finite beams, walk-off and
@@ -52,7 +53,7 @@ open Stoodfast.Fields.Optics.Interference (airy airy_resonance airy_antiresonanc
   airy_pos)
 
 /-- Round-trip factor `q = ρ² e^{iδ}` of the light bouncing once back and forth between the two
-mirrors: two internal reflections of amplitude `ρ` and the round-trip phase `δ`. -/
+mirrors: two internal reflections of amplitude `ρ` and the round-trip propagation phase `δ`. -/
 noncomputable def roundTrip (ρ : ℂ) (δ : ℝ) : ℂ := ρ ^ 2 * Complex.exp (δ * I)
 
 /-- The `n`-th transmitted partial wave `τ qⁿ` (after `n` round trips); `τ` is the product of the
@@ -65,7 +66,7 @@ noncomputable def etalonAmplitude (τ ρ : ℂ) (δ : ℝ) : ℂ := τ / (1 - ro
 /-- Coefficient of finesse `F = 4R/(1 − R)²`. -/
 noncomputable def coefficientOfFinesse (R : ℝ) : ℝ := 4 * R / (1 - R) ^ 2
 
-/-- The (high-reflectance) finesse `𝓕 = π √F / 2`. -/
+/-- The high-reflectance approximation to the finesse `𝓕 = π √F / 2`. -/
 noncomputable def finesse (R : ℝ) : ℝ := Real.pi * Real.sqrt (coefficientOfFinesse R) / 2
 
 /-- Half-width at half maximum of a transmission peak, `δ½ = 2 arcsin(1/√F)`. -/
@@ -81,7 +82,7 @@ theorem hasSum_etalonPartialWave (τ : ℂ) {ρ : ℂ} (hρ : ‖ρ‖ < 1) (δ 
     HasSum (etalonPartialWave τ ρ δ) (etalonAmplitude τ ρ δ) := by
   sorry
 
-/-- The Airy function is `1/(1 + F sin²(δ/2))` with the coefficient of finesse `F`. -/
+/-- For effective phase `ψ`, the Airy function is `1/(1 + F sin²(ψ/2))` with coefficient of finesse `F`. -/
 theorem airy_eq_coefficientOfFinesse (R δ : ℝ) :
     airy R δ = 1 / (1 + coefficientOfFinesse R * Real.sin (δ / 2) ^ 2) := by
   sorry
@@ -101,7 +102,7 @@ theorem etalon_transmittance {τ ρ : ℂ} {R : ℝ} (hR1 : R < 1) (hρ : Comple
     Complex.normSq (etalonAmplitude τ ρ δ) = airy R (δ + 2 * Complex.arg ρ) := by
   sorry
 
-/-- **Free spectral range.** The Airy function is `2π`-periodic in the round-trip phase. -/
+/-- **Free spectral range.** The Airy function is `2π`-periodic in the effective round-trip phase. -/
 theorem airy_add_two_pi (R δ : ℝ) : airy R (δ + 2 * Real.pi) = airy R δ := by
   sorry
 
@@ -143,7 +144,7 @@ theorem slab_transmittance_p {n₁ n₂ θi θt : ℝ} (hn₁ : 0 < n₁) (hn₂
   sorry
 
 /-- **Transmission peaks.** For `0 < R < 1` the transmittance reaches `1` exactly at the resonances
-`δ = 2πm`, `m ∈ ℤ`. -/
+`ψ = 2πm`, `m ∈ ℤ`, in effective phase. -/
 theorem airy_eq_one_iff {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (δ : ℝ) :
     airy R δ = 1 ↔ ∃ m : ℤ, δ = 2 * Real.pi * m := by
   sorry
@@ -153,25 +154,25 @@ theorem airy_isGreatest {R : ℝ} (hR0 : 0 ≤ R) : IsGreatest (Set.range (airy 
   sorry
 
 /-- **Transmission minimum.** For `0 ≤ R < 1` the smallest transmittance, reached half-way between
-peaks (`δ = π`), is `(1 − R)²/(1 + R)² = 1/(1 + F)`. -/
+peaks (`ψ = π` in effective phase), is `(1 − R)²/(1 + R)² = 1/(1 + F)`. -/
 theorem airy_isLeast {R : ℝ} (hR0 : 0 ≤ R) (hR1 : R < 1) :
     IsLeast (Set.range (airy R)) ((1 - R) ^ 2 / (1 + R) ^ 2) := by
   sorry
 
-/-- **Half maximum.** For `0 < R < 1`, `T(δ) = 1/2` exactly when `sin²(δ/2) = 1/F`. -/
+/-- **Half maximum.** For `0 < R < 1`, `T(ψ) = 1/2` exactly when `sin²(ψ/2) = 1/F` in effective phase. -/
 theorem airy_eq_half_iff {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (δ : ℝ) :
     airy R δ = 1 / 2 ↔ Real.sin (δ / 2) ^ 2 = 1 / coefficientOfFinesse R := by
   sorry
 
 /-- **Half-width.** When `F ≥ 1` (so that the transmittance does drop to one half), the
-transmittance equals `1/2` at `δ = ±δ½` with `δ½ = 2 arcsin(1/√F)`. -/
+transmittance equals `1/2` at effective phase `ψ = ±δ½` with `δ½ = 2 arcsin(1/√F)`. -/
 theorem airy_halfWidth {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hF : 1 ≤ coefficientOfFinesse R) :
     airy R (halfWidth R) = 1 / 2 ∧ airy R (-halfWidth R) = 1 / 2 := by
   sorry
 
-/-- **Full width at half maximum.** Within one free spectral range around a peak (`|δ| ≤ π`), the
-transmittance exceeds one half exactly for `|δ| < δ½`; so the peak's full width at half maximum is
-`2 δ½` (for `F ≥ 1`). -/
+/-- **Full width at half maximum.** Within one free spectral range around a peak (`|ψ| ≤ π` in
+effective phase), the transmittance exceeds one half exactly for `|ψ| < δ½`. The peak's full
+width at half maximum is `2 δ½` for `F ≥ 1`. -/
 theorem half_lt_airy_iff {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hF : 1 ≤ coefficientOfFinesse R)
     {δ : ℝ} (hδ : |δ| ≤ Real.pi) :
     1 / 2 < airy R δ ↔ |δ| < halfWidth R := by
@@ -182,7 +183,7 @@ theorem finesse_eq {R : ℝ} (hR0 : 0 ≤ R) (hR1 : R < 1) :
     finesse R = Real.pi * Real.sqrt R / (1 - R) := by
   sorry
 
-/-- **The finesse `π √F / 2` is the high-reflectance limit of the exact finesse.** As `R → 1⁻` the
+/-- **High-reflectance finesse asymptotic.** As `R → 1⁻` the
 ratio of the exact finesse `2π/(2 δ½)` (free spectral range over full width at half maximum) to
 `π √F / 2` tends to `1`. -/
 theorem tendsto_exactFinesse_div_finesse :

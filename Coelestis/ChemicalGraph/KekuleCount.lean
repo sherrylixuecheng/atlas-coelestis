@@ -120,7 +120,7 @@ section Half
 variable {G : SimpleGraph V} {p : V → Prop} [DecidablePred p]
 
 omit [Fintype V] [DecidableEq V] in
-lemma halfFun_halfFun (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {σ : Perm V}
+private lemma halfFun_halfFun (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {σ : Perm V}
     (hσ : ∀ i, G.Adj (σ i) i) (x : V) : halfFun σ p (halfFun σ p x) = x := by
   unfold halfFun
   by_cases hx : p x
@@ -133,7 +133,7 @@ lemma halfFun_halfFun (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {σ : Perm 
     rw [ite_eq_right hx, ite_eq_left this]; exact σ.apply_symm_apply x
 
 omit [Fintype V] [DecidableEq V] in
-lemma adj_halfFun {σ : Perm V} (hσ : ∀ i, G.Adj (σ i) i) (x : V) :
+private lemma adj_halfFun {σ : Perm V} (hσ : ∀ i, G.Adj (σ i) i) (x : V) :
     G.Adj (halfFun σ p x) x := by
   unfold halfFun
   split_ifs
@@ -151,7 +151,7 @@ section Glue
 variable {G : SimpleGraph V} {p : V → Prop} [DecidablePred p]
 
 omit [Fintype V] [DecidableEq V] in
-lemma glue_left (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {τ₁ τ₂ : Perm V}
+private lemma glue_left (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {τ₁ τ₂ : Perm V}
     (h₁ : ∀ i, G.Adj (τ₁ i) i ∧ τ₁ (τ₁ i) = i) (h₂ : ∀ i, G.Adj (τ₂ i) i ∧ τ₂ (τ₂ i) = i)
     (x : V) :
     (fun y => if p y then τ₂ y else τ₁ y) ((fun y => if p y then τ₁ y else τ₂ y) x) = x := by
@@ -162,7 +162,7 @@ lemma glue_left (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {τ₁ τ₂ : Pe
     simp only [ite_eq_right hx, ite_eq_left this, (h₂ x).2]
 
 omit [Fintype V] [DecidableEq V] in
-lemma glue_right (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {τ₁ τ₂ : Perm V}
+private lemma glue_right (hp : ∀ a b, G.Adj a b → (p a ↔ ¬ p b)) {τ₁ τ₂ : Perm V}
     (h₁ : ∀ i, G.Adj (τ₁ i) i ∧ τ₁ (τ₁ i) = i) (h₂ : ∀ i, G.Adj (τ₂ i) i ∧ τ₂ (τ₂ i) = i)
     (x : V) :
     (fun y => if p y then τ₁ y else τ₂ y) ((fun y => if p y then τ₂ y else τ₁ y) x) = x := by
@@ -376,7 +376,7 @@ lemma mem_cycleType_mod_four (G : SimpleGraph V) (hBip : G.IsBipartite)
     rwa [Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] at hpow
 
 omit [Fintype V] [DecidableEq V] in
-lemma multiset_sum_of_mod_four (m : Multiset ℕ) (h : ∀ L ∈ m, L % 4 = 2) :
+private lemma multiset_sum_of_mod_four (m : Multiset ℕ) (h : ∀ L ∈ m, L % 4 = 2) :
     ∃ t, m.sum = 2 * Multiset.card m + 4 * t := by
   induction m using Multiset.induction_on with
   | empty => exact ⟨0, by simp⟩

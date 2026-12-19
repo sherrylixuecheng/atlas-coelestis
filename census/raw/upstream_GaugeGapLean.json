@@ -1,0 +1,32 @@
+{
+  "area": "GaugeGapLean",
+  "searched": "Fixed source inspection and directed Lean verification",
+  "entries": [
+    {
+      "name": "GaugeGap Foundry · Anomaly Forge",
+      "url": "https://github.com/XioAISolutions/gaugegap-foundry",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.11.0",
+      "last_push": "2026-12-08",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 38,
+          "items": [
+            "Division-free hypercharge relations with three Yukawa relations and two vanishing anomaly coefficients",
+            "Four local anomaly coefficients vanish under the Yukawa and two-coefficient conditions with zero neutrino hypercharge"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/XioAISolutions/gaugegap-foundry/blob/8e558e30f240bd8f6972f0ced69dfca4df2781df/formal/lean/GaugeGapLean/AnomalyForge/Proofs.lean#L36",
+        "https://github.com/XioAISolutions/gaugegap-foundry/blob/8e558e30f240bd8f6972f0ced69dfca4df2781df/formal/lean/GaugeGapLean/AnomalyForge/Proofs.lean#L105"
+      ],
+      "notes": "Selected declarations assume three Yukawa relations, zero neutrino hypercharge, and vanishing mixed weak and gravitational coefficients in a per-generation rational charge inventory. They give division-free relations and show the four encoded local coefficients vanish. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

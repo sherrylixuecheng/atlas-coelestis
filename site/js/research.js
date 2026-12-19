@@ -2,7 +2,7 @@
 window.Research = (() => {
   let api, tr, dialog, ranking;
   const esc = Atlas.escape;
-  const isOpen = t => !Atlas.covered(t.status);
+  const isOpen = t => !Atlas.covered(t);
   const status = t => esc(Atlas.statusLabel(t.status,tr));
   const title = t => esc(t.id+' · '+t.name);
   const sourceOf = t => t.sources.find(s => s.line && (s.text || s.path));
@@ -137,47 +137,6 @@ window.Research = (() => {
     render();
   }
 
-  // The scope and starting point are editorial records; catalogue statuses remain live.
-  const darkStars = {
-    'QM-12':{
-      name:['有限维 Ehrenfest 定理','Finite-dimensional Ehrenfest theorem'],
-      scope:['对时间无关的自伴哈密顿量 H 和可观测量 A，取 ℏ = 1，归一化态遵循 i∂ₜψ = Hψ，期望值的时间导数等于 i[H,A] 的期望值。若 A 与 H 对易，该期望值守恒。',
-             'For a time-independent self-adjoint Hamiltonian H and observable A, with a normalized state evolving by i∂ₜψ = Hψ and ℏ = 1, the time derivative of the expectation of A is the expectation of i[H,A]. If A commutes with H this expectation is conserved.'],
-      evidence:['本条尚未关联 Lean 声明。已保存的 lean_dft 上游源码有 hasDerivAt_expectation，其有界自伴算符版本涵盖有限维情形。',
-                'This entry has no mapped Lean declaration. The vendored lean_dft source has hasDerivAt_expectation, whose bounded self-adjoint operator setting covers finite dimension.'],
-      start:['先对照 QD-02 使用的时间演化算符与上游声明，核对 ħ 的单位、时间无关的 H 和 A，再把已核对的声明映射到目录。',
-             'Start from the evolution operator in QD-02. Check the units for ħ and the time independence of H and A, then map the matching upstream declaration.'],
-      links:[
-        ['Ehrenfest (1927)','https://doi.org/10.1007/BF01329203'],
-        ['lean_dft · hasDerivAt_expectation','https://github.com/hyllios/lean_dft/blob/407549a12ba3e35ee5228f88227db08cdcec80d0/QM/Finite/Evolution.lean#L159']
-      ]
-    },
-    'PT-03':{
-      name:['经典成核的临界半径与能垒','Critical radius and barrier in classical nucleation'],
-      scope:['在球形均匀成核的毛细近似下，表面能代价为 4πγr²，体积自由能收益为 4πΔgᵥr³/3。取 γ、Δgᵥ > 0，二者之差在 r = 2γ/Δgᵥ 时达到最大。',
-             'For spherical homogeneous nucleation in the capillarity approximation, surface energy costs 4πγr² and the volume free energy gain is 4πΔgᵥr³/3. For γ, Δgᵥ > 0 their difference is maximal at r = 2γ/Δgᵥ.'],
-      evidence:['目录尚未登记本条的 Lean 对应项。资料给出球形模型的能量表达式与临界半径。',
-                'The catalogue lists no Lean mapping for this entry. The reference gives the spherical model’s energy expression and critical radius.'],
-      start:['先把自由能写成 r ≥ 0 上的实系数多项式，明确单位与符号约定。用因式分解验证临界半径给出全局最大值，再代入求能垒。',
-             'Start with the real polynomial on r ≥ 0 and state the units and sign convention. Factor the difference from the critical value to prove a global maximum, then substitute to obtain the barrier.'],
-      links:[['MIT OCW · Classical nucleation','https://ocw.mit.edu/courses/10-626-electrochemical-energy-systems-spring-2014/44f585f1fafca125ca338f3d72560a08_MIT10_626S14_S11lec38.pdf#page=3'],
-             ['NYU · Classical nucleation theory','https://chem.libretexts.org/Courses/New_York_University/CHEM-UA_652%3A_Thermodynamics_and_Kinetics/01%3A_Lectures/1.13%3A_The_Clapeyron_equation_Gibbs_phase_rule_and_Classical_Nucleation_Theory']]
-    },
-    'GR-13':{
-      name:['Penrose 奇点定理','Penrose singularity theorem'],
-      scope:['Penrose 定理从闭合的未来陷获面、非紧致 Cauchy 超曲面及零方向收敛条件等假设，推出未来零测地线不完备。',
-             'Penrose’s theorem derives future null geodesic incompleteness from hypotheses including a closed future trapped surface, a noncompact Cauchy hypersurface, and null convergence.'],
-      evidence:['目录调查记录了聚焦结果及因果几何接口，尚未找到本条完整的 Lean 证明。已有结果的适用范围须逐一核对。',
-                'The catalogue survey records focusing results and causal-geometry interfaces. It has yet to identify a complete Lean proof of this entry. Check the scope of each available result.'],
-      start:['先核对 GR-11 中已收录的类时聚焦，列出零测地线版本还需的定义与引理，再与上游因果几何接口对照。',
-             'Start by inspecting the timelike focusing result in GR-11. List the definitions and lemmas needed for null geodesics and compare them with the upstream causal-geometry interfaces.'],
-      links:[
-        ['Penrose (1965)','https://doi.org/10.1103/PhysRevLett.14.57'],
-        ['SingularityLab','https://github.com/iphysresearch/singularity-theorems-formalization']
-      ]
-    }
-  };
-
   function frontier(body,first){
     // Each reachable open entry contributes once, including across converging branches.
     ranking ??= api.stars.filter(isOpen).map(t=>{
@@ -187,10 +146,8 @@ window.Research = (() => {
       }
       return {t,pending,direct:pending.filter(id=>api.byId.get(id).depends.includes(t.id)).length};
     }).sort((a,b)=>b.pending.length-a.pending.length || b.direct-a.direct || a.t.id.localeCompare(b.t.id));
-    const features=Object.keys(darkStars).map(id=>api.byId.get(id)).filter(t=>t?.status==='todo');
     body.innerHTML='<h3>'+tr('暗星探索','Dark stars')+'</h3><p>'+
       tr('暗星标记目录中待形式化的条目。科学上是否仍是开放问题，需要独立的文献证据。','Dark stars mark entries awaiting formalization in the catalogue. A claim that the problem remains open in science requires separate literature evidence.')+'</p>'+
-      '<div class="rs-dark-choices">'+features.map(t=>'<button data-inspect="'+esc(t.id)+'">'+esc(t.id+' · '+tr(...darkStars[t.id].name))+'</button>').join('')+'</div>'+
       '<div class="rs-dark-view"></div><p>'+tr('下表按直接或间接依赖该条目、且尚未完整形式化的条目数排序。数量反映目录中记录的关系。',
       'The list ranks entries by distinct unfinished descendants in the catalogue dependency graph.')+'</p>'+
       '<div class="rs-pair"><input type="search" autocomplete="off"><select></select></div>'+
@@ -206,28 +163,22 @@ window.Research = (() => {
     }
     const spotlight=body.querySelector('.rs-dark-view');
     function inspect(t, bringIntoView){
-      const record=darkStars[t.id];
       const dependencies=t.depends.map(id=>api.byId.get(id)).filter(Boolean);
       spotlight.innerHTML=`<article class="rs-dark-star" aria-labelledby="rs-dark-title">
         <small>${status(t)} · ${esc(api.setting(t.setting))}</small>
-        <h3 id="rs-dark-title" tabindex="-1">${record?esc(t.id+' · '+tr(...record.name)):title(t)}</h3>
-        <p>${record?tr(...record.scope):tr('目前可从目录题名、书目与所列前置理论着手核对。','Begin with the catalogue title, references and recorded prerequisites.')}</p>
+        <h3 id="rs-dark-title" tabindex="-1">${title(t)}</h3>
+        <p>${tr('目前可从目录题名、书目与所列前置理论着手核对。','Begin with the catalogue title, references and recorded prerequisites.')}</p>
         <h4>${tr('已知证据','Evidence')}</h4>
-        <p>${record?tr(...record.evidence):tr('目录尚未登记本条的 Lean 对应项。上游覆盖情况有待核查。','This entry has no Lean mapping in the catalogue. Upstream coverage is unverified here.')}</p>
+        <p>${tr('目录尚未登记本条的 Lean 对应项。上游覆盖情况有待核查。','This entry has no Lean mapping in the catalogue. Upstream coverage is unverified here.')}</p>
         ${t.note?`<p>${esc(t.note)}</p>`:''}
         ${t.ref?`<p class="rs-dark-ref">${esc(t.ref)}</p>`:''}
-        ${(record?.links||[]).map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join(' ')}
         <h4>${tr('可以从这里开始','Where to begin')}</h4>
-        <p>${record?tr(...record.start):tr('先选定一个明确的版本，核对文献中的条件和结论，再检查已有 Lean 声明是否覆盖这个版本。','Choose a precise version, check the assumptions and conclusion against the literature, then check whether an existing Lean declaration covers it.')}</p>
+        <p>${tr('先选定一个明确的版本，核对文献中的条件和结论，再检查已有 Lean 声明是否覆盖这个版本。','Choose a precise version, check the assumptions and conclusion against the literature, then check whether an existing Lean declaration covers it.')}</p>
         ${dependencies.length?`<div class="rs-dark-deps">${tr('目录前置','Catalogue prerequisites')} ${dependencies.map(dep=>`<button data-read="${esc(dep.id)}" aria-label="${title(dep)} · ${status(dep)}">${esc(dep.id)} · ${status(dep)}</button>`).join(' ')}</div>`:''}
         ${read(t)}
         </article>`;
       if(bringIntoView)spotlight.querySelector('h3').focus();
     }
-    body.querySelector('.rs-dark-choices').onclick=e=>{
-      const t=api.byId.get(e.target.closest('[data-inspect]')?.dataset.inspect);
-      if(t)inspect(t,true);
-    };
     if(first?.status==='todo'){
       filter.value='todo';
       inspect(first,false);

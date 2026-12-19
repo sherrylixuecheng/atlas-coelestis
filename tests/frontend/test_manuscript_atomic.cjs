@@ -2,6 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
+const path = require('node:path');
 const key = 'atlas-manuscript-v1:QM-02.1:explore';
 const v2 = 'atlas-atomic-v2:' + key;
 const store = () => {
@@ -19,8 +20,10 @@ function page(shared, locks = shared.locks) {
   const context = vm.createContext({window: {}, navigator: {locks}, localStorage: shared.localStorage,
     addEventListener(type, fn) {if(type==='storage') listeners.push(fn);},
     document: {createElement: () => new Element(), querySelectorAll: () => fields}});
-  vm.runInContext(fs.readFileSync('site/js/atomic-storage.js','utf8'),context);
-  vm.runInContext(fs.readFileSync('site/js/manuscript.js','utf8').replace('return {mount};','return {mount, draft};'),context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../../site/js/atomic-storage.js'),'utf8'),context);
+  const manuscript = fs.readFileSync(path.join(__dirname, '../../site/js/manuscript.js'),'utf8');
+  assert.ok(manuscript.includes('return {mount};'), 'manuscript.js no longer contains return {mount}; update this test hook');
+  vm.runInContext(manuscript.replace('return {mount};','return {mount, draft};'),context);
   const box = vm.runInContext('Manuscript',context).draft('explore',{proposition:'QM-02.1'},(_, en)=>en);
   const field=box.children[1], status=box.children[2]; fields.push(field);
   return {field,status, change(value) {field.value=value;field.dispatchEvent(new Event('input'));}, event(key) {listeners.forEach(fn=>fn({key}));}};

@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "verifier": "Lake Comparator",
+  "label": "Linux Sandbox Verified",
+  "scope": "Listed declarations in each frozen bundle only. Human review is separate.",
+  "verified": {
+    "AM-01": {
+      "checked_at": "2026-12-18T15:55:20.494244+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/AMOPhysics/LandeFactor.lean": "5c26b44c5a1ef3bb9b65626048c8df2b05d90367fa8221e0bfbea96cf96a8793",
+        "Coelestis/AMOPhysics/LandeFactor.lean": "ff43b7020bab50fb88dcf857d0fc98e6af78d4691266698e816db1118f3c5c36"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "6419e55a840388c3396bd5f6f584412c794cb9933766b69b2d98a4e2ae5f648d",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.AMOPhysics.LandeFactor",
+            "solution_module": "Coelestis.AMOPhysics.LandeFactor",
+            "theorem_names": [
+              "Coelestis.AMOPhysics.orbital_dot_total",
+              "Coelestis.AMOPhysics.spin_dot_total",
+              "Coelestis.AMOPhysics.magMoment_dot_total",
+              "Coelestis.AMOPhysics.lande_g_of_projection",
+              "Coelestis.AMOPhysics.zeeman_of_projection",
+              "Coelestis.AMOPhysics.landeGFactor_electron",
+              "Coelestis.AMOPhysics.landeGFactor_spinless",
+              "Coelestis.AMOPhysics.landeGFactor_orbitless",
+              "Coelestis.AMOPhysics.landeGFactor_2P_half",
+              "Coelestis.AMOPhysics.landeGFactor_2P_three_halves",
+              "Coelestis.AMOPhysics.landeG_eq_landeGFactor",
+              "Coelestis.AMOPhysics.vectorDotJ_sl2Operator",
+              "Coelestis.AMOPhysics.projection_theorem_scalar"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "AM-04": {
+      "checked_at": "2026-12-18T15:56:25.780012+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/AMOPhysics/LinearStark.lean": "f9ed26546f79af75e7bf149fc506ea3c9323fea6b9d2de4c823f2759ed95b117",
+        "Coelestis/AMOPhysics/LinearStark.lean": "7d237d52f7d10690ad63d99f267f6058afe06b2d5b72e2e976042cd21dd73654"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "83c0ae53784da11303528461eea55f7f58cdccf19e09bedb601eaee63d7c8506",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.AMOPhysics.LinearStark",
+            "solution_module": "Coelestis.AMOPhysics.LinearStark",
+            "theorem_names": [
+              "Coelestis.AMOPhysics.stark_block_eigenvectors",
+              "Coelestis.AMOPhysics.stark_secular_det",
+              "Coelestis.AMOPhysics.stark_first_order_energies",
+              "Coelestis.AMOPhysics.stark_branch_derivative",
+              "Coelestis.AMOPhysics.stark_zeroth_order_states",
+              "Coelestis.AMOPhysics.stark_spectrum"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "AM-06": {
+      "checked_at": "2026-12-18T16:03:32.641040+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/AMOPhysics/RotorSelection.lean": "da83bc2fb3c3cb03314ed07f8ac1e09c113afe5bf56faaf2123d9d7a83a687cf",
+        "Coelestis/AMOPhysics/RotorSelection.lean": "91969fdcf354f6b6ae848d448a7b430b6481b8f44c4314169870f15881835270"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "3f8fcefc72f21fcd2284bf0768776d8cf345196253c6755104a01f45f70086f6",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.AMOPhysics.RotorSelection",
+            "solution_module": "Coelestis.AMOPhysics.RotorSelection",
+            "theorem_names": [
+              "Coelestis.AMOPhysics.integral_legendreP_mul_mul_legendreP",
+              "Coelestis.AMOPhysics.integral_legendreP_succ_mul_mul_legendreP",
+              "Coelestis.AMOPhysics.integral_assocLegendre_mul_mul_assocLegendre",
+              "Coelestis.AMOPhysics.integral_exp_azimuthal",
+              "Coelestis.AMOPhysics.cosMatrixElement_eq",
+              "Coelestis.AMOPhysics.rotor_selection_rule",
+              "Coelestis.AMOPhysics.cosMatrixElement_succ_zero"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "AM-10": {
+      "checked_at": "2026-12-18T16:04:57.622791+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/AMOPhysics/BlochEquations.lean": "d951f6ca9523a378b30e7701c9346711f58746700e7997965f9cd7a36b64cf56",
+        "Coelestis/AMOPhysics/BlochEquations.lean": "b4ca9efbaf4ad12071ba4d99fb15ba5a13a9cad2443b0b971730c8ac4ac8714a"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "08ee1ea025e97bf885eb4c7e341c593a8e66d0d3c39249ab464ae2100edaab94",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.AMOPhysics.BlochEquations",
+            "solution_module": "Coelestis.AMOPhysics.BlochEquations",
+            "theorem_names": [
+              "Coelestis.AMOPhysics.precession_dot_self_const",
+              "Coelestis.AMOPhysics.bloch_constant_field_solution",
+              "Coelestis.AMOPhysics.bloch_tendsto",
+              "Coelestis.AMOPhysics.precession_dot_field_const",
+              "Coelestis.AMOPhysics.bloch_transverse_complex"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "AM-12": {
+      "checked_at": "2026-12-18T16:07:49.811524+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/AMOPhysics/CoherentStates.lean": "abe64149e511b5c049da0e557631d71fe39751dbc70a5c0370a14625268efd98",
+        "Coelestis/AMOPhysics/CoherentStates.lean": "984a295b744716f090a6e0f18749713df98ce7cb2db34df7ddbab3b0ee1ff160"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "e8c85e218726df98a5f46544e2adbb010754a8c63b98f1fcd293449831f5e752",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.AMOPhysics.CoherentStates",
+            "solution_module": "Coelestis.AMOPhysics.CoherentStates",
+            "theorem_names": [
+              "Coelestis.AMOPhysics.annihilate_coherentState",
+              "Coelestis.AMOPhysics.eigenvector_eq_smul_coherentState",
+              "Coelestis.AMOPhysics.annihilate_eigenvector_iff",
+              "Coelestis.AMOPhysics.photonProb_eq_poisson",
+              "Coelestis.AMOPhysics.photonProb_eq_poissonMeasure",
+              "Coelestis.AMOPhysics.photonProb_hasSum_one",
+              "Coelestis.AMOPhysics.photonProb_mean",
+              "Coelestis.AMOPhysics.photonProb_variance",
+              "Coelestis.AMOPhysics.eigenvector_photon_statistics"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "AM-13": {
+      "checked_at": "2026-12-18T16:09:01.457340+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/AMOPhysics/OpticalEquivalence.lean": "0ef418207716e133ecf93c0296d190271af83ed7485b4e471d8ed758cbb6e400",
+        "Coelestis/AMOPhysics/OpticalEquivalence.lean": "04c04ba983c8c40a411a32970b94c645bd98182a0dd75ef463ec0f0413854ff0"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "1671fb4ec7381b953a9c50d50346e14856ea5eb2ddc883403e52036bb736761c",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.AMOPhysics.OpticalEquivalence",
+            "solution_module": "Coelestis.AMOPhysics.OpticalEquivalence",
+            "theorem_names": [
+              "Coelestis.AMOPhysics.pRepProb_factorialMoment",
+              "Coelestis.AMOPhysics.pRepProb_hasSum_one",
+              "Coelestis.AMOPhysics.pRepProb_mean",
+              "Coelestis.AMOPhysics.pRepProb_secondFactorialMoment",
+              "Coelestis.AMOPhysics.g2_pRepProb",
+              "Coelestis.AMOPhysics.one_le_g2_pRepProb",
+              "Coelestis.AMOPhysics.g2_coherentState",
+              "Coelestis.AMOPhysics.g2_fockState",
+              "Coelestis.AMOPhysics.fockState_no_classical_P"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "AM-14": {
+      "checked_at": "2026-12-18T16:09:44.513190+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/AMOPhysics/DopplerCooling.lean": "7f7ff809d951c0aba91bd22914f2763ca8e0d5448a6f5c965d9e3be42979098d",
+        "Coelestis/AMOPhysics/DopplerCooling.lean": "9b374701a3e757776181360b42fbf2c609fd43feb85e016ecb499b3c7fd07143"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "ac9e68f33aa460b246811d41e576d2937918056d1c3c385a29acff81fd11f22f",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.AMOPhysics.DopplerCooling",
+            "solution_module": "Coelestis.AMOPhysics.DopplerCooling",
+            "theorem_names": [
+              "Coelestis.AMOPhysics.doppler_force_linearization",
+              "Coelestis.AMOPhysics.doppler_friction_pos_iff",
+              "Coelestis.AMOPhysics.doppler_thermal_energy_of_balance",
+              "Coelestis.AMOPhysics.doppler_temperature_minimum"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "PP-02": {
+      "checked_at": "2026-12-18T16:38:17.463709+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/ParticlePhysics/GellMannNishijima.lean": "d0e0a0bddbd63bd03e2b186aa128ed0be32fb83b6ff4039ec43b1458e85391d0",
+        "Coelestis/ParticlePhysics/GellMannNishijima.lean": "9651347c84b5847cc6a0d414452d29b1386df677e5655cadee48e29b1a26daaf"
+      },
+      "input_sha256": "18bf5430d1a020fc0c605d6c6881095afbbcc0f1a78cd9ee3406e1962bc2be77",
+      "receipt_sha256": "3f34225fe9595726b2717986f953e22f2fcdd431405c65ec7d7ad034e371312e",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.ParticlePhysics.GellMannNishijima",
+            "solution_module": "Coelestis.ParticlePhysics.GellMannNishijima",
+            "theorem_names": [
+              "Coelestis.ParticlePhysics.gellMannNishijima_constituent",
+              "Coelestis.ParticlePhysics.gellMannNishijima_composite"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "PP-04": {
+      "checked_at": "2026-12-18T16:37:31.768968+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/ParticlePhysics/GellMannOkubo.lean": "e4d8f05de7ed74c9e72f0de8a5d9bb17b42ed24256f059831bd659d162ac80e5",
+        "Coelestis/ParticlePhysics/GellMannOkubo.lean": "1f2e81e60e1841770aeb4221a5b406a53ec8a3751de566b7c4121c3e777177de"
+      },
+      "input_sha256": "18bf5430d1a020fc0c605d6c6881095afbbcc0f1a78cd9ee3406e1962bc2be77",
+      "receipt_sha256": "e9c62a77993764e05d1dd96e25a50f60dfd2ceec9a228662a3b684ca2152b75b",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.ParticlePhysics.GellMannOkubo",
+            "solution_module": "Coelestis.ParticlePhysics.GellMannOkubo",
+            "theorem_names": [
+              "Coelestis.ParticlePhysics.gellMannOkubo_octet",
+              "Coelestis.ParticlePhysics.gellMannOkubo_decuplet"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "QM-02": {
+      "checked_at": "2026-12-18T15:31:47.874862+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e7565ecc3b2e0ce1e7e3f56d2c7cbfb12aa9fcc5a0f44eaae0ae46e5464515f6",
+        "CoelestisStatements/QuantumFoundations/Variational.lean": "78dd238f94ac0028a17a879621448113655f5b15e653f387e124bd83a3a298c9",
+        "Coelestis/QuantumFoundations/Variational.lean": "4add68c31c3df843381852610105b451100c7dc83702797bfac9127ad66555f8"
+      },
+      "input_sha256": "b6d675358246004271fc4194976b39c1206b615457f0afe2fcd8f17d3ac1fe2a",
+      "receipt_sha256": "b3f08df1b4b49a4c124498597d8b9b3b317c85013db1e162a3da5815faaba195",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.QuantumFoundations.Variational",
+            "solution_module": "Coelestis.QuantumFoundations.Variational",
+            "theorem_names": [
+              "Coelestis.QuantumFoundations.rayleigh_ritz",
+              "Coelestis.QuantumFoundations.rayleigh_ritz_attained"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "DD-18": {
+      "checked_at": "2026-12-19T04:15:38.221031+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e34dc1057d6ee65418106c2e013b48725aacea17e86f4480bdd46dda4b637169",
+        "CoelestisStatements/DefectsDiffusion/FisherSmoothWallHistory.lean": "4c5c5bc3bcd1f2a07033bcd64d107e67e77bddf912365d69357278173ecb0747",
+        "Coelestis/DefectsDiffusion/FisherSmoothWallHistory.lean": "1ecf531351e74c123c536986d8ddffbaf8cc4e48c163268cc08b4761cf927fd1"
+      },
+      "input_sha256": "100a8e03b00536f46da8131037be84440d3b6255a8241c359cc5267741018fd7",
+      "receipt_sha256": "4a0f342f87a8fd3bd723bba551601e30da35fa3008a76d1991674aee94c9a785",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.DefectsDiffusion.FisherSmoothWallHistory",
+            "solution_module": "Coelestis.DefectsDiffusion.FisherSmoothWallHistory",
+            "theorem_names": [
+              "Coelestis.DefectsDiffusion.fisher_smooth_history_wall",
+              "Coelestis.DefectsDiffusion.fisher_smooth_history_flux"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    },
+    "DD-19": {
+      "checked_at": "2026-12-19T04:17:15.360902+00:00",
+      "files": {
+        "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
+        "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
+        "lakefile.toml": "e34dc1057d6ee65418106c2e013b48725aacea17e86f4480bdd46dda4b637169",
+        "CoelestisStatements/DefectsDiffusion/FisherSeparatedUniqueness.lean": "aa89addd383e4c44d70c11ee86e1a7a3cd4343ef202612cc359c72c80c849e58",
+        "Coelestis/DefectsDiffusion/FisherSeparatedUniqueness.lean": "c7aa42863286410a0f2e518586b1ee116bdd1555cf43bdb88d537a8e76b7d23c"
+      },
+      "input_sha256": "100a8e03b00536f46da8131037be84440d3b6255a8241c359cc5267741018fd7",
+      "receipt_sha256": "4d27b2f2390291fdde411292e627255f12d9df6e6a374c1c36f999dd073f1721",
+      "toolchain": "leanprover/lean4:v4.37.0-rc2",
+      "lake": {
+        "sandboxed": true,
+        "judgement": "accepted",
+        "report": {
+          "resolve_dependencies": {
+            "judgement": "success"
+          },
+          "build_challenge": {
+            "judgement": "success"
+          },
+          "export_challenge": {
+            "judgement": "success"
+          },
+          "build_solution": {
+            "judgement": "success"
+          },
+          "export_solution": {
+            "judgement": "success"
+          },
+          "compare_statements": {
+            "judgement": "success"
+          },
+          "check_axioms": {
+            "judgement": "success"
+          },
+          "config": {
+            "challenge_module": "CoelestisStatements.DefectsDiffusion.FisherSeparatedUniqueness",
+            "solution_module": "Coelestis.DefectsDiffusion.FisherSeparatedUniqueness",
+            "theorem_names": [
+              "Coelestis.DefectsDiffusion.fisher_separated_mode_unique",
+              "Coelestis.DefectsDiffusion.fisher_separated_mode_factors_iff",
+              "Coelestis.DefectsDiffusion.fisher_separated_mode_coupled_solution"
+            ],
+            "permitted_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ]
+          },
+          "kernel_reports": {
+            "Lean default": {
+              "judgement": "success"
+            }
+          }
+        }
+      }
+    }
+  }
+}

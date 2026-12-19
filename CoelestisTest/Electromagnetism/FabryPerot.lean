@@ -12,7 +12,7 @@ import Coelestis.Electromagnetism.FabryPerot
 2. **Known answers**:
    - on resonance (`δ = 0`) the partial waves `3/4 · (1/4)ⁿ` sum to the amplitude `1` (full
      transmission), and the Airy theorem gives `T = 1`;
-   - `F = 8` for `R = 1/2`, and the finesse is `π √(1/2)/(1/2) = π √2`;
+   - `F = 8` for `R = 1/2`, and the high-reflectance finesse formula gives `π √(1/2)/(1/2) = π √2`;
    - the minimum transmittance for `R = 1/2` is `(1/2)²/(3/2)² = 1/9 = 1/(1 + F)`;
    - glass at normal incidence: `r_s' = 1/5`, `t_s t_s' = 24/25 = 1 − r_s²`, and the slab
      transmittance at `δ = π` is `(24/25)²/(26/25)² = 144/169`.
@@ -54,7 +54,7 @@ example : airy (1 / 4) 0 = 1 := by
   have := (airy_eq_one_iff (R := 1 / 4) (by norm_num) (by norm_num) 0).mpr ⟨0, by simp⟩
   exact this
 
-/-- Test 2c: the finesse of `R = 1/2` is `π √2`. -/
+/-- Test 2c: the high-reflectance finesse formula at `R = 1/2` gives `π √2`. -/
 example : finesse (1 / 2) = Real.pi * Real.sqrt 2 := by
   rw [finesse_eq (by norm_num) (by norm_num)]
   have h : Real.sqrt (1 / 2) = Real.sqrt 2 / 2 := by

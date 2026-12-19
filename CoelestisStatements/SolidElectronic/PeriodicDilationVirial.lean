@@ -1,0 +1,45 @@
+import Mathlib
+
+/-!
+# BS-20 · Hydrostatic virial stress for a pulled-back periodic form
+
+A common scaling of all cell periods by (1+t) sends every reciprocal
+mode to its old value divided by (1+t). The quadratic kinetic form
+therefore scales by (1/(1+t)^2). The interaction is assumed to be
+homogeneous of degree minus one under simultaneous cell and position
+dilation. Along a differentiable feasible state branch through a
+reference minimizer, the state derivative drops out and the hydrostatic
+stress trace is ((-2T-V)/Ω). The interaction scaling law is supplied
+at form level, with no construction of the periodic Coulomb operator.
+-/
+
+set_option autoImplicit false
+open Filter Set
+open scoped Topology
+
+namespace Coelestis.SolidElectronic
+
+noncomputable def periodicModeKinetic {ι : Type*} [Fintype ι]
+    (p : ι → ℝ) (u : ι → ℂ) : ℝ :=
+  ∑ j, p j ^ 2 * ‖u j‖ ^ 2 / 2
+
+/-- Scaling the reciprocal modes gives the exact kinetic pullback factor. -/
+theorem periodic_mode_dilation {ι : Type*} [Fintype ι]
+    (p : ι → ℝ) (u : ι → ℂ) (a : ℝ) :
+    periodicModeKinetic (fun j => p j / a) u = periodicModeKinetic p u / a ^ 2 := by
+  sorry
+
+/-- Derivative per reference volume along common fractional dilation.
+The reference minimization is on the fixed, normalized trial set. -/
+theorem periodic_dilation_virial {D : Type*} (T V : D → ℝ) (S : Set D)
+    (ψ : ℝ → D) (dT dV Ω : ℝ)
+    (hT : HasDerivAt (fun t => T (ψ t)) dT 0)
+    (hV : HasDerivAt (fun t => V (ψ t)) dV 0)
+    (hfeas : ∀ᶠ t in 𝓝 (0 : ℝ), ψ t ∈ S)
+    (hmin : ∀ u ∈ S, T (ψ 0) + V (ψ 0) ≤ T u + V u) :
+    HasDerivAt
+      (fun t : ℝ => (T (ψ t) / (1 + t) ^ 2 + V (ψ t) / (1 + t)) / Ω)
+      ((-2 * T (ψ 0) - V (ψ 0)) / Ω) 0 := by
+  sorry
+
+end Coelestis.SolidElectronic

@@ -62,11 +62,11 @@ noncomputable def fokkerPlanckOpEuclid {n : ℕ} (β : ℝ) (U ρ : EuclideanSpa
     fderiv ℝ (fun s => ρ s • fderiv ℝ U s + β⁻¹ • fderiv ℝ ρ s) r
       (EuclideanSpace.single i 1) (EuclideanSpace.single i 1)
 
-lemma hasDerivAt_gibbsDensity (β : ℝ) {U : ℝ → ℝ} {x : ℝ} (hU : DifferentiableAt ℝ U x) :
+private lemma hasDerivAt_gibbsDensity (β : ℝ) {U : ℝ → ℝ} {x : ℝ} (hU : DifferentiableAt ℝ U x) :
     HasDerivAt (gibbsDensity β U) (gibbsDensity β U x * (-β * deriv U x)) x :=
   (hU.hasDerivAt.const_mul (-β)).exp
 
-lemma hasFDerivAt_gibbsDensityEuclid {n : ℕ} (β : ℝ) {U : EuclideanSpace ℝ (Fin n) → ℝ}
+private lemma hasFDerivAt_gibbsDensityEuclid {n : ℕ} (β : ℝ) {U : EuclideanSpace ℝ (Fin n) → ℝ}
     {r : EuclideanSpace ℝ (Fin n)} (hU : DifferentiableAt ℝ U r) :
     HasFDerivAt (gibbsDensityEuclid β U) (gibbsDensityEuclid β U r • (-β) • fderiv ℝ U r) r :=
   (hU.hasFDerivAt.const_mul (-β)).exp

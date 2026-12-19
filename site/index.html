@@ -33,7 +33,6 @@
 <link rel="stylesheet" href="css/desk-scene.css">
 <link rel="stylesheet" href="css/instruments.css">
 <link rel="stylesheet" href="css/lexicon.css">
-<link rel="stylesheet" href="css/scholars.css">
 <link rel="stylesheet" href="css/surfaces.css">
 <link rel="stylesheet" href="css/guide.css">
 
@@ -63,7 +62,7 @@
 
 <div class="overlay legend" id="legend"></div>
 
-<div class="overlay" id="zoom"><a class="btn" id="spatial-entry" href="spatial-3d.html?lang=zh">3D</a><button class="btn" id="instruments" aria-haspopup="dialog"></button><button class="btn" id="drift">Ⅱ</button><button class="btn" id="veil" aria-pressed="false">✧</button><button class="btn" id="minus">−</button><button class="btn" id="plus">+</button></div>
+<div class="overlay" id="zoom"><a class="btn" id="graph-entry" href="graph.html">图谱</a><a class="btn" id="spatial-entry" href="spatial-3d.html?lang=zh">3D</a><button class="btn" id="instruments" aria-haspopup="dialog"></button><button class="btn" id="drift">Ⅱ</button><button class="btn" id="veil" aria-pressed="false">✧</button><button class="btn" id="minus">−</button><button class="btn" id="plus">+</button></div>
 <div id="tip" hidden></div>
 <aside class="panel" id="panel" hidden aria-live="polite"></aside>
 
@@ -97,6 +96,7 @@
 <script src="js/library.js"></script>
 <script src="js/experimentum.js"></script>
 <script src="js/metamorphosis.js"></script>
+<script src="js/references.js"></script>
 <script src="js/bibliotheca.js"></script>
 <script src="js/nocturne.js"></script>
 <script src="js/artistry.js"></script>
@@ -106,7 +106,6 @@
 <script src="js/anatomia.js"></script>
 <script src="js/foundations.js"></script>
 <script src="js/lexicon.js"></script>
-<script src="js/scholars.js"></script>
 <script src="js/annals-scene.js"></script>
 <script src="js/stacks-scene.js"></script>
 <script src="js/desk-scene.js"></script>
@@ -253,6 +252,10 @@
   });
 
   function syncSpatialEntry(pid) {
+    const graphEntry = document.getElementById('graph-entry');
+    graphEntry.textContent = lang==='zh'?'图谱':'Graph';
+    graphEntry.title = lang==='zh'?'知识图谱 · 对照科学关系和 Lean 引用':'Knowledge graph · Compare scientific relations and Lean references';
+    graphEntry.href = 'graph.html?lang='+lang+(selected ? '&star='+encodeURIComponent(pid || selected.id) : '');
     document.getElementById("spatial-entry").href = `spatial-3d.html?lang=${lang}` +
       (selected ? '&star=' + encodeURIComponent(pid || selected.id) : '');
   }
@@ -973,6 +976,8 @@
     Bibliotheca.visit(th);
     panel.classList.remove("covered");
     const src = leanSources(th,zh);
+    const coverage = th.coverage ? " · "+(Atlas.covered(th)
+      ? tr("完整覆盖","Full coverage") : tr("部分覆盖","Partial coverage")) : "";
     panel.innerHTML = `
       <article class="folio">
         <header>
@@ -985,20 +990,21 @@
         </header>
         ${th.depends.length?`<button class="marginal" data-id="${esc(th.depends[0])}" title="${zh?"参见前置理论":"See prerequisite"} · ${esc(byId.get(th.depends[0])?.name)}"><i>cf.</i><br>${esc(th.depends[0])}</button>`:""}
         <div class="leaf" tabindex="0">
-          <div class="eyebrow"><span>${esc(th.id)}</span><span>Fol. ${Artistry.roman(pos+1)}</span></div>
+          <div class="eyebrow"><span>${esc(th.id)}</span><a href="graph.html?lang=${lang}&amp;star=${esc(th.id)}">${zh?'知识图谱':'Knowledge graph'} ↗</a><span>Fol. ${Artistry.roman(pos+1)}</span></div>
           <h2 class="${th.name.length>42?"long":""}">${esc(th.name).replace(/([a-zA-Z])-(?=[a-zA-Z])/g,"$1&#8288;-&#8288;")}</h2>
           <p class="fields">${fieldNames(d)}</p>
           <div class="ornament" aria-hidden="true">☙ ✧ ❧</div>
           ${annotation(th.id,zh)||Notation.plate(th,tr)}
           <nav class="folio-tools"></nav>
-          ${src?`<div class="source-list"><div class="coverage">${esc(statusLabel(th.status))}</div>${src}</div>`:""}
+          ${src?`<div class="source-list"><div class="coverage">${esc(statusLabel(th.status)+coverage)}</div>${src}</div>`:""}
           <dl>
-            ${!src?`<dt>${zh?"形式化":"Formalization"}</dt><dd>${esc(statusLabel(th.status))}</dd>`:""}
+            ${!src?`<dt>${zh?"形式化":"Formalization"}</dt><dd>${esc(statusLabel(th.status)+coverage)}</dd>`:""}
             ${th.who ? `<dt>${L.who}</dt><dd>${esc(th.who)}${th.year ? ", " + th.year : ""}${th.ref ? "" : " *"}</dd>` : ""}
             <dt>${L.setting}</dt><dd>${esc(L.setting_v[th.setting] || th.setting)}</dd>
             ${th.note ? `<dt>${L.note}</dt><dd>${esc(th.note)}</dd>` : ""}
           </dl>
-          ${th.ref?`<p class="sub">${esc(th.ref)}</p>`:""}
+          ${AtlasReferences.render(th,tr)}
+          ${th.ref ? `<button type="button" data-open-papers>${tr("查阅书目与原文 ↗","View bibliography and sources ↗")}</button>` : ""}
           ${th.who && !th.ref ? `<p class="draft">* ${L.draft}</p>` : ""}
           <div class="links"></div>
           <p class="caveat">${L.caveat}</p>
@@ -1011,6 +1017,7 @@
       </article>
       <button class="binding" hidden><strong>Atlas Coelestis</strong><small>${esc(th.id)}　·　${zh?"翻开手稿":"Open folio"}</small></button>`;
     openPanel();
+    panel.querySelector("[data-open-papers]")?.addEventListener("click",()=>Bibliotheca.open("papers",th));
     const nav=panel.querySelector(".folio-tools");
     const planets=document.createElement("button");
     planets.textContent=tr("行星系","Planetary system");
@@ -1023,12 +1030,12 @@
       nav.before(notes);
       ReadingNotes.mount(notes,th,tr,key=>scene.dispatch("open",key));
     }
-    if (th.propositions?.length) {
+    const linked=(th.crosslist||[]).filter(pid=>!th.extensions?.includes(pid));
+    if (th.propositions?.length || linked.length) {
       const section=document.createElement("section");
       section.className="proposition-list";
       const heading=document.createElement("h3");
       heading.textContent=tr("命题与 Lean 声明","Propositions and Lean declarations");
-      section.append(heading);
       const list=document.createElement("ul");
       const zhTitles = {
         'QM-02.1':'变分下界','QM-02.2':'下界可达性',
@@ -1041,10 +1048,10 @@
         'PT-02.1':'平衡吉布斯能是各相吉布斯能的下凸包','PT-02.2':'两相混合能局部极值的公切线条件',
         'QF-10.1':'真空向量对非空菱形区域的局域代数具有循环性','QF-10.2':'类空分离条件下真空向量的分离性'
       };
-      for(const prop of th.propositions) {
+      function appendProposition(owner,prop,target=list) {
         const item=document.createElement("li"), link=document.createElement("a");
         link.dataset.proposition=prop.id;
-        link.href=prop.url || ("source.html?id="+encodeURIComponent(th.id)+"&lang="+(zh?"zh":"en")+(prop.line?"#L"+prop.line:""));
+        link.href=prop.url || ("source.html?id="+encodeURIComponent(owner.id)+"&lang="+(zh?"zh":"en")+(prop.line?"#L"+prop.line:""));
         link.target="_blank";link.rel="noopener";
         link.textContent=prop.id+" · "+(zh && zhTitles[prop.id] || prop.name)+" ↗";
         item.append(link);
@@ -1052,18 +1059,25 @@
         const kind=prop.kind==="statement" ? tr("仅陈述 · 未提供证明","Statement only · no proof")
           : tr("已编目","Indexed");
         const credit=prop.source ? importCredit(prop.source,prop.fixed_by,null,tr)
-          : th.status==="proved" && th.by ? tr("证明者为 ","Proved by ")+th.by : "";
+          : owner.status==="proved" && owner.by ? tr("证明者为 ","Proved by ")+owner.by : "";
         review.textContent=" · "+kind+(credit?" · "+credit:"")+(prop.reviewed
           ? tr(" · 命题审核："," · Statement review: ")+prop.reviewed
           : tr(" · 待人工科学审核"," · Human scientific review pending"));
         item.append(review);
-        if(Atlas.hasProof(th,prop)){
+        if (!prop.source && prop.kind!=="statement" && owner.sandbox?.declarations.includes(prop.lean)) {
+          const verified=document.createElement("small");
+          verified.lang="en";
+          verified.textContent="✓ Linux Sandbox Verified · "+owner.sandbox.bundle.slice(0,12);
+          verified.className="sandbox-mark";
+          item.append(verified);
+        }
+        if(Atlas.hasProof(owner,prop)){
           const refs=document.createElement("button");
           refs.dataset.proofRoot=prop.id;
           refs.textContent=tr("查引用","Trace references");
           refs.setAttribute("aria-label",prop.id+" · "+refs.textContent);
           refs.setAttribute("aria-haspopup","dialog");
-          refs.onclick=()=>Metamorphosis.open("interior",th,prop.id);
+          refs.onclick=()=>Metamorphosis.open("interior",owner,prop.id);
           item.append(refs);
         }
         if(prop.depends?.length){
@@ -1071,9 +1085,28 @@
           dependencies.textContent=tr(" · 前置命题："," · Prerequisites: ")+prop.depends.join(", ");
           item.append(dependencies);
         }
-        list.append(item);
+        target.append(item);
       }
-      section.append(list);nav.after(section);
+      if(th.propositions?.length){
+        for(const prop of th.propositions) appendProposition(th,prop);
+        section.append(heading,list);
+      }
+      function appendLinked(ids,label){
+        if(!ids?.length)return;
+        const title=document.createElement("h3");
+        title.className="extension-heading";
+        title.textContent=label;
+        const extra=document.createElement("ul");
+        for(const pid of ids){
+          const owner=byId.get(pid.split(".")[0]);
+          const prop=owner?.propositions?.find(p=>p.id===pid);
+          if(prop) appendProposition(owner,prop,extra);
+        }
+        section.append(title,extra);
+      }
+      appendLinked(th.extensions,tr("✦ Atlas 补证","✦ Extended by Atlas Coelestis"));
+      appendLinked(linked,tr("关联命题 · 以各命题的条件为准","Linked results · see individual hypotheses"));
+      nav.after(section);
     }
     const leaf=panel.querySelector(".leaf");
     mountExcerpt(leaf,th,tr);
@@ -1252,7 +1285,7 @@
     q.setAttribute("aria-label",L.search);
     q.placeholder = L.search; document.getElementById("lang").textContent = L.lang; document.getElementById("home").textContent = L.home;
     const lg = document.getElementById("legend");
-    const partial=stars.some(s=>s.status==='disputed')?tr('部分 / 陈述 / 存疑','Partial / statement / disputed'):tr('部分 / 仅陈述','Partial / statement');
+    const partial=stars.some(s=>s.status==='disputed')?tr('部分 / 陈述 / 存疑','Partial / statement / disputed'):tr('部分 / 证明稿 / 陈述','Partial / draft / statement');
     const legend=[statusLabel('proved'),statusLabel('imported'),partial,statusLabel('todo')];
     lg.innerHTML = legend.map((title,m) => `<canvas data-mag="${m}" style="width:18px;height:18px"></canvas><span>${title}</span>`).join("") + `<span class="hint">${L.hint}</span>`;
     hydrateChips(lg);
@@ -1331,7 +1364,6 @@
     Study.init(tools);
     Anatomia.init({...tools,proofData:readingData("anatomia.json")});
     Foundations.init(tools);
-    Scholars.init(tools);
     Lexicon.init(tools);
     Instruments.init({...tools,selectInRoom:th=>selectStar(th,true)});
     document.getElementById("loading").remove();

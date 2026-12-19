@@ -74,6 +74,15 @@ theorem sum_star_char_mul_char_mul_char_eq_finrank_invariants [FiniteDimensional
         (tprod (dual ρa) (tprod ρb ρc))) := by
   sorry
 
+/-- Formalization result · Vanishing multiplicity implies vanishing invariant tensor-product intertwiner space. -/
+theorem invariants_linHom_tprod_eq_bot [FiniteDimensional ℂ Va]
+    [FiniteDimensional ℂ Vb] [FiniteDimensional ℂ Vc]
+    (ρa : Representation ℂ G Va) (ρb : Representation ℂ G Vb) (ρc : Representation ℂ G Vc)
+    (hMult : (Fintype.card G : ℂ)⁻¹ *
+        ∑ g : G, starRingEnd ℂ (ρa.character g) * ρb.character g * ρc.character g = 0) :
+    invariants (linHom ρa (tprod ρb ρc)) = ⊥ := by
+  sorry
+
 /-- **SY-14.2 (no invariant in the direct product).** If the trivial multiplicity
 `(1/|G|) ∑_g conj(χ_a(g)) χ_b(g) χ_c(g)` is zero, then `Γ_a* ⊗ (Γ_b ⊗ Γ_c)` has no nonzero
 `G`-invariant vector. -/
@@ -95,6 +104,15 @@ theorem eq_zero_of_comp_tprod_eq [FiniteDimensional ℂ Va]
         ∑ g : G, starRingEnd ℂ (ρa.character g) * ρb.character g * ρc.character g = 0)
     (f : Vb ⊗[ℂ] Vc →ₗ[ℂ] Va) (hEquiv : ∀ g, f ∘ₗ tprod ρb ρc g = ρa g ∘ₗ f) :
     f = 0 := by
+  sorry
+
+omit [Fintype G] in
+/-- Formalization result · Projection onto an invariant subspace commutes with the unitary action. -/
+theorem starProjection_comm_of_unitary {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] (U : Representation ℂ G H)
+    (hUnitary : ∀ g x y, inner ℂ (U g x) (U g y) = inner ℂ x y) (A : Subrepresentation U)
+    (g : G) (v : H) :
+    A.toSubmodule.starProjection (U g v) = U g (A.toSubmodule.starProjection v) := by
   sorry
 
 /-- **SY-14.4 (vanishing-integral selection rule).** Let `G` act unitarily by `U` on a

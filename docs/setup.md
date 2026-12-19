@@ -18,7 +18,7 @@ The scripts use no third-party Python packages, so there is nothing to `pip inst
 `requirements.txt` exists only to say so. Python 3.11 is the minimum because the scripts use `tomllib`.
 
 Nothing else is required. The star map in `site/` is static HTML and needs only a browser and,
-for local viewing, `python3 -m http.server`. See the [star map guide](../site/README.md) for local preview and the optional compressed build, which also uses `cwebp`.
+for local viewing, `python3 scripts/serve_site.py`. See the [star map guide](../site/README.md) for local preview and the optional compressed build, which also uses `cwebp`.
 
 ## First setup
 

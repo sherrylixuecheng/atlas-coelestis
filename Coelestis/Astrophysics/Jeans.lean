@@ -135,13 +135,13 @@ lemma normSq_eq_sum (k : EuclideanSpace ℝ (Fin 3)) : ‖k‖ ^ 2 = ∑ j, k j 
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
   simp [Real.norm_eq_abs, sq_abs]
 
-lemma normSq_eq_sum_complex (k : EuclideanSpace ℝ (Fin 3)) :
+private lemma normSq_eq_sum_complex (k : EuclideanSpace ℝ (Fin 3)) :
     ((‖k‖ : ℂ)) ^ 2 = ∑ j, (k j : ℂ) * (k j : ℂ) := by
   have := congrArg (fun r : ℝ => (r : ℂ)) (normSq_eq_sum k)
   simp only [ofReal_pow, ofReal_sum] at this
   rw [this]; simp [sq]
 
-lemma waveDot_smul (k : EuclideanSpace ℝ (Fin 3)) (c : ℂ) :
+private lemma waveDot_smul (k : EuclideanSpace ℝ (Fin 3)) (c : ℂ) :
     waveDot k (fun j => c * k j) = c * (‖k‖ : ℂ) ^ 2 := by
   rw [normSq_eq_sum_complex, waveDot, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => by ring
@@ -177,7 +177,7 @@ lemma partialDeriv_planeWave (k : EuclideanSpace ℝ (Fin 3)) (ω A : ℂ) (t : 
     partialDeriv j (planeWave k ω A t) = fun x => I * k j * planeWave k ω A t x :=
   funext fun x => (hasDerivAt_planeWave_space k ω A t x j).deriv
 
-lemma partialDeriv_planeWave_mul (k : EuclideanSpace ℝ (Fin 3)) (ω A : ℂ) (t : ℝ) (j : Fin 3)
+private lemma partialDeriv_planeWave_mul (k : EuclideanSpace ℝ (Fin 3)) (ω A : ℂ) (t : ℝ) (j : Fin 3)
     (c : ℂ) :
     partialDeriv j (fun x => c * planeWave k ω A t x) =
       fun x => c * (I * k j * planeWave k ω A t x) := by

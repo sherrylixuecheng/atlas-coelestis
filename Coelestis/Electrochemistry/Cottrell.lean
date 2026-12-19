@@ -73,7 +73,7 @@ noncomputable def cottrellProfile (cStar D t x : ℝ) : ℝ :=
   cStar * erf (x / (2 * Real.sqrt (D * t)))
 
 /-- The Cottrell profile is DD-06's diffusion couple with `c₁ = −c*`, `c₂ = c*`. -/
-lemma cottrellProfile_eq_couple (cStar D t : ℝ) :
+private lemma cottrellProfile_eq_couple (cStar D t : ℝ) :
     cottrellProfile cStar D t = diffusionCoupleProfile (-cStar) cStar D t := by
   funext x; simp only [cottrellProfile, diffusionCoupleProfile]; ring
 

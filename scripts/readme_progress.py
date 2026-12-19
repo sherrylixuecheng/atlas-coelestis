@@ -8,7 +8,7 @@ import tomllib
 
 from check_catalog import check_explanations
 from export_concepts import load_concepts
-from graph import LINKS
+from graph import LINKS, fully_covered
 from survey.merge_screen import repo_key
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,9 +88,13 @@ def progress(entries, directions, explanations, checked):
     reviewed = sum(bool(t.get("reviewed")) and t["status"] in {"stated", "proved"}
                    for t in entries)
     counts = Counter(t["status"] for t in entries)
-    proved, upstream = counts["proved"], counts["imported"]
+    proved = counts["proved"]
+    upstream = sum(t["status"] in KINDS and fully_covered(t) for t in entries)
+    improved = counts["imported-improved"] + counts["imported-statement-extended"]
+    partial = counts["imported-partial"] + improved + counts["imported"] - upstream
+    extensions = {pid for t in entries for pid in t.get("extensions", [])}
     imported = sum(counts[k] for k in KINDS)
-    pending = counts["todo"] + counts["stated"] + counts["disputed"]
+    pending = counts["port-pending"] + counts["proof-written"] + counts["proved-partial"] + counts["todo"] + counts["stated"] + counts["disputed"]
     if proved + imported + pending != len(entries):
         raise ValueError("Unclassified catalogue status in README totals")
     covered = proved + upstream
@@ -124,18 +128,22 @@ def progress(entries, directions, explanations, checked):
             f"[**{len(props)} numbered propositions**](docs/proposition-candidates/) across **{parents} entries**. "
             f"Independent human reviews recorded for {prop_reviews}."
         )
+        summary += "<br>\n" + (
+            f"✦ **{improved} 条引入并拓展**，关联 Atlas 补证的 **{len(extensions)} 条命题**。这两项已计入以上统计。" if zh else
+            f"✦ **{improved} imported entries extended** with **{len(extensions)} Atlas propositions**. Both figures are included above."
+        )
         replace_block(ROOT / name, "database-summary", summary)
         face = ["全部理论", "本库证明", "上游引入", "待完成"] if zh else [
             "Catalogue", "Local", "Imported", "Pending"]
         values = (len(entries), proved, imported, pending)
         breakdown = [
             ("完整覆盖" if zh else "Full coverage", upstream),
-            ("部分覆盖" if zh else "Partial coverage", counts["imported-partial"]),
+            ("部分覆盖" if zh else "Partial coverage", partial),
             ("仅有陈述" if zh else "Statement only", counts["imported-statement"]),
         ]
         asset = f"docs/assets/progress-{language}.svg"
         (ROOT / asset).write_text(instrument(values, face, breakdown, zh), encoding="utf-8")
-        version = "-".join(map(str, (*values, upstream, counts["imported-partial"], counts["imported-statement"])))
+        version = "-".join(map(str, (*values, upstream, partial, counts["imported-statement"])))
         table = ("| " + " | ".join(face) + " |\n"
                  "|:---:|:---:|:---:|:---:|\n"
                  f"| **{len(entries)}** | **{proved}** | **{imported}** | **{pending}** |")
@@ -146,9 +154,13 @@ def progress(entries, directions, explanations, checked):
         table += "\n\n" + ("| 上游引入 | 条目数 |" if zh else "| Imported entries | Count |")
         table += "\n|---|---:|\n" + "\n".join(f"| {label} | {n} |" for label, n in breakdown)
         table += "\n\n" + (
-            f"待完成的条目中，{counts['todo']} 条待形式化，{counts['stated']} 条已有本库陈述，{counts['disputed']} 条存疑。"
-            if zh else f"Pending entries include {counts['todo']} awaiting formalization, {counts['stated']} with local statements only "
+            f"待完成的条目中，{counts['todo']} 条待补，{counts['port-pending']} 条源码已移植待核验，{counts['proof-written']} 条已有证明稿待核验，{counts['proved-partial']} 条已有本库部分证明，{counts['stated']} 条已有本库陈述，{counts['disputed']} 条存疑。"
+            if zh else f"Pending entries include {counts['todo']} awaiting work, {counts['port-pending']} with source ports pending verification, {counts['proof-written']} with drafts pending verification, {counts['proved-partial']} with partial local proofs, {counts['stated']} with local statements only "
             f"and {counts['disputed']} disputed entries."
+        )
+        table += "\n\n" + (
+            f"其中 **{counts['imported-statement-extended']}** 条属于上游陈述与本库拓展，按上表覆盖范围计数。"
+            if zh else f"Of these imports, **{counts['imported-statement-extended']}** have upstream statements and local extensions, counted by coverage above."
         )
         table += "\n\n" + (
             f"每个目录编号只计一次。本库 `proved` 条目列出 **{len(declarations)} 个不同的 Lean 定理名**。"
@@ -186,7 +198,7 @@ def progress(entries, directions, explanations, checked):
 
 
 # Survey coverage counts theories. The source ranking counts numbered propositions.
-KINDS = ("imported", "imported-partial", "imported-statement")
+KINDS = ("imported", "imported-improved", "imported-partial", "imported-statement", "imported-statement-extended")
 PLAN = {"require": ("Lake require", "Lake 依赖"), "vendored": ("local files", "本地源码"),
         "porting": ("being ported", "移植中"), "dependency": ("dependency", "依赖")}
 TEXT = {

@@ -62,6 +62,60 @@ class PropositionHistoryTest(unittest.TestCase):
         self.write([active()] if propositions is None else propositions)
         return self.commit()
 
+    def policy(self, changes="", stage="curation"):
+        path = self.root / "catalog/retired/numbering.toml"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(f'stage="{stage}"\n' + changes)
+
+    def test_curation_compacts_and_refills(self):
+        base = self.baseline([retired(), active("QM-02.2")])
+        self.write([active(), active("QM-02.2", "New")])
+        batch = '[[migration]]\nreason="compact"\nreuse=["QM-02.1"]\nmoves={"QM-02.2"="QM-02.1"}'
+        self.policy(batch)
+        head = self.commit()
+        self.check("--base", base, "--head", head)
+        self.policy()
+        self.check(succeeds=False, message="append-only")
+
+    def test_swap_is_simultaneous_and_preserves_the_declarations(self):
+        self.baseline([active(), active("QM-02.2", "Other")])
+        self.policy('[[migration]]\nreason="swap"\nmoves={"QM-02.1"="QM-02.2", "QM-02.2"="QM-02.1"}')
+        self.write([active(lean="Other"), active("QM-02.2")])
+        self.check()
+        self.write([active(lean="Changed"), active("QM-02.2")])
+        self.check(succeeds=False, message="reassigned")
+
+    def test_whole_theory_move_updates_children(self):
+        self.baseline()
+        self.policy('[[migration]]\nreason="organize"\nmoves={"QM-02"="QM-01"}')
+        path = self.root / "catalog/01_QuantumFoundations.toml"
+        path.write_text(path.read_text().replace("QM-02", "QM-01"))
+        self.check()
+
+    def test_reuse_requires_retirement_and_replacement(self):
+        self.baseline([retired()])
+        self.policy('[[migration]]\nreason="refill"\nreuse=["QM-02.1"]')
+        self.check(succeeds=False, message="active replacement")
+        self.write([active()])
+        self.check()
+        self.commit()
+        self.policy(('[[migration]]\nreason="refill"\nreuse=["QM-02.1"]\n') * 2)
+        self.check(succeeds=False, message="requires a retired ID")
+
+    def test_freeze_cannot_be_reversed_or_bypassed(self):
+        self.policy(stage="frozen")
+        self.baseline([retired()])
+        self.policy()
+        self.check(succeeds=False, message="freeze reversed")
+        self.policy('[[migration]]\nreason="refill"\nreuse=["QM-02.1"]', stage="frozen")
+        self.write([active()])
+        self.check(succeeds=False, message="frozen")
+
+    def test_occupied_destination(self):
+        self.baseline([active(), active("QM-02.2", "Other")])
+        self.policy('[[migration]]\nreason="move"\nmoves={"QM-02.1"="QM-02.2"}')
+        self.check(succeeds=False, message="occupied")
+
     def test_definition_cannot_silently_become_theorem(self):
         self.baseline([active(kind="statement")])
         self.write([active()])

@@ -2,7 +2,7 @@
 
 [kerr-recoil](https://github.com/tommac/kerr-recoil/tree/db76e8a8b480a573c34985836006141bfeab7c96), MIT, upstream v4.35.0. Unchanged files, no porting edits.
 
-The finite component model subtracts a prescribed emitted null momentum and takes zero emitted angular momentum in the selected spin identity. The energy bounds assume the explicit polynomial subextremality condition for the remnant. The selection concerns recoil kinematics and does not construct an emitted spectrum or dynamical spacetime. Author-deposited Zenodo v1.0.0: https://doi.org/10.5281/zenodo.24726670, Git commit db76e8a8b480a573c34985836006141bfeab7c96. Selected Lean source and both licence files match the versioned archive. MIT covers code in LICENSE-CODE, CC BY 4.0 covers the paper in LICENSE. Human scientific review pending.
+The finite component model subtracts a prescribed emitted null momentum and takes zero emitted angular momentum in the selected spin identity. The energy bounds assume the explicit polynomial subextremality condition for the remnant. The selection concerns recoil kinematics and does not construct an emitted spectrum or dynamical spacetime. The recoil mass identity GR-35.1 is a single-emission case of the four-momentum conservation kinematics in SR-13. Human scientific review pending.
 
 - Selected · [KerrRecoil/Poincare.lean](https://github.com/tommac/kerr-recoil/blob/db76e8a8b480a573c34985836006141bfeab7c96/KerrRecoil/Poincare.lean)
 

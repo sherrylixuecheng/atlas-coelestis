@@ -22,9 +22,12 @@ assert.equal(api.hitTest([{node: selected, screen: {x: 10, y: 10}}], 30, 30), nu
 
 const listeners = new Map();
 const arcs = [];
+const labels = [];
+const strokes = [];
 let curves = 0;
 const ctx = {save(){}, restore(){}, translate(){}, rotate(){}, quadraticCurveTo(){curves++;},
-  fillText(){}, strokeText(){}, setTransform() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fillRect() {},
+  fillText(label){labels.push(label);}, strokeText(){}, setTransform() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
+  stroke(){strokes.push({ink:this.strokeStyle, alpha:this.globalAlpha});}, fillRect() {},
   createRadialGradient() { return {addColorStop() {}}; },
   arc(x, y, radius) { arcs.push([x, y, radius]); }, fill() {}};
 const canvas = {
@@ -113,3 +116,25 @@ const [px,py]=arcs.find(a=>a[2]===7);
 for(const type of ['pointerdown','pointerup'])listeners.get(type)({button:0,pointerId:4,clientX:px,clientY:py});
 assert.equal(hits.at(-1),'B');
 family.destroy();
+
+// Cluster labels and bridge emphasis share the actual scene's membership.
+const universe = api.mount(canvas, {
+  nodes:[
+    {id:'A',x:0,y:0,z:-5,status:'proved',cluster:'A'},
+    {id:'B',x:-.25,y:0,z:-5,status:'proved',cluster:'A'},
+    {id:'C',x:.25,y:0,z:-5,status:'proved',cluster:'C'}
+  ],
+  edges:[{from:'A',to:'B',type:'depends'},{from:'A',to:'C',type:'depends'}]
+}, {
+  labels:[{id:'A',ids:['A','B'],x:0,y:0,z:-5,text:'A · 2'}],
+  onSelect: node => selections.push(node)
+});
+universe.setMotion(false);
+assert.ok(labels.includes('A · 2'));
+const [internal, bridge] = strokes.filter(entry => entry.ink === '#b5dcff').slice(-2);
+assert.ok(internal.alpha > bridge.alpha, 'unselected bridges are quieter than internal relations');
+universe.focus('A');
+assert.equal(selections.at(-1).cluster, 'A');
+assert.equal(strokes.filter(entry => entry.ink === '#ffdfa7').at(-1).alpha, .94,
+  'selected theory highlights bridges along with internal relations');
+universe.destroy();

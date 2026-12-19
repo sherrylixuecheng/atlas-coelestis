@@ -1,0 +1,34 @@
+{
+  "area": "DynamicTheoryFEP",
+  "searched": "Pinned author-tag module inspection",
+  "entries": [
+    {
+      "name": "Dynamic-Theory-FEP",
+      "url": "https://github.com/dsteele3141/Dynamic-Theory-FEP",
+      "kind": "library",
+      "license": "MIT",
+      "lean_version": "v4.34.1",
+      "last_push": "unknown",
+      "size": "1 selected Lean module(s)",
+      "sorry": "selected closure checked",
+      "directions": [
+        {
+          "n": 15,
+          "items": [
+            "SM-33.1: Free-energy decomposition into the log partition term and relative entropy against the Gibbs measure",
+            "SM-33.2: Free energy is bounded below by −T log Z for positive temperature",
+            "SM-33.3: The Gibbs tilt is the unique equality case of the positive-temperature free-energy bound"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/dsteele3141/Dynamic-Theory-FEP/tree/1f8d731939c61f949c67d4ed330676aa0202e736",
+        "https://github.com/dsteele3141/Dynamic-Theory-FEP/blob/1f8d731939c61f949c67d4ed330676aa0202e736/LICENSE",
+        "https://github.com/dsteele3141/Dynamic-Theory-FEP/blob/1f8d731939c61f949c67d4ed330676aa0202e736/code/lean/GibbsVariationalContinuous.lean"
+      ],
+      "notes": "Author git tag v1 at the recorded commit. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}
