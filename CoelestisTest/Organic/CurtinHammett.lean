@@ -1,4 +1,5 @@
 import Coelestis.Organic.CurtinHammett
+import CoelestisTest.Organic.PreEquilibriumFixture
 
 /-!
 # Tests for OR-04 · Curtin–Hammett principle
@@ -17,29 +18,12 @@ import Coelestis.Organic.CurtinHammett
 
 namespace Coelestis.Organic.Test
 
-open Real
+open Real CoelestisTest.Organic.PreEquilibriumFixture
 
-/-- Conformer `A` along the pre-equilibrium trajectory. -/
-noncomputable def A₀ (t : ℝ) : ℝ := exp (-(7 / 3) * t)
-/-- Conformer `B = 2 A`. -/
-noncomputable def B₀ (t : ℝ) : ℝ := 2 * exp (-(7 / 3) * t)
 /-- Product of `A`. -/
 noncomputable def PA₀ (t : ℝ) : ℝ := 3 / 7 * (1 - exp (-(7 / 3) * t))
 /-- Product of `B`. -/
 noncomputable def PB₀ (t : ℝ) : ℝ := 18 / 7 * (1 - exp (-(7 / 3) * t))
-
-theorem hasDerivAt_decay (x : ℝ) :
-    HasDerivAt (fun s => exp (-(7 / 3) * s)) (exp (-(7 / 3) * x) * (-(7 / 3))) x := by
-  simpa using ((hasDerivAt_id x).const_mul (-(7 / 3) : ℝ)).exp
-
-theorem pre : ∀ t, B₀ t = 2 * A₀ t := fun _ => rfl
-
-theorem mass : ∀ t, HasDerivAt (fun s => A₀ s + B₀ s) (-(1 * A₀ t + 3 * B₀ t)) t := by
-  intro t
-  have h : HasDerivAt (fun s => A₀ s + B₀ s) _ t :=
-    (hasDerivAt_decay t).add ((hasDerivAt_decay t).const_mul 2)
-  convert h using 1
-  simp only [A₀, B₀]; ring
 
 theorem init : 0 < A₀ 0 + B₀ 0 := by norm_num [A₀, B₀]
 

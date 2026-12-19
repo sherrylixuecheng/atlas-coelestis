@@ -98,7 +98,7 @@ theorem normSq_firstOrderAmplitude_resonant (hbar : ℝ) (V : ℂ) (t : ℝ) :
 open scoped FourierTransform
 
 /-- The triangle function `Λ(x) = max(0, 1 − |x|)`, whose Fourier transform is `sinc²`. -/
-noncomputable def triangle (x : ℝ) : ℂ := ((max 0 (1 - |x|) : ℝ) : ℂ)
+private noncomputable def triangle (x : ℝ) : ℂ := ((max 0 (1 - |x|) : ℝ) : ℂ)
 
 private lemma continuous_triangle : Continuous triangle := by unfold triangle; fun_prop
 

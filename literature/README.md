@@ -1,5 +1,9 @@
 # Literature discovery and verification
 
+[中文](#zh) · [English](#en)
+
+<a id="en"></a>
+
 Search by publication and review each proposition separately. One work may support several claims, and a claim may need several sources. The discovery tools leave the catalogue and review decisions unchanged.
 
 ## Admission criteria
@@ -50,3 +54,42 @@ ref_roles = [
 Use `ref` for unique bibliography keys. Each optional `ref_roles` record needs a listed key, one role, a passage or software locator, and a scope note. Omit `propositions` for theory-level context. A list narrows the link to active or explicitly cross-listed propositions. A citation alone does not establish who first discovered a theory or whether its Lean statement has passed review. Keep `from`, `by` and `reviewed` independent.
 
 Run `python3 scripts/check_catalog.py` and then `python3 scripts/export_sky.py`. See [provenance](../docs/provenance.md) for attribution and review rules.
+
+---
+
+<a id="zh"></a>
+
+## 中文说明：文献发现与核验
+
+按出版物检索，逐命题审查。一项工作可以支持多个主张，一个主张也可能需要多个来源。发现工具不改变目录及审核决定。
+
+### 入库标准
+
+1. **科学背景。** 明确赋予结果意义的物理量、化学体系、材料性质或量子信息任务。
+2. **来源。** 追溯到论文、书籍或权威综述，登记作者、年份、标题、标识和版本。署名归属前阅读引用段落。
+3. **陈述。** 明确对象、量词、参数及等号条件，区分定理、模型假设、经验定律和数值观察。
+4. **范围。** 给出单位、归一化、边界及初始条件、近似和不覆盖部分，区分输入与结论。
+5. **重叠。** 比较目录、已引入代码、[导入记录](../docs/imports.md)、[普查](../docs/generated/census.md)和 Mathlib。复用等价结果，说明特例、推广或近似改变了什么。
+6. **证据。** 登记相关页码、公式或定理、额外推导、勘误和未解决缺口。证据不足的主张暂缓；Lean 就绪情况与人工决定、审核人、日期和理由分开。
+
+识别主张类型及决定性条件。定律或定理须明确模型；判据须逐个写明蕴涵方向；界或恒等式须核对常数和等号；存在性或唯一性须固定解空间；演化或守恒须明确时间区间；模型对应须说明映射保留什么；近似或极限须给收敛或误差条件；反例须明确排除的主张。
+
+例如，[PL-02](../catalog/45_Plasma.toml)区分线性化下导出的屏蔽长度与平面指数解。[三维点电荷结果](../Coelestis/Plasma/DebyeYukawa.lean)使用不同几何。归属任一结果前，核对来源中的确切方程。
+
+### 参考文献队列与检索
+
+在仓库根目录使用 Python 3.11 或更新版本运行上方命令块。它依次展示队列生成、Crossref/OpenAlex/arXiv 检索、参考文献及被引关系查询、缓存合并与离线核验。
+
+队列命令会覆盖 `build/reference-queue/` 中三份本地清单，查找缺失的 `ref`。编辑前重读当前条目，笔记另存。检索将查询发送给所选提供方；需要时使用 `OPENALEX_API_KEY`。arXiv 请求至少间隔三秒。使用 `--refresh` 前保存旧缓存。
+
+合并读取本地缓存。引用边由引用作品指向被引作品。标识冲突、标题匹配、勘误和撤稿需人工检查。未匹配到结果不能证明新颖性。
+
+离线核验读取 `literature/reviews/` 的本地记录。检查队列目录中的 `pending.json` 和 `lean-files.json`；未匹配的标识是待审线索。一份文件可能含有来源不同的多个结果。
+
+### 引用角色
+
+`catalog/refs/<catalogue stem>.bib` 中的键使用 API 元数据。按每项工作的具体用途选择 `original`、`proof`、`model`、`derivation`、`conjecture`、`background` 或 `formalization`；未知角色不分类。上方 TOML 示例以 `conjecture` 说明论文提出问题，而 QI-49.1 处理 `2 ≤ s ≤ q` 的反转矩阵情形。
+
+`ref` 保存唯一的文献键。每条可选 `ref_roles` 记录须使用已列出的键，包含一个角色、文段或软件定位及范围说明。理论层面的背景不填 `propositions`；填写列表则将关联限定为有效或明确交叉列出的命题。引用本身不能证明谁最先发现某理论，也不能证明 Lean 陈述通过审核。`from`、`by`、`reviewed` 独立维护。
+
+运行 `python3 scripts/check_catalog.py`，再运行 `python3 scripts/export_sky.py`。署名与审核规则见[来源追踪](../docs/provenance.md)。

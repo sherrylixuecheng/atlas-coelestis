@@ -626,7 +626,8 @@ private theorem torusReflect_invol (j : Fin d) (x : Fin d → ZMod L) :
   · subst hk; simp [fssTorusReflect]
   · simp [fssTorusReflect, hk]
 
-private theorem val_neg_one_sub [NeZero L] (a : ZMod L) : (-1 - a).val = L - 1 - a.val := by
+/-- The natural representative of the reflected coordinate on the cyclic lattice. -/
+lemma fss_val_neg_one_sub [NeZero L] (a : ZMod L) : (-1 - a).val = L - 1 - a.val := by
   have ha := ZMod.val_lt a
   have hcast : (-1 - a : ZMod L) = ((L - 1 - a.val : ℕ) : ZMod L) := by
     rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega), ZMod.natCast_self,
@@ -641,7 +642,7 @@ private theorem torusHalf_reflect [NeZero L] (hEven : Even L) (j : Fin d)
   obtain ⟨M, hM⟩ := hEven
   have ha := ZMod.val_lt (x j)
   simp only [fssTorusReflect, Function.update_self]
-  rw [val_neg_one_sub]
+  rw [fss_val_neg_one_sub]
   omega
 
 private theorem torusReflect_sub (j : Fin d) (x y : Fin d → ZMod L) :

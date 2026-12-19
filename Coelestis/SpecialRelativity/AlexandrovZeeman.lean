@@ -1023,4 +1023,91 @@ theorem alexandrov_zeeman_iff (hd : 2 ≤ d) (f : Lorentz.Vector d ≃ Lorentz.V
   rintro ⟨c, hc, Λ, hΛ, a, hfx⟩ x y
   rw [hfx, hfx, causallyFollows_conformal_iff hc hΛ]
 
+/-! ### 3. A non-affine causal automorphism in `1 + 1` dimensions -/
+
+/-- An increasing piecewise-linear bijection of `ℝ`. -/
+private noncomputable def φ (u : ℝ) : ℝ := if 0 ≤ u then 2 * u else u
+/-- Its inverse. -/
+private noncomputable def ψ (u : ℝ) : ℝ := if 0 ≤ u then u / 2 else u
+
+private theorem ψ_φ (u : ℝ) : ψ (φ u) = u := by
+  unfold φ ψ; split_ifs <;> linarith
+
+private theorem φ_ψ (u : ℝ) : φ (ψ u) = u := by
+  unfold φ ψ; split_ifs <;> linarith
+
+private theorem φ_le_iff (a b : ℝ) : φ a ≤ φ b ↔ a ≤ b := by
+  unfold φ; split_ifs <;> constructor <;> intro h <;> linarith
+
+/-- Null coordinates `u = t + x`, `v = t − x` in `1 + 1` dimensions. -/
+private def nu (p : Lorentz.Vector 1) : ℝ := p (Sum.inl 0) + p (Sum.inr 0)
+/-- See `nu`. -/
+private def nv (p : Lorentz.Vector 1) : ℝ := p (Sum.inl 0) - p (Sum.inr 0)
+
+/-- The vector with null coordinates `(u, v)`. -/
+private noncomputable def ofNull (u v : ℝ) : Lorentz.Vector 1 := fun μ => Sum.elim (fun _ => (u + v) / 2) (fun _ => (u - v) / 2) μ
+
+private theorem ofNull_nu_nv (p : Lorentz.Vector 1) : ofNull (nu p) (nv p) = p := by
+  funext μ
+  rcases μ with i | i <;> rw [Subsingleton.elim i 0] <;> simp [ofNull, nu, nv]
+
+private theorem nu_ofNull (u v : ℝ) : nu (ofNull u v) = u := by simp [ofNull, nu]; ring
+private theorem nv_ofNull (u v : ℝ) : nv (ofNull u v) = v := by simp [ofNull, nv]; ring
+
+/-- `(u, v) ↦ (φ u, v)` as a bijection of `1 + 1` Minkowski space. -/
+private noncomputable def bend : Lorentz.Vector 1 ≃ Lorentz.Vector 1 where
+  toFun p := ofNull (φ (nu p)) (nv p)
+  invFun p := ofNull (ψ (nu p)) (nv p)
+  left_inv p := by simp only [nu_ofNull, nv_ofNull, ψ_φ, ofNull_nu_nv]
+  right_inv p := by simp only [nu_ofNull, nv_ofNull, φ_ψ, ofNull_nu_nv]
+
+/-- In `1 + 1` dimensions the causal order is the product order of the null coordinates. -/
+private theorem causallyFollows_iff_null (p q : Lorentz.Vector 1) :
+    causallyFollows p q ↔ nu p ≤ nu q ∧ nv p ≤ nv q := by
+  rw [Minkowski.causallyFollows_iff_norm, EuclideanSpace.norm_eq, Fin.sum_univ_one]
+  simp only [Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
+  change |(q - p) (Sum.inr 0)| ≤ (q - p) (Sum.inl 0) ↔ _
+  rw [apply_sub, apply_sub, abs_le]
+  unfold nu nv
+  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+
+private theorem bend_causal : ∀ x y, causallyFollows x y ↔ causallyFollows (bend x) (bend y) := by
+  intro x y
+  rw [causallyFollows_iff_null, causallyFollows_iff_null]
+  change _ ↔ nu (ofNull _ _) ≤ nu (ofNull _ _) ∧ nv (ofNull _ _) ≤ nv (ofNull _ _)
+  rw [nu_ofNull, nu_ofNull, nv_ofNull, nv_ofNull, φ_le_iff]
+
+/-- `bend` is not a dilation of a Lorentz transformation followed by a translation: an affine map
+satisfies `f e + f (-e) = 2 f 0`, while `bend e + bend (-e) = e` and `bend 0 = 0` for the null
+vector `e` with `(u, v) = (1, 0)`. -/
+private theorem bend_not_affine : ¬ ∃ c : ℝ, 0 < c ∧ ∃ Λ : LorentzGroup 1, LorentzGroup.IsOrthochronous Λ ∧
+    ∃ a : Lorentz.Vector 1, ∀ x, bend x = c • (Λ • x) + a := by
+  rintro ⟨c, _, Λ, _, a, hf⟩
+  set e := ofNull 1 0
+  have hsum : bend e + bend (-e) = (2 : ℝ) • bend 0 := by
+    rw [hf, hf, hf, Lorentz.Vector.smul_neg, Lorentz.Vector.smul_zero]
+    generalize Λ • e = w
+    module
+  have he : bend e = ofNull 2 0 := by
+    change ofNull (φ (nu e)) (nv e) = _
+    rw [nu_ofNull, nv_ofNull]; norm_num [φ]
+  have hne : bend (-e) = ofNull (-1) 0 := by
+    change ofNull (φ (nu (-e))) (nv (-e)) = _
+    have h1 : nu (-e) = -1 := by simp [nu, e, ofNull]; ring
+    have h2 : nv (-e) = 0 := by simp [nv, e, ofNull]
+    rw [h1, h2]; norm_num [φ]
+  have h0 : bend 0 = 0 := by
+    change ofNull (φ (nu 0)) (nv 0) = 0
+    funext μ; rcases μ with i | i <;> simp [ofNull, nu, nv, φ]
+  rw [he, hne, h0, _root_.smul_zero] at hsum
+  have := congrFun hsum (Sum.inl 0)
+  norm_num [ofNull] at this
+
+/-- In `1 + 1` dimensions the conclusion of the Alexandrov–Zeeman theorem fails. -/
+theorem zeeman_fails_in_two_dimensions : ∃ f : Lorentz.Vector 1 ≃ Lorentz.Vector 1,
+    (∀ x y, causallyFollows x y ↔ causallyFollows (f x) (f y)) ∧
+      ¬ ∃ c : ℝ, 0 < c ∧ ∃ Λ : LorentzGroup 1, LorentzGroup.IsOrthochronous Λ ∧
+        ∃ a : Lorentz.Vector 1, ∀ x, f x = c • (Λ • x) + a :=
+  ⟨bend, bend_causal, bend_not_affine⟩
+
 end Coelestis.SpecialRelativity

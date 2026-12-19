@@ -1,5 +1,4 @@
--- Reuse the proved ℓ² eigenstate, whose summability witness is compared with the solution.
-import Coelestis.SolidElectronic.StarkLadderOrthogonal
+import CoelestisStatements.SolidElectronic.StarkLadderOrthogonal
 import Mathlib.Analysis.Analytic.Order
 
 /-!
@@ -38,10 +37,5 @@ Bessel ladder. Hence that span is the entire lattice Hilbert space. -/
 theorem stark_unit_closed_span (t Δ : ℝ) (hΔ : Δ ≠ 0) :
     ⊤ ≤ (Submodule.span ℂ (Set.range (starkUnitState t Δ))).topologicalClosure := by
   sorry
-
-/-- The integer ladder, with the common normalization, is a Hilbert basis. -/
-noncomputable def starkHilbertBasis (t Δ : ℝ) (hΔ : Δ ≠ 0) :
-    HilbertBasis ℤ ℂ (lp (fun _ : ℤ => ℂ) 2) :=
-  HilbertBasis.mk (stark_unit_orthonormal t Δ hΔ) (stark_unit_closed_span t Δ hΔ)
 
 end Coelestis.SolidElectronic

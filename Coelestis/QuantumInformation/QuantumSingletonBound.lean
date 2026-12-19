@@ -1,3 +1,4 @@
+import CoelestisShared.VonNeumannEntropy
 import QuantumInfo.Entropy.SSA
 import QuantumInfo.Entropy.Relative
 
@@ -272,26 +273,19 @@ theorem qsb_sum_rot {X Y Z : Type*} [Fintype X] [Fintype Y] [Fintype Z]
 
 /-! ### Von Neumann entropy facts (product states, maximally mixed state) -/
 
-/-- Entropy is additive on product states (as in `Coelestis.Nonequilibrium.LandauerBound`). -/
+/-- Entropy is additive on product states. -/
 theorem qsb_Sᵥₙ_prod {d₁ d₂ : Type*} [Fintype d₁] [DecidableEq d₁] [Fintype d₂]
-    [DecidableEq d₂] (ρ : MState d₁) (σ : MState d₂) : Sᵥₙ (ρ ⊗ᴹ σ) = Sᵥₙ ρ + Sᵥₙ σ := by
-  have h := qMutualInfo_as_qRelativeEnt (ρ ⊗ᴹ σ)
-  rw [MState.traceRight_prod_eq, MState.traceLeft_prod_eq, qRelEntropy_self] at h
-  have h0 : qMutualInfo (ρ ⊗ᴹ σ) = 0 := EReal.coe_eq_zero.mp h
-  simp only [qMutualInfo, MState.traceRight_prod_eq, MState.traceLeft_prod_eq] at h0
-  linarith
+    [DecidableEq d₂] (ρ : MState d₁) (σ : MState d₂) : Sᵥₙ (ρ ⊗ᴹ σ) = Sᵥₙ ρ + Sᵥₙ σ :=
+  CoelestisShared.VonNeumannEntropy.prod ρ σ
 
 theorem qsb_Sᵥₙ_ofClassical {d : Type*} [Fintype d] [DecidableEq d]
-    (p : ProbDistribution d) : Sᵥₙ (MState.ofClassical p) = Hₛ p := by
-  rw [Sᵥₙ_eq_trace_cfc_negMulLog]
-  have h_diag : (MState.ofClassical p).M = HermitianMat.diagonal ℂ (fun x => p x) := rfl
-  rw [h_diag, HermitianMat.cfc_diagonal, HermitianMat.trace_diagonal]
-  simp [Hₛ, H₁]
+    (p : ProbDistribution d) : Sᵥₙ (MState.ofClassical p) = Hₛ p :=
+  CoelestisShared.VonNeumannEntropy.ofClassical p
 
 /-- The maximally mixed state on `d` has entropy `log |d|`. -/
 theorem qsb_Sᵥₙ_uniform {d : Type*} [Fintype d] [DecidableEq d] [Nonempty d] :
-    Sᵥₙ (MState.uniform : MState d) = Real.log (Finset.univ.card (α := d)) := by
-  rw [MState.uniform, qsb_Sᵥₙ_ofClassical, Hₛ_uniform]
+    Sᵥₙ (MState.uniform : MState d) = Real.log (Finset.univ.card (α := d)) :=
+  CoelestisShared.VonNeumannEntropy.uniform (d := d)
 
 theorem qsb_uniform_m {d : Type*} [Fintype d] [DecidableEq d] [Nonempty d] (i j : d) :
     (MState.uniform : MState d).m i j = if i = j then ((Fintype.card d : ℂ))⁻¹ else 0 := by

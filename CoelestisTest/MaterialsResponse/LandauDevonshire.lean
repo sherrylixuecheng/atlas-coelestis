@@ -8,7 +8,7 @@ import Coelestis.MaterialsResponse.LandauDevonshire
    susceptibility theorem applies and gives `χ = 1`.
 2. **Known answer, second order**: `a = 1`, `T₀ = 2`, `b = 1`, `c = 0`. At `T = 1` the spontaneous
    polarization is `P_s = √(1·1/1) = 1` and `χ⁻¹ = −1 + 3 = 2 = 2a(T₀ − T)`; at `T = 3`,
-   `χ⁻¹(0) = 1 = a(T − T₀)`: ratio `2`.
+   `χ⁻¹(0) = 1 = a(T − T₀)`: ratio `2`. The below-transition field branches have slopes `1/2` and reach `±2` at fields `±6`.
 3. **Known answer, first order**: `a = 1`, `T₀ = 0`, `b = −4`, `c = 3`. Then
    `T_c = 3·16/(16·3) = 1`, the jump is `√(−3b/(4c)) = √1 = 1`, `F(1) = 1/2 − 1 + 1/2 = 0 = F(0)` at
    `T_c`, and `χ⁻¹(0) = 1`, `χ⁻¹(1) = 1 − 12 + 15 = 4` at `T_c`.
@@ -47,6 +47,48 @@ example : landauDevonshireInvSusceptibility 1 2 1 0 1 1 = 2 * 1 * (2 - 1) :=
 
 example : landauDevonshireInvSusceptibility 1 2 1 0 3 0 = 1 := by
   norm_num [landauDevonshireInvSusceptibility]
+
+/-- In the broken-symmetry quartic model the two field branches start at ±1, have slopes 1/2,
+and reach the global equilibria ±2 at field ±6. -/
+example : ∃ Pplus Pminus : ℝ → ℝ,
+    Pplus 0 = 1 ∧ Pminus 0 = -1 ∧
+    (∀ E, 0 ≤ E → IsMinOn (landauDevonshireFreeEnergy 1 2 1 0 E 1) univ (Pplus E)) ∧
+    (∀ E, E ≤ 0 → IsMinOn (landauDevonshireFreeEnergy 1 2 1 0 E 1) univ (Pminus E)) ∧
+    HasDerivWithinAt Pplus (1 / 2) (Ici 0) 0 ∧
+    HasDerivWithinAt Pminus (1 / 2) (Iic 0) 0 ∧ Pplus 6 = 2 ∧ Pminus (-6) = -2 := by
+  obtain ⟨Pplus, Pminus, hplus0, hminus0, hminPlus, hminMinus, hderivPlus, hderivMinus⟩ :=
+    susceptibility_landauDevonshire_below (a := 1) (T₀ := 2) (b := 1) (T := 1)
+      one_pos one_pos (by norm_num)
+  norm_num at hplus0 hminus0 hderivPlus hderivMinus
+  refine ⟨Pplus, Pminus, hplus0, hminus0, hminPlus, hminMinus,
+    by norm_num; exact hderivPlus, by norm_num; exact hderivMinus, ?_, ?_⟩
+  · have hstate := landauDevonshireField_eq_of_isMinOn (hminPlus 6 (by norm_num))
+    have hfactor : (Pplus 6 - 2) * ((Pplus 6 + 1)^2 + 2) = 0 := by
+      unfold landauDevonshireField at hstate
+      linear_combination hstate
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hfactor).resolve_right (by positivity))
+  · have hstate := landauDevonshireField_eq_of_isMinOn (hminMinus (-6) (by norm_num))
+    have hfactor : (Pminus (-6) + 2) * ((Pminus (-6) - 1)^2 + 2) = 0 := by
+      unfold landauDevonshireField at hstate
+      linear_combination hstate
+    have := (mul_eq_zero.mp hfactor).resolve_right (by positivity)
+    linarith
+
+/-- The two half-line branches give a global selection that jumps at zero field. -/
+example : ∃ P : ℝ → ℝ, P 0 = 1 ∧
+    (∀ E, IsMinOn (landauDevonshireFreeEnergy 1 2 1 0 E 1) univ (P E)) ∧
+    ¬ ContinuousAt P 0 := by
+  obtain ⟨Pplus, Pminus, hplus0, -, hminPlus, hminMinus, -, -⟩ :=
+    susceptibility_landauDevonshire_below (a := 1) (T₀ := 2) (b := 1) (T := 1)
+      one_pos one_pos (by norm_num)
+  let P (E : ℝ) := if 0 ≤ E then Pplus E else Pminus E
+  have hmin (E : ℝ) : IsMinOn (landauDevonshireFreeEnergy 1 2 1 0 E 1) univ (P E) := by
+    by_cases hE : 0 ≤ E
+    · simpa [P, hE] using hminPlus E hE
+    · simpa [P, hE] using hminMinus E (le_of_lt (lt_of_not_ge hE))
+  refine ⟨P, ?_, hmin, no_continuous_global_quartic_selection one_pos one_pos (by norm_num) P hmin⟩
+  norm_num [P] at hplus0 ⊢
+  exact hplus0
 
 /-- Test 3: `T_c = 1`. -/
 theorem tc_eq_one : landauDevonshireTc 1 0 (-4) 3 = 1 := by

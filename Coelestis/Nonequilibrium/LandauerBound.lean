@@ -1,3 +1,4 @@
+import CoelestisShared.VonNeumannEntropy
 import QM.Finite.GibbsVariational
 import QuantumInfo.Entropy.SSA
 import QuantumInfo.Operators.Unitary
@@ -85,33 +86,10 @@ noncomputable def work {dS dR : Type*} [Fintype dS] [DecidableEq dS] [Fintype dR
 
 /-! ### Facts about von Neumann entropy -/
 
-/-- Entropy is additive on product states: the mutual information of `ρ ⊗ σ` is the relative
-entropy of `ρ ⊗ σ` to itself, which is zero. -/
-private theorem Sᵥₙ_prod {d₁ d₂ : Type*} [Fintype d₁] [DecidableEq d₁] [Fintype d₂]
-    [DecidableEq d₂] (ρ : MState d₁) (σ : MState d₂) : Sᵥₙ (ρ ⊗ᴹ σ) = Sᵥₙ ρ + Sᵥₙ σ := by
-  have h := qMutualInfo_as_qRelativeEnt (ρ ⊗ᴹ σ)
-  rw [traceRight_prod_eq, traceLeft_prod_eq, qRelEntropy_self] at h
-  have h0 : qMutualInfo (ρ ⊗ᴹ σ) = 0 := EReal.coe_eq_zero.mp h
-  simp only [qMutualInfo, traceRight_prod_eq, traceLeft_prod_eq] at h0
-  linarith
-
 /-- Entropy is invariant under unitary conjugation: the spectrum does not change. -/
 private theorem Sᵥₙ_uConj {d : Type*} [Fintype d] [DecidableEq d] (ρ : MState d) (U : 𝐔[d]) :
     Sᵥₙ (U ◃ ρ) = Sᵥₙ ρ := by
   simp [Sᵥₙ]
-
-/-- The entropy of a classical (diagonal) state is the Shannon entropy of its distribution. -/
-private theorem Sᵥₙ_ofClassical' {d : Type*} [Fintype d] [DecidableEq d]
-    (p : ProbDistribution d) : Sᵥₙ (MState.ofClassical p) = Hₛ p := by
-  rw [Sᵥₙ_eq_trace_cfc_negMulLog]
-  have h_diag : (MState.ofClassical p).M = HermitianMat.diagonal ℂ (fun x => p x) := rfl
-  rw [h_diag, HermitianMat.cfc_diagonal, HermitianMat.trace_diagonal]
-  simp [Hₛ, H₁]
-
-/-- The maximally mixed state on `d` has entropy `log |d|`. -/
-private theorem Sᵥₙ_uniform {d : Type*} [Fintype d] [DecidableEq d] [Nonempty d] :
-    Sᵥₙ (MState.uniform : MState d) = Real.log (Finset.univ.card (α := d)) := by
-  rw [MState.uniform, Sᵥₙ_ofClassical', Hₛ_uniform]
 
 /-! ### Landauer's principle -/
 
@@ -136,7 +114,7 @@ theorem entropy_balance {dS dR : Type*} [Fintype dS] [DecidableEq dS] [Fintype d
     [DecidableEq dR] (ρ : MState dS) (σ : MState dR) (U : 𝐔[dS × dR]) :
     Sᵥₙ ρ + Sᵥₙ σ ≤ Sᵥₙ (U ◃ (ρ ⊗ᴹ σ)).traceRight + Sᵥₙ (U ◃ (ρ ⊗ᴹ σ)).traceLeft := by
   have h := Sᵥₙ_subadditivity (U ◃ (ρ ⊗ᴹ σ))
-  rwa [Sᵥₙ_uConj, Sᵥₙ_prod] at h
+  rwa [Sᵥₙ_uConj, CoelestisShared.VonNeumannEntropy.prod] at h
 
 /-- **Landauer's principle (Reeb–Wolf form).** A system in state `ρ` interacts by a joint unitary
 `U` with a reservoir that starts in its Gibbs state at temperature `T` (`β = 1/(k_B T)`). The heat
@@ -170,7 +148,7 @@ theorem landauer_bound_classical {dS dR : Type*} [Fintype dS] [DecidableEq dS] [
       heat H (gibbsState hH (kB * T)⁻¹)
         (U ◃ (MState.ofClassical p ⊗ᴹ gibbsState hH (kB * T)⁻¹)).traceLeft := by
   have h := landauer_bound hH hkB hT (MState.ofClassical p) U
-  rwa [hFinal, Sᵥₙ_ofClassical', Sᵥₙ_ofClassical'] at h
+  rwa [hFinal, CoelestisShared.VonNeumannEntropy.ofClassical, CoelestisShared.VonNeumannEntropy.ofClassical] at h
 
 /-- **Erasure of one bit.** Resetting a bit that starts maximally mixed (each value with
 probability `1/2`) dissipates at least `k_B T ln 2`, less `k_B T` times the entropy left in the
@@ -183,7 +161,7 @@ theorem landauer_erasure_bit {dR : Type*} [Fintype dR] [DecidableEq dR] [Nonempt
       heat H (gibbsState hH (kB * T)⁻¹)
         (U ◃ (MState.uniform ⊗ᴹ gibbsState hH (kB * T)⁻¹)).traceLeft := by
   have h := landauer_bound hH hkB hT (MState.uniform : MState (Fin 2)) U
-  rw [Sᵥₙ_uniform] at h
+  rw [CoelestisShared.VonNeumannEntropy.uniform] at h
   simp only [Finset.card_univ, Fintype.card_fin, Nat.cast_ofNat] at h
   linarith
 
@@ -197,7 +175,7 @@ theorem landauer_erasure_bits {dR : Type*} [Fintype dR] [DecidableEq dR] [Nonemp
       heat H (gibbsState hH (kB * T)⁻¹)
         (U ◃ (MState.uniform ⊗ᴹ gibbsState hH (kB * T)⁻¹)).traceLeft := by
   have h := landauer_bound hH hkB hT (MState.uniform : MState (Fin n → Fin 2)) U
-  rw [Sᵥₙ_uniform] at h
+  rw [CoelestisShared.VonNeumannEntropy.uniform] at h
   simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat,
     Real.log_pow] at h
   linarith

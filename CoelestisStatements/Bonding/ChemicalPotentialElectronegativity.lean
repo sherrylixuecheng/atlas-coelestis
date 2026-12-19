@@ -1,4 +1,5 @@
 import CoelestisStatements.Bonding.ChemicalHardness
+import CoelestisStatements.Bonding.MullikenElectronegativity
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -134,6 +135,19 @@ theorem electronegativity_eq_neg_multiplier {ι : Type*} [Fintype ι] [Decidable
     (hAttain : E N₀ = F ρ₀) (hN : ∑ i, ρ₀ i = N₀) (hF : HasFDerivAt F F' ρ₀)
     (hE : DifferentiableAt ℝ E N₀) :
     ∃ μ : ℝ, (∀ v : ι → ℝ, F' v = μ * ∑ i, v i) ∧ HasDerivAt E μ N₀ ∧ -deriv E N₀ = -μ := by
+  sorry
+
+/-- **(CB-17.7) No differentiable upper contact at a strict convex kink.** If the left slope
+is strictly less than the right slope, then no Fréchet-differentiable finite-site functional
+can locally majorize the piecewise-linear energy and attain it at the kink. Restriction to
+one site direction gives an upper contact whose derivative would have to equal both slopes. -/
+theorem no_differentiable_upper_contact_at_kink {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)
+    (F : (ι → ℝ) → ℝ) (F' : (ι → ℝ) →L[ℝ] ℝ) (D : Set (ι → ℝ)) (ρ₀ : ι → ℝ)
+    (Em E0 Ep N₀ : ℝ) (hKink : electronAffinity E0 Ep < ionizationEnergy Em E0)
+    (hD : D ∈ 𝓝 ρ₀)
+    (hLower : ∀ ρ ∈ D, pieceLinEnergy Em E0 Ep ((∑ k, ρ k) - N₀) ≤ F ρ)
+    (hAttain : F ρ₀ = E0) (hN : ∑ k, ρ₀ k = N₀) (hF : HasFDerivAt F F' ρ₀) :
+    False := by
   sorry
 
 end Coelestis.Bonding

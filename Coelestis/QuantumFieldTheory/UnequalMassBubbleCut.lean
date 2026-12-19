@@ -182,10 +182,6 @@ theorem unequal_bubble_denominator_pos_below (m₁ m₂ s : ℝ) (hm₁ : 0 < m�
   have h2 : 0 < (x * m₁ - (1 - x) * m₂) ^ 2 := by positivity
   linarith
 
-private theorem unequal_bubble_mk (y ε : ℝ) :
-    ((y : ℂ) - (ε : ℂ) * I) = (⟨y, -ε⟩ : ℂ) := by
-  apply Complex.ext <;> simp
-
 /-- Finite-regulator jump: the real parts cancel, leaving `-2 i arg(y + iε)`. -/
 theorem unequal_bubble_log_jump (y ε : ℝ) (hε : 0 < ε) :
     Complex.log ((y : ℂ) - (ε : ℂ) * I) - Complex.log ((y : ℂ) - ((-ε : ℝ) : ℂ) * I) =

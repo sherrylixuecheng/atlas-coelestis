@@ -1,5 +1,7 @@
 # Atlas knowledge graph · 知识图谱
 
+[简体中文](knowledge-graph.zh-CN.md) · English
+
 The graph distinguishes curated scientific relations, explicit proposition prerequisites,
 and references recorded by the Lean export. A shared helper is a search signal. It does
 not create a catalogue edge. All commands below read one **committed data revision**.

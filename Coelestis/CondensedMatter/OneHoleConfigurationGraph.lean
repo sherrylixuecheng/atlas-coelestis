@@ -17,7 +17,7 @@ open scoped BigOperators
 
 namespace Coelestis.CondensedMatter
 
-theorem oneHole_spin_hop_inverse {ι : Type*} [DecidableEq ι] (i j : ι)
+private lemma oneHole_spin_hop_inverse {ι : Type*} [DecidableEq ι] (i j : ι)
     (σ : oneHoleSpinConfig i) :
     oneHoleSpinHop j i (oneHoleSpinHop i j σ) = σ := by
   have he : oneHoleOccupiedSwap j i = (oneHoleOccupiedSwap i j).symm := by

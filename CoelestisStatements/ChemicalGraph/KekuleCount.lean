@@ -1,6 +1,7 @@
 import CoelestisStatements.ChemicalGraph.Sachs
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-!
 # Kekulé structure count from the adjacency determinant (CG-06) — statements
@@ -134,5 +135,12 @@ theorem det_adjMatrix_eq_zero_of_odd (G : SimpleGraph V) [DecidableRel G.Adj]
 theorem det_adjMatrix_modEq_kekuleCount (G : SimpleGraph V) [DecidableRel G.Adj]
     (hBip : G.IsBipartite) : (G.adjMatrix ℤ).det ≡ (kekuleCount G : ℤ) [ZMOD 2] := by
   sorry
+
+/-- The ring condition holds for every acyclic graph. -/
+theorem ringCondition_of_isAcyclic {W : Type*} {G : SimpleGraph W} (h : G.IsAcyclic) :
+    ∀ (v : W) (p : G.Walk v v), p.IsCycle → ¬ 4 ∣ p.length :=
+  by
+  intro v p hp
+  exact absurd hp (h p)
 
 end Coelestis.ChemicalGraph

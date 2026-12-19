@@ -28,7 +28,7 @@ Open your local Atlas checkout and invoke `$atlas-lean` in Codex or `/atlas-lean
 
 翻开 [Lean 陈述 · Statements](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/CoelestisStatements/QuantumFoundations/Variational.lean)。这里的系统由非零有限维复空间上的厄米矩阵描述。先找量词，再打开[证明 · Proofs](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/Coelestis/QuantumFoundations/Variational.lean)和[测试 · Tests](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/CoelestisTest/QuantumFoundations/Variational.lean)。
 
-The model uses a Hermitian matrix on a nonzero finite-dimensional complex space. Read the quantifiers before opening the proofs.
+Open the [Lean statements](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/CoelestisStatements/QuantumFoundations/Variational.lean). The model uses a Hermitian matrix on a nonzero finite-dimensional complex space. Read the quantifiers before opening the [proofs](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/Coelestis/QuantumFoundations/Variational.lean) and [tests](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/CoelestisTest/QuantumFoundations/Variational.lean).
 
 | 声明 · Declaration | 读法 · Reading |
 |---|---|

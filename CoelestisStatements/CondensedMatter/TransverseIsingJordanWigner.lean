@@ -20,12 +20,6 @@ namespace Coelestis.CondensedMatter
 open Fermionic Matrix
 open scoped BigOperators
 
-/-- Adding one site to the Jordan–Wigner string adds its occupation sign. -/
-theorem ising_string_sign_next {n : ℕ} (j k : Fin n) (hjk : k.val = j.val + 1)
-    (s : FockIndex n) :
-    stringSign k s = stringSign j s * bitSign (s j) := by
-  sorry
-
 /-- The transverse field is a same-site Majorana bilinear. -/
 theorem transverse_ising_field_majoranas {n : ℕ} (j : Fin n) :
     majorana (Sum.inl j) * majorana (Sum.inr j) = Complex.I • pauliZ j := by

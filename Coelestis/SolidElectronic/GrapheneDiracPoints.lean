@@ -470,4 +470,31 @@ theorem honeycombUpperBand_diracK'_linear {t a : ℝ} (ht : 0 ≤ t) (ha : 0 < a
   calc _ ≤ t * (3 * a ^ 2 * (q.1 ^ 2 + q.2 ^ 2)) := mul_le_mul_of_nonneg_left h ht
     _ = _ := by ring
 
+/-- `f(0) = 3`: all three bond phases are `1` at the zone centre. -/
+theorem honeycombStructureFactor_zero (a : ℝ) : honeycombStructureFactor a (0, 0) = 3 := by
+  simp [honeycombStructureFactor]
+
+/-- At the zone-edge midpoint, `|f(M)| = 1` at `M = (2π/(3a), 0)`. -/
+theorem norm_honeycombStructureFactor_M {a : ℝ} (ha : a ≠ 0) :
+    ‖honeycombStructureFactor a (2 * Real.pi / (3 * a), 0)‖ = 1 := by
+  have hf : honeycombStructureFactor a (2 * Real.pi / (3 * a), 0) =
+      exp (I * ((Real.pi / 3 : ℝ) : ℂ)) * (2 + exp (I * ((-Real.pi : ℝ) : ℂ))) := by
+    simp only [honeycombStructureFactor, Fin.sum_univ_three, honeycombBondVector,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+      Matrix.tail_cons]
+    have e1 : 2 * Real.pi / (3 * a) * (a / 2) + 0 * (Real.sqrt 3 * a / 2) = Real.pi / 3 := by
+      field_simp; ring
+    have e2 : 2 * Real.pi / (3 * a) * (a / 2) + 0 * -(Real.sqrt 3 * a / 2) = Real.pi / 3 := by
+      field_simp; ring
+    have e3 : 2 * Real.pi / (3 * a) * -a + 0 * 0 = Real.pi / 3 + -Real.pi := by
+      field_simp; ring
+    rw [e1, e2, e3, ofReal_add, mul_add, exp_add]
+    ring
+  have hpi : exp (I * ((-Real.pi : ℝ) : ℂ)) = -1 := by
+    rw [mul_comm, exp_mul_I, ← ofReal_cos, ← ofReal_sin, Real.cos_neg, Real.sin_neg,
+      Real.cos_pi, Real.sin_pi]
+    simp
+  rw [hf, hpi, norm_mul, norm_exp_I_mul_ofReal]
+  norm_num
+
 end Coelestis.SolidElectronic

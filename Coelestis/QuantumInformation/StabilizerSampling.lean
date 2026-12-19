@@ -381,7 +381,8 @@ private lemma undo_mat (g : GkGate n) : gkCircuitMat (gkUndo g) = (gkGateMat g)�
       constructor <;> rintro rfl <;> rw [gkCnotFlip_flip j t hjt]
     simp [gkCnot, Matrix.conjTranspose_apply, he]
 
-private lemma circuit_append (A B : List (GkGate n)) :
+/-- Circuit matrices multiply with the later gates on the left. -/
+lemma gkCircuitMat_append (A B : List (GkGate n)) :
     gkCircuitMat (A ++ B) = gkCircuitMat B * gkCircuitMat A := by
   induction A with
   | nil => simp [gkCircuitMat]
@@ -394,7 +395,7 @@ theorem gkDecoder_spec (C : List (GkGate n)) :
   | cons g gs ih =>
     have h : gkDecoder (g :: gs) = gkDecoder gs ++ gkUndo g := by
       simp [gkDecoder]
-    rw [h, circuit_append, undo_mat, ih.1, gkCircuitMat, conjTranspose_mul]
+    rw [h, gkCircuitMat_append, undo_mat, ih.1, gkCircuitMat, conjTranspose_mul]
     have hg : (gkUndo g).length ≤ 3 := by cases g <;> simp [gkUndo]
     simp only [List.length_append, List.length_cons]
     exact ⟨True.intro, by have := ih.2; omega⟩

@@ -263,6 +263,13 @@ theorem refDet_overlap (Φ : Fin N → Fin (N + V) → ℂ) :
   ext i b
   simp [refOrb, occBlock, dotProduct, Pi.single_apply]
 
+/-- The reference Slater determinant has unit self-overlap, including for zero electrons. -/
+theorem refDet_overlap_self (N V : ℕ) : star (refDet N V) ⬝ᵥ strV (refOrb N V) = 1 := by
+  rw [refDet_overlap]
+  convert det_one (n := Fin N) (R := ℂ)
+  ext i b
+  simp [occBlock, refOrb, Pi.single_apply, Matrix.one_apply, Fin.castAdd_inj]
+
 private lemma occBlock_thoulessOrb (t : Matrix (Fin V) (Fin N) ℂ) :
     occBlock (thoulessOrb t) = 1 := by
   ext i b

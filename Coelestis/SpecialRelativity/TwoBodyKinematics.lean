@@ -40,21 +40,9 @@ is `c` times this. -/
 noncomputable def twoBodyMomentum (M m₁ m₂ : ℝ) : ℝ :=
   √((M ^ 2 - (m₁ + m₂) ^ 2) * (M ^ 2 - (m₁ - m₂) ^ 2)) / (2 * M)
 
-private lemma rest_timeComponent (m : ℝ) {c : ℝ} (hc : 0 < c) :
-    (fourMomentum m c 0).timeComponent = m * c := by
-  rw [fourMomentum_timeComponent, energy_zero]; field_simp
-
-private lemma rest_spatialPart (m c : ℝ) : (fourMomentum m c 0).spatialPart = 0 := by
-  rw [fourMomentum_spatialPart]; simp [momentum]
-
-private lemma minkowskiProduct_rest (m : ℝ) {c : ℝ} (hc : 0 < c) (k : Lorentz.Vector 3) :
-    ⟪k, fourMomentum m c 0⟫ₘ = k.timeComponent * (m * c) := by
-  rw [minkowskiProduct_eq_timeComponent_spatialPart, rest_timeComponent m hc,
-    rest_spatialPart, inner_zero_right, sub_zero]
-
 private lemma rest_self (m : ℝ) {c : ℝ} (hc : 0 < c) :
     ⟪fourMomentum m c 0, fourMomentum m c 0⟫ₘ = m ^ 2 * c ^ 2 := by
-  rw [minkowskiProduct_rest m hc, rest_timeComponent m hc]; ring
+  rw [minkowskiProduct_fourMomentum_zero m hc, fourMomentum_zero_timeComponent m hc]; ring
 
 private lemma spatialPart_add' (u v : Lorentz.Vector 3) :
     (u + v).spatialPart = u.spatialPart + v.spatialPart := rfl
@@ -102,7 +90,7 @@ theorem mandelstamS_fixedTarget {ma mb c : ℝ} (hc : 0 < c) {pa : Lorentz.Vecto
     (hpa : ⟪pa, pa⟫ₘ = ma ^ 2 * c ^ 2) :
     mandelstamS pa (fourMomentum mb c 0) =
       ma ^ 2 * c ^ 2 + mb ^ 2 * c ^ 2 + 2 * (c * pa.timeComponent) * mb := by
-  rw [mandelstamS, minkowskiProduct_add_self, hpa, minkowskiProduct_rest mb hc, rest_self mb hc]
+  rw [mandelstamS, minkowskiProduct_add_self, hpa, minkowskiProduct_fourMomentum_zero mb hc, rest_self mb hc]
   ring
 
 /-- **Invariant-mass bound.** For on-shell, future-directed four-momenta `p i` with masses
@@ -150,8 +138,8 @@ private lemma cm_components {M c : ℝ} (hc : 0 < c) {p₁ p₂ : Lorentz.Vector
     p₁.timeComponent + p₂.timeComponent = M * c ∧ p₂.spatialPart = -p₁.spatialPart := by
   have ht := congrArg Lorentz.Vector.timeComponent hcons
   have hs := congrArg Lorentz.Vector.spatialPart hcons
-  rw [rest_timeComponent M hc, timeComponent_add'] at ht
-  rw [rest_spatialPart, spatialPart_add'] at hs
+  rw [fourMomentum_zero_timeComponent M hc, timeComponent_add'] at ht
+  rw [fourMomentum_zero_spatialPart, spatialPart_add'] at hs
   refine ⟨ht.symm, ?_⟩
   rw [eq_neg_iff_add_eq_zero, add_comm]; exact hs.symm
 
@@ -250,10 +238,10 @@ theorem exists_twoBody_iff {M m₁ m₂ c : ℝ} (hc : 0 < c) (hM : 0 < M) (hm�
       rcases μ with i | i
       · obtain rfl : i = 0 := Subsingleton.elim i 0
         show (fourMomentum M c 0).timeComponent = _
-        rw [rest_timeComponent M hc, axisVector_add_inl]
+        rw [fourMomentum_zero_timeComponent M hc, axisVector_add_inl]
         field_simp; ring
       · have h0 : fourMomentum M c 0 (Sum.inr i) = 0 := by
-          have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v i) (rest_spatialPart M c)
+          have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v i) (fourMomentum_zero_spatialPart M c)
           simpa [spatialPart_apply_eq_toCoord] using this
         rw [h0]
         fin_cases i <;> simp [axisVector]

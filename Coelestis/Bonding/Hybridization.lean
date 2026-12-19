@@ -182,7 +182,7 @@ private lemma spHybrid_three (u : EuclideanSpace ℝ (Fin 3)) :
   rw [spHybrid, h4, hybrid, h34]
 
 /-- The `s` orbital, the first vector of the valence basis. -/
-noncomputable def sOrbital : EuclideanSpace ℝ (Fin 4) := EuclideanSpace.single 0 1
+private noncomputable def sOrbital : EuclideanSpace ℝ (Fin 4) := EuclideanSpace.single 0 1
 
 lemma inner_sOrbital_left (a : ℝ) (u : EuclideanSpace ℝ (Fin 3)) :
     inner ℝ sOrbital (hybrid a u) = a := by

@@ -234,14 +234,14 @@ variable (M)
 /-- `e^{-r/2M}` as a function of `w = X² − T²`. -/
 def krE (w : ℝ) : ℝ := exp (-kruskalR M w / (2 * M))
 
-def krA (w : ℝ) : ℝ := 2 * M * (2 * M + kruskalR M w) * krE M w / kruskalR M w ^ 2
-def krB (w : ℝ) : ℝ := -(8 * M ^ 2 * krE M w / kruskalR M w ^ 2)
-def krC (w : ℝ) : ℝ := -(kruskalR M w / (4 * M))
-def krdA (w : ℝ) : ℝ :=
+private def krA (w : ℝ) : ℝ := 2 * M * (2 * M + kruskalR M w) * krE M w / kruskalR M w ^ 2
+private def krB (w : ℝ) : ℝ := -(8 * M ^ 2 * krE M w / kruskalR M w ^ 2)
+private def krC (w : ℝ) : ℝ := -(kruskalR M w / (4 * M))
+private def krdA (w : ℝ) : ℝ :=
   -(4 * M ^ 2 * (8 * M ^ 2 + 4 * M * kruskalR M w + kruskalR M w ^ 2) * krE M w ^ 2 /
     kruskalR M w ^ 4)
-def krdB (w : ℝ) : ℝ := 16 * M ^ 3 * (4 * M + kruskalR M w) * krE M w ^ 2 / kruskalR M w ^ 4
-def krdC (w : ℝ) : ℝ := -(M * krE M w / kruskalR M w)
+private def krdB (w : ℝ) : ℝ := 16 * M ^ 3 * (4 * M + kruskalR M w) * krE M w ^ 2 / kruskalR M w ^ 4
+private def krdC (w : ℝ) : ℝ := -(M * krE M w / kruskalR M w)
 def krdF (w : ℝ) : ℝ := -(64 * M ^ 4 * (2 * M + kruskalR M w) * krE M w ^ 2 / kruskalR M w ^ 3)
 
 variable {M}
@@ -318,7 +318,7 @@ private lemma krF_hasDerivAt (hM : 0 < M) {w : ℝ} (hw : -1 < w) :
 /-! ## C: partial derivatives and Christoffel symbols -/
 
 /-- `∂_k w` for `w = y₁² − y₀²`. -/
-def wD (k : Fin 4) (x : Fin 4 → ℝ) : ℝ :=
+private def wD (k : Fin 4) (x : Fin 4 → ℝ) : ℝ :=
   (if k = 1 then 2 * x 1 else 0) - (if k = 0 then 2 * x 0 else 0)
 
 private lemma hasFDerivAt_w {f : ℝ → ℝ} {f' : ℝ} {x : Fin 4 → ℝ}
@@ -390,7 +390,7 @@ private lemma pd_lin_sin (j k : Fin 4) {f : ℝ → ℝ} {f' : ℝ} {x : Fin 4 �
 variable (M)
 
 /-- Expected Christoffel symbols in Kruskal coordinates `(T, X, θ, φ)`. -/
-def krΓ (i j k : Fin 4) (y : Fin 4 → ℝ) : ℝ :=
+private def krΓ (i j k : Fin 4) (y : Fin 4 → ℝ) : ℝ :=
   if i = 0 ∧ j = 0 ∧ k = 0 then y 0 * krA M (y 1 ^ 2 - y 0 ^ 2)
   else if i = 0 ∧ ((j = 0 ∧ k = 1) ∨ (j = 1 ∧ k = 0)) then -(y 1 * krA M (y 1 ^ 2 - y 0 ^ 2))
   else if i = 0 ∧ j = 1 ∧ k = 1 then y 0 * krA M (y 1 ^ 2 - y 0 ^ 2)
@@ -413,7 +413,7 @@ def krΓ (i j k : Fin 4) (y : Fin 4 → ℝ) : ℝ :=
 def krRegion : Set (Fin 4 → ℝ) := {y | y 0 ^ 2 - y 1 ^ 2 < 1 ∧ sin (y 2) ≠ 0}
 
 /-- Coordinate derivatives `∂_k g_ii` of the Kruskal metric. -/
-def krDD (k i : Fin 4) (y : Fin 4 → ℝ) : ℝ :=
+private def krDD (k i : Fin 4) (y : Fin 4 → ℝ) : ℝ :=
   if i = 0 then -(krdF M (y 1 ^ 2 - y 0 ^ 2) * wD k y)
   else if i = 1 then krdF M (y 1 ^ 2 - y 0 ^ 2) * wD k y
   else if i = 2 then 8 * M ^ 2 * krE M (y 1 ^ 2 - y 0 ^ 2) * wD k y
@@ -463,17 +463,17 @@ lemma christoffel_kr (hM : 0 < M) {y : Fin 4 → ℝ} (hy : y ∈ krRegion) (i j
     simp [krΓ, krDD, kruskalD, kruskalF_R, wD, krA, krB, krC, krdF] <;> field_simp <;> ring
 
 /-- Derivative of `y j * f(w)` along `∂_m`. -/
-def linD (j m : Fin 4) (f f' : ℝ) (x : Fin 4 → ℝ) : ℝ :=
+private def linD (j m : Fin 4) (f f' : ℝ) (x : Fin 4 → ℝ) : ℝ :=
   (if m = j then f else 0) + x j * (f' * wD m x)
 
 /-- Derivative of `y j * f(w) * sin² θ` along `∂_m`. -/
-def linSD (j m : Fin 4) (f f' : ℝ) (x : Fin 4 → ℝ) : ℝ :=
+private def linSD (j m : Fin 4) (f f' : ℝ) (x : Fin 4 → ℝ) : ℝ :=
   linD j m f f' x * sin (x 2) ^ 2 + x j * f * (if m = 2 then 2 * sin (x 2) * cos (x 2) else 0)
 
 variable (M)
 
 /-- Coordinate derivatives `∂_m Γ^i_{jk}` of the expected Christoffel symbols. -/
-def krDΓ (m i j k : Fin 4) (x : Fin 4 → ℝ) : ℝ :=
+private def krDΓ (m i j k : Fin 4) (x : Fin 4 → ℝ) : ℝ :=
   let w := x 1 ^ 2 - x 0 ^ 2
   if i = 0 ∧ j = 0 ∧ k = 0 then linD 0 m (krA M w) (krdA M w) x
   else if i = 0 ∧ ((j = 0 ∧ k = 1) ∨ (j = 1 ∧ k = 0)) then -linD 1 m (krA M w) (krdA M w) x
@@ -633,7 +633,7 @@ theorem kruskal_isVacuumSolution (hM : 0 < M) :
 variable (M)
 
 /-- `dS/dr`. -/
-def kruskalS' (r : ℝ) : ℝ :=
+private def kruskalS' (r : ℝ) : ℝ :=
   1 / (2 * M) / (2 * √(r / (2 * M) - 1)) * exp (r / (4 * M)) +
     √(r / (2 * M) - 1) * (exp (r / (4 * M)) * (1 / (4 * M)))
 

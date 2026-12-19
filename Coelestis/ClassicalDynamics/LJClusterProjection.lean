@@ -65,7 +65,7 @@ private theorem projected_pair_le (X : Config 8) (i j k : Fin 8)
     have hdiv := attractive_projection_bound X i j k haxis hfar
     change |d / q| ≤ (22 / 25 : ℝ) at hdiv
     have hi : q⁻¹ ≤ 1 := by
-      simpa using (inv_le_inv₀ (by norm_num : (0 : ℝ) < 1) hq).2 hfar
+      simpa only [inv_one] using (inv_le_inv₀ hq (by norm_num : (0 : ℝ) < 1)).2 hfar
     have hy : y ≤ 1 := by
       simpa [y] using pow_le_pow_left₀ (inv_nonneg.mpr hq.le) hi 3
     have hy0 : 0 ≤ y := pow_nonneg (inv_nonneg.mpr hq.le) 3
@@ -88,12 +88,17 @@ private theorem projected_pair_le (X : Config 8) (i j k : Fin 8)
         rw [mul_comm (y - y ^ 2)]
         exact hquad
   · have hi : 1 ≤ q⁻¹ := by
-      simpa using (inv_le_inv₀ hq (by norm_num : (0 : ℝ) < 1)).2 (le_of_not_ge hfar)
+      simpa only [inv_one] using
+        (inv_le_inv₀ (by norm_num : (0 : ℝ) < 1) hq).2 (lt_of_not_ge hfar).le
     have hy : 1 ≤ y := by
       simpa [y] using pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1) hi 3
-    have htop : y ≤ (58 / 25 : ℝ) :=
-      (pow_le_pow_left₀ (inv_nonneg.mpr hq.le) ((inv_le_inv₀ hc hq).2 hcut.le) 3).trans
-        (by norm_num)
+    have hinv : q⁻¹ ≤ ((2173 / 2500 : ℝ) ^ 2)⁻¹ :=
+      (inv_le_inv₀ hq hc).2 hcut.le
+    have htop : y ≤ (58 / 25 : ℝ) := by
+      calc
+        y ≤ (((2173 / 2500 : ℝ) ^ 2)⁻¹) ^ 3 :=
+          pow_le_pow_left₀ (inv_nonneg.mpr hq.le) hinv 3
+        _ ≤ _ := by norm_num
     have hsign : 0 ≤ y ^ 2 - y := by
       nlinarith only [mul_nonneg (show 0 ≤ y from by linarith only [hy]) (sub_nonneg.mpr hy)]
     -- The difference between the majorant and the repulsive virial is decreasing here.

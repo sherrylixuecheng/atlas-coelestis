@@ -438,4 +438,61 @@ theorem orthonormal_bandGauge {U : AddChar G ℂ → Matrix (Fin J) (Fin J) ℂ}
 
 end Lattice
 
+section PlaneBand
+
+open QM.Finite
+
+variable {G : Type*} [AddCommGroup G] [Fintype G]
+
+/-- One band of plane waves on one orbital per cell, `ψ_k(R) = N^{-1/2} e^{ik·R}`. -/
+noncomputable def planeBand : Fin 1 → AddChar G ℂ → EuclideanSpace ℂ (G × Unit) :=
+  fun _ => planeWave
+
+private lemma star_mul_self' (k : AddChar G ℂ) (R : G) : star (k R) * k R = 1 := by
+  rw [show star (k R) = k (-R) by rw [AddChar.map_neg_eq_conj]; rfl,
+    ← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one]
+
+lemma periodicPart_planeBand (n : Fin 1) (k : AddChar G ℂ) :
+    periodicPart (planeBand (G := G) n) k = WithLp.toLp 2 fun _ => blochNorm G := by
+  ext p
+  show star (k p.1) * (blochNorm G * k p.1) = blochNorm G
+  linear_combination blochNorm G * star_mul_self' k p.1
+
+private lemma inner_const :
+    ⟪(WithLp.toLp 2 fun _ => blochNorm G : EuclideanSpace ℂ (G × Unit)),
+      WithLp.toLp 2 fun _ => blochNorm G⟫_ℂ = 1 := by
+  rw [PiLp.inner_apply]
+  simp only [RCLike.inner_apply, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
+    Fintype.card_unit, mul_one, nsmul_eq_mul]
+  rw [mul_comm (blochNorm G), ← Complex.star_def, blochNorm_sq]
+  have : (Fintype.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  field_simp
+
+lemma planeBand_orthonormal (k : AddChar G ℂ) :
+    Orthonormal ℂ fun n => planeBand (G := G) n k := by
+  rw [orthonormal_iff_ite]
+  intro i j
+  rw [if_pos (Subsingleton.elim i j)]
+  simpa [planeBand] using (orthonormal_iff_ite.mp (planeWave_orthonormal (G := G))) k k
+
+/-- Known answer: every overlap of the empty-lattice band is `1`. -/
+theorem overlapMatrix_planeBand {B : Type*} (bChar : B → AddChar G ℂ) (k : AddChar G ℂ)
+    (b : B) : overlapMatrix (planeBand (G := G)) bChar k b = 1 := by
+  ext i j
+  rw [Subsingleton.elim i j, Matrix.one_apply_eq]
+  simp only [overlapMatrix, periodicPart_planeBand, inner_const]
+
+/-- Known answer: the empty-lattice band has `Ω_I = 0`. -/
+theorem spreadI_planeBand {B : Type*} [Fintype B] (bChar : B → AddChar G ℂ) (w : B → ℝ) :
+    spreadI w (overlapMatrix (planeBand (G := G)) bChar) = 0 := by
+  simp [spreadI, overlapMatrix_planeBand]
+
+/-- Known answer: the empty-lattice band has total spread `Ω = 0`. -/
+theorem spread_planeBand {B : Type*} [Fintype B] {d : ℕ} (bChar : B → AddChar G ℂ)
+    (w : B → ℝ) (bVec : B → Fin d → ℝ) :
+    spread w bVec (overlapMatrix (planeBand (G := G)) bChar) = 0 := by
+  simp [spread, secondMoment, wannierCentre, overlapMatrix_planeBand]
+
+end PlaneBand
+
 end Coelestis.SolidElectronic

@@ -121,7 +121,44 @@ theorem landauState_linearIndependent (m e B : ℝ) (hMass : 0 < m) (hCharge : 0
 
 section Ladder
 
+lemma hasDerivAt_sliceX {G : ℝ × ℝ → ℂ} {G' : ℝ × ℝ →L[ℝ] ℂ} {x y : ℝ}
+    (hG : HasFDerivAt G G' (x, y)) : HasDerivAt (fun x' => G (x', y)) (G' (1, 0)) x := by
+  have hLine : HasDerivAt (fun x' : ℝ => ((x', y) : ℝ × ℝ)) ((1, 0) : ℝ × ℝ) x :=
+    (hasDerivAt_id x).prodMk (hasDerivAt_const x y)
+  exact hG.comp_hasDerivAt x hLine
+
+lemma hasDerivAt_sliceY {G : ℝ × ℝ → ℂ} {G' : ℝ × ℝ →L[ℝ] ℂ} {x y : ℝ}
+    (hG : HasFDerivAt G G' (x, y)) : HasDerivAt (fun y' => G (x, y')) (G' (0, 1)) y := by
+  have hLine : HasDerivAt (fun y' : ℝ => ((x, y') : ℝ × ℝ)) ((0, 1) : ℝ × ℝ) y :=
+    (hasDerivAt_const y x).prodMk (hasDerivAt_id y)
+  exact hG.comp_hasDerivAt y hLine
+
+lemma kineticX_apply_of_hasDerivAt {α e B : ℝ} {g : ℝ → ℝ → ℂ} {x y : ℝ} {g' : ℂ}
+    (hg : HasDerivAt (fun x' => g x' y) g' x) :
+    kineticX α e B g x y = -(I * (ℏ : ℝ)) * g' + ((α * e * B * y : ℝ) : ℂ) * g x y := by
+  simp [kineticX, partialX, hg.deriv]
+
+lemma kineticY_apply_of_hasDerivAt {α e B : ℝ} {g : ℝ → ℝ → ℂ} {x y : ℝ} {g' : ℂ}
+    (hg : HasDerivAt (fun y' => g x y') g' y) :
+    kineticY α e B g x y = -(I * (ℏ : ℝ)) * g' - (((1 - α) * e * B * x : ℝ) : ℂ) * g x y := by
+  simp [kineticY, partialY, hg.deriv]
+
 variable {ψ : ℝ → ℝ → ℂ}
+
+lemma hasFDerivAt_uncurry (hψ : ContDiff ℝ 2 (Function.uncurry ψ)) (p : ℝ × ℝ) :
+    HasFDerivAt (Function.uncurry ψ) (fderiv ℝ (Function.uncurry ψ) p) p :=
+  ((hψ.differentiable (by norm_num)) p).hasFDerivAt
+
+/-- Pointwise form of `Πₓψ` in terms of the first derivative of `(Function.uncurry ψ)`. -/
+lemma kineticX_apply (α e B : ℝ) (hψ : ContDiff ℝ 2 (Function.uncurry ψ)) (x y : ℝ) :
+    kineticX α e B ψ x y =
+      -(I * (ℏ : ℝ)) * fderiv ℝ (Function.uncurry ψ) (x, y) (1, 0) + ((α * e * B * y : ℝ) : ℂ) * ψ x y :=
+  kineticX_apply_of_hasDerivAt (hasDerivAt_sliceX (hasFDerivAt_uncurry hψ (x, y)))
+
+lemma kineticY_apply (α e B : ℝ) (hψ : ContDiff ℝ 2 (Function.uncurry ψ)) (x y : ℝ) :
+    kineticY α e B ψ x y =
+      -(I * (ℏ : ℝ)) * fderiv ℝ (Function.uncurry ψ) (x, y) (0, 1) - (((1 - α) * e * B * x : ℝ) : ℂ) * ψ x y :=
+  kineticY_apply_of_hasDerivAt (hasDerivAt_sliceY (hasFDerivAt_uncurry hψ (x, y)))
 
 /-- Normalization `1 / √(2ħeB)` of the ladder operators. -/
 noncomputable def ladderScale (e B : ℝ) : ℝ := (√(2 * (ℏ : ℝ) * e * B))⁻¹
@@ -192,5 +229,15 @@ while `lowestLevelState_memLp` separately establishes square integrability for p
 theorem lowestLevelState_linearIndependent (e B : ℝ) :
     LinearIndependent ℂ (fun j : ℕ => lowestLevelState e B j) := by
   sorry
+
+theorem landauLevel_spacing (m e B : ℝ) (n : ℕ) :
+    landauLevel m e B (n + 1) - landauLevel m e B n = (ℏ : ℝ) * cyclotronFrequency m e B := by
+  sorry
+
+/-- The plane wave `y ↦ e^{iky}` as a character of the additive group of `ℝ`. -/
+noncomputable def planeWaveChar (k : ℝ) : Multiplicative ℝ →* ℂ where
+  toFun y := exp (I * k * (Multiplicative.toAdd y : ℝ))
+  map_one' := by simp
+  map_mul' a b := by simp [mul_add, Complex.exp_add]
 
 end Coelestis.AdvancedQuantum

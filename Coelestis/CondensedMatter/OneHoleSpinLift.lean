@@ -45,10 +45,6 @@ theorem oneHole_spin_hop_bijective {ι : Type*} [DecidableEq ι] (i j : ι) :
     funext a
     simp [oneHoleSpinHop]
 
-theorem oneHole_spin_hop_uniform {ι : Type*} [DecidableEq ι] (i j : ι) (b : Bool) :
-    oneHoleSpinHop i j (fun _ => b) = fun _ => b := by
-  rfl
-
 theorem oneHole_scalar_eigenvector_lift {ι : Type*} [Fintype ι] [DecidableEq ι]
     (W : ι → ι → ℝ) (p : ι → ℝ) («λ» : ℝ)
     (he : ∀ i, ∑ j, W i j * p j = «λ» * p i) :

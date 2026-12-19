@@ -1,4 +1,4 @@
-import CoelestisStatements.Organic.ZeroPointIsotopeEffect
+import Coelestis.Organic.ZeroPointIsotopeEffect
 
 /-!
 # Tests for the zero-point-energy kinetic isotope effect

@@ -2,6 +2,8 @@ import Coelestis.PhaseTransformations.LandauTheory
 import Coelestis.PhaseTransformations.Tricritical
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -24,7 +26,10 @@ local left inverse of `E(·)`; with continuity at `0` and `E'(P_eq(0)) ≠ 0`,
 *Second order.* For `c = 0`, `E = 0`: `F = landauFreeEnergy 0 (a(T − T₀)/2) (b/4)` (PT-07). Its
 minimizers are `0` for `a(T − T₀) ≥ 0` and `±√(−(a(T − T₀)/2)/(2·b/4)) = ±√(a(T₀ − T)/b)` otherwise.
 Below `T₀`, `bP² = a(T₀ − T)`, so `χ⁻¹ = a(T − T₀) + 3a(T₀ − T) = 2a(T₀ − T)`; above, `χ⁻¹(0) =
-a(T − T₀)`.
+a(T − T₀)`. For positive fields below `T₀`, the intermediate value theorem gives a stationary
+point above the positive spontaneous polarization. Factoring the energy difference proves global
+minimality, and the factored equation of state gives the limiting right-hand slope. Reflection
+gives the negative-field branch and its left-hand slope.
 
 *First order.* For `E = 0`: `F = sexticLandauFreeEnergy 0 (a(T − T₀)/2) (b/4) (c/6)` (PT-16), whose
 transition is at `a(T − T₀)/2 = (b/4)²/(4·c/6) = 3b²/(32c)`, i.e. `T = T_c = T₀ + 3b²/(16ac)`, with
@@ -181,20 +186,137 @@ theorem curieWeiss_landauDevonshire {a T₀ b T : ℝ} (ha : 0 < a) (hb : 0 < b)
   have h := hasDerivAt_equilibriumPolarization hmin hcont hne
   rwa [hχ] at h
 
-/-- **Susceptibility below `T₀`.** For `T < T₀` (`c = 0`, `a, b > 0`), every equilibrium branch
-`P_eq(E)` continuous at `E = 0` has zero-field susceptibility `χ = 1/(2a(T₀ − T))`. -/
+/-- **(MR-32.19) No continuous global quartic selection below the transition.** At fixed
+`T < T₀` with `a, b > 0` and `c = 0`, every selection of global minimizers is discontinuous
+at zero field. A nonzero field fixes the allowed sign of the polarization, while neither
+of the two zero-field minimizers vanishes. -/
+theorem no_continuous_global_quartic_selection {a T₀ b T : ℝ} (ha : 0 < a)
+    (hb : 0 < b) (hT : T < T₀) (P : ℝ → ℝ)
+    (hmin : ∀ E, IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (P E)) :
+    ¬ ContinuousAt P 0 := by
+  intro hcont
+  have hsign (E : ℝ) : 0 ≤ E * P E := by
+    have h := hmin E (mem_univ (-P E))
+    change landauDevonshireFreeEnergy a T₀ b 0 E T (P E) ≤
+      landauDevonshireFreeEnergy a T₀ b 0 E T (-P E) at h
+    have hEven : Even (4 : ℕ) := by decide
+    simp only [landauDevonshireFreeEnergy, even_two.neg_pow, hEven.neg_pow,
+      zero_mul, zero_div, add_zero] at h
+    linarith
+  have hright : 0 ≤ P 0 := by
+    apply ge_of_tendsto (hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0)))
+    filter_upwards [self_mem_nhdsWithin] with E hE
+    exact nonneg_of_mul_nonneg_right (hsign E) (show 0 < E from hE)
+  have hleft : P 0 ≤ 0 := by
+    apply le_of_tendsto (hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio 0)))
+    filter_upwards [self_mem_nhdsWithin] with E hE
+    exact nonpos_of_mul_nonneg_right (hsign E) (show E < 0 from hE)
+  have hs : 0 < √(a * (T₀ - T) / b) :=
+    sqrt_pos.mpr (div_pos (mul_pos ha (sub_pos.mpr hT)) hb)
+  rcases (landauDevonshire_isMinOn_iff_of_lt ha hb hT).mp (hmin 0) with h | h <;> linarith
+
+/-- **One-sided susceptibility below `T₀`.** For `T < T₀` (`c = 0`, `a, b > 0`), there
+are global equilibrium branches on the nonnegative and nonpositive field half-lines. They
+start at the positive and negative spontaneous polarizations, respectively, and both have
+one-sided zero-field susceptibility `χ = 1/(2a(T₀ − T))`. -/
 theorem susceptibility_landauDevonshire_below {a T₀ b T : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hT : T < T₀) {Peq : ℝ → ℝ}
-    (hmin : ∀ E, IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (Peq E))
-    (hcont : ContinuousAt Peq 0) :
-    HasDerivAt Peq (2 * a * (T₀ - T))⁻¹ 0 := by
-  have hχ : landauDevonshireInvSusceptibility a T₀ b 0 T (Peq 0) = 2 * a * (T₀ - T) :=
-    landauDevonshire_invSusceptibility_of_isMinOn_lt ha hb hT (hmin 0)
-  have hne : landauDevonshireInvSusceptibility a T₀ b 0 T (Peq 0) ≠ 0 := by
-    rw [hχ]
-    exact (mul_pos (mul_pos two_pos ha) (sub_pos.mpr hT)).ne'
-  have h := hasDerivAt_equilibriumPolarization hmin hcont hne
-  rwa [hχ] at h
+    (hT : T < T₀) :
+    ∃ Pplus Pminus : ℝ → ℝ,
+      Pplus 0 = √(a * (T₀ - T) / b) ∧
+      Pminus 0 = -√(a * (T₀ - T) / b) ∧
+      (∀ E, 0 ≤ E → IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (Pplus E)) ∧
+      (∀ E, E ≤ 0 → IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (Pminus E)) ∧
+      HasDerivWithinAt Pplus (2 * a * (T₀ - T))⁻¹ (Ici 0) 0 ∧
+      HasDerivWithinAt Pminus (2 * a * (T₀ - T))⁻¹ (Iic 0) 0 := by
+  classical
+  set s := √(a * (T₀ - T) / b)
+  set K := 2 * a * (T₀ - T)
+  have hA : 0 < a * (T₀ - T) := mul_pos ha (sub_pos.mpr hT)
+  have hs : 0 < s := sqrt_pos.mpr (div_pos hA hb)
+  have hK : 0 < K := by dsimp [K]; nlinarith only [hA]
+  have hs2 : b * s ^ 2 = a * (T₀ - T) := by
+    rw [show s ^ 2 = a * (T₀ - T) / b from sq_sqrt (div_nonneg hA.le hb.le),
+      mul_div_cancel₀ _ hb.ne']
+  let g (p : ℝ) := b * p * (p + s) * (p - s)
+  have hg (E : ℝ) (hE : 0 ≤ E) : ∃ p ∈ Icc s (s + E / K), g p = E := by
+    have hlen : 0 ≤ E / K := div_nonneg hE hK.le
+    have hbound : K ≤ b * (s + E / K) * (s + E / K + s) := by
+      calc
+        K = b * s * (s + s) := by dsimp [K]; linear_combination -2 * hs2
+        _ ≤ _ := by gcongr <;> exact le_add_of_nonneg_right hlen
+    have hend : E ≤ g (s + E / K) := calc
+      E = K * (E / K) := (mul_div_cancel₀ _ hK.ne').symm
+      _ ≤ g (s + E / K) := by
+        simpa only [g, add_sub_cancel_left] using mul_le_mul_of_nonneg_right hbound hlen
+    have hcont : Continuous g := by dsimp [g]; fun_prop
+    exact intermediate_value_Icc (le_add_of_nonneg_right hlen) hcont.continuousOn
+      ⟨by simpa [g] using hE, hend⟩
+  let P : ℝ → ℝ := fun E => if hE : 0 ≤ E then (hg E hE).choose else s
+  have hP (E : ℝ) (hE : 0 ≤ E) : P E ∈ Icc s (s + E / K) ∧ g (P E) = E := by
+    simpa only [P, dite_eq_left hE] using (hg E hE).choose_spec
+  have hP0 : P 0 = s := by
+    have h := (hP 0 le_rfl).1
+    exact le_antisymm (by simpa using h.2) h.1
+  have hmin (E : ℝ) (hE : 0 ≤ E) :
+      IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (P E) := by
+    intro q _
+    set p := P E
+    change landauDevonshireFreeEnergy a T₀ b 0 E T p ≤
+      landauDevonshireFreeEnergy a T₀ b 0 E T q
+    have hp : s ≤ p := (hP E hE).1.1
+    have hstate : b * p * (p + s) * (p - s) = E := (hP E hE).2
+    have hfactor :
+        landauDevonshireFreeEnergy a T₀ b 0 E T q -
+          landauDevonshireFreeEnergy a T₀ b 0 E T p =
+        b * (q - p)^2 * ((q + p)^2 + 2 * (p^2 - s^2)) / 4 := by
+      unfold landauDevonshireFreeEnergy
+      linear_combination (q - p) * hstate + (q^2 - p^2) / 2 * hs2
+    have hsq : 0 ≤ p^2 - s^2 := sub_nonneg.mpr (pow_le_pow_left₀ hs.le hp 2)
+    apply sub_nonneg.mp
+    rw [hfactor]
+    positivity
+  have hderiv : HasDerivWithinAt P K⁻¹ (Ici 0) 0 := by
+    rw [hasDerivWithinAt_iff_tendsto_slope]
+    have hUpper : Tendsto (fun E : ℝ => s + E / K) (𝓝[Ici 0 \ {0}] 0) (𝓝 s) := by
+      have h : ContinuousAt (fun E : ℝ => s + E / K) 0 := by fun_prop
+      simpa using h.tendsto.mono_left (nhdsWithin_le_nhds (s := Ici 0 \ {0}))
+    have hlim : Tendsto P (𝓝[Ici 0 \ {0}] 0) (𝓝 s) := by
+      apply tendsto_const_nhds.squeeze' hUpper
+      · filter_upwards [self_mem_nhdsWithin] with E hE
+        exact (hP E hE.1).1.1
+      · filter_upwards [self_mem_nhdsWithin] with E hE
+        exact (hP E hE.1).1.2
+    have hden : b * s * (s + s) = K := by dsimp [K]; linear_combination 2 * hs2
+    have hInv : Tendsto (fun E => (b * P E * (P E + s))⁻¹) (𝓝[Ici 0 \ {0}] 0) (𝓝 K⁻¹) := by
+      rw [← hden]
+      exact ((tendsto_const_nhds.mul hlim).mul (hlim.add_const s)).inv₀ (by positivity)
+    refine hInv.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with E hE
+    have hnonneg : 0 ≤ E := hE.1
+    have hne : E ≠ 0 := fun he => hE.2 (mem_singleton_iff.mpr he)
+    have hstate : b * P E * (P E + s) * (P E - s) = E := (hP E hnonneg).2
+    have hp : 0 < P E := hs.trans_le (hP E hnonneg).1.1
+    rw [slope_def_field, hP0, sub_zero]
+    field_simp [hne]
+    linarith only [hstate]
+  refine ⟨P, fun E => -P (-E), hP0, by simp [hP0], hmin, ?_, hderiv, ?_⟩
+  · intro E hE q _
+    have h := hmin (-E) (neg_nonneg.mpr hE) (mem_univ (-q))
+    change landauDevonshireFreeEnergy a T₀ b 0 (-E) T (P (-E)) ≤
+      landauDevonshireFreeEnergy a T₀ b 0 (-E) T (-q) at h
+    change landauDevonshireFreeEnergy a T₀ b 0 E T (-P (-E)) ≤
+      landauDevonshireFreeEnergy a T₀ b 0 E T q
+    have hreflect (q : ℝ) : landauDevonshireFreeEnergy a T₀ b 0 (-E) T (-q) =
+        landauDevonshireFreeEnergy a T₀ b 0 E T q := by
+      unfold landauDevonshireFreeEnergy
+      ring
+    rwa [← hreflect, ← hreflect, neg_neg]
+  · have hneg : HasDerivWithinAt (fun E : ℝ => -E) (-1) (Iic 0) 0 :=
+      (hasDerivAt_id' 0).fun_neg.hasDerivWithinAt
+    have hmaps : MapsTo (fun E : ℝ => -E) (Iic 0) (Ici 0) :=
+      fun _ hE => mem_Ici.mpr (neg_nonneg.mpr (mem_Iic.mp hE))
+    simpa only [Function.comp_def, mul_neg, mul_one, neg_neg] using
+      (hderiv.comp_of_eq 0 hneg hmaps (neg_zero.symm)).fun_neg
 
 /-! ### First-order transition, `b < 0`, `c > 0` -/
 

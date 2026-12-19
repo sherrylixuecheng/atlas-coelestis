@@ -10,6 +10,16 @@ One row per repository. Licence, pin and directions come from the census (`docs/
 a Lake dependency), `vendored`/`porting`/`port` (copied into `vendor/` and ported to our pin),
 `dependency` (arrives with another library), `reference` (read, do not import), `blocked` (licence).
 
+### Lean 库来源与版本
+
+本页由 `scripts/build_census.py` 读取 `census/libraries.toml` 生成，请勿手改。每个仓库只列一次，保留历史分级，供署名和复现使用。
+许可、固定版本和研究方向见[普查](census.md)。另见[发行版核查](../../census/survey/README.md)和[候选入库进度](../../census/survey/screen-merged.csv)。
+`Mapped` 按每个库关联的不同目录条目计数。各库的计划如下。
+
+- `require` 表示版本一致，由 Lake 直接引入。
+- `vendored`、`porting` 和 `port` 表示源码放在 `vendor/` 中，按本库固定版本移植。
+- `dependency` 随其他库引入，`reference` 仅供查阅，`blocked` 表示许可条件阻止引入。
+
 ## Tier 0: in use
 
 | Library | Licence | Pin | Directions | Plan | Mapped | Covers |
@@ -273,11 +283,11 @@ a Lake dependency), `vendored`/`porting`/`port` (copied into `vendor/` and porte
 | Library | Licence | Pin | Directions | Plan | Mapped | Covers |
 |---|---|---|---|---|---|---|
 | [BosonicLean](https://github.com/etjoa002/BosonicLean) | Apache-2.0 | v4.36.0-rc1 / rc | 2, 19, 37, 40, 46 | vendored | 1 | bosonic Fock space, CCR, Gaussian states and channels. Vendored in vendor/BosonicLean/: Fock/Formal and Fock/Ladder (VR-03) plus CStar/Primitive (QI-06 dependency), unchanged (PORTING.md). |
-| [crnt-lean](https://github.com/marpaia/crnt-lean) | MIT | v4.34.0 | 16, 18, 28 | vendored | 13 | deficiency theory, Wegscheider, detailed balance, flux modes. Vendored in vendor/crnt-lean/: the 316-module closure of 19 entry modules; 18 files changed (PORTING.md). |
+| [crnt-lean](https://github.com/marpaia/crnt-lean) | MIT | v4.34.0 | 16, 18, 28 | vendored | 14 | deficiency theory, Wegscheider, detailed balance, flux modes. Vendored in vendor/crnt-lean/: the 316-module closure of 19 entry modules; 18 files changed (PORTING.md). |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | Apache-2.0 | v4.32.0 | 15, 42 | vendored | 3 | Crooks and Jarzynski for Markov jump processes. Vendored in vendor/CrooksJarzynskiLean/: 82 modules of the umbrella's closure, without PhyslibBridge and two continuous-time modules that do not port; 32 files changed (PORTING.md). |
 | [crystallographic-restriction-lean](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | MIT | v4.35.0-rc2 | 48 | vendored | 1 | crystallographic restriction in every dimension. Vendored in vendor/crystallographic-restriction/ (library and Solution.lean; Challenge.lean left out); 1 file changed (PORTING.md). |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | Apache-2.0 | v4.34.1 | 32, 34, 43, 44, 52, 53 | vendored | 14 | Noether, Kepler, Liouville, Routh reduction; Korn, elastostatics, beams, constitutive laws. Vendored in vendor/lean-mechanics/: 18 modules supplying catalogue entries and their closure (PORTING.md). |
-| [openmaterials-ai (Lean bridge)](https://github.com/openmaterials-ai/openmaterials-ai) | Apache-2.0 | unknown (no root lean-toolchain; uses Lean module system and Physlib) | 49, 51, 52, 53, 54 | vendored | 6 | CALPHAD convex envelope, common tangent, lever rule; phonons, BTE. Vendored in vendor/openmaterials-ai/: 8 Mathlib-only lean/bridge modules (CALPHAD, Sommerfeld transport, LST, MD correlations, Fermi level, cell elasticity); 1 file changed. The Physlib-based modules are not imported (duplicates or no entry) (PORTING.md). |
+| [openmaterials-ai (Lean bridge)](https://github.com/openmaterials-ai/openmaterials-ai) | Apache-2.0 | unknown (no root lean-toolchain; uses Lean module system and Physlib) | 49, 51, 52, 53, 54 | vendored | 7 | CALPHAD convex envelope, common tangent, lever rule; phonons, BTE. Vendored in vendor/openmaterials-ai/: 8 Mathlib-only lean/bridge modules (CALPHAD, Sommerfeld transport, LST, MD correlations, Fermi level, cell elasticity); 1 file changed. The Physlib-based modules are not imported (duplicates or no entry) (PORTING.md). |
 | [stereolib](https://github.com/graviterra/stereolib) | Apache-2.0 | v4.28.0 | 14, 26 | vendored | 1 | CIP R/S assignment correctness. Vendored in vendor/stereolib/: the 651-module CIP R/S closure (OR-07, acyclic single-bond molecules); 137 files changed, mostly simpa using! and a respectTransparency compatibility option (PORTING.md). |
 | [tang-kiang-lean](https://github.com/libinchen-research/tang-kiang-lean) | Apache-2.0 | v4.15.0 | 14, 16, 26, 53 | vendored | 4 | Tang–Kiang graph theory of MOs, electrocyclic secular polynomials, polymer kinetics. Vendored in vendor/tang-kiang-lean/: 8 modules supplying CG-02 and PS-01; 8 files changed, from Lean v4.15 (PORTING.md). |
 | [LeanSMILES](https://github.com/ATOMSLab/LeanSMILES) | Apache-2.0 | v4.30.0-rc1 | 14, 26 | reference | 0 | molecules as graphs, canonical SMILES, aromaticity, kekulization. Not imported: no catalogue entry it proves; 65/79 modules of the proof subset built on rc2 (batch-3 screen, 2026-12-12). |

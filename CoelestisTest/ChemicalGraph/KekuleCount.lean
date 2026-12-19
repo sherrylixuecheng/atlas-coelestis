@@ -1,6 +1,5 @@
 import Coelestis.ChemicalGraph.KekuleCount
 import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-!
 # Tests for CG-06 · Kekulé count from the adjacency determinant
@@ -20,11 +19,6 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 namespace Coelestis.ChemicalGraph.KekuleCountTest
 
 open SimpleGraph Equiv Coelestis.ChemicalGraph
-
-/-- The ring condition holds for every acyclic graph. -/
-lemma ringCondition_of_isAcyclic {V : Type*} {G : SimpleGraph V} (h : G.IsAcyclic) :
-    ∀ (v : V) (p : G.Walk v v), p.IsCycle → ¬ 4 ∣ p.length :=
-  fun _ p hp => absurd hp (h p)
 
 /-- Test 1a: the ring condition holds for benzene `C₆`. -/
 lemma ringCondition_benzene :

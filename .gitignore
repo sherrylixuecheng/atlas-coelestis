@@ -27,3 +27,8 @@ comparator/
 /census/survey/scientific-candidate-index-status.csv
 /census/survey/scientific-candidate-review-queue.csv
 /literature/STANDARDS.md
+
+# Internal audit working notes, kept locally
+/docs/partial-audit/
+/docs/partial-coverage-audit*.md
+/docs/proposition-candidates/orphan-theorems-*.csv

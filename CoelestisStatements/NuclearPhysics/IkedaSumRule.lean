@@ -255,4 +255,9 @@ theorem expect_neutron_sub_proton {K M : ℕ} (e : Fin M ≃ NucleonLabel K) (ψ
     ⟪ψ, toFockCLM (neutronNumber e - protonNumber e) ψ⟫_ℂ = (N : ℂ) - Z := by
   sorry
 
+theorem oneBody_single {M : ℕ} (m : Matrix (Fin M) (Fin M) ℂ) (a : Fin M) :
+    toFockCLM (oneBody m) (EuclideanSpace.single ({a} : Finset (Fin M)) (1 : ℂ)) =
+      ∑ b, m b a • EuclideanSpace.single ({b} : Finset (Fin M)) (1 : ℂ) := by
+  sorry
+
 end Coelestis.NuclearPhysics

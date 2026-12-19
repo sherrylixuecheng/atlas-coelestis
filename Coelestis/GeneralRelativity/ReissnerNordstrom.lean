@@ -118,7 +118,7 @@ def emStressEnergy {n : ℕ} (g : MetricFn n) (F : (Fin n → ℝ) → Fin n →
 def rnLapseD (M Q r : ℝ) : ℝ := 2 * M / r ^ 2 - 2 * Q ^ 2 / r ^ 3
 
 /-- `f″(r) = −4M/r³ + 6Q²/r⁴`. -/
-def rnLapseDD (M Q r : ℝ) : ℝ := -(4 * M / r ^ 3) + 6 * Q ^ 2 / r ^ 4
+private def rnLapseDD (M Q r : ℝ) : ℝ := -(4 * M / r ^ 3) + 6 * Q ^ 2 / r ^ 4
 
 lemma rnLapse_eq (M Q : ℝ) {r : ℝ} (hr : r ≠ 0) :
     rnLapse M Q r = (r ^ 2 - 2 * M * r + Q ^ 2) / r ^ 2 := by
@@ -166,7 +166,7 @@ def rnUp (Q r : ℝ) (μ ν : Fin 4) : ℝ :=
   if μ = 0 ∧ ν = 1 then Q / r ^ 2 else if μ = 1 ∧ ν = 0 then -(Q / r ^ 2) else 0
 
 /-- `∂_r F^{μν}`. -/
-def rnUpD (Q r : ℝ) (μ ν : Fin 4) : ℝ :=
+private def rnUpD (Q r : ℝ) (μ ν : Fin 4) : ℝ :=
   if μ = 0 ∧ ν = 1 then -(2 * Q / r ^ 3) else if μ = 1 ∧ ν = 0 then 2 * Q / r ^ 3 else 0
 
 private lemma hasDerivAt_Q_div_sq (Q : ℝ) {r : ℝ} (hr : r ≠ 0) :

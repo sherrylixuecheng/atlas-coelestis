@@ -136,11 +136,6 @@ theorem curieWeiss_exists_ne_zero_iff_criticalBeta_lt {J β : ℝ} (hJ : 0 < J) 
   rw [curieWeiss_exists_ne_zero_zeroField_iff hβ, curieWeissCriticalBeta, inv_lt_iff_one_lt_mul₀ hJ,
     mul_comm]
 
-private theorem continuous_tanh' : Continuous tanh := by
-  have : tanh = fun x => sinh x / cosh x := funext fun x => tanh_eq_sinh_div_cosh x
-  rw [this]
-  exact continuous_sinh.div continuous_cosh fun x => (cosh_pos x).ne'
-
 private theorem tanh_pos_of_pos {x : ℝ} (hx : 0 < x) : 0 < tanh x := by
   have hmem : tanh x ∈ Ioo (-1 : ℝ) 1 := ⟨neg_one_lt_tanh x, tanh_lt_one x⟩
   have h0 : (0 : ℝ) ∈ Ioo (-1 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
@@ -153,7 +148,7 @@ theorem curieWeiss_exists_pos_of_field {J h β : ℝ} (hβ : 0 < β) (hh : 0 < h
     ∃ m ∈ Ioo (0 : ℝ) 1, m = tanh (β * (J * m + h)) := by
   set g : ℝ → ℝ := fun x => tanh (β * (J * x + h)) - x with hg
   have hcont : ContinuousOn g (Icc 0 1) :=
-    ((continuous_tanh'.comp (continuous_const.mul
+    ((continuous_tanh.comp (continuous_const.mul
       ((continuous_const.mul continuous_id).add continuous_const))).sub continuous_id).continuousOn
   have hg0 : 0 < g 0 := by
     simp only [hg, mul_zero, zero_add, sub_zero]
@@ -184,12 +179,6 @@ private theorem hasDerivAt_artanh_sub {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
     rw [this]; exact mul_ne_zero h1 h2
   field_simp
   ring
-
-private theorem artanh_eq_half_log_sub {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
-    artanh x = (log (1 + x) - log (1 - x)) / 2 := by
-  have h1 : (1 + x) ≠ 0 := by linarith [hx.1]
-  have h2 : (1 - x) ≠ 0 := by linarith [hx.2]
-  rw [artanh_eq_half_log ⟨hx.1.le, hx.2.le⟩, log_div h1 h2]; ring
 
 private theorem strictMonoOn_aux {D : Set ℝ} (hD : Convex ℝ D) (hsub : D ⊆ Ioo (-1 : ℝ) 1)
     (hpos : ∀ x ∈ interior D, x ≠ 0) :

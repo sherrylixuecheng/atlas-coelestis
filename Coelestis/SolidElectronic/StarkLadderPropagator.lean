@@ -1,4 +1,5 @@
 import Coelestis.SolidElectronic.StarkLadderBasis
+import CoelestisShared.StarkPhase
 
 /-!
 # BS-18 · Hilbert-space Bloch propagator
@@ -21,7 +22,9 @@ noncomputable abbrev StarkL2 := lp (fun _ : ℤ => ℂ) 2
 /-- Phase multiplication on square-summable ladder coefficients. -/
 noncomputable def starkCoeffPhase (E₀ Δ hbar τ : ℝ) (c : StarkL2) : StarkL2 :=
   ⟨fun n => starkPhase E₀ Δ hbar n τ * c n, memℓp_gen (by
-    simpa only [norm_mul, starkPhase_norm, one_mul] using
+    have normPhase (n : ℤ) : ‖starkPhase E₀ Δ hbar n τ‖ = 1 :=
+      CoelestisShared.StarkPhase.normEnergyPhase (starkEnergy E₀ Δ n) hbar τ
+    simpa only [norm_mul, normPhase, one_mul] using
       (lp.memℓp c).summable (by norm_num))⟩
 
 /-- The spectral phase evolution transferred back to site space. -/
@@ -37,7 +40,8 @@ theorem stark_coeff_phase_norm (E₀ Δ hbar τ : ℝ) (c : StarkL2) :
     lp.norm_eq_tsum_rpow (by norm_num : 0 < (2 : ℝ≥0∞).toReal)]
   simp only [starkCoeffPhase, norm_mul, starkPhase_norm, one_mul]
 
-private theorem stark_coeff_phase_add (E₀ Δ hbar τ σ : ℝ) (c : StarkL2) :
+/-- Phase multiplication on the ladder coefficients composes by adding times. -/
+lemma stark_coeff_phase_add (E₀ Δ hbar τ σ : ℝ) (c : StarkL2) :
     starkCoeffPhase E₀ Δ hbar (τ + σ) c =
       starkCoeffPhase E₀ Δ hbar τ (starkCoeffPhase E₀ Δ hbar σ c) := by
   apply Subtype.ext

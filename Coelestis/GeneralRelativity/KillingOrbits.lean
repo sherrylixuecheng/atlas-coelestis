@@ -132,43 +132,6 @@ private theorem gr49_clm_sum_single {n : ℕ} (D : (Fin n → ℝ) →L[ℝ] ℝ
       simp [map_sum, mul_comm]
     _ = D u := congrArg D hu
 
-private theorem gr49_christoffelLower_contract {n : ℕ}
-    (dg : Fin n → Fin n → (Fin n → ℝ) →L[ℝ] ℝ) (v : Fin n → ℝ) (i : Fin n) :
-    (∑ j, ∑ k, metricChristoffelLower dg i j k * v j * v k) =
-      (∑ j, dg i j v * v j) -
-        (1 / 2) * ∑ j, ∑ k, dg j k (Pi.single i 1) * v j * v k := by
-  let A := fun j k ↦ dg i j (Pi.single k 1) * v k * v j
-  have hsum : (∑ j, ∑ k, A j k) = ∑ j, dg i j v * v j := by
-    apply Finset.sum_congr rfl
-    intro j _
-    unfold A
-    rw [← Finset.sum_mul]
-    congr 1
-    have hv : (∑ k, v k • (Pi.single k 1 : Fin n → ℝ)) = v := by
-      ext k
-      simp [Pi.single_apply]
-    calc
-      (∑ k, dg i j (Pi.single k 1) * v k) =
-          dg i j (∑ k, v k • (Pi.single k 1 : Fin n → ℝ)) := by
-        simp [map_sum, mul_comm]
-      _ = dg i j v := congrArg (dg i j) hv
-  have hA :
-      (∑ j, ∑ k, dg i k (Pi.single j 1) * v j * v k) = ∑ j, ∑ k, A j k :=
-    Finset.sum_comm
-  have hB :
-      (∑ j, ∑ k, dg i j (Pi.single k 1) * v j * v k) = ∑ j, ∑ k, A j k := by
-    exact Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun k _ ↦ by unfold A; ring
-  have hsplit : (∑ j, ∑ k, metricChristoffelLower dg i j k * v j * v k) =
-      (1 / 2) * (∑ j, ∑ k, dg i k (Pi.single j 1) * v j * v k) +
-      (1 / 2) * (∑ j, ∑ k, dg i j (Pi.single k 1) * v j * v k) -
-      (1 / 2) * (∑ j, ∑ k, dg j k (Pi.single i 1) * v j * v k) := by
-    simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun k _ ↦ by
-      unfold metricChristoffelLower
-      ring
-  rw [hsplit, hA, hB, hsum]
-  ring
-
 /-- The derivative of the Killing charge, written out at one point, vanishes. -/
 private theorem gr49_killing_algebra {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ)
     (Dg : Fin n → Fin n → (Fin n → ℝ) →L[ℝ] ℝ) (ξ : Fin n → ℝ)
@@ -256,7 +219,7 @@ private theorem gr49_killing_algebra {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ)
           (1 / 2) * (ξ i * ∑ j, ∑ k, Dg j k (Pi.single i 1) * w j * w k) := by
       intro i
       have hgi := hGeo i
-      rw [gr49_christoffelLower_contract Dg w i] at hgi
+      rw [metricChristoffelLower_contract Dg w i] at hgi
       have hcomm : ∑ j, Dg i j w * ξ i * w j = ξ i * ∑ j, Dg i j w * w j := by
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun j _ ↦ by ring

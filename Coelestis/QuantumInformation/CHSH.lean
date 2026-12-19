@@ -30,7 +30,8 @@ private theorem deterministic_chsh_ge_neg_two
   exact CHSH.value_deterministicBehavior_le_two flipped
 
 /-- The two-sided CHSH bound for Lean-QIT's local behaviors. -/
-theorem chsh_abs_le_two (p : CHSHBehavior) (hp : IsLocal p) : |CHSH.value p| ≤ 2 := by
+theorem chsh_abs_le_two (p : QIT.Bell.CHSHBehavior)
+    (hp : QIT.Bell.IsLocal p) : |QIT.Bell.CHSH.value p| ≤ 2 := by
   refine abs_le.mpr ⟨?_, CHSH.value_le_two_of_isLocal p hp⟩
   rcases hp with ⟨ι, fintype, weights, strategies, hnonneg, hsum, htable⟩
   let : Fintype ι := fintype

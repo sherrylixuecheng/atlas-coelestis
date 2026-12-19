@@ -480,10 +480,10 @@ private lemma strV_eq_smul_of_orbProj_eq {M N : ℕ} {Φ Ξ : Fin N → Fin M �
   · have := congrArg WithLp.ofLp hr
     simpa [x, y] using this
 
-private lemma dot_comp_equiv {M : ℕ} {ι : Type*} [Fintype ι] (e : ι ≃ Fin M) (f g : ι → ℂ) :
-    star (f ∘ e.symm) ⬝ᵥ (g ∘ e.symm) = star f ⬝ᵥ g := by
-  simp only [dotProduct, Pi.star_apply, Function.comp]
-  exact Equiv.sum_comp e.symm (fun x => star (f x) * g x)
+/-- Reindexing both arguments preserves the complex inner product in coordinates. -/
+lemma dot_comp_equiv {M : ℕ} {ι : Type*} [Fintype ι] (e : ι ≃ Fin M) (f g : ι → ℂ) :
+    star (f ∘ e.symm) ⬝ᵥ (g ∘ e.symm) = star f ⬝ᵥ g :=
+  comp_equiv_dotProduct_comp_equiv (star f) g e.symm
 
 theorem slater_factorizes_embedding_core {M N : ℕ} {A E : Type*} [Fintype A] [Fintype E]
     [DecidableEq A] [DecidableEq E] (e : A ⊕ E ≃ Fin M) {Ψ : Fock M} (hΨ : IsNState N Ψ)

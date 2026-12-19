@@ -52,6 +52,10 @@ spatial-derivative part of `⁴R` is the slice's and the remaining `Γ^0`/`Γ^i_
 contracted Gauss equation; `R^0_{00i} = 0` and raising with `h` turn `R_{0i}` into the contracted
 Codazzi equation.
 
+For spatially flat FLRW with smooth scale factor `a`, the ADM sign convention gives
+`K_{ij} = −a a′ δ_{ij}`. At points with `a ≠ 0`, contracting the same equations gives
+`G_{00} = 3(a′/a)²` and hence the first Friedmann equation under the pointwise Einstein equation.
+
 **Not covered.** Only the Gaussian normal chart (lapse 1, shift 0) is treated: no general
 lapse–shift 3+1 chart, no coordinate-free hypersurface geometry, no existence of Gaussian normal
 coordinates near a hypersurface, and no chart independence. The momentum constraint is stated
@@ -113,9 +117,18 @@ def normSqK (h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ) (x : Fin 
   ∑ i, ∑ j, ∑ k, ∑ l,
     (h x)⁻¹ i k * (h x)⁻¹ j l * extrinsicCurvature h i j x * extrinsicCurvature h k l x
 
+/-- The block matrix `diag(−1, H)` on `Fin (n + 1)`. -/
+def blk (H : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
+  Matrix.of (Matrix.vecCons (Matrix.vecCons (-1) 0) fun i => Matrix.vecCons 0 (H i))
+
+/-- The slice through `t` as an open subset of `ℝⁿ`. -/
+def sliceSet (U : Set (Fin (n + 1) → ℝ)) (t : ℝ) : Set (Fin n → ℝ) :=
+  {z | (Fin.cons t z : Fin (n + 1) → ℝ) ∈ U}
+
+variable {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ} {U : Set (Fin (n + 1) → ℝ)}
+
 /-- **Christoffel symbols of a Gaussian normal chart** (GR-23.1). -/
-theorem gaussianNormal_christoffel {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ}
-    {U : Set (Fin (n + 1) → ℝ)} (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
+theorem gaussianNormal_christoffel (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
     (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U) :
     christoffel (gaussianNormalMetric h) 0 0 0 (Fin.cons t y) = 0 ∧
     (∀ j : Fin n, christoffel (gaussianNormalMetric h) 0 0 j.succ (Fin.cons t y) = 0) ∧
@@ -129,8 +142,7 @@ theorem gaussianNormal_christoffel {h : (Fin (n + 1) → ℝ) → Matrix (Fin n)
   sorry
 
 /-- **Gauss equation** (GR-23.2): `⁴R^i_{jkl} = ³R^i_{jkl} + K^i_k K_{jl} − K^i_l K_{jk}`. -/
-theorem gauss_equation {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ}
-    {U : Set (Fin (n + 1) → ℝ)} (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
+theorem gauss_equation (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
     (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U) (i j k l : Fin n) :
     riemann (gaussianNormalMetric h) i.succ j.succ k.succ l.succ (Fin.cons t y) =
       riemann (sliceMetric h t) i j k l y +
@@ -140,26 +152,28 @@ theorem gauss_equation {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ
   sorry
 
 /-- **Codazzi equation** (GR-23.3): `⁴R^0_{jkl} = D_l K_{jk} − D_k K_{jl}`. -/
-theorem codazzi_equation {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ}
-    {U : Set (Fin (n + 1) → ℝ)} (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
+theorem codazzi_equation (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
     (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U) (j k l : Fin n) :
     riemann (gaussianNormalMetric h) 0 j.succ k.succ l.succ (Fin.cons t y) =
       spatialCovDerivK h t l j k y - spatialCovDerivK h t k j l y := by
   sorry
 
+section Contract
+
+variable (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
+  (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U)
+
+include hh hx
+
 /-- **Doubly contracted Gauss equation** (GR-23.4): `2 G(n, n) = ³R + K² − K_{ij}K^{ij}`. -/
-theorem einsteinTensor_normal_normal {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ}
-    {U : Set (Fin (n + 1) → ℝ)} (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
-    (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U) :
+theorem einsteinTensor_normal_normal :
     2 * einsteinTensor (gaussianNormalMetric h) 0 0 (Fin.cons t y) =
       scalarCurvature (sliceMetric h t) y + traceK h (Fin.cons t y) ^ 2 -
         normSqK h (Fin.cons t y) := by
   sorry
 
 /-- **Contracted Codazzi equation** (GR-23.5): `G(n, e_i) = h^{jk}(D_i K_{jk} − D_j K_{ki})`. -/
-theorem einsteinTensor_normal_spatial {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ}
-    {U : Set (Fin (n + 1) → ℝ)} (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
-    (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U) (i : Fin n) :
+theorem einsteinTensor_normal_spatial (i : Fin n) :
     einsteinTensor (gaussianNormalMetric h) 0 i.succ (Fin.cons t y) =
       ∑ j, ∑ k, (h (Fin.cons t y))⁻¹ j k *
         (spatialCovDerivK h t i j k y - spatialCovDerivK h t j k i y) := by
@@ -167,9 +181,7 @@ theorem einsteinTensor_normal_spatial {h : (Fin (n + 1) → ℝ) → Matrix (Fin
 
 /-- **Hamiltonian constraint** (GR-23.6): with `G_{μν} = 8π T_{μν}` at the point and
 `ρ = T_{00}`, `³R + K² − K_{ij}K^{ij} = 16π ρ`. -/
-theorem hamiltonian_constraint {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ}
-    {U : Set (Fin (n + 1) → ℝ)} (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
-    (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U) (T : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
+theorem hamiltonian_constraint (T : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (hEinstein : ∀ μ ν, einsteinTensor (gaussianNormalMetric h) μ ν (Fin.cons t y) =
       8 * Real.pi * T μ ν) :
     scalarCurvature (sliceMetric h t) y + traceK h (Fin.cons t y) ^ 2 -
@@ -178,14 +190,43 @@ theorem hamiltonian_constraint {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fi
 
 /-- **Momentum constraint** (GR-23.7): with `G_{μν} = 8π T_{μν}` at the point and
 `j_i = −T_{0i}`, `h^{jk}(D_k K_{ji} − D_i K_{jk}) = 8π j_i`. -/
-theorem momentum_constraint {h : (Fin (n + 1) → ℝ) → Matrix (Fin n) (Fin n) ℝ}
-    {U : Set (Fin (n + 1) → ℝ)} (hh : IsSpatialMetricFamily h U) {t : ℝ} {y : Fin n → ℝ}
-    (hx : (Fin.cons t y : Fin (n + 1) → ℝ) ∈ U) (T : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
+theorem momentum_constraint (T : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (hEinstein : ∀ μ ν, einsteinTensor (gaussianNormalMetric h) μ ν (Fin.cons t y) =
       8 * Real.pi * T μ ν) (i : Fin n) :
     ∑ j, ∑ k, (h (Fin.cons t y))⁻¹ j k *
         (spatialCovDerivK h t k j i y - spatialCovDerivK h t i j k y) =
       8 * Real.pi * (-T 0 i.succ) := by
+  sorry
+
+end Contract
+
+/-- The FLRW spatial metric `a(t)² δ_{ij}` in three dimensions. -/
+def flrw (a : ℝ → ℝ) (x : Fin 4 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := (a (x 0) ^ 2) • 1
+
+lemma flrw_extrinsicCurvature {a : ℝ → ℝ} (ha : ContDiff ℝ ∞ a) (i j : Fin 3)
+    (x : Fin 4 → ℝ) :
+    extrinsicCurvature (flrw a) i j x = -(a (x 0) * deriv a (x 0)) * (1 : Matrix (Fin 3) (Fin 3) ℝ) i j := by
+  sorry
+
+lemma flrw_traceK {a : ℝ → ℝ} (ha : ContDiff ℝ ∞ a) {x : Fin 4 → ℝ} (hx : a (x 0) ≠ 0) :
+    traceK (flrw a) x = -3 * (deriv a (x 0) / a (x 0)) := by
+  sorry
+
+lemma flrw_normSqK {a : ℝ → ℝ} (ha : ContDiff ℝ ∞ a) {x : Fin 4 → ℝ} (hx : a (x 0) ≠ 0) :
+    normSqK (flrw a) x = 3 * (deriv a (x 0) / a (x 0)) ^ 2 := by
+  sorry
+
+theorem flrw_einstein_00 {a : ℝ → ℝ} (ha : ContDiff ℝ ∞ a) {t : ℝ} (ht : a t ≠ 0)
+    (y : Fin 3 → ℝ) :
+    einsteinTensor (gaussianNormalMetric (flrw a)) 0 0 (Fin.cons t y) =
+      3 * (deriv a t / a t) ^ 2 := by
+  sorry
+
+theorem flrw_friedmann {a : ℝ → ℝ} (ha : ContDiff ℝ ∞ a) {t : ℝ} (ht : a t ≠ 0)
+    (y : Fin 3 → ℝ) (T : Matrix (Fin 4) (Fin 4) ℝ)
+    (hEinstein : ∀ μ ν, einsteinTensor (gaussianNormalMetric (flrw a)) μ ν (Fin.cons t y) =
+      8 * Real.pi * T μ ν) :
+    (deriv a t / a t) ^ 2 = 8 * Real.pi / 3 * T 0 0 := by
   sorry
 
 end Coelestis.GeneralRelativity

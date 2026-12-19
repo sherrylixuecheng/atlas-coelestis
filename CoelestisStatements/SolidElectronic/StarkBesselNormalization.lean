@@ -1,5 +1,5 @@
--- Reuse the proved Hilbert basis: the comparator checks the witnesses stored in its definition.
-import Coelestis.SolidElectronic.StarkLadderBasis
+import CoelestisStatements.SolidElectronic.StarkLadderBasis
+import CoelestisShared.StarkBasis
 import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-!

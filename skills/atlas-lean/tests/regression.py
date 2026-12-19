@@ -8,7 +8,11 @@ S = SKILL / "scripts"
 for f in SKILL.rglob("*.md"):
     for link in re.findall(r"\]\(([^)]+)\)", f.read_text()):
         if not link.startswith("https://"):
-            assert (f.parent / link).exists(), link
+            path, _, anchor = link.partition("#")
+            target = f.parent / path if path else f
+            assert target.exists(), (f, link)
+            if anchor:
+                assert f'<a id="{anchor}"></a>' in target.read_text(), (f, link)
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     for marker in ("Coelestis.lean", "lean-toolchain"):
@@ -144,11 +148,11 @@ end N
         "scripts/comparator.py --run DF-11",
     ]
     assert not list((root / "slots").iterdir())
-    for i in range(1, 4):
+    for i in range(1, 5):
         (root / "slots" / f"slot{i}").mkdir()
     before = (root / "calls").read_text()
     run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert len(list((root / "slots").iterdir())) == 3
+    assert len(list((root / "slots").iterdir())) == 4
     run(0, *cmd, "--static")
     assert (root / "calls").read_text() == before
     # A slot whose recorded owner has exited is reclaimed; a live owner or a
@@ -157,15 +161,15 @@ end N
     live = str(os.getpid())
     dead_proc = subprocess.Popen(["true"]); dead_proc.wait()
     dead = str(dead_proc.pid)
-    for i in range(1, 4):
+    for i in range(1, 5):
         (slots / f"slot{i}" / "pid").write_text(live)
     run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert all((slots / f"slot{i}" / "pid").read_text() == live for i in range(1, 4))
+    assert all((slots / f"slot{i}" / "pid").read_text() == live for i in range(1, 5))
     (slots / "slot2" / "pid").write_text(dead)
     run(0, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert sorted(p.name for p in slots.iterdir()) == ["slot1", "slot3"]
+    assert sorted(p.name for p in slots.iterdir()) == ["slot1", "slot3", "slot4"]
     assert (root / "calls").read_text().splitlines()[-1] == "build D.X"
-    for i in (1, 3):
+    for i in (1, 3, 4):
         (slots / f"slot{i}" / "pid").unlink()
         (slots / f"slot{i}").rmdir()
     run(0, slot, "build", "D.X")

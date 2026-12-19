@@ -130,10 +130,6 @@ private theorem pencil_mul_B (hBK : B * K = -(K * B)) (u v : ℂ) :
 
 end Pencil
 
-private theorem diracEnergy_sq' (c m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) :
-    diracEnergy c m p ^ 2 = c ^ 2 * ‖p‖ ^ 2 + m ^ 2 * c ^ 4 :=
-  Real.sq_sqrt (by positivity)
-
 private theorem diracEnergy_pos {c m : ℝ} (hm : 0 < m) (hc : 0 < c)
     (p : EuclideanSpace ℝ (Fin 3)) : 0 < diracEnergy c m p :=
   Real.sqrt_pos.mpr (by positivity)
@@ -230,7 +226,7 @@ private theorem diracBeta_mul_K (p : EuclideanSpace ℝ (Fin 3)) :
 
 private theorem diracEnergy_rel (c m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) :
     c ^ 2 * ‖p‖ ^ 2 + (m * c ^ 2) ^ 2 = diracEnergy c m p ^ 2 := by
-  rw [diracEnergy_sq']; ring
+  rw [diracEnergy_sq]; ring
 
 /-- **Unitarity**, first half: `U Uᴴ = 1`. -/
 theorem foldyWouthuysen_mul_conjTranspose {c m : ℝ} (hm : 0 < m) (hc : 0 < c)

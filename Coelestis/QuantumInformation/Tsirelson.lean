@@ -38,8 +38,8 @@ private theorem contraction_neg_value_le_two_mul_sqrt_two {HA HB : Type*}
   exact flipped.value_le_two_mul_sqrt_two
 
 /-- The absolute CHSH value of a finite-dimensional quantum behavior is at most 2√2. -/
-theorem chsh_abs_le_two_mul_sqrt_two (p : CHSHBehavior)
-    (hp : IsQuantum p) : |CHSH.value p| ≤ 2 * Real.sqrt 2 := by
+theorem chsh_abs_le_two_mul_sqrt_two (p : QIT.Bell.CHSHBehavior)
+    (hp : QIT.Bell.IsQuantum p) : |QIT.Bell.CHSH.value p| ≤ 2 * Real.sqrt 2 := by
   obtain ⟨R, hProb⟩ := hp
   have same : CHSH.value p = R.chshValue := by
     simp only [CHSH.value, CHSH.tableValue, CHSH.tableCorrelator, Behavior.realTable,
@@ -51,7 +51,8 @@ theorem chsh_abs_le_two_mul_sqrt_two (p : CHSHBehavior)
     R.fintypeHA R.decidableEqHA R.fintypeHB R.decidableEqHB R.toContractionModel
 
 /-- The Popescu–Rohrlich box is no-signaling and has no finite quantum realization. -/
-theorem pr_box_no_signaling_not_quantum : IsNoSignaling CHSH.prBox ∧ ¬ IsQuantum CHSH.prBox := by
+theorem pr_box_no_signaling_not_quantum :
+    QIT.Bell.IsNoSignaling QIT.Bell.CHSH.prBox ∧ ¬ QIT.Bell.IsQuantum QIT.Bell.CHSH.prBox := by
   refine ⟨CHSH.prBox_isNoSignaling, ?_⟩
   intro hQuantum
   have hBound := chsh_abs_le_two_mul_sqrt_two CHSH.prBox hQuantum
@@ -202,7 +203,8 @@ end Singlet
 /-- QI-11.4. The singlet and the four local measurement directions above
 attain the positive endpoint of the finite-dimensional Tsirelson bound. -/
 theorem tsirelson_attained :
-    ∃ p : CHSHBehavior, IsQuantum p ∧ CHSH.value p = 2 * Real.sqrt 2 := by
+    ∃ p : QIT.Bell.CHSHBehavior, QIT.Bell.IsQuantum p ∧
+      QIT.Bell.CHSH.value p = 2 * Real.sqrt 2 := by
   let p : CHSHBehavior := {
     prob := Singlet.realization.prob
     prob_mem_stdSimplex := fun x y =>

@@ -1,4 +1,4 @@
-import CoelestisStatements.DefectsDiffusion.DarkenThermodynamicFactor
+import Coelestis.DefectsDiffusion.DarkenThermodynamicFactor
 
 /-!
 # Tests for Darken's second relation

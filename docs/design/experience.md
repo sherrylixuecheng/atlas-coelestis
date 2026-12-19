@@ -1,5 +1,7 @@
 # Atlas Coelestis · Reading experience
 
+[简体中文](experience.zh-CN.md) · English
+
 Three design notes: how readers discover theories, where familiar tools now live, and the spatial (3D and headset) extension.
 
 ## Discovery

@@ -1,4 +1,4 @@
-import CoelestisStatements.MaterialsResponse.DepletionApproximation
+import Coelestis.MaterialsResponse.DepletionApproximation
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Order.Filter.Basic

@@ -111,6 +111,13 @@ def emStressEnergy {n : ℕ} (g : MetricFn n) (F : (Fin n → ℝ) → Fin n →
   (1 / (4 * π)) * (∑ α, ∑ β, F y μ α * (g y)⁻¹ α β * F y ν β -
     (1 / 4) * g y μ ν * ∑ α, ∑ β, F y α β * raiseBoth g F y α β)
 
+/-- `f′(r) = 2M/r² − 2Q²/r³`. -/
+def rnLapseD (M Q r : ℝ) : ℝ := 2 * M / r ^ 2 - 2 * Q ^ 2 / r ^ 3
+
+/-- `F^{μν}` of the Coulomb field as a function of `r`: `F^{tr} = Q/r²`, `F^{rt} = −Q/r²`. -/
+def rnUp (Q r : ℝ) (μ ν : Fin 4) : ℝ :=
+  if μ = 0 ∧ ν = 1 then Q / r ^ 2 else if μ = 1 ∧ ν = 0 then -(Q / r ^ 2) else 0
+
 /-- **Coulomb field.** `F = dA` for `A = −(Q/r) dt` has `F_{rt} = Q/r²`, `F_{tr} = −Q/r²`, and no
 other nonzero component. -/
 theorem rn_fieldStrength (Q : ℝ) {y : Fin 4 → ℝ} (hr : y 1 ≠ 0) (μ ν : Fin 4) :

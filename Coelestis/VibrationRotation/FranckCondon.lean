@@ -111,12 +111,6 @@ theorem lowerLowering_eq (d : ℝ) (ψ : FormalFock Unit ℂ) :
   have hI : I * I = -1 := I_mul_I
   linear_combination (-(A - C)) * hI - A * sqrt2_mul
 
-private lemma single_succ (n : ℕ) :
-    Finsupp.single () n + Finsupp.single () 1 = Finsupp.single () (n + 1) :=
-  (Finsupp.single_add () n 1).symm
-
-private lemma single_apply_unit (n : ℕ) : (Finsupp.single () n) () = n := Finsupp.single_eq_same
-
 private lemma sq_div_sqrt2 (d : ℝ) : (-(d / Real.sqrt 2)) ^ 2 = huangRhys d := by
   rw [neg_sq, div_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2), huangRhys]
 
@@ -124,7 +118,7 @@ private lemma sq_div_sqrt2 (d : ℝ) : (-(d / Real.sqrt 2)) ^ 2 = huangRhys d :=
 theorem fcFactor_eq_poisson (d : ℝ) (n : ℕ) :
     fcFactor d n = Real.exp (-huangRhys d) * huangRhys d ^ n / n.factorial := by
   unfold fcFactor fcAmplitude
-  simp only [single_apply_unit]
+  simp only [Finsupp.single_eq_same]
   have hf : (0:ℝ) ≤ n.factorial := by positivity
   rw [Complex.norm_real, Real.norm_eq_abs, sq_abs, div_pow, mul_pow, Real.sq_sqrt hf,
     ← pow_mul, mul_comm n 2, pow_mul, sq_div_sqrt2, ← Real.exp_natCast_mul]
@@ -196,7 +190,8 @@ theorem fcFactor_variance (d : ℝ) :
       ring
   · ring
 
-private lemma sqrt_factorial_succ (n : ℕ) :
+/-- The square-root normalization recurrence for successive number states. -/
+lemma sqrt_factorial_succ (n : ℕ) :
     Real.sqrt ((n + 1).factorial) = Real.sqrt (n + 1) * Real.sqrt n.factorial := by
   rw [Nat.factorial_succ, Nat.cast_mul, Real.sqrt_mul (by positivity)]; push_cast; ring_nf
 
@@ -207,9 +202,9 @@ theorem lowerLowering_fcAmplitude (d : ℝ) : lowerLowering d (fcAmplitude d) = 
   ext m
   obtain ⟨n, rfl⟩ : ∃ n, m = Finsupp.single () n := ⟨m (), by ext; simp⟩
   simp only [coeff_add, coeff_annihilate, coeff_smul, coeff_zero, smul_eq_mul, sqrtC,
-    single_apply_unit, single_succ]
+    Finsupp.single_eq_same, ← Finsupp.single_add ()]
   unfold fcAmplitude
-  simp only [single_apply_unit]
+  simp only [Finsupp.single_eq_same]
   generalize d / Real.sqrt 2 = β
   have hf' : (0:ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
   have h1 : (0:ℝ) < Real.sqrt (n + 1) := Real.sqrt_pos.mpr (by positivity)
@@ -254,7 +249,7 @@ theorem franckCondon (d : ℝ) (ψ : FormalFock Unit ℂ) (hVac : lowerLowering 
     intro m
     have := congrArg (fun φ : FormalFock Unit ℂ => φ.coeff (Finsupp.single () m)) hVac
     simp only [lowerLowering_eq, coeff_add, coeff_annihilate, coeff_smul, coeff_zero,
-      smul_eq_mul, sqrtC, single_apply_unit, single_succ] at this
+      smul_eq_mul, sqrtC, Finsupp.single_eq_same, ← Finsupp.single_add ()] at this
     simp only [α, hv]
     push_cast at this ⊢
     linear_combination this

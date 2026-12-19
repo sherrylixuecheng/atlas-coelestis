@@ -181,4 +181,20 @@ theorem isFieldPolarizability_iff {ι κ : Type*} [Fintype ι] [DecidableEq ι] 
     IsFieldPolarizability e μ α ↔ α = sosPolarizability e μ g := by
   sorry
 
+/-- The closed-form ground energy of the two-level system in the field `t`. -/
+noncomputable def twoLevelE (Δ : ℝ) (m : ℂ) (t : ℝ) : ℝ :=
+  (Δ - √(Δ ^ 2 + 4 * Complex.normSq m * t ^ 2)) / 2
+
+/-- The exact two-level ground energy for every static field along the sole field direction. -/
+theorem twoLevel_fieldGroundEnergy {Δ : ℝ} (hΔ : 0 < Δ) (m : ℂ) (F : Fin 1 → ℝ) :
+    fieldGroundEnergy (twoLevelEnergies Δ) (twoLevelDipole m) F = twoLevelE Δ m (F 0) := by
+  sorry
+/-- The exact two-level ground energy in the sole field direction is twice differentiable at `0`, with
+`E₀''(0) = −2|m|²/Δ = −α^SOS` (the RS-02 sum-over-states value). -/
+theorem twoLevel_second_derivative {Δ : ℝ} (hΔ : 0 < Δ) (m : ℂ) :
+    HasDerivAt (deriv (fun t => fieldGroundEnergy (twoLevelEnergies Δ) (twoLevelDipole m)
+        (fun _ => t)))
+      (-sosPolarizability (twoLevelEnergies Δ) (twoLevelDipole m) 0 0 0) 0 := by
+  sorry
+
 end Coelestis.Response

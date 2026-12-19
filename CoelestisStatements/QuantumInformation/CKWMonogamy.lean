@@ -135,6 +135,9 @@ def ckwHyperdet (ψ : Fin 2 × Fin 2 × Fin 2 → ℂ) : ℂ :=
     + 4 * (ψ (0, 0, 0) * ψ (1, 1, 0) * ψ (1, 0, 1) * ψ (0, 1, 1)
       + ψ (1, 1, 1) * ψ (0, 0, 1) * ψ (0, 1, 0) * ψ (1, 0, 0))
 
+/-- The antisymmetric symbol `ε = [[0, 1], [−1, 0]]`, with `σ_y = −i ε`. -/
+def ckwEps : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
+
 /-- Scientific result · QI-28.3. -/
 theorem ckw_concurrence_sq_of_factor (V : Matrix (Fin 2 × Fin 2) (Fin 2) ℂ) :
     ckwWoottersConcurrence (V * Vᴴ) ^ 2

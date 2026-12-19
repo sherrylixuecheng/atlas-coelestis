@@ -1,4 +1,4 @@
-import CoelestisStatements.Microstructure.JacksonHuntSpacing
+import Coelestis.Microstructure.JacksonHuntSpacing
 
 /-!
 # Tests for the Jackson–Hunt eutectic spacing

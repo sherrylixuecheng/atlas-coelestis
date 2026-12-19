@@ -154,40 +154,6 @@ noncomputable def schumacherBlockState {ι : Type*} (p : PMF ι) {n : ℕ}
     Matrix (Fin n → ι) (Fin n → ι) ℂ :=
   U * Matrix.diagonal (fun x => ((∏ j, (p (x j)).toReal : ℝ) : ℂ)) * Uᴴ
 
-/-- A rate above spectral entropy in qubits per symbol yields genuine
-trace-preserving Kraus codes at every sufficiently long block length.
-The same block unitary is used in the input state, encoder and decoder. -/
-theorem schumacher_coding_achievability {ι : Type*} [Fintype ι] [MeasurableSpace ι]
-    [MeasurableSingletonClass ι] [DecidableEq ι]
-    (p : PMF ι) (hp : ∀ i, 0 < (p i).toReal)
-    (U : ∀ n : ℕ, Matrix (Fin n → ι) (Fin n → ι) ℂ)
-    (hU : ∀ n, (U n)ᴴ * U n = 1) (hV : ∀ n, U n * (U n)ᴴ = 1)
-    (R : ℝ) (hr : schumacherEntropyBits p < R) (f : ℝ) (hf : f < 1) :
-    ∀ᶠ n : ℕ in atTop, ∃ s : Finset (Fin n → ι), s.Nonempty ∧
-      (s.card : ℝ) ≤ (2 : ℝ) ^ ((n : ℝ) * R) ∧
-      ∃ C : SchumacherCode (Fin n → ι) ↥s (Unit ⊕ ↥(sᶜ : Finset (Fin n → ι))) Unit,
-        f < C.fidelity (schumacherBlockState p (U n)) := by
-  have hl : 0 < Real.log (2 : ℝ) := Real.log_pos (by norm_num)
-  have hrate : iidSpectralEntropy p < R * Real.log 2 := (div_lt_iff₀ hl).mp hr
-  let a := Real.sqrt (max f 0)
-  have ha : 0 ≤ a := Real.sqrt_nonneg _
-  have hasq : a ^ 2 = max f 0 := Real.sq_sqrt (le_max_right _ _)
-  have ha1 : a < 1 := by
-    by_contra! h
-    have hsq := pow_le_pow_left₀ (zero_le_one : (0 : ℝ) ≤ 1) h 2
-    rw [hasq, one_pow] at hsq
-    exact (max_lt hf zero_lt_one).not_ge hsq
-  filter_upwards [schumacher_achievable_rate p hp _ hrate a ha ha1] with n hn
-  obtain ⟨s, hne, hs, hm⟩ := hn
-  obtain ⟨k, hk⟩ := hne
-  let C := (schumacherSplitCode (η := ↥(sᶜ : Finset (Fin n → ι))) ⟨k, hk⟩).relabel
-    (schumacherSplit s).symm
-  refine ⟨s, ⟨k, hk⟩, ?_, C.changeBasis (U n) (hU n) (hV n), ?_⟩
-  · rwa [schumacher_qubit_budget]
-  · unfold schumacherBlockState
-    rw [schumacher_fidelity_change_basis]
-    exact (le_max_left f 0).trans_lt (hasq ▸ schumacher_split_lower s ⟨k, hk⟩ _ a ha hm)
-
 /-- There is a single sequence of codes whose fidelities tend to one.
 At each block length maximize the retained mass over the finite set of
 spectral subsets that fit the dimension budget. -/

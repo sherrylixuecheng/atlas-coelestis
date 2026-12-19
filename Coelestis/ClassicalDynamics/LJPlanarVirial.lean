@@ -70,6 +70,7 @@ private theorem lj2d_stationary_separation_of_shift {N : ℕ} (X : Config 2 N)
       α * ljEnergy 2 N X + (N.choose 2 : ℝ) * ((1 + α) * b ^ 2) := by
     simp only [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hvirial, zero_add,
       ljEnergy, Finset.sum_const, nsmul_eq_mul, GeneralSoundnessKernel.unordered_pairs_card]
+    ring
   suffices hord : ∀ i j : Fin N, i < j → a < sqDist X i j by
     intro i j hij
     rcases lt_or_gt_of_ne hij with hlt | hgt
@@ -91,7 +92,7 @@ private theorem lj2d_stationary_separation_of_shift {N : ℕ} (X : Config 2 N)
   have hsingle : weight (i, j) ≤ ∑ p ∈ unorderedPairs N, weight p :=
     Finset.single_le_sum (fun p _ => mul_nonneg hα' (sq_nonneg (x p - b))) hmem
   rw [htotal] at hsingle
-  exact hcut.not_ge (hsq.trans (hsingle.trans (add_le_add_right hbudget _)))
+  exact hcut.not_ge (hsq.trans (hsingle.trans (add_le_add_left hbudget _)))
 
 theorem lj2d_5_global_minimizer_separation_virial (X : Config 2 5)
     (hmin : GlobalMinimizer (ljEnergy 2 5) X) :

@@ -1,4 +1,6 @@
 import Coelestis.Symmetry.IsotypicProjector
+import Mathlib.RingTheory.SimpleModule.Rank
+import Mathlib.Tactic.Module
 
 /-!
 # SY-04 · Symmetry-adapted block diagonalization of the Hamiltonian
@@ -153,5 +155,29 @@ theorem eigenvector_eq_sum_isotypic [FiniteDimensional ℂ V] {ι : Type*} [Fint
     exact this.symm
   · rw [← range_isotypicProjector]
     exact LinearMap.mem_range_self _ v
+
+/-- A representation on a one-dimensional space is irreducible. -/
+theorem isIrreducible_of_finrank_eq_one {G U : Type*} [Monoid G] [AddCommGroup U] [Module ℂ U]
+    (τ : Representation ℂ G U) (hRank : finrank ℂ U = 1) : τ.IsIrreducible := by
+  have : IsSimpleModule ℂ U := isSimpleModule_iff_finrank_eq_one.mpr hRank
+  have : Nontrivial U := Module.nontrivial_of_finrank_eq_succ hRank
+  refine { exists_pair_ne := ⟨⊥, ⊤, fun h => ?_⟩, eq_bot_or_eq_top := fun T => ?_ }
+  · obtain ⟨x, hx⟩ := exists_ne (0 : U)
+    have : x ∈ (⊤ : Subrepresentation τ) := trivial
+    rw [← h] at this
+    exact hx (this : x ∈ (⊥ : Submodule ℂ U))
+  · rcases eq_bot_or_eq_top T.toSubmodule with h | h
+    · exact Or.inl (Subrepresentation.toSubmodule_injective h)
+    · exact Or.inr (Subrepresentation.toSubmodule_injective h)
+
+/-- For a swap operator `S`, the linear combination `a·1 + b·S` decomposes into its
+symmetric and antisymmetric parts with coefficients `a+b` and `a−b`. The displayed identity
+is algebraic, including for complex coefficients. -/
+theorem swap_hamiltonian_decomposition {E : Type*} [AddCommGroup E] [Module ℂ E]
+    (S : E →ₗ[ℂ] E) (a b : ℂ) :
+    a • LinearMap.id + b • S =
+      (a + b) • ((1 / 2 : ℂ) • (LinearMap.id + S)) +
+        (a - b) • ((1 / 2 : ℂ) • (LinearMap.id - S)) := by
+  module
 
 end Coelestis.Symmetry

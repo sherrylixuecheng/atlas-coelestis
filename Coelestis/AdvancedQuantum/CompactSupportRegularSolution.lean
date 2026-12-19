@@ -359,17 +359,18 @@ noncomputable def regularSolution (R : ℝ) (V : ℝ → ℂ) (k : ℂ) (r : ℝ
 noncomputable def regularSolutionDeriv (R : ℝ) (V : ℝ → ℂ) (k : ℂ) (r : ℝ) : ℂ :=
   (volterraPair (clampedPotential R V) (k ^ 2) r).2
 
-private lemma clamp_mem {R : ℝ} (hR : 0 ≤ R) (s : ℝ) : max 0 (min R s) ∈ Icc 0 R :=
+/-- Clamping the argument of a finite-support potential sends it into its defining interval. -/
+lemma clampedPotential_arg_mem {R : ℝ} (hR : 0 ≤ R) (s : ℝ) : max 0 (min R s) ∈ Icc 0 R :=
   ⟨le_max_left _ _, max_le hR (min_le_left _ _)⟩
 
 private lemma clampedPotential_continuous {R : ℝ} {V : ℝ → ℂ} (hR : 0 ≤ R)
     (hV : ContinuousOn V (Icc 0 R)) : Continuous (clampedPotential R V) :=
-  hV.comp_continuous (continuous_const.max (continuous_const.min continuous_id)) (clamp_mem hR)
+  hV.comp_continuous (continuous_const.max (continuous_const.min continuous_id)) (clampedPotential_arg_mem hR)
 
 private lemma clampedPotential_bounded {R : ℝ} {V : ℝ → ℂ} (hR : 0 ≤ R)
     (hV : ContinuousOn V (Icc 0 R)) : ∃ M, ∀ s, ‖clampedPotential R V s‖ ≤ M := by
   obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn hV
-  exact ⟨M, fun s => hM _ (clamp_mem hR s)⟩
+  exact ⟨M, fun s => hM _ (clampedPotential_arg_mem hR s)⟩
 
 private lemma clampedPotential_eq {R : ℝ} {V : ℝ → ℂ} {s : ℝ} (hs : s ∈ Icc 0 R) :
     clampedPotential R V s = V s := by
@@ -378,7 +379,7 @@ private lemma clampedPotential_eq {R : ℝ} {V : ℝ → ℂ} {s : ℝ} (hs : s 
 private lemma clampedPotential_conj {R : ℝ} {V : ℝ → ℂ} (hR : 0 ≤ R)
     (hReal : ∀ r ∈ Icc 0 R, (V r).im = 0) (s : ℝ) :
     conj (clampedPotential R V s) = clampedPotential R V s :=
-  Complex.conj_eq_iff_im.mpr (hReal _ (clamp_mem hR s))
+  Complex.conj_eq_iff_im.mpr (hReal _ (clampedPotential_arg_mem hR s))
 
 /-- Initial data of the regular solution: `φ(k, 0) = 0`, `φ'(k, 0) = 1`. -/
 theorem regularSolution_zero (R : ℝ) (V : ℝ → ℂ) (k : ℂ) :

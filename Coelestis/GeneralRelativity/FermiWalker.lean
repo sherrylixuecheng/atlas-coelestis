@@ -1,3 +1,4 @@
+import Coelestis.GeneralRelativity.ChartCalculus
 import Lightlike.Spacetime.RiemannSymmetry
 
 /-!
@@ -173,12 +174,6 @@ theorem fermiWalkerOp_antisymm {g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) �
 
 /-! ## Metric compatibility along a curve -/
 
-private lemma fderiv_apply_eq_sum_pd' (f : (Fin n → ℝ) → ℝ) (x v : Fin n → ℝ) :
-    fderiv ℝ f x v = ∑ m, v m * pd m f x := by
-  conv_lhs => rw [show v = ∑ m, v m • (Pi.single m (1 : ℝ) : Fin n → ℝ) by
-    ext j; simp [Pi.single_apply]]
-  simp [map_sum, map_smul, smul_eq_mul, pd]
-
 /-- Chain rule along a curve: `d/dt f(γ t) = u^m ∂_m f`. -/
 lemma hasDerivAt_comp_worldline {f : (Fin n → ℝ) → ℝ} {γ : ℝ → Fin n → ℝ} {t : ℝ}
     (hf : DifferentiableAt ℝ f (γ t)) (hCurve : ∀ k, DifferentiableAt ℝ (fun τ => γ τ k) t) :
@@ -186,26 +181,21 @@ lemma hasDerivAt_comp_worldline {f : (Fin n → ℝ) → ℝ} {γ : ℝ → Fin 
   have hc : HasDerivAt γ (worldlineVelocity γ t) t :=
     hasDerivAt_pi.2 fun m => (hCurve m).hasDerivAt
   have := hf.hasFDerivAt.comp_hasDerivAt t hc
-  rw [fderiv_apply_eq_sum_pd'] at this
+  rw [fderiv_apply_eq_sum_pd] at this
   exact this
-
-private lemma sum3_rot' (f : Fin n → Fin n → Fin n → ℝ) :
-    ∑ a, ∑ b, ∑ c, f a b c = ∑ b, ∑ c, ∑ a, f a b c := by
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
 
 private lemma sum3_rev (f : Fin n → Fin n → Fin n → ℝ) :
     ∑ a, ∑ b, ∑ c, f a b c = ∑ c, ∑ b, ∑ a, f a b c := by
-  rw [sum3_rot', sum3_rot']
+  rw [sum3_rot, sum3_rot]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
 
 private lemma sum4_swap14 (f : Fin n → Fin n → Fin n → Fin n → ℝ) :
     ∑ a, ∑ b, ∑ c, ∑ d, f a b c d = ∑ d, ∑ b, ∑ c, ∑ a, f a b c d := by
   calc ∑ a, ∑ b, ∑ c, ∑ d, f a b c d = ∑ a, ∑ d, ∑ b, ∑ c, f a b c d :=
-        Finset.sum_congr rfl fun a _ => by rw [sum3_rot', sum3_rot']
+        Finset.sum_congr rfl fun a _ => by rw [sum3_rot, sum3_rot]
     _ = ∑ d, ∑ a, ∑ b, ∑ c, f a b c d := Finset.sum_comm
     _ = ∑ d, ∑ b, ∑ c, ∑ a, f a b c d :=
-        Finset.sum_congr rfl fun d _ => sum3_rot' (fun a b c => f a b c d)
+        Finset.sum_congr rfl fun d _ => sum3_rot (fun a b c => f a b c d)
 
 /-- **Metric compatibility along a curve**: `d/dt g(V, W) = g(D_t V, W) + g(V, D_t W)`. -/
 theorem hasDerivAt_metricInner {g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ} {U : Set (Fin n → ℝ)}
@@ -637,7 +627,7 @@ lemma hasDerivAt_comp_line {f : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} (hf
   have hl : HasDerivAt (fun s : ℝ => x + s • ξ) ξ 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const ξ).const_add x
   have := hf.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hl (by simp)
-  rw [fderiv_apply_eq_sum_pd'] at this
+  rw [fderiv_apply_eq_sum_pd] at this
   exact this
 
 /-- The spatial derivatives of the purely spatial Christoffel symbols have vanishing totally
@@ -667,7 +657,7 @@ theorem IsFermiChart.pd_christoffel_cyclic (hF : IsFermiChart g U I Ω τ₀) {�
     have e := hD.unique h0
     rw [← e]
     simp only [Finset.mul_sum, Finset.sum_mul]
-    rw [sum3_rot']
+    rw [sum3_rot]
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
       Finset.sum_congr rfl fun _ _ => by ring
   have hv : ∀ a : Fin n, a ≠ 0 → coordBasisVec a 0 = 0 := fun a ha => by
@@ -836,13 +826,13 @@ end Fermi
 /-! ## Uniqueness: Fermi–Walker transport is a linear ODE -/
 
 /-- Matrix of the transport equation `dV/dt = M(t) V` equivalent to Fermi–Walker transport. -/
-def fermiWalkerMatrix (g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ) (γ : ℝ → Fin n → ℝ) (t : ℝ) :
+private def fermiWalkerMatrix (g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ) (γ : ℝ → Fin n → ℝ) (t : ℝ) :
     Matrix (Fin n) (Fin n) ℝ :=
   fun k j => (∑ i, g (γ t) i j * worldlineAccel g γ t i) * worldlineVelocity γ t k -
     (∑ i, g (γ t) i j * worldlineVelocity γ t i) * worldlineAccel g γ t k -
     ∑ i, christoffel g k i j (γ t) * worldlineVelocity γ t i
 
-lemma fermiWalkerMatrix_mulVec (g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ)
+private lemma fermiWalkerMatrix_mulVec (g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ)
     (γ : ℝ → Fin n → ℝ) (t : ℝ) (v : Fin n → ℝ) (k : Fin n) :
     (fermiWalkerMatrix g γ t *ᵥ v) k = fermiWalkerOp g γ t v k -
       ∑ i, ∑ j, christoffel g k i j (γ t) * worldlineVelocity γ t i * v j := by
@@ -875,7 +865,7 @@ private lemma fermi_norm_mulVec_le_sum (M : Matrix (Fin n) (Fin n) ℝ) (v : Fin
       (norm_nonneg _)
   exact h1.trans h2
 
-lemma hasDerivAt_of_fermiWalker {g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ}
+private lemma hasDerivAt_of_fermiWalker {g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ}
     {γ V : ℝ → Fin n → ℝ} {I : Set ℝ} (hV : IsFermiWalkerTransported g γ V I) {t : ℝ}
     (ht : t ∈ I) (hVDiff : ∀ k, DifferentiableAt ℝ (fun τ => V τ k) t) :
     HasDerivAt V (fermiWalkerMatrix g γ t *ᵥ V t) t := by
@@ -912,7 +902,7 @@ lemma worldline_regularity {γ : ℝ → Fin n → ℝ} {I : Set ℝ} (hIOpen : 
   exact ⟨h2.1, h3.1, h3.2.2.continuousOn⟩
 
 /-- Entries of the transport matrix depend continuously on `t` along a `C²` curve. -/
-lemma continuousAt_fermiWalkerMatrix {g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ}
+private lemma continuousAt_fermiWalkerMatrix {g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ}
     {U : Set (Fin n → ℝ)} (hg : IsCoordMetric g U) {γ : ℝ → Fin n → ℝ} {I : Set ℝ}
     (hIOpen : IsOpen I) (hMaps : ∀ t ∈ I, γ t ∈ U) (hSmooth : ContDiffOn ℝ 2 γ I) {t : ℝ}
     (ht : t ∈ I) (k j : Fin n) :

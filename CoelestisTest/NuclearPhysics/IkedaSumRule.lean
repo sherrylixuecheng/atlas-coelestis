@@ -35,25 +35,6 @@ theorem label4_3 : label4 3 = (0, 1, 1) := rfl
 /-- A single spin-up neutron, `c_{n↑}† |0⟩`. -/
 noncomputable def oneNeutron : Fock 4 := EuclideanSpace.single ({1} : Finset (Fin 4)) (1 : ℂ)
 
-/-- A one-body operator acts on the one-particle state `c_a† |0⟩` as its matrix. -/
-theorem oneBody_single {M : ℕ} (m : Matrix (Fin M) (Fin M) ℂ) (a : Fin M) :
-    toFockCLM (oneBody m) (EuclideanSpace.single ({a} : Finset (Fin M)) (1 : ℂ)) =
-      ∑ b, m b a • EuclideanSpace.single ({b} : Finset (Fin M)) (1 : ℂ) := by
-  have hslater : ∀ i : Fin M, slaterVec ![i] = Pi.single ({i} : Finset (Fin M)) (1 : ℂ) := by
-    intro i
-    rw [slaterVec_succ, slaterVec_zero, cre_mulVec_single]
-    simp [jwSign, below]
-  have hupd : ∀ i : Fin M, Function.update ![a] (0 : Fin 1) i = ![i] := by
-    intro i; funext k; fin_cases k; simp
-  have hmv : oneBody m *ᵥ Pi.single ({a} : Finset (Fin M)) (1 : ℂ) =
-      ∑ b, m b a • Pi.single ({b} : Finset (Fin M)) (1 : ℂ) := by
-    rw [← hslater, oneBody_mulVec_slaterVec]
-    simp [hupd, hslater]
-  change WithLp.toLp 2 (oneBody m *ᵥ Pi.single ({a} : Finset (Fin M)) (1 : ℂ)) = _
-  rw [hmv]
-  ext u
-  simp [Pi.single_apply]
-
 /-- Norm of a combination of one-particle states: `‖Σ_b c_b c_b† |0⟩‖² = Σ_b |c_b|²`. -/
 theorem norm_sq_sum_single {M : ℕ} (c : Fin M → ℂ) :
     ‖∑ b, c b • EuclideanSpace.single ({b} : Finset (Fin M)) (1 : ℂ)‖ ^ 2 = ∑ b, ‖c b‖ ^ 2 := by

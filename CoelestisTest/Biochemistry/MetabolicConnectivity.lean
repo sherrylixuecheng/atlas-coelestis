@@ -1,4 +1,4 @@
-import CoelestisStatements.Biochemistry.MetabolicConnectivity
+import Coelestis.Biochemistry.MetabolicConnectivity
 import Mathlib.Tactic
 
 /-!
@@ -86,7 +86,9 @@ theorem pathway_connectivity_hypotheses :
     intro _
     have h0 : DifferentiableAt ℝ (fun a : Fin 2 → ℝ => a 0) e := differentiableAt_apply 0 e
     have h1 : DifferentiableAt ℝ (fun a : Fin 2 → ℝ => a 1) e := differentiableAt_apply 1 e
-    exact h0.div h1 (by simp [e])
+    have h : DifferentiableAt ℝ (fun a : Fin 2 → ℝ => a 0 * (a 1)⁻¹) e :=
+      h0.mul (h1.inv (by simp [e]))
+    simpa [pathwaySteady, div_eq_mul_inv] using h
   · intro i
     fin_cases i <;> simp [metabolicRates, pathwayTurnover_apply, pathwaySteady, e]
   · intro w hw

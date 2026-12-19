@@ -83,7 +83,8 @@ noncomputable def metricChristoffelLower {n : ℕ}
     (dg : Fin n → Fin n → (Fin n → ℝ) →L[ℝ] ℝ) (i j k : Fin n) : ℝ :=
   (1 / 2) * (dg i k (Pi.single j 1) + dg i j (Pi.single k 1) - dg j k (Pi.single i 1))
 
-private theorem metricChristoffelLower_contract {n : ℕ}
+/-- Contract the lower-index Christoffel coefficients against two copies of a velocity. -/
+lemma metricChristoffelLower_contract {n : ℕ}
     (dg : Fin n → Fin n → (Fin n → ℝ) →L[ℝ] ℝ) (v : Fin n → ℝ) (i : Fin n) :
     (∑ j, ∑ k, metricChristoffelLower dg i j k * v j * v k) =
       (∑ j, dg i j v * v j) -

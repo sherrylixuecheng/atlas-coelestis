@@ -39,4 +39,11 @@ theorem lj8_global_minimizer_separation_refined (X : Config 8)
     ∀ i j, i ≠ j → (104 / 125 : ℝ) ^ 2 < sqDist X i j := by
   sorry
 
+/-- The LJ₈ energy sublevel contains a collision-free configuration stationary under uniform dilation. -/
+theorem lj8_stationary_cs_witness :
+    ∃ X : Config 8, CollisionFree X ∧
+      HasDerivAt (fun σ => ljEnergy (dilate σ X)) 0 1 ∧
+      ljEnergy X ≤ LJ8RigidityUniqueness.energyUpper := by
+  sorry
+
 end Coelestis.ClassicalDynamics

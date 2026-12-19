@@ -36,9 +36,7 @@ def oneHoleSpinHop {ι : Type*} [DecidableEq ι] (i j : ι) (σ : oneHoleSpinCon
 theorem oneHole_spin_hop_bijective {ι : Type*} [DecidableEq ι] (i j : ι) :
     Function.Bijective (oneHoleSpinHop i j) := by
   sorry
-theorem oneHole_spin_hop_uniform {ι : Type*} [DecidableEq ι] (i j : ι) (b : Bool) :
-    oneHoleSpinHop i j (fun _ => b) = fun _ => b := by
-  sorry
+
 theorem oneHole_scalar_eigenvector_lift {ι : Type*} [Fintype ι] [DecidableEq ι]
     (W : ι → ι → ℝ) (p : ι → ℝ) («λ» : ℝ)
     (he : ∀ i, ∑ j, W i j * p j = «λ» * p i) :

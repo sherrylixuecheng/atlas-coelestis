@@ -1,4 +1,4 @@
-import CoelestisStatements.QuantumInformation.CnotUniversality
+import Coelestis.QuantumInformation.CnotUniversality
 
 /-!
 # Witnesses and known answers for CNOT + single-qubit universality

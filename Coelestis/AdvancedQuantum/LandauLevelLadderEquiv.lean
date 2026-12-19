@@ -200,14 +200,14 @@ def smoothWave : Submodule ℂ (ℝ → ℝ → ℂ) where
     exact contDiff_const.mul hψ
 
 /-- The lowering operator `a` as a linear map on `C^∞` wave functions. -/
-noncomputable def ladderLowerMap (α e B : ℝ) : smoothWave →ₗ[ℂ] smoothWave where
+private noncomputable def ladderLowerMap (α e B : ℝ) : smoothWave →ₗ[ℂ] smoothWave where
   toFun ψ := ⟨ladderLower α e B ψ, contDiff_ladderLower ψ.2⟩
   map_add' ψ φ := Subtype.ext <|
     ladderLower_add (landauLadder_contDiff_two ψ.2) (landauLadder_contDiff_two φ.2)
   map_smul' c ψ := Subtype.ext <| ladderLower_smul c ψ.1
 
 /-- The raising operator `a†` as a linear map on `C^∞` wave functions. -/
-noncomputable def ladderRaiseMap (α e B : ℝ) : smoothWave →ₗ[ℂ] smoothWave where
+private noncomputable def ladderRaiseMap (α e B : ℝ) : smoothWave →ₗ[ℂ] smoothWave where
   toFun ψ := ⟨ladderRaise α e B ψ, contDiff_ladderRaise ψ.2⟩
   map_add' ψ φ := Subtype.ext <|
     ladderRaise_add (landauLadder_contDiff_two ψ.2) (landauLadder_contDiff_two φ.2)
@@ -233,7 +233,7 @@ noncomputable def landauLevelSpace (α m e B : ℝ) (n : ℕ) : Submodule ℂ (�
     magneticHamiltonian α m e B ψ = (landauLevel m e B n : ℂ) • ψ}
 
 /-- The smooth level-`n` eigenvectors, with their closure under linear combinations. -/
-def landauEigenSubmodule (α m e B : ℝ) (n : ℕ) : Submodule ℂ (ℝ → ℝ → ℂ) where
+private def landauEigenSubmodule (α m e B : ℝ) (n : ℕ) : Submodule ℂ (ℝ → ℝ → ℂ) where
   carrier := {ψ | ContDiff ℝ ∞ (Function.uncurry ψ) ∧
     magneticHamiltonian α m e B ψ = (landauLevel m e B n : ℂ) • ψ}
   add_mem' {ψ φ} hψ hφ := by

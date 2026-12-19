@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Share three job slots with other Atlas sessions. Never default to a full build.
+# Share four job slots with other Atlas sessions. Never default to a full build.
 export PATH=$HOME/.elan/bin:$PATH
 cd "${ATLAS_ROOT:-$PWD}" || exit 2
 [[ -f Coelestis.lean && -f lean-toolchain ]] || {
@@ -46,7 +46,7 @@ reclaim() {
   return 0
 }
 while true; do
-  for i in 1 2 3; do
+  for i in 1 2 3 4; do
     slot="$S/slot$i"
     [[ -d $slot ]] && reclaim "$slot"
     if mkdir "$slot" 2>/dev/null; then

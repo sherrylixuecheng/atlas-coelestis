@@ -45,14 +45,6 @@ theorem square_saw_connective_constant_le_three :
       ∀ n : ℕ, 0 < n → μ ^ n ≤ (sawCount n : ℝ) := by
   sorry
 
-/-- The roots of the count converge to the base of any positive scaling limit. -/
-theorem square_saw_root_limit_of_scaling {A b : ℝ} (hA : 0 < A) (hb : 0 < b)
-    (hscaling : Tendsto
-      (fun n : ℕ => (sawCount n : ℝ) / (b ^ n * (n : ℝ) ^ ((11 : ℝ) / 32)))
-      atTop (𝓝 A)) :
-    Tendsto (fun n : ℕ => (sawCount n : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 b) := by
-  sorry
-
 /-- FormalChem's conjecture is equivalent to positive-amplitude convergence at the
 already determined connective constant. -/
 theorem square_saw_scaling_iff_at_connective_constant {μ : ℝ}

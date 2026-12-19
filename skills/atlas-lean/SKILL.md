@@ -36,6 +36,8 @@ selected at launch. If unclear, ask once before writing. Never inherit a previou
 
 ## Choose the task before starting
 
+For library-wide maintenance, proof reuse, dependency analysis or expert review planning, use `skills/atlas-lean-maintenance/SKILL.md` in the Atlas checkout when present. Return here for authorized Lean changes.
+
 - **P2 / read-only review** — follow [scientific scope](reference/scientific-scope.md).
   Read files only. No queue, catalogue, review, snapshot or generated-file edits.
 - **Draft / centralized build queue** — if the owner defers builds, tell every worker. Do not start
@@ -52,7 +54,7 @@ selected at launch. If unclear, ask once before writing. Never inherit a previou
   author attribution, pre-review notes, ratings or snapshots.
 
 ## Hard limits
-- **Builds only through `"$S/lean_slot.sh"`** (`lean <file>` or `build <Module> …`). Three slots limit cooperating invocations, not Lake worker threads. Each slot records its owner's PID; the runner itself reclaims a slot whose recorded process has exited. Never delete a slot by hand. Never run a bare whole-project `lake build`, `scripts/check.sh`,
+- **Builds only through `"$S/lean_slot.sh"`** (`lean <file>` or `build <Module> …`). Four slots limit cooperating invocations, not Lake worker threads. Each slot records its owner's PID; the runner itself reclaims a slot whose recorded process has exited. Never delete a slot by hand. Never run a bare whole-project `lake build`, `scripts/check.sh`,
   or the exporters (`export_sky.py`, `export_interior`, `export_anatomia`, `readme_progress`,
   `build_census.py`, `source_licenses.py`); the owner regenerates those.
 - No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` in `Coelestis/` or `CoelestisTest/`.
@@ -134,6 +136,21 @@ modules and their consumers before handoff. Keep this step read-only during revi
 4. Report unresolved edges or deferred checks with the handoff. A name search alone never
    establishes removability. Run the full scan only for batch reviews or explicit audits
    with `python3.11 -B "$S/audit_imports.py"`. It does not invoke Lean or write snapshots.
+
+## Decide whether a lemma deserves a declaration
+
+Before numbering or extracting a helper, inspect its actual calls in proofs and tests,
+its attributes (including simp and instance use), and its statement and scientific meaning.
+Search existing local, vendored and Mathlib results for reuse and deduplicate first.
+
+- Keep a short single-use step in a `have` or `calc`. Use a private lemma for a long
+  or locally repeated argument when it improves readability.
+- Preserve public results used across modules. An independently meaningful scientific
+  statement can merit a public declaration even with no current callers.
+- Delete only after establishing equivalent coverage and freedom from dependencies,
+  including indirect and attribute-driven uses. Check tests and statement contracts.
+  Never automatically change visibility, numbering or declarations based on counts.
+  Report proposed changes for authorization and verify authorized edits.
 
 ## Reviewing imports and merging modules · 先查实际依赖
 

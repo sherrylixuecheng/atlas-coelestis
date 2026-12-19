@@ -563,11 +563,6 @@ private lemma trace_submatrix_equiv' {ι κ : Type*} [Fintype ι] [Fintype κ] (
   simp only [trace, diag_apply, submatrix_apply]
   exact Equiv.sum_comp e (fun y => X y y)
 
-private lemma dot_comp_equiv' {M : ℕ} {ι : Type*} [Fintype ι] (e : ι ≃ Fin M) (f g : ι → ℂ) :
-    star (f ∘ e.symm) ⬝ᵥ (g ∘ e.symm) = star f ⬝ᵥ g := by
-  simp only [dotProduct, Pi.star_apply, Function.comp]
-  exact Equiv.sum_comp e.symm (fun x => star (f x) * g x)
-
 /-- The expectation value of a second-quantized one-body operator is `tr(h γᵀ)`. -/
 lemma inner_oneBody_eq_trace {M : ℕ} (H : Matrix (Fin M) (Fin M) ℂ) (Φ : Fock M) :
     inner ℂ Φ (toFockCLM (oneBody H) Φ) = (H * (rdm1 Φ)ᵀ).trace := by
@@ -651,7 +646,7 @@ theorem impurity_determinant_ground_state {M N : ℕ} {A E : Type*} [Fintype A] 
   refine ⟨nE, nC, hN, σ, χ, c, hχo, hχS, hc, hΨeq, ?_⟩
   set Φ : Fin nE → Fin M → ℂ := fun a => χ a ∘ e.symm with hΦ
   have hΦo : ∀ a b, star (Φ a) ⬝ᵥ Φ b = if a = b then 1 else 0 := fun a b => by
-    rw [hΦ, dot_comp_equiv', hχo]
+    rw [hΦ, dot_comp_equiv, hχo]
   obtain ⟨hNs, hrdm, -, -⟩ := Coelestis.ManyBody.rdm1_idempotent_of_slater (Ψ :=
     WithLp.toLp 2 (strV Φ)) Φ hΦo 1 (by simp) (one_smul ℂ _).symm
   -- the impurity density matrix is `Σ χ χ† = P − Q`

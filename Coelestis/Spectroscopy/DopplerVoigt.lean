@@ -97,7 +97,9 @@ private lemma maxwellDensity_eq {kB T m : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hm :
   · congr 1
     field_simp
 
-private lemma dopplerProfile_eq {kB T m c ν0 : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hm : 0 < m)
+/-- **The Doppler profile is Gaussian.** It is the normal density of mean `ν₀` and
+standard deviation `σ_D = ν₀ √(kB T / (m c²))`. -/
+theorem dopplerProfile_eq_gaussLine {kB T m c ν0 : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hm : 0 < m)
     (hc : 0 < c) (hν : 0 < ν0) (ν : ℝ) :
     dopplerProfile kB T m c ν0 ν = gaussLine (dopplerWidth kB T m c ν0) ν0 ν := by
   have hsq : (dopplerWidth kB T m c ν0) ^ 2 = ν0 ^ 2 * (kB * T / (m * c ^ 2)) := by
@@ -266,21 +268,14 @@ theorem maxwellVelocity_map_dopplerShift {kB T m c ν0 : ℝ} (hkB : 0 < kB) (hT
   rw [gaussianReal_of_var_ne_zero _ hw0]
   congr 1
   funext ν
-  rw [gaussianPDF, dopplerProfile_eq hkB hT hm hc hν, gaussLine]
+  rw [gaussianPDF, dopplerProfile_eq_gaussLine hkB hT hm hc hν, gaussLine]
   congr 2
   exact NNReal.eq hw'
-
-/-- **The Doppler profile is Gaussian.** It is the normal density of mean `ν₀` and
-standard deviation `σ_D = ν₀ √(kB T / (m c²))`. -/
-theorem dopplerProfile_eq_gaussLine {kB T m c ν0 : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hm : 0 < m)
-    (hc : 0 < c) (hν : 0 < ν0) (ν : ℝ) :
-    dopplerProfile kB T m c ν0 ν = gaussLine (dopplerWidth kB T m c ν0) ν0 ν :=
-  dopplerProfile_eq hkB hT hm hc hν ν
 
 /-- **Normalization of the Doppler profile.** `∫ g_D(ν) dν = 1`. -/
 theorem integral_dopplerProfile {kB T m c ν0 : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hm : 0 < m)
     (hc : 0 < c) (hν : 0 < ν0) : ∫ ν, dopplerProfile kB T m c ν0 ν = 1 := by
-  simp_rw [dopplerProfile_eq hkB hT hm hc hν]
+  simp_rw [dopplerProfile_eq_gaussLine hkB hT hm hc hν]
   exact integral_gaussLine (by unfold dopplerWidth; positivity) ν0
 
 /-- The Doppler profile is positive at every frequency. -/
@@ -359,7 +354,7 @@ theorem voigt_doppler (kB T m c ν0 γ ν : ℝ) (hkB : 0 < kB) (hT : 0 < T) (hm
     voigt (dopplerWidth kB T m c ν0) γ ν0 ν =
       ∫ x, dopplerProfile kB T m c ν0 x * lorentzLine γ x ν := by
   rw [voigt_eq_integral]
-  simp_rw [dopplerProfile_eq hkB hT hm hc hν]
+  simp_rw [dopplerProfile_eq_gaussLine hkB hT hm hc hν]
 
 /-- **Nonnegativity of the Voigt profile.** -/
 theorem voigt_nonneg (σ : ℝ) {γ : ℝ} (hγ : 0 < γ) (ν0 ν : ℝ) : 0 ≤ voigt σ γ ν0 ν := by

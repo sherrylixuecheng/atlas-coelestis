@@ -233,7 +233,7 @@ theorem jeans_dispersion_iff {ρ₀ cs G : ℝ} (hρ₀ : 0 < ρ₀)
 
 /-- AC-02.2: a plane wave solves the linearized PDEs iff its amplitudes solve the
 amplitude equations. -/
-theorem planeWave_linearizedJeansPDE_iff {ρ₀ cs G : ℝ} (_hρ₀ : 0 < ρ₀)
+theorem planeWave_linearizedJeansPDE_iff {ρ₀ cs G : ℝ} (hρ₀ : 0 < ρ₀)
     (k : EuclideanSpace ℝ (Fin 3)) (ω δ φ : ℂ) (u : Fin 3 → ℂ) :
     LinearizedJeansPDE ρ₀ cs G (planeWave k ω δ) (planeWave k ω φ)
         (fun j => planeWave k ω (u j)) ↔

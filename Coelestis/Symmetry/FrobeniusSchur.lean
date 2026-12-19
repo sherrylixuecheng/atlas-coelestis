@@ -135,10 +135,6 @@ private theorem form_finrank_le_one [FiniteDimensional ℂ V] (ρ : Representati
       (hj.comp (formsToIntertwining_injective ρ))
     simpa using hle
 
-private theorem formFlip_apply (ρ : Representation ℂ G V)
-    (f : invariantBilinearForms ρ) (x y : V) :
-    (formFlip ρ f).val (x ⊗ₜ y) = f.val (y ⊗ₜ x) := rfl
-
 private theorem formFlip_sq (ρ : Representation ℂ G V) (f : invariantBilinearForms ρ) :
     formFlip ρ (formFlip ρ f) = f := by
   apply Subtype.ext

@@ -28,18 +28,6 @@ open Lorentz.Vector InnerProductGeometry
 /-- The Compton shift `Δλ(θ) = (h / (m c)) (1 - cos θ)` at scattering angle `θ`. -/
 noncomputable def comptonShift (h m c θ : ℝ) : ℝ := h / (m * c) * (1 - Real.cos θ)
 
-private lemma restFourMomentum_timeComponent (m : ℝ) {c : ℝ} (hc : 0 < c) :
-    (fourMomentum m c 0).timeComponent = m * c := by
-  rw [fourMomentum_timeComponent, energy_zero]; field_simp
-
-private lemma restFourMomentum_spatialPart (m c : ℝ) : (fourMomentum m c 0).spatialPart = 0 := by
-  rw [fourMomentum_spatialPart]; simp [momentum]
-
-private lemma minkowskiProduct_restFourMomentum (m : ℝ) {c : ℝ} (hc : 0 < c)
-    (k : Lorentz.Vector 3) : ⟪k, fourMomentum m c 0⟫ₘ = k.timeComponent * (m * c) := by
-  rw [minkowskiProduct_eq_timeComponent_spatialPart, restFourMomentum_timeComponent m hc,
-    restFourMomentum_spatialPart, inner_zero_right, sub_zero]
-
 private lemma timeComponent_eq_norm_of_null {k : Lorentz.Vector 3} (hk : ⟪k, k⟫ₘ = 0)
     (hk0 : 0 ≤ k.timeComponent) : k.timeComponent = ‖k.spatialPart‖ := by
   simpa using massless_energy_eq 1 k hk hk0
@@ -69,8 +57,8 @@ theorem compton_invariant {m c : ℝ} (hc : 0 < c) {k k' p' : Lorentz.Vector 3}
     ⟪k, k'⟫ₘ = m * c * (k.timeComponent - k'.timeComponent) := by
   have hp : p' = k + fourMomentum m c 0 - k' := by rw [hcons]; abel
   have hPP := minkowskiProduct_fourMomentum_self (m := m) hc (v := 0) (by simpa using hc)
-  have h1 := minkowskiProduct_restFourMomentum m hc k
-  have h2 := minkowskiProduct_restFourMomentum m hc k'
+  have h1 := minkowskiProduct_fourMomentum_zero m hc k
+  have h2 := minkowskiProduct_fourMomentum_zero m hc k'
   rw [hp] at hp'
   simp only [map_add, map_sub, add_apply, sub_apply] at hp'
   rw [minkowskiProduct_symm (fourMomentum m c 0) k, minkowskiProduct_symm (fourMomentum m c 0) k',

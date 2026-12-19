@@ -168,6 +168,7 @@ since the common normalization factor is exactly one. -/
 theorem stark_hilbert_basis_eq_bessel (t Δ : ℝ) (hΔ : Δ ≠ 0) (n : ℤ) :
     starkHilbertBasis t Δ hΔ n = starkL2State t Δ n := by
   rw [starkHilbertBasis, HilbertBasis.coe_mk]
+  change starkUnitState t Δ n = _
   simp [starkUnitState, stark_l2_state_norm_one]
 
 end Coelestis.SolidElectronic

@@ -188,6 +188,10 @@ theorem lhv_not_hardy {Λ : Type*} [MeasurableSpace Λ] (μ : Measure Λ) [IsFin
     (A B : Fin 2 → Λ → Bool) : ¬ HardyConditions (lhvProb μ A B) := by
   sorry
 
+/-- The amplitude `⟨u ⊗ v, ψ⟩ = ∑ conj uᵢ conj vⱼ Cᵢⱼ`. -/
+def hardyAmp (C : Matrix (Fin 2) (Fin 2) ℂ) (u v : Fin 2 → ℂ) : ℂ :=
+  ∑ i, ∑ j, conj (u i) * conj (v j) * C i j
+
 /-- **QA-20.7 · Hardy's maximum.** For every normalized two-qubit state and rank-one projective
 observables obeying the three Hardy zero conditions, `P(a₁ = 1, b₁ = 1) ≤ (5√5 − 11)/2`. -/
 theorem hardy_prob_le (C : Matrix (Fin 2) (Fin 2) ℂ) (hNorm : IsNormalizedTwoQubit C)

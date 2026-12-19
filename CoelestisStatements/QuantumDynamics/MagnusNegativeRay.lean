@@ -26,7 +26,7 @@ theorem magnus_no_negative_ray (f df : ℝ → E) (b : ℝ → ℝ) (T : ℝ) (h
     (hC : ContinuousOn df (Icc 0 T)) (hb : ContinuousOn b (Icc 0 T))
     (hB : ∀ t ∈ Icc 0 T, ‖df t‖ ≤ b t * ‖f t‖) (h0 : f 0 ≠ 0)
     (hπ : (∫ t in 0..T, b t) < Real.pi) :
-    ∀ λ : ℝ, λ < 0 → f T ≠ λ • f 0 := by
+    ∀ r : ℝ, r < 0 → f T ≠ r • f 0 := by
   sorry
 
 /-- A differentiable linear propagator starting at the identity has no
@@ -37,8 +37,8 @@ theorem magnus_linear_evolution_no_nonpositive_eigenvalue
     (hP : ∀ t ∈ Icc 0 T, HasDerivAt P ((A t).comp (P t)) t)
     (hId : P 0 = ContinuousLinearMap.id ℝ E)
     (hπ : (∫ t in 0..T, ‖A t‖) < Real.pi)
-    (x : E) (hx : x ≠ 0) (λ : ℝ) (hλ : λ ≤ 0) :
-    P T x ≠ λ • x := by
+    (x : E) (hx : x ≠ 0) (r : ℝ) (hNeg : r ≤ 0) :
+    P T x ≠ r • x := by
   sorry
 
 end Coelestis.QuantumDynamics

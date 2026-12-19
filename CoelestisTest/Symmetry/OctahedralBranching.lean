@@ -1,4 +1,4 @@
-import CoelestisStatements.Symmetry.OctahedralBranching
+import Coelestis.Symmetry.OctahedralBranching
 import Mathlib.Tactic
 
 /-!

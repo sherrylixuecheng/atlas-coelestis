@@ -1,4 +1,6 @@
 import CoelestisStatements.Symmetry.IsotypicProjector
+import Mathlib.RingTheory.SimpleModule.Rank
+import Mathlib.Tactic.Module
 
 /-!
 # SY-04 · Symmetry-adapted block diagonalization of the Hamiltonian (statement)
@@ -135,6 +137,21 @@ theorem eigenvector_eq_sum_isotypic [FiniteDimensional ℂ V] {ι : Type*} [Fint
     v = ∑ i, isotypicProjector (σ i) ρ v ∧
       ∀ i, isotypicProjector (σ i) ρ v ∈ isotypicComponent (σ i) ρ ∧
         H (isotypicProjector (σ i) ρ v) = E • isotypicProjector (σ i) ρ v := by
+  sorry
+
+/-- A representation on a one-dimensional space is irreducible. -/
+theorem isIrreducible_of_finrank_eq_one {G U : Type*} [Monoid G] [AddCommGroup U] [Module ℂ U]
+    (τ : Representation ℂ G U) (hRank : finrank ℂ U = 1) : τ.IsIrreducible := by
+  sorry
+
+/-- For a swap operator `S`, the linear combination `a·1 + b·S` decomposes into its
+symmetric and antisymmetric parts with coefficients `a+b` and `a−b`. The displayed identity
+is algebraic, including for complex coefficients. -/
+theorem swap_hamiltonian_decomposition {E : Type*} [AddCommGroup E] [Module ℂ E]
+    (S : E →ₗ[ℂ] E) (a b : ℂ) :
+    a • LinearMap.id + b • S =
+      (a + b) • ((1 / 2 : ℂ) • (LinearMap.id + S)) +
+        (a - b) • ((1 / 2 : ℂ) • (LinearMap.id - S)) := by
   sorry
 
 end Coelestis.Symmetry

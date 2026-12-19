@@ -1,4 +1,4 @@
-import CoelestisStatements.Environmental.RadiativeEquilibrium
+import Coelestis.Environmental.RadiativeEquilibrium
 
 /-!
 # Tests for planetary radiative equilibrium and the one-layer greenhouse model

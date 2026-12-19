@@ -143,7 +143,7 @@ private theorem eastwardWords_legal (n : â„•) (previous : Fin 3) (word : Fin n â
         | zero => simp at hij
         | succ j =>
           change j.val + 1 = 0 + 1 at hij
-          simpa only [Fin.cons_zero, Fin.cons_succ] using
+          simpa only [eastwardPrepend, Function.Embedding.coeFn_mk, Fin.cons_zero, Fin.cons_succ] using
             eastwardChoices_legal (hfirst j (by omega))
       | succ i =>
         cases j using Fin.cases with
@@ -152,7 +152,8 @@ private theorem eastwardWords_legal (n : â„•) (previous : Fin 3) (word : Fin n â
           omega
         | succ j =>
           change j.val + 1 = (i.val + 1) + 1 at hij
-          simpa only [Fin.cons_succ] using hlegal i j (by omega)
+          simpa only [eastwardPrepend, Function.Embedding.coeFn_mk, Fin.cons_succ] using
+            hlegal i j (by omega)
 
 private theorem eastwardWords_card_succ (n : â„•) (previous : Fin 3) :
     (eastwardWords (n + 1) previous).card =

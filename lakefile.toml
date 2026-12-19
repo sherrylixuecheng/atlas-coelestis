@@ -17,6 +17,11 @@ rev = "v4.37.0-rc2"
 [[lean_lib]]
 name = "Coelestis"
 
+# Verified definitions and witnesses used on both sides of the comparator.
+[[lean_lib]]
+name = "CoelestisShared"
+globs = ["CoelestisShared.+"]
+
 # Statements to be reviewed by people: proofs are `sorry`, never in the default build. Each proved
 # theorem in `Coelestis` has the same name as its statement here, and `lake comparator` checks that
 # it proves exactly that statement (scripts/comparator.py and CONTRIBUTING.md).

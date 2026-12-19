@@ -18,7 +18,7 @@ namespace Coelestis.Elasticity
 open scoped BigOperators
 
 /-- Cartesian Kronecker delta used in the radial jets. -/
-private noncomputable def delta (i j : Fin 3) : ℝ := if i = j then 1 else 0
+noncomputable def delta (i j : Fin 3) : ℝ := if i = j then 1 else 0
 
 /-- The product-rule Hessian for α Fᵢw + xᵢ(F·x)w³, with w = |x|⁻¹. -/
 noncomputable def kelvinHessianJet (α w : ℝ) (x F : Fin 3 → ℝ)

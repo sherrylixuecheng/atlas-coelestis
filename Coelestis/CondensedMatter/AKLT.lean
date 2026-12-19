@@ -332,12 +332,6 @@ private lemma sqrt23 : (Real.sqrt (2 / 3) : ℂ) * (Real.sqrt (2 / 3) : ℂ) = 2
 private lemma sqrt13 : (Real.sqrt (1 / 3) : ℂ) * (Real.sqrt (1 / 3) : ℂ) = 1 / 3 := by
   rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; push_cast; ring
 
-private lemma sqrt2c_pow : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by
-  rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; push_cast; ring
-
-private lemma sqrt3c_pow : (Real.sqrt 3 : ℂ) ^ 2 = 3 := by
-  rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; push_cast; ring
-
 private lemma sqrt23_pow : (Real.sqrt (2 / 3) : ℂ) ^ 2 = 2 / 3 := by rw [sq, sqrt23]
 
 private lemma sqrt13_pow : (Real.sqrt (1 / 3) : ℂ) ^ 2 = 1 / 3 := by rw [sq, sqrt13]

@@ -1,5 +1,6 @@
 import Coelestis.QuantumFieldTheory.GellMannLowIncomingPropagator
 import Coelestis.QuantumFieldTheory.GellMannLowEndpoint
+import Coelestis.QuantumFieldTheory.GellMannLowFreeEvolution
 
 /-!
 # QF-31 · The incoming adiabatically switched state: existence and uniqueness
@@ -158,39 +159,28 @@ def IsIncomingSwitchedState (H₀ W : E →L[ℂ] E) (E₀ : ℝ) (Φ₀ : E) (�
 private noncomputable def swRamp (H₀ W : E →L[ℂ] E) (ε t : ℝ) : E →L[ℂ] E :=
   (-(Complex.I * ((Real.exp (ε * t) : ℝ) : ℂ))) • interactionPicture H₀ W t
 
-private lemma sw_freeEvolution_add (H₀ : E →L[ℂ] E) (a b : ℝ) :
-    freeEvolution H₀ (a + b) = freeEvolution H₀ a * freeEvolution H₀ b := by
-  let +nondep : NormedAlgebra ℚ (E →L[ℂ] E) := .restrictScalars ℚ ℂ _
-  unfold freeEvolution
-  rw [add_smul]
-  exact NormedSpace.exp_add_of_commute (((Commute.refl _).smul_left a).smul_right b)
-
 private lemma sw_freeEvolution_inv (H₀ : E →L[ℂ] E) (a : ℝ) :
-    freeEvolution H₀ (-a) * freeEvolution H₀ a = 1 := by
-  rw [← sw_freeEvolution_add, neg_add_cancel]
-  simp [freeEvolution]
+    freeEvolution H₀ (-a) * freeEvolution H₀ a = 1 :=
+  GellMannLowFreeEvolution.evolution_neg_mul H₀ a
 
 private lemma sw_freeEvolution_inv' (H₀ : E →L[ℂ] E) (a : ℝ) :
     freeEvolution H₀ a * freeEvolution H₀ (-a) = 1 := by
   simpa using sw_freeEvolution_inv H₀ (-a)
 
-private lemma sw_freeEvolution_continuous (H₀ : E →L[ℂ] E) : Continuous (freeEvolution H₀) := by
-  let +nondep : NormedAlgebra ℚ (E →L[ℂ] E) := .restrictScalars ℚ ℂ _
-  exact NormedSpace.exp_continuous.comp (continuous_id.smul continuous_const)
+private lemma sw_freeEvolution_continuous (H₀ : E →L[ℂ] E) : Continuous (freeEvolution H₀) :=
+  GellMannLowFreeEvolution.evolution_continuous H₀
 
 private lemma sw_freeEvolution_hasDerivAt (H₀ : E →L[ℂ] E) (t : ℝ) :
     HasDerivAt (freeEvolution H₀) (freeEvolution H₀ t * (Complex.I • H₀)) t :=
-  hasDerivAt_exp_smul_const (Complex.I • H₀) t
+  GellMannLowFreeEvolution.evolution_hasDerivAt H₀ t
 
 private lemma sw_commute (H₀ : E →L[ℂ] E) (t : ℝ) :
     Commute (Complex.I • H₀) (freeEvolution H₀ t) :=
-  ((Commute.refl _).smul_right t).exp_right
+  GellMannLowFreeEvolution.commute_evolution H₀ t
 
 private lemma sw_mem_unitary (H₀ : E →L[ℂ] E) (hH₀ : IsSelfAdjoint H₀) (t : ℝ) :
-    freeEvolution H₀ t ∈ unitary (E →L[ℂ] E) := by
-  let +nondep : NormedAlgebra ℚ (E →L[ℂ] E) := .restrictScalars ℚ ℂ _
-  refine NormedSpace.exp_mem_unitary_of_mem_skewAdjoint ?_
-  rw [skewAdjoint.mem_iff, star_smul, star_smul, hH₀.star_eq]; simp
+    freeEvolution H₀ t ∈ unitary (E →L[ℂ] E) :=
+  GellMannLowFreeEvolution.evolution_mem_unitary H₀ hH₀ t
 
 private lemma sw_norm_apply (H₀ : E →L[ℂ] E) (hH₀ : IsSelfAdjoint H₀) (t : ℝ) (v : E) :
     ‖freeEvolution H₀ t v‖ = ‖v‖ :=

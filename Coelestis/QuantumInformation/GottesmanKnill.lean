@@ -482,4 +482,34 @@ theorem gottesmanKnill {n m : ℕ} (C : List (GkGate n)) (ψ : (Fin n → Fin 2)
   ⟨gkStabilizer_tracking C ψ gens hStab i,
     (gkMeasure_deterministic _ _ (gkStabilizer_tracking C ψ gens hStab i)).1⟩
 
+/-- The all-zeros state `|0…0⟩`. -/
+def gkZeroState (n : ℕ) : (Fin n → Fin 2) → ℂ := fun a => if a = 0 then 1 else 0
+
+lemma gkZeroState_ne_zero (n : ℕ) : gkZeroState n ≠ 0 := by
+  intro h
+  have h0 := congrFun h 0
+  simp [gkZeroState] at h0
+
+/-- `|0…0⟩` is stabilised by `Z_i` for every qubit `i`. -/
+lemma gkZeroState_stab {n : ℕ} (i : Fin n) :
+    gkPauliMat ((0 : ZMod 4), Function.update (fun _ => (0 : Fin 4)) i 3) *ᵥ gkZeroState n =
+      gkZeroState n := by
+  have hphase : gkPhase 0 = 1 := by simp [gkPhase]
+  ext a
+  simp only [gkPauliMat, hphase, one_smul]
+  simp only [Matrix.mulVec, dotProduct, gkZeroState, mul_ite, mul_one, mul_zero, sum_ite_eq',
+    mem_univ, ite_true, gkPauliString, gkTensor, Matrix.of_apply, Pi.zero_apply]
+  trans ∏ i' : Fin n, (if a i' = 0 then (1 : ℂ) else 0)
+  · refine prod_congr rfl fun i' _ => ?_
+    by_cases hi : i' = i
+    · subst hi
+      simp only [Function.update_self]
+      generalize a i' = u
+      fin_cases u <;> simp [gkSigma]
+    · simp only [Function.update_of_ne hi]
+      generalize a i' = u
+      fin_cases u <;> simp [gkSigma]
+  · rw [prod_boole]
+    simp [funext_iff]
+
 end Coelestis.QuantumInformation

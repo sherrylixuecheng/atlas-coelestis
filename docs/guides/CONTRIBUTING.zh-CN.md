@@ -19,7 +19,7 @@
 
 ## 寻找已有的 Lean 成果
 
-先读[普查指南](../../scripts/survey/README-sweep.md)。查看新发行版用[增量检查](../../scripts/survey/README-sweep.md#release-monitor)，目录有变动时用 `--refresh` 离线比对，需要重新检索 GitHub 时用 `--full`。
+先读[普查指南](../../scripts/survey/README-sweep.md)。查看新发行版用[增量检查](../../scripts/survey/README-sweep.md#release-monitor)，目录有变动时用 `--refresh` 离线比对，需要重新检索 GitHub 时用 `--full`。 增量检查只标记需审核的变动；项目不会自动安装定时任务。
 
 从本轮报告的 `physical.md` 选择待复验声明。对照固定版本的源码核实假设、结论与适用范围，再查目录中是否已有相同结果。确认许可允许复用后，按[引入流程](../../scripts/survey/ADMISSION.md)准备和验证改动。人工科学审核另行记录。
 
@@ -49,7 +49,7 @@ bash scripts/check.sh
 |---|---|
 | 目录、双语讲解或文献记录 | 运行 `python3 scripts/check_catalog.py` 与 `python3 scripts/check_proposition_history.py --base HEAD`。运行 `bash scripts/check.sh` 会同步刷新生成的网站数据与部分文档，提交前请核查 `git diff`。 |
 | Lean 命题、测试或证明 | 编译对应的 `CoelestisStatements/`、`CoelestisTest/` 与 `Coelestis/` 模块，并在装有 `bubblewrap` 的 Linux 环境中运行 `python3 scripts/comparator.py --run <ID>`。macOS 下的 `--no-sandbox` 便于本地开发自查，但不能替代最终的沙箱准入核验。`bash scripts/check.sh --lean` 会执行完整编译与比较器检查（运行前请先读[环境与检查](../setup.md)）。 |
-| 星图前端（`site/`） | 运行 `python3 scripts/export_sky.py` 与 `python3 scripts/check_site_data.py`，并在本地浏览器打开对应页面，确认交互正常且控制台无报错。 |
+| 星图前端（`site/`） | 运行 `python3 scripts/export_sky.py` 与 `python3 scripts/check_site_data.py`，并在本地浏览器打开对应页面，确认布局、键盘与触屏交互正常，且浏览器控制台无报错。 |
 
 **日常维护守则：**
 - 切勿手工编辑自动生成的文件（如 `site/*.json`、`site/*.gz`、`docs/generated/census.md`、`docs/generated/libraries.md`、`comparator/*.json`），请修改源数据后重跑生成脚本；

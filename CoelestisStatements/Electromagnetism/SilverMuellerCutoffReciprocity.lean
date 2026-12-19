@@ -84,6 +84,12 @@ noncomputable def radialUnitC (x : R3) : Fin 3 → ℂ :=
 def radialShell (R : ℝ) : Set R3 :=
   {x | R ≤ ‖x‖ ∧ ‖x‖ ≤ 2 * R}
 
+/-- The cutoff profile `χ(t) = smoothTransition ((4 − t)/3)`. -/
+noncomputable def cutoffProfile (t : ℝ) : ℝ := Real.smoothTransition ((4 - t) / 3)
+
+/-- The radial cutoff `φ_R(x) = χ(‖x‖²/R²)`. -/
+noncomputable def radialCutoff (R : ℝ) (x : R3) : ℝ := cutoffProfile (‖x‖ ^ 2 / R ^ 2)
+
 /-- The Silver–Müller residual `r = a E − b (H × x̂)`; in vacuum `a = √ε₀`, `b = √μ₀`. -/
 noncomputable def silverMuellerResidual (a b : ℂ) (E H : R3 → Fin 3 → ℂ) (x : R3) : Fin 3 → ℂ :=
   a • E x - b • (H x ⨯₃ radialUnitC x)

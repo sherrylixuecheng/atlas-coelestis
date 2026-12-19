@@ -90,3 +90,6 @@ h1{font:normal clamp(23px,2vw,34px)/1.2 var(--display);color:var(--ivory);margin
 #space-links span{margin-right:auto}
 #space-links a{padding:10px 3px;color:var(--ivory)}
 #space-links a:hover{color:var(--gold)}
+#neighbours .premises{display:block;border-top:1px solid var(--rule);margin-bottom:24px}
+.premises>div{border-left:1px solid var(--gold-soft);padding-left:14px;margin:18px 0}
+.premises p{margin:5px 0}

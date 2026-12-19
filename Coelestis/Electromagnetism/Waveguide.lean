@@ -124,7 +124,7 @@ private lemma teMode_eq (a b : ℝ) (m n : ℕ) :
     teMode a b m n = fun x y => Real.cos (m * π / a * x) * Real.cos (n * π / b * y) := rfl
 
 /-- **EL-25.1.** The TE_mn profile solves the 2D Helmholtz equation with eigenvalue `k_c²`. -/
-theorem teMode_helmholtz {a b : ℝ} (_ha : 0 < a) (_hb : 0 < b) (m n : ℕ) (x y : ℝ) :
+theorem teMode_helmholtz {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m n : ℕ) (x y : ℝ) :
     deriv (deriv fun s => teMode a b m n s y) x + deriv (deriv fun s => teMode a b m n x s) y +
       cutoffWavenumberSq a b m n * teMode a b m n x y = 0 := by
   simp only [teMode_eq]
@@ -143,7 +143,7 @@ theorem teMode_neumann {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m n : ℕ) (x y : 
   simp [hma, hnb, Real.sin_nat_mul_pi]
 
 /-- **EL-25.3.** The TM_mn profile solves the 2D Helmholtz equation with eigenvalue `k_c²`. -/
-theorem tmMode_helmholtz {a b : ℝ} (_ha : 0 < a) (_hb : 0 < b) (m n : ℕ) (x y : ℝ) :
+theorem tmMode_helmholtz {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m n : ℕ) (x y : ℝ) :
     deriv (deriv fun s => tmMode a b m n s y) x + deriv (deriv fun s => tmMode a b m n x s) y +
       cutoffWavenumberSq a b m n * tmMode a b m n x y = 0 := by
   simp only [tmMode]
@@ -225,7 +225,7 @@ private lemma waveResidual_separable {X Y : ℝ → ℝ} {α β : ℝ} (hX : Sec
   ring
 
 /-- **EL-25.6.** Wave residual of a guided TE_mn field: `(ω²/c² − k_z² − k_c²) F`. -/
-theorem waveResidual_te {c a b : ℝ} (hc : 0 < c) (_ha : 0 < a) (_hb : 0 < b) (m n : ℕ)
+theorem waveResidual_te {c a b : ℝ} (hc : 0 < c) (ha : 0 < a) (hb : 0 < b) (m n : ℕ)
     (kz : ℂ) (ω x y z t : ℝ) :
     waveResidual c (guidedField (teMode a b m n) kz ω) x y z t =
       ((ω : ℂ) ^ 2 / (c : ℂ) ^ 2 - kz ^ 2 - cutoffWavenumberSq a b m n) *
@@ -234,7 +234,7 @@ theorem waveResidual_te {c a b : ℝ} (hc : 0 < c) (_ha : 0 < a) (_hb : 0 < b) (
   rfl
 
 /-- **EL-25.7.** Wave residual of a guided TM_mn field: `(ω²/c² − k_z² − k_c²) F`. -/
-theorem waveResidual_tm {c a b : ℝ} (hc : 0 < c) (_ha : 0 < a) (_hb : 0 < b) (m n : ℕ)
+theorem waveResidual_tm {c a b : ℝ} (hc : 0 < c) (ha : 0 < a) (hb : 0 < b) (m n : ℕ)
     (kz : ℂ) (ω x y z t : ℝ) :
     waveResidual c (guidedField (tmMode a b m n) kz ω) x y z t =
       ((ω : ℂ) ^ 2 / (c : ℂ) ^ 2 - kz ^ 2 - cutoffWavenumberSq a b m n) *
@@ -331,7 +331,7 @@ theorem evanescent_of_lt_cutoff {c ω K : ℝ} (hc : 0 < c) (hω : 0 ≤ ω) (hK
   · exact Or.inr h
 
 /-- **EL-25.12.** The cutoff frequency `c k_c` of the TE₁₀ mode is `cπ/a`. -/
-theorem te10_cutoffFrequency {a b c : ℝ} (ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c) :
+theorem te10_cutoffFrequency {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     c * √(cutoffWavenumberSq a b 1 0) = c * π / a := by
   have : cutoffWavenumberSq a b 1 0 = (π / a) ^ 2 := by simp [cutoffWavenumberSq]
   rw [this, sqrt_sq (div_nonneg pi_pos.le ha.le), mul_div_assoc]

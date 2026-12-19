@@ -19,17 +19,6 @@ namespace Coelestis.CriticalPhenomena.Test
 
 open Coelestis.CriticalPhenomena Filter Asymptotics Topology
 
-/-- A `2 × 2` quadratic form with `a > 0` and `b² ≤ a c` is nonnegative, so its negative is a
-stable (negative semidefinite) Gibbs Hessian. -/
-theorem stable_of_det {a b c : ℝ} (ha : 0 < a) (hdet : b ^ 2 ≤ a * c) (u v : ℝ) :
-    (-a) * u ^ 2 + 2 * (-b) * u * v + (-c) * v ^ 2 ≤ 0 := by
-  have key : a * (a * u ^ 2 + 2 * b * u * v + c * v ^ 2) =
-      (a * u + b * v) ^ 2 + (a * c - b ^ 2) * v ^ 2 := by ring
-  have hnn : 0 ≤ a * (a * u ^ 2 + 2 * b * u * v + c * v ^ 2) := by
-    rw [key]; exact add_nonneg (sq_nonneg _) (mul_nonneg (by linarith) (sq_nonneg _))
-  have := (mul_nonneg_iff_of_pos_left ha).1 hnn
-  linarith
-
 /-- Test 1: the hypotheses of `stability_specificHeat_ge` are satisfiable. -/
 example : ∃ T gTT gTH gHH : ℝ, 0 < T ∧
     (∀ u v : ℝ, gTT * u ^ 2 + 2 * gTH * u * v + gHH * v ^ 2 ≤ 0) ∧ 0 < -gHH :=

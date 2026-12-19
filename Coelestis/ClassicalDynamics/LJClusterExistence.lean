@@ -192,7 +192,8 @@ theorem ljCluster_global_minimizer_exists {d N : ℕ} (hd : 0 < d) :
     mem_iInter.mp (mem_iInter.mp (mem_iInter.mp hX.2 i) j) hij
   have hT : T ∈ K := by
     refine ⟨⟨fun i _ => Nat.cast_nonneg _, fun i _ => ?_⟩, ?_⟩
-    · exact_mod_cast i.isLt.le
+    · change (i.val : ℝ) ≤ (N : ℝ)
+      exact_mod_cast i.isLt.le
     · exact mem_iInter.mpr fun i => mem_iInter.mpr fun j => mem_iInter.mpr fun hij =>
         ha₁.trans (htrial i j hij)
   have hTE : ljEnergy d N T ≤ 0 := by

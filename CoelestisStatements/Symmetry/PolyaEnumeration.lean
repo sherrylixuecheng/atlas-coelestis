@@ -5,6 +5,9 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Mathlib.Data.ZMod.Defs
+import Mathlib.Tactic.Ring
 
 /-!
 # SY-08 · Pólya enumeration of isomers (statement)
@@ -21,7 +24,7 @@ symmetry operation `g` as a permutation of the positions and let `c(g)` be its n
 The key step (SY-08.1) is that a pattern is unchanged by `g` exactly when it is constant on each
 cycle of `g`, so `g` fixes `k^c(g)` patterns; Burnside's lemma (SY-07) then averages these counts.
 Example: 13 hydrogen/chlorine substitution patterns C6H(6-m)Cl(m), m = 0..6 (including benzene), counted with D6 on the six ring
-positions and two "colours" H and Cl (see the test file).
+positions and two "colours" H and Cl.
 
 **Setting.** Discrete. A finite group `G` (the symmetry group of the skeleton, e.g. a point group or
 the rotational subgroup) acts on a finite set `X` of positions (`MulAction G X`). A pattern is a
@@ -44,7 +47,7 @@ The proofs live in `Coelestis/Symmetry/PolyaEnumeration.lean` under the same nam
 
 namespace Coelestis.Symmetry
 
-open MulAction
+open MulAction DihedralGroup
 
 /- Colourings `f : X → Fin k` carry the action `(g • f) x = f (g⁻¹ • x)` (Mathlib's `arrowAction`):
 the substituent pattern `f` moved by the symmetry operation `g`. -/
@@ -67,6 +70,29 @@ of substituent) is `(1/|G|) Σ_g k ^ c(g)`, where `c(g)` is the number of cycles
 theorem polya_enumeration {G X : Type*} [Group G] [Fintype G] [MulAction G X] [Finite X] (k : ℕ) :
     (Nat.card (orbitRel.Quotient G (X → Fin k)) : ℚ) =
       (1 / Fintype.card G : ℚ) * ∑ g : G, (k : ℚ) ^ numCycles X g := by
+  sorry
+
+/-- D6 on the six positions of the benzene ring. -/
+def ringAct : DihedralGroup 6 → ZMod 6 → ZMod 6
+  | r i, x => i + x
+  | sr i, x => -i - x
+
+/-- The identity rotation fixes each benzene ring position. -/
+theorem ringAct_one (x : ZMod 6) : ringAct 1 x = x :=
+  zero_add x
+
+/-- Product of dihedral operations acts by composition on the ring positions. -/
+theorem ringAct_mul (g h : DihedralGroup 6) (x : ZMod 6) :
+    ringAct (g * h) x = ringAct g (ringAct h x) := by
+  cases g <;> cases h <;> simp only [r_mul_r, r_mul_sr, sr_mul_r, sr_mul_sr, ringAct] <;> ring
+
+instance benzeneRingMulAction : MulAction (DihedralGroup 6) (ZMod 6) where
+  smul := ringAct
+  one_smul := ringAct_one
+  mul_smul := ringAct_mul
+
+/-- There are 13 H/Cl substitution patterns C6H(6-m)Cl(m), m = 0..6, including benzene. -/
+theorem chlorobenzenes : Nat.card (orbitRel.Quotient (DihedralGroup 6) (ZMod 6 → Fin 2)) = 13 := by
   sorry
 
 end Coelestis.Symmetry

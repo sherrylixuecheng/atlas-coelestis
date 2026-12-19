@@ -1,5 +1,6 @@
--- Reuse the proved Hilbert basis: the comparator checks the witnesses stored in its definition.
-import Coelestis.SolidElectronic.StarkLadderBasis
+import CoelestisStatements.SolidElectronic.StarkLadderBasis
+import CoelestisShared.StarkPhase
+import CoelestisShared.StarkBasis
 
 /-!
 # BS-18 · Hilbert-space Bloch propagator
@@ -22,7 +23,9 @@ noncomputable abbrev StarkL2 := lp (fun _ : ℤ => ℂ) 2
 /-- Phase multiplication on square-summable ladder coefficients. -/
 noncomputable def starkCoeffPhase (E₀ Δ hbar τ : ℝ) (c : StarkL2) : StarkL2 :=
   ⟨fun n => starkPhase E₀ Δ hbar n τ * c n, memℓp_gen (by
-    simpa only [norm_mul, starkPhase_norm, one_mul] using
+    have normPhase (n : ℤ) : ‖starkPhase E₀ Δ hbar n τ‖ = 1 :=
+      CoelestisShared.StarkPhase.normEnergyPhase (starkEnergy E₀ Δ n) hbar τ
+    simpa only [norm_mul, normPhase, one_mul] using
       (lp.memℓp c).summable (by norm_num))⟩
 
 /-- The spectral phase evolution transferred back to site space. -/

@@ -417,4 +417,35 @@ theorem rankine_hugoniot (f : ℝ → ℝ) (s : ℝ) (uL uR : ℝ → ℝ → �
     rw [shock_weak_residual f s uL uR hf huL huR hL hR φ (hφ.of_le h1) hφs]
     simp [hRH]
 
+/-- The Burgers flux `f(u) = u²/2`. -/
+noncomputable def burgers (u : ℝ) : ℝ := u ^ 2 / 2
+
+theorem burgers_contDiff : ContDiff ℝ 1 burgers := by
+  unfold burgers; fun_prop
+
+/-- The constant state `c` on the whole plane. -/
+def const2 (c : ℝ) : ℝ → ℝ → ℝ := fun _ _ => c
+
+theorem const2_contDiff (c : ℝ) : ContDiff ℝ 1 (uncurry (const2 c)) := contDiff_const
+
+theorem const2_pde (f : ℝ → ℝ) (c : ℝ) (t x : ℝ) :
+    deriv (fun τ => const2 c τ x) t + deriv (fun y => f (const2 c t y)) x = 0 := by
+  simp [const2]
+
+/-- The Burgers shock speed between constant states `a ≠ b` is `(a + b)/2`. -/
+theorem burgers_shock_speed (a b s : ℝ) (hab : a ≠ b) :
+    IsWeakSolution burgers (shockProfile s (const2 a) (const2 b)) ↔ s = (a + b) / 2 := by
+  rw [rankine_hugoniot burgers s (const2 a) (const2 b) burgers_contDiff (const2_contDiff a)
+    (const2_contDiff b) (fun t x _ => const2_pde burgers a t x) (fun t x _ => const2_pde burgers b t x)]
+  simp only [const2, burgers]
+  have hba : b - a ≠ 0 := sub_ne_zero.2 hab.symm
+  constructor
+  · intro h
+    have h0 := h 0
+    apply mul_left_cancel₀ hba
+    linear_combination h0
+  · intro h t
+    rw [h]
+    ring
+
 end Coelestis.ContinuumMechanics

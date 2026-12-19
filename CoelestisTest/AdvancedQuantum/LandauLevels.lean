@@ -31,11 +31,11 @@ theorem landauLevel_zero_example : landauLevel 2 1 1 0 = (ℏ : ℝ) / 4 := by
   norm_num [landauLevel, cyclotronFrequency]
   ring
 
-theorem landauLevel_spacing (m e B : ℝ) (n : ℕ) :
-    landauLevel m e B (n + 1) - landauLevel m e B n = (ℏ : ℝ) * cyclotronFrequency m e B := by
-  simp only [landauLevel]
-  push_cast
-  ring
+example : landauLevel 2 1 1 1 - landauLevel 2 1 1 0 = (ℏ : ℝ) / 2 := by
+  calc
+    landauLevel 2 1 1 1 - landauLevel 2 1 1 0 = (ℏ : ℝ) * cyclotronFrequency 2 1 1 :=
+      landauLevel_spacing 2 1 1 0
+    _ = (ℏ : ℝ) / 2 := by rw [cyclotronFrequency_example]; ring
 
 theorem guidingCentre_zero (e B : ℝ) : guidingCentre e B 0 = 0 := by
   simp [guidingCentre]

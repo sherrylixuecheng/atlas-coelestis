@@ -96,32 +96,6 @@ theorem tau_three : rouseRelaxationTime 1 1 3 1 = 1 ∧ rouseRelaxationTime 1 1 
 
 /-! ### Non-vacuity: a pure mode solves the Rouse equation -/
 
-/-- The pure-mode solution `R(t) = exp(-k λ_p t/ζ) v_p`. -/
-noncomputable def singleMode (N p : ℕ) (ζ k : ℝ) (t : ℝ) : Fin N → ℝ :=
-  Real.exp (-(k * rouseEigenvalue N p / ζ) * t) • rouseMode N p
-
-/-- Its time derivative. -/
-noncomputable def singleMode' (N p : ℕ) (ζ k : ℝ) (t : ℝ) : Fin N → ℝ :=
-  (-(k * rouseEigenvalue N p / ζ) * Real.exp (-(k * rouseEigenvalue N p / ζ) * t)) •
-    rouseMode N p
-
-theorem singleMode_hasDerivAt (N p : ℕ) (ζ k t : ℝ) :
-    HasDerivAt (singleMode N p ζ k) (singleMode' N p ζ k t) t := by
-  have he : HasDerivAt (fun s => Real.exp (-(k * rouseEigenvalue N p / ζ) * s))
-      (Real.exp (-(k * rouseEigenvalue N p / ζ) * t) * -(k * rouseEigenvalue N p / ζ)) t := by
-    simpa using ((hasDerivAt_id t).const_mul (-(k * rouseEigenvalue N p / ζ))).exp
-  have := he.smul_const (rouseMode N p)
-  unfold singleMode singleMode'
-  convert this using 2
-  ring
-
-theorem singleMode_solves (N p : ℕ) {ζ : ℝ} (hζ : ζ ≠ 0) (k t : ℝ) :
-    ζ • singleMode' N p ζ k t = -k • (rouseMatrix N *ᵥ singleMode N p ζ k t) := by
-  unfold singleMode singleMode'
-  rw [mulVec_smul, rouseMatrix_mulVec_rouseMode, smul_smul, smul_smul, smul_smul]
-  congr 1
-  field_simp
-
 /-- The hypotheses of the dynamics theorems hold together (here `N = 3`, `p = 1`, `ζ = k = 1`). -/
 example (t : ℝ) :
     rouseMode 3 1 ⬝ᵥ singleMode 3 1 1 1 t =

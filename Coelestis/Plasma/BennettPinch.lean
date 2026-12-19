@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -42,8 +43,9 @@ two-fluid / kinetic equations; non-uniform temperatures (then `T` is replaced by
 density-weighted average, not stated here); plasmas with a surrounding pressure or an axial
 field (diffuse / screw pinches); time dependence, stability (sausage and kink modes) and
 radiative collapse (Pease–Braginskii current); relativistic beams (Bennett's original
-self-focusing stream setting with a beam velocity). `J` and `p` are taken as given profiles;
-existence of equilibria is not addressed.
+self-focusing stream setting with a beam velocity). The integral relation takes `J` and
+`p` as given profiles. For constant `J₀`, `pUniform_balance` constructs a pressure
+profile satisfying the radial balance equation for every `r > 0`.
 
 **Proof sketch.** With `K(r) = ∫₀^r J s ds` (so `I = 2πK`, `K' = J r`, `K(0) = 0`), the function
 `G(r) = π r² p(r) + μ₀ I(r)² / (8π)` has `G'(r) = 2π r p(r)` on `(0, a)`: the force-balance term
@@ -136,5 +138,29 @@ theorem bennett_relation {μ₀ kB Te Ti a : ℝ} (ha : 0 ≤ a) (J n p : ℝ �
     field_simp
   rw [key, ← hP]
   ring
+
+/-- The current enclosed by a uniform current density is `π J₀ r²`. -/
+theorem enclosedCurrent_const (J₀ r : ℝ) : enclosedCurrent (fun _ => J₀) r = π * J₀ * r ^ 2 := by
+  show 2 * π * ∫ s in (0 : ℝ)..r, J₀ * s = _
+  rw [intervalIntegral.integral_const_mul, integral_id]
+  ring
+
+/-- Its azimuthal field is `μ₀ J₀ r / 2` (for `r ≠ 0`). -/
+theorem azimuthalField_const (μ₀ J₀ : ℝ) {r : ℝ} (hr : r ≠ 0) :
+    azimuthalField μ₀ (fun _ => J₀) r = μ₀ * J₀ * r / 2 := by
+  rw [azimuthalField, enclosedCurrent_const]
+  field_simp [Real.pi_ne_zero]
+
+/-- The parabolic pressure profile of a uniform-current pinch. -/
+noncomputable def pUniform (μ₀ J₀ a : ℝ) (r : ℝ) : ℝ := μ₀ * J₀ ^ 2 * (a ^ 2 - r ^ 2) / 4
+
+theorem pUniform_balance (μ₀ J₀ a : ℝ) {r : ℝ} (hr : 0 < r) :
+    HasDerivAt (pUniform μ₀ J₀ a) (-((fun _ => J₀) r * azimuthalField μ₀ (fun _ => J₀) r)) r := by
+  have h := (((hasDerivAt_id r).pow 2).const_sub (a ^ 2)).const_mul (μ₀ * J₀ ^ 2) |>.div_const 4
+  convert h using 1
+  · funext x; simp [pUniform, mul_assoc]
+  · rw [azimuthalField_const μ₀ J₀ hr.ne']
+    simp
+    ring
 
 end Coelestis.Plasma

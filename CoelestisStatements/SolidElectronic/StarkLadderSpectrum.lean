@@ -1,5 +1,4 @@
--- This import provides StarkL2 and the Hilbert basis with the same witnesses as the solution.
-import Coelestis.SolidElectronic.StarkLadderPropagator
+import CoelestisStatements.SolidElectronic.StarkLadderPropagator
 
 /-!
 # BS-18 · Exact spectrum of the closed Wannier–Stark ladder

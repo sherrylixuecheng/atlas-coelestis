@@ -19,17 +19,6 @@ open scoped BigOperators
 
 local notation "R3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem symmetric_power_conj_curl (H : R3 → Fin 3 → ℂ) {x : R3}
-    (hH : DifferentiableAt ℝ H x) (j : Fin 3) :
-    phasorCurl (fun y k => star (H y k)) x j = star (phasorCurl H x j) := by
-  have hp (i k : Fin 3) :
-      phasorPartial (fun y l => starRingEnd ℂ (H y l)) i k x =
-        starRingEnd ℂ (phasorPartial H i k x) := by
-    have h := (Complex.conjCLE.hasFDerivAt.comp x
-      (differentiableAt_component hH k).hasFDerivAt).fderiv
-    exact congrArg (fun L : R3 →L[ℝ] ℂ => L (EuclideanSpace.single i 1)) h
-  fin_cases j <;> simp [phasorCurl, hp, star_sub]
-
 private theorem symmetric_constitutive_power
     (ω : ℝ) (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : Mᵀ = M)
     (U : Fin 3 → ℂ) :
@@ -58,7 +47,7 @@ theorem phasor_poynting_symmetric_source_balance
   unfold phasorPoynting
   rw [phasorDiv_cross E (fun y j => star (H y j)) hE hs]
   have hc : phasorCurl (fun y j => star (H y j)) x =
-      fun j => star (phasorCurl H x j) := funext (symmetric_power_conj_curl H hH)
+      fun j => star (phasorCurl H x j) := funext (phasor_conj_curl H hH)
   rw [hc, hF, hA]
   have hconj :
       (fun j => star ((-(Complex.I * ω) • (ε.map Complex.ofReal *ᵥ E x) + J x) j)) =

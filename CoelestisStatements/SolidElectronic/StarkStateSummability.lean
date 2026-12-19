@@ -1,4 +1,4 @@
-import Mathlib
+import CoelestisShared.StarkSummability
 import CoelestisStatements.SolidElectronic.WannierStark
 
 /-!
@@ -28,7 +28,7 @@ theorem stark_bessel_summable (z : ℂ) :
 
 /-- Each tight-binding eigenstate is a genuine square-summable sequence. -/
 theorem stark_state_summable_sq (t Δ : ℝ) (n : ℤ) :
-    Summable (fun m : ℤ => ‖starkState t Δ n m‖ ^ 2) := by
-  sorry
+    Summable (fun m : ℤ => ‖starkState t Δ n m‖ ^ 2) :=
+  CoelestisShared.StarkSummability.translatedBesselSummableSq (2 * (t : ℂ) / (Δ : ℂ)) n
 
 end Coelestis.SolidElectronic

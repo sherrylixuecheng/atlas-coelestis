@@ -172,4 +172,34 @@ theorem sosPolarizability_diag_nonneg (e : ι → ℝ) (μ : κ → Matrix ι ι
     0 ≤ sosPolarizability e μ g a a := by
   sorry
 
+/-- Two levels with energies `0` and `Δ`. -/
+def twoLevelEnergies (Δ : ℝ) : Fin 2 → ℝ := ![0, Δ]
+
+/-- One field direction; transition dipole `⟨0|μ|1⟩ = m`, no permanent dipole. -/
+def twoLevelDipole (m : ℂ) : Fin 1 → Matrix (Fin 2) (Fin 2) ℂ :=
+  fun _ => !![0, m; (starRingEnd ℂ) m, 0]
+
+theorem twoLevel_ground {Δ : ℝ} (hΔ : 0 < Δ) : IsSimpleGround (twoLevelEnergies Δ) 0 := by
+  sorry
+
+theorem twoLevel_hermitian (m : ℂ) (a : Fin 1) : (twoLevelDipole m a).IsHermitian := by
+  sorry
+
+/-- The off-diagonal two-level model has sum-over-states coefficient `α = 2 |m|² / Δ`. -/
+theorem twoLevel_alpha (Δ : ℝ) (m : ℂ) (a b : Fin 1) :
+    sosPolarizability (twoLevelEnergies Δ) (twoLevelDipole m) 0 a b =
+      2 * Complex.normSq m / Δ := by
+  sorry
+
+/-- `(H₀ − E₀) R = 1 − |g⟩⟨g|` for a simple ground state. -/
+theorem reducedResolvent_inverse {σ : Type*} [Fintype σ] [DecidableEq σ] (e : σ → ℝ) (g : σ)
+    (hGround : IsSimpleGround e g) :
+    diagonal (fun n => ((e n - e g : ℝ) : ℂ)) * reducedResolvent e g = 1 - single g g 1 := by
+  sorry
+
+/-- The reduced resolvent annihilates the reference state. -/
+theorem reducedResolvent_mulVec_single {σ : Type*} [Fintype σ] [DecidableEq σ] (e : σ → ℝ) (g : σ) :
+    reducedResolvent e g *ᵥ Pi.single g 1 = 0 := by
+  sorry
+
 end Coelestis.Response

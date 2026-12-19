@@ -88,9 +88,6 @@ structure IsKeplerMotion (m k : ℝ) (r v : ℝ → Fin 3 → ℝ) : Prop where
 
 /-! ### Calculus and algebra helpers -/
 
-private theorem hasDerivAt_cross {a b : ℝ → Fin 3 → ℝ} {a' b' : Fin 3 → ℝ} {t : ℝ}
-    (ha : HasDerivAt a a' t) (hb : HasDerivAt b b' t) :
-    HasDerivAt (fun s => a s ⨯₃ b s) (a' ⨯₃ b t + a t ⨯₃ b') t := Coelestis.Shared.hasDerivAt_cross ha hb
 private theorem hasDerivAt_dot {a b : ℝ → Fin 3 → ℝ} {a' b' : Fin 3 → ℝ} {t : ℝ}
     (ha : HasDerivAt a a' t) (hb : HasDerivAt b b' t) :
     HasDerivAt (fun s => a s ⬝ᵥ b s) (a' ⬝ᵥ b t + a t ⬝ᵥ b') t := by
@@ -137,7 +134,7 @@ private theorem hasDerivAt_keplerNorm {r : ℝ → Fin 3 → ℝ} {v : Fin 3 →
 private theorem hasDerivAt_angularMomentum {m k : ℝ} {r v : ℝ → Fin 3 → ℝ}
     (hK : IsKeplerMotion m k r v) (t : ℝ) :
     HasDerivAt (fun s => keplerAngularMomentum m (r s) (v s)) 0 t := by
-  refine (hasDerivAt_cross (hK.hasDerivAt_pos t)
+  refine (Coelestis.Shared.hasDerivAt_cross (hK.hasDerivAt_pos t)
     ((hK.hasDerivAt_vel t).const_smul m)).congr_deriv ?_
   simp [map_smul, cross_self]
 
@@ -146,7 +143,7 @@ private theorem hasDerivAt_laplaceRungeLenz {m k : ℝ} (hm : 0 < m) {r v : ℝ 
     HasDerivAt (fun s => laplaceRungeLenz m k (r s) (v s)) 0 t := by
   have hs := hasDerivAt_keplerNorm (hK.hasDerivAt_pos t) (hK.ne_zero t)
   have hs0 := keplerNorm_ne_zero (hK.ne_zero t)
-  have h1 := hasDerivAt_cross ((hK.hasDerivAt_vel t).const_smul m)
+  have h1 := Coelestis.Shared.hasDerivAt_cross ((hK.hasDerivAt_vel t).const_smul m)
     (hasDerivAt_angularMomentum hK t)
   have h2 := ((hs.inv hs0).const_mul (m * k)).smul (hK.hasDerivAt_pos t)
   refine ((h1.sub h2).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by

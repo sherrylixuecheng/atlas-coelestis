@@ -1,4 +1,4 @@
-import CoelestisStatements.VibrationRotation.HarmonicSelectionRule
+import Coelestis.VibrationRotation.HarmonicSelectionRule
 
 /-!
 # Harmonic vibrational selection rule: tests

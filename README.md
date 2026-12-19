@@ -98,12 +98,14 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 <!-- database-summary -->
 
-**55 research directions · 1949 entries · 1128 catalogue links**<br>
-**1263** local proofs (including 1 wrapped from upstream), **598** imported entries and **88** pending. With 443 fully covered imports, [**1706 entries have Lean proofs for their stated scope**](#evidence).<br>
-[**7704 numbered propositions**](docs/proposition-candidates/) across **1860 entries**. Independent human reviews recorded for 0.<br>
-✦ **160 imported entries extended** with **287 Atlas propositions**. Both figures are included above.
+**55 research directions · 2042 entries · 1168 catalogue links**<br>
+**1354** local proofs (including 1 wrapped from upstream), **600** imported entries and **88** pending. With 445 fully covered imports, [**1799 entries have Lean proofs for their stated scope**](#evidence).<br>
+[**8021 numbered propositions**](docs/proposition-candidates/) across **1953 entries**. Independent human reviews recorded for 0.<br>
+✦ **160 imported entries extended** with **314 Atlas propositions**. Both figures are included above.
 
 <!-- /database-summary -->
+
+The figures above are a generated snapshot and may lag ongoing catalogue edits.
 
 > **Formalization and expert review**
 >
@@ -293,7 +295,7 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 <!-- catalogue-counts -->
 
-![Catalogue 1949, Local 1263, Imported 598, Pending 88, Full coverage 443, Partial coverage 155, Statement only 0](docs/assets/progress-en.svg?v=1949-1263-598-88-443-155-0)
+![Catalogue 2042, Local 1354, Imported 600, Pending 88, Full coverage 445, Partial coverage 155, Statement only 0](docs/assets/progress-en.svg?v=2042-1354-600-88-445-155-0)
 
 **Recorded human reviews** · 0 local statements · 0 numbered propositions.
 
@@ -302,11 +304,11 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 | Catalogue | Local | Imported | Pending |
 |:---:|:---:|:---:|:---:|
-| **1949** | **1263** | **598** | **88** |
+| **2042** | **1354** | **600** | **88** |
 
 | Imported entries | Count |
 |---|---:|
-| Full coverage | 443 |
+| Full coverage | 445 |
 | Partial coverage | 155 |
 | Statement only | 0 |
 
@@ -314,13 +316,13 @@ Pending entries include 0 awaiting work, 0 with source ports pending verificatio
 
 Of these imports, **7** have upstream statements and local extensions, counted by coverage above.
 
-Each catalogue ID counts once. Local `proved` entries name **5751 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Each catalogue ID counts once. Local `proved` entries name **6103 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
-The catalogue cites **1422 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
+The catalogue cites **1465 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **7699 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **8016 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **7699 distinct numbered Lean declarations** and **4723 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **8016 distinct numbered Lean declarations** and **4928 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
 
 </details>
 
@@ -376,26 +378,26 @@ Each active proposition ID counts once toward its recorded source. The table sep
 
 **[GitHub survey](census/survey/screen-merged.csv)** · found 1916, indexed 257, unindexed 1659, of those marked review 3
 
-![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-257-1659-3-1324)
+![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-257-1659-3-1333)
 
 | Source | How | Propositions | theorems / lemmas | statements only | Fields |
 |:--|:--|--:|--:|--:|--:|
-| [FormalChem](https://github.com/FormalChem/FormalChem) | local files | **301** | 296 | 5 | 23 |
+| [FormalChem](https://github.com/FormalChem/FormalChem) | local files | **303** | 298 | 5 | 23 |
 | [physlib](https://github.com/leanprover-community/physlib) | local files | **268** | 268 | 0 | 17 |
 | [lean_dft](https://github.com/hyllios/lean_dft) | local files | **254** | 254 | 0 | 15 |
 | [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | local files | **130** | 130 | 0 | 20 |
 | [fqchem](https://github.com/the-matter-lab/fqchem) | local files | **48** | 48 | 0 | 11 |
 | [Lightlike](https://github.com/LightLikeProject/lightlike) | local files | **44** | 44 | 0 | 3 |
-| [crnt-lean](https://github.com/marpaia/crnt-lean) | local files | **38** | 38 | 0 | 1 |
+| [crnt-lean](https://github.com/marpaia/crnt-lean) | local files | **41** | 41 | 0 | 2 |
 | [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | local files | **36** | 36 | 0 | 11 |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | local files | **32** | 32 | 0 | 6 |
 | [CutCellSymmetry](https://github.com/Fastaxx/cutcell-symmetry-lean) | local files | **23** | 23 | 0 | 1 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | local files | **23** | 23 | 0 | 1 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | local files | **19** | 19 | 0 | 2 |
+| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | local files | **19** | 19 | 0 | 5 |
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | local files | **17** | 17 | 0 | 1 |
 | [Englib](https://github.com/englib-community/Englib) | local files | **16** | 16 | 0 | 4 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | local files | **15** | 15 | 0 | 2 |
-| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | local files | **15** | 15 | 0 | 4 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | **13** | 13 | 0 | 5 |
 | [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | local files | **12** | 12 | 0 | 2 |
 | [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | local files | **10** | 10 | 0 | 2 |
@@ -417,6 +419,8 @@ The companion bilingual guide opens with a question in the margin of a proof. *I
 
 [Read the field guide](skills/atlas-lean/README.md) · [Read the skill instructions (SKILL.md)](skills/atlas-lean/SKILL.md) · [Visit the Study](https://atlas-coelestis.stream/?space=study&lang=en)
 
+For existing proofs, [**atlas-lean-maintenance**](skills/atlas-lean-maintenance/README.md) helps researchers check assumptions, trace reuse and connections between theories, assess the impact of changes and prepare questions for expert review. It defaults to a read-only audit.
+
 <details>
 <summary><strong>Install and invoke atlas-lean · Codex / Claude Code</strong></summary>
 
@@ -424,6 +428,12 @@ The companion bilingual guide opens with a question in the margin of a proof. *I
 
 ```sh
 npx skills add sherrylixuecheng/atlas-coelestis --skill atlas-lean -g -a codex claude-code --copy
+```
+
+Install the maintenance skill from the checkout root. Invoke it with `$atlas-lean-maintenance` in Codex or `/atlas-lean-maintenance` in Claude Code. Try “Trace the theories citing QM-06.1 and check how each uses the nondegeneracy assumption.”
+
+```sh
+npx skills add ./skills/atlas-lean-maintenance -g -a codex claude-code --copy
 ```
 
 The command installs the skill only. Start your client at the root of a local Atlas Coelestis checkout. The reading exercise needs no Lean build. For proof checks, follow the [toolchain setup](docs/setup.md).

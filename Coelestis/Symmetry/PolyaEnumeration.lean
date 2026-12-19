@@ -5,6 +5,9 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Mathlib.Data.ZMod.Defs
+import Mathlib.Tactic.Ring
 
 /-!
 # SY-08 · Pólya enumeration of isomers (proof)
@@ -28,7 +31,7 @@ Catalogue id SY-08 (propositions SY-08.1, SY-08.2).
 
 namespace Coelestis.Symmetry
 
-open MulAction
+open MulAction DihedralGroup
 
 /- Colourings `f : X → Fin k` carry the action `(g • f) x = f (g⁻¹ • x)` (Mathlib's `arrowAction`):
 the substituent pattern `f` moved by the symmetry operation `g`. -/
@@ -84,5 +87,49 @@ theorem polya_enumeration {G X : Type*} [Group G] [Fintype G] [MulAction G X] [F
   have hB' : Nat.card (orbitRel.Quotient G (X → Fin k)) * Nat.card G =
       ∑ g : G, k ^ numCycles X g := hB.symm
   exact_mod_cast hB'
+
+/-- D6 on the six positions of the benzene ring. -/
+def ringAct : DihedralGroup 6 → ZMod 6 → ZMod 6
+  | r i, x => i + x
+  | sr i, x => -i - x
+
+/-- The identity rotation fixes each benzene ring position. -/
+theorem ringAct_one (x : ZMod 6) : ringAct 1 x = x :=
+  zero_add x
+
+/-- Product of dihedral operations acts by composition on the ring positions. -/
+theorem ringAct_mul (g h : DihedralGroup 6) (x : ZMod 6) :
+    ringAct (g * h) x = ringAct g (ringAct h x) := by
+  cases g <;> cases h <;> simp only [r_mul_r, r_mul_sr, sr_mul_r, sr_mul_sr, ringAct] <;> ring
+
+instance benzeneRingMulAction : MulAction (DihedralGroup 6) (ZMod 6) where
+  smul := ringAct
+  one_smul := ringAct_one
+  mul_smul := ringAct_mul
+
+/-- Expected cycle numbers of the twelve elements of D6 on the ring positions. -/
+private def benzeneCycleCount : DihedralGroup 6 → ℕ
+  | r i => [6, 1, 2, 3, 2, 1].getD i.val 0
+  | sr i => [4, 3, 4, 3, 4, 3].getD i.val 0
+
+/-- The cycle table follows by counting fixed binary colourings. -/
+private theorem numCycles_D6 (g : DihedralGroup 6) : numCycles (ZMod 6) g = benzeneCycleCount g := by
+  apply Nat.pow_right_injective (le_refl 2)
+  simp only
+  rw [← card_fixedBy_colourings, Nat.card_eq_fintype_card]
+  revert g
+  decide
+
+/-- There are 13 H/Cl substitution patterns C6H(6-m)Cl(m), m = 0..6, including benzene. -/
+theorem chlorobenzenes : Nat.card (orbitRel.Quotient (DihedralGroup 6) (ZMod 6 → Fin 2)) = 13 := by
+  have h := polya_enumeration (G := DihedralGroup 6) (X := ZMod 6) 2
+  simp only [numCycles_D6] at h
+  have hs : (∑ g : DihedralGroup 6, ((2 : ℕ) : ℚ) ^ benzeneCycleCount g) =
+      ((∑ g : DihedralGroup 6, 2 ^ benzeneCycleCount g : ℕ) : ℚ) := by
+    push_cast; rfl
+  have hn : (∑ g : DihedralGroup 6, 2 ^ benzeneCycleCount g : ℕ) = 156 := by decide
+  rw [hs, hn, DihedralGroup.card] at h
+  exact_mod_cast (by rw [h]; norm_num :
+    (Nat.card (orbitRel.Quotient (DihedralGroup 6) (ZMod 6 → Fin 2)) : ℚ) = 13)
 
 end Coelestis.Symmetry

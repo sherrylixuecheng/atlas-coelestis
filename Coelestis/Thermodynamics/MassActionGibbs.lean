@@ -82,13 +82,13 @@ def IsReactionVector (A : Matrix κ ι ℝ) (ν : ι → ℝ) : Prop :=
 /-! ### Auxiliary definitions and lemmas -/
 
 /-- The Gibbs energy written with `x ln x`; continuous on all of `ι → ℝ`. -/
-noncomputable def idealMixGibbsExt (μ0 : ι → ℝ) (RT : ℝ) (n : ι → ℝ) : ℝ :=
+private noncomputable def idealMixGibbsExt (μ0 : ι → ℝ) (RT : ℝ) (n : ι → ℝ) : ℝ :=
   ∑ i, n i * μ0 i
     + RT * (∑ i, n i * Real.log (n i) - idealMixTotal n * Real.log (idealMixTotal n))
 
 /-- Along `n + t (p − n)`, the extended Gibbs energy with the `t ln t` part of the vanishing
 coordinates removed. It is differentiable at `t = 0`. -/
-noncomputable def idealMixSmoothPart (μ0 : ι → ℝ) (RT : ℝ) (n p : ι → ℝ) (t : ℝ) : ℝ :=
+private noncomputable def idealMixSmoothPart (μ0 : ι → ℝ) (RT : ℝ) (n p : ι → ℝ) (t : ℝ) : ℝ :=
   ∑ i, (n i + t * (p i - n i)) * μ0 i
     + RT * (∑ i, (if n i = 0 then t * (p i * Real.log (p i))
           else (n i + t * (p i - n i)) * Real.log (n i + t * (p i - n i)))

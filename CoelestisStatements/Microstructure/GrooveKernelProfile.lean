@@ -21,10 +21,6 @@ noncomputable def grooveTail (g : ℝ → ℝ) (x : ℝ) : ℝ := ∫ y in Ioi x
 noncomputable def grooveProfile (K : ℝ → ℝ) (s x : ℝ) : ℝ :=
   (2*s) * (x * grooveTail K x - grooveTail (fun y => y * K y) x)
 
-theorem groove_tail_deriv {g : ℝ → ℝ} (hc : Continuous g) (hi : Integrable g) (x : ℝ) :
-    HasDerivAt (grooveTail g) (-g x) x := by
-  sorry
-
 theorem groove_profile_decay {K : ℝ → ℝ} (hi : Integrable K)
     (hm : Integrable (fun y => y * K y)) (s : ℝ) :
     Tendsto (grooveProfile K s) atTop (𝓝 0) := by

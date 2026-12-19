@@ -45,13 +45,6 @@ theorem square_saw_scaling_iff_log_ratio_partial_sums {μ : ℝ}
       atTop (𝓝 S) := by
   sorry
 
-/-- Absolute summability of the corrected log ratios suffices for the conjectured scaling. -/
-theorem square_saw_scaling_of_log_ratio_summable {μ : ℝ}
-    (hroot : Tendsto (fun n : ℕ => (sawCount n : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 μ))
-    (hrem : Summable (logRatioRemainder (fun j => (sawCount j : ℝ)) μ (11 / 32))) :
-    NienhuisSquareLatticeScaling := by
-  sorry
-
 /-- An eventual bound by a power of order −1−δ suffices for the conjectured scaling. -/
 theorem square_saw_scaling_of_log_ratio_power_bound {μ C δ : ℝ}
     (hroot : Tendsto (fun n : ℕ => (sawCount n : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 μ))

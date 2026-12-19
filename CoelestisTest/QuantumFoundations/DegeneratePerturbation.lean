@@ -90,13 +90,61 @@ example : (1 : ℂ) * (star (ψp 0) ⬝ᵥ ψp 0) = star (ψp 0) ⬝ᵥ (Vd *ᵥ
     (hasDerivAt_const _ _) hasDerivAt_ofReal (Eventually.of_forall eig_plus) (by simp) Pd_H₀d
     Pd_herm ψp_in_level
 
-/-- QM-07.4: the zeroth-order states `(1, 1, 0)` and `(1, −1, 0)` are orthogonal. -/
-example : star (ψm 0) ⬝ᵥ ψp 0 = 0 :=
-  degenerate_zeroth_order_orthogonal H₀d Vd Pd 0 Vd_herm Pd_H₀d Pd_herm ψp ψm 0 0
-    (fun t => (t : ℂ)) (fun t => -(t : ℂ)) 1 (-1) (hasDerivAt_const _ _) (hasDerivAt_const _ _)
-    hasDerivAt_ofReal hasDerivAt_neg_ofReal (Eventually.of_forall eig_plus)
-    (Eventually.of_forall eig_minus) (by simp) (by simp) ψp_in_level ψm_in_level
-    (by intro h; simpa [ψm] using congrFun h 0) (by norm_num)
+/-- QM-07.3: dividing by the nonzero squared norm recovers the Rayleigh quotient. -/
+example : (star (ψp 0) ⬝ᵥ (Vd *ᵥ ψp 0)) / (star (ψp 0) ⬝ᵥ ψp 0) = 1 := by
+  have hNorm : star (ψp 0) ⬝ᵥ ψp 0 = 2 := by
+    norm_num [ψp, dotProduct, Fin.sum_univ_three]
+  apply (div_eq_iff (by rw [hNorm]; norm_num)).2
+  exact (degenerate_first_order_expectation H₀d Vd Pd 0 ψp 0 (fun t => (t : ℂ)) 1
+    (hasDerivAt_const _ _) hasDerivAt_ofReal (Eventually.of_forall eig_plus) (by simp) Pd_H₀d
+    Pd_herm ψp_in_level).symm
+
+/-- Both branches in the orthogonality test are nonzero. -/
+example : ψp 0 ≠ 0 ∧ ψm 0 ≠ 0 ∧ star (ψm 0) ⬝ᵥ ψp 0 = 0 := by
+  have hp : ψp 0 ≠ 0 := by intro h; simpa [ψp] using congrFun h 0
+  have hm : ψm 0 ≠ 0 := by intro h; simpa [ψm] using congrFun h 0
+  exact ⟨hp, hm,
+    degenerate_zeroth_order_orthogonal H₀d Vd Pd 0 Vd_herm Pd_H₀d Pd_herm ψp ψm 0 0
+      (fun t => (t : ℂ)) (fun t => -(t : ℂ)) 1 (-1) (hasDerivAt_const _ _) (hasDerivAt_const _ _)
+      hasDerivAt_ofReal hasDerivAt_neg_ofReal (Eventually.of_forall eig_plus)
+      (Eventually.of_forall eig_minus) (by simp) (by simp) ψp_in_level ψm_in_level hm (by norm_num)⟩
+
+/-- A zero state branch permits slope 2 in the expectation identity and gives trivial
+orthogonality to the nonzero minus branch. Slope 2 is outside the spectrum of `PVP`. -/
+example :
+    let ψ : ℝ → Fin 3 → ℂ := fun _ => 0
+    (2 : ℂ) * (star (ψ 0) ⬝ᵥ ψ 0) = star (ψ 0) ⬝ᵥ (Vd *ᵥ ψ 0) ∧
+    star (ψm 0) ⬝ᵥ ψ 0 = 0 ∧
+    ¬ Module.End.HasEigenvalue (toLin' (Pd * Vd * Pd)) 2 := by
+  dsimp only
+  have hE : HasDerivAt (fun t : ℝ => (2 : ℂ) * (t : ℂ)) 2 0 := by
+    simpa using hasDerivAt_ofReal.const_mul (2 : ℂ)
+  refine ⟨degenerate_first_order_expectation H₀d Vd Pd 0 (fun _ => 0) 0 _ 2
+      (hasDerivAt_const _ _) hE (Eventually.of_forall (fun _ => by simp))
+      (by simp) Pd_H₀d Pd_herm (by simp),
+    degenerate_zeroth_order_orthogonal H₀d Vd Pd 0 Vd_herm Pd_H₀d Pd_herm
+      (fun _ => 0) ψm 0 0 _ (fun t => -(t : ℂ)) 2 (-1)
+      (hasDerivAt_const _ _) (hasDerivAt_const _ _) hE hasDerivAt_neg_ofReal
+      (Eventually.of_forall (fun _ => by simp)) (Eventually.of_forall eig_minus)
+      (by simp) (by simp) (by simp) ψm_in_level
+      (by intro h; simpa [ψm] using congrFun h 0) (by norm_num), ?_⟩
+  intro hEig
+  obtain ⟨x, hxEig, hxNe⟩ := hEig.exists_hasEigenvector
+  apply hxNe
+  rw [Module.End.mem_eigenspace_iff] at hxEig
+  change (Pd * Vd * Pd) *ᵥ x = (2 : ℂ) • x at hxEig
+  have h₀ := congrFun hxEig 0
+  have h₁ := congrFun hxEig 1
+  have h₂ := congrFun hxEig 2
+  simp [Pd, Vd, Matrix.mulVec, Matrix.mul_apply, dotProduct, Fin.sum_univ_three,
+    smul_eq_mul] at h₀ h₁ h₂
+  ext i
+  fin_cases i
+  · change x 0 = 0
+    linear_combination -(2 / 3 : ℂ) * h₀ - (1 / 3 : ℂ) * h₁
+  · change x 1 = 0
+    linear_combination -(1 / 3 : ℂ) * h₀ - (2 / 3 : ℂ) * h₁
+  · simpa using h₂
 
 /-- QM-07.6: at `λ = 1/2` the level splits into `±1/2`. -/
 example : (Pd * (H₀d + (1 / 2 : ℂ) • Vd) * Pd) *ᵥ ψp 0 = (0 + 1 / 2 * 1 : ℂ) • ψp 0 ∧

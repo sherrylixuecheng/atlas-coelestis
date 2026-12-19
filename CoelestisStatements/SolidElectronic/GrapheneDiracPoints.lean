@@ -174,4 +174,13 @@ theorem honeycombUpperBand_diracK'_linear {t a : ℝ} (ht : 0 ≤ t) (ha : 0 < a
       3 * t * a ^ 2 * (q.1 ^ 2 + q.2 ^ 2) := by
   sorry
 
+/-- `f(0) = 3`: all three bond phases are `1` at the zone centre. -/
+theorem honeycombStructureFactor_zero (a : ℝ) : honeycombStructureFactor a (0, 0) = 3 := by
+  sorry
+
+/-- At the zone-edge midpoint, `|f(M)| = 1` at `M = (2π/(3a), 0)`. -/
+theorem norm_honeycombStructureFactor_M {a : ℝ} (ha : a ≠ 0) :
+    ‖honeycombStructureFactor a (2 * Real.pi / (3 * a), 0)‖ = 1 := by
+  sorry
+
 end Coelestis.SolidElectronic

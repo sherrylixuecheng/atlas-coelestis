@@ -418,14 +418,14 @@ noncomputable def fockCre (e : P × Bool → Fin M) (i : P × Bool) :
 /-- NP-23.9. The Fock-space operators satisfy the canonical anticommutation relations, for
 any injective labelling `e` of the `2Ω` shell modes by `M` Fock modes. -/
 theorem fock_isCAR [DecidableEq P] (e : P × Bool → Fin M) (he : Function.Injective e) :
-    IsCAR (fockAnn e) (fockCre e) where
-  ann_ann i j := by
-    simp only [fockAnn, ← map_mul, ← map_add, ann_mul_ann_add, map_zero]
-  cre_cre i j := by
-    simp only [fockCre, ← map_mul, ← map_add, cre_mul_cre_add, map_zero]
-  ann_cre i j := by
-    simp only [fockAnn, fockCre, ← map_mul, ← map_add, ann_mul_cre_add, he.eq_iff]
-    split_ifs <;> simp
+    IsCAR (fockAnn e) (fockCre e) :=
+  { ann_ann := fun i j => by
+      simp only [fockAnn, ← map_mul, ← map_add, ann_mul_ann_add, map_zero]
+    cre_cre := fun i j => by
+      simp only [fockCre, ← map_mul, ← map_add, cre_mul_cre_add, map_zero]
+    ann_cre := fun i j => by
+      simp only [fockAnn, fockCre, ← map_mul, ← map_add, ann_mul_cre_add, he.eq_iff]
+      split_ifs <;> simp }
 
 /-- NP-23.10. The Fock vacuum `|∅⟩` is nonzero and annihilated by every `a_i`. -/
 theorem fock_vacuum_annihilated (e : P × Bool → Fin M) :

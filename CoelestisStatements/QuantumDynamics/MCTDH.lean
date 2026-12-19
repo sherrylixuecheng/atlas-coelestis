@@ -172,6 +172,11 @@ def MCTDHEq (dA : Matrix (Fin n₁) (Fin n₂) ℂ) (dφ : Fin n₁ → Euclidea
     (dχ : Fin n₂ → EuclideanSpace ℂ ι₂) : Prop :=
   MCTDHCoefficientEq H A φ χ dA ∧ MCTDHSPFEq₁ H A φ χ dφ ∧ MCTDHSPFEq₂ H A φ χ dχ
 
+/-- The inner product between two Hartree products factors into the two mode overlaps. -/
+theorem inner_hartree (u u' : EuclideanSpace ℂ ι₁) (w w' : EuclideanSpace ℂ ι₂) :
+    ⟪hartreeProduct u w, hartreeProduct u' w'⟫_ℂ = ⟪u, u'⟫_ℂ * ⟪w, w'⟫_ℂ := by
+  sorry
+
 end Defs
 
 /-- **QD-07.1. Velocities of MCTDH curves are tangent vectors.** If the coefficients `A`, the
@@ -273,6 +278,22 @@ theorem mctdh_conservation (H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] 
       ‖mctdhState (A t) (φ t) (χ t)‖ = ‖mctdhState (A a) (φ a) (χ a)‖ ∧
       ⟪mctdhState (A t) (φ t) (χ t), H (mctdhState (A t) (φ t) (χ t))⟫_ℂ =
         ⟪mctdhState (A a) (φ a) (χ a), H (mctdhState (A a) (φ a) (χ a))⟫_ℂ := by
+  sorry
+
+/-- Every two-mode configuration has instantaneous velocities solving the algebraic MCTDH
+equations. This assertion imposes no regularity in time and constructs no trajectory. -/
+theorem exists_mctdhEq {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {n₁ n₂ : ℕ}
+    (H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] EuclideanSpace ℂ (ι₁ × ι₂))
+    (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → EuclideanSpace ℂ ι₁)
+    (χ : Fin n₂ → EuclideanSpace ℂ ι₂) : ∃ dA dφ dχ, MCTDHEq H A φ χ dA dφ dχ := by
+  sorry
+
+/-- For `H = 1` the mean fields are multiples of the identity: `⟨1⟩⁽¹⁾_{jk} = ρ⁽¹⁾_{jk} · 1` and
+`⟨1⟩⁽²⁾_{lm} = ρ⁽²⁾_{lm} · 1`. -/
+theorem mctdhMeanField_id {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → EuclideanSpace ℂ ι₁)
+    (χ : Fin n₂ → EuclideanSpace ℂ ι₂) :
+    (∀ j k (v : EuclideanSpace ℂ ι₁), mctdhMeanField₁ LinearMap.id A χ j k v = mctdhDensity₁ A χ j k • v) ∧
+      (∀ l m (v : EuclideanSpace ℂ ι₂), mctdhMeanField₂ LinearMap.id A φ l m v = mctdhDensity₂ A φ l m • v) := by
   sorry
 
 end Coelestis.QuantumDynamics

@@ -81,7 +81,7 @@ noncomputable def berlinKacGaussianAction {ι : Type*} [Fintype ι] (lam : ι �
   z * (Fintype.card ι : ℝ) / 2 + ∑ i, Real.log (2 * π / (z - lam i)) / 2
 
 /-- Unnormalized centred Gaussian weight with diagonal precision `a`. -/
-noncomputable def gaussW {ι : Type*} [Fintype ι] (a : ι → ℝ) (x : ι → ℝ) : ℝ :=
+private noncomputable def gaussW {ι : Type*} [Fintype ι] (a : ι → ℝ) (x : ι → ℝ) : ℝ :=
   Real.exp (-(1 / 2) * ∑ i, a i * x i ^ 2)
 
 private lemma gaussW_eq_prod {ι : Type*} [Fintype ι] (a : ι → ℝ) (x : ι → ℝ) :
@@ -91,7 +91,7 @@ private lemma gaussW_eq_prod {ι : Type*} [Fintype ι] (a : ι → ℝ) (x : ι 
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
 
-lemma gaussW_integrable {ι : Type*} [Fintype ι] (a : ι → ℝ) (ha : ∀ i, 0 < a i) :
+private lemma gaussW_integrable {ι : Type*} [Fintype ι] (a : ι → ℝ) (ha : ∀ i, 0 < a i) :
     Integrable (gaussW a) := by
   have h : Integrable (fun x : ι → ℝ => ∏ i, Real.exp (-(a i / 2) * x i ^ 2))
       (Measure.pi fun _ => volume) :=
@@ -102,7 +102,7 @@ lemma gaussW_integrable {ι : Type*} [Fintype ι] (a : ι → ℝ) (ha : ∀ i, 
   rw [hfun]
   exact h
 
-lemma gaussW_integral {ι : Type*} [Fintype ι] (a : ι → ℝ) (ha : ∀ i, 0 < a i) :
+private lemma gaussW_integral {ι : Type*} [Fintype ι] (a : ι → ℝ) (ha : ∀ i, 0 < a i) :
     ∫ x, gaussW a x = ∏ i, Real.sqrt (2 * π / a i) := by
   simp_rw [gaussW_eq_prod]
   rw [integral_fintype_prod_volume_eq_prod
@@ -116,11 +116,11 @@ lemma gaussW_integral {ι : Type*} [Fintype ι] (a : ι → ℝ) (ha : ∀ i, 0 
 private lemma gaussW_nonneg {ι : Type*} [Fintype ι] (a : ι → ℝ) (x : ι → ℝ) : 0 ≤ gaussW a x :=
   (Real.exp_pos _).le
 
-lemma gaussW_continuous {ι : Type*} [Fintype ι] (a : ι → ℝ) : Continuous (gaussW a) := by
+private lemma gaussW_continuous {ι : Type*} [Fintype ι] (a : ι → ℝ) : Continuous (gaussW a) := by
   unfold gaussW; fun_prop
 
 /-- Exponential tilt: shifting all precisions by `s` multiplies by `exp (s q / 2)`. -/
-lemma gaussW_shift {ι : Type*} [Fintype ι] (a : ι → ℝ) (s : ℝ) (x : ι → ℝ) :
+private lemma gaussW_shift {ι : Type*} [Fintype ι] (a : ι → ℝ) (s : ℝ) (x : ι → ℝ) :
     gaussW (fun i => a i - s) x = Real.exp (s * (∑ i, x i ^ 2) / 2) * gaussW a x := by
   rw [gaussW, gaussW, ← Real.exp_add]
   congr 1
@@ -193,7 +193,7 @@ lemma exp_gaussianAction {ι : Type*} [Fintype ι] (lam : ι → ℝ) (z : ℝ)
   have hpos : 0 < 2 * π / (z - lam i) := div_pos (by positivity) (by linarith [hz i])
   rw [Real.exp_half, Real.exp_log hpos]
 
-lemma integrand_eq {ι : Type*} [Fintype ι] (lam : ι → ℝ) (z : ℝ) (s : ι → ℝ) :
+private lemma integrand_eq {ι : Type*} [Fintype ι] (lam : ι → ℝ) (z : ℝ) (s : ι → ℝ) :
     Real.exp ((1 / 2) * ∑ i, lam i * s i ^ 2) =
       Real.exp (z * (∑ i, s i ^ 2) / 2) * gaussW (fun i => z - lam i) s := by
   rw [gaussW, ← Real.exp_add]
@@ -356,7 +356,7 @@ lemma lower_tail_ratio {ι : Type*} [Fintype ι] (c : ι → ℝ) (m δ : ℝ) (
 
 
 /-- Off the shell, the Gaussian weight is dominated by the two exponentially tilted weights. -/
-lemma gaussW_le_tilts {ι : Type*} [Fintype ι] (c : ι → ℝ) (δ t : ℝ) (ht : 0 ≤ t)
+private lemma gaussW_le_tilts {ι : Type*} [Fintype ι] (c : ι → ℝ) (δ t : ℝ) (ht : 0 ≤ t)
     (s : ι → ℝ) (hs : s ∉ berlinKacShell ι δ) :
     gaussW c s ≤
       Real.exp (-t * (Fintype.card ι : ℝ) * (1 + δ) / 2) * gaussW (fun i => c i - t) s +

@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Ripple.CTMC.CTMC
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
@@ -101,6 +102,37 @@ theorem tiltedGenerator_apply_of_pos (Q : QMatrix S) (s : ℝ) {x y : S} (hxy : 
   rw [Real.rpow_def_of_pos hfwd, Real.rpow_def_of_pos hbwd, ← Real.exp_add, hexp,
     Real.log_div hfwd.ne' hbwd.ne']
   congr 1
+  ring
+
+open Matrix Polynomial
+
+/-- Two states: rate `a` from `0` to `1`, rate `b` back. -/
+def twoState (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : QMatrix (Fin 2) where
+  rate := ![![-a, a], ![b, -b]]
+  rate_nonneg := by
+    intro s t hst; fin_cases s <;> fin_cases t <;> simp_all
+  rate_diag := by
+    intro s; fin_cases s <;> simp [Finset.sum_filter, Fin.sum_univ_two]
+
+theorem twoState_tilted (a b s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    tiltedGenerator (twoState a b ha hb) s =
+      !![-a, a ^ (1 - s) * b ^ s; b ^ (1 - s) * a ^ s, -b] := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [tiltedGenerator, twoState]
+
+/-- Two-state spectrum: for positive rates the characteristic polynomial is `X² + (a+b) X` for every `λ`,
+so the eigenvalues are `0` and `−(a+b)` on both sides of `λ ↔ 1 − λ`. -/
+theorem twoState_charpoly (a b s : ℝ) (ha : 0 < a) (hb : 0 < b) :
+    (tiltedGenerator (twoState a b ha.le hb.le) s).charpoly = X ^ 2 + C (a + b) * X := by
+  have hprod : a ^ (1 - s) * b ^ s * (b ^ (1 - s) * a ^ s) = a * b := by
+    have h1 : a ^ (1 - s) * a ^ s = a := by
+      rw [← Real.rpow_add ha, sub_add_cancel, Real.rpow_one]
+    have h2 : b ^ s * b ^ (1 - s) = b := by
+      rw [← Real.rpow_add hb, add_sub_cancel, Real.rpow_one]
+    calc a ^ (1 - s) * b ^ s * (b ^ (1 - s) * a ^ s)
+        = (a ^ (1 - s) * a ^ s) * (b ^ s * b ^ (1 - s)) := by ring
+      _ = a * b := by rw [h1, h2]
+  rw [twoState_tilted, charpoly_fin_two, trace_fin_two_of, det_fin_two_of, hprod]
+  simp only [neg_mul_neg, sub_self, map_zero, add_zero, map_add, map_neg]
   ring
 
 end Coelestis.Nonequilibrium

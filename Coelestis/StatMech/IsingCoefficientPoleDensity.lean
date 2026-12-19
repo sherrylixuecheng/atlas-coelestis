@@ -13,6 +13,9 @@ root of some order k≥2. The imported theorem then makes it a simple pole
 of the coefficient indexed by mMin k. This is a statement about the union
 of individual coefficient poles. No summed function or physical
 form-factor identification is assumed or constructed here.
+
+The abstract sector-sum hypotheses are jointly satisfiable: a synthetic
+model uses only the leading expression in each sector and only the z¹ slice.
 -/
 
 namespace Coelestis.StatMech
@@ -72,5 +75,44 @@ theorem ising_coefficient_simple_poles_dense (D : SectorSumIsingData ℂ) :
   refine circle_primitive_points_dense.mono ?_
   rintro z ⟨k, hk, hz⟩
   exact ⟨mMin k, (theoremA_all_order_poles D hk hz).2.2.2.1⟩
+
+open Polynomial
+
+private noncomputable def syntheticCoefficients (m : ℕ) : RatFun ℂ :=
+  ∑ pq ∈ sectorPairs m, leadingSectorSum ℂ pq.1 pq.2
+
+private theorem syntheticCoefficients_regular (m : ℕ) :
+    IsRegularAt (syntheticCoefficients m) 0 := by
+  unfold syntheticCoefficients
+  apply isRegularAt_sum
+  rintro ⟨p, q⟩ hpq
+  obtain ⟨hp, hq, _⟩ := mem_sectorPairs.mp hpq
+  have hHalf : (p + q) / 2 ≠ 0 := by
+    have := (sectorPairs_half_sum_spec hpq).1
+    omega
+  rw [leadingSectorSum_eq hp hq]
+  exact ⟨_, _, by simp [hHalf], rfl⟩
+
+/-- A synthetic sector model using the leading expression in each sector.
+The only nonzero slice allowed in the formal series is z¹. -/
+private noncomputable def syntheticIsingData : SectorSumIsingData ℂ where
+  Φ := fun n => if n = 1 then FPS2.ofRatSeries ⟨syntheticCoefficients⟩
+    syntheticCoefficients_regular else 0
+  R := syntheticCoefficients
+  R_reg_zero := syntheticCoefficients_regular
+  Φ_z1_eq := by simp
+  S := fun _ p q => leadingSectorSum ℂ p q
+  sector_sum := fun _ => rfl
+  sector_localized := by
+    intro m p q hpq
+    obtain ⟨hp, hq, _⟩ := mem_sectorPairs.mp hpq
+    refine ⟨C (2 ^ (p + q - 2) : ℂ) * X ^ (mPair p q + (p + q) / 2),
+      0, 2 * mPair p q, 1, ?_⟩
+    simpa using leadingSectorSum_eq (K := ℂ) hp hq
+  sector_leading := fun _ _ _ _ => rfl
+
+/-- SM-35.2: The sector-sum hypotheses have a synthetic complex model. -/
+theorem sector_sum_ising_data_nonempty : Nonempty (SectorSumIsingData ℂ) :=
+  ⟨syntheticIsingData⟩
 
 end Coelestis.StatMech

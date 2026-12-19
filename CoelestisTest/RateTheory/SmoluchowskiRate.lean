@@ -1,5 +1,5 @@
-import CoelestisStatements.RateTheory.SmoluchowskiRate
-import Mathlib.Tactic.FieldSimp
+import Coelestis.RateTheory.SmoluchowskiRate
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic.NormNum
 
 /-!
@@ -17,13 +17,17 @@ namespace CoelestisTest.RateTheory
 
 open Coelestis.RateTheory Filter Topology
 
+private theorem unitProfile_eq : smoluchowskiProfile 1 1 = fun y => 1 - y⁻¹ := by
+  funext y
+  simp [smoluchowskiProfile, one_div]
+
 private theorem unitProfile_hasDerivAt (s : ℝ) (hs : s ≠ 0) :
     HasDerivAt (smoluchowskiProfile 1 1) ((s ^ 2)⁻¹) s := by
-  have h := ((hasDerivAt_inv hs).const_sub 1).const_mul 1
+  have h : HasDerivAt (fun y : ℝ => 1 - y⁻¹) (0 - -(s ^ 2)⁻¹) s :=
+    (hasDerivAt_const s (1 : ℝ)).sub (hasDerivAt_inv hs)
+  rw [unitProfile_eq]
   convert h using 1
-  · funext y
-    simp [smoluchowskiProfile, one_div]
-  · ring
+  ring
 
 /-- Non-vacuity: the hypotheses of `smoluchowski_flux` hold together for the unit sphere. -/
 example :
@@ -44,12 +48,13 @@ example :
         fun _ => (1 : ℝ) := by
       filter_upwards [lt_mem_nhds hr0] with s hs
       rw [(unitProfile_hasDerivAt s hs.ne').deriv]
-      field_simp
+      exact mul_inv_cancel₀ (pow_ne_zero 2 hs.ne')
     exact (hasDerivAt_const r (1 : ℝ)).congr_of_eventuallyEq hEq
   · exact (unitProfile_hasDerivAt 1 one_ne_zero).continuousAt.continuousWithinAt
   · simp [smoluchowskiProfile]
-  · have h := (tendsto_const_nhds (x := (1 : ℝ)) |>.sub tendsto_inv_atTop_zero).const_mul 1
-    simpa [smoluchowskiProfile, one_div] using h
+  · have hOne : Tendsto (fun _ : ℝ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+    rw [unitProfile_eq]
+    simpa using hOne.sub tendsto_inv_atTop_zero
 
 /-- Known answer: `k = 4π` for unit diffusion coefficient and radius. -/
 example : smoluchowskiRate 1 1 = 4 * Real.pi := by

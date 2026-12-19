@@ -43,7 +43,9 @@ no role in the four algebraic statements below; "isolated" enters only as "one s
    `wannier_gauge_eq`: the new Wannier functions are `Σ_{R'} V_{R,R'} w_{R'}` with
    `V = U · diag(e^{iφ(k)}) · Uᴴ`, and `gaugeMatrix_mem_unitaryGroup`: `V` is unitary.
 
-**Not covered.** Exponential (or any) localization of the Wannier functions, which needs a
+For the explicit one-orbital plane-wave family, `wannier_planeWave` gives the single-site orbital.
+
+**Not covered.** Localization of a general band. Exponential localization in the continuum needs a
 smooth periodic gauge in the continuum Brillouin zone (Kohn 1959, BS-10; Brouder et al. 2007,
 BS-16); maximally localized Wannier functions and the spread functional (BS-15); composite
 bands with multiband (matrix-valued) gauge freedom; Wannier centres; the continuum limit
@@ -162,6 +164,26 @@ theorem wannier_gauge_eq (φ : AddChar G ℂ → ℝ) (ψ : AddChar G ℂ → Eu
 /-- **(4f)** The gauge transformation of the Wannier functions is unitary. -/
 theorem gaugeMatrix_mem_unitaryGroup [DecidableEq G] (φ : AddChar G ℂ → ℝ) :
     gaugeMatrix G φ ∈ Matrix.unitaryGroup G ℂ := by
+  sorry
+
+/-- The plane-wave band on one orbital per cell, `ψ_k(R) = N^{-1/2} e^{ik·R}`. -/
+noncomputable def planeWave (k : AddChar G ℂ) : EuclideanSpace ℂ (G × Unit) :=
+  WithLp.toLp 2 fun p => blochNorm G * k p.1
+
+theorem planeWave_isBloch : IsBlochFamily (planeWave (G := G)) := by
+  sorry
+
+theorem planeWave_orthonormal : Orthonormal ℂ (planeWave (G := G)) := by
+  sorry
+
+/-- the Wannier functions of the plane-wave band are the site orbitals. -/
+theorem wannier_planeWave [DecidableEq G] (R : G) :
+    wannier (planeWave (G := G)) R = EuclideanSpace.single (R, ()) 1 := by
+  sorry
+
+/-- a constant gauge acts on the Wannier functions as a scalar phase. -/
+theorem gaugeMatrix_const [DecidableEq G] (α : ℝ) :
+    gaugeMatrix G (fun _ => α) = Complex.exp (α * Complex.I) • (1 : Matrix G G ℂ) := by
   sorry
 
 end Coelestis.SolidElectronic

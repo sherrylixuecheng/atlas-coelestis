@@ -20,6 +20,8 @@ Open [AN-02](http://127.0.0.1:8731/?star=AN-02&lang=en) and choose **Planetary s
 
 Gold companions follow the [editorial triage](../docs/proposition-candidates/vendor-triage.md). Keep them separate from permanent IDs and proof edges. When changing the pinned upstream revision, check the source anchors in `js/cosmos.js` against the vendored declarations and run `python3.11 -m unittest discover -s tests -p test_orbit_sources.py`.
 
+金色伴星遵循[编辑筛选流程](../docs/proposition-candidates/vendor-triage.md)，与永久编号和证明依赖边分开维护。更新上游固定版本时，应将 `js/cosmos.js` 的源码锚点与第三方声明逐项核对，并运行 `python3.11 -m unittest discover -s tests -p test_orbit_sources.py`。
+
 ## Discover and reflect · 探寻与思考
 
 Selected folios offer Read, Explore, Reconstruct and Lean practice with local drafts and prewritten hints. The site does not execute Lean or provide live AI. In the laboratory, **The limits of assumptions** asks for a conjecture before a curated result, while **Uncharted stars** explain gaps in the catalogue. The Almanac offers historical paths. In My Atlas, readers can record reasons between stops and compare them with catalogue relations. The private study keeps research entries locally and supports JSON backup and import. Share links include reasons only when explicitly selected. See the [user manual](../docs/guides/user-manual.md) and [discovery design](../docs/design/experience.md#discovery).
@@ -49,18 +51,34 @@ Hover over the crescent, a room, a painted object or a tool to read its gloss. T
 | Export selected notes · 选择导出 | Study → quill → Scholar’s Satchel · 私人书房 → 羽毛笔 → 行囊 | [Personal archive · 个人知识档案](../docs/guides/user-manual.md#scholars-satchel-export-format) · JSON / Markdown |
 | Revisit my notes · 找回手记 | Study → quill · 私人书房 → 羽毛笔 | Export Markdown before clearing browser data. 换设备或清空站点数据前先导出 Markdown。 |
 
+**Knowledge graph** is available from the chart’s lower-right Graph control, the Observatory or the folio header. Search an ID, title or catalogued Lean declaration. Select a star to recenter; hover or keyboard focus highlights related edges. Drag a zoomed view and use ◎ to fit. The URL preserves the view and entry for sharing.
+
 **知识图谱 · Knowledge graph**　从星图右下角「图谱」、观象台或手稿页眉进入。输入编号、名称或已编目的 Lean 声明，点选星点可重新定心，悬停或键盘聚焦可突出相关边。拖动放大后的图面，按 ◎ 查看全图。网址保存视图与条目，可直接分享。
 
 * [全图 · Overview](graph.html?view=global)　默认显示全部理论及四类目录关系，保留孤点。星位由目录关系决定。选择星团放大，切换到学科索引可突出分散在不同星团的同方向理论。外围保留没有目录连线的条目。再次点击选中的星，进入局部关系。可勾选跨理论 Lean 引用作为独立图层。The full map retains isolates. It collapses the four catalogue relation types into a simple undirected graph for greedy modularity clustering. A two-level force layout places communities and their members, with inter-community attraction weighted by the square root of the number of bridging pairs. Each cluster takes its label from its highest-degree member. Distances are illustrative. Neither direction labels nor optional Lean links affect positions. Zoom with the mouse wheel, pinch or +/−, pan by dragging or using arrows, and press Home to fit. Select a star twice to open its neighbourhood. The optional Lean overlay collapses direct numbered references to ordered pairs of distinct, uniquely assigned parent theories. It omits truncated roots. Browser Back restores the previous camera and layers.
 * [科学关系 · Science](graph.html?view=science&star=MB-07.2)　展示两步内的理论。箭头从目录条目指向其依赖、所推广或所近似的理论。等价关系没有方向。The list includes neighbours omitted from the bounded drawing.
+* [科学前提 · Scientific premises](graph.html?view=science&star=PS-128.2)　局部图侧栏列出选定命题的前提来源、适用范围和待证条件。点击编号可查看依据。注解来自 `js/kg-premises.js`，待专家复核，不参与图谱布局和依赖计数。Selected propositions have bilingual source notes in the local sidebar. A linked construction may cover only one model. Notes are separate from compiled references and human review. Missing notes imply no assessment.
 * [Lean 证明 · Lean proofs](graph.html?view=lean&star=MB-07.2)　左侧引用中心，中心引用右侧。选中理论时从首个精确匹配的编号命题开始。下方或右侧可分批查看快照记录的全部直接邻居。Calls point from caller to referenced declaration. Missing and truncated evidence is labelled.
 * [双层对照 · Compare](graph.html?view=dual&star=CE-06.6)　上层是理论关系，下层是编号声明的直接引用。金色虚线仅表示归属。Counts cover the local neighbourhood before display limits. The comparison separates same-order, reverse-only and unlinked theory pairs, excluding ambiguous assignments from that projection.
 
+
+图谱全图把四类目录关系折叠为简单无向图，以贪心模块度聚类。两级力布局先排社群再排成员，社群间吸引力按桥接理论对数的平方根加权，各团由度数最高的成员命名。距离仅示意，方向标签和可选 Lean 图层不影响位置。滚轮、双指或 +/− 缩放，拖动或方向键平移，Home 适配全图。Lean 图层把直接编号引用折叠成归属唯一且不同的父理论有序对，排除截断根；浏览器后退恢复镜头和图层。
+
+Science shows theories within two steps; arrows point from the catalogue entry to its prerequisite, generalized special case or approximated theory. Equivalence is undirected, and the list retains neighbours omitted by the bounded drawing. Scientific-premise notes in the local sidebar describe sources, scope and pending conditions for selected propositions. IDs link to evidence; `js/kg-premises.js` notes await expert review and affect neither layout nor dependency counts. A linked construction may cover only one model; missing notes imply no assessment.
+
+Lean proof view places callers to the left and references to the right. A theory starts from its first exact numbered match. All recorded direct neighbours can be paged below or at the side. Dual view compares theory relations above with direct numbered-declaration references below; gold dashes indicate ownership only. Counts cover the neighbourhood before display limits; ambiguous assignments are excluded from theory-pair projection.
+
+科学图列表保留有限图面未画出的邻居。Lean 箭头从调用方指向被引用声明，缺失与截断证据明确标注。双层对照计数覆盖显示限额之前的局部邻域，分别列出同向、仅反向与无目录连线的理论对，投影排除归属歧义。
+
 The page reads `sky.json` and loads `interior.gz` on demand. It needs no graph server. All positions are illustrative. See [analysis and evidence boundaries](../docs/knowledge-graph.md).
+
+页面读取 `sky.json`，按需加载 `interior.gz`，不需要图谱服务器。所有位置仅作示意。详见[分析与证据边界](../docs/knowledge-graph.zh-CN.md)。
 
 The 2D star chart offers a **3D** button beside the zoom controls. It opens the desktop spatial preview in the current language. The preview links back to the 2D chart and onward to the VR preview.
 
 二维星图的缩放控件旁有 **3D** 按钮，可按当前语言打开桌面三维预览。预览页提供返回二维星图和前往 VR 预览的入口。
+
+**Knowledge Universe** in [desktop 3D](spatial-3d.html?lang=en&layout=universe) and [seated VR](xr-preview.html?lang=en&layout=universe) switches between Celestial Atlas and Knowledge Universe; the graph sidebar also carries the current entry into it. Select a cluster, visit its most connected theory and follow catalogue links. Unlinked theories stay at the perimeter. Desktop supports dragging to look and scrolling to travel. In a headset, squeeze or open the cluster index from a star card; selecting a target turns it into view without moving the observer. VR requires immersive WebXR and HTTPS or a secure local context.
 
 **知识宇宙 · Knowledge Universe**　[桌面 3D](spatial-3d.html?lang=zh&layout=universe) 和 [坐观星图 VR](xr-preview.html?lang=zh&layout=universe) 都可在「天穹星图」和「知识宇宙」之间切换。也可从知识图谱右栏带着当前条目进入。选择星团，前往连接最多的理论，再沿目录连线探索。未连线的理论保留在外围。桌面端可以拖动环顾、滚轮前后移动。头显中可握压控制器或从星卡打开星团目录，选择后将目标转至视线前方，观察者原地不动。VR 需要支持沉浸式 WebXR 的设备和 HTTPS 或本机安全上下文。
 
@@ -149,6 +167,7 @@ The formula reader covers selected `proved` and `imported` entries. New catalogu
 
 - [folio.js](js/folio.js) and [research.js](js/research.js) retain the detailed MathML annotations for QM-02 and QM-04. For other results [concordance.js](js/concordance.js) pairs each ID with a path, line, name, bilingual gloss and notation. A token such as `Z@partitionFunction` displays Z and locates the Lean identifier. A tilde in the target encodes a space. [notation.js](js/notation.js) highlights matching fragments and simple parameter occurrences. Repeated names require manual checks for shadowing.
 - FormalChem declarations come from the pinned archive. The line and UTF-16 length delimit the signature, and `body` starts just after the result colon. Other libraries use [excerpts.js](js/excerpts.js), loaded on demand with attribution and the Apache licence. These are declaration excerpts only. The original files and proofs remain at the linked revisions. For MF-02 the selected stationarity equation is in the companion module `HartreeFockAufbau.lean` at the same revision. The four Mathlib links use the revision in `lake-manifest.json`.
+- During maintenance, check each named theorem and its proof scope; do not default to the first theorem in a file. After a revision update, recheck paths, lines, declaration boundaries, symbols, glosses and attribution. Compare the selector with the complete status list in `sky.json` and verify every highlight against the source. New entries appear only after their mappings are added.
 - 维护时按条目核对具名定理和证明范围，不能默认取文件的第一条定理。版本更新后，重新核对选读路径、行号、声明边界、所有符号、导读与署名。以 `sky.json` 的完整状态清单对照下拉列表，并逐键检查高亮与原文一致。新条目须补充映射后才会出现。
 
 <a id="at-the-desk"></a>
@@ -194,7 +213,8 @@ Search for `SM-01`. As the camera approaches, the clouds resolve into individual
 
 更新证明后先完成 Lean 构建，再生成证明引用快照。版次快照需要完整 Git 历史。静态站点构建复制这两份文件和记录证明目标的 `anatomia.json`。 轻量检查会核对目录命题编号、声明目标和快照结构。若证明引用发生变化而命题编号与目标未变，仍须重新生成快照才能发现。
 
-## Reading the chart
+<a id="reading-the-chart"></a>
+## Reading the chart · 阅读星图
 
 星图上的射线、实心圆、点环和方框依次表示本库证明（含封装）、上游证明、部分覆盖或仅陈述或存疑、待形式化。打开手稿核对确切状态。方向跨越多个学科时，星图上只出现一次。
 
@@ -207,10 +227,13 @@ See [scale and zoom conventions](../docs/design/visual-design-system.md#interact
 - Uncharted directions are dotted outlines.
 
 
+[路线图](../ROADMAP.md)提供统一的方向编号和双语主题；其他方向默认使用路线图阶段对应的领域。编辑时保留表格分隔符。主题选择显示所属方向中的双语术语，计数以父目录为准，交叉列出不增加星点。
+
 The [roadmap](../ROADMAP.md) supplies the shared direction numbers and bilingual topics. The exporter defaults to the field of the roadmap phase for other directions. Keep the table separators intact when editing. Topic selection shows the bilingual term within its parent direction. Counts refer to the parent catalogue. Cross-listing never adds stars.
 
 
-## Viewing the plate
+<a id="viewing-the-plate"></a>
+## Viewing the plate · 观看图版
 
 Drag the graduated rim to rotate the sky. Drag inside to pan, scroll or pinch to zoom, and choose Whole sky to restore the original orientation and scale.
 
@@ -226,6 +249,8 @@ Pale blue dashes lead from prerequisites to the selected star. Gold dashes lead 
 
 Each of the 55 directions has its own engraved figure in [plates.js](js/plates.js). The brass compass and faint plates help orient the reader. Use Ⅱ to pause rotation. The background in `assets/nebula.webp` and the dust lane in `assets/galactic-dust.webp` are decorative.
 
+55 个方向各自在 [plates.js](js/plates.js) 中有一幅雕版图。黄铜指南针与淡色图版辅助定位，Ⅱ 可暂停旋转。`assets/nebula.webp` 背景和 `assets/galactic-dust.webp` 尘埃带仅作装饰。
+
 
 ## The folio and the compass · 手稿与指南针
 
@@ -238,6 +263,8 @@ The branch key reflects the relations recorded for each theory. Expand one neigh
 书页列出目录已有的关系。按「＋」可展开一颗关联星，也可整层展开。在指南针的「寻径」中选好起点、终点，点「在星图显示最短航线」即可逐站阅读。寻径沿目录关系双向搜索，路径不保证是推导链。收藏和阅读记录保存在浏览器本地，个人星座按收藏顺序连线。按 Ⅱ 暂停自转，✧ 隐藏导航。星盘遵循系统的减少动态效果设置。
 
 Pinyon Script and Ma Shan Zheng are bundled from Fontsource under the licenses in [fonts](fonts/). The leather and vellum textures are decorative.
+
+Pinyon Script 与马善政字体由 Fontsource 提供，许可见 [fonts](fonts/)。皮革和羊皮纸纹理仅作装饰。
 
 Choose **Open book** for a spread. Use the arrow keys or swipe across the page to move between entries. Narrow screens switch between **Text** and **Sources & links**. Escape closes the spread. In the compass, visit an unread star, browse unformalized entries, display a shortest route on the map or download the 2400 × 2600 commemorative PNG.
 
@@ -253,6 +280,8 @@ Try `QM-04`. Open a complete local file, jump by declaration or line number, ins
 
 Historical editions retain the optional `coverage` map by theory ID so an extension can reach full coverage without changing its provenance.
 
+历史版次保留按理论编号索引的可选 `coverage` 映射，使拓展可以达到完整覆盖而不改变来源归属。
+
 For `imported-improved`, `coverage` is `partial` or `full`. The proof filter **✦ Imported & extended** includes both. The folio resolves each ID in `extensions` against its owning local proposition, retaining its source line, credit and review flag. See [provenance](../docs/provenance.md#extensions).
 
 在证明筛选器中选「✦ 引入并拓展」，可查阅 Atlas 对已有证明补充的结论。部分覆盖的条目也可从「部分覆盖」找到。手稿中「Atlas 补证」的编号直接链接到本库源码，原有命题仍指向原库。
@@ -267,27 +296,33 @@ Export `sky.json` and `formalchem.gz` together. Only a vendored excerpt or sourc
 
 | Record | Fields and meaning |
 |---|---|
-| `directions[]` | `n`, `en`, `zh`, `scope`, `charted`, nullable `namespace`, bilingual `topics[]` and `fields[]` with one or more of `Chemistry`, `Physics`, `Materials`. Sector geometry lives in [atlas.js](js/atlas.js). New three-field directions get a deterministic position near the centre. |
-| `theories[].references[]` | `key`, formatted `citation` and `roles[]` with `role`, `locator`, `scope` and optional `propositions`. Empty roles mean unclassified. [Schema · 七类文献关联](../literature/README.md). |
-| `collections.json → papers[].roles` | Maps theory IDs to the same role arrays. Missing IDs are unclassified. The bibliography filters by the selected theory’s role. 文献角色按理论编号区分，保留旧版 `ref` 和最早引用年份。 |
-| `theories[]` | `id`, `name`, `dir` (direction number), `setting`, `status`, nullable `note`, `who`, `year` and formatted bibliography `ref`. `referenceYear` is the earliest cited publication year or null. The draft `year` never substitutes for it. |
-| Pending upstream ports | `port-pending` → 源码已移植，待核验。Each `sources[]` record carries a pinned upstream URL, `declaration` and `state: "port-pending"`. These records are excluded from admitted imports and proof coverage. |
-| Draft and partial evidence | `proof-written` exports local drafts in `sources[]` with verification pending. `proved-partial` links via `crosslist[]` to numbered results on their owning entries. Partial entries can also carry drafts. A source marked `draft: true` always awaits verification, even alongside an admitted result. Neither status counts as full coverage. |
-| Coverage and credit | `status` selects the shared label and glyph in [atlas.js](js/atlas.js). Local proofs carry `by` and optional `contribution`. Imported sources and propositions carry optional `fixed_by` for the exact file. `unknown` indicates a recorded edit with no confirmed model. File identity is separate. |
-| Reading notes | Optional `explained` indicates an available explanation. Optional `conceptIds[]` lists linked concepts. Both datasets load on expansion. |
-| Catalogue graph | `depends[]`, optional `generalizes[]`, `approximates[]`, `equivalent[]`. These are curated theory IDs. See [graph.py](../scripts/graph.py) for direction and meaning. The interactive map has no separate graph file. |
-| Sources | `from` is nullable or a list of `library:entry` or `library:entry#theorem` strings. Use `sources[]` for display and navigation. `name` omits the theorem suffix. Use the exported one-based `line` and pinned `url` including its anchor when supplied. |
-| `sources[]` | Local modules carry `name`, `text` and `line`. Upstream entries carry `name`, `url` and `state`. A vendored file or directory also supplies `path`, `count` and an optional declaration `line`. Without a local copy, follow the upstream link. |
+| `directions[]` | `n`, `en`, `zh`, `scope`, `charted`, nullable `namespace`, bilingual `topics[]` and `fields[]` with one or more of `Chemistry`, `Physics`, `Materials`. Sector geometry lives in [atlas.js](js/atlas.js). New three-field directions get a deterministic position near the centre. 方向记录：编号、中英名称、范围、绘制标志、可空命名空间、双语主题与一个或多个领域。扇区几何由 atlas.js 管理，新三领域方向在中心附近确定性定位。 |
+| `theories[].references[]` | `key`, formatted `citation` and `roles[]` with `role`, `locator`, `scope` and optional `propositions`. Empty roles mean unclassified. [Schema · 七类文献关联](../literature/README.md). 文献记录含键、格式化引文、角色与定位和范围，可选命题编号；空角色表示未分类。 |
+| `collections.json → papers[].roles` | Maps theory IDs to the same role arrays. Missing IDs are unclassified. The bibliography filters by the selected theory’s role. 文献角色按理论编号区分，保留旧版 `ref` 和最早引用年份。 按理论编号映射同一角色数组，缺失编号未分类；书目按所选理论角色筛选。 |
+| `theories[]` | `id`, `name`, `dir` (direction number), `setting`, `status`, nullable `note`, `who`, `year` and formatted bibliography `ref`. `referenceYear` is the earliest cited publication year or null. The draft `year` never substitutes for it. 理论含编号、名称、方向、设定、状态、可空注释、署名、年份与格式化书目。referenceYear 是最早所引出版年或 null，草拟 year 不替代它。 |
+| Pending upstream ports | `port-pending` → 源码已移植，待核验。Each `sources[]` record carries a pinned upstream URL, `declaration` and `state: "port-pending"`. These records are excluded from admitted imports and proof coverage. 待核验上游移植：来源记录带固定上游链接、声明及 port-pending 状态，不计入已准入导入或证明覆盖。 |
+| Draft and partial evidence | `proof-written` exports local drafts in `sources[]` with verification pending. `proved-partial` links via `crosslist[]` to numbered results on their owning entries. Partial entries can also carry drafts. A source marked `draft: true` always awaits verification, even alongside an admitted result. Neither status counts as full coverage. 草稿与部分证据：proof-written 导出待核验本地草稿，proved-partial 通过 crosslist 链接归属条目的编号结果。部分条目也可附草稿；draft: true 始终待核验，即使旁有已准入结果。两种状态均不算完整覆盖。 |
+| Coverage and credit | `status` selects the shared label and glyph in [atlas.js](js/atlas.js). Local proofs carry `by` and optional `contribution`. Imported sources and propositions carry optional `fixed_by` for the exact file. `unknown` indicates a recorded edit with no confirmed model. File identity is separate. 覆盖与署名：status 控制共同标签和图形；本库证明记录 by 和可选 contribution。导入来源与命题可按精确文件记录 fixed_by；unknown 表示修复者未确认，文件一致性另记。 |
+| Reading notes | Optional `explained` indicates an available explanation. Optional `conceptIds[]` lists linked concepts. Both datasets load on expansion. 阅读旁注：可选 explained 指示可用讲解，conceptIds 列关联概念，两者展开时加载。 |
+| Catalogue graph | `depends[]`, optional `generalizes[]`, `approximates[]`, `equivalent[]`. These are curated theory IDs. See [graph.py](../scripts/graph.py) for direction and meaning. The interactive map has no separate graph file. 目录关系为人工编纂理论编号，方向与含义见 graph.py，交互星图没有单独图文件。 |
+| Sources | `from` is nullable or a list of `library:entry` or `library:entry#theorem` strings. Use `sources[]` for display and navigation. `name` omits the theorem suffix. Use the exported one-based `line` and pinned `url` including its anchor when supplied. 来源 from 可空或为 library:entry / library:entry#theorem 列表；展示和导航用 sources，name 去除定理后缀。使用导出的一基行号和含锚点的固定 url。 |
+| `sources[]` | Local modules carry `name`, `text` and `line`. Upstream entries carry `name`, `url` and `state`. A vendored file or directory also supplies `path`, `count` and an optional declaration `line`. Without a local copy, follow the upstream link. 本库模块含名称、文本和行号；上游含名称、链接与状态。第三方本地文件或目录另含路径、数量和可选声明行号，无本地副本时前往上游。 |
+
+For example, `QM-04` may have a theorem suffix in `from`; its display name omits it. The reader uses `sources[].line`, and original links retain `sources[].url`. Local authorship, contribution type and file comparison use `by`, `contribution` and `sources[].state` respectively. Imported-file fix credit comes from `sources[].fixed_by` or `propositions[].fixed_by`. See [provenance](../docs/provenance.md).
 
 例如 `QM-04` 的 `from` 可以带有 `#定理名`，展示名称不带后缀。站内阅读器直接使用 `sources[].line` 定位，原文链接沿用 `sources[].url`。本库作者、贡献类型和文件比对结果分别取自 `by`、`contribution` 和 `sources[].state`。导入文件的修正署名取自 `sources[].fixed_by` 或 `propositions[].fixed_by`。详见[来源说明](../docs/provenance.md)。
 
 For a standalone node-link export, run `python3 scripts/graph.py export OUT` with a path of your choice.
+
+若需独立的节点—边导出，在 `python3 scripts/graph.py export OUT` 中指定输出路径即可。
 
 ## Browser assets · 浏览器资源
 
 The AI-illustrated gallery (`assets/bibliotheca-hall.webp`) and study (`assets/observatory.webp`) use different coordinate systems. Check object positions and the equivalent text controls after any art change. 藏书阁和私人书房使用 AI 绘制的插画，替换后须分别复查画中落点和文字入口。
 
 The browser and [static builder](../scripts/build_pages.sh) use the same WebP images. The two leaf corners in `ivy.css` are embedded assets. Both HTML pages embed a 64 px WebP favicon from the crescent.
+
+浏览器与[静态构建器](../scripts/build_pages.sh)使用相同的 WebP 图片。`ivy.css` 中的两枚叶角为内嵌资源；两个 HTML 页面均内嵌由弦月图案制成的 64 px WebP 站点图标。
 
 The bundled Ma Shan Zheng font is a subset. When introducing new Chinese characters, regenerate from the **full** licensed font using FontTools with Brotli support. Run from the repository root and keep the [licence](fonts/ma-shan-zheng-LICENSE.txt) alongside the subset.
 
@@ -335,6 +370,8 @@ In `interior.gz`, `propositionRoots` maps numbered propositions to Lean declarat
 
 增删或修改目录中的命题后，先构建相关 Lean 模块，再运行 `python3.11 scripts/export_interior.py` 并一同更新快照，轻量 CI 会检查快照与目录是否一致。定义不会展开，图谱不能用于判断完整依赖或公理闭包。
 
+**Find references** locates Lean declarations by proposition ID. It counts only direct uses by numbered proofs in the snapshot, which may be truncated. An empty list does not establish that a result is unused. Editorial prerequisites are maintained separately.
+
 「查引用」按子编号定位 Lean 声明。只统计快照中已编号证明的直接引用，可能有截断。空列表不表示无人使用。编辑标注的前置关系与这些证明引用分开维护。
 
 
@@ -354,7 +391,8 @@ The static site keeps browser scripts in `js/`, styles in `css/`, artwork in `as
 
 网站脚本、样式、插画与字体分别存放在 `js/`、`css/`、`assets/` 和 `fonts/`。HTML 入口与导出的数据仍位于站点根目录。
 
-### Linux Sandbox Verified
+<a id="linux-sandbox-verified"></a>
+### Linux Sandbox Verified · Linux 沙箱核验
 
 The manuscript and Lean reader show proof credit, machine verification and human
 scientific review separately. An optional `theories[].sandbox` in `sky.json` identifies
@@ -369,3 +407,7 @@ The exporter checks the direct statement, proof, build configuration and declara
 list before displaying a result. The badge explicitly identifies the historical
 bundle because transitive dependencies may differ across revisions. Keep raw
 receipts, job paths and private logs outside the website.
+
+手稿与 Lean 阅读器分别显示证明署名、机器核验和人工科学审核。`sky.json` 的可选 `theories[].sandbox` 标识冻结输入包、工具链、UTC 核验时间及精确声明。未匹配的条目不显示徽章；单条命题须与本地 Lean 完整名称精确匹配。作者姓名和机器核验通过都不表示已经完成人工科学审核。
+
+使用 `python3 scripts/sandbox_receipts.py <accepted-receipt.json> ...` 更新 `catalog/verification/linux.json`，再重新生成站点，详见[回执来源](../docs/provenance.md#linux-sandbox-receipts)。导出器在展示结果前核对直接陈述、证明、构建配置与声明清单。徽章明确标识历史输入包，因为不同版本的传递依赖可能变化。原始回执、任务路径与私人日志应保留在网站之外。

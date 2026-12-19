@@ -282,4 +282,11 @@ theorem IsNullAuto.shift {h : Lorentz.Vector d ≃ Lorentz.Vector d} (hh : IsNul
   nullSep x y := by sorry
   map_zero := by sorry
 
+/-- In `1 + 1` dimensions the conclusion of the Alexandrov–Zeeman theorem fails. -/
+theorem zeeman_fails_in_two_dimensions : ∃ f : Lorentz.Vector 1 ≃ Lorentz.Vector 1,
+    (∀ x y, causallyFollows x y ↔ causallyFollows (f x) (f y)) ∧
+      ¬ ∃ c : ℝ, 0 < c ∧ ∃ Λ : LorentzGroup 1, LorentzGroup.IsOrthochronous Λ ∧
+        ∃ a : Lorentz.Vector 1, ∀ x, f x = c • (Λ • x) + a := by
+  sorry
+
 end Coelestis.SpecialRelativity

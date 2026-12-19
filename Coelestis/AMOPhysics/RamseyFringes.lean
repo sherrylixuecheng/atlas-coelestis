@@ -258,7 +258,7 @@ theorem ramseyProb_le_resonant (δ Ω τ T : ℝ) (hArea : Ω * τ = Real.pi / 2
   exact ramseyProb_le_one δ Ω τ T hRabi
 
 /-- The short-pulse profile as a function of `x = δτ`. -/
-def shortPulseProfile (δ T x : ℝ) : ℝ :=
+private def shortPulseProfile (δ T x : ℝ) : ℝ :=
   4 * (Real.pi / 2 / √(x ^ 2 + (Real.pi / 2) ^ 2)) ^ 2 *
     Real.sin (√(x ^ 2 + (Real.pi / 2) ^ 2) / 2) ^ 2 *
     (Real.cos (√(x ^ 2 + (Real.pi / 2) ^ 2) / 2) * Real.cos (δ * T / 2)

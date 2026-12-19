@@ -251,10 +251,10 @@ theorem merminPeres_no_value_assignment :
 def qubitNormSq (u : Fin 2 → ℂ) : ℝ := normSq (u 0) + normSq (u 1)
 
 /-- Inner product `⟨a, b⟩ = conj a₀ b₀ + conj a₁ b₁` on `ℂ²` (conjugate-linear in `a`). -/
-def qubitInner (a b : Fin 2 → ℂ) : ℂ := conj (a 0) * b 0 + conj (a 1) * b 1
+private def qubitInner (a b : Fin 2 → ℂ) : ℂ := conj (a 0) * b 0 + conj (a 1) * b 1
 
 /-- The orthogonal vector `u^⊥ = (−conj u₁, conj u₀)`. -/
-def qubitPerp (u : Fin 2 → ℂ) : Fin 2 → ℂ := ![-conj (u 1), conj (u 0)]
+private def qubitPerp (u : Fin 2 → ℂ) : Fin 2 → ℂ := ![-conj (u 1), conj (u 0)]
 
 /-- The projector `|u⟩⟨u|` (rank one when `u` is a unit vector). -/
 def qubitProj (u : Fin 2 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ := vecMulVec u (star u)
@@ -335,7 +335,7 @@ def hardyAmp (C : Matrix (Fin 2) (Fin 2) ℂ) (u v : Fin 2 → ℂ) : ℂ :=
   ∑ i, ∑ j, conj (u i) * conj (v j) * C i j
 
 /-- Outcome vector: `u` for outcome 1 (`true`), `u^⊥` for outcome 0. -/
-def outcomeVec (u : Fin 2 → ℂ) (a : Bool) : Fin 2 → ℂ := if a then u else qubitPerp u
+private def outcomeVec (u : Fin 2 → ℂ) (a : Bool) : Fin 2 → ℂ := if a then u else qubitPerp u
 
 private lemma qubitNormSq_eq_one_iff {u : Fin 2 → ℂ} :
     qubitNormSq u = 1 ↔ u 0 * conj (u 0) + u 1 * conj (u 1) = 1 := by
@@ -411,7 +411,7 @@ lemma eq_zero_of_qubitNormSq_eq_zero {u : Fin 2 → ℂ} (h : qubitNormSq u = 0)
   · exact normSq_eq_zero.1 h1
 
 /-- Normalization `u / ‖u‖`. -/
-noncomputable def qubitNormalize (u : Fin 2 → ℂ) : Fin 2 → ℂ :=
+private noncomputable def qubitNormalize (u : Fin 2 → ℂ) : Fin 2 → ℂ :=
   (((Real.sqrt (qubitNormSq u))⁻¹ : ℝ) : ℂ) • u
 
 lemma qubitNormSq_qubitNormalize {u : Fin 2 → ℂ} (hu : qubitNormSq u ≠ 0) :
@@ -476,7 +476,7 @@ lemma normSq_qubitInner_add {e : Fin 2 → ℂ} (he : qubitNormSq e = 1) (a : Fi
   rw [h, he, one_mul]
 
 /-- The vector `j ↦ ∑ᵢ conj aᵢ Cᵢⱼ` (Bob's unnormalized conditional state after Alice finds `a`). -/
-def hardyRowVec (C : Matrix (Fin 2) (Fin 2) ℂ) (a : Fin 2 → ℂ) : Fin 2 → ℂ :=
+private def hardyRowVec (C : Matrix (Fin 2) (Fin 2) ℂ) (a : Fin 2 → ℂ) : Fin 2 → ℂ :=
   fun j => ∑ i, conj (a i) * C i j
 
 lemma hardyAmp_eq_qubitInner (C : Matrix (Fin 2) (Fin 2) ℂ) (a b : Fin 2 → ℂ) :
@@ -714,7 +714,7 @@ lemma det_ne_zero_of_not_product {C : Matrix (Fin 2) (Fin 2) ℂ} (hEnt : ¬ IsP
     linear_combination hdet
 
 /-- `(C Cᴴ w)ᵢ = ∑ₖ (∑ⱼ Cᵢⱼ conj Cₖⱼ) wₖ`. -/
-def hardyReducedMulVec (C : Matrix (Fin 2) (Fin 2) ℂ) (w : Fin 2 → ℂ) : Fin 2 → ℂ :=
+private def hardyReducedMulVec (C : Matrix (Fin 2) (Fin 2) ℂ) (w : Fin 2 → ℂ) : Fin 2 → ℂ :=
   fun i => ∑ k, (∑ j, C i j * conj (C k j)) * w k
 
 /-- If the reduced density matrix `C Cᴴ` is not `I/2`, one of `e₀, e₁, e₀ + e₁` is not an

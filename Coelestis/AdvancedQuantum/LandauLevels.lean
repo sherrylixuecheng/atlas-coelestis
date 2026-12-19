@@ -632,4 +632,11 @@ theorem lowestLevelState_linearIndependent (e B : ℝ) :
   have hCoeff := congrArg (fun q : Polynomial ℂ => q.coeff i) hP
   simpa [P, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, hi] using hCoeff
 
+/-- Adjacent levels in the formal Landau spectrum differ by one cyclotron quantum. -/
+theorem landauLevel_spacing (m e B : ℝ) (n : ℕ) :
+    landauLevel m e B (n + 1) - landauLevel m e B n = (ℏ : ℝ) * cyclotronFrequency m e B := by
+  simp only [landauLevel]
+  push_cast
+  ring
+
 end LowestLevel

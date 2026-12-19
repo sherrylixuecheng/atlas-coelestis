@@ -305,15 +305,6 @@ theorem stark_max_operator_isSelfAdjoint (E₀ t Δ : ℝ) (hΔ : Δ ≠ 0) :
   rw [hcoord]
   exact (stark_max_operator_repr E₀ t Δ hΔ ⟨y, hy'⟩ n).symm
 
-private theorem stark_coeff_phase_add' (E₀ Δ hbar τ σ : ℝ) (c : StarkL2) :
-    starkCoeffPhase E₀ Δ hbar (τ + σ) c =
-      starkCoeffPhase E₀ Δ hbar τ (starkCoeffPhase E₀ Δ hbar σ c) := by
-  apply Subtype.ext
-  funext n
-  change starkPhase E₀ Δ hbar n (τ + σ) * c n =
-    starkPhase E₀ Δ hbar n τ * (starkPhase E₀ Δ hbar n σ * c n)
-  rw [starkPhase_add, mul_assoc]
-
 private theorem stark_coeff_phase_ladder (E₀ Δ hbar τ : ℝ) (c : StarkLadderDomain E₀ Δ) :
     Memℓp (fun n : ℤ => (starkEnergy E₀ Δ n : ℂ) * starkCoeffPhase E₀ Δ hbar τ c.val n) 2 := by
   apply memℓp_gen
@@ -450,7 +441,7 @@ theorem stark_hilbert_evolve_hasDerivAt (E₀ t Δ hbar τ : ℝ) (hΔ : Δ ≠ 
     refine h1.congr_of_eventuallyEq (Eventually.of_forall (fun σ => ?_))
     change starkCoeffPhase E₀ Δ hbar σ c.val =
       starkCoeffPhase E₀ Δ hbar (σ - τ) (starkCoeffPhase E₀ Δ hbar τ c.val)
-    rw [← stark_coeff_phase_add', sub_add_cancel]
+    rw [← stark_coeff_phase_add, sub_add_cancel]
   -- transfer by the isometry
   let L : StarkL2 →L[ℝ] StarkL2 :=
     (U.symm.toContinuousLinearEquiv : StarkL2 →L[ℂ] StarkL2).restrictScalars ℝ

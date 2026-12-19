@@ -331,4 +331,16 @@ theorem gottesmanKnill {n m : ℕ} (C : List (GkGate n)) (ψ : (Fin n → Fin 2)
         (gkCircuitMat C *ᵥ ψ) = 0 := by
   sorry
 
+/-- The all-zeros state `|0…0⟩`. -/
+def gkZeroState (n : ℕ) : (Fin n → Fin 2) → ℂ := fun a => if a = 0 then 1 else 0
+
+lemma gkZeroState_ne_zero (n : ℕ) : gkZeroState n ≠ 0 := by
+  sorry
+
+/-- `|0…0⟩` is stabilised by `Z_i` for every qubit `i`. -/
+lemma gkZeroState_stab {n : ℕ} (i : Fin n) :
+    gkPauliMat ((0 : ZMod 4), Function.update (fun _ => (0 : Fin 4)) i 3) *ᵥ gkZeroState n =
+      gkZeroState n := by
+  sorry
+
 end Coelestis.QuantumInformation

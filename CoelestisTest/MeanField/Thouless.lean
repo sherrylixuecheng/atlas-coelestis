@@ -16,13 +16,9 @@ namespace Coelestis.MeanField.Test
 
 open Matrix QM.ManyBody
 
-/-- Test 1a: the reference orbitals have overlap `det 1 = 1` with the reference determinant, so the
-hypotheses of `thouless_amplitudes` and `thouless_theorem` hold for `Φ = Φ₀`. -/
-theorem refDet_overlap_self (N V : ℕ) : star (refDet N V) ⬝ᵥ strV (refOrb N V) = 1 := by
-  rw [refDet_overlap]
-  convert det_one (n := Fin N) (R := ℂ)
-  ext i b
-  simp [occBlock, refOrb, Pi.single_apply, Matrix.one_apply, Fin.castAdd_inj]
+/-- Test 1a: the empty reference determinant has unit self-overlap. -/
+example : star (refDet 0 0) ⬝ᵥ strV (refOrb 0 0) = 1 :=
+  refDet_overlap_self 0 0
 
 example (N V : ℕ) : (occBlock (refOrb N V)).det ≠ 0 := by
   rw [← refDet_overlap, refDet_overlap_self]; exact one_ne_zero

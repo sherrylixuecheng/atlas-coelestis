@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atlas Lean Maintenance"
+  short_description: "Audit scientific scope, proof reuse and maintenance risks"
+  default_prompt: "Use $atlas-lean-maintenance to review existing Atlas proofs and prioritize scientific checks without editing the library."

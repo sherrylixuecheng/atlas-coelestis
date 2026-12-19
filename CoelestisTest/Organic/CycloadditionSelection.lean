@@ -1,4 +1,5 @@
-import CoelestisStatements.Organic.CycloadditionSelection
+import Coelestis.Organic.CycloadditionSelection
+import Mathlib.Analysis.Normed.Module.Basic
 
 /-!
 # Witnesses and known answers for the cycloaddition selection rules
@@ -40,7 +41,8 @@ example :
       H 0 = reactant22 (-1) ∧ H 1 = product22 (-1) := by
   refine ⟨linearPath (reactant22 (-1)) (product22 (-1)), ?_, ?_, ?_, ?_, ?_⟩
   · unfold linearPath
-    fun_prop
+    exact (((continuous_const.sub continuous_id).smul continuous_const).add
+      (continuous_id.smul continuous_const)).continuousOn
   · intro t _
     unfold Commute SemiconjBy
     ext i j

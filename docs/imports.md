@@ -1,4 +1,4 @@
-# Imported work
+# Imported work · 上游成果与移植记录
 
 The [Source and licence register](generated/source-licenses.md) summarizes upstream sources, versions and local licence files.
 
@@ -10,6 +10,8 @@ existing imports. The guide separates preparation, verification and explicit
 application. A successful build does not establish scientific fidelity or
 independent human review.
 
+[来源与许可登记表](generated/source-licenses.md)列出了上游仓库、版本及本地许可文件。查找新的公开物质科学成果时，先读 [GitHub 普查说明](../scripts/survey/README-sweep.md)，再按[入库指南](../scripts/survey/ADMISSION.md)逐一核对声明、前提、固定版本与已有目录的关系。准备、验证和实际引入分开进行。编译通过后仍需核对科学原意，并单独记录人工审阅。
+
 ### Selection review · 2026-12-15
 
 Of 342 modules previously built only by explicit Lake library targets, 74 now
@@ -19,6 +21,8 @@ umbrellas were omitted. The remaining 81 include alternate arguments, examples,
 verification targets and modules awaiting compatibility work. These figures
 describe this batch only. Every selected declaration was checked with Lean
 `#print axioms`. Human scientific review remains pending.
+
+**2026 年 12 月 15 日选录复核**　此前有 342 个模块仅通过显式 Lake 库目标构建。其中 74 个模块提供 90 条已编号命题，分属 25 个新增理论和 24 个既有理论。另有 183 个模块是依赖，4 个没有声明的汇总模块未纳入。其余 81 个包含其他证法、示例、验证目标及待适配模块。这些数字只描述该批次。所有选中声明均用 Lean 的 `#print axioms` 核查过，仍待人工科学审阅。
 
 - **VR-03** now also indexes five Physlib results (VR-03.7–11) after a
   [compatibility update](../vendor/physlib/PORTING.md). These later additions
@@ -165,12 +169,14 @@ invariance. General CIP completeness and independent validation against IUPAC re
 - QI-19.1 and QI-19.2 take joint convexity of the quantum relative entropy from `ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropy`, also in the AxQMToMathlib subset: D(rho||sigma) = Re Tr rho(log rho - log sigma) is jointly convex on strictly positive (full-rank) operators, for two terms on EuclideanSpace and for finite convex combinations on any finite-dimensional complex inner product space.
 - QI-123 uses partial-trace monotonicity of the relative entropy, D(Tr_F ρ‖Tr_F σ) ≤ D(ρ‖σ) under the support condition, from `ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropyMonotone`. That module and three helpers (`DepolarizingTwirl`, `DepolarizingPartialTrace`, `QuantumRelativeEntropyConvexNonfaithful`) were added verbatim from the same pinned commit on 2026-12-17 and are not yet built. See [PORTING.md](../vendor/AxQMLib/PORTING.md).
 
-## Candidates not yet imported
+## Candidates not yet imported · 尚未引入的候选库
 
 Every other library found by the census is listed once in [`libraries.md`](generated/libraries.md), with its licence,
 pin, directions, priority tier and import plan (generated from `census/libraries.toml`). Several aggregators
 (DeepMind formal-papers, LeanPool) contain AI-written "megatheorem" axioms, and some repositories claim very
 large results without independent review: audit axioms and statements before depending on any of them.
+
+其余候选库在[库清单](generated/libraries.md)中各列一次。该清单由 `census/libraries.toml` 生成，记录许可、固定版本、方向、优先级和引入计划。部分汇编库（如 DeepMind formal-papers、LeanPool）含有 AI 写成的“巨定理”公理，也有仓库的重大主张尚未得到独立审阅。依赖这些结果之前，须检查实际陈述和公理。
 
 ## FormalChem
 
@@ -216,6 +222,8 @@ count law. It does not validate a particular detector or derive that law.
 
 [Python admission guide](../scripts/survey/ADMISSION.md)
 covers pinned source inspection, staging, Lean verification, and explicit application.
+
+[可复现的入库流程](../scripts/survey/ADMISSION.md)依次说明如何检查固定版本源码、准备暂存副本、运行 Lean 验证和明确执行入库。下文按目录编号和上游库记录各批次的选择依据、依赖、移植改动及科学边界。
 
 ### FL-26 · BlasiusWeyl
 
@@ -322,7 +330,7 @@ Algebra of the explicitly specified five-dimensional K5 matrix and its embedded 
 
 For two normalized ground states of continuum many-body forms with the same nonnegative coupling, bounds the potential difference modulo constants by a dual density difference in state-dependent seminorms. The constant depends on the potential decompositions and energies. Ground-state existence is assumed. Without a separation hypothesis such as unique continuation, the estimate alone does not identify the potential up to a constant. This is not a uniform inverse bound in the usual density norm.
 
-- `FormalChemPDE/ManyBody/Antisymmetric.lean` — Factor the signed-average identity through an arbitrary submodule before specializing to the Sobolev graph, and supply the scalar field and ambient space explicitly to Submodule.innerProductSpace. This avoids a reduction timeout and an instance inference error. Main Codex session, exact model unconfirmed.
+- `FormalChemPDE/ManyBody/Antisymmetric.lean` — Factor the signed-average identity through an arbitrary submodule before specializing to the Sobolev graph, and supply the scalar field and ambient space explicitly to Submodule.innerProductSpace. This avoids a reduction timeout and an instance inference error. GPT-6.2 Sol medium.
 - `FormalChemPDE/ManyBody/SobolevL6.lean` — Adapt five uses of MemLp and real powers to Mathlib 4.37 with explicit nonzero and finiteness hypotheses. GPT-6.1 Sol high.
 - `FormalChemPDE/Coulomb/ManyBodyHamiltonian.lean` — Specify the kinetic form’s spaces, make continuity of dual addition available locally and evaluate the same operator norm through a generic private helper. Increase elaboration and instance budgets and relax tactic transparency in this module. GPT-6.1 Sol high and the main Codex session collaborated on this port. The latter’s model is unconfirmed.
 
@@ -1949,3 +1957,15 @@ its `.Energy` and `.Density` imports. Replace `Limit.RegLicence.Shear` in both
 Paths here are relative to `LandauDamping`. Static traversal then reaches exactly
 the original set minus the two forwarding modules. This alternative is not applied. It would save two files and require
 verification of the revised import headers. The six-file statement cannot be counted as a proof.
+
+### MD-26 · crnt-lean finite Markov chains
+
+MD-26.1–MD-26.3 select three declarations from the pinned, already vendored
+[crnt-lean](../vendor/crnt-lean/PORTING.md) closure (MIT). The modules
+`CRNT.Stochastic.ErgodicConvergenceGeneral`, `CRNT.Stochastic.ErgodicConvergence` and
+`CRNT.LinearAlgebra.PerronFrobenius` are existing roots of the `CRNT` Lake library, and the three
+files carry no porting edits. The statements use the column-stochastic convention: a nonnegative
+matrix with an entrywise positive power carries every vector of total sum one to a positive
+stationary probability vector; a Doeblin ℓ¹ contraction holds under an entry floor; and fixed
+vectors of a strongly connected nonnegative matrix are multiples of a positive one. The Metropolis
+convergence corollary for MD-05 and continuous-time chains are not covered. Human scientific review pending.

@@ -1,4 +1,4 @@
-import CoelestisStatements.Elasticity.AiryStressFunction
+import Coelestis.Elasticity.AiryStressFunction
 import LeanSolid.Math.Calculus.Theorems
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum

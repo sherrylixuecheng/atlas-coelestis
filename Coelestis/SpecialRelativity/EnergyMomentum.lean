@@ -111,6 +111,21 @@ theorem energy_sq_eq {m c : ℝ} {v : EuclideanSpace ℝ (Fin 3)} (hc : 0 < c) (
 theorem energy_zero (m c : ℝ) : energy m c 0 = m * c ^ 2 := by
   simp [energy, lorentzFactor]
 
+/-- The time component of the rest four-momentum is `mc`. -/
+lemma fourMomentum_zero_timeComponent (m : ℝ) {c : ℝ} (hc : 0 < c) :
+    (fourMomentum m c 0).timeComponent = m * c := by
+  rw [fourMomentum_timeComponent, energy_zero]; field_simp
+
+/-- The rest four-momentum has zero spatial component. -/
+lemma fourMomentum_zero_spatialPart (m c : ℝ) : (fourMomentum m c 0).spatialPart = 0 := by
+  rw [fourMomentum_spatialPart]; simp [momentum]
+
+/-- The Minkowski product with a rest four-momentum uses only the time component. -/
+lemma minkowskiProduct_fourMomentum_zero (m : ℝ) {c : ℝ} (hc : 0 < c)
+    (k : Lorentz.Vector 3) : ⟪k, fourMomentum m c 0⟫ₘ = k.timeComponent * (m * c) := by
+  rw [minkowskiProduct_eq_timeComponent_spatialPart, fourMomentum_zero_timeComponent m hc,
+    fourMomentum_zero_spatialPart, inner_zero_right, sub_zero]
+
 /-- The momentum is `p⃗ = (E / c²) v⃗`. -/
 theorem momentum_eq_energy_smul {m c : ℝ} (hc : 0 < c) (v : EuclideanSpace ℝ (Fin 3)) :
     momentum m c v = (energy m c v / c ^ 2) • v := by

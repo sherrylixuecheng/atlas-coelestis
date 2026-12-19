@@ -27,7 +27,8 @@ local notation "R3" => EuclideanSpace ℝ (Fin 3)
 def phasorPoynting (E H : R3 → Fin 3 → ℂ) (x : R3) : Fin 3 → ℂ :=
   E x ⨯₃ (fun j => star (H x j))
 
-private theorem phasor_conj_curl (H : R3 → Fin 3 → ℂ) {x : R3}
+/-- Complex conjugation commutes with the phasor curl. -/
+lemma phasor_conj_curl (H : R3 → Fin 3 → ℂ) {x : R3}
     (hH : DifferentiableAt ℝ H x) (j : Fin 3) :
     phasorCurl (fun y k => star (H y k)) x j = star (phasorCurl H x j) := by
   have hp (i k : Fin 3) :

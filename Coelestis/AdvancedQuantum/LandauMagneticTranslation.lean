@@ -360,7 +360,7 @@ theorem ladderLower_mem_landauCovariantLevelSpace (hMass : 0 < m) (hCharge : 0 <
   rw [← ladderLower_magneticTranslation_of_contDiff hSmooth, hG, ladderLower_smul]
 
 /-- `a† : 𝓛ₙ(G, χ) ≃ 𝓛ₙ₊₁(G, χ)` with inverse `a/(n + 1)`. -/
-noncomputable def landauCovariantRaiseEquiv (hMass : 0 < m) (hCharge : 0 < e) (hField : 0 < B)
+private noncomputable def landauCovariantRaiseEquiv (hMass : 0 < m) (hCharge : 0 < e) (hField : 0 < B)
     (n : ℕ) :
     landauCovariantLevelSpace α m e B G χ n ≃ₗ[ℂ]
       landauCovariantLevelSpace α m e B G χ (n + 1) where
@@ -388,7 +388,7 @@ noncomputable def landauCovariantRaiseEquiv (hMass : 0 < m) (hCharge : 0 < e) (h
       smul_smul, inv_mul_cancel₀ hne, one_smul]
 
 /-- The composite isomorphism `𝓛₀(G, χ) ≃ 𝓛ₙ(G, χ)` given by `(a†)ⁿ`. -/
-noncomputable def landauCovariantEquivLowest (hMass : 0 < m) (hCharge : 0 < e)
+private noncomputable def landauCovariantEquivLowest (hMass : 0 < m) (hCharge : 0 < e)
     (hField : 0 < B) :
     (n : ℕ) → landauCovariantLevelSpace α m e B G χ 0 ≃ₗ[ℂ]
       landauCovariantLevelSpace α m e B G χ n

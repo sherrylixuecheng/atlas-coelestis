@@ -133,12 +133,6 @@ private theorem self_le_tanh {a : ℝ} (ha : tanh a ≤ 0) : a ≤ tanh a := by
   have h := tanh_le_self (a := -a) (by rw [tanh_neg]; linarith)
   rw [tanh_neg] at h; linarith
 
-private theorem artanh_eq_half_log_sub {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
-    artanh x = (log (1 + x) - log (1 - x)) / 2 := by
-  have h1 : (1 + x) ≠ 0 := by linarith [hx.1]
-  have h2 : (1 - x) ≠ 0 := by linarith [hx.2]
-  rw [artanh_eq_half_log ⟨hx.1.le, hx.2.le⟩, log_div h1 h2]; ring
-
 /-- **Curie–Weiss law.** Above the Curie temperature (`T > T_c`, `T > 0`), every magnetization
 curve vanishes in zero field and has the zero-field susceptibility
 `χ = dM/dB |_{B=0} = C / (T − T_c)`. -/
@@ -215,7 +209,7 @@ theorem curieWeiss_susceptibility {n μ kB γ T : ℝ} (hn : 0 < n) (hμ : 0 < �
     have hI : M B / (n * μ) ∈ Ioo (-1 : ℝ) 1 := by
       rw [hm]; exact ⟨neg_one_lt_tanh a, tanh_lt_one a⟩
     have hart : (log (1 + M B / (n * μ)) - log (1 - M B / (n * μ))) / 2 = a := by
-      rw [← artanh_eq_half_log_sub hI, hm, artanh_tanh]
+      rw [← Coelestis.PhaseTransformations.artanh_eq_half_log_sub hI, hm, artanh_tanh]
     simp only [hf]
     rw [hart, ha]
     field_simp

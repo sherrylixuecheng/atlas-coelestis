@@ -40,7 +40,7 @@ skyflow study voyage
 WEB_FILES.update(f"{ext}/{stem}.{ext}" for stem in WEB_MODULES.split() for ext in ("js", "css"))
 WEB_FILES.update("js/" + name + ".js" for name in """almanac atlas concordance excerpts notation plates provenance selection
 desktop-3d gallery gallery-walk journal-data orbit-data
-kg-dual kg-global kg-layout kg-lean kg-science kg-view
+kg-dual kg-global kg-layout kg-lean kg-premises kg-science kg-view
 personal-archive proof-space reading-notes-bridge references satchel sky-time spatial-experience spatial-proof
 spatial-rooms spatial-titles star-glyphs stellar-orbits webxr xr-preview xr-reading xr-renderer""".split())
 WEB_FILES.update("css/" + name + ".css" for name in """design ivy sky surfaces

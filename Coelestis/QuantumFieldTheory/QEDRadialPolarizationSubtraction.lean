@@ -89,7 +89,7 @@ theorem qed_radial_scale_subtraction {w : ℝ} (hw : 0 < w) (t : ℝ) :
 
 /-- The interior massless Feynman parameter has the required two-scale
 radial subtraction. Its limit is the integrand of the one-loop correction. -/
-theorem qed_massless_polarization_integrand_limit (t x : ℝ) (hx : x ∈ Ioo 0 1) :
+private lemma qed_massless_polarization_integrand_limit (t x : ℝ) (hx : x ∈ Ioo 0 1) :
     Tendsto (fun Λ => x * (1 - x) *
       (qedRadialPolarization (x * (1 - x)) Λ -
        qedRadialPolarization (Real.exp (2 * t) * (x * (1 - x))) Λ))

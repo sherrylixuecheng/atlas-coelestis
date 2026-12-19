@@ -93,11 +93,11 @@ lemma colourSignedPerm_mul_star (s : Fin 3 → ℂ) (π : Fin 3 → Fin 3)
 /-- Swap of colours `0 ↔ 1` with colour `2` negated, so that `det = 1`. -/
 def colourSwap01 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![1, 1, -1] ![1, 0, 2]
 /-- Swap of colours `1 ↔ 2` with colour `0` negated, so that `det = 1`. -/
-def colourSwap12 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, 1, 1] ![0, 2, 1]
+private def colourSwap12 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, 1, 1] ![0, 2, 1]
 /-- The sign flip `diag(−1, −1, 1)`. -/
-def colourSignFlip01 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, -1, 1] ![0, 1, 2]
+private def colourSignFlip01 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, -1, 1] ![0, 1, 2]
 /-- The sign flip `diag(−1, 1, −1)`. -/
-def colourSignFlip02 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, 1, -1] ![0, 1, 2]
+private def colourSignFlip02 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![-1, 1, -1] ![0, 1, 2]
 
 private lemma colour_mem_SU3_of {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * star U = 1) (hdet : U.det = 1) :
     U ∈ specialUnitaryGroup (Fin 3) ℂ :=

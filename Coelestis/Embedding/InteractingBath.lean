@@ -472,11 +472,6 @@ private lemma onb_dot₄ {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm] at h
   exact h
 
-private lemma dot_comp_equiv₄ {M : ℕ} {ι : Type*} [Fintype ι] (e : ι ≃ Fin M) (f g : ι → ℂ) :
-    star (f ∘ e.symm) ⬝ᵥ (g ∘ e.symm) = star f ⬝ᵥ g := by
-  simp only [dotProduct, Pi.star_apply, Function.comp]
-  exact Equiv.sum_comp e.symm (fun x => star (f x) * g x)
-
 private lemma submatrix_mul₃ {ι κ : Type*} [Fintype ι] [Fintype κ] (X Y Z : Matrix κ κ ℂ)
     (g : ι ≃ κ) : X.submatrix g g * Y.submatrix g g * Z.submatrix g g = (X * Y * Z).submatrix g g := by
   rw [submatrix_mul_equiv, submatrix_mul_equiv]
@@ -552,7 +547,7 @@ theorem interacting_bath_embedding {M : ℕ} {A E : Type*} [Fintype A] [Fintype 
     intro a b
     rw [hξdef]
     dsimp only
-    rw [dot_comp_equiv₄]
+    rw [dot_comp_equiv]
     simp only [u, dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Pi.star_apply,
       Pi.zero_apply, star_zero, zero_mul, Finset.sum_const_zero, zero_add]
     have := onb_dot₄ (hP.submatrix Sum.inr).eigenvectorBasis (σ a) (σ b)

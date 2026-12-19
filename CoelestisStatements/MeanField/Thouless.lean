@@ -113,6 +113,10 @@ theorem refDet_overlap (Φ : Fin N → Fin (N + V) → ℂ) :
     star (refDet N V) ⬝ᵥ strV Φ = (occBlock Φ).det := by
   sorry
 
+/-- The reference Slater determinant has unit self-overlap, including for zero electrons. -/
+theorem refDet_overlap_self (N V : ℕ) : star (refDet N V) ⬝ᵥ strV (refOrb N V) = 1 := by
+  sorry
+
 /-- **MF-06.7 (Thouless amplitudes).** If `det C_occ ≠ 0`, then
 `c†(φ₀) ⋯ c†(φ_{N-1})|∅⟩ = c · exp(T₁(t))|Φ₀⟩` holds exactly for `t = C_vir C_occ⁻¹` and
 `c = det C_occ`. -/

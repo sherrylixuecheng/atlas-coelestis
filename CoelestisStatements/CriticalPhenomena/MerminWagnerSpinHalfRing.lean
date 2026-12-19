@@ -1,3 +1,4 @@
+import CertifiedGaps.Transfer.PiTensor
 import CoelestisStatements.CriticalPhenomena.MerminWagnerSpinSum
 import CoelestisStatements.CriticalPhenomena.MerminWagnerOperatorModes
 
@@ -127,6 +128,12 @@ theorem mw_ring_spin_half_zero_field (β : ℝ) (hβ : 0 < β)
     (M : ℝ → ℝ)
     (hM : ∀ b > 0, Tendsto (fun n => mwRingMagnetization (S n b)) atTop (𝓝 (M b))) :
     Tendsto M (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  sorry
+
+open CertifiedGaps
+
+theorem ring_spin_half_exists (n : ℕ) (β b : ℝ) :
+    Nonempty (MWRingSpinHalf (n + 1) β b (ZMod (n + 1) → Fin 2)) := by
   sorry
 
 end Coelestis.CriticalPhenomena

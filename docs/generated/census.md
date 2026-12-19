@@ -6,6 +6,12 @@ Directions are grouped as in `ROADMAP.md`. Each source is listed under every dir
 source files, docstrings and READMEs. See the [release audit](../../census/survey/README.md) for selected build checks.
 Licence `none` means the code cannot be imported without the authors' permission.
 
+### 物质科学 Lean 形式化普查
+
+本页由 `scripts/build_census.py` 根据 `census/raw/` 生成，请勿手改。研究方向沿用 [路线图](../../ROADMAP.md) 的分组。
+同一来源可列在多个方向下。条目来自对源码、文档字符串和 README 的查阅。部分项目的构建结果见[发行版核查](../../census/survey/README.md)。
+下表依次列出来源、类型、许可、Lean 版本、最近推送和 `sorry` 检查情况。许可栏为 `none` 时，未经作者授权不可引入代码。
+
 | Source | Kind | Licence | Lean | Last push | `sorry` |
 |---|---|---|---|---|---|
 | [A4-3HDM-BFB](https://github.com/YouhangPan/A4-3HDM-BFB) | library | MIT | v4.37.0-rc1 | unknown | unchecked |

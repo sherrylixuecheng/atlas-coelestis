@@ -68,21 +68,6 @@ noncomputable def schumacherBlockState {ι : Type*} (p : PMF ι) {n : ℕ}
     Matrix (Fin n → ι) (Fin n → ι) ℂ :=
   U * Matrix.diagonal (fun x => ((∏ j, (p (x j)).toReal : ℝ) : ℂ)) * Uᴴ
 
-/-- A rate above spectral entropy in qubits per symbol yields genuine
-trace-preserving Kraus codes at every sufficiently long block length.
-The same block unitary is used in the input state, encoder and decoder. -/
-theorem schumacher_coding_achievability {ι : Type*} [Fintype ι] [MeasurableSpace ι]
-    [MeasurableSingletonClass ι] [DecidableEq ι]
-    (p : PMF ι) (hp : ∀ i, 0 < (p i).toReal)
-    (U : ∀ n : ℕ, Matrix (Fin n → ι) (Fin n → ι) ℂ)
-    (hU : ∀ n, (U n)ᴴ * U n = 1) (hV : ∀ n, U n * (U n)ᴴ = 1)
-    (R : ℝ) (hr : schumacherEntropyBits p < R) (f : ℝ) (hf : f < 1) :
-    ∀ᶠ n : ℕ in atTop, ∃ s : Finset (Fin n → ι), s.Nonempty ∧
-      (s.card : ℝ) ≤ (2 : ℝ) ^ ((n : ℝ) * R) ∧
-      ∃ C : SchumacherCode (Fin n → ι) ↥s (Unit ⊕ ↥(sᶜ : Finset (Fin n → ι))) Unit,
-        f < C.fidelity (schumacherBlockState p (U n)) := by
-  sorry
-
 /-- There is a single sequence of codes whose fidelities tend to one.
 At each block length maximize the retained mass over the finite set of
 spectral subsets that fit the dimension budget. -/

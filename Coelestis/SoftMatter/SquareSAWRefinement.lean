@@ -126,7 +126,7 @@ theorem square_saw_connective_constant_le_three :
       Real.pow_rpow_inv_natCast (by norm_num) hn]
 
 /-- The roots of the count converge to the base of any positive scaling limit. -/
-theorem square_saw_root_limit_of_scaling {A b : ℝ} (hA : 0 < A) (hb : 0 < b)
+private lemma square_saw_root_limit_of_scaling {A b : ℝ} (hA : 0 < A) (hb : 0 < b)
     (hscaling : Tendsto
       (fun n : ℕ => (sawCount n : ℝ) / (b ^ n * (n : ℝ) ^ ((11 : ℝ) / 32)))
       atTop (𝓝 A)) :

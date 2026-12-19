@@ -23,7 +23,8 @@ namespace Coelestis.QuantumFieldTheory
 noncomputable def lszShellKernel (m ε s : ℝ) : ℂ :=
   ((ε : ℂ) * Complex.I) / ((m : ℂ) + (ε : ℂ) * Complex.I - s)
 
-private theorem lsz_shell_kernel_norm_le (m ε s : ℝ) : ‖lszShellKernel m ε s‖ ≤ 1 := by
+/-- The regularized shell kernel has modulus at most one. -/
+lemma lsz_shell_kernel_norm_le (m ε s : ℝ) : ‖lszShellKernel m ε s‖ ≤ 1 := by
   have hDen : |ε| ≤ ‖(m : ℂ) + (ε : ℂ) * Complex.I - s‖ := by
     simpa [Complex.mul_im] using Complex.abs_im_le_norm ((m : ℂ) + (ε : ℂ) * Complex.I - s)
   simp only [lszShellKernel, norm_div, norm_mul, Complex.norm_I, mul_one,
@@ -32,7 +33,8 @@ private theorem lsz_shell_kernel_norm_le (m ε s : ℝ) : ‖lszShellKernel m ε
   · simp [hz]
   · exact (div_le_one (norm_pos_iff.mpr hz)).mpr hDen
 
-private theorem lsz_shell_kernel_tendsto (m s : ℝ) :
+/-- Through positive widths, the kernel converges to the shell indicator. -/
+lemma lsz_shell_kernel_tendsto (m s : ℝ) :
     Tendsto (fun ε => lszShellKernel m ε s) (𝓝[>] (0 : ℝ))
       (𝓝 (({m} : Set ℝ).indicator (fun _ => (1 : ℂ)) s)) := by
   by_cases hs : s = m

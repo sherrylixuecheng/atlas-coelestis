@@ -20,24 +20,11 @@ namespace Coelestis.Nonequilibrium.Test
 open Ripple.CTMC Matrix Polynomial
 open scoped Matrix
 
-/-- Two states: rate `a` from `0` to `1`, rate `b` back. -/
-def twoState (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : QMatrix (Fin 2) where
-  rate := ![![-a, a], ![b, -b]]
-  rate_nonneg := by
-    intro s t hst; fin_cases s <;> fin_cases t <;> simp_all
-  rate_diag := by
-    intro s; fin_cases s <;> simp [Finset.sum_filter, Fin.sum_univ_two]
-
 /-- Test 1: with `a, b > 0` both rates of the pair are positive, and the tilt is
 `a · exp(−λ log (a/b))`. -/
 example (a b s : ℝ) (ha : 0 < a) (hb : 0 < b) :
     tiltedGenerator (twoState a b ha.le hb.le) s 0 1 = a * Real.exp (-s * Real.log (a / b)) :=
   tiltedGenerator_apply_of_pos _ s (by decide) ha hb
-
-theorem twoState_tilted (a b s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    tiltedGenerator (twoState a b ha hb) s =
-      !![-a, a ^ (1 - s) * b ^ s; b ^ (1 - s) * a ^ s, -b] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tiltedGenerator, twoState]
 
 /-- Test 2a: the explicit symmetry `L_λᵀ = L_{1−λ}` for two states. -/
 example (a b s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -45,22 +32,6 @@ example (a b s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
       !![-a, a ^ (1 - (1 - s)) * b ^ (1 - s); b ^ (1 - (1 - s)) * a ^ (1 - s), -b] := by
   rw [← twoState_tilted a b s ha hb, ← twoState_tilted a b (1 - s) ha hb,
     tiltedGenerator_transpose]
-
-/-- Test 2b: for positive rates the characteristic polynomial is `X² + (a+b) X` for every `λ`,
-so the eigenvalues are `0` and `−(a+b)` on both sides of `λ ↔ 1 − λ`. -/
-theorem twoState_charpoly (a b s : ℝ) (ha : 0 < a) (hb : 0 < b) :
-    (tiltedGenerator (twoState a b ha.le hb.le) s).charpoly = X ^ 2 + C (a + b) * X := by
-  have hprod : a ^ (1 - s) * b ^ s * (b ^ (1 - s) * a ^ s) = a * b := by
-    have h1 : a ^ (1 - s) * a ^ s = a := by
-      rw [← Real.rpow_add ha, sub_add_cancel, Real.rpow_one]
-    have h2 : b ^ s * b ^ (1 - s) = b := by
-      rw [← Real.rpow_add hb, add_sub_cancel, Real.rpow_one]
-    calc a ^ (1 - s) * b ^ s * (b ^ (1 - s) * a ^ s)
-        = (a ^ (1 - s) * a ^ s) * (b ^ s * b ^ (1 - s)) := by ring
-      _ = a * b := by rw [h1, h2]
-  rw [twoState_tilted, charpoly_fin_two, trace_fin_two_of, det_fin_two_of, hprod]
-  simp only [neg_mul_neg, sub_self, map_zero, add_zero, map_add, map_neg]
-  ring
 
 example (a b s : ℝ) (ha : 0 < a) (hb : 0 < b) :
     (tiltedGenerator (twoState a b ha.le hb.le) s).charpoly =

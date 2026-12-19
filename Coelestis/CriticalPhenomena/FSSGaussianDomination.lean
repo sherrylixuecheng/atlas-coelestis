@@ -256,15 +256,6 @@ private theorem shrink_apply_ne (j k : Fin d) (hkj : k ≠ j) (x : Fin d → ZMo
   unfold shrink foldL
   split_ifs <;> simp [fssTorusReflect, hkj]
 
-private theorem val_neg_one_sub' [NeZero L] (a : ZMod L) : (-1 - a).val = L - 1 - a.val := by
-  have ha := ZMod.val_lt a
-  have hcast : (-1 - a : ZMod L) = ((L - 1 - a.val : ℕ) : ZMod L) := by
-    rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega), ZMod.natCast_self,
-      ZMod.natCast_zmod_val]
-    push_cast
-    ring
-  rw [hcast, ZMod.val_cast_of_lt (by omega)]
-
 private theorem val_sub_one [NeZero L] (hL : 2 ≤ L) (a : ZMod L) (ha : a ≠ 0) :
     (a - 1).val = a.val - 1 := by
   have h1 : (1 : ZMod L).val = 1 := by
@@ -283,7 +274,7 @@ private theorem shrink1_half [NeZero L] (hEven : Even L) (a : ZMod L) :
   · subst ha
     have : (-1 - (0 - 1 : ZMod L)) = 0 := by ring
     have hv : (0 - 1 : ZMod L).val = L - 1 := by
-      rw [zero_sub, show (-1 : ZMod L) = -1 - 0 by ring, val_neg_one_sub', ZMod.val_zero]
+      rw [zero_sub, show (-1 : ZMod L) = -1 - 0 by ring, fss_val_neg_one_sub, ZMod.val_zero]
       omega
     split_ifs with hc
     · omega
@@ -291,7 +282,7 @@ private theorem shrink1_half [NeZero L] (hEven : Even L) (a : ZMod L) :
   · have hv := val_sub_one hL2 a ha
     split_ifs with h
     · exact h
-    · rw [val_neg_one_sub', hv]; rw [hv] at h; omega
+    · rw [fss_val_neg_one_sub, hv]; rw [hv] at h; omega
 
 private theorem shrink1_le [NeZero L] (hEven : Even L) (a : ZMod L) (ha : 2 * a.val < L) :
     (shrink1 a).val ≤ a.val - 1 := by
@@ -303,7 +294,7 @@ private theorem shrink1_le [NeZero L] (hEven : Even L) (a : ZMod L) (ha : 2 * a.
   · subst ha0
     have : (-1 - (0 - 1 : ZMod L)) = 0 := by ring
     have hv : (0 - 1 : ZMod L).val = L - 1 := by
-      rw [zero_sub, show (-1 : ZMod L) = -1 - 0 by ring, val_neg_one_sub', ZMod.val_zero]
+      rw [zero_sub, show (-1 : ZMod L) = -1 - 0 by ring, fss_val_neg_one_sub, ZMod.val_zero]
       omega
     split_ifs with hc
     · omega

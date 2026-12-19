@@ -38,7 +38,7 @@ than the usual `C¹`/`C²`), the invertibility of the mixed Hessian and the exis
 
 **Not covered.** The construction of `q(t)` from `(α, β)` by the implicit function theorem
 (here the existence of the curve is a hypothesis; invertibility of the mixed Hessian is what makes
-it exist locally); existence of complete integrals; local versions on open subsets of phase space;
+it exist locally); existence of complete integrals for general Hamiltonians; local versions on open subsets of phase space;
 separation of variables; canonical transformations and the symplectic/manifold formulation;
 Hamilton's characteristic function for autonomous systems; the converse statement that every
 solution of Hamilton's equations arises this way.
@@ -110,6 +110,26 @@ theorem jacobi_hamilton {H S : (Fin n → ℝ) → (Fin n → ℝ) → ℝ → �
     HasDerivAt q (gradSnd H (q t) (gradFst S (q t) α t) t) t ∧
       HasDerivAt (fun s => gradFst S (q s) α s)
         (-gradFst H (q t) (gradFst S (q t) α t) t) t := by
+  sorry
+
+/-- Free-particle Hamiltonian `p · p / (2m)`. -/
+noncomputable def freeH (m : ℝ) (_q p : Fin n → ℝ) (_t : ℝ) : ℝ := (p ⬝ᵥ p) / (2 * m)
+
+/-- Free-particle complete integral `α · q − (α · α) t / (2m)`. -/
+noncomputable def freeS (m : ℝ) (q α : Fin n → ℝ) (t : ℝ) : ℝ :=
+  α ⬝ᵥ q - (α ⬝ᵥ α) * t / (2 * m)
+
+theorem freeS_isCompleteIntegral {m : ℝ} (hm : 0 < m) :
+    IsCompleteIntegral (freeH m) (freeS (n := n) m) := by
+  sorry
+
+theorem free_jacobi_straight_line {m : ℝ} (hm : 0 < m) (α β : Fin n → ℝ) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => β + (s / m) • α) ((1 / m) • α) t ∧
+      HasDerivAt (fun s : ℝ => gradFst (freeS m) (β + (s / m) • α) α s) 0 t := by
+  sorry
+
+theorem free_action_rate {m : ℝ} (hm : 0 < m) (α β : Fin n → ℝ) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => freeS m (β + (s / m) • α) α s) ((α ⬝ᵥ α) / (2 * m)) t := by
   sorry
 
 end Coelestis.ClassicalMechanics

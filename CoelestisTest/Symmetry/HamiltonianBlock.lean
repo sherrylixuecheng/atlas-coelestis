@@ -58,15 +58,30 @@ theorem hamAB_P_sign (a b : ℂ) (v : Fin 2 → ℂ) :
   · simp only [Fin.zero_eta, Fin.isValue, h0, p0, p1, Pi.smul_apply, smul_eq_mul]; ring
   · simp only [Fin.mk_one, Fin.isValue, h1, p0, p1, Pi.smul_apply, smul_eq_mul]; ring
 
-/-- Known answer: spectral form `H = (a + b) P_+ + (a - b) P_-`. -/
-theorem hamAB_spectral (a b : ℂ) :
+/-- The explicit swap projections coincide with the isotypic projectors in this example. -/
+example (a b : ℂ) :
     hamAB a b = (a + b) • isotypicProjector trivRep swapRep +
       (a - b) • isotypicProjector signRep swapRep := by
-  refine LinearMap.ext fun v => ?_
-  have hv := LinearMap.congr_fun P_triv_add_P_sign v
-  simp only [LinearMap.add_apply, LinearMap.id_apply] at hv
-  conv_lhs => rw [← hv]
-  simp only [map_add, hamAB_P_triv, hamAB_P_sign, LinearMap.add_apply, LinearMap.smul_apply]
+  have hPlus : isotypicProjector trivRep swapRep =
+      (1 / 2 : ℂ) • (LinearMap.id + swapRep (Equiv.swap 0 1)) := by
+    refine LinearMap.ext fun v => funext fun i => ?_
+    rw [P_triv_apply]
+    fin_cases i <;> simp [swapRep, LinearMap.funLeft, div_eq_mul_inv] <;> ring
+  have hMinus : isotypicProjector signRep swapRep =
+      (1 / 2 : ℂ) • (LinearMap.id - swapRep (Equiv.swap 0 1)) := by
+    refine LinearMap.ext fun v => funext fun i => ?_
+    obtain ⟨p0, p1⟩ := P_sign_apply v
+    fin_cases i
+    · change (isotypicProjector signRep swapRep) v 0 = _
+      rw [p0]
+      simp [swapRep, LinearMap.funLeft, div_eq_mul_inv]
+      ring
+    · change (isotypicProjector signRep swapRep) v 1 = _
+      rw [p1]
+      simp [swapRep, LinearMap.funLeft, div_eq_mul_inv]
+      ring
+  rw [hPlus, hMinus]
+  exact swap_hamiltonian_decomposition (swapRep (Equiv.swap 0 1)) a b
 
 /-! ### The theorems apply (non-vacuity) -/
 
@@ -105,25 +120,6 @@ theorem isotypicComponent_triv_swap :
   · rintro ⟨c, rfl⟩
     refine ⟨c • ![1, 1], funext fun i => ?_⟩
     fin_cases i <;> simp [P_triv_apply]
-
-/-- A representation on a one-dimensional space is irreducible. -/
-theorem isIrreducible_of_finrank_eq_one {G U : Type*} [Monoid G] [AddCommGroup U] [Module ℂ U]
-    (τ : Representation ℂ G U) (h1 : finrank ℂ U = 1) : τ.IsIrreducible := by
-  have : FiniteDimensional ℂ U := Module.finite_of_finrank_eq_succ h1
-  have : Nontrivial U := Module.nontrivial_of_finrank_eq_succ h1
-  refine { exists_pair_ne := ⟨⊥, ⊤, fun h => ?_⟩, eq_bot_or_eq_top := fun T => ?_ }
-  · obtain ⟨x, hx⟩ := exists_ne (0 : U)
-    have : x ∈ (⊤ : Subrepresentation τ) := trivial
-    rw [← h] at this
-    exact hx (this : x ∈ (⊥ : Submodule ℂ U))
-  · have hle := Submodule.finrank_le T.toSubmodule
-    rw [h1] at hle
-    rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hle with h0 | h0
-    · left
-      exact Subrepresentation.toSubmodule_injective (Submodule.finrank_eq_zero.mp h0)
-    · right
-      exact Subrepresentation.toSubmodule_injective
-        (Submodule.eq_top_of_finrank_eq (h0.trans h1.symm))
 
 /-- The trivial isotypic component as a subrepresentation. -/
 noncomputable def trivComponent : Subrepresentation swapRep :=

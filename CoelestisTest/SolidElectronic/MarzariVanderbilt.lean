@@ -7,7 +7,7 @@ import Coelestis.SolidElectronic.MarzariVanderbilt
    `b = ±β`, `w_b = 1/(2β²)` (MV's simple-cubic shell in one dimension) has positive weights
    and satisfies the completeness condition `Σ_b w_b b² = 1` (`shell1d_complete`). The
    empty-lattice band `ψ_k(R) = N^{-1/2} e^{ik·R}` on one orbital per cell is a Bloch family,
-   normalized at every `k` (`planeBand_isBloch`, `planeBand_orthonormal`); `nonvacuous_zmod2`
+   normalized at every `k` (`planeWave_isBloch`, `planeBand_orthonormal`); `nonvacuous_zmod2`
    bundles all hypotheses of results (1)–(3) on the two-cell ring `ZMod 2`.
 2. **Known answer (empty lattice).** The cell-periodic part of a plane wave is constant, so
    every overlap is `M^{(k,b)} = 1` (`overlapMatrix_planeBand`) and the band has zero spread,
@@ -44,51 +44,6 @@ theorem shell1d_complete {β : ℝ} (hβ : β ≠ 0) (α γ : Fin 1) :
 
 variable {G : Type*} [AddCommGroup G] [Fintype G]
 
-/-- One band of plane waves on one orbital per cell, `ψ_k(R) = N^{-1/2} e^{ik·R}`. -/
-noncomputable def planeBand : Fin 1 → AddChar G ℂ → EuclideanSpace ℂ (G × Unit) :=
-  fun _ k => WithLp.toLp 2 fun p => blochNorm G * k p.1
-
-private lemma star_mul_self' (k : AddChar G ℂ) (R : G) : star (k R) * k R = 1 := by
-  rw [show star (k R) = k (-R) by rw [AddChar.map_neg_eq_conj]; rfl,
-    ← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one]
-
-theorem planeBand_isBloch (n : Fin 1) : IsBlochFamily (planeBand (G := G) n) := by
-  intro k a R i
-  show blochNorm G * k (R + a) = k a * (blochNorm G * k R)
-  rw [AddChar.map_add_eq_mul]; ring
-
-theorem periodicPart_planeBand (n : Fin 1) (k : AddChar G ℂ) :
-    periodicPart (planeBand (G := G) n) k = WithLp.toLp 2 fun _ => blochNorm G := by
-  ext p
-  show star (k p.1) * (blochNorm G * k p.1) = blochNorm G
-  linear_combination blochNorm G * star_mul_self' k p.1
-
-private lemma inner_const :
-    ⟪(WithLp.toLp 2 fun _ => blochNorm G : EuclideanSpace ℂ (G × Unit)),
-      WithLp.toLp 2 fun _ => blochNorm G⟫_ℂ = 1 := by
-  rw [PiLp.inner_apply]
-  simp only [RCLike.inner_apply, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
-    Fintype.card_unit, mul_one, nsmul_eq_mul]
-  rw [mul_comm (blochNorm G), ← Complex.star_def, blochNorm_sq]
-  have : (Fintype.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
-  field_simp
-
-theorem planeBand_orthonormal (k : AddChar G ℂ) :
-    Orthonormal ℂ fun n => planeBand (G := G) n k := by
-  rw [orthonormal_iff_ite]
-  intro i j
-  rw [Subsingleton.elim i j, ite_eq_left_iff.2 (fun h => absurd rfl h)]
-  have h := inner_periodicPart_eq (planeBand (G := G) j) k
-  rw [← h, periodicPart_planeBand, inner_const]
-where
-  inner_periodicPart_eq (ψ : AddChar G ℂ → EuclideanSpace ℂ (G × Unit)) (k : AddChar G ℂ) :
-      ⟪periodicPart ψ k, periodicPart ψ k⟫_ℂ = ⟪ψ k, ψ k⟫_ℂ := by
-    simp only [periodicPart, PiLp.inner_apply, RCLike.inner_apply]
-    refine Finset.sum_congr rfl fun p _ => ?_
-    have h := star_mul_self' k p.1
-    simp only [map_mul, ← Complex.star_def, star_star] at h ⊢
-    linear_combination (ψ k p * star (ψ k p)) * h
-
 /-- Non-vacuity: on the two-cell ring `ZMod 2`, a Bloch band normalized at every `k`, a
 complete shell with positive weights and a unitary gauge field (the identity) exist together. -/
 theorem nonvacuous_zmod2 :
@@ -97,26 +52,15 @@ theorem nonvacuous_zmod2 :
       (∀ n, IsBlochFamily (ψ n)) ∧ (∀ k, Orthonormal ℂ fun n => ψ n k) ∧ (∀ b, 0 < w b) ∧
       (∀ α γ, ∑ b, w b * bVec b α * bVec b γ = if α = γ then 1 else 0) ∧
       (∀ k, U k ∈ Matrix.unitaryGroup (Fin 1) ℂ) :=
-  ⟨planeBand, shellW 1, shellVec 1, fun _ => 1, planeBand_isBloch, planeBand_orthonormal,
+  ⟨planeBand, shellW 1, shellVec 1, fun _ => 1, (fun _ => planeWave_isBloch), planeBand_orthonormal,
     shellW_pos one_ne_zero, shell1d_complete one_ne_zero, fun _ => one_mem _⟩
 
-/-- Known answer: every overlap of the empty-lattice band is `1`. -/
-theorem overlapMatrix_planeBand {B : Type*} (bChar : B → AddChar G ℂ) (k : AddChar G ℂ)
-    (b : B) : overlapMatrix (planeBand (G := G)) bChar k b = 1 := by
-  ext i j
-  rw [Subsingleton.elim i j, Matrix.one_apply_eq]
-  simp only [overlapMatrix, periodicPart_planeBand, inner_const]
-
-/-- Known answer: the empty-lattice band has `Ω_I = 0`. -/
-theorem spreadI_planeBand {B : Type*} [Fintype B] (bChar : B → AddChar G ℂ) (w : B → ℝ) :
-    spreadI w (overlapMatrix (planeBand (G := G)) bChar) = 0 := by
-  simp [spreadI, overlapMatrix_planeBand]
-
-/-- Known answer: the empty-lattice band has total spread `Ω = 0`. -/
-theorem spread_planeBand {B : Type*} [Fintype B] {d : ℕ} (bChar : B → AddChar G ℂ)
-    (w : B → ℝ) (bVec : B → Fin d → ℝ) :
-    spread w bVec (overlapMatrix (planeBand (G := G)) bChar) = 0 := by
-  simp [spread, secondMoment, wannierCentre, overlapMatrix_planeBand]
+/-- The spread bound is attained on the two-cell ring with unit shell spacing. -/
+example :
+    spreadI (shellW 1) (overlapMatrix (planeBand (G := ZMod 2)) (fun _ => 1)) = 0 ∧
+    spread (shellW 1) (shellVec 1)
+      (overlapMatrix (planeBand (G := ZMod 2)) (fun _ => 1)) = 0 :=
+  ⟨spreadI_planeBand _ _, spread_planeBand _ _ _⟩
 
 /-! ### One overlap `M = 1/2` -/
 

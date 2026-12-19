@@ -72,6 +72,38 @@
       $('#neighbours').append(heading,batch,next);
     }
   }
+  function showPremises(subject) {
+    const labels={
+      incompatible:['前提冲突','Incompatible premises'], restricted:['适用限制','Scope restriction'],
+      discharged_by:['前提来源','Premise supplied'], witness:['具体构造','Construction'],
+      open_obligation:['仍需证明','Proof needed'], physical_assumption:['模型假设','Model assumption'],
+      requires_bridge:['尚需桥接','Bridge needed']
+    };
+    const record=entries.get(subject);
+    if(!record)return;
+    const ids=new Set([subject,...(record.propositions||[]).filter(p=>!p.retired).map(p=>p.id)]);
+    const notes=(KG.premises||[]).filter(row=>row.targets.some(k=>ids.has(k)));
+    if(!notes.length)return;
+    const section=document.createElement('section');
+    section.className='premises';
+    section.innerHTML='<h2>'+tr('科学前提','Scientific premises')+'</h2><p>'+
+      tr('选录的源码解读，尚待专家复核。与编译引用分列。','Selected source notes pending expert review. Separate from compiled references.')+'</p>';
+    for(const row of notes){
+      const targets=row.targets.filter(k=>ids.has(k)).join(' · ');
+      const item=document.createElement('div');
+      item.innerHTML='<b>'+esc(targets)+' · '+tr(...labels[row.kind])+'</b><p>'+esc(tr(row.zh,row.en))+'</p>';
+      for(const key of row.evidence){
+        const ref=entries.get(key);
+        if(!ref)continue;
+        const link=document.createElement('button');
+        link.dataset.id=key;
+        link.textContent='↗ '+key+' · '+ref.name;
+        item.append(link);
+      }
+      section.append(item);
+    }
+    $('#neighbours').append(section);
+  }
   function draw(g) {
     const byId=new Map(g.nodes.map(n=>[n.id,n]));
     const kinds=[...new Set([...g.nodes.map(n=>n.kind),...g.edges.map(e=>e.kind)])];
@@ -96,6 +128,7 @@
     read.textContent=tr('翻开手稿','Open folio')+'  ↗';
     read.href=`index.html?lang=${lang}&star=${encodeURIComponent(current)}`;
     const others=g.nodes.filter(n=>!n.focus);
+    showPremises(view==='science'?id:current);
     directory(g.groups||[{label:tr('移向另一颗星','Follow a star'),
       rows:others.map(n=>({id:n.id,name:entries.get(n.id)?.name||n.title}))}]);
     $('aside').scrollTop=0;

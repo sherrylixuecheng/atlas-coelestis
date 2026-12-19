@@ -272,15 +272,6 @@ private lemma ev_strV_wick {N : ℕ} {Φ : Fin N → Fin M → ℂ}
   rw [ev, inner_toFockCLM, wick_of_proj (orbProj_h1 (Φ := Φ)) (orbProj_h2 hOrth),
     strV_norm hOrth, one_mul]
 
-private lemma rdm1_det {N : ℕ} {Ψ : Fock M} (hΨ : IsSlaterDet N Ψ) :
-    ∃ Φ : Fin N → Fin M → ℂ, ∀ a b, rdm1 Ψ a b = orbProj Φ b a := by
-  obtain ⟨Φ, hOrth, c, hc, rfl⟩ := hΨ
-  refine ⟨Φ, fun a b => ?_⟩
-  have h := ev_strV_wick hOrth ![a] ![b]
-  simp only [creStr, annStr, mul_one, one_mul, det_unique, of_apply, Fin.default_eq_zero,
-    Matrix.cons_val_fin_one] at h
-  rw [← ev_hop, ev_phase hc, h]
-
 /-- **Wick's theorem for a determinant**: `D_{ij,kl} = γ_ik γ_jl − γ_il γ_jk`. -/
 private lemma rdm2_det {N : ℕ} {Ψ : Fock M} (hΨ : IsSlaterDet N Ψ) (i j k l : Fin M) :
     rdm2 Ψ (i, j) (k, l) = rdm1 Ψ i k * rdm1 Ψ j l - rdm1 Ψ i l * rdm1 Ψ j k := by

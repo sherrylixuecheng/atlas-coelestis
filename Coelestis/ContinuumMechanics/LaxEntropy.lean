@@ -77,4 +77,36 @@ theorem lax_entropy_shock (f : ℝ → ℝ) (hconv : StrictConvexOn ℝ univ f) 
   lax_condition_iff f hconv hf _ _ s hjump
     ((rankine_hugoniot f s uL uR hf huL huR hL hR).1 hweak t)
 
+private theorem burgers_strictConvex : StrictConvexOn ℝ univ burgers := by
+  refine ⟨convex_univ, ?_⟩
+  intro x _ y _ hxy a b ha hb hab
+  have hsq : 0 < (x - y) ^ 2 := by positivity
+  have hb' : b = 1 - a := by linarith
+  subst hb'
+  simp only [burgers, smul_eq_mul]
+  nlinarith [mul_pos (mul_pos ha hb) hsq]
+
+private theorem burgers_deriv (u : ℝ) : deriv burgers u = u := by
+  have : HasDerivAt burgers u u := by
+    show HasDerivAt (fun x : ℝ => x ^ 2 / 2) u u
+    simpa using (hasDerivAt_pow 2 u).div_const 2
+  exact this.deriv
+
+/-- The Burgers shock between constant states `a`, `b` at speed `(a + b)/2` is a weak solution. -/
+private theorem burgers_shock_weak (a b : ℝ) :
+    IsWeakSolution burgers (shockProfile ((a + b) / 2) (const2 a) (const2 b)) := by
+  rw [rankine_hugoniot burgers _ (const2 a) (const2 b) burgers_contDiff (const2_contDiff a)
+    (const2_contDiff b) (fun t x _ => const2_pde burgers a t x) (fun t x _ => const2_pde burgers b t x)]
+  intro t
+  simp only [const2, burgers]
+  ring
+
+/-- A Burgers shock `a → b` (`a ≠ b`) is Lax-admissible iff it jumps down. -/
+theorem burgers_lax_iff (a b : ℝ) (hab : a ≠ b) :
+    (b < (a + b) / 2 ∧ (a + b) / 2 < a) ↔ b < a := by
+  have h := lax_entropy_shock burgers burgers_strictConvex ((a + b) / 2) (const2 a) (const2 b)
+    burgers_contDiff (const2_contDiff a) (const2_contDiff b) (fun t x _ => const2_pde burgers a t x)
+    (fun t x _ => const2_pde burgers b t x) (burgers_shock_weak a b) 0 (by simpa [const2] using hab)
+  simpa [const2, burgers_deriv] using h
+
 end Coelestis.ContinuumMechanics

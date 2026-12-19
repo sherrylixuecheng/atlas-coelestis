@@ -1,4 +1,5 @@
 import Coelestis.Bonding.ChemicalHardness
+import Coelestis.Bonding.MullikenElectronegativity
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -231,5 +232,58 @@ theorem electronegativity_eq_neg_multiplier {ι : Type*} [Fintype ι] [Decidable
   obtain ⟨μ, -, hμ⟩ := lagrange_common_multiplier F F' ρ₀ N₀ hN hF hMin
   have hd := hasDerivAt_energy_of_lagrange F F' E D ρ₀ N₀ μ hD hLower hAttain hN hF hμ hE
   exact ⟨μ, hμ, hd, by rw [hd.deriv]⟩
+
+/-- At a convex kink both adjacent affine branches support the energy from below. -/
+private theorem kink_above_affine {Em E0 Ep : ℝ}
+    {μ : ℝ}
+    (hLeft : -ionizationEnergy Em E0 ≤ μ) (hRight : μ ≤ -electronAffinity E0 Ep)
+    (t : ℝ) : E0 + μ * t ≤ pieceLinEnergy Em E0 Ep t := by
+  by_cases ht : t ≤ 0
+  · rw [pieceLinEnergy, ite_eq_left ht]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hLeft) (neg_nonneg.mpr ht)]
+  · rw [pieceLinEnergy, ite_eq_right ht]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hRight) (le_of_lt (lt_of_not_ge ht))]
+
+/-- **(CB-17.7) No differentiable upper contact at a strict convex kink.** If the left slope
+is strictly less than the right slope, then no Fréchet-differentiable finite-site functional
+can locally majorize the piecewise-linear energy and attain it at the kink. Restriction to
+one site direction gives an upper contact whose derivative would have to equal both slopes. -/
+theorem no_differentiable_upper_contact_at_kink {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)
+    (F : (ι → ℝ) → ℝ) (F' : (ι → ℝ) →L[ℝ] ℝ) (D : Set (ι → ℝ)) (ρ₀ : ι → ℝ)
+    (Em E0 Ep N₀ : ℝ) (hKink : electronAffinity E0 Ep < ionizationEnergy Em E0)
+    (hD : D ∈ 𝓝 ρ₀)
+    (hLower : ∀ ρ ∈ D, pieceLinEnergy Em E0 Ep ((∑ k, ρ k) - N₀) ≤ F ρ)
+    (hAttain : F ρ₀ = E0) (hN : ∑ k, ρ₀ k = N₀) (hF : HasFDerivAt F F' ρ₀) :
+    False := by
+  let d : ι → ℝ := Pi.single i 1
+  let path (t : ℝ) := ρ₀ + t • d
+  have hSumD : ∑ k, d k = 1 := by simp [d]
+  have hSum (t : ℝ) : (∑ k, path t k) - N₀ = t := by
+    simp [path, Pi.add_apply, Pi.smul_apply, Finset.sum_add_distrib, ← Finset.mul_sum,
+      hN, hSumD]
+  have hPath : HasDerivAt path d 0 := by
+    simpa [path] using ((hasDerivAt_id' (0 : ℝ)).smul_const d).const_add ρ₀
+  have hContact : ∀ᶠ t : ℝ in 𝓝 0, pieceLinEnergy Em E0 Ep t ≤ F (path t) := by
+    have hT : Tendsto path (𝓝 0) (𝓝 ρ₀) := by
+      have hCont := hPath.continuousAt
+      change Tendsto path (𝓝 0) (𝓝 (path 0)) at hCont
+      simpa [path] using hCont
+    filter_upwards [hT.eventually hD] with t ht
+    simpa only [hSum] using hLower (path t) ht
+  have hg : HasDerivAt (fun t => F (path t)) (F' d) 0 :=
+    hF.comp_hasDerivAt_of_eq 0 hPath (by simp [path])
+  have slope_eq (μ : ℝ) (hLeft : -ionizationEnergy Em E0 ≤ μ)
+      (hRight : μ ≤ -electronAffinity E0 Ep) : F' d = μ := by
+    have hMin : IsLocalMin (fun t => F (path t) - (E0 + μ * t)) 0 := by
+      show ∀ᶠ t : ℝ in 𝓝 0, F (path 0) - (E0 + μ * 0) ≤ F (path t) - (E0 + μ * t)
+      filter_upwards [hContact] with t ht
+      simpa [path, hAttain] using
+        sub_nonneg.mpr ((kink_above_affine hLeft hRight t).trans ht)
+    have hAffine : HasDerivAt (fun t : ℝ => E0 + μ * t) μ 0 := by
+      simpa using ((hasDerivAt_id' (0 : ℝ)).const_mul μ).const_add E0
+    exact sub_eq_zero.mp (hMin.hasDerivAt_eq_zero (hg.sub hAffine))
+  have hLeft := slope_eq (-ionizationEnergy Em E0) le_rfl (neg_le_neg hKink.le)
+  have hRight := slope_eq (-electronAffinity E0 Ep) (neg_le_neg hKink.le) le_rfl
+  linarith
 
 end Coelestis.Bonding

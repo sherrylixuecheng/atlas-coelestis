@@ -87,7 +87,7 @@ def fermiWavevector (n : ℝ) : ℝ := (3 * π ^ 2 * n) ^ (1 / 3 : ℝ)
 namespace FreeElectron
 
 /-- Euclidean length of a vector of `ℝ³` written in coordinates. -/
-def euclidLen (x : Fin 3 → ℝ) : ℝ := √(∑ i, x i ^ 2)
+private def euclidLen (x : Fin 3 → ℝ) : ℝ := √(∑ i, x i ^ 2)
 
 private lemma euclidLen_nonneg (x : Fin 3 → ℝ) : 0 ≤ euclidLen x := Real.sqrt_nonneg _
 

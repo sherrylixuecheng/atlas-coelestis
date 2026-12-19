@@ -40,8 +40,9 @@ two-fluid / kinetic equations; non-uniform temperatures (then `T` is replaced by
 density-weighted average, not stated here); plasmas with a surrounding pressure or an axial
 field (diffuse / screw pinches); time dependence, stability (sausage and kink modes) and
 radiative collapse (Pease–Braginskii current); relativistic beams (Bennett's original
-self-focusing stream setting with a beam velocity). `J` and `p` are taken as given profiles;
-existence of equilibria is not addressed.
+self-focusing stream setting with a beam velocity). The integral relation takes `J` and
+`p` as given profiles. For constant `J₀`, `pUniform_balance` constructs a pressure
+profile satisfying the radial balance equation for every `r > 0`.
 
 Catalogue id: PL-04 (propositions PL-04.1, PL-04.2).
 -/
@@ -82,6 +83,20 @@ theorem bennett_relation {μ₀ kB Te Ti a : ℝ} (ha : 0 ≤ a) (J n p : ℝ �
     (hEdge : p a = 0)
     (hEOS : ∀ r ∈ Icc 0 a, p r = n r * kB * (Te + Ti)) :
     μ₀ * enclosedCurrent J a ^ 2 = 8 * π * lineDensity n a * kB * (Te + Ti) := by
+  sorry
+
+/-- The parabolic pressure profile of a uniform-current pinch. -/
+noncomputable def pUniform (μ₀ J₀ a : ℝ) (r : ℝ) : ℝ := μ₀ * J₀ ^ 2 * (a ^ 2 - r ^ 2) / 4
+
+theorem enclosedCurrent_const (J₀ r : ℝ) : enclosedCurrent (fun _ => J₀) r = π * J₀ * r ^ 2 := by
+  sorry
+
+theorem azimuthalField_const (μ₀ J₀ : ℝ) {r : ℝ} (hr : r ≠ 0) :
+    azimuthalField μ₀ (fun _ => J₀) r = μ₀ * J₀ * r / 2 := by
+  sorry
+
+theorem pUniform_balance (μ₀ J₀ a : ℝ) {r : ℝ} (hr : 0 < r) :
+    HasDerivAt (pUniform μ₀ J₀ a) (-((fun _ => J₀) r * azimuthalField μ₀ (fun _ => J₀) r)) r := by
   sorry
 
 end Coelestis.Plasma

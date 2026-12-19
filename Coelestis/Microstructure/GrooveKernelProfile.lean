@@ -22,7 +22,7 @@ noncomputable def grooveTail (g : ℝ → ℝ) (x : ℝ) : ℝ := ∫ y in Ioi x
 noncomputable def grooveProfile (K : ℝ → ℝ) (s x : ℝ) : ℝ :=
   (2*s) * (x * grooveTail K x - grooveTail (fun y => y * K y) x)
 
-theorem groove_tail_deriv {g : ℝ → ℝ} (hc : Continuous g) (hi : Integrable g) (x : ℝ) :
+private lemma groove_tail_deriv {g : ℝ → ℝ} (hc : Continuous g) (hi : Integrable g) (x : ℝ) :
     HasDerivAt (grooveTail g) (-g x) x := by
   have hlocal :
       grooveTail g =ᶠ[𝓝 x] (fun z => (∫ y in z..x, g y) + grooveTail g x) :=

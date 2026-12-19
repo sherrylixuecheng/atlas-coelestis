@@ -72,6 +72,13 @@ theorem colourTripleAct_epsilon (U : Matrix (Fin 3) (Fin 3) ℂ) :
     colourTripleAct U colourEpsilon = U.det • colourEpsilon := by
   sorry
 
+/-- A signed permutation matrix: row `a` has the single entry `s a` in column `π a`. -/
+def colourSignedPerm (s : Fin 3 → ℂ) (π : Fin 3 → Fin 3) : Matrix (Fin 3) (Fin 3) ℂ :=
+  Matrix.of fun a i => if i = π a then s a else 0
+
+/-- Swap of colours `0 ↔ 1` with colour `2` negated, so that `det = 1`. -/
+def colourSwap01 : Matrix (Fin 3) (Fin 3) ℂ := colourSignedPerm ![1, 1, -1] ![1, 0, 2]
+
 /-- The same identity contracted on columns:
 `Σ_{ijk} ε_{ijk} U_{ia} U_{jb} U_{kc} = det U · ε_{abc}`. -/
 theorem colourEpsilon_contract_columns (U : Matrix (Fin 3) (Fin 3) ℂ) (a b c : Fin 3) :

@@ -19,35 +19,11 @@ namespace Coelestis.Plasma.Test
 
 open Coelestis.Plasma Set Real
 
-/-- Test 1a: the current enclosed by a uniform current density is `π J₀ r²`. -/
-theorem enclosedCurrent_const (J₀ r : ℝ) : enclosedCurrent (fun _ => J₀) r = π * J₀ * r ^ 2 := by
-  show 2 * π * ∫ s in (0 : ℝ)..r, J₀ * s = _
-  rw [intervalIntegral.integral_const_mul, integral_id]
-  ring
-
-/-- Test 1b: its azimuthal field is `μ₀ J₀ r / 2` (for `r ≠ 0`). -/
-theorem azimuthalField_const (μ₀ J₀ : ℝ) {r : ℝ} (hr : r ≠ 0) :
-    azimuthalField μ₀ (fun _ => J₀) r = μ₀ * J₀ * r / 2 := by
-  rw [azimuthalField, enclosedCurrent_const]
-  field_simp [Real.pi_ne_zero]
-
 /-- Test 1c: a uniform density `n₀` on radius `a` has line density `π a² n₀`. -/
 example (n₀ a : ℝ) : lineDensity (fun _ => n₀) a = π * a ^ 2 * n₀ := by
   have hfun : (fun r : ℝ => n₀ * (2 * π * r)) = fun r => (2 * π * n₀) * r := by funext r; ring
   rw [lineDensity, hfun, intervalIntegral.integral_const_mul, integral_id]
   ring
-
-/-- The parabolic pressure profile of a uniform-current pinch. -/
-noncomputable def pUniform (μ₀ J₀ a : ℝ) (r : ℝ) : ℝ := μ₀ * J₀ ^ 2 * (a ^ 2 - r ^ 2) / 4
-
-theorem pUniform_balance (μ₀ J₀ a : ℝ) {r : ℝ} (hr : 0 < r) :
-    HasDerivAt (pUniform μ₀ J₀ a) (-((fun _ => J₀) r * azimuthalField μ₀ (fun _ => J₀) r)) r := by
-  have h := (((hasDerivAt_id r).pow 2).const_sub (a ^ 2)).const_mul (μ₀ * J₀ ^ 2) |>.div_const 4
-  convert h using 1
-  · funext x; simp [pUniform, mul_assoc]
-  · rw [azimuthalField_const μ₀ J₀ hr.ne']
-    simp
-    ring
 
 /-- Test 2: all hypotheses of `bennett_relation` hold for the uniform-current pinch
 (`k_B = T_e = T_i = 1`, so `n = p / 2`). -/

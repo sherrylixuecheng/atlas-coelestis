@@ -43,7 +43,9 @@ no role in the four algebraic statements below; "isolated" enters only as "one s
    `wannier_gauge_eq`: the new Wannier functions are `Σ_{R'} V_{R,R'} w_{R'}` with
    `V = U · diag(e^{iφ(k)}) · Uᴴ`, and `gaugeMatrix_mem_unitaryGroup`: `V` is unitary.
 
-**Not covered.** Exponential (or any) localization of the Wannier functions, which needs a
+For the explicit one-orbital plane-wave family, `wannier_planeWave` gives the single-site orbital.
+
+**Not covered.** Localization of a general band. Exponential localization in the continuum needs a
 smooth periodic gauge in the continuum Brillouin zone (Kohn 1959, BS-10; Brouder et al. 2007,
 BS-16); maximally localized Wannier functions and the spread functional (BS-15); composite
 bands with multiband (matrix-valued) gauge freedom; Wannier centres; the continuum limit
@@ -250,5 +252,53 @@ theorem gaugeMatrix_mem_unitaryGroup [DecidableEq G] (φ : AddChar G ℂ → ℝ
     _ = U * (D * Dᴴ) * Uᴴ := by
         rw [wannierFourier_conjTranspose_mul, Matrix.mul_one]; simp only [Matrix.mul_assoc]
     _ = 1 := by rw [hD, Matrix.mul_one, wannierFourier_mul_conjTranspose]
+
+/-- The plane-wave band on one orbital per cell, `ψ_k(R) = N^{-1/2} e^{ik·R}`. -/
+noncomputable def planeWave (k : AddChar G ℂ) : EuclideanSpace ℂ (G × Unit) :=
+  WithLp.toLp 2 fun p => blochNorm G * k p.1
+
+theorem planeWave_isBloch : IsBlochFamily (planeWave (G := G)) := by
+  intro k a R i
+  show blochNorm G * k (R + a) = k a * (blochNorm G * k R)
+  rw [AddChar.map_add_eq_mul]; ring
+
+theorem planeWave_orthonormal : Orthonormal ℂ (planeWave (G := G)) := by
+  classical
+  rw [orthonormal_iff_ite]
+  intro k k'
+  have h := congrFun (congrFun (wannierFourier_conjTranspose_mul (G := G)) k') k
+  simp only [Matrix.mul_apply, conjTranspose_apply, wannierFourier, star_mul', star_star,
+    Matrix.one_apply] at h
+  have hc : conj (blochNorm G) = blochNorm G := by
+    rw [blochNorm, map_inv₀, Complex.conj_ofReal]
+  rw [PiLp.inner_apply, Fintype.sum_prod_type]
+  simp only [Finset.univ_unique, Finset.sum_singleton, planeWave, RCLike.inner_apply]
+  refine (Finset.sum_congr rfl fun R _ => ?_).trans
+    (h.trans (by by_cases hk : k = k' <;> simp [hk, Ne.symm]))
+  simp only [Complex.star_def, map_mul, hc]
+
+/-- the Wannier functions of the plane-wave band are the site orbitals. -/
+theorem wannier_planeWave [DecidableEq G] (R : G) :
+    wannier (planeWave (G := G)) R = EuclideanSpace.single (R, ()) 1 := by
+  have hc : star (blochNorm G) = blochNorm G := by
+    rw [blochNorm, star_inv₀, Complex.star_def, Complex.conj_ofReal]
+  ext ⟨S, u⟩
+  have hS := congrFun (congrFun (wannierFourier_mul_conjTranspose (G := G)) R) S
+  simp only [Matrix.mul_apply, conjTranspose_apply, Matrix.one_apply, wannierFourier,
+    star_mul', star_star, hc] at hS
+  rw [PiLp.single_apply]
+  simp only [wannier, WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply,
+    smul_eq_mul, planeWave, wannierFourier]
+  refine (Finset.sum_congr rfl fun k _ => ?_).trans
+    (hS.trans (by by_cases hRS : R = S <;> simp [hRS, Ne.symm, eq_comm]))
+  ring
+
+/-- a constant gauge acts on the Wannier functions as a scalar phase. -/
+theorem gaugeMatrix_const [DecidableEq G] (α : ℝ) :
+    gaugeMatrix G (fun _ => α) = Complex.exp (α * Complex.I) • (1 : Matrix G G ℂ) := by
+  rw [gaugeMatrix, show (diagonal fun _ : AddChar G ℂ => Complex.exp (α * Complex.I)) =
+      Complex.exp (α * Complex.I) • (1 : Matrix (AddChar G ℂ) (AddChar G ℂ) ℂ) by
+    rw [← diagonal_one, ← diagonal_smul]; congr 1; funext; simp]
+  rw [Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, wannierFourier_mul_conjTranspose]
 
 end Coelestis.SolidElectronic

@@ -1,3 +1,4 @@
+import Coelestis.GeneralRelativity.ChartCalculus
 import Lightlike.Spacetime.RiemannSymmetry
 
 /-!
@@ -112,16 +113,6 @@ private lemma mixed_partials {f : ℝ × ℝ → ℝ} {p : ℝ × ℝ} (hf : Con
   rw [h1, h2]
   exact hf.isSymmSndFDerivAt (by simp) _ _
 
-private lemma clm_apply_eq_sum_pd (L : (Fin n → ℝ) →L[ℝ] ℝ) (v : Fin n → ℝ) :
-    L v = ∑ m, v m * L (Pi.single m 1) := by
-  conv_lhs => rw [show v = ∑ m, v m • (Pi.single m (1 : ℝ) : Fin n → ℝ) by
-    ext j; simp [Pi.single_apply]]
-  simp [map_sum, map_smul, smul_eq_mul]
-
-private lemma fderiv_apply_eq_sum_pd (f : (Fin n → ℝ) → ℝ) (x v : Fin n → ℝ) :
-    fderiv ℝ f x v = ∑ m, v m * pd m f x := by
-  rw [clm_apply_eq_sum_pd]; rfl
-
 private lemma differentiableAt_line_t {f : ℝ × ℝ → ℝ} {p : ℝ × ℝ} (hf : DifferentiableAt ℝ f p) :
     DifferentiableAt ℝ (fun τ => f (τ, p.2)) p.1 :=
   (hf.hasFDerivAt.comp_hasDerivAt_of_eq p.1
@@ -177,11 +168,6 @@ private lemma hasDerivAt_christoffel_s {g : (Fin n → ℝ) → Matrix (Fin n) (
   have := hΓ.hasFDerivAt.comp_hasDerivAt_of_eq p.2 hc rfl
   rw [fderiv_apply_eq_sum_pd] at this
   exact this
-
-private lemma sum3_rot (f : Fin n → Fin n → Fin n → ℝ) :
-    ∑ a, ∑ b, ∑ c, f a b c = ∑ b, ∑ c, ∑ a, f a b c := by
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
 
 private lemma sum4_perm1 (f : Fin n → Fin n → Fin n → Fin n → ℝ) :
     ∑ i, ∑ j, ∑ a, ∑ b, f i j a b = ∑ b, ∑ i, ∑ a, ∑ j, f i j a b := calc

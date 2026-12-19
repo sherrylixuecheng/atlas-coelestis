@@ -168,4 +168,44 @@ theorem tendsto_secondDifference_lowestBand [DecidableEq κ] (e : ι → ℝ) (P
       (𝓝[≠] 0) (𝓝 (k ⬝ᵥ inverseEffectiveMass e P n *ᵥ k)) := by
   sorry
 
+/-- Two bands with energies `0` and `Δ` at `k = 0`. -/
+def twoBandEnergies (Δ : ℝ) : Fin 2 → ℝ := ![0, Δ]
+
+/-- One direction; interband momentum `⟨0|p̂|1⟩ = p`, no intraband momentum. -/
+def twoBandMomentum (p : ℂ) : Fin 1 → Matrix (Fin 2) (Fin 2) ℂ :=
+  fun _ => !![0, p; (starRingEnd ℂ) p, 0]
+
+theorem twoBand_ground {Δ : ℝ} (hΔ : 0 < Δ) :
+    Coelestis.Response.IsSimpleGround (twoBandEnergies Δ) 0 := by
+  sorry
+
+theorem twoBand_hermitian (p : ℂ) (a : Fin 1) : (twoBandMomentum p a).IsHermitian := by
+  sorry
+
+/-- Inverse effective mass of band 0 (the lower band when `Δ > 0`), `1/m* = 1 − 2|p|²/Δ`. -/
+theorem twoBand_lower (Δ : ℝ) (p : ℂ) (a b : Fin 1) :
+    inverseEffectiveMass (twoBandEnergies Δ) (twoBandMomentum p) 0 a b =
+      1 - 2 * Complex.normSq p / Δ := by
+  sorry
+
+/-- Inverse effective mass of band 1 (the upper band when `Δ > 0`), `1/m* = 1 + 2|p|²/Δ`. -/
+theorem twoBand_upper (Δ : ℝ) (p : ℂ) (a b : Fin 1) :
+    inverseEffectiveMass (twoBandEnergies Δ) (twoBandMomentum p) 1 a b =
+      1 + 2 * Complex.normSq p / Δ := by
+  sorry
+
+/-- at `k = 0` the k·p Hamiltonian is `diagonal E`. -/
+@[simp]
+theorem kpHamiltonian_zero (e : ι → ℝ)
+    (P : κ → Matrix ι ι ℂ) :
+    kpHamiltonian e P 0 = Matrix.diagonal (fun m => (e m : ℂ)) := by
+  sorry
+
+/-- at `k = 0` the second-order energy is the band energy `E_n`. -/
+@[simp]
+theorem kpSecondOrderEnergy_zero (e : ι → ℝ)
+    (P : κ → Matrix ι ι ℂ) (n : ι) :
+    kpSecondOrderEnergy e P n 0 = e n := by
+  sorry
+
 end Coelestis.SolidElectronic

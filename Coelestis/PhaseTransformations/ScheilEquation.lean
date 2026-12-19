@@ -74,15 +74,15 @@ theorem hasDerivAt_scheilLiquid (C₀ k : ℝ) {f : ℝ} (hf : f < 1) :
 
 /-- Existence: `C₀ (1 − f)^(k − 1)` is a solution of the Scheil model. -/
 theorem scheilLiquid_isScheilSolution (C₀ k : ℝ) :
-    IsScheilSolution k C₀ (scheilLiquid C₀ k) where
-  initial := by simp [scheilLiquid]
-  continuousOn := fun f hf =>
-    (hasDerivAt_scheilLiquid C₀ k hf.2).continuousAt.continuousWithinAt
-  differentiableAt := fun f hf => (hasDerivAt_scheilLiquid C₀ k hf.2).differentiableAt
-  balance := fun f hf => by
-    have hpos : 0 < 1 - f := sub_pos.mpr hf.2
-    rw [(hasDerivAt_scheilLiquid C₀ k hf.2).deriv]
-    field_simp
+    IsScheilSolution k C₀ (scheilLiquid C₀ k) :=
+  { initial := by simp [scheilLiquid]
+    continuousOn := fun f hf =>
+      (hasDerivAt_scheilLiquid C₀ k hf.2).continuousAt.continuousWithinAt
+    differentiableAt := fun f hf => (hasDerivAt_scheilLiquid C₀ k hf.2).differentiableAt
+    balance := fun f hf => by
+      have hpos : 0 < 1 - f := sub_pos.mpr hf.2
+      rw [(hasDerivAt_scheilLiquid C₀ k hf.2).deriv]
+      field_simp }
 
 /-- Uniqueness: every solution of the Scheil model equals `C₀ (1 − f)^(k − 1)` on `[0, 1)`. -/
 theorem eq_scheilLiquid_of_isScheilSolution {k C₀ : ℝ} {Cl : ℝ → ℝ}

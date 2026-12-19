@@ -68,17 +68,7 @@ noncomputable def coherentState (α : ℂ) : FormalFock Unit ℂ :=
 noncomputable def photonProb (α : ℂ) (n : ℕ) : ℝ :=
   ‖(coherentState α).coeff (Finsupp.single () n)‖ ^ 2
 
-private lemma single_succ (n : ℕ) :
-    Finsupp.single () n + Finsupp.single () 1 = Finsupp.single () (n + 1) :=
-  (Finsupp.single_add () n 1).symm
-
-private lemma single_apply_unit (n : ℕ) : (Finsupp.single () n) () = n := Finsupp.single_eq_same
-
 private lemma eq_single (m : Unit →₀ ℕ) : m = Finsupp.single () (m ()) := by ext; simp
-
-private lemma sqrt_factorial_succ (n : ℕ) :
-    Real.sqrt ((n + 1).factorial) = Real.sqrt (n + 1) * Real.sqrt n.factorial := by
-  rw [Nat.factorial_succ, Nat.cast_mul, Real.sqrt_mul (by positivity)]; push_cast; ring_nf
 
 private lemma coeff_coherentState (α : ℂ) (n : ℕ) :
     (coherentState α).coeff (Finsupp.single () n) =
@@ -90,7 +80,7 @@ theorem annihilate_coherentState (α : ℂ) :
     annihilate () (coherentState α) = α • coherentState α := by
   ext m
   rw [eq_single m]
-  simp only [coeff_annihilate, coeff_smul, smul_eq_mul, sqrtC, single_apply_unit, single_succ,
+  simp only [coeff_annihilate, coeff_smul, smul_eq_mul, sqrtC, Finsupp.single_eq_same, ← Finsupp.single_add (),
     coeff_coherentState]
   set n := m ()
   have hf' : (0:ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
@@ -98,7 +88,7 @@ theorem annihilate_coherentState (α : ℂ) :
   have h2 : (0:ℝ) < Real.sqrt n.factorial := Real.sqrt_pos.mpr hf'
   have h1c : (Real.sqrt (n + 1) : ℂ) ≠ 0 := by exact_mod_cast h1.ne'
   have h2c : (Real.sqrt n.factorial : ℂ) ≠ 0 := by exact_mod_cast h2.ne'
-  rw [sqrt_factorial_succ]
+  rw [Coelestis.VibrationRotation.sqrt_factorial_succ]
   push_cast
   rw [pow_succ]
   field_simp
@@ -113,8 +103,8 @@ theorem eigenvector_eq_smul_coherentState (α : ℂ) (ψ : FormalFock Unit ℂ)
   have hrec : ∀ n : ℕ, (Real.sqrt ((n : ℝ) + 1) : ℂ) * v (n + 1) = α * v n := by
     intro n
     have := congrArg (fun φ : FormalFock Unit ℂ => φ.coeff (Finsupp.single () n)) hEig
-    simp only [coeff_annihilate, coeff_smul, smul_eq_mul, sqrtC, single_apply_unit,
-      single_succ] at this
+    simp only [coeff_annihilate, coeff_smul, smul_eq_mul, sqrtC, Finsupp.single_eq_same,
+      ← Finsupp.single_add ()] at this
     simp only [hv]
     push_cast at this ⊢
     exact this

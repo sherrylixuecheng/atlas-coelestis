@@ -21,7 +21,7 @@ open Fermionic Matrix
 open scoped BigOperators
 
 /-- Adding one site to the Jordan–Wigner string adds its occupation sign. -/
-theorem ising_string_sign_next {n : ℕ} (j k : Fin n) (hjk : k.val = j.val + 1)
+private lemma ising_string_sign_next {n : ℕ} (j k : Fin n) (hjk : k.val = j.val + 1)
     (s : FockIndex n) :
     stringSign k s = stringSign j s * bitSign (s j) := by
   unfold stringSign

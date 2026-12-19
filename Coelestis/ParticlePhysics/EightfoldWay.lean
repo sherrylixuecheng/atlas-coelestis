@@ -764,8 +764,8 @@ theorem isCompl_flavourSym12_anti12 : IsCompl flavourSym12 flavourAnti12 := by
 def flavourPairIdx : Fin 3 → Fin 3 → Fin 6 := ![![0, 1, 2], ![1, 3, 4], ![2, 4, 5]]
 
 /-- The six weakly increasing pairs `(p₁ n, p₂ n)`. -/
-def flavourPairRep1 : Fin 6 → Fin 3 := ![0, 0, 0, 1, 1, 2]
-def flavourPairRep2 : Fin 6 → Fin 3 := ![0, 1, 2, 1, 2, 2]
+private def flavourPairRep1 : Fin 6 → Fin 3 := ![0, 0, 0, 1, 1, 2]
+private def flavourPairRep2 : Fin 6 → Fin 3 := ![0, 1, 2, 1, 2, 2]
 
 /-- A tensor symmetric in its first two indices from its eighteen independent components. -/
 def flavourSym12Emb : (Fin 6 → Fin 3 → ℂ) →ₗ[ℂ] FlavourTensor3 where

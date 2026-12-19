@@ -48,7 +48,7 @@ noncomputable def surfaceRenewalCoefficient (D s : ℝ) : ℝ := Real.sqrt (D * 
 continuous on the closed film, C² inside it, with divergence-free Fick flux inside it,
 interfacial concentration `c(0) = cᵢ` and bulk concentration `c(δ) = c_b`, carries the flux
 `J = (D/δ)(cᵢ − c_b)`: the mass-transfer coefficient is `k = D/δ`. -/
-theorem film_flux {D δ cᵢ c_b : ℝ} {c : ℝ → ℝ} (_hD : 0 < D) (hδ : 0 < δ)
+theorem film_flux {D δ cᵢ c_b : ℝ} {c : ℝ → ℝ} (hD : 0 < D) (hδ : 0 < δ)
     (hcont : ContinuousOn c (Icc 0 δ)) (hc : ContDiffOn ℝ 2 c (Ioo 0 δ))
     (hss : ∀ x ∈ Ioo 0 δ, deriv (intrinsicFlux (fun _ => D) c) x = 0)
     (h0 : c 0 = cᵢ) (hδc : c δ = c_b) :

@@ -102,7 +102,8 @@ noncomputable def hartreeProductₗ :
     (fun _ _ _ => by ext; simp [hartreeProduct, mul_add])
     (fun _ _ _ => by ext; simp [hartreeProduct, mul_left_comm])
 
-private theorem inner_hartree (u u' : EuclideanSpace ℂ ι₁) (w w' : EuclideanSpace ℂ ι₂) :
+/-- The inner product between two Hartree products factors into the two mode overlaps. -/
+theorem inner_hartree (u u' : EuclideanSpace ℂ ι₁) (w w' : EuclideanSpace ℂ ι₂) :
     ⟪hartreeProduct u w, hartreeProduct u' w'⟫_ℂ = ⟪u, u'⟫_ℂ * ⟪w, w'⟫_ℂ := by
   simp only [hartreeProduct, PiLp.inner_apply, RCLike.inner_apply, Fintype.sum_prod_type,
     Finset.sum_mul_sum, map_mul]
@@ -625,6 +626,41 @@ theorem mctdh_conservation (H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] 
   rw [inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K] at h
   have h' : ‖Ψ t‖ ^ 2 = ‖Ψ a‖ ^ 2 := by exact_mod_cast h
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h'
+
+/-- Every two-mode configuration has instantaneous velocities solving the algebraic MCTDH
+equations. This assertion imposes no regularity in time and constructs no trajectory. -/
+theorem exists_mctdhEq {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {n₁ n₂ : ℕ}
+    (H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] EuclideanSpace ℂ (ι₁ × ι₂))
+    (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → EuclideanSpace ℂ ι₁)
+    (χ : Fin n₂ → EuclideanSpace ℂ ι₂) : ∃ dA dφ dχ, MCTDHEq H A φ χ dA dφ dχ := by
+  refine ⟨fun j l => -Complex.I *
+      ∑ k, ∑ m, ⟪hartreeProduct (φ j) (χ l), H (hartreeProduct (φ k) (χ m))⟫_ℂ * A k m,
+    fun j => -(Complex.I • (mctdhForce₁ H A φ χ j -
+      (Submodule.span ℂ (Set.range φ)).starProjection (mctdhForce₁ H A φ χ j))),
+    fun l => -(Complex.I • (mctdhForce₂ H A φ χ l -
+      (Submodule.span ℂ (Set.range χ)).starProjection (mctdhForce₂ H A φ χ l))), ?_, ?_, ?_⟩
+  · intro j l
+    rw [← mul_assoc, mul_neg, Complex.I_mul_I, neg_neg, one_mul]
+  · intro j
+    rw [smul_neg, smul_smul, Complex.I_mul_I, neg_one_smul, neg_neg]
+  · intro l
+    rw [smul_neg, smul_smul, Complex.I_mul_I, neg_one_smul, neg_neg]
+
+/-- For `H = 1` the mean fields are multiples of the identity: `⟨1⟩⁽¹⁾_{jk} = ρ⁽¹⁾_{jk} · 1` and
+`⟨1⟩⁽²⁾_{lm} = ρ⁽²⁾_{lm} · 1`. -/
+theorem mctdhMeanField_id {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → EuclideanSpace ℂ ι₁)
+    (χ : Fin n₂ → EuclideanSpace ℂ ι₂) :
+    (∀ j k (v : EuclideanSpace ℂ ι₁), mctdhMeanField₁ LinearMap.id A χ j k v = mctdhDensity₁ A χ j k • v) ∧
+      (∀ l m (v : EuclideanSpace ℂ ι₂), mctdhMeanField₂ LinearMap.id A φ l m v = mctdhDensity₂ A φ l m • v) := by
+  constructor
+  · intro j k v
+    refine ext_inner_left ℂ fun u => ?_
+    rw [(inner_mctdhMeanField LinearMap.id A φ χ).1, LinearMap.id_apply, inner_hartree,
+      inner_smul_right, mctdhDensity₁, Matrix.of_apply, mul_comm]
+  · intro l m v
+    refine ext_inner_left ℂ fun u => ?_
+    rw [(inner_mctdhMeanField LinearMap.id A φ χ).2, LinearMap.id_apply, inner_hartree,
+      inner_smul_right, mctdhDensity₂, Matrix.of_apply]
 
 end Main
 

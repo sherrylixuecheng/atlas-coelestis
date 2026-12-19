@@ -167,7 +167,7 @@ lemma cycloidPhase_surjective : Function.Surjective cycloidPhase := by
   exact ⟨c, hc⟩
 
 /-- `η ↦ η + sin η` as an order isomorphism of `ℝ`. -/
-def cycloidIso : ℝ ≃o ℝ :=
+private def cycloidIso : ℝ ≃o ℝ :=
   StrictMono.orderIsoOfSurjective cycloidPhase cycloidPhase_strictMono cycloidPhase_surjective
 
 private lemma cycloidIso_apply (η : ℝ) : cycloidIso η = cycloidPhase η := rfl
@@ -272,7 +272,7 @@ lemma osScale_pos {am t : ℝ} (ham : 0 < am) (ht : t ∈ osInterval am) : 0 < o
   unfold osScale; have := one_add_cos_pos (osEta_mem ham ht); positivity
 
 /-- The expansion rate `a'(t) = -sin η / (1 + cos η)`. -/
-def osRate (am t : ℝ) : ℝ := -sin (osEta am t) / (1 + cos (osEta am t))
+private def osRate (am t : ℝ) : ℝ := -sin (osEta am t) / (1 + cos (osEta am t))
 
 lemma osScale_hasDerivAt {am t : ℝ} (ham : 0 < am) (ht : t ∈ osInterval am) :
     HasDerivAt (osScale am) (osRate am t) t := by

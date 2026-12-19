@@ -72,7 +72,7 @@ namespace Coelestis.ClassicalMechanics
 variable {n : ℕ}
 
 /-- `R(N) = N₊ − N₋`: strictly upper part minus strictly lower part. -/
-def todaUpperMinusLower (N : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+private def todaUpperMinusLower (N : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   fun r c => if r < c then N r c else if c < r then -N r c else 0
 
 variable {L B : Matrix (Fin n) (Fin n) ℝ}
@@ -257,7 +257,7 @@ lemma toda_key_trace
 /-! ### Calculus of matrix powers -/
 
 /-- `Σ_{j<k} Aʲ A' A^(k−1−j)`, the derivative of `Aᵏ` in direction `A'`. -/
-noncomputable def todaPowDeriv (A A' : Matrix (Fin n) (Fin n) ℝ) (k : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
+private noncomputable def todaPowDeriv (A A' : Matrix (Fin n) (Fin n) ℝ) (k : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
   ∑ j ∈ Finset.range k, A ^ j * A' * A ^ (k - 1 - j)
 
 private lemma todaPowDeriv_succ (A A' : Matrix (Fin n) (Fin n) ℝ) (k : ℕ) :
@@ -381,7 +381,7 @@ lemma upperMinusLower_todaLax (q p : Fin n → ℝ) :
     simp [a, this, todaLax_tri q p r c (by rw [Fin.lt_def] at a; omega)]
 
 /-- Entrywise derivative of the Lax matrix along a curve with velocity `(dq, dp)`. -/
-noncomputable def todaLaxDeriv (q _p dq dp : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+private noncomputable def todaLaxDeriv (q _p dq dp : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j =>
     if i = j then -(dp i / 2)
     else if j.val = i.val + 1 then Real.exp ((q i - q j) / 2) / 2 * ((dq i - dq j) / 2)

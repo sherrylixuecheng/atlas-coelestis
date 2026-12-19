@@ -1,0 +1,87 @@
+import Physlib.Particles.FlavorPhysics.CKMMatrix.Invariants
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# PP-06 supplement · The Jarlskog invariant vanishes for a mixing matrix that is real up to
+rephasing
+
+**Theory.** CP violation in quark mixing is measured by the Jarlskog invariant
+`J = Im(V_us V_cb V_ub* V_cs*)`. Rephasing the quark fields multiplies `V_ij` by
+`e^{i(α_i − β_j)}`, which leaves the quartet `V_us V_cb V_ub* V_cs*` unchanged. Hence if `V` is
+real up to rephasing, `V_ij = e^{i(α_i − β_j)} O_ij` with `O` real, the quartet is real and
+`J = 0`: a CKM matrix whose phases can all be removed by rephasing conserves CP.
+
+**Setting.** Complex `3 × 3` matrices with rows `u, c, t` and columns `d, s, b`
+(indices `0, 1, 2`), and Physlib's `CKMMatrix` (the unitary group) with its complex Jarlskog
+quantity `Invariant.jarlskogℂCKM V = V_us V_cb conj V_ub conj V_cs` and its phase-shift
+equivalence `≈`.
+
+**Assumptions.** The matrix identities hold for every complex matrix; unitarity is not used.
+For the CKM forms, the real-up-to-rephasing hypothesis is explicit: either an entrywise
+factorization with real phases `α, β` and a real matrix `O`, or `V ≈ U` with all entries of `U`
+real.
+
+**Version.** The rephasing-invariant quartet with Physlib's index choice (`us, cb, ub, cs`).
+
+**Not covered.** The converse (`J = 0` implies that all phases can be removed when no entry
+vanishes), the standard-parameterization value `J = c₁₂ c₁₃² c₂₃ s₁₂ s₁₃ s₂₃ sin δ₁₃`, and the
+equality of all nine Jarlskog quartets up to sign (which uses unitarity).
+
+Catalogue parent PP-06 (extends PP-06.2). Written by Claude Opus 5.5 medium.
+-/
+
+namespace Coelestis.ParticlePhysics
+
+open Complex ComplexConjugate CKMMatrix
+
+/-- The Jarlskog quartet `V_us V_cb V_ub* V_cs*` of a complex `3 × 3` matrix. -/
+noncomputable def jarlskogQuartet (V : Matrix (Fin 3) (Fin 3) ℂ) : ℂ :=
+  V 0 1 * V 1 2 * conj (V 0 2) * conj (V 1 1)
+
+/-- The quark rephasing `V_ij ↦ e^{i(α_i − β_j)} V_ij`. -/
+noncomputable def rephase (α β : Fin 3 → ℝ) (V : Matrix (Fin 3) (Fin 3) ℂ) :
+    Matrix (Fin 3) (Fin 3) ℂ :=
+  Matrix.of fun i j => cexp (I * ((α i - β j : ℝ) : ℂ)) * V i j
+
+/-- **Rephasing invariance** of the Jarlskog quartet, for every complex `3 × 3` matrix. -/
+theorem jarlskogQuartet_rephase (α β : Fin 3 → ℝ) (V : Matrix (Fin 3) (Fin 3) ℂ) :
+    jarlskogQuartet (rephase α β V) = jarlskogQuartet V := by
+  simp only [jarlskogQuartet, rephase, Matrix.of_apply, map_mul, ← exp_conj, conj_I,
+    conj_ofReal]
+  have h : cexp (I * ((α 0 - β 1 : ℝ) : ℂ)) * cexp (I * ((α 1 - β 2 : ℝ) : ℂ)) *
+      cexp (-I * ((α 0 - β 2 : ℝ) : ℂ)) * cexp (-I * ((α 1 - β 1 : ℝ) : ℂ)) = 1 := by
+    rw [← exp_add, ← exp_add, ← exp_add, ← exp_zero]
+    congr 1
+    push_cast; ring
+  linear_combination (V 0 1 * V 1 2 * conj (V 0 2) * conj (V 1 1)) * h
+
+/-- **Vanishing for real-up-to-rephasing matrices.** If `V_ij = e^{i(α_i − β_j)} O_ij` with `O`
+real, then `Im(V_us V_cb V_ub* V_cs*) = 0`. -/
+theorem jarlskogQuartet_im_eq_zero (α β : Fin 3 → ℝ) (O : Matrix (Fin 3) (Fin 3) ℝ) :
+    (jarlskogQuartet (rephase α β (O.map ((↑) : ℝ → ℂ)))).im = 0 := by
+  rw [jarlskogQuartet_rephase]
+  simp only [jarlskogQuartet, Matrix.map_apply, conj_ofReal]
+  norm_cast
+
+/-- **Physlib's Jarlskog quantity, entrywise form.** A CKM matrix with
+`V_ij = e^{i(α_i − β_j)} O_ij`, `O` real, has `Im J = 0`. -/
+theorem jarlskogℂCKM_im_eq_zero_of_eq (V : CKMMatrix) (α β : Fin 3 → ℝ)
+    (O : Matrix (Fin 3) (Fin 3) ℝ) (hV : V.1 = rephase α β (O.map ((↑) : ℝ → ℂ))) :
+    (Invariant.jarlskogℂCKM V).im = 0 := by
+  rw [show Invariant.jarlskogℂCKM V = jarlskogQuartet V.1 from rfl, hV]
+  exact jarlskogQuartet_im_eq_zero α β O
+
+/-- **Physlib's Jarlskog quantity, equivalence-class form.** If `V` is phase-shift equivalent to
+a CKM matrix `U` with real entries, then `Im J(V) = 0`. -/
+theorem jarlskogℂCKM_im_eq_zero_of_equiv (V U : CKMMatrix) (hEquiv : V ≈ U)
+    (hReal : ∀ i j, (U.1 i j).im = 0) :
+    (Invariant.jarlskogℂCKM V).im = 0 := by
+  rw [Invariant.jarlskogℂCKM_equiv V U hEquiv]
+  have hU : ∀ i j, U.1 i j = ((U.1 i j).re : ℂ) := fun i j => by
+    apply Complex.ext <;> simp [hReal i j]
+  simp only [Invariant.jarlskogℂCKM]
+  rw [hU 0 1, hU 1 2, hU 0 2, hU 1 1]
+  simp only [conj_ofReal]
+  norm_cast
+
+end Coelestis.ParticlePhysics

@@ -282,7 +282,7 @@ private lemma cycleOf_inv_apply_eq (τ : Perm V) (x : V) : τ.cycleOf (τ⁻¹ x
     (Perm.sameCycle_symm_apply_right.2 (Perm.SameCycle.refl τ x))).symm
 
 /-- Reverse the cycles of `σ₀` that belong to `T` (each such cycle `c` is replaced by `c⁻¹`). -/
-def reverseCycles (σ₀ : Perm V) (T : Finset (Perm V)) : Perm V where
+private def reverseCycles (σ₀ : Perm V) (T : Finset (Perm V)) : Perm V where
   toFun x := if σ₀.cycleOf x ∈ T then σ₀⁻¹ x else σ₀ x
   invFun x := if σ₀.cycleOf x ∈ T then σ₀ x else σ₀⁻¹ x
   left_inv x := by
@@ -591,7 +591,7 @@ private lemma exists_ne_of_card_eq_two {s : Finset V} (h : s.card = 2) (p : V) :
   · exact ⟨x, by simp, hx⟩
 
 /-- Remove the path `a - u - b` from `S` and join `a` to `b` directly. -/
-def shortcut (S : Finset (Sym2 V)) (u a b : V) : Finset (Sym2 V) :=
+private def shortcut (S : Finset (Sym2 V)) (u a b : V) : Finset (Sym2 V) :=
   insert s(a, b) ((S.erase s(u, a)).erase s(u, b))
 
 omit [Fintype V] in

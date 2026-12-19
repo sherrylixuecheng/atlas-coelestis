@@ -45,12 +45,6 @@ namespace Coelestis.QuantumInformation
 
 variable {n : ℕ}
 
-private theorem gkAssembly_circuitMat_append (A B : List (GkGate n)) :
-    gkCircuitMat (A ++ B) = gkCircuitMat B * gkCircuitMat A := by
-  induction A with
-  | nil => simp [gkCircuitMat]
-  | cons g gs ih => simp only [List.cons_append, gkCircuitMat, ih, mul_assoc]
-
 /-- **(QI-25.1) Gottesman–Knill for Clifford-prepared inputs.** For a computational basis
 state `|a⟩`, a Clifford preparation circuit `Q`, a Clifford circuit `P` and signed Pauli
 measurements `xs` (with fair coins), the classical simulator returns one outcome per
@@ -69,7 +63,7 @@ theorem gottesmanKnill_cliffordPrepared (a : Fin n → Fin 2) (Q P : List (GkGat
       (∑ i, star (V i 0) * V i 0) = (gkPathWeight C [] xs 1 : ℂ) := by
   dsimp only
   obtain ⟨hlen, hcost, V, hV, hweight⟩ := gk_basis_input_sampling a (Q ++ P) xs
-  rw [gkAssembly_circuitMat_append, mul_assoc] at hV
+  rw [gkCircuitMat_append, mul_assoc] at hV
   rw [List.length_append, ← add_assoc] at hcost
   exact ⟨hlen, hcost, V, hV, hweight⟩
 

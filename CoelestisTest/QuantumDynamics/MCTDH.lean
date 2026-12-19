@@ -29,40 +29,11 @@ abbrev C2 := EuclideanSpace ℂ (Fin 2)
 /-- The primitive basis vectors `e₀`, `e₁`. -/
 noncomputable abbrev e (i : Fin 2) : C2 := EuclideanSpace.single i 1
 
-/-- The inner product of Hartree products factorizes. -/
-theorem inner_hartreeProduct {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
-    (u u' : EuclideanSpace ℂ ι₁) (w w' : EuclideanSpace ℂ ι₂) :
-    ⟪hartreeProduct u w, hartreeProduct u' w'⟫_ℂ = ⟪u, u'⟫_ℂ * ⟪w, w'⟫_ℂ := by
-  simp only [hartreeProduct, PiLp.inner_apply, RCLike.inner_apply, Fintype.sum_prod_type,
-    Finset.sum_mul_sum, map_mul]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
-  ring
-
 /-- Known answer: the Hartree product of two primitive basis vectors is the basis vector of the
 product grid, `e₀ ⊗ e₁ = e_{(0,1)}`. -/
 example : hartreeProduct (e 0) (e 1) = EuclideanSpace.single ((0 : Fin 2), (1 : Fin 2)) 1 := by
   ext ⟨i, k⟩
   fin_cases i <;> fin_cases k <;> simp [hartreeProduct, PiLp.single_apply]
-
-/-- Test 1 (QD-07.5, QD-07.6): for every Hamiltonian and every MCTDH configuration there are
-velocities solving the MCTDH equations (set `dA = −i · (right-hand side)`, and likewise for the
-SPFs), so the hypothesis `MCTDHEq` is never vacuous. -/
-theorem exists_mctdhEq {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {n₁ n₂ : ℕ}
-    (H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] EuclideanSpace ℂ (ι₁ × ι₂))
-    (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → EuclideanSpace ℂ ι₁)
-    (χ : Fin n₂ → EuclideanSpace ℂ ι₂) : ∃ dA dφ dχ, MCTDHEq H A φ χ dA dφ dχ := by
-  refine ⟨fun j l => -Complex.I *
-      ∑ k, ∑ m, ⟪hartreeProduct (φ j) (χ l), H (hartreeProduct (φ k) (χ m))⟫_ℂ * A k m,
-    fun j => -(Complex.I • (mctdhForce₁ H A φ χ j -
-      (Submodule.span ℂ (Set.range φ)).starProjection (mctdhForce₁ H A φ χ j))),
-    fun l => -(Complex.I • (mctdhForce₂ H A φ χ l -
-      (Submodule.span ℂ (Set.range χ)).starProjection (mctdhForce₂ H A φ χ l))), ?_, ?_, ?_⟩
-  · intro j l
-    rw [← mul_assoc, mul_neg, Complex.I_mul_I, neg_neg, one_mul]
-  · intro j
-    rw [smul_neg, smul_smul, Complex.I_mul_I, neg_one_smul, neg_neg]
-  · intro l
-    rw [smul_neg, smul_smul, Complex.I_mul_I, neg_one_smul, neg_neg]
 
 /-- One SPF per mode, `φ₀ = χ₀ = e₀`. -/
 noncomputable def φe : Fin 1 → C2 := ![e 0]
@@ -103,28 +74,12 @@ the identity, `⟨u|⟨1⟩⁽¹⁾_{jk}|v⟩ = ρ⁽¹⁾_{jk} ⟨u|v⟩`. -/
 example {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → C2) (χ : Fin n₂ → C2)
     (j k : Fin n₁) (u v : C2) :
     ⟪u, mctdhMeanField₁ LinearMap.id A χ j k v⟫_ℂ = mctdhDensity₁ A χ j k * ⟪u, v⟫_ℂ := by
-  rw [(inner_mctdhMeanField LinearMap.id A φ χ).1, LinearMap.id_apply, inner_hartreeProduct,
+  rw [(inner_mctdhMeanField LinearMap.id A φ χ).1, LinearMap.id_apply, inner_hartree,
     mctdhDensity₁, Matrix.of_apply, mul_comm]
 
 /-- The Hamiltonian `H = 1` on the `2 × 2` grid. -/
 noncomputable abbrev Hid : EuclideanSpace ℂ (Fin 2 × Fin 2) →ₗ[ℂ] EuclideanSpace ℂ (Fin 2 × Fin 2) :=
   LinearMap.id
-
-/-- For `H = 1` the mean fields are multiples of the identity: `⟨1⟩⁽¹⁾_{jk} = ρ⁽¹⁾_{jk} · 1` and
-`⟨1⟩⁽²⁾_{lm} = ρ⁽²⁾_{lm} · 1`. -/
-theorem meanField_id {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → C2)
-    (χ : Fin n₂ → C2) :
-    (∀ j k (v : C2), mctdhMeanField₁ Hid A χ j k v = mctdhDensity₁ A χ j k • v) ∧
-      (∀ l m (v : C2), mctdhMeanField₂ Hid A φ l m v = mctdhDensity₂ A φ l m • v) := by
-  constructor
-  · intro j k v
-    refine ext_inner_left ℂ fun u => ?_
-    rw [(inner_mctdhMeanField Hid A φ χ).1, LinearMap.id_apply, inner_hartreeProduct,
-      inner_smul_right, mctdhDensity₁, Matrix.of_apply, mul_comm]
-  · intro l m v
-    refine ext_inner_left ℂ fun u => ?_
-    rw [(inner_mctdhMeanField Hid A φ χ).2, LinearMap.id_apply, inner_hartreeProduct,
-      inner_smul_right, mctdhDensity₂, Matrix.of_apply]
 
 /-- For `H = 1` the SPF forces lie in the span of the SPFs, so the SPF equations hold with
 `φ̇ = 0`, `χ̇ = 0`. -/
@@ -136,7 +91,7 @@ theorem spfEq_id {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : 
     have hmem : mctdhForce₁ Hid A φ χ j ∈ Submodule.span ℂ (Set.range φ) := by
       rw [mctdhForce₁]
       refine Submodule.sum_mem _ fun k _ => Submodule.sum_mem _ fun l _ => ?_
-      rw [(meanField_id A φ χ).1]
+      rw [(mctdhMeanField_id A φ χ).1]
       exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _
         (Submodule.subset_span (Set.mem_range_self l)))
     rw [Submodule.starProjection_eq_self_iff.2 hmem, sub_self, Pi.zero_apply, smul_zero]
@@ -144,7 +99,7 @@ theorem spfEq_id {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : 
     have hmem : mctdhForce₂ Hid A φ χ l ∈ Submodule.span ℂ (Set.range χ) := by
       rw [mctdhForce₂]
       refine Submodule.sum_mem _ fun m _ => Submodule.sum_mem _ fun p _ => ?_
-      rw [(meanField_id A φ χ).2]
+      rw [(mctdhMeanField_id A φ χ).2]
       exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _
         (Submodule.subset_span (Set.mem_range_self p)))
     rw [Submodule.starProjection_eq_self_iff.2 hmem, sub_self, Pi.zero_apply, smul_zero]
@@ -189,7 +144,7 @@ example : ∀ t ∈ Icc (0 : ℝ) 1, Orthonormal ℂ φe ∧ Orthonormal ℂ φe
     intro j l
     rw [Fin.fin_one_eq_zero j, Fin.fin_one_eq_zero l]
     have h00 : ⟪hartreeProduct (e 0) (e 0), hartreeProduct (e 0) (e 0)⟫_ℂ = 1 := by
-      rw [inner_hartreeProduct]; simp
+      rw [inner_hartree]; simp
     simp only [Fin.sum_univ_one, A1, φe, Matrix.of_apply, Matrix.cons_val_zero, Hid,
       LinearMap.id_apply, h00]
     rw [← mul_assoc, mul_neg, Complex.I_mul_I, neg_neg, one_mul]

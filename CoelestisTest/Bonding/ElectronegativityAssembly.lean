@@ -1,4 +1,5 @@
 import Coelestis.Bonding.ElectronegativityAssembly
+import Coelestis.Bonding.MullikenElectronegativity
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 /-!
@@ -13,7 +14,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 namespace Coelestis.Bonding.AssemblyTest
 
-open Coelestis.Bonding
+open Coelestis.Bonding Filter Topology
 
 /-- The two-site linear functional `F(ρ) = 2(ρ₀ + ρ₁)`. -/
 noncomputable def linF : (Fin 2 → ℝ) →L[ℝ] ℝ :=
@@ -45,5 +46,35 @@ example : -deriv (threePointQuad 0 (-10) (-12)) 0 = 6 := by
 example : chemPotential (ionizationEnergy 0 (-10)) (electronAffinity (-10) (-12)) = -6 := by
   rw [(electronegativity_threePoint 0 (-10) (-12)).2.1]
   norm_num [ionizationEnergy, electronAffinity]
+
+/-- The supporting slopes for the three-point kink fill the interval `[-10, -2]`. -/
+example (μ : ℝ) :
+    (∀ t ∈ Set.Icc (-1 : ℝ) 1, -10 + μ * t ≤ pieceLinEnergy 0 (-10) (-12) t) ↔
+      μ ∈ Set.Icc (-10 : ℝ) (-2) := by
+  constructor
+  · intro h
+    have hl := h (-1) (by norm_num)
+    have hr := h 1 (by norm_num)
+    rw [(pieceLinEnergy_interpolates _ _ _).1] at hl
+    rw [(pieceLinEnergy_interpolates _ _ _).2.2] at hr
+    exact ⟨by linarith, by linarith⟩
+  · rintro ⟨hl, hr⟩ t _
+    by_cases ht : t ≤ 0
+    · rw [pieceLinEnergy, ite_eq_left ht]
+      norm_num [ionizationEnergy]
+      nlinarith [mul_nonneg (sub_nonneg.mpr hl) (neg_nonneg.mpr ht)]
+    · rw [pieceLinEnergy, ite_eq_right ht]
+      norm_num [electronAffinity]
+      nlinarith [mul_nonneg (sub_nonneg.mpr hr) (le_of_lt (lt_of_not_ge ht))]
+
+/-- For the same energies the one-sided slopes and quadratic slope describe distinct models. -/
+example :
+    HasDerivWithinAt (pieceLinEnergy 0 (-10) (-12)) (-10) (Set.Iic 0) 0 ∧
+    HasDerivWithinAt (pieceLinEnergy 0 (-10) (-12)) (-2) (Set.Ici 0) 0 ∧
+    ¬ DifferentiableAt ℝ (pieceLinEnergy 0 (-10) (-12)) 0 := by
+  obtain ⟨hl, hr⟩ := pieceLinEnergy_hasDerivWithinAt 0 (-10) (-12)
+  rw [pieceLinEnergy_differentiableAt_iff]
+  norm_num [ionizationEnergy, electronAffinity] at hl hr ⊢
+  exact ⟨hl, hr⟩
 
 end Coelestis.Bonding.AssemblyTest

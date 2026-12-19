@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Topology.Instances.Matrix
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Woodward–Hoffmann rules for thermal suprafacial cycloadditions (statement)

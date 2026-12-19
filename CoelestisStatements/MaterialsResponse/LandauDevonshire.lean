@@ -23,7 +23,9 @@ susceptibility at an equilibrium `P` is `χ⁻¹ = dE/dP = a(T − T₀) + 3bP²
 * **Second-order transition** (`c = 0`, `b > 0`). In zero field, `P = 0` is the only equilibrium
   for `T ≥ T₀`; for `T < T₀` the equilibria are exactly `±P_s`, `P_s = √(a(T₀ − T)/b)`. The inverse
   susceptibility is `a(T − T₀)` above `T₀` (Curie–Weiss law) and `2a(T₀ − T)` below, so at equal
-  distance `ΔT` from `T₀` the inverse susceptibility below is twice the one above.
+  distance `ΔT` from `T₀` the inverse susceptibility below is twice the one above. Below `T₀`,
+  global equilibrium branches on the positive and negative field half-lines start at `+P_s`
+  and `−P_s` and have the same one-sided zero-field susceptibility.
 * **First-order transition** (`b < 0`, `c > 0`). With `T_c = T₀ + 3b²/(16ac)`: above `T_c` the only
   equilibrium is `P = 0`; at `T_c` the equilibria are `0` and `±√(−3b/(4c))`, with equal free
   energy; below `T_c` every equilibrium has `P² > −3b/(4c)`. Hence no choice of equilibrium polarization
@@ -41,7 +43,8 @@ and PT-16; the proofs reuse those results.
 perovskites); elastic coupling and electrostriction; depolarizing fields and domains; metastability,
 thermal hysteresis and the superheating/supercooling limits of the first-order transition; the
 latent heat; fluctuations beyond mean field; the derivation of the coefficients from a microscopic
-model. Existence of a continuous equilibrium branch `P_eq(E)` is assumed, not proved.
+model. The two-sided inverse-branch result assumes continuity at zero field. The quartic result
+below `T₀` constructs separate branches on the two field half-lines.
 
 Catalogue id MR-32. This file is a statement only: the proofs are `sorry` and it is never part of
 the default build.
@@ -145,13 +148,29 @@ theorem curieWeiss_landauDevonshire {a T₀ b T : ℝ} (ha : 0 < a) (hb : 0 < b)
     HasDerivAt Peq (a * (T - T₀))⁻¹ 0 := by
   sorry
 
-/-- **Susceptibility below `T₀`.** For `T < T₀` (`c = 0`, `a, b > 0`), every equilibrium branch
-`P_eq(E)` continuous at `E = 0` has zero-field susceptibility `χ = 1/(2a(T₀ − T))`. -/
+/-- **(MR-32.19) No continuous global quartic selection below the transition.** At fixed
+`T < T₀` with `a, b > 0` and `c = 0`, every selection of global minimizers is discontinuous
+at zero field. A nonzero field fixes the allowed sign of the polarization, while neither
+of the two zero-field minimizers vanishes. -/
+theorem no_continuous_global_quartic_selection {a T₀ b T : ℝ} (ha : 0 < a)
+    (hb : 0 < b) (hT : T < T₀) (P : ℝ → ℝ)
+    (hmin : ∀ E, IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (P E)) :
+    ¬ ContinuousAt P 0 := by
+  sorry
+
+/-- **One-sided susceptibility below `T₀`.** For `T < T₀` (`c = 0`, `a, b > 0`), there
+are global equilibrium branches on the nonnegative and nonpositive field half-lines. They
+start at the positive and negative spontaneous polarizations, respectively, and both have
+one-sided zero-field susceptibility `χ = 1/(2a(T₀ − T))`. -/
 theorem susceptibility_landauDevonshire_below {a T₀ b T : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hT : T < T₀) {Peq : ℝ → ℝ}
-    (hmin : ∀ E, IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (Peq E))
-    (hcont : ContinuousAt Peq 0) :
-    HasDerivAt Peq (2 * a * (T₀ - T))⁻¹ 0 := by
+    (hT : T < T₀) :
+    ∃ Pplus Pminus : ℝ → ℝ,
+      Pplus 0 = √(a * (T₀ - T) / b) ∧
+      Pminus 0 = -√(a * (T₀ - T) / b) ∧
+      (∀ E, 0 ≤ E → IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (Pplus E)) ∧
+      (∀ E, E ≤ 0 → IsMinOn (landauDevonshireFreeEnergy a T₀ b 0 E T) univ (Pminus E)) ∧
+      HasDerivWithinAt Pplus (2 * a * (T₀ - T))⁻¹ (Ici 0) 0 ∧
+      HasDerivWithinAt Pminus (2 * a * (T₀ - T))⁻¹ (Iic 0) 0 := by
   sorry
 
 /-! ### First-order transition, `b < 0`, `c > 0` -/

@@ -17,11 +17,6 @@ open scoped BigOperators
 
 namespace Coelestis.CondensedMatter
 
-theorem oneHole_spin_hop_inverse {ι : Type*} [DecidableEq ι] (i j : ι)
-    (σ : oneHoleSpinConfig i) :
-    oneHoleSpinHop j i (oneHoleSpinHop i j σ) = σ := by
-  sorry
-
 noncomputable def oneHoleConfigWeight {ι : Type*} [DecidableEq ι] (W : ι → ι → ℝ)
     (x y : (i : ι) × oneHoleSpinConfig i) : ℝ := by
   classical

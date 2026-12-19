@@ -1,6 +1,7 @@
 import Coelestis.ChemicalGraph.Sachs
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 
 /-!
@@ -109,10 +110,10 @@ theorem det_adjMatrix_eq_sum_sign {R : Type*} [CommRing R] (G : SimpleGraph V)
 /-! ### Edge permutations of a bipartite graph are pairs of perfect matchings -/
 
 /-- The involution built from a self-inverse map. -/
-def invPerm (f : V → V) (hf : ∀ x, f (f x) = x) : Perm V := ⟨f, f, hf, hf⟩
+private def invPerm (f : V → V) (hf : ∀ x, f (f x) = x) : Perm V := ⟨f, f, hf, hf⟩
 
 /-- `σ` on the vertices where `p` holds, `σ⁻¹` elsewhere. -/
-def halfFun (σ : Perm V) (p : V → Prop) [DecidablePred p] (x : V) : V :=
+private def halfFun (σ : Perm V) (p : V → Prop) [DecidablePred p] (x : V) : V :=
   if p x then σ x else σ⁻¹ x
 
 section Half
@@ -143,7 +144,7 @@ private lemma adj_halfFun {σ : Perm V} (hσ : ∀ i, G.Adj (σ i) i) (x : V) :
 end Half
 
 /-- The adjacency involutions of `G`: involutions `τ` with `τ i` adjacent to `i` for all `i`. -/
-def adjInvolutions (G : SimpleGraph V) [DecidableRel G.Adj] : Finset (Perm V) :=
+private def adjInvolutions (G : SimpleGraph V) [DecidableRel G.Adj] : Finset (Perm V) :=
   univ.filter (fun τ : Perm V => ∀ i, G.Adj (τ i) i ∧ τ (τ i) = i)
 
 section Glue
@@ -220,7 +221,7 @@ lemma card_adjPerms_eq_sq_of_parity [DecidableRel G.Adj]
 end Glue
 
 /-- The perfect matching of an adjacency involution `τ`: the bonds `{i, τ i}`. -/
-def permSubgraph (G : SimpleGraph V) (τ : Perm V) : G.Subgraph where
+private def permSubgraph (G : SimpleGraph V) (τ : Perm V) : G.Subgraph where
   verts := Set.univ
   Adj a b := G.Adj a b ∧ (τ a = b ∨ τ b = a)
   adj_sub h := h.1
@@ -272,7 +273,7 @@ lemma card_adjInvolutions (G : SimpleGraph V) [DecidableRel G.Adj] :
 /-! ### Cycles of an edge permutation are rings of `G` -/
 
 /-- The walk that follows `f` for `k` steps from `y`. -/
-def iterWalk (G : SimpleGraph V) (f : V → V) (hf : ∀ y, G.Adj y (f y)) :
+private def iterWalk (G : SimpleGraph V) (f : V → V) (hf : ∀ y, G.Adj y (f y)) :
     (y : V) → (k : ℕ) → G.Walk y (f^[k] y)
   | _, 0 => Walk.nil
   | y, k + 1 => Walk.cons (hf y) (iterWalk G f hf (f y) k)
@@ -481,5 +482,12 @@ theorem det_adjMatrix_modEq_kekuleCount (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [he, dvd_neg]
     exact hd
   exact h1.trans h2
+
+/-- The ring condition holds for every acyclic graph. -/
+theorem ringCondition_of_isAcyclic {W : Type*} {G : SimpleGraph W} (h : G.IsAcyclic) :
+    ∀ (v : W) (p : G.Walk v v), p.IsCycle → ¬ 4 ∣ p.length :=
+  by
+  intro v p hp
+  exact absurd hp (h p)
 
 end Coelestis.ChemicalGraph

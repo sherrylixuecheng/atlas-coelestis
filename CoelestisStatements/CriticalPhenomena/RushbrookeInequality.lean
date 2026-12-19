@@ -93,4 +93,10 @@ theorem rushbrooke_inequality {Tc α β γ : ℝ} {gTT gTH gHH : ℝ → ℝ} (h
     2 ≤ α + 2 * β + γ := by
   sorry
 
+/-- A `2 × 2` quadratic form with `a > 0` and `b² ≤ a c` is nonnegative, so its negative is a
+stable (negative semidefinite) Gibbs Hessian. -/
+lemma stable_of_det {a b c : ℝ} (ha : 0 < a) (hdet : b ^ 2 ≤ a * c) (u v : ℝ) :
+    (-a) * u ^ 2 + 2 * (-b) * u * v + (-c) * v ^ 2 ≤ 0 := by
+  sorry
+
 end Coelestis.CriticalPhenomena

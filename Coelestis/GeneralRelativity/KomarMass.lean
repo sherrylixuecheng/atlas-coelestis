@@ -169,7 +169,7 @@ lemma komar_ricci_eq (hg : Lightlike.IsCoordMetric g U) {x : Fin n → ℝ} (hx 
   simp only [ricci, Lightlike.ricci, komar_riemann_eq hg hx]
 
 /-- The covariant derivative in Lightlike's calculus. -/
-def komarLK (g : MetricFn n) (ξ : (Fin n → ℝ) → Fin n → ℝ) (b c : Fin n) (y : Fin n → ℝ) : ℝ :=
+private def komarLK (g : MetricFn n) (ξ : (Fin n → ℝ) → Fin n → ℝ) (b c : Fin n) (y : Fin n → ℝ) : ℝ :=
   Lightlike.pd b (fun z => ξ z c) y - ∑ e, Lightlike.christoffel g e b c y * ξ y e
 
 lemma komar_covDeriv_eq (hg : Lightlike.IsCoordMetric g U) {ξ : (Fin n → ℝ) → Fin n → ℝ}

@@ -84,4 +84,24 @@ theorem rankine_hugoniot (f : ℝ → ℝ) (s : ℝ) (uL uR : ℝ → ℝ → �
       ∀ t, s * (uR t (s * t) - uL t (s * t)) = f (uR t (s * t)) - f (uL t (s * t)) := by
   sorry
 
+/-- The Burgers flux `f(u) = u²/2`. -/
+noncomputable def burgers (u : ℝ) : ℝ := u ^ 2 / 2
+
+/-- The constant state `c` on the whole plane. -/
+def const2 (c : ℝ) : ℝ → ℝ → ℝ := fun _ _ => c
+
+theorem burgers_contDiff : ContDiff ℝ 1 burgers := by
+  sorry
+
+theorem const2_contDiff (c : ℝ) : ContDiff ℝ 1 (uncurry (const2 c)) := by
+  sorry
+
+theorem const2_pde (f : ℝ → ℝ) (c : ℝ) (t x : ℝ) :
+    deriv (fun τ => const2 c τ x) t + deriv (fun y => f (const2 c t y)) x = 0 := by
+  sorry
+
+theorem burgers_shock_speed (a b s : ℝ) (hab : a ≠ b) :
+    IsWeakSolution burgers (shockProfile s (const2 a) (const2 b)) ↔ s = (a + b) / 2 := by
+  sorry
+
 end Coelestis.ContinuumMechanics

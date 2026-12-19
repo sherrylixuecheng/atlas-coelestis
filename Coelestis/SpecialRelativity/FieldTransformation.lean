@@ -116,11 +116,6 @@ noncomputable def vectorBoostMatrix (c : ℝ) (v : Fin 3 → ℝ) :
 
 /-! ### Helpers -/
 
-private lemma e0 : (finSumFinEquiv.symm (0 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inl 0 := rfl
-private lemma e1 : (finSumFinEquiv.symm (1 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inr 0 := rfl
-private lemma e2 : (finSumFinEquiv.symm (2 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inr 1 := rfl
-private lemma e3 : (finSumFinEquiv.symm (3 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inr 2 := rfl
-
 private lemma det_expand (Λ : Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin 3) ℝ) :
     Λ.det =
       Λ (Sum.inl 0) (Sum.inl 0) *
@@ -166,7 +161,11 @@ private lemma det_expand (Λ : Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin 3) ℝ) :
   rw [← Matrix.det_reindex_self finSumFinEquiv Λ]
   simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.det_isEmpty,
     Matrix.submatrix_apply, Matrix.reindex_apply]
-  simp [Fin.succAbove, e0, e1, e2, e3, Fin.lt_def]
+  have timeIndex : (finSumFinEquiv.symm (0 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inl 0 := rfl
+  have spaceIndex0 : (finSumFinEquiv.symm (1 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inr 0 := rfl
+  have spaceIndex1 : (finSumFinEquiv.symm (2 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inr 1 := rfl
+  have spaceIndex2 : (finSumFinEquiv.symm (3 : Fin 4) : Fin 1 ⊕ Fin 3) = Sum.inr 2 := rfl
+  simp [Fin.succAbove, timeIndex, spaceIndex0, spaceIndex1, spaceIndex2, Fin.lt_def]
   ring
 
 /-- **Pseudoscalar invariant.** For any `4 × 4` matrix `Λ` and antisymmetric `F`,

@@ -1,5 +1,5 @@
 import Coelestis.Response.RamseyShielding
-import CoelestisTest.Response.Polarizability
+import Coelestis.Response.Polarizability
 
 /-!
 # Tests for RS-13

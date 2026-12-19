@@ -35,15 +35,8 @@ private theorem kelvin_sphere_preserving (e : E₃ ≃ₗᵢ[ℝ] E₃) :
     MeasurePreserving (kelvinSphereMap e) ω₂ ω₂ := by
   sorry
 
-theorem kelvin_surface_area : (∫ _ : S₂, (1 : ℝ) ∂ω₂) = 4 * Real.pi := by
-  sorry
-
 theorem kelvin_surface_second_moment (i j : Fin 3) :
     (∫ n : S₂, n.val i * n.val j ∂ω₂) = if i = j then 4 * Real.pi / 3 else 0 := by
-  sorry
-
-theorem kelvin_surface_force_moment (F : Fin 3 → ℝ) (i : Fin 3) :
-    (∫ n : S₂, ((fun j => n.val j) ⬝ᵥ F) * n.val i ∂ω₂) = (4 * Real.pi / 3) * F i := by
   sorry
 
 theorem kelvin_surface_traction_resultant (μ lam ν r : ℝ) (F : Fin 3 → ℝ)

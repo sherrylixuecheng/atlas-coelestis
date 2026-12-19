@@ -101,7 +101,7 @@ The Almanac’s **Historical learning paths** offer two publication sequences wi
 
 The Almanac maps theories along two different currents: the river of cited publication years and the graph of recorded dependencies. A star’s displayed year is the earliest dated publication among its cited references (undated items remain undated)—not necessarily the year the idea was first conceived or first formalized. Scientific history rarely moves in deductive order: a later textbook often codifies a principle used decades earlier in research papers, so logical light can flow backward against historical time.
 
-**Project history** records when an entry appears in this project's catalogue revisions. It is distinct from publication chronology and cannot establish when an upstream library first formalized a result. Consult the linked bibliography and source records for attribution.
+**Project history** records when an entry appears in this project's catalogue revisions. It is distinct from publication chronology and cannot establish when an upstream library first formalized a result. The scholar view follows author credits in the cited editions; two authors appearing under the same entry do not alone establish that they coauthored a work. Consult the linked bibliography and source records for attribution.
 
 ![Publication chronology and its relation to the chart](../assets/river-en.jpg)
 
@@ -109,7 +109,7 @@ The Almanac maps theories along two different currents: the river of cited publi
 
 ### Follow a citation
 
-In the manuscript, expand a citation role to read the source passage locator and the claim it supports. In **Bibliography**, combine a theory ID with a role and a year. The role filter applies to that theory’s use of each work. Reset clears all three filters. **Unclassified** means that no role has been assigned for that link. A background citation or a conjecture provides context and leaves the proof question open. See the [role definitions](../../literature/README.md).
+In the manuscript, expand a citation role to read the source passage locator and the claim it supports. In **Bibliography**, combine a theory ID with a role and a year. The role filter applies to that theory’s use of each work. For example, enter QI-49 and select **Conjectures and questions** to see the paper’s original question and the special case addressed in Lean. Reset clears all three filters. **Unclassified** means that no role has been assigned for that link. A background citation or a conjecture provides context and leaves the proof question open. See the [role definitions](../../literature/README.md).
 
 ## 6. Keep notes and browsing data private
 

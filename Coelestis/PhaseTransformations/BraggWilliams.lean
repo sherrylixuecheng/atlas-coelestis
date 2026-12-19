@@ -38,7 +38,8 @@ noncomputable def braggWilliamsFreeEnergy (k Tc T η : ℝ) : ℝ :=
   -(k * Tc / 2) * η ^ 2 +
     k * T * ((1 + η) / 2 * log ((1 + η) / 2) + (1 - η) / 2 * log ((1 - η) / 2))
 
-private theorem artanh_eq_half_log_sub {η : ℝ} (hη : η ∈ Ioo (-1 : ℝ) 1) :
+/-- The logarithmic difference formula for real inverse hyperbolic tangent. -/
+lemma artanh_eq_half_log_sub {η : ℝ} (hη : η ∈ Ioo (-1 : ℝ) 1) :
     artanh η = (log (1 + η) - log (1 - η)) / 2 := by
   have h1 : (1 + η) ≠ 0 := by linarith [hη.1]
   have h2 : (1 - η) ≠ 0 := by linarith [hη.2]
@@ -160,7 +161,8 @@ private theorem div_one_add_le_tanh {x : ℝ} (hx : 0 ≤ x) : x / (1 + x) ≤ t
   rw [tanh_eq_exp, div_le_div_iff₀ (by linarith) (by positivity)]
   nlinarith [add_one_le_exp (2 * x)]
 
-private theorem continuous_tanh' : Continuous tanh := by
+/-- Continuity of the real hyperbolic tangent. -/
+lemma continuous_tanh : Continuous tanh := by
   have : tanh = fun x => sinh x / cosh x := funext fun x => tanh_eq_sinh_div_cosh x
   rw [this]
   exact continuous_sinh.div continuous_cosh fun x => (cosh_pos x).ne'
@@ -177,7 +179,7 @@ theorem braggWilliams_exists_pos_selfConsistent {Tc T : ℝ} (hT : 0 < T) (hlt :
   have hε1 : ε ≤ 1 := by rw [hε_def, div_le_one (by positivity)]; linarith
   set g : ℝ → ℝ := fun x => tanh (a * x) - x with hg
   have hcont : ContinuousOn g (Icc ε 1) :=
-    ((continuous_tanh'.comp (continuous_const.mul continuous_id)).sub continuous_id).continuousOn
+    ((continuous_tanh.comp (continuous_const.mul continuous_id)).sub continuous_id).continuousOn
   have hg1 : g 1 ≤ 0 := by simp only [hg, mul_one]; linarith [tanh_lt_one a]
   have hgε : 0 ≤ g ε := by
     have hax : a * ε = (a - 1) / 2 := by rw [hε_def]; field_simp

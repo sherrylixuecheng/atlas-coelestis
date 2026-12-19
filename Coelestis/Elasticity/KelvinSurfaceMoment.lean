@@ -56,7 +56,7 @@ private theorem kelvin_sphere_preserving (e : E₃ ≃ₗᵢ[ℝ] E₃) :
         exact hx
   rw [heq, e.measurePreserving.measure_preimage_emb e.toHomeomorph.measurableEmbedding]
 
-theorem kelvin_surface_area : (∫ _ : S₂, (1 : ℝ) ∂ω₂) = 4 * Real.pi := by
+private lemma kelvin_surface_area : (∫ _ : S₂, (1 : ℝ) ∂ω₂) = 4 * Real.pi := by
   rw [integral_const, smul_eq_mul, mul_one, Measure.toSphere_real_apply_univ,
     measureReal_def, EuclideanSpace.volume_ball_fin_three]
   norm_num [ENNReal.toReal_ofReal (by positivity : 0 ≤ Real.pi * 4 / 3)] <;> ring
@@ -103,7 +103,7 @@ theorem kelvin_surface_second_moment (i j : Fin 3) :
     simp only [hi, hj, neg_mul, integral_neg] at h
     linarith only [h]
 
-theorem kelvin_surface_force_moment (F : Fin 3 → ℝ) (i : Fin 3) :
+private lemma kelvin_surface_force_moment (F : Fin 3 → ℝ) (i : Fin 3) :
     (∫ n : S₂, ((fun j => n.val j) ⬝ᵥ F) * n.val i ∂ω₂) = (4 * Real.pi / 3) * F i := by
   letI : CompactSpace S₂ := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : E₃) 1)
   simp only [dotProduct, Finset.sum_mul]

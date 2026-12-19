@@ -1,5 +1,7 @@
 # Atlas Coelestis · Visual Design System
 
+[简体中文](visual-design-system.zh-CN.md)
+
 **Edition II**　[Design tokens](../../site/css/design.css) · [Map scale](#interactive-sky) · [Provenance rules](../provenance.md) · [Running the star map](../../site/README.md)
 
 > *The universe is a proof in progress.*

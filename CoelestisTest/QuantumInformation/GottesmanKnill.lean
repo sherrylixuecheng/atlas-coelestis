@@ -44,36 +44,6 @@ example : gkGateMat (GkGate.cnot (0 : Fin 2) 1 (by decide)) * gkPauliMat ((0 : Z
 example : (gkGateUpdate (GkGate.cnot (0 : Fin 3) 1 (by decide)) ((0 : ZMod 4), ![1, 3, 2])).2 2
     = 2 := by decide
 
-/-- The all-zeros state `|0…0⟩`. -/
-def gkZeroState (n : ℕ) : (Fin n → Fin 2) → ℂ := fun a => if a = 0 then 1 else 0
-
-theorem gkZeroState_ne_zero (n : ℕ) : gkZeroState n ≠ 0 := by
-  intro h
-  have h0 := congrFun h 0
-  simp [gkZeroState] at h0
-
-/-- Non-vacuity: `|0…0⟩` is stabilised by `Z_i` for every qubit `i`. -/
-theorem gkZeroState_stab {n : ℕ} (i : Fin n) :
-    gkPauliMat ((0 : ZMod 4), Function.update (fun _ => (0 : Fin 4)) i 3) *ᵥ gkZeroState n =
-      gkZeroState n := by
-  have hphase : gkPhase 0 = 1 := by simp [gkPhase]
-  ext a
-  simp only [gkPauliMat, hphase, one_smul]
-  simp only [Matrix.mulVec, dotProduct, gkZeroState, mul_ite, mul_one, mul_zero, sum_ite_eq',
-    mem_univ, ite_true, gkPauliString, gkTensor, Matrix.of_apply, Pi.zero_apply]
-  trans ∏ i' : Fin n, (if a i' = 0 then (1 : ℂ) else 0)
-  · refine prod_congr rfl fun i' _ => ?_
-    by_cases hi : i' = i
-    · subst hi
-      simp only [Function.update_self]
-      generalize a i' = u
-      fin_cases u <;> simp [gkSigma]
-    · simp only [Function.update_of_ne hi]
-      generalize a i' = u
-      fin_cases u <;> simp [gkSigma]
-  · rw [prod_boole]
-    simp [funext_iff]
-
 /-- The Bell circuit: `H` on qubit 0, then CNOT with control 0 and target 1. -/
 def gkBellCircuit : List (GkGate 2) := [GkGate.h 0, GkGate.cnot 0 1 (by decide)]
 

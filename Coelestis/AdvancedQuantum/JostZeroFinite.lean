@@ -51,13 +51,10 @@ namespace Coelestis.AdvancedQuantum
 
 /-! ### Helper lemmas -/
 
-private lemma jzf_clamp_mem {R : ℝ} (hR : 0 ≤ R) (s : ℝ) : max 0 (min R s) ∈ Icc 0 R :=
-  ⟨le_max_left _ _, max_le hR (min_le_left _ _)⟩
-
 private lemma jzf_clampedPotential_bounded {R : ℝ} {V : ℝ → ℂ} (hR : 0 ≤ R)
     (hV : ContinuousOn V (Icc 0 R)) : ∃ B, ∀ s, ‖clampedPotential R V s‖ ≤ B := by
   obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn hV
-  exact ⟨B, fun s => hB _ (jzf_clamp_mem hR s)⟩
+  exact ⟨B, fun s => hB _ (clampedPotential_arg_mem hR s)⟩
 
 private lemma jzf_radialSystem_norm_le {W : ℝ → ℂ} {B : ℝ} (hWb : ∀ s, ‖W s‖ ≤ B) (E : ℂ)
     (s : ℝ) (z : ℂ × ℂ) : ‖radialSystem W E s z‖ ≤ (1 + B + ‖E‖) * ‖z‖ := by
@@ -133,7 +130,7 @@ private lemma jzf_hasDerivAt_G {R : ℝ} {V : ℝ → ℂ} (hR : 0 ≤ R) (hV : 
 theorem jostFunction_upper_zero_re_eq_zero (R : ℝ) (V : ℝ → ℂ) (hR : 0 ≤ R)
     (hV : ContinuousOn V (Icc 0 R)) (hReal : ∀ r ∈ Icc 0 R, (V r).im = 0) (k : ℂ)
     (hk : 0 < k.im) (hF : jostFunction R V k = 0) : k.re = 0 := by
-  have hWim : ∀ s, (clampedPotential R V s).im = 0 := fun s => hReal _ (jzf_clamp_mem hR s)
+  have hWim : ∀ s, (clampedPotential R V s).im = 0 := fun s => hReal _ (clampedPotential_arg_mem hR s)
   let f : ℝ → ℝ := fun r =>
     k.re * (conj (regularSolution R V k r) * regularSolutionDeriv R V k r).im
   have hf : ∀ r, HasDerivAt f
@@ -176,8 +173,8 @@ theorem jostFunction_upper_zero_im_sq_lt (R : ℝ) (V : ℝ → ℂ) (hR : 0 ≤
     (hM : ∀ r ∈ Icc 0 R, -(V r).re ≤ M) (k : ℂ) (hk : 0 < k.im)
     (hF : jostFunction R V k = 0) : k.im ^ 2 < M := by
   have hre := jostFunction_upper_zero_re_eq_zero R V hR hV hReal k hk hF
-  have hWim : ∀ s, (clampedPotential R V s).im = 0 := fun s => hReal _ (jzf_clamp_mem hR s)
-  have hWre : ∀ s, -(clampedPotential R V s).re ≤ M := fun s => hM _ (jzf_clamp_mem hR s)
+  have hWim : ∀ s, (clampedPotential R V s).im = 0 := fun s => hReal _ (clampedPotential_arg_mem hR s)
+  have hWre : ∀ s, -(clampedPotential R V s).re ≤ M := fun s => hM _ (clampedPotential_arg_mem hR s)
   by_contra hlt0
   have hlt : M ≤ k.im ^ 2 := not_lt.mp hlt0
   let g : ℝ → ℝ := fun r => (conj (regularSolution R V k r) * regularSolutionDeriv R V k r).re

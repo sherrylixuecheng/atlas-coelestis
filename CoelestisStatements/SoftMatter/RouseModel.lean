@@ -184,4 +184,24 @@ theorem rouseRelaxationTime_ratio {p : ℕ} (hp : 1 ≤ p) {ζ k : ℝ} (hζ : �
       (𝓝 ((p : ℝ) ^ 2)) := by
   sorry
 
+/-- The pure-mode solution `R(t) = exp(-k λ_p t/ζ) v_p`. -/
+noncomputable def singleMode (N p : ℕ) (ζ k : ℝ) (t : ℝ) : Fin N → ℝ :=
+  Real.exp (-(k * rouseEigenvalue N p / ζ) * t) • rouseMode N p
+
+/-- Its time derivative. -/
+noncomputable def singleMode' (N p : ℕ) (ζ k : ℝ) (t : ℝ) : Fin N → ℝ :=
+  (-(k * rouseEigenvalue N p / ζ) * Real.exp (-(k * rouseEigenvalue N p / ζ) * t)) •
+    rouseMode N p
+
+/-- The derivative of the exponential pure-mode solution. -/
+theorem singleMode_hasDerivAt (N p : ℕ) (ζ k t : ℝ) :
+    HasDerivAt (singleMode N p ζ k) (singleMode' N p ζ k t) t := by
+  sorry
+
+/-- The pure mode satisfies the deterministic Rouse equation for nonzero friction.
+For a physical eigenmode take `p < N`. -/
+theorem singleMode_solves (N p : ℕ) {ζ : ℝ} (hζ : ζ ≠ 0) (k t : ℝ) :
+    ζ • singleMode' N p ζ k t = -k • (rouseMatrix N *ᵥ singleMode N p ζ k t) := by
+  sorry
+
 end Coelestis.SoftMatter

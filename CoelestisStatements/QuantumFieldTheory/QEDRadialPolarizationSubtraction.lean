@@ -35,15 +35,6 @@ theorem qed_radial_scale_subtraction {w : ℝ} (hw : 0 < w) (t : ℝ) :
       qedRadialPolarization (Real.exp (2 * t) * w) Λ) atTop (𝓝 (2 * t)) := by
   sorry
 
-/-- The interior massless Feynman parameter has the required two-scale
-radial subtraction. Its limit is the integrand of the one-loop correction. -/
-theorem qed_massless_polarization_integrand_limit (t x : ℝ) (hx : x ∈ Ioo 0 1) :
-    Tendsto (fun Λ => x * (1 - x) *
-      (qedRadialPolarization (x * (1 - x)) Λ -
-       qedRadialPolarization (Real.exp (2 * t) * (x * (1 - x))) Λ))
-      atTop (𝓝 (x * (1 - x) * (2 * t))) := by
-  sorry
-
 /-- The subtracted radial scalar integrates to the massless polarization logarithm.
 The overall transverse trace normalization is the one used by QEDVacuumPolarizationBeta. -/
 theorem qed_massless_polarization_cutoff_limit (t : ℝ) :

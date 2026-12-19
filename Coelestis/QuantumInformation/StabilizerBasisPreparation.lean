@@ -41,12 +41,6 @@ private theorem gkBitFlip_mat (j : Fin n) :
       Complex.I_mul_I, ← pow_two, hc, hn] <;>
     field_simp <;> norm_num [hc, Complex.I_sq]
 
-private theorem gkPrep_append (A B : List (GkGate n)) :
-    gkCircuitMat (A ++ B) = gkCircuitMat B * gkCircuitMat A := by
-  induction A with
-  | nil => simp [gkCircuitMat]
-  | cons g A ih => simp [gkCircuitMat, ih, mul_assoc]
-
 private theorem gkFlip_apply (j : Fin n) (a : Fin n → Fin 2) :
     gkSingle j (gkSigma 1) * (Matrix.single a 0 1 : GkOp n) =
       Matrix.single (Function.update a j (1 - a j)) 0 1 := by
@@ -85,7 +79,7 @@ private theorem gkPrep_from (S : List (Fin n)) (hS : S.Nodup) (a : Fin n → Fin
   | cons j S ih =>
     have h := List.nodup_cons.mp hS
     have hj := ha j (List.mem_cons_self)
-    rw [List.flatMap_cons, gkPrep_append, mul_assoc, gkBitFlip_mat, gkFlip_apply, hj, sub_zero]
+    rw [List.flatMap_cons, gkCircuitMat_append, mul_assoc, gkBitFlip_mat, gkFlip_apply, hj, sub_zero]
     rw [ih h.2 _ (by
       intro i hi
       have hij : i ≠ j := fun e => h.1 (e ▸ hi)
@@ -133,7 +127,7 @@ theorem gk_basis_input_sampling (a : Fin n → Fin 2) (P : List (GkGate n))
   dsimp only
   obtain ⟨hlen, hcost, V, hV, hweight⟩ := gkPrepared_sampling (gkBasisPrep a ++ P) xs
   obtain ⟨ha, hb⟩ := gk_basis_preparation a
-  rw [gkPrep_append, mul_assoc, ha] at hV
+  rw [gkCircuitMat_append, mul_assoc, ha] at hV
   refine ⟨hlen, hcost.trans ?_, V, hV, hweight⟩
   rw [List.length_append]
   gcongr

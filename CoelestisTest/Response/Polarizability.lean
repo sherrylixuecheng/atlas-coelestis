@@ -17,36 +17,10 @@ namespace Coelestis.Response.Test
 
 open Matrix
 
-/-- Two levels with energies `0` and `Δ`. -/
-def twoLevelEnergies (Δ : ℝ) : Fin 2 → ℝ := ![0, Δ]
-
-/-- One field direction; transition dipole `⟨0|μ|1⟩ = m`, no permanent dipole. -/
-def twoLevelDipole (m : ℂ) : Fin 1 → Matrix (Fin 2) (Fin 2) ℂ :=
-  fun _ => !![0, m; (starRingEnd ℂ) m, 0]
-
-theorem twoLevel_ground {Δ : ℝ} (hΔ : 0 < Δ) : IsSimpleGround (twoLevelEnergies Δ) 0 := by
-  intro n hn
-  fin_cases n
-  · exact absurd rfl hn
-  · simpa [twoLevelEnergies] using hΔ
-
-theorem twoLevel_hermitian (m : ℂ) (a : Fin 1) : (twoLevelDipole m a).IsHermitian := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [twoLevelDipole, conjTranspose_apply]
-
 /-- Test 1: the hypotheses of RS-02.4 and RS-03 are satisfiable together. -/
 example : ∃ (e : Fin 2 → ℝ) (μ : Fin 1 → Matrix (Fin 2) (Fin 2) ℂ),
     IsSimpleGround e 0 ∧ ∀ a, (μ a).IsHermitian :=
   ⟨twoLevelEnergies 1, twoLevelDipole 1, twoLevel_ground one_pos, twoLevel_hermitian 1⟩
-
-/-- Test 2a: the two-level polarizability is `α = 2 |m|² / Δ`. -/
-theorem twoLevel_alpha (Δ : ℝ) (m : ℂ) (a b : Fin 1) :
-    sosPolarizability (twoLevelEnergies Δ) (twoLevelDipole m) 0 a b =
-      2 * Complex.normSq m / Δ := by
-  have huniv : (Finset.univ : Finset (Fin 2)).erase 0 = {1} := by decide
-  simp only [sosPolarizability, of_apply, huniv, Finset.sum_singleton, twoLevelDipole,
-    twoLevelEnergies]
-  simp [Complex.mul_conj, mul_div_assoc]
 
 /-- Test 2b: the second-order energy in the field `F` is `−|m|² F² / Δ`. -/
 example (Δ : ℝ) (m : ℂ) (F : Fin 1 → ℝ) :
@@ -68,28 +42,13 @@ example (Δ : ℝ) (hΔ : 0 < Δ) (m : ℂ) :
   · have := sosPolarizability_diag_nonneg _ _ _ (twoLevel_hermitian m) (twoLevel_ground hΔ) 0
     rwa [twoLevel_alpha] at this
 
-/-- Test 3a: `(H₀ − E₀) R = 1 − |g⟩⟨g|` for a non-degenerate reference level. -/
-theorem reducedResolvent_inverse {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → ℝ) (g : ι)
-    (hGround : IsSimpleGround e g) :
-    diagonal (fun n => ((e n - e g : ℝ) : ℂ)) * reducedResolvent e g = 1 - single g g 1 := by
-  ext i j
-  simp only [reducedResolvent, diagonal_mul_diagonal, Matrix.sub_apply, Matrix.one_apply,
-    Matrix.single_apply, Matrix.diagonal_apply]
-  by_cases hij : i = j
-  · subst hij
-    by_cases hi : i = g
-    · subst hi; simp
-    · have hgap : (e i : ℂ) - e g ≠ 0 := by exact_mod_cast (sub_pos.mpr (hGround i hi)).ne'
-      simp [hi, Ne.symm hi, mul_inv_cancel₀ hgap]
-  · simp only [hij, ite_false]
-    by_cases hgi : g = i
-    · subst hgi; simp [hij]
-    · simp [hgi]
+/-- The reduced resolvent is inverse on the excited coordinate and zero on the reference. -/
+example :
+    diagonal (fun n => ((twoLevelEnergies 2 n - twoLevelEnergies 2 0 : ℝ) : ℂ)) *
+      reducedResolvent (twoLevelEnergies 2) 0 = 1 - single 0 0 1 :=
+  reducedResolvent_inverse _ _ (twoLevel_ground (by norm_num))
 
-/-- Test 3b: the reduced resolvent annihilates the reference state. -/
-example {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → ℝ) (g : ι) :
-    reducedResolvent e g *ᵥ Pi.single g 1 = 0 := by
-  ext n
-  by_cases h : n = g <;> simp [reducedResolvent, mulVec_diagonal, h]
+example : reducedResolvent (twoLevelEnergies 0) 0 *ᵥ Pi.single 0 1 = 0 :=
+  reducedResolvent_mulVec_single _ _
 
 end Coelestis.Response.Test

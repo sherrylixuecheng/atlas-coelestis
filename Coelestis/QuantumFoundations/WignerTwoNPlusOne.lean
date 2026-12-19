@@ -93,12 +93,6 @@ private lemma order_sum_split (E : ℕ → ℂ) (ψ : ℕ → ι → ℂ) (k : �
   rw [this]
   ring
 
-private lemma state_ref {e : ι → ℝ} {V : Matrix ι ι ℂ} {g : ι} {ψ : ℕ → ι → ℂ} {E : ℕ → ℂ}
-    (h : RSEquations e V g ψ E) (c : ℕ) : ψ c g = if c = 0 then 1 else 0 := by
-  rcases c with _ | c
-  · simp [h.reference]
-  · simp [h.normalization]
-
 private lemma overlap_zero_left {e : ι → ℝ} {V : Matrix ι ι ℂ} {g : ι} {ψ : ℕ → ι → ℂ}
     {E : ℕ → ℂ} (h : RSEquations e V g ψ E) (c : ℕ) :
     star (ψ 0) ⬝ᵥ ψ (c + 1) = 0 := by

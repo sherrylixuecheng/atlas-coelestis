@@ -1,4 +1,5 @@
 import Coelestis.Bonding.ChemicalPotentialElectronegativity
+import Coelestis.Bonding.MullikenElectronegativity
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 /-!
@@ -67,5 +68,14 @@ example : ∃ μ : ℝ, μ = 2 ∧ -deriv (fun N : ℝ => N * 2) 1 = -μ := by
       (by norm_num [linF_apply, Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
       linF.hasFDerivAt (hasDerivAt_mul_const (2 : ℝ)).differentiableAt
   exact ⟨μ, hμ.unique (hasDerivAt_mul_const (2 : ℝ)), hχ⟩
+
+/-- The numerical kink has no differentiable upper contact for a one-site model. -/
+example (F : (Fin 1 → ℝ) → ℝ)
+    (hLower : ∀ ρ, pieceLinEnergy 0 (-10) (-12) (ρ 0) ≤ F ρ)
+    (hAttain : F 0 = -10) : ¬ DifferentiableAt ℝ F 0 := by
+  intro hF
+  exact no_differentiable_upper_contact_at_kink 0 F (fderiv ℝ F 0) Set.univ 0
+    0 (-10) (-12) 0 (by norm_num [electronAffinity, ionizationEnergy]) Filter.univ_mem
+    (fun ρ _ => by simpa using hLower ρ) hAttain (by simp) hF.hasFDerivAt
 
 end Coelestis.Bonding.Test

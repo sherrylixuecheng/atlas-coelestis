@@ -101,13 +101,6 @@ theorem square_saw_scaling_iff_log_ratio_partial_sums {μ : ℝ}
   exact (square_saw_scaling_iff_at_connective_constant hroot).trans
     (positive_scaling_iff_log_ratio_partial_sums hcount hμ)
 
-/-- Absolute summability of the corrected log ratios suffices for the conjectured scaling. -/
-theorem square_saw_scaling_of_log_ratio_summable {μ : ℝ}
-    (hroot : Tendsto (fun n : ℕ => (sawCount n : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 μ))
-    (hrem : Summable (logRatioRemainder (fun j => (sawCount j : ℝ)) μ (11 / 32))) :
-    NienhuisSquareLatticeScaling :=
-  (square_saw_scaling_iff_log_ratio_partial_sums hroot).mpr ⟨_, hrem.hasSum.tendsto_sum_nat⟩
-
 /-- An eventual bound by a power of order −1−δ suffices for the conjectured scaling. -/
 theorem square_saw_scaling_of_log_ratio_power_bound {μ C δ : ℝ}
     (hroot : Tendsto (fun n : ℕ => (sawCount n : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 μ))
@@ -120,7 +113,8 @@ theorem square_saw_scaling_of_log_ratio_power_bound {μ C δ : ℝ}
     Real.summable_nat_rpow.mpr (by linarith)
   have hshift : Summable (fun k : ℕ => ((k : ℝ) + 1) ^ (-1 - δ)) := by
     simpa only [Nat.cast_add, Nat.cast_one] using (summable_nat_add_iff 1).mpr hp
-  exact square_saw_scaling_of_log_ratio_summable hroot
-    ((hshift.mul_left C).of_norm_bounded_eventually_nat hbound)
+  have hrem := (hshift.mul_left C).of_norm_bounded_eventually_nat hbound
+  exact (square_saw_scaling_iff_log_ratio_partial_sums hroot).mpr
+    ⟨_, hrem.hasSum.tendsto_sum_nat⟩
 
 end Coelestis.SoftMatter

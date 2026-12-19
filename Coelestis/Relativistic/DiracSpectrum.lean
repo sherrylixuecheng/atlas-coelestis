@@ -155,7 +155,8 @@ theorem trace_diracHamiltonian (c m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) :
   rw [diracHamiltonian_eq]
   simp [Matrix.trace, Fin.sum_univ_four]
 
-private theorem diracEnergy_sq (c m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) :
+/-- The free relativistic energy squared is the sum of the momentum and rest-energy terms. -/
+lemma diracEnergy_sq (c m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) :
     diracEnergy c m p ^ 2 = c ^ 2 * ‖p‖ ^ 2 + m ^ 2 * c ^ 4 :=
   Real.sq_sqrt (by positivity)
 

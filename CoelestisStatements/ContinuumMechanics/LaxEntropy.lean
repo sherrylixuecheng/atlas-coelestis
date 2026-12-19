@@ -77,4 +77,8 @@ theorem lax_entropy_shock (f : ℝ → ℝ) (hconv : StrictConvexOn ℝ univ f) 
       uR t (s * t) < uL t (s * t) := by
   sorry
 
+theorem burgers_lax_iff (a b : ℝ) (hab : a ≠ b) :
+    (b < (a + b) / 2 ∧ (a + b) / 2 < a) ↔ b < a := by
+  sorry
+
 end Coelestis.ContinuumMechanics
