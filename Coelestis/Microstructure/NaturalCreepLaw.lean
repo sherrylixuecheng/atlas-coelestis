@@ -51,7 +51,9 @@ theorem density_of_taylorStress {α μ b ρ σ : ℝ} (hα : 0 < α) (hμ : 0 < 
     (hρ : 0 ≤ ρ) (hTaylor : taylorStress α μ b ρ = σ) :
     ρ = σ ^ 2 / (α * μ * b) ^ 2 := by
   have hpos : (α * μ * b) ^ 2 ≠ 0 := by positivity
-  rw [eq_div_iff hpos, ← hTaylor, taylorStress, mul_pow, Real.sq_sqrt hρ]
+  rw [eq_div_iff hpos, ← hTaylor, taylorStress,
+    show (α * μ * b * Real.sqrt ρ) ^ 2 = (α * μ * b) ^ 2 * Real.sqrt ρ ^ 2 by ring,
+    Real.sq_sqrt hρ]
   ring
 
 /-- **Natural creep law, scalar form.** With Taylor density and climb-controlled velocity
@@ -62,7 +64,6 @@ theorem orowanRate_naturalCreep {α μ b ρ σ M v : ℝ} (hα : 0 < α) (hμ : 
   rw [density_of_taylorStress hα hμ hb hρ hTaylor, hClimb, naturalCreepRate]
   have : α * μ * b ≠ 0 := by positivity
   field_simp
-  ring
 
 /-- **Natural creep law for the dislocation block (EA-58 model).** If the dislocation density
 `N / (h W)` of the block obeys Taylor's relation at stress `σ` and every dislocation glides with
@@ -73,7 +74,7 @@ theorem hasDerivAt_plasticShear_naturalCreep {N : ℕ} {b h W α μ M σ : ℝ}
     (hTaylor : taylorStress α μ b (lineDensity N h W) = σ) (hClimb : ∀ i, v i t = M * σ) :
     HasDerivAt (fun s => plasticShear b h W (fun i => x i s))
       (naturalCreepRate α μ b M σ) t := by
-  have hd := hasDerivAt_plasticShear x v t hN hh.ne' hW.ne' hGlide
+  have hd := hasDerivAt_plasticShear (b := b) x v t hN hh.ne' hW.ne' hGlide
   have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN
   have hmean : meanGlide (fun i => v i t) = M * σ := by
     simp only [meanGlide, hClimb, Finset.sum_const, Finset.card_univ, Fintype.card_fin,

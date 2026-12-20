@@ -40,4 +40,36 @@ theorem helmholtz_material_flux {α : Type*} [MeasurableSpace α] (μ : Measure 
     exact congrArg Matrix.det hcols |>.trans (helmholtz_material_flux_density _ _ hdet)
   exact ⟨hIntegrable.congr hpoint.symm, integral_congr_ae hpoint⟩
 
+/-! A tube-level cross-section consequence of the human proof. The side
+boundary has zero vorticity flux, so the two cap fluxes agree. -/
+theorem helmholtz_cross_section_flux_eq
+    {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    (bottom top side : α → ℝ)
+    (hBottom : Integrable bottom μ) (hTop : Integrable top μ)
+    (hSide : ∫ q, side q ∂μ = 0)
+    (hBalance : ∫ q, top q ∂μ - ∫ q, bottom q ∂μ + ∫ q, side q ∂μ = 0) :
+    (∫ q, top q ∂μ) = ∫ q, bottom q ∂μ := by
+  rw [hSide, add_zero] at hBalance
+  linarith
+
+/-- Abstract tube data used in the classical divergence-theorem proof.
+The two cap flux densities and the side flux are represented on one fixed
+parameter measure. -/
+structure VortexTubeFluxData {α : Type*} [MeasurableSpace α]
+    (μ : Measure α) where
+  bottom : α → ℝ
+  top : α → ℝ
+  side : α → ℝ
+  bottom_integrable : Integrable bottom μ
+  top_integrable : Integrable top μ
+  side_zero : ∫ q, side q ∂μ = 0
+  balance : ∫ q, top q ∂μ - ∫ q, bottom q ∂μ + ∫ q, side q ∂μ = 0
+
+theorem VortexTubeFluxData.cross_section_strength_eq
+    {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (tube : VortexTubeFluxData μ) :
+    (∫ q, tube.top q ∂μ) = ∫ q, tube.bottom q ∂μ := by
+  exact helmholtz_cross_section_flux_eq μ tube.bottom tube.top tube.side
+    tube.bottom_integrable tube.top_integrable tube.side_zero tube.balance
+
 end Coelestis.ContinuumMechanics

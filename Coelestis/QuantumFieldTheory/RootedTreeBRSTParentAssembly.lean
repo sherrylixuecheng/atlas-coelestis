@@ -1,0 +1,7 @@
+import Coelestis.QuantumFieldTheory.RootedTreeBRSTBridge
+import Coelestis.QuantumFieldTheory.GaugeOrbitBRSTParentAssembly
+set_option autoImplicit false
+namespace Coelestis.QuantumFieldTheory
+theorem rooted_tree_brst_parent_bridge : _ := by
+  exact rooted_tree_brst_slice_bridge
+end Coelestis.QuantumFieldTheory

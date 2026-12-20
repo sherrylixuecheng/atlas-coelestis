@@ -60,6 +60,31 @@ theorem kam_homological_coefficient_bound {n : ℕ} (k : Fin n → ℤ) (ω : Fi
       div_le_div_of_nonneg_left (norm_nonneg _) hDiv hSmallDivisor
     _ = _ := by rw [div_div_eq_mul_div]
 
+/-- The Diophantine inverse simultaneously solves the single-mode homological
+equation and obeys its polynomial small-divisor bound. -/
+theorem kam_homological_mode_solution {n : ℕ} (k : Fin n → ℤ) (a : ℂ)
+    (θ ω : Fin n → ℝ) (γ τ : ℝ) (hγ : 0 < γ)
+    (hSmallDivisor : γ / kamLatticeWeight τ k ≤ |kamFrequencyDivisor k ω|) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => (a / ((kamFrequencyDivisor k ω : ℂ) * I)) *
+      kamFourierPhase k (fun i => θ i + s * ω i))
+      (a * kamFourierPhase k (fun i => θ i + t * ω i)) t ∧
+    ‖a / ((kamFrequencyDivisor k ω : ℂ) * I)‖ ≤
+      ‖a‖ * kamLatticeWeight τ k / γ := by
+  constructor
+  · have h := kam_phase_directional_derivative k θ ω t
+    have hw : 0 < kamLatticeWeight τ k := by unfold kamLatticeWeight; positivity
+    have hd : 0 < γ / kamLatticeWeight τ k := div_pos hγ hw
+    have hdiv : 0 < |kamFrequencyDivisor k ω| := hd.trans_le hSmallDivisor
+    have hne : (kamFrequencyDivisor k ω : ℂ) * I ≠ 0 := by
+      exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (abs_pos.mp hdiv)) I_ne_zero
+    convert (h.const_mul (a / ((kamFrequencyDivisor k ω : ℂ) * I))) using 1
+    have hd0 : (kamFrequencyDivisor k ω : ℂ) ≠ 0 := by
+      intro hz
+      apply hne
+      simp [hz]
+    field_simp [hne]
+  · exact kam_homological_coefficient_bound k ω a γ τ hγ hSmallDivisor
+
 set_option maxHeartbeats 800000 in
 /-- The Fourier homological equation holds along every unperturbed torus orbit. -/
 theorem kam_fourier_homological_equation {n : ℕ}

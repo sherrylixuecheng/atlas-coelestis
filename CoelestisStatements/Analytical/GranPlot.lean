@@ -1,0 +1,85 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Gran plot for a strong acid titrated with a strong base
+
+**Theory.** A volume `V₀` of a strong monoprotic acid of concentration `C_a` is titrated with a
+strong base of concentration `C_b`; after adding a volume `v` of titrant the solution has total
+volume `V₀ + v`. Before the equivalence point Gran (1952) plots `(V₀ + v)·10^(−pH)` against `v`:
+the points lie on a straight line of slope `−C_b` that meets the axis at the equivalence volume
+`V_eq = C_a V₀ / C_b`.
+
+**Setting and assumptions.** Ideal solution (activities equal concentrations, so `h = 10^(−pH)`
+is the hydronium concentration); complete dissociation of acid and base; volumes are additive,
+so the dilution factors are `V₀/(V₀ + v)` and `v/(V₀ + v)`; water autoprotolysis with ion product
+`K_w`. The only chemistry used is the exact charge balance
+`h + C_b v/(V₀ + v) = C_a V₀/(V₀ + v) + K_w/h`, taken as the hypothesis `hCharge`.
+
+**Version.** Exact version with dilution. The corrected Gran function
+`(V₀ + v)(10^(−pH) − K_w 10^(pH))` equals `C_b (V_eq − v)` exactly, at every point of the titration.
+The plain Gran function `(V₀ + v) 10^(−pH)` exceeds this line by the hydroxide term
+`(V₀ + v) K_w 10^(pH)`, so it is exactly linear when hydroxide is neglected (`K_w = 0`), the
+textbook approximation valid well before the equivalence point.
+
+**Proof sketch.** Multiply the charge balance by `V₀ + v > 0` and use `K_w / 10^(−pH) = K_w 10^(pH)`.
+
+**Not covered.** Activity coefficients and ionic-strength corrections, weak acids or bases
+(Gran functions for Henderson–Hasselbalch regions), the branch after equivalence
+(`(V₀ + v) 10^(pH − pK_w)`), electrode calibration and least-squares fitting of the line.
+
+Direction 25 (analytical chemistry). Written by Claude Opus 5.5 medium.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.Analytical
+
+/-- Equivalence volume `V_eq = C_a V₀ / C_b` of a strong acid titrated with a strong base. -/
+noncomputable def granEquivalenceVolume (Ca V0 Cb : ℝ) : ℝ :=
+  Ca * V0 / Cb
+
+/-- Gran function `(V₀ + v) 10^(−pH)` before the equivalence point. -/
+noncomputable def granFunction (V0 v pH : ℝ) : ℝ :=
+  (V0 + v) * (10 : ℝ) ^ (-pH)
+
+/-- Exact charge balance after adding volume `v` of strong base (concentration `C_b`) to volume
+`V₀` of strong acid (concentration `C_a`), with ideal activities and additive volumes:
+`[H⁺] + [Na⁺] = [Cl⁻] + [OH⁻]`, `[H⁺] = 10^(−pH)`, `[OH⁻] = K_w / [H⁺]`. -/
+def StrongTitrationChargeBalance (V0 Ca Cb Kw v pH : ℝ) : Prop :=
+  (10 : ℝ) ^ (-pH) + Cb * v / (V0 + v) = Ca * V0 / (V0 + v) + Kw / (10 : ℝ) ^ (-pH)
+
+/-- **Exact corrected Gran line.** Under the charge balance with dilution, the corrected Gran
+function `(V₀ + v)(10^(−pH) − K_w 10^(pH))` equals `C_b (V_eq − v)`: it is affine in `v` with
+slope `−C_b` and vanishes exactly at the equivalence volume. -/
+theorem gran_corrected_line {V0 Ca Cb Kw v pH : ℝ} (hVol : 0 < V0 + v) (hCb : 0 < Cb)
+    (hCharge : StrongTitrationChargeBalance V0 Ca Cb Kw v pH) :
+    (V0 + v) * ((10 : ℝ) ^ (-pH) - Kw * (10 : ℝ) ^ pH) =
+      Cb * (granEquivalenceVolume Ca V0 Cb - v) := by
+  sorry
+
+/-- **Gran function decomposition.** Under the charge balance, the Gran function is the Gran line
+`C_b (V_eq − v)` plus the hydroxide term `(V₀ + v) K_w 10^(pH)`. -/
+theorem granFunction_eq_line_add {V0 Ca Cb Kw v pH : ℝ} (hVol : 0 < V0 + v) (hCb : 0 < Cb)
+    (hCharge : StrongTitrationChargeBalance V0 Ca Cb Kw v pH) :
+    granFunction V0 v pH =
+      Cb * (granEquivalenceVolume Ca V0 Cb - v) + (V0 + v) * Kw * (10 : ℝ) ^ pH := by
+  sorry
+
+/-- **Gran plot (hydroxide neglected).** If water autoprotolysis is neglected (`K_w = 0`), the
+Gran function `(V₀ + v) 10^(−pH)` is exactly `C_b (V_eq − v)`; in particular it vanishes if and
+only if `v = V_eq`. -/
+theorem granFunction_linear_of_no_hydroxide {V0 Ca Cb Kw v pH : ℝ} (hVol : 0 < V0 + v)
+    (hCb : 0 < Cb) (hNoOH : Kw = 0)
+    (hCharge : StrongTitrationChargeBalance V0 Ca Cb Kw v pH) :
+    granFunction V0 v pH = Cb * (granEquivalenceVolume Ca V0 Cb - v) ∧
+      (granFunction V0 v pH = 0 ↔ v = granEquivalenceVolume Ca V0 Cb) := by
+  sorry
+
+/-- **Gran function lies above the line.** With a nonnegative ion product, the Gran function is
+never below the Gran line `C_b (V_eq − v)`; the excess is the hydroxide term. -/
+theorem granFunction_ge_line {V0 Ca Cb Kw v pH : ℝ} (hVol : 0 < V0 + v) (hCb : 0 < Cb)
+    (hKw : 0 ≤ Kw) (hCharge : StrongTitrationChargeBalance V0 Ca Cb Kw v pH) :
+    Cb * (granEquivalenceVolume Ca V0 Cb - v) ≤ granFunction V0 v pH := by
+  sorry
+
+end Coelestis.Analytical

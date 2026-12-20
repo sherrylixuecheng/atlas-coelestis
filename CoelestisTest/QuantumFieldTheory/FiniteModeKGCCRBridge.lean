@@ -1,0 +1,7 @@
+import Coelestis.QuantumFieldTheory.FiniteModeKGCCRBridge
+set_option autoImplicit false
+namespace Coelestis.QuantumFieldTheory
+#check finiteKGOperatorKernel_operator_identity
+#check finiteKGOperatorKernel_solves_left_zero
+#check finiteKGOperatorKernel_equal_time_of_odd
+end Coelestis.QuantumFieldTheory

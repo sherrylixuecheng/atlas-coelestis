@@ -34,6 +34,34 @@ theorem dimer_exchange_ground_singlet {J : ℝ} (hJ : 0 < J) (v : Fin 4 → ℝ)
     -(3 * J / 4) * dimerNormSq v ≤ dimerExchangeEnergy J v ∧
       (dimerExchangeEnergy J v = -(3 * J / 4) * dimerNormSq v ↔
         dimerTotalSpinSq v = 0) := by
-  sorry
+  have hdecomp : dimerExchangeEnergy J v - (-(3 * J / 4) * dimerNormSq v) =
+      J * (v 0 ^ 2 + v 3 ^ 2 + (v 1 + v 2) ^ 2 / 2) := by
+    unfold dimerExchangeEnergy dimerNormSq
+    ring
+  have hnonneg : 0 ≤ J * (v 0 ^ 2 + v 3 ^ 2 + (v 1 + v 2) ^ 2 / 2) := by positivity
+  refine ⟨by linarith, ?_⟩
+  constructor
+  · intro heq
+    have hsum : v 0 ^ 2 + v 3 ^ 2 + (v 1 + v 2) ^ 2 / 2 = 0 := by
+      rw [heq, sub_self, eq_comm, mul_eq_zero] at hdecomp
+      exact hdecomp.resolve_left hJ.ne'
+    have h00 : v 0 ^ 2 = 0 :=
+      le_antisymm (by nlinarith [sq_nonneg (v 3), sq_nonneg (v 1 + v 2)]) (sq_nonneg _)
+    have h33 : v 3 ^ 2 = 0 :=
+      le_antisymm (by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1 + v 2)]) (sq_nonneg _)
+    have h12 : (v 1 + v 2) ^ 2 = 0 :=
+      le_antisymm (by nlinarith [sq_nonneg (v 0), sq_nonneg (v 3)]) (sq_nonneg _)
+    have h0 : v 0 = 0 := by simpa using h00
+    have h3 : v 3 = 0 := by simpa using h33
+    have hsum12 : v 1 + v 2 = 0 := by simpa using h12
+    ext i
+    fin_cases i <;> simp [dimerTotalSpinSq, h0, h3, hsum12]
+  · intro hspin
+    have h0 := congrFun hspin 0
+    have h1 := congrFun hspin 1
+    have h3 := congrFun hspin 3
+    simp [dimerTotalSpinSq] at h0 h1 h3
+    rw [h0, h3, h1] at hdecomp
+    linarith
 
 end Coelestis.CondensedMatter

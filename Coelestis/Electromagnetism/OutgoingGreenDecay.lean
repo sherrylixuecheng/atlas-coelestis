@@ -1,5 +1,6 @@
 import Mathlib
 import Coelestis.Electromagnetism.RadiationFluxCancellation
+import Coelestis.Electromagnetism.KirchhoffBoxRepresentation
 
 /-!
 # EL-46 · Outgoing Green representation and magnetic radiation bounds
@@ -17,6 +18,8 @@ open Filter MeasureTheory Matrix
 open scoped Topology
 
 namespace Coelestis.Electromagnetism
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 /-- Outgoing scalar Helmholtz potential with the fixed factor 1/(4π) absorbed into the source. -/
 noncomputable def outgoingGreenPotential {V : Type*} [NormedAddCommGroup V] [MeasurableSpace V]
@@ -49,6 +52,83 @@ theorem outgoingGreen_scaled_bound {V : Type*} [NormedAddCommGroup V] [Measurabl
     _ ≤ ‖x‖ * ((2 / ‖x‖) * ∫ y, ‖J y‖ ∂μ) :=
       mul_le_mul_of_nonneg_left hMajor (norm_nonneg _)
     _ = _ := by field_simp [hx.ne']
+
+/-- A vector of componentwise outgoing Green potentials obeys the corresponding
+`O(1/r)` bound after summing component norms. -/
+theorem outgoingGreen_vector_scaled_bound
+    {V : Type*} [NormedAddCommGroup V] [MeasurableSpace V]
+    (μ : Measure V) (k : ℝ) (J : Fin 3 → V → ℂ) (x : V) (a : ℝ)
+    (hJ : ∀ i, Integrable (J i) μ)
+    (hSupport : ∀ i y, a < ‖y‖ → J i y = 0)
+    (hx : 0 < ‖x‖) (hfar : 2 * a ≤ ‖x‖) :
+    ‖x‖ * (∑ i, ‖outgoingGreenPotential μ k (J i) x‖) ≤
+      2 * ∑ i, ∫ y, ‖J i y‖ ∂μ := by
+  rw [Finset.mul_sum]
+  calc
+    ∑ i, ‖x‖ * ‖outgoingGreenPotential μ k (J i) x‖ ≤
+        ∑ i, 2 * ∫ y, ‖J i y‖ ∂μ := by
+      apply Finset.sum_le_sum (s := Finset.univ)
+      intro i hi
+      exact outgoingGreen_scaled_bound μ k (J i) x a (hJ i) (hSupport i) hx hfar
+    _ = 2 * ∑ i, ∫ y, ‖J i y‖ ∂μ := by rw [Finset.mul_sum]
+
+/- The Maxwell-to-Green representation is kept explicit.  This theorem transfers
+the componentwise Green estimate to a named electric field once that
+representation has been established for the chosen Maxwell model. -/
+theorem maxwell_electric_scaled_bound_of_green_representation
+    {V : Type*} [NormedAddCommGroup V] [MeasurableSpace V]
+    (μ : Measure V) (k : ℝ) (J : Fin 3 → V → ℂ)
+    (E : Fin 3 → V → ℂ) (x : V) (a CE : ℝ)
+    (hJ : ∀ i, Integrable (J i) μ)
+    (hSupport : ∀ i y, a < ‖y‖ → J i y = 0)
+    (hRep : ∀ i, E i x = outgoingGreenPotential μ k (J i) x)
+    (hx : 0 < ‖x‖) (hfar : 2 * a ≤ ‖x‖) :
+    ‖x‖ * (∑ i, ‖E i x‖) ≤ 2 * ∑ i, ∫ y, ‖J i y‖ ∂μ := by
+  simpa only [hRep] using
+    outgoingGreen_vector_scaled_bound μ k J x a hJ hSupport hx hfar
+
+/- A finite-box Helmholtz representation for each electric component.  This is
+the representation bridge available without claiming that the boundary data
+already equal an outgoing volume-source Green potential. -/
+theorem maxwell_component_kirchhoff_box_representation
+    (k : ℝ) (E : E3 → Fin 3 → ℂ) (x₀ : E3) (a b : Fin 3 → ℝ)
+    (hE : ∀ i, ContDiff ℝ 2 (fun x => E x i))
+    (hInside : ∀ j, a j < x₀ j ∧ x₀ j < b j)
+    (hHelmholtz : ∀ i x, (∀ j, x j ∈ Set.Icc (a j) (b j)) →
+      kirchhoffLaplacian3 (fun y => E y i) x + (k : ℂ) ^ 2 * E x i = 0) :
+    ∀ i : Fin 3, E x₀ i =
+      ∑ j : Fin 3,
+        ((∫ z in Set.Icc (a ∘ j.succAbove) (b ∘ j.succAbove),
+          kirchhoffGreenFlux3 (fun y => kirchhoffGreen3 k (y - x₀))
+            (fun x => E x i) j (WithLp.toLp 2 (Fin.insertNth j (b j) z))) -
+         ∫ z in Set.Icc (a ∘ j.succAbove) (b ∘ j.succAbove),
+          kirchhoffGreenFlux3 (fun y => kirchhoffGreen3 k (y - x₀))
+            (fun x => E x i) j (WithLp.toLp 2 (Fin.insertNth j (a j) z))) := by
+  intro i
+  apply kirchhoff_box_representation k (fun x => E x i) x₀ a b (hE i) hInside
+  intro x hx
+  exact hHelmholtz i x hx
+
+/-- A Green representation supplies the componentwise scaled electric bounds
+needed by the radiating-box reciprocity estimate. -/
+theorem maxwell_green_representation_component_bound
+    {V : Type*} [NormedAddCommGroup V] [MeasurableSpace V]
+    (μ : Measure V) (k : ℝ) (J : Fin 3 → V → ℂ)
+    (E : Fin 3 → V → ℂ) (x : V) (a CE : ℝ)
+    (hJ : ∀ i, Integrable (J i) μ)
+    (hSupport : ∀ i y, a < ‖y‖ → J i y = 0)
+    (hRep : ∀ i, E i x = outgoingGreenPotential μ k (J i) x)
+    (hx : 0 < ‖x‖) (hfar : 2 * a ≤ ‖x‖)
+    (hCE : 2 * ∑ i, ∫ y, ‖J i y‖ ∂μ ≤ CE) :
+    ∀ i, ‖(‖x‖ : ℂ) * E i x‖ ≤ CE := by
+  intro i
+  have hsum := maxwell_electric_scaled_bound_of_green_representation μ k J E x a CE
+    hJ hSupport hRep hx hfar
+  have hi : ‖x‖ * ‖E i x‖ ≤ ‖x‖ * (∑ j, ‖E j x‖) := by
+    gcongr
+    exact Finset.single_le_sum (fun j _ => norm_nonneg _) (Finset.mem_univ i)
+  have hreal : ‖x‖ * ‖E i x‖ ≤ CE := hi.trans (hsum.trans hCE)
+  simpa [norm_mul, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)] using hreal
 
 /-- The outgoing Maxwell residual and the bound on the scaled electric components
 control the scaled magnetic components. All vectors in this statement are already
@@ -105,5 +185,11 @@ theorem reciprocity_source_eq_zero_of_outgoing_electric
     apply integral_congr_ae
     filter_upwards with s
     exact reciprocity_radiation_cancellation (n s) (E₁ r s) (H₁ r s) (E₂ r s) (H₂ r s) Z
+
+/-- The scaled Green bound has a nonnegative right-hand side. -/
+theorem outgoingGreen_scaled_bound_rhs_nonneg {V : Type*} [NormedAddCommGroup V]
+    [MeasurableSpace V] (μ : Measure V) (J : V → ℂ) :
+    0 ≤ 2 * ∫ y, ‖J y‖ ∂μ := by
+  positivity
 
 end Coelestis.Electromagnetism

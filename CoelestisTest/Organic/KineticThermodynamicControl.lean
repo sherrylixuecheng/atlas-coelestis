@@ -1,4 +1,5 @@
 import Coelestis.Organic.KineticThermodynamicControl
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Tests for kinetic versus thermodynamic control
@@ -30,8 +31,10 @@ theorem hasDerivAt_decay (x : ℝ) :
 
 theorem hA : ∀ t, HasDerivAt A₁ (-(2 + 1) * A₁ t) t := by
   intro t
-  convert hasDerivAt_decay t using 1
-  simp only [A₁]; ring
+  have e : -(2 + 1) * A₁ t = exp (-3 * t) * (-3) := by
+    simp only [A₁]; ring
+  rw [e]
+  exact hasDerivAt_decay t
 
 theorem hB : ∀ t, HasDerivAt B₁ (2 * A₁ t) t := by
   intro t
@@ -50,11 +53,10 @@ example : B₁ 1 / C₁ 1 = 2 ∧ (2 + 1) * B₁ 1 = 2 * (A₁ 0 - A₁ 1) := by
   have hB0 : B₁ 0 = 0 := by simp [B₁]
   have hC0 : C₁ 0 = 0 := by simp [C₁]
   have hC1 : C₁ 1 ≠ 0 := by
-    have : exp (-3 * (1 : ℝ)) < 1 := Real.exp_lt_one.2 (by norm_num)
+    have : exp (-3 * (1 : ℝ)) < 1 := Real.exp_lt_one_iff.2 (by norm_num)
+    apply ne_of_gt
     simp only [C₁]
-    intro h
-    have : 1 - exp (-3 * (1 : ℝ)) = 0 := by linarith
-    linarith
+    exact mul_pos (by norm_num) (by linarith)
   refine ⟨?_, kineticControl_fraction hA hB hB0 1⟩
   rw [kineticControl_div hB hC hB0 hC0 one_ne_zero hC1]
   norm_num

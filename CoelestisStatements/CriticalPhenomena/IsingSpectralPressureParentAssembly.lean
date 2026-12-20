@@ -1,0 +1,6 @@
+import CoelestisStatements.CriticalPhenomena.IsingSpectralPressureBridge
+set_option autoImplicit false
+namespace Coelestis.CriticalPhenomena
+theorem ising_spectral_pressure_parent_bridge : _ := by
+  exact ising_finite_width_spectral_pressure_bridge
+end Coelestis.CriticalPhenomena

@@ -1,6 +1,8 @@
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # Dalton's law of multiple proportions from integer formulas
@@ -48,7 +50,6 @@ theorem sample_mass_ratio {MA MB w N : ℝ} {m n : ℕ} (hMA : 0 < MA) (hN : 0 <
   unfold combiningMass
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
   field_simp
-  ring
 
 /-- **Law of multiple proportions.** For compounds `A_{m₁}B_{n₁}` and `A_{m₂}B_{n₂}` with positive
 subscripts and positive atomic masses, the masses of `B` combining with the same mass `w > 0`
@@ -63,7 +64,6 @@ theorem multiple_proportions {w MA MB : ℝ} {m₁ n₁ m₂ n₂ : ℕ} (hw : 0
   have hn₂' : (0 : ℝ) < n₂ := by exact_mod_cast hn₂
   push_cast
   field_simp
-  ring
 
 /-- **Multiple proportions as a rational ratio.** The ratio of combining masses is a rational
 number `q` whose reduced numerator divides `n₁ m₂` and whose reduced denominator divides

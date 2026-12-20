@@ -13,7 +13,7 @@ the strong Szegő determinant limit.
 -/
 
 set_option autoImplicit false
-namespace Coelestis.CriticalPhenomena
+namespace CoelestisStatements.CriticalPhenomena
 
 local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 
@@ -24,6 +24,27 @@ theorem ising_log_symbol_szego_energy {k : ℝ} (hk : |k| < 1) :
         (‖AddCircle.fourierCoeff (isingDiagonalLogSymbol k) (j + 1 : ℕ)‖ ^ 2 +
           ‖AddCircle.fourierCoeff (isingDiagonalLogSymbol k) (-((j + 1 : ℕ) : ℤ))‖ ^ 2))
       (-(Real.log (1 - k ^ 2) / 2)) := by
-  sorry
+  have h := (ising_diagonal_szego_hasSum hk).mul_left (-2 : ℝ)
+  convert h using 1
+  · funext j
+    let n : ℕ := j + 1
+    obtain ⟨hp, hm⟩ := (ising_diagonal_log_symbol_fourier hk).2 n (by dsimp [n]; positivity)
+    change ((n : ℝ)) *
+      (‖AddCircle.fourierCoeff (isingDiagonalLogSymbol k) (n : ℤ)‖ ^ 2 +
+        ‖AddCircle.fourierCoeff (isingDiagonalLogSymbol k) (-(n : ℤ))‖ ^ 2) =
+      -2 * isingDiagonalSzegoTerm k j
+    rw [hp, hm, norm_neg, norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs]
+    have hd : ‖(2 : ℂ) * n‖ = 2 * (n : ℝ) := by
+      rw [norm_mul]
+      simp
+    rw [hd]
+    unfold isingDiagonalSzegoTerm
+    change (n : ℝ) * ((|k| ^ n / (2 * (n : ℝ))) ^ 2 +
+      (|k| ^ n / (2 * (n : ℝ))) ^ 2) = -2 * (-(k ^ (2 * n)) / (4 * (n : ℕ)))
+    rw [div_pow, ← pow_mul |k| n 2, Nat.mul_comm n 2, pow_mul |k| 2 n, sq_abs, pow_mul k 2 n]
+    have hn : (n : ℝ) ≠ 0 := by dsimp [n]; positivity
+    field_simp [hn]
+    <;> ring
+  · ring
 
-end Coelestis.CriticalPhenomena
+end CoelestisStatements.CriticalPhenomena

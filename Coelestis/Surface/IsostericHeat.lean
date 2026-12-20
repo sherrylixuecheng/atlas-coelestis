@@ -51,8 +51,8 @@ noncomputable def isostericPressure (K₀ q R θ T : ℝ) : ℝ :=
   θ / ((1 - θ) * langmuirConstant K₀ q R T)
 
 /-- **The Langmuir isostere.** At fixed temperature, a pressure `P ≥ 0` gives Langmuir coverage
-`θ ∈ (0, 1)` if and only if it is the isosteric pressure `θ / ((1 − θ) K(T))`. -/
-theorem langmuir_isostere_iff {K₀ q R θ T P : ℝ} (hK₀ : 0 < K₀) (hθ0 : 0 < θ) (hθ1 : θ < 1)
+`θ < 1` if and only if it is the isosteric pressure `θ / ((1 − θ) K(T))`. -/
+theorem langmuir_isostere_iff {K₀ q R θ T P : ℝ} (hK₀ : 0 < K₀) (hθ1 : θ < 1)
     (hP : 0 ≤ P) :
     langmuirCoverage (langmuirConstant K₀ q R T) P = θ ↔ P = isostericPressure K₀ q R θ T := by
   unfold langmuirCoverage isostericPressure

@@ -72,4 +72,12 @@ theorem anderson_forbidden_region_exp_decay (V u : ℕ → ℝ) (E r : ℝ)
   obtain ⟨N, hN⟩ := eventually_atTop.mp hsmall
   exact (not_lt_of_ge (hall N).1) (hN _ (by omega))
 
+theorem anderson_forbidden_region_exp_decay_at_zero (V u : ℕ → ℝ) (E r : ℝ)
+    (hr : 0 < r) (hr₁ : r < 1)
+    (hrec : ∀ n, u (n + 2) + u n = (E - V (n + 1)) * u (n + 1))
+    (hgap : ∀ n, r + r⁻¹ ≤ |E - V (n + 1)|)
+    (hzero : Tendsto u atTop (𝓝 0)) :
+    |u 0| ≤ |u 0| * r ^ 0 := by
+  simpa using (anderson_forbidden_region_exp_decay V u E r hr hr₁ hrec hgap hzero 0)
+
 end Coelestis.CondensedMatter

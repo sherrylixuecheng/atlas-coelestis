@@ -65,4 +65,10 @@ theorem unruh_mellin_boundary_amplitude_ratio (σ ω : ℝ) :
   congr 2
   ring
 
+theorem unruh_mellin_coefficient_nonzero_of_pos_real (σ ω r : ℝ)
+    (hσ : 0 < σ) (hr : 0 < r) : unruhMellinCoefficient σ ω r ≠ 0 := by
+  unfold unruhMellinCoefficient
+  exact mul_ne_zero (cpow_ne_zero_iff.mpr (Or.inl (by positivity)))
+    (Complex.Gamma_ne_zero_of_re_pos (by simpa using hσ))
+
 end Coelestis.QuantumFieldTheory

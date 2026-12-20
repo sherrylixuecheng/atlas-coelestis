@@ -5,6 +5,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # The weak mixing angle `sin²θ_W = 3/8` at the SU(5) unification scale

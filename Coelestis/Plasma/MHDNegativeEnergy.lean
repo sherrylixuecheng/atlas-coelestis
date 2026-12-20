@@ -66,4 +66,20 @@ theorem mhd_displacement_sq_ge_of_release_from_rest
     mul_zero, add_zero] at h
   linarith
 
+/-- A strictly negative initial potential energy gives strict growth at every
+positive time under the same release-from-rest hypotheses. -/
+theorem mhd_displacement_sq_gt_of_negative_potential
+    (A : H →L[ℝ] H) (hSym : ∀ x y, ⟪A x, y⟫_ℝ = ⟪x, A y⟫_ℝ)
+    (q v : ℝ → H) (hq : ∀ t, HasDerivAt q (v t) t)
+    (hv : ∀ t, HasDerivAt v (-A (q t)) t) (hRest : v 0 = 0)
+    {t : ℝ} (ht : 0 < t)
+    (hNeg : ⟪q 0, A (q 0)⟫_ℝ < 0) :
+    ‖q 0‖ ^ 2 < ‖q t‖ ^ 2 := by
+  have hbound := mhd_displacement_sq_ge_of_release_from_rest
+    A hSym q v hq hv hRest ht.le
+  have ht2 : 0 < t ^ 2 := sq_pos_of_pos ht
+  have hgain : 0 < -⟪q 0, A (q 0)⟫_ℝ * t ^ 2 :=
+    mul_pos (neg_pos.mpr hNeg) ht2
+  linarith
+
 end Coelestis.Plasma

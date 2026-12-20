@@ -6,6 +6,9 @@ set_option autoImplicit false
 open scoped InnerProductSpace
 namespace Coelestis.QuantumFieldTheory
 
+#check axial_operator_matrix_element_covariance
+#check weinberg_witten_operator_forward_generator
+
 example (θ : ℝ) :
     (LinearMap.id : ℂ →ₗ[ℂ] ℂ) 1 = axialRotationPhase 0 (θ / 2) • (1 : ℂ) := by
   simp [axialRotationPhase]

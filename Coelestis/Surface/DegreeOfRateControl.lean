@@ -82,18 +82,20 @@ theorem degreeOfRateControl_sum (r : (ι → ℝ) → ℝ) (k : ι → ℝ) (hDi
   unfold degreeOfRateControl
   calc ∑ i, k i / r k * L (Pi.single i 1)
       = (∑ i, k i * L (Pi.single i 1)) / r k := by
-        rw [Finset.sum_div]
+        rw [div_eq_mul_inv, Finset.sum_mul]
         refine Finset.sum_congr rfl fun i _ => ?_
         ring
     _ = 1 := by rw [← hexpand, hEuler, div_self hRate]
 
+omit [DecidableEq ι] in
 /-- The serial turnover is homogeneous of degree one in the rate constants. -/
-theorem serialTurnover_smul (k : ι → ℝ) {t : ℝ} (ht : 0 < t) :
+theorem serialTurnover_smul (k : ι → ℝ) (t : ℝ) :
     serialTurnover (t • k) = t * serialTurnover k := by
   unfold serialTurnover
   simp only [Pi.smul_apply, smul_eq_mul, mul_inv]
   rw [← Finset.mul_sum, mul_inv, inv_inv]
 
+omit [DecidableEq ι] in
 /-- The serial turnover is differentiable at positive rate constants. -/
 theorem serialTurnover_differentiableAt [Nonempty ι] {k : ι → ℝ} (hk : ∀ i, 0 < k i) :
     DifferentiableAt ℝ serialTurnover k := by
@@ -125,7 +127,7 @@ theorem serial_degreeOfRateControl [Nonempty ι] {k : ι → ℝ} (hk : ∀ i, 0
   have hsum : ∑ j, -(e j) / (k j + 0 * e j) ^ 2 = -((k i) ^ 2)⁻¹ := by
     simp only [zero_mul, add_zero]
     rw [Finset.sum_eq_single i]
-    · simp [e]
+    · simp [e]; ring
     · intro j _ hji; simp [e, hji]
     · simp
   rw [hsum] at hinner
@@ -155,6 +157,6 @@ theorem serial_degreeOfRateControl_pos_sum [Nonempty ι] {k : ι → ℝ} (hk : 
     exact div_pos (inv_pos.2 hS) (hk i)
   · exact degreeOfRateControl_sum serialTurnover k (serialTurnover_differentiableAt hk)
       (by unfold serialTurnover; exact (inv_pos.2 hS).ne')
-      (fun t ht => serialTurnover_smul k ht)
+      (fun t _ => serialTurnover_smul k t)
 
 end Coelestis.Surface

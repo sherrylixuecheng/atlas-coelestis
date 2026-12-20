@@ -72,4 +72,8 @@ theorem stationary_expected_periodogram {Ω : Type*} [MeasurableSpace Ω]
     ring
   simp_rw [hPoint, integral_const_mul, hStationary]
 
+theorem stationary_periodogram_phase_norm (ν t : ℝ) :
+    ‖dipolePeriodogramPhase ν t‖ = 1 := by
+  simp [dipolePeriodogramPhase, Complex.norm_exp]
+
 end Coelestis.Spectroscopy

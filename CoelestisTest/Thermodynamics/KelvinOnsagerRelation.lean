@@ -1,4 +1,5 @@
 import Coelestis.Thermodynamics.KelvinOnsagerRelation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Tests for the second Kelvin relation
@@ -30,7 +31,7 @@ noncomputable def LB (B : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![2, 3 + B; 3 - 
 
 example : peltier (LB 1) = 2 * seebeck (LB (-1)) 2 :=
   peltier_eq_mul_seebeck_reverse (fun B => -B) LB (fun _ => 1) (fun _ => Or.inl rfl) rfl
-    (fun B i j => by fin_cases i <;> fin_cases j <;> simp [LB] <;> ring) (by norm_num) 1
+    (fun B i j => by (fin_cases i <;> fin_cases j <;> simp [LB]); ring) (by norm_num) 1
     (by norm_num [LB])
 
 example : peltier (LB 1) = 1 ∧ peltier (LB 1) ≠ 2 * seebeck (LB 1) 2 := by

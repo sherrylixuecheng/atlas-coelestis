@@ -60,4 +60,10 @@ theorem analytic_quadratic_charge_isotropic
     (fun i => conserves _ (Or.inl (mem_range_self i)))
     (fun i j distinct => conserves _ (Or.inr ⟨i, j, distinct, rfl⟩))
 
+/-- At a live amplitude point the charge defect vanishes before analytic continuation. -/
+theorem scattering_channel_charge_at_live_point {A : ℝ → ℂ} {D : ℝ → ℝ}
+    (hw : ∀ t, A t * (D t : ℂ) = 0) {t : ℝ} (hA : A t ≠ 0) : D t = 0 := by
+  have hzero := (mul_eq_zero.mp (hw t)).resolve_left hA
+  simpa using congrArg Complex.re hzero
+
 end Coelestis.QuantumFieldTheory

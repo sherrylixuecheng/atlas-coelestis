@@ -7,7 +7,8 @@ import re
 from screen import local, original_public
 from sweep import OUT, ROOT
 
-SELECTION = ROOT / "census/survey/physical-selection.csv"
+SELECTION = ROOT / "census/survey/physical-selection.local.csv"
+FIELDS = ["priority", "repository", "revision", "version", "path", "line", "declaration", "field", "result", "scope"]
 
 
 def eligible(meta, repo, status):
@@ -40,17 +41,25 @@ def selected(folder, known, records):
 
 
 def main():
-    with SELECTION.open() as f:
-        reader = csv.DictReader(f)
-        rows = list(selected(OUT, local(), reader))
-        fields = [*reader.fieldnames, "atlas", "source"]
+    supplied = SELECTION.is_file()
+    rows = []
+    if supplied:
+        with SELECTION.open(newline="") as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames != FIELDS:
+                raise ValueError(f"Invalid selection header in {SELECTION}")
+            rows = list(selected(OUT, local(), reader))
+    fields = [*FIELDS, "atlas", "source"]
     with (OUT / "physical.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     lines = ["# 物质科学 · 上游入库候选", "",
              "仅收录已定位到具体 Lean 声明的非分叉项目。优先级仅用于安排复验，不能代替科学审核。", ""]
-    if not rows:
+    if not supplied:
+        print("No local selection supplied. Skipping declaration screening.")
+        lines.append("未提供本地选录表，本次未筛选声明。")
+    elif not rows:
         lines.append("本轮精选清单已无待处理的仓库。此处只跟踪精选项目，不代表已覆盖全部 GitHub 仓库或库内所有定理。")
     for priority, label in [("P0", "优先复验"), ("P1", "核查条件与依赖"), ("compare", "先与现有命题对照")]:
         if not any(row["priority"] == priority for row in rows):

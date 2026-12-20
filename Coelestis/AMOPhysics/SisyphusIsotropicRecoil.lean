@@ -39,4 +39,9 @@ theorem isotropic_recoil_diffusion (p R : ℝ) :
   rw [(isotropic_axial_recoil_moments p).2.2]
   ring
 
+theorem isotropic_recoil_diffusion_zero_momentum (R : ℝ) :
+    R * isotropicAxialRecoilMoment 0 2 / 2 = 0 := by
+  rw [(isotropic_axial_recoil_moments 0).2.2]
+  norm_num
+
 end Coelestis.AMOPhysics

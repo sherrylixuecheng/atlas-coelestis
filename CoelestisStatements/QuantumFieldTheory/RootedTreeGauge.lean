@@ -35,14 +35,30 @@ theorem basedTreeGauge_fixes (parent : ℕ → ℕ) (hParent : ∀ n, parent n �
     (U : ℕ → G) :
     basedTreeGauge parent hParent U 0 = 1 ∧
     ∀ n, treeGaugeLink parent (basedTreeGauge parent hParent U) U n = 1 := by
-  sorry
+  constructor
+  · simp [basedTreeGauge]
+  · intro n
+    rw [treeGaugeLink, basedTreeGauge]
+    group
 
 /-- Fixing the root removes all residual gauge transformations on the tree. -/
 theorem basedTreeGauge_unique (parent : ℕ → ℕ) (hParent : ∀ n, parent n ≤ n)
     (U g : ℕ → G) (hg₀ : g 0 = 1)
     (hg : ∀ n, treeGaugeLink parent g U n = 1) :
     g = basedTreeGauge parent hParent U := by
-  sorry
+  funext n
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    cases n with
+    | zero => simpa [basedTreeGauge] using hg₀
+    | succ n =>
+      have hrec : g (n + 1) = g (parent n) * (U n)⁻¹ := by
+        calc
+          _ = treeGaugeLink parent g U n * g (parent n) * (U n)⁻¹ := by
+            unfold treeGaugeLink
+            group
+          _ = _ := by rw [hg n, one_mul]
+      rw [basedTreeGauge, hrec, ih _ (Nat.lt_succ_of_le (hParent n))]
 
 /-- The canonical representative is unchanged by based gauge transformations.
 The gauge at each vertex transforms by right multiplication by the inverse
@@ -51,6 +67,14 @@ theorem basedTreeGauge_covariant (parent : ℕ → ℕ) (hParent : ∀ n, parent
     (U k : ℕ → G) (hk : k 0 = 1) :
     basedTreeGauge parent hParent (treeGaugeLink parent k U) =
       fun n => basedTreeGauge parent hParent U n * (k n)⁻¹ := by
-  sorry
+  symm
+  apply basedTreeGauge_unique
+  · simp [basedTreeGauge, hk]
+  · intro n
+    calc
+      _ = treeGaugeLink parent (basedTreeGauge parent hParent U) U n := by
+        simp only [treeGaugeLink]
+        group
+      _ = 1 := (basedTreeGauge_fixes parent hParent U).2 n
 
 end Coelestis.QuantumFieldTheory

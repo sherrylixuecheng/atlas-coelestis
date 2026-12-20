@@ -55,4 +55,25 @@ theorem simon_lieb_articulation_factorization {L R : Type*} [Fintype L] [Fintype
     exact mul_ne_zero (by norm_num) (mul_ne_zero hZL hZR)
   field_simp [hne] <;> ring
 
+theorem simon_lieb_articulation_zero_observable {L R : Type*} [Fintype L] [Fintype R]
+    (flipL : L ≃ L) (flipR : R ≃ R)
+    (wL : Bool → L → ℝ) (wR : Bool → R → ℝ)
+    (hL : ∀ x, wL false x = wL true (flipL x))
+    (hR : ∀ y, wR false y = wR true (flipR y))
+    (hZL : ∑ x, wL true x ≠ 0) (hZR : ∑ y, wR true y ≠ 0) :
+    ((∑ b : Bool, (if b then 1 else -1) * (∑ x, wL b x) * ∑ y, wR b y) /
+      (∑ b : Bool, (∑ x, wL b x) * (∑ y, wR b y))) = 0 ∧
+      (∑ b : Bool, (∑ x, wL b x) * (∑ y, wR b y)) ≠ 0 := by
+  have hZ₁ : (∑ x, wL false x) = ∑ x, wL true x := by
+    simp_rw [hL]
+    exact flipL.sum_comp (wL true)
+  have hZ₂ : (∑ y, wR false y) = ∑ y, wR true y := by
+    simp_rw [hR]
+    exact flipR.sum_comp (wR true)
+  simp only [Fintype.sum_bool, hZ₁, hZ₂, if_true, Bool.false_eq_true, if_false]
+  constructor
+  · ring
+  · rw [← two_mul]
+    exact mul_ne_zero (by norm_num) (mul_ne_zero hZL hZR)
+
 end Coelestis.CriticalPhenomena

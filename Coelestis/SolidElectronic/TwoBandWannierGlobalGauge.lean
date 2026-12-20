@@ -5,6 +5,10 @@ import Coelestis.SolidElectronic.WannierStripDecay
 /-!
 # BS-10 · A global complex gauge for a real symmetric two-band model
 
+The strip-to-exponential-decay step follows Kohn's one-dimensional Wannier
+localization argument (1959), DOI `10.1103/PhysRev.115.809`, under the explicit
+entire-periodic two-band hypotheses below.
+
 The two real columns of the lower projector combine with a relative factor
 of i. The squared norm of this combination is the trace of the real
 projector, so it equals one even if either column vanishes somewhere.

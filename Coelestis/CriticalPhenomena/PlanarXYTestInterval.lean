@@ -121,6 +121,10 @@ theorem subunit_interval (h : BddAbove planarXYSubunit) :
   · rintro ⟨hp,hlt⟩
     exact ⟨hp, exists_lt_of_lt_csSup planarXY_subunit_nonempty hlt⟩
 
+theorem subunit_sup_pos (h : BddAbove planarXYSubunit) :
+    0 < sSup planarXYSubunit :=
+  (subunit_interval h).1
+
 end Coelestis.CriticalPhenomena.FreeXY
 
 end

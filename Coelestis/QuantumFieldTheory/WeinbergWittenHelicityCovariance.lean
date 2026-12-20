@@ -59,6 +59,11 @@ theorem axial_tensor_character_product {r : ℕ} (a : Fin r → Fin 4) (θ : ℝ
   push_cast
   simp only [Finset.mul_sum, Finset.sum_mul]
 
+ /-- The tensor character is normalized at the identity rotation. -/
+theorem axial_tensor_character_at_zero {r : ℕ} (a : Fin r → Fin 4) :
+    axialRotationPhase (axialTensorWeight a) 0 = 1 := by
+  simp [axialRotationPhase]
+
 /-- Equal-helicity states moving in opposite directions contribute the doubled
 helicity character after conjugating the bra phase, with m = 2h. -/
 theorem axial_back_to_back_bra_ket_phase (m : ℤ) (θ : ℝ) :

@@ -22,7 +22,7 @@ For recurring discovery of public Lean work in the physical sciences, see the
 The monitor flags changes for review, `--refresh` updates local reports offline,
 and `--full` runs a new public survey. No schedule is installed. Follow the
 [admission guide](scripts/survey/ADMISSION.md) to inspect selected declarations,
-verify them and explicitly apply an import. Scientific review remains separate. Choose declarations for re-verification from `physical.md` in the current report. Compare the pinned source’s hypotheses, conclusion and scope against existing catalogue results, then confirm reuse permission before preparing and verifying an import.
+verify them and explicitly apply an import. Scientific review remains separate. Use the survey’s `screen.csv` to locate repositories, then select declarations from their Lean sources. Compare the pinned source’s hypotheses, conclusion and scope against existing catalogue results, then confirm reuse permission before preparing and verifying an import.
 
 ## Scientific and Lean standards
 

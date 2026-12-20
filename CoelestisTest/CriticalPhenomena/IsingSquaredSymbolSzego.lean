@@ -15,3 +15,9 @@ example : AddCircle.fourierCoeff (isingSquaredSymbol 0) (-1) = 0 := by
   norm_num
 
 end Coelestis.CriticalPhenomena
+
+namespace Coelestis.CriticalPhenomena
+
+#check ising_squared_symbol_toeplitz_limit_zero
+
+end Coelestis.CriticalPhenomena

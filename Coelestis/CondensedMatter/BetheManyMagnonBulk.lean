@@ -58,4 +58,20 @@ theorem bethe_many_magnon_bulk {m : ℕ} (z : Fin m → ℂ) (hz : ∀ i, z i �
   simp_rw [h, ← Finset.sum_mul]
   rw [Equiv.sum_comp σ (fun j => z j + (z j)⁻¹ - 2)]
 
+/-- The coordinate Bethe wave is a bulk eigenfunction with the additive
+dispersion obtained by summing the one-magnon symbols. -/
+theorem bethe_many_magnon_bulk_eigenvalue {m : ℕ} (z : Fin m → ℂ)
+    (hz : ∀ i, z i ≠ 0) (c : Equiv.Perm (Fin m) → ℂ)
+    (x : Fin m → ℤ) :
+    (∑ j : Fin m, (betheBulkWave z c (Function.update x j (x j + 1)) +
+      betheBulkWave z c (Function.update x j (x j + -1)) -
+      2 * betheBulkWave z c x)) =
+      (∑ j : Fin m, (z j + (z j)⁻¹ - 2)) * betheBulkWave z c x := by
+  exact bethe_many_magnon_bulk z hz c x
+
+theorem bethe_bulk_monomial_shift_zero {m : ℕ} (z : Fin m → ℂ)
+    (hz : ∀ i, z i ≠ 0) (σ : Equiv.Perm (Fin m)) (x : Fin m → ℤ) (j : Fin m) :
+    betheBulkMonomial z σ (Function.update x j (x j : ℤ)) = betheBulkMonomial z σ x := by
+  simpa using bethe_bulk_monomial_shift z hz σ x j 0
+
 end Coelestis.CondensedMatter

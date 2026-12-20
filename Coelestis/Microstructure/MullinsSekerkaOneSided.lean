@@ -70,6 +70,19 @@ theorem mullinsSekerkaModeGrowth_pos_iff (m : ℕ) (Δ Γ R M : ℝ)
   · intro h
     exact mul_pos hscale (sub_pos.mpr h)
 
+/-- Every admissible shape mode has a capillary factor at least that of the
+quadrupole mode. -/
+theorem mullinsSekerkaModeFactor_ge_quadrupole (m : ℕ) (hm : 0 < m) :
+    14 ≤ mullinsSekerkaModeFactor m := by
+  have hmR : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+  unfold mullinsSekerkaModeFactor
+  have hprod : (12 : ℝ) ≤ ((m : ℝ) + 2) * ((m : ℝ) + 3) := by
+    calc
+      12 = 3 * 4 := by norm_num
+      _ ≤ ((m : ℝ) + 2) * ((m : ℝ) + 3) :=
+        mul_le_mul (by linarith) (by linarith) (by norm_num) (by linarith)
+  linarith
+
 /-- The quadrupole (ℓ = 2) is the first growing mode, at radius 14Γ/Δ. -/
 theorem mullinsSekerka_shape_instability (Δ Γ R M : ℝ)
     (hΔ : 0 < Δ) (hΓ : 0 ≤ Γ) (hR : 0 < R) (hM : 0 < M) :

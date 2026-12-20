@@ -56,4 +56,10 @@ theorem chiral_diagonal_heat_limit {ι : Type*} [Fintype ι]
     rw [h₀, hd, h₁, mul_zero, sub_zero, sub_zero]
   simp_rw [← mul_div_assoc, ← Finset.sum_div, hc]
 
+theorem chiral_diagonal_heat_limit_zero_weights {ι : Type*} [Fintype ι]
+    (eigenvalue : ι → ℝ) :
+    Tendsto (fun t : ℝ => (∑ i, (0 : ℝ) * Real.exp (t * eigenvalue i)) / t ^ 2)
+      (𝓝[>] 0) (𝓝 0) := by
+  simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝[>] 0) (𝓝 0))
+
 end Coelestis.ParticlePhysics

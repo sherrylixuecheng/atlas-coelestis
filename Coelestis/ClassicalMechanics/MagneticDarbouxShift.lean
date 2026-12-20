@@ -68,4 +68,11 @@ theorem magnetic_darboux_pullback {E : Type*} [NormedAddCommGroup E] [InnerProdu
   simp only [inner_add_right]
   abel
 
+/-- The magnetic chart leaves the configuration coordinate unchanged. -/
+theorem magnetic_darboux_chart_fst {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : E → E) (ha : ContDiff ℝ ∞ A) :
+    ∃ e : (E × E) ≃ (E × E), ∀ z, (e z).1 = z.1 := by
+  obtain ⟨e, he, _, _⟩ := magnetic_darboux_chart A ha
+  exact ⟨e, fun z => by simpa [he z]⟩
+
 end Coelestis.ClassicalMechanics

@@ -133,7 +133,7 @@ fields. Do not edit the exported files directly.
 
 ## Select a physical result
 
-Start from `build/github-sweep/physical.csv`, produced by the [public repository sweep](README-sweep.md).
+Start from `screen.csv` or a local declaration selection from the [public repository sweep](README-sweep.md).
 Compare each row against the original Lean declarations, hypotheses and definitions, then
 check the catalogue, imported modules and existing propositions. Theories with the same name
 may use different models or normalizations. List as candidates only results that directly
@@ -228,8 +228,7 @@ Run offline tests with `python3 -m unittest discover -s tests -p test_admit.py`.
 
 The table lists selected declarations only. Replaying a recipe checks the pinned files and
 catalogue mapping. It does not indicate human scientific approval or whole-library coverage.
-The [selection ledger](../../census/survey/physical-selection.csv) records remaining scope and
-dependency questions. [EA-25](leansolid.toml) records both the abstract weak-solution result
+[EA-25](leansolid.toml) records both the abstract weak-solution result
 and the C¹ boundary version with geometric surface tractions. The LeanSolid sources are
 unchanged. Its [PDEAtlas](../../vendor/BettiPDE/PORTING.md) and
 [SymLean](../../vendor/BettiCAS/PORTING.md) dependencies are vendored separately.
@@ -296,7 +295,7 @@ modules from LinearAQFT, LocalAlgebrasLean and BosonicLean. The added BosonicLea
 
 ### 选择物理结果
 
-从[公开仓库普查](README-sweep.md)生成的 `build/github-sweep/physical.csv` 开始。逐行对照原 Lean 声明、假设和定义，检查目录、已导入模块及现有命题。同名理论可能使用不同模型或归一化。候选只列直接涉及物理、化学或材料科学的结果；纯数学、通用工具以及仅靠仓库标题支撑的科学主张不在范围内。
+从[公开仓库普查](README-sweep.md)输出的 `screen.csv` 或本地选录表开始。逐行对照原 Lean 声明、假设和定义，检查目录、已导入模块及现有命题。同名理论可能使用不同模型或归一化。候选只列直接涉及物理、化学或材料科学的结果；纯数学、通用工具以及仅靠仓库标题支撑的科学主张不在范围内。
 
 短名单用于发现线索。发行版提交须与默认分支分开检查。选择显式永久理论和命题 ID；现有 `todo` ID 仅在名称和设置完全一致时保留。配方中的新 ID 不构成预留。未修改上游工作不填模型作者。科学预审笔记不是人工批准。
 
@@ -318,7 +317,7 @@ modules from LinearAQFT, LocalAlgebrasLean and BosonicLean. The added BosonicLea
 
 上方表仅列选定声明：FL-26 为半轴 Blasius 边值问题存在唯一性；BC-13 为 Wyman 联动积分，同源稳态扩散公式已由 CE-06.5 覆盖；CD-27 为有限方形环面投影 Hubbard 模型四阶谱矩；KN-15 为指定七反应网络的四个正稳态及线性稳定性；EA-26 为恒载相场模型沿指定余弦扰动的单侧失稳；EA-27 为谐弹性连续杆裂纹速度和阈值，离散链参数特例尚未导入。各配方链接见上表。
 
-重放检查固定文件和目录映射，不表示人工科学批准或全库覆盖。[选录台账](../../census/survey/physical-selection.csv)记录剩余范围及依赖问题。[EA-25](leansolid.toml)包含抽象弱解结果和带几何表面牵引力的 C¹ 边界版本，LeanSolid 来源未修改。[PDEAtlas](../../vendor/BettiPDE/PORTING.md)和 [SymLean](../../vendor/BettiCAS/PORTING.md) 依赖分别引入；配方只选择 LeanSolid 文件。完整移植的本地验证须备齐依赖源码，运行 `lake build LeanSolid CoelestisImports`。
+重放检查固定文件和目录映射，不表示人工科学批准或全库覆盖。[EA-25](leansolid.toml)包含抽象弱解结果和带几何表面牵引力的 C¹ 边界版本，LeanSolid 来源未修改。[PDEAtlas](../../vendor/BettiPDE/PORTING.md)和 [SymLean](../../vendor/BettiCAS/PORTING.md) 依赖分别引入；配方只选择 LeanSolid 文件。完整移植的本地验证须备齐依赖源码，运行 `lake build LeanSolid CoelestisImports`。
 
 [DF-23](formalchem-pde.toml)选取连续体系稳定性估计及独立的双态半范数消失判据；第二条假设至少一个态的固定自旋分量几乎处处非零。见[三个依赖移植](../../vendor/FormalChemPDE/PORTING.md)。两条选定声明均未修改，使用 `lake build FormalChemPDE CoelestisImports` 构建。
 

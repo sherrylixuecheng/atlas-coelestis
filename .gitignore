@@ -11,9 +11,9 @@ comparator/
 /docs/proposition-review/
 /docs/survey/
 # Historical candidate survey data, kept locally
-/docs/proposition-candidates/directions-*.json
-/docs/proposition-candidates/vendor-triage.tsv
-/docs/proposition-candidates/dft-literature.md
+/docs/proposition-candidates/*
+!/docs/proposition-candidates/README.md
+/scripts/audit_propositions.local.py
 /literature/reviews/
 /.claude/launch.json
 /.codegraph/
@@ -24,6 +24,8 @@ comparator/
 /tests/test_cluster_stage.py
 
 # Working queues for literature and survey review
+/census/survey/physical-selection.csv
+/census/survey/physical-selection.local.csv
 /census/survey/scientific-candidate-index-status.csv
 /census/survey/scientific-candidate-review-queue.csv
 /literature/STANDARDS.md
@@ -31,4 +33,3 @@ comparator/
 # Internal audit working notes, kept locally
 /docs/partial-audit/
 /docs/partial-coverage-audit*.md
-/docs/proposition-candidates/orphan-theorems-*.csv

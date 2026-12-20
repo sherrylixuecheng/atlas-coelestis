@@ -171,4 +171,10 @@ theorem stationary_expected_periodogram_limit {Ω : Type*} [MeasurableSpace Ω]
     rw [Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul, hNormalize]
   simpa only [hEquiv, dipolePeriodogramPhase] using dipole_lag_spectrum_limit hC ν
 
+/-- The triangular overlap weight is nonnegative. -/
+theorem rectangular_lag_overlap_volume_nonneg (T u : ℝ) :
+    0 ≤ volume.real {s : ℝ | s ∈ Icc 0 T ∧ u + s ∈ Icc 0 T} := by
+  rw [rectangular_lag_overlap_volume]
+  positivity
+
 end Coelestis.Spectroscopy

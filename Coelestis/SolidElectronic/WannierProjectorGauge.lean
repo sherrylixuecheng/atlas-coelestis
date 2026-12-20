@@ -100,4 +100,22 @@ theorem wannierProjectorGauge_exponential (P : ℂ → Matrix m m ℂ) (j : m)
     rw [wannierProjectorGauge, norm_div]
     exact div_le_div₀ hM (hBound x y i hy) (Real.sqrt_pos.2 hδ) (hnorm _ hyz)
 
+/-- The analytic gauge simultaneously satisfies the projector range equation and
+the exponential strip bound. -/
+theorem wannierProjectorGauge_range_and_exponential
+    (P : ℂ → Matrix m m ℂ) (j : m) {a δ M : ℝ}
+    (ha : 0 < a) (hδ : 0 < δ) (hM : 0 ≤ M)
+    (hPer : Function.Periodic P (2 * Real.pi : ℂ))
+    (hIdem : ∀ w, P w * P w = P w)
+    (hHol : ∀ i k, DifferentiableOn ℂ (fun z => P z i k) {z | |z.im| ≤ a})
+    (hRe : ∀ z : ℂ, |z.im| ≤ a → δ ≤ (P z j j).re)
+    (hBound : ∀ (x y : ℝ) (i : m), |y| = a → ‖P (x + y * I) i j‖ ≤ M)
+    (z : ℂ) (i : m) (n : ℤ) :
+    (P z).mulVec (wannierProjectorGauge P j z) = wannierProjectorGauge P j z ∧
+      ‖wannierStripCoeff (fun w => wannierProjectorGauge P j w i) n‖ ≤
+        (M / Real.sqrt δ) * Real.exp (-a * |(n : ℝ)|) := by
+  refine ⟨?_, wannierProjectorGauge_exponential P j ha hδ hM hPer hHol hRe hBound i n⟩
+  exact wannierProjectorGauge_mulVec P j z (hIdem z)
+
+
 end Coelestis.SolidElectronic

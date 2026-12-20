@@ -12,21 +12,10 @@ independent human review.
 
 [来源与许可登记表](generated/source-licenses.md)列出了上游仓库、版本及本地许可文件。查找新的公开物质科学成果时，先读 [GitHub 普查说明](../scripts/survey/README-sweep.md)，再按[入库指南](../scripts/survey/ADMISSION.md)逐一核对声明、前提、固定版本与已有目录的关系。准备、验证和实际引入分开进行。编译通过后仍需核对科学原意，并单独记录人工审阅。
 
-### Selection review · 2026-12-15
-
-Of 342 modules previously built only by explicit Lake library targets, 74 now
-supply 90 indexed propositions across 25 new and 24 existing theory entries.
-Another 183 are dependencies of the selected sources. Four declaration-free
-umbrellas were omitted. The remaining 81 include alternate arguments, examples,
-verification targets and modules awaiting compatibility work. These figures
-describe this batch only. Every selected declaration was checked with Lean
-`#print axioms`. Human scientific review remains pending.
-
-**2026 年 12 月 15 日选录复核**　此前有 342 个模块仅通过显式 Lake 库目标构建。其中 74 个模块提供 90 条已编号命题，分属 25 个新增理论和 24 个既有理论。另有 183 个模块是依赖，4 个没有声明的汇总模块未纳入。其余 81 个包含其他证法、示例、验证目标及待适配模块。这些数字只描述该批次。所有选中声明均用 Lean 的 `#print axioms` 核查过，仍待人工科学审阅。
+### Scope of imported results · 引入结果的适用范围
 
 - **VR-03** now also indexes five Physlib results (VR-03.7–11) after a
-  [compatibility update](../vendor/physlib/PORTING.md). These later additions
-  are outside the 90 counted above. They establish domain membership, the
+  [compatibility update](../vendor/physlib/PORTING.md). They establish domain membership, the
   multidimensional eigenvalue equation, orthonormality and the pointwise
   one-dimensional Schrödinger equation. The one-dimensional completeness
   theorem takes Plancherel's identity as an explicit hypothesis. It gives no
@@ -128,6 +117,15 @@ AM-16.6 and AM-16.7 use the unmodified `Stoodfast.Physics.StatMech.Planck` modul
 approximations at fixed positive temperature. The Wien limit concerns the high-frequency tail.
 
 QF-06.3 records `QFT.weakLocality_of_wightman_pct` from the existing `axiomatic-qft` copy.
+
+QF-14.1 selects `QFT.fullEuclid_os_wightman_full_reconstruction_of_linearGrowth`
+from the same pinned [axiomatic-qft source](../vendor/axiomatic-qft/PORTING.md).
+The theorem assumes the full Euclidean OS axioms and an explicit linear-growth
+condition. It gives all-order reconstruction and locality on the stated domains;
+agreement on all noncoincident configurations additionally requires eta = ±1.
+The unique normalized vacuum variant needs additional assumptions and is not
+selected. QF-128 remains a separately developed finite-kernel model; no formal
+implication between it and this import is asserted. Human scientific review is pending.
 This converse uses the stronger zero-momentum spectrum condition. The companion equivalence
 combines this implication with the forward direction and is not counted a second time.
 

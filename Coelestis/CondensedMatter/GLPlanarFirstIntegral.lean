@@ -54,4 +54,22 @@ theorem gl_planar_critical_superconducting_branch (f A : ℝ → ℝ) (hp : ∀ 
   rw [hsq, Real.sqrt_sq hAx, mul_comm]
   exact hf x
 
+theorem gl_planar_first_integral_at_superconducting_endpoint
+    (f A : ℝ → ℝ) (hp : ∀ x, 0 < f x)
+    (hf : ∀ x, HasDerivAt f (-(A x * f x) / Real.sqrt 2) x)
+    (hA : ∀ x, HasDerivAt A ((1 - f x ^ 2) / Real.sqrt 2) x)
+    (hfEnd : Tendsto f atBot (𝓝 1)) (hAEnd : Tendsto A atBot (𝓝 0)) (x : ℝ) :
+    A x ^ 2 - f x ^ 2 + 2 * Real.log (f x) = -1 := by
+  have hlog : Tendsto (fun y => 2 * Real.log (f y)) atBot (𝓝 (2 * Real.log 1)) := by
+    simpa only [Function.comp_def] using
+      ((Real.continuousAt_log one_ne_zero).tendsto.comp hfEnd).const_mul 2
+  have hconst : Tendsto (fun _ : ℝ => A x ^ 2 - f x ^ 2 + 2 * Real.log (f x))
+      atBot (𝓝 (A x ^ 2 - f x ^ 2 + 2 * Real.log (f x))) := tendsto_const_nhds
+  have htotal : Tendsto (fun y : ℝ => A y ^ 2 - f y ^ 2 + 2 * Real.log (f y))
+      atBot (𝓝 (0 ^ 2 - 1 ^ 2 + 2 * Real.log 1)) := by
+    exact ((hAEnd.pow 2).sub (hfEnd.pow 2)).add hlog
+  have h := tendsto_nhds_unique
+    (hconst.congr (fun y => gl_planar_critical_first_integral f A hp hf hA x y)) htotal
+  simpa using h
+
 end Coelestis.CondensedMatter

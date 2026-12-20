@@ -40,6 +40,23 @@ theorem nm_form_branch (Q : NMStrain × D → ℝ) (S : Set D) (Δ : NMStrain)
   apply h.congr_deriv
   rw [show (Δ, v) = (Δ, (0 : D)) + ((0 : NMStrain), v) by simp, map_add, hstat, add_zero]
 
+theorem nm_form_branch_stationary_state
+    (Q : NMStrain × D → ℝ) (S : Set D) (Δ : NMStrain)
+    (ψ : ℝ → D) (v : D) (hψ : HasDerivAt ψ v 0)
+    (hfeas : ∀ᶠ t in 𝓝 (0 : ℝ), ψ t ∈ S)
+    (hmin : ∀ u ∈ S, Q (0, ψ 0) ≤ Q (0, u))
+    (hQ : DifferentiableAt ℝ Q (0, ψ 0))
+    (hStationary : fderiv ℝ Q (0, ψ 0) (0, v) = 0) :
+    HasDerivAt (fun t : ℝ => Q (t • Δ, ψ t))
+      (fderiv ℝ Q (0, ψ 0) (Δ, 0)) 0 := by
+  have hline : HasDerivAt (fun t : ℝ => t • Δ) Δ 0 := by
+    simpa using (hasDerivAt_id' (x := (0 : ℝ))).smul_const Δ
+  have h := hQ.hasFDerivAt.comp_hasDerivAt_of_eq
+    (f := fun t : ℝ => (t • Δ, ψ t)) 0 (hline.prodMk hψ) (by simp)
+  apply h.congr_deriv
+  rw [show (Δ, v) = (Δ, (0 : D)) + ((0 : NMStrain), v) by simp, map_add,
+    hStationary, add_zero]
+
 /-- Symmetric tensor components, with the same strain convention as BS-26. -/
 theorem nm_form_stress_tensor (Q : NMStrain × D → ℝ) (S : Set D)
     (ψ : NMStrain → D) (Ω : ℝ) (hΩ : 0 < Ω)

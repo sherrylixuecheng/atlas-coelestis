@@ -1,4 +1,6 @@
 import Coelestis.QuantumFieldTheory.SoftPhotonGaugeInvariance
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 
 /-!
 # Tests for the gauge invariance of the soft-photon factor
@@ -20,10 +22,10 @@ private def kSoft : Fin 4 → ℝ := ![1, 0, 0, 1]
 /-- Known answer: `p₀·k = 1` and `p₁·k = 1`; the null photon has `k·k = 0`. -/
 example : minkowskiDot pIn kSoft = 1 ∧ minkowskiDot pOut kSoft = 1 ∧
     minkowskiDot kSoft kSoft = 0 := by
-  simp [minkowskiDot, pIn, pOut, kSoft]
+  norm_num [minkowskiDot, pIn, pOut, kSoft]
 
 private lemma eikonal_ok : ∀ i, minkowskiDot (![pIn, pOut] i) kSoft ≠ 0 := by
-  intro i; fin_cases i <;> simp [minkowskiDot, pIn, pOut, kSoft]
+  intro i; fin_cases i <;> norm_num [minkowskiDot, pIn, pOut, kSoft]
 
 /-- Non-vacuity: the hypotheses hold and charge is conserved, so the soft factor is gauge
 invariant. -/
@@ -37,7 +39,7 @@ example (ε : Fin 4 → ℝ) (c : ℝ) :
     softPhotonFactor ![1] ![1] ![pOut] (ε + c • kSoft) kSoft
       = softPhotonFactor ![1] ![1] ![pOut] ε kSoft + c := by
   have h := softPhotonFactor_gauge_shift ![(1 : ℝ)] ![1] ![pOut] ε kSoft c
-    (by intro i; fin_cases i; simp [minkowskiDot, pOut, kSoft])
-  simpa using h
+    (by intro i; fin_cases i; norm_num [minkowskiDot, pOut, kSoft])
+  simpa [Fin.sum_univ_one] using h
 
 end Coelestis.QuantumFieldTheory.Test

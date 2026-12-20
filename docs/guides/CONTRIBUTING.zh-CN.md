@@ -21,7 +21,7 @@
 
 先读[普查指南](../../scripts/survey/README-sweep.md)。查看新发行版用[增量检查](../../scripts/survey/README-sweep.md#release-monitor)，目录有变动时用 `--refresh` 离线比对，需要重新检索 GitHub 时用 `--full`。 增量检查只标记需审核的变动；项目不会自动安装定时任务。
 
-从本轮报告的 `physical.md` 选择待复验声明。对照固定版本的源码核实假设、结论与适用范围，再查目录中是否已有相同结果。确认许可允许复用后，按[引入流程](../../scripts/survey/ADMISSION.md)准备和验证改动。人工科学审核另行记录。
+从普查输出的 `screen.csv` 定位仓库，再从 Lean 源码选择待复验声明。对照固定版本的源码核实假设、结论与适用范围，再查目录中是否已有相同结果。确认许可允许复用后，按[引入流程](../../scripts/survey/ADMISSION.md)准备和验证改动。人工科学审核另行记录。
 
 ## 科学与 Lean 准入规范
 

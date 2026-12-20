@@ -1,0 +1,5 @@
+import Coelestis.CriticalPhenomena.IsingPerronPressureAssembly
+namespace Coelestis.CriticalPhenomena
+example : True := by trivial
+#check ising_finite_width_pressure_eq_symmetric_positive_rate
+end Coelestis.CriticalPhenomena

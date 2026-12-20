@@ -31,4 +31,10 @@ theorem parton_dirac_current_trace (p p' j k : Lorentz.Vector) :
         (⟪p', k⟫ₘ : ℂ) * ⟪j, p⟫ₘ) := by
   apply parton_clifford_trace_four <;> apply parton_slash_anticomm
 
+theorem parton_dirac_current_trace_zero (p p' j k : Lorentz.Vector)
+    (hp : p = 0) :
+    Matrix.trace (partonSlash p' * partonSlash j * partonSlash p * partonSlash k) = 0 := by
+  subst hp
+  simp [partonSlash]
+
 end Coelestis.ParticlePhysics

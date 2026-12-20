@@ -32,4 +32,15 @@ theorem vlasovPoisson_field_near_far {X E : Type*} [MeasurableSpace X]
     ‖∫ x, ρ x • K x ∂μ‖ ≤ ρmax * C * R + (∫ x, ρ x ∂μ) / R ^ 2 := by
   sorry
 
+
+
+/-- Statement mirror added for the registered local proof. -/
+theorem vlasovPoisson_field_zero_kernel
+    {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] (μ : Measure X) (ρ : X → ℝ) (K : X → E)
+    (hρ : ∀ x, 0 ≤ ρ x) (hK : ∀ x, K x = 0)
+    (hField : Integrable (fun x => ρ x • K x) μ) :
+    ‖∫ x, ρ x • K x ∂μ‖ = 0 := by
+  sorry
+
 end Coelestis.Plasma

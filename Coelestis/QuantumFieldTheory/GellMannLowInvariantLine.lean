@@ -74,4 +74,9 @@ theorem gellMannLow_invariantLine_exact
     simp [map_smul, hRef, smul_eq_mul, smul_smul, ha]
   · simp [hFree, hW, add_smul]
 
+theorem gellMannLowIncomingPhase_ne_zero (ε : ℝ) (w : ℂ) (t : ℝ) :
+    gellMannLowIncomingPhase ε w t ≠ 0 := by
+  unfold gellMannLowIncomingPhase
+  exact Complex.exp_ne_zero _
+
 end Coelestis.QuantumFieldTheory

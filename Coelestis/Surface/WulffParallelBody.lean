@@ -49,4 +49,31 @@ theorem wulff_parallelBody_rightDerivative (K : ConvexBody (EuclideanSpace ℝ (
     (fun _ ht => wulff_parallelBody_volume K ht)
     (wulff_parallelBody_volume K (t := 0) le_rfl)
 
+/-- The same first-variation formula at every nonnegative offset.
+
+This is the local polynomial consequence of the self-expansion identity.  It keeps the
+geometric hypotheses explicit and does not assert a general mixed-volume formula. -/
+theorem wulff_parallelBody_derivative_at
+    (K : ConvexBody (EuclideanSpace ℝ (Fin 3))) (t₀ : ℝ) (ht₀ : 0 ≤ t₀) :
+    HasDerivWithinAt
+      (fun t : ℝ => (volume (↑(K + t • K) : Set (EuclideanSpace ℝ (Fin 3)))).toReal)
+      (3 * (1 + t₀)^2 * (volume (K : Set (EuclideanSpace ℝ (Fin 3)))).toReal)
+      (Ici 0) t₀ := by
+  let V := (volume (K : Set (EuclideanSpace ℝ (Fin 3)))).toReal
+  have hPoly : HasDerivAt (fun t : ℝ => (1 + t)^3 * V)
+      (3 * (1 + t₀)^2 * V) t₀ := by
+    simpa [id, mul_assoc, mul_left_comm, mul_comm] using
+      (((hasDerivAt_id t₀).const_add 1).pow 3).mul_const V
+  exact hPoly.hasDerivWithinAt.congr
+    (fun _ ht => wulff_parallelBody_volume K ht)
+    (wulff_parallelBody_volume K ht₀)
+
+theorem wulff_parallelBody_monotone
+    (K : ConvexBody (EuclideanSpace ℝ (Fin 3))) {s t : ℝ}
+    (hs : 0 ≤ s) (hst : s ≤ t) :
+    (volume (↑(K + s • K) : Set (EuclideanSpace ℝ (Fin 3)))).toReal ≤
+      (volume (↑(K + t • K) : Set (EuclideanSpace ℝ (Fin 3)))).toReal := by
+  rw [wulff_parallelBody_volume K hs, wulff_parallelBody_volume K (hs.trans hst)]
+  gcongr
+
 end Coelestis.Surface

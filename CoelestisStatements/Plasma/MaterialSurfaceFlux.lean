@@ -53,4 +53,16 @@ theorem material_surface_flux_eq
       ∫ x, (materialFluxFrame (b x s) (u x s) (v x s)).det ∂μ := by
   sorry
 
+
+
+/-- Statement mirror added for the registered local proof. -/
+theorem hasDerivAt_materialFluxFrame_det_incompressible
+    (b u v : ℝ → Fin 3 → ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ)
+    (htr : A 0 0 + A 1 1 + A 2 2 = 0)
+    (hb : ∀ i, HasDerivAt (fun s => b s i) (A.mulVec (b t) i) t)
+    (hu : ∀ i, HasDerivAt (fun s => u s i) (A.mulVec (u t) i) t)
+    (hv : ∀ i, HasDerivAt (fun s => v s i) (A.mulVec (v t) i) t) :
+    HasDerivAt (fun s => (materialFluxFrame (b s) (u s) (v s)).det) 0 t := by
+  sorry
+
 end Coelestis.Plasma

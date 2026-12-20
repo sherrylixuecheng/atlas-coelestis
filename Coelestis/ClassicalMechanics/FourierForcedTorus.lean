@@ -61,4 +61,10 @@ theorem fourier_forced_torus_bound {K : Type*} [Fintype K]
   rw [show c - (∑ i, mode i) - c = -(∑ i, mode i) by ring, abs_neg]
   exact abs_le.2 ⟨hLower, hUpper⟩
 
+/-- With vanishing forcing amplitudes the forced graph stays at its base action. -/
+theorem fourier_forced_torus_zero_amplitude {K : Type*} [Fintype K]
+    (k phase freq : K → ℝ) (c t : ℝ) :
+    c - ∑ i, (0 * k i / freq i) * Real.cos (phase i + t * freq i) = c := by
+  simp
+
 end Coelestis.ClassicalMechanics

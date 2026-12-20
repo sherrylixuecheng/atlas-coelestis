@@ -104,4 +104,10 @@ theorem joint_scalar_spectral_amputation {ι X : Type*} [Fintype ι]
   intro i hi
   exact (scalar_spectral_imaginary_atom (μ i) (m i)).comp (hε i)
 
+/-- With no external legs, the joint product is the empty product. -/
+theorem joint_scalar_spectral_amputation_empty {X : Type*} (F : Filter X) (V : X → ℂ) (v : ℂ)
+    (hV : Tendsto V F (𝓝 v)) :
+    Tendsto (fun x => V x * ∏ i : Fin 0, (1 : ℂ)) F (𝓝 (v * ∏ i : Fin 0, (1 : ℂ))) := by
+  simpa using hV
+
 end Coelestis.QuantumFieldTheory

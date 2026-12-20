@@ -31,7 +31,18 @@ theorem two_body_cut_angular_integral (m₁ m₂ E k e₁ e₂ : ℝ)
     let g := deriv (fun r : ℝ => Real.sqrt (r ^ 2 + m₁ ^ 2) +
       Real.sqrt (r ^ 2 + m₂ ^ 2) - E) k
     twoBodyCutAngularIntegral k e₁ e₂ g = k / (4 * Real.pi * E) := by
-  sorry
+  have hg := (cutkosky_two_body_radial_derivative m₁ m₂ E k e₁ e₂ h).deriv
+  obtain ⟨_, he₁, he₂, hE, _, _⟩ := h
+  have hEp : 0 < E := by linarith
+  dsimp only
+  rw [hg]
+  unfold twoBodyCutAngularIntegral
+  simp only [setIntegral_const, Real.volume_real_Icc_of_le
+    (show (0 : ℝ) ≤ 2 * Real.pi by positivity), Real.volume_real_Icc_of_le
+    (show (-1 : ℝ) ≤ 1 by norm_num), smul_eq_mul, sub_zero, abs_of_pos
+    (show 0 < k * E / (e₁ * e₂) by positivity)]
+  field_simp [hk.ne', he₁.ne', he₂.ne', hEp.ne', Real.pi_ne_zero]
+  <;> ring
 
 /-- At an equal-mass physical shell above threshold, the jump of the supplied
 scalar bubble representation equals the angularly integrated shell cut. -/
@@ -43,6 +54,32 @@ theorem scalar_bubble_jump_eq_two_body_cut (m E k e₁ e₂ : ℝ)
       scalarBubbleLogJump (scalarBubbleDenominator m (E ^ 2) x) n) atTop
       (𝓝 ((((4 * Real.pi) ^ 2 * twoBodyCutAngularIntegral k e₁ e₂ g : ℝ) : ℂ) *
         Complex.I)) := by
-  sorry
+  have hEp : 0 < E := by linarith
+  have hs : 4 * m ^ 2 < E ^ 2 := by
+    nlinarith [mul_pos (sub_pos.mpr hE) (show 0 < E + 2 * m by linarith)]
+  have hk₀ := h.1
+  have hK := (cutkosky_two_body_kallen m m E k e₁ e₂ h).2.2
+  have hkSq : 4 * k ^ 2 = E ^ 2 - 4 * m ^ 2 := by
+    apply mul_left_cancel₀ (pow_ne_zero 2 hEp.ne')
+    linear_combination hK
+  have hk : 0 < k := by
+    rcases hk₀.eq_or_lt with hz | hp
+    · rw [← hz] at hkSq
+      nlinarith
+    · exact hp
+  have hb : Real.sqrt (1 - 4 * m ^ 2 / E ^ 2) = 2 * k / E := by
+    have hsquare : 1 - 4 * m ^ 2 / E ^ 2 = (2 * k / E) ^ 2 := by
+      field_simp [hEp.ne']
+      <;> nlinarith only [hkSq]
+    rw [hsquare, Real.sqrt_sq (by positivity)]
+  dsimp only
+  rw [two_body_cut_angular_integral m m E k e₁ e₂ h hk]
+  have he : (4 * Real.pi) ^ 2 * (k / (4 * Real.pi * E)) =
+      2 * Real.pi * Real.sqrt (1 - 4 * m ^ 2 / E ^ 2) := by
+    rw [hb]
+    field_simp [Real.pi_ne_zero, hEp.ne']
+    <;> ring
+  rw [he]
+  exact scalar_bubble_normal_cut m (E ^ 2) hm hs
 
 end Coelestis.QuantumFieldTheory

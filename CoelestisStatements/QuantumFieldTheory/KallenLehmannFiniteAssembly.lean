@@ -1,0 +1,39 @@
+import CoelestisStatements.QuantumFieldTheory.FiniteMassSpectralMeasure
+
+/-!
+# QF-209 · Finite positive spectral measure and two-point kernel assembly
+
+A finite collection of nonnegative mass-squared atoms and overlap amplitudes
+assembles into a positive spectral measure and its Euclidean two-point kernel.
+The kernel is a finite Stieltjes sum and is continuous for positive momentum
+squared. This is a finite atomic model only. It does not construct a Wightman
+two-point distribution, prove positivity or temperedness in the continuum, or
+establish the interacting Källén--Lehmann theorem and mass-shell reconstruction.
+-/
+
+set_option autoImplicit false
+open MeasureTheory
+open scoped BigOperators ENNReal NNReal
+namespace Coelestis.QuantumFieldTheory
+
+noncomputable def finiteKLTwoPoint {ι : Type*} [Fintype ι]
+    (massSq : ι → ℝ≥0) (overlap : ι → ℂ) (q : ℝ) : ℝ :=
+  ∑ i, ‖overlap i‖ ^ 2 * (q + (massSq i : ℝ))⁻¹
+
+theorem finite_kl_two_point_representation {ι : Type*} [Fintype ι]
+    (massSq : ι → ℝ≥0) (overlap : ι → ℂ) (q : ℝ) (hq : 0 < q) :
+    finiteKLTwoPoint massSq overlap q =
+      ∫ s, (q + (s : ℝ))⁻¹ ∂(finiteMassSpectralMeasure massSq overlap) := by
+  sorry
+
+theorem finite_kl_two_point_nonneg {ι : Type*} [Fintype ι]
+    (massSq : ι → ℝ≥0) (overlap : ι → ℂ) (q : ℝ) (hq : 0 < q) :
+    0 ≤ finiteKLTwoPoint massSq overlap q := by
+  sorry
+
+theorem finite_kl_two_point_continuousOn {ι : Type*} [Fintype ι]
+    (massSq : ι → ℝ≥0) (overlap : ι → ℂ) :
+    ContinuousOn (finiteKLTwoPoint massSq overlap) (Set.Ioi 0) := by
+  sorry
+
+end Coelestis.QuantumFieldTheory

@@ -82,26 +82,88 @@ noncomputable def screenPoint3 (c : ℝ) (r : ScreenPlane) : E3 :=
 /-- Distance between points on two parallel planes: `‖(r, c) - (x, c')‖ = √(|x-r|² + (c-c')²)`. -/
 theorem norm_screenPoint3_sub (c c' : ℝ) (r x : ScreenPlane) :
     ‖screenPoint3 c r - screenPoint3 c' x‖ = Real.sqrt (‖x - r‖ ^ 2 + (c - c') ^ 2) := by
-  sorry
+  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]
+  congr 1
+  rw [Fin.sum_univ_succAbove _ 2]
+  simp [screenPoint3, Fin.sum_univ_two, sq_abs]
+  ring
 
 /-- Moving `(r, c)` along `e₂` by `t` gives `(r, c + t)`. -/
 theorem screenPoint3_add_single (c t : ℝ) (r : ScreenPlane) :
     screenPoint3 c r + t • EuclideanSpace.single (2 : Fin 3) (1 : ℝ) = screenPoint3 (c + t) r := by
-  sorry
+  ext i
+  fin_cases i <;> simp [screenPoint3] <;> rfl
 
 /-- On the screen plane, the outgoing Green function of `ℝ³` is `1/(4π)` times the screen kernel
 `e^{iks}/s` with `s = screenDist z x r`. -/
 theorem kirchhoffGreen3_screenPoint3 (k z c : ℝ) (x r : ScreenPlane) :
     kirchhoffGreen3 k (screenPoint3 c r - screenPoint3 (c + z) x) =
       kirchhoffGreen k z x r / (4 * π) := by
-  sorry
+  rw [kirchhoffGreen3, norm_screenPoint3_sub, show (c - (c + z)) ^ 2 = z ^ 2 by ring,
+    kirchhoffGreen, ← screenDist]
+  push_cast
+  rw [div_div]
+  ring_nf
 
 /-- On the screen plane, the `x₂`-derivative of the outgoing Green function is `1/(4π)` times
 the normal-derivative kernel `(ik - 1/s)(e^{iks}/s)(-z/s)` of the screen plane. -/
 theorem kirchhoffPartial3_green_screenPoint3 (k z c : ℝ) (x r : ScreenPlane) (hz : 0 < z) :
     kirchhoffPartial3 (fun y => kirchhoffGreen3 k (y - screenPoint3 (c + z) x)) 2
         (screenPoint3 c r) = kirchhoffGreenNormalDeriv k z x r / (4 * π) := by
-  sorry
+  have hs0pos : 0 < screenDist z x r := hz.trans_le (le_screenDist hz x r)
+  have hne : screenPoint3 c r - screenPoint3 (c + z) x ≠ 0 := by
+    intro h
+    have := norm_screenPoint3_sub c (c + z) r x
+    rw [h, norm_zero, show (c - (c + z)) ^ 2 = z ^ 2 by ring, ← screenDist] at this
+    linarith
+  have h1 : DifferentiableAt ℝ (kirchhoffGreen3 k)
+      (screenPoint3 c r - screenPoint3 (c + z) x) :=
+    (contDiffAt_kirchhoffGreen3 k hne).differentiableAt (by norm_num)
+  have hdiff : DifferentiableAt ℝ (fun y => kirchhoffGreen3 k (y - screenPoint3 (c + z) x))
+      (screenPoint3 c r) :=
+    DifferentiableAt.comp (g := kirchhoffGreen3 k) (f := fun y => y - screenPoint3 (c + z) x)
+      (screenPoint3 c r) h1 (differentiableAt_id.sub_const _)
+  have hl : HasDerivAt (fun t : ℝ => screenPoint3 c r + t • EuclideanSpace.single (2 : Fin 3) (1 : ℝ))
+      (EuclideanSpace.single (2 : Fin 3) (1 : ℝ)) 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const
+      (EuclideanSpace.single (2 : Fin 3) (1 : ℝ))).const_add (screenPoint3 c r)
+  have hline := hdiff.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hl (by simp)
+  have hfs : ((fun y => kirchhoffGreen3 k (y - screenPoint3 (c + z) x)) ∘
+        fun t : ℝ => screenPoint3 c r + t • EuclideanSpace.single (2 : Fin 3) (1 : ℝ)) =
+      fun t : ℝ => Complex.exp (Complex.I * k * ((Real.sqrt (‖x - r‖ ^ 2 + (t - z) ^ 2) : ℝ) : ℂ)) /
+        (4 * π * ((Real.sqrt (‖x - r‖ ^ 2 + (t - z) ^ 2) : ℝ) : ℂ)) := by
+    funext t
+    simp only [Function.comp_apply, screenPoint3_add_single, kirchhoffGreen3,
+      norm_screenPoint3_sub, show c + t - (c + z) = t - z by ring]
+  rw [hfs] at hline
+  have hs0' : Real.sqrt (‖x - r‖ ^ 2 + (0 - z) ^ 2) = screenDist z x r := by
+    rw [screenDist]; ring_nf
+  have hsd : HasDerivAt (fun t : ℝ => Real.sqrt (‖x - r‖ ^ 2 + (t - z) ^ 2))
+      (-z / screenDist z x r) 0 := by
+    have hin : HasDerivAt (fun t : ℝ => ‖x - r‖ ^ 2 + (t - z) ^ 2) (2 * (0 - z)) 0 := by
+      simpa using (((hasDerivAt_id (0:ℝ)).sub_const z).pow 2).const_add (‖x - r‖ ^ 2)
+    have hpos : ‖x - r‖ ^ 2 + (0 - z) ^ 2 ≠ 0 := by
+      have : 0 < (0 - z) ^ 2 := by nlinarith
+      positivity
+    have := hin.sqrt hpos
+    convert this using 1
+    rw [hs0']
+    field_simp
+    ring
+  have hsC := hsd.ofReal_comp
+  have hnum := (hsC.const_mul (Complex.I * k)).cexp
+  have hden := hsC.const_mul (4 * (π : ℂ))
+  have hs0C : ((screenDist z x r : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hs0pos.ne'
+  have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have hden0 : 4 * (π : ℂ) * ((Real.sqrt (‖x - r‖ ^ 2 + (0 - z) ^ 2) : ℝ) : ℂ) ≠ 0 := by
+    rw [hs0']; exact mul_ne_zero (mul_ne_zero (by norm_num) hπ) hs0C
+  have hq := hnum.div hden hden0
+  have huniq := hline.unique hq
+  rw [kirchhoffPartial3, huniq, hs0', kirchhoffGreenNormalDeriv, kirchhoffGreen]
+  push_cast
+  field_simp
+  ring
+
 
 /-- The screen rectangle: transverse cross-section `[a₀,b₀]×[a₁,b₁]` of the box, as a subset of
 the screen plane. -/
@@ -136,7 +198,15 @@ theorem kirchhoff_box_screen_face (k z : ℝ) (hz : 0 < z) (u : E3 → ℂ) (x :
     -kirchhoffBoxFace k u (screenPoint3 (a 2 + z) x) a b 2 (a 2) =
       kirchhoffField k z (screenRect a b) (fun r => u (screenPoint3 (a 2) r))
         (fun r => kirchhoffPartial3 u 2 (screenPoint3 (a 2) r)) x := by
-  sorry
+  rw [kirchhoffField, screenRect, ← (PiLp.volume_preserving_toLp (Fin 2)).setIntegral_preimage_emb
+    (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).measurableEmbedding]
+  rw [kirchhoffBoxFace, ← integral_neg, ← integral_const_mul]
+  refine setIntegral_congr_fun measurableSet_Icc fun w _ => ?_
+  change -kirchhoffGreenFlux3 _ u 2 (screenPoint3 (a 2) (WithLp.toLp 2 w)) = _
+  rw [kirchhoffGreenFlux3, kirchhoffGreen3_screenPoint3,
+    kirchhoffPartial3_green_screenPoint3 k z (a 2) x _ hz, kirchhoffIntegrand]
+  ring
+
 
 /-- **Kirchhoff's integral theorem in screen form.** For `u` `C²` solving the Helmholtz equation on
 the box, the field at `x₀ = (x, a₂ + z)` is the Kirchhoff screen integral of its own traces on
@@ -150,20 +220,41 @@ theorem kirchhoff_box_screen_representation (k z : ℝ) (hz : 0 < z) (u : E3 →
       kirchhoffField k z (screenRect a b) (fun r => u (screenPoint3 (a 2) r))
           (fun r => kirchhoffPartial3 u 2 (screenPoint3 (a 2) r)) x +
         kirchhoffScreenRemainder k u (screenPoint3 (a 2 + z) x) a b := by
-  sorry
+  have hInside : ∀ i, a i < screenPoint3 (a 2 + z) x i ∧ screenPoint3 (a 2 + z) x i < b i := by
+    intro i
+    fin_cases i
+    · exact hx0
+    · exact hx1
+    · simp only [screenPoint3]
+      refine ⟨?_, ?_⟩ <;> simp <;> linarith
+  have h := kirchhoff_box_representation k u (screenPoint3 (a 2 + z) x) a b hu hInside hHelmholtz
+  rw [Fin.sum_univ_three] at h
+  rw [← kirchhoff_box_screen_face k z hz, kirchhoffScreenRemainder]
+  simp only [kirchhoffBoxFace]
+  rw [h]
+  ring
 
 /-- Integrability of the Kirchhoff integrand on a set, for boundary data integrable there. -/
 theorem integrableOn_kirchhoffIntegrand (k : ℝ) {z : ℝ} (hz : 0 < z) (U dU : ScreenPlane → ℂ)
     (x : ScreenPlane) (S : Set ScreenPlane) (hU : IntegrableOn U S) (hdU : IntegrableOn dU S) :
     IntegrableOn (kirchhoffIntegrand k z U dU x) S := by
-  sorry
+  unfold kirchhoffIntegrand
+  refine Integrable.sub ?_ ?_
+  · exact hU.mul_bdd (continuous_kirchhoffGreenNormalDeriv k hz x).aestronglyMeasurable
+      (Filter.Eventually.of_forall (norm_kirchhoffGreenNormalDeriv_le hz x))
+  · exact hdU.bdd_mul (continuous_kirchhoffGreen k hz x).aestronglyMeasurable
+      (Filter.Eventually.of_forall (norm_kirchhoffGreen_le hz x))
 
 /-- Kirchhoff's boundary values (data `U`, `dU` on the aperture `A`, zero on the rest of a
 larger screen `S ⊇ A`) give the same field as integrating over the aperture alone. -/
 theorem kirchhoffField_indicator (k z : ℝ) {A S : Set ScreenPlane} (hA : MeasurableSet A)
     (hAS : A ⊆ S) (U dU : ScreenPlane → ℂ) (x : ScreenPlane) :
     kirchhoffField k z S (A.indicator U) (A.indicator dU) x = kirchhoffField k z A U dU x := by
-  sorry
+  have hpt : kirchhoffIntegrand k z (A.indicator U) (A.indicator dU) x =
+      A.indicator (kirchhoffIntegrand k z U dU x) := by
+    funext r
+    by_cases hr : r ∈ A <;> simp [kirchhoffIntegrand, hr]
+  rw [kirchhoffField, kirchhoffField, hpt, setIntegral_indicator hA, Set.inter_eq_right.2 hAS]
 
 /-- **Kirchhoff's aperture approximation with an explicit error.** Replacing the true screen
 traces by Kirchhoff's boundary values (incident data `Uᵢ`, `∂Uᵢ` on the aperture `A`, zero on
@@ -183,14 +274,79 @@ theorem kirchhoff_aperture_approximation_error (k z : ℝ) (hz : 0 < z) (u : E3 
             (∫ r in screenRect a b, ‖u (screenPoint3 (a 2) r) - A.indicator Ui r‖) +
           1 / z * ∫ r in screenRect a b,
             ‖kirchhoffPartial3 u 2 (screenPoint3 (a 2) r) - A.indicator dUi r‖) := by
-  sorry
+  set R := screenRect a b with hRdef
+  set U : ScreenPlane → ℂ := fun r => u (screenPoint3 (a 2) r) with hUdef
+  set dU : ScreenPlane → ℂ := fun r => kirchhoffPartial3 u 2 (screenPoint3 (a 2) r) with hdUdef
+  have hP : Continuous (screenPoint3 (a 2)) := by
+    unfold screenPoint3
+    fun_prop
+  have hUc : Continuous U := hu.continuous.comp hP
+  have hdUc : Continuous dU := by
+    have h1 : Continuous fun y => fderiv ℝ u y := hu.continuous_fderiv (by norm_num)
+    exact (h1.clm_apply continuous_const).comp hP
+  have hRc := isCompact_screenRect a b
+  have hUR : IntegrableOn U R := hUc.continuousOn.integrableOn_compact hRc
+  have hdUR : IntegrableOn dU R := hdUc.continuousOn.integrableOn_compact hRc
+  have hUiR : IntegrableOn (A.indicator Ui) R :=
+    (integrable_indicator_iff hA).2 hUi |>.integrableOn
+  have hdUiR : IntegrableOn (A.indicator dUi) R :=
+    (integrable_indicator_iff hA).2 hdUi |>.integrableOn
+  have hrep := kirchhoff_box_screen_representation k z hz u x a b hu hx0 hx1 hzb hHelmholtz
+  rw [hrep, ← kirchhoffField_indicator k z hA hAR,
+    show ∀ p q s : ℂ, p + q - s - q = p - s from fun p q s => by ring]
+  have hI1 := integrableOn_kirchhoffIntegrand k hz U dU x R hUR hdUR
+  have hI2 := integrableOn_kirchhoffIntegrand k hz _ _ x R hUiR hdUiR
+  have hdiff : kirchhoffField k z R U dU x -
+      kirchhoffField k z R (A.indicator Ui) (A.indicator dUi) x =
+      ((1 / (4 * π) : ℝ) : ℂ) * ∫ r in R, kirchhoffIntegrand k z
+        (fun r => U r - A.indicator Ui r) (fun r => dU r - A.indicator dUi r) x r := by
+    rw [kirchhoffField, kirchhoffField, ← mul_sub, ← integral_sub hI1 hI2]
+    push_cast
+    congr 1
+    refine integral_congr_ae (ae_of_all _ fun r => ?_)
+    simp only [kirchhoffIntegrand]
+    ring
+  rw [hdiff, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  have hg : IntegrableOn (fun r => (|k| + 1 / z) * (1 / z) * ‖U r - A.indicator Ui r‖ +
+      1 / z * ‖dU r - A.indicator dUi r‖) R :=
+    ((hUR.sub hUiR).norm.const_mul _).add ((hdUR.sub hdUiR).norm.const_mul _)
+  refine (norm_integral_le_of_norm_le hg (ae_of_all _ fun r => ?_)).trans (le_of_eq ?_)
+  · rw [kirchhoffIntegrand]
+    refine (norm_sub_le _ _).trans ?_
+    rw [norm_mul, norm_mul]
+    refine add_le_add ?_ ?_
+    · rw [mul_comm]
+      exact mul_le_mul_of_nonneg_right (norm_kirchhoffGreenNormalDeriv_le hz x r) (norm_nonneg _)
+    · exact mul_le_mul_of_nonneg_right (norm_kirchhoffGreen_le hz x r) (norm_nonneg _)
+  · have h1 : IntegrableOn (fun r => (|k| + 1 / z) * (1 / z) * ‖U r - A.indicator Ui r‖) R :=
+      (hUR.sub hUiR).norm.const_mul _
+    have h2 : IntegrableOn (fun r => 1 / z * ‖dU r - A.indicator dUi r‖) R :=
+      (hdUR.sub hdUiR).norm.const_mul _
+    rw [integral_add h1 h2, integral_const_mul, integral_const_mul]
+
 
 /-- Paraxial error of the screen Green function: `|e^{iks}/s - e^{ik(z + ρ²/2z)}/z|` is at most
 `(ρ²/(2z²) + |k|ρ⁴/(8z³))/z`, `ρ = |x - r|`. -/
 theorem kirchhoffGreen_paraxial_error (k z : ℝ) (x r : ScreenPlane) (hz : 0 < z) :
     ‖kirchhoffGreen k z x r - kirchhoffParaxialPhase k z x r / z‖ ≤
       (‖x - r‖ ^ 2 / (2 * z ^ 2) + |k| * ((‖x - r‖ ^ 2) ^ 2 / (8 * z ^ 3))) / z := by
-  sorry
+  have hd : 0 < screenDist z x r := hz.trans_le (le_screenDist hz x r)
+  have hdC : (screenDist z x r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hd.ne'
+  have hzC : (z : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hz.ne'
+  have hd' : screenDist z x r = Real.sqrt (z ^ 2 + ‖x - r‖ ^ 2) := by
+    rw [screenDist, add_comm]
+  have h1 := paraxial_obliquity_power_error k z (‖x - r‖ ^ 2) 1 hz (sq_nonneg _)
+  rw [← hd'] at h1
+  have heq : kirchhoffGreen k z x r - kirchhoffParaxialPhase k z x r / z =
+      (((z / screenDist z x r : ℝ) : ℂ) ^ 1 * diffractionPhase (k * screenDist z x r) -
+        diffractionPhase (k * (z + ‖x - r‖ ^ 2 / (2 * z)))) / z := by
+    simp only [kirchhoffGreen, kirchhoffParaxialPhase, diffractionPhase, pow_one,
+      Complex.ofReal_div, Complex.ofReal_mul]
+    field_simp
+  rw [heq, norm_div, Complex.norm_real, Real.norm_of_nonneg hz.le]
+  apply div_le_div_of_nonneg_right _ hz.le
+  simpa using h1
 
 /-- The scalar Fresnel field `(e^{ikz}/(iλz)) ∫_A e^{ik|x-r|²/(2z)} U(r) dr`, written with
 `k = 2π/λ`, so that `1/(iλ) = -ik/(2π)`. -/
@@ -212,7 +368,18 @@ theorem kirchhoffFresnelField_eq_fresnelField (k z : ℝ) {A : Set ScreenPlane}
     kirchhoffFresnelField k z A U x =
       (-(Complex.I * k) / (2 * π * z)) * diffractionPhase (k * z) *
         fresnelField (A.indicator U) (k / (2 * z)) x := by
-  sorry
+  rw [kirchhoffFresnelField, fresnelField, ← integral_indicator hA,
+    mul_assoc (-(Complex.I * (k : ℂ)) / (2 * π * z)),
+    ← integral_const_mul (diffractionPhase (k * z))]
+  congr 1
+  refine integral_congr_ae (ae_of_all _ fun r => ?_)
+  by_cases hr : r ∈ A
+  · simp only [Set.indicator_of_mem hr, kirchhoffParaxialPhase, diffractionPhase]
+    rw [← mul_assoc, ← Complex.exp_add]
+    congr 2
+    push_cast
+    field_simp
+  · simp [Set.indicator_of_notMem hr]
 
 /-- **Fresnel limit of the Kirchhoff integral.** For normally incident data `∂Uᵢ = ik Uᵢ` on an
 aperture within squared transverse distance `S` of `x`, the Kirchhoff field differs from the
@@ -222,7 +389,71 @@ theorem kirchhoffField_fresnel_error (k z S : ℝ) (hz : 0 < z)
     (hAperture : ∀ᵐ r ∂volume.restrict A, ‖x - r‖ ^ 2 ≤ S) :
     ‖kirchhoffField k z A U (fun r => Complex.I * k * U r) x - kirchhoffFresnelField k z A U x‖ ≤
       1 / (4 * π) * kirchhoffFresnelBound k z S * ∫ r in A, ‖U r‖ := by
-  sorry
+  have hdU : IntegrableOn (fun r => Complex.I * k * U r) A := hU.const_mul _
+  have hI1 := integrableOn_kirchhoffIntegrand k hz U _ x A hU hdU
+  have hPc : Continuous (kirchhoffParaxialPhase k z x) := by
+    unfold kirchhoffParaxialPhase diffractionPhase
+    fun_prop
+  have hPn : ∀ r, ‖kirchhoffParaxialPhase k z x r‖ = 1 := fun r =>
+    Complex.norm_exp_I_mul_ofReal _
+  have hI2 : IntegrableOn (fun r => kirchhoffParaxialPhase k z x r * U r) A :=
+    hU.bdd_mul hPc.aestronglyMeasurable (Filter.Eventually.of_forall fun r => (hPn r).le)
+  have hzC : (z : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hz.ne'
+  have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  set c : ℂ := -(2 * Complex.I * k) / z with hc
+  have hI3 : IntegrableOn (fun r => U r * (c * kirchhoffParaxialPhase k z x r)) A := by
+    have h := hI2.const_mul c
+    refine h.congr (ae_of_all _ fun r => ?_)
+    simp only
+    ring
+  have hF : kirchhoffFresnelField k z A U x =
+      ((1 / (4 * π) : ℝ) : ℂ) * ∫ r in A, U r * (c * kirchhoffParaxialPhase k z x r) := by
+    rw [kirchhoffFresnelField, ← integral_const_mul, ← integral_const_mul]
+    refine integral_congr_ae (ae_of_all _ fun r => ?_)
+    simp only [hc]
+    push_cast
+    field_simp
+    ring
+  have hdiff : kirchhoffField k z A U (fun r => Complex.I * k * U r) x -
+      kirchhoffFresnelField k z A U x =
+      ((1 / (4 * π) : ℝ) : ℂ) * ∫ r in A, U r *
+        ((kirchhoffGreenNormalDeriv k z x r - kirchhoffParaxialNormal k z x r) -
+          Complex.I * k * (kirchhoffGreen k z x r - kirchhoffParaxialPhase k z x r / z) +
+          kirchhoffParaxialPhase k z x r / z ^ 2) := by
+    rw [kirchhoffField, hF]
+    push_cast
+    rw [← mul_sub, ← integral_sub hI1 hI3]
+    congr 1
+    refine integral_congr_ae (ae_of_all _ fun r => ?_)
+    simp only [kirchhoffIntegrand, kirchhoffParaxialNormal, hc]
+    field_simp
+    ring
+  rw [hdiff, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by positivity), mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  rw [← integral_const_mul]
+  refine norm_integral_le_of_norm_le (hU.norm.const_mul _) ?_
+  filter_upwards [hAperture] with r hr
+  rw [norm_mul, mul_comm (kirchhoffFresnelBound k z S)]
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+  have hN := kirchhoff_paraxial_normal_error k z x r hz
+  dsimp only at hN
+  have hG := kirchhoffGreen_paraxial_error k z x r hz
+  have hPz : ‖kirchhoffParaxialPhase k z x r / (z : ℂ) ^ 2‖ = 1 / z ^ 2 := by
+    rw [norm_div, hPn, norm_pow, Complex.norm_real, Real.norm_of_nonneg hz.le]
+  have hIk : ‖Complex.I * (k : ℂ)‖ = |k| := by simp
+  calc _ ≤ ‖kirchhoffGreenNormalDeriv k z x r - kirchhoffParaxialNormal k z x r‖ +
+        ‖Complex.I * (k : ℂ)‖ *
+          ‖kirchhoffGreen k z x r - kirchhoffParaxialPhase k z x r / z‖ +
+        ‖kirchhoffParaxialPhase k z x r / (z : ℂ) ^ 2‖ := by
+        refine (norm_add_le _ _).trans (add_le_add ?_ le_rfl)
+        refine (norm_sub_le _ _).trans (le_of_eq ?_)
+        rw [norm_mul]
+    _ ≤ kirchhoffFresnelBound k z (‖x - r‖ ^ 2) := by
+        rw [hPz, hIk, kirchhoffFresnelBound]
+        exact add_le_add (add_le_add hN (mul_le_mul_of_nonneg_left hG (abs_nonneg k))) le_rfl
+    _ ≤ kirchhoffFresnelBound k z S := by
+        unfold kirchhoffFresnelBound
+        gcongr
 
 /-- **From the box integral to the Fresnel kernel.** For a Helmholtz solution in the box and
 normally incident Kirchhoff data on the aperture, the field at `x₀` minus the Fresnel field and
@@ -244,6 +475,11 @@ theorem kirchhoff_box_fresnel_error (k z S : ℝ) (hz : 0 < z) (u : E3 → ℂ)
               ‖kirchhoffPartial3 u 2 (screenPoint3 (a 2) r) -
                 A.indicator (fun r => Complex.I * k * Ui r) r‖) +
         1 / (4 * π) * kirchhoffFresnelBound k z S * ∫ r in A, ‖Ui r‖ := by
-  sorry
+  have h1 := kirchhoff_aperture_approximation_error k z hz u x a b hu hx0 hx1 hzb hHelmholtz A hA
+    hAR Ui (fun r => Complex.I * k * Ui r) hUi (hUi.const_mul _)
+  have h2 := kirchhoffField_fresnel_error k z S hz A Ui x hUi hAperture
+  refine le_trans (le_of_eq_of_le ?_ (norm_add_le _ _)) (add_le_add h1 h2)
+  congr 1
+  ring
 
 end Coelestis.Electromagnetism

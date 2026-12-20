@@ -21,8 +21,8 @@ example : gamowPeakEnergy 1 4 = 1 := by
 /-- Known answers: `φ(1) = −3` and `φ(4) = −5`. -/
 example : gamowExponent 1 4 1 = -3 ∧ gamowExponent 1 4 4 = -5 := by
   refine ⟨?_, ?_⟩
-  · rw [gamowExponent, div_one, sqrt_four]; norm_num
-  · rw [gamowExponent, div_self (by norm_num : (4 : ℝ) ≠ 0), Real.sqrt_one]; norm_num
+  · norm_num [gamowExponent, sqrt_four]
+  · norm_num [gamowExponent]
 
 /-- Known answer: `Δ² = 16 E₀ kT/3 = 16/3`. -/
 example : gamowPeakWidth 1 4 ^ 2 = 16 / 3 := by

@@ -131,6 +131,14 @@ The reader shows a local copy and the pinned upstream link where both exist. The
 3. Regenerate the star map and source reader together. Include the map as a companion to the Lean sources. The browser bundle alone cannot rebuild the project. Before release, recheck the build, statement tests and comparator in a clean environment, and record dependencies that still need network access.
 4. Use [Zenodo versions](https://help.zenodo.org/docs/deposit/manage-versions/) for successive snapshots. Cite the specific version DOI with the theorem ID, Lean declaration and source path. Publish later updates as new versions.
 
+`scripts/build_pages.sh` permits local previews from a worktree with concurrent
+edits. Set `ATLAS_RELEASE_SNAPSHOT=1` for a release build. It then requires a
+clean worktree and no untracked files before creating output. `scripts/prepare_archive.py`
+always archives source files from `HEAD`; a site directory supplied with
+`--site` remains explicitly `unverified` unless its correspondence is reviewed.
+A successful local preview therefore does not identify the preview as the
+committed release snapshot.
+
 建议 Zenodo 发布步骤：
 
 1. 冻结经审核修订，包含 Lean 源码、已审核声明、测试、目录与文献、脚本、`lean-toolchain`、Lake 配置及 `lake-manifest.json`，记录准确提交和实际通过的检查。

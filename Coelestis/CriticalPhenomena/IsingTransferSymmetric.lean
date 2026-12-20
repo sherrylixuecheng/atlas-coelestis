@@ -1,5 +1,6 @@
 import Coelestis.CriticalPhenomena.IsingTorusTransfer
 import Mathlib
+import Coelestis.CriticalPhenomena.IsingTransferSpectralFoundation
 
 /-!
 # CP-05 · Symmetric row transfer for the periodic Ising strip
@@ -53,6 +54,21 @@ theorem ising_transfer_symmetric_gauge (w : ℕ) (K : ℝ)
       K / 2 * (∑ x, IsingModel.spin (b x) * IsingModel.spin (b (isingSymmetricNext x))) =
       _
     ring
+
+/-- The symmetrized finite-width transfer matrix is Hermitian. -/
+theorem ising_transfer_symmetric_isHermitian (w : ℕ) (K : ℝ) :
+    (isingTransferSymmetric w K).IsHermitian := by
+  apply Matrix.IsHermitian.ext
+  intro a b
+  simpa [ising_transfer_symmetric_gauge w K a b |>.2.1]
+
+/-- The finite-width symmetric transfer trace is the sum of its real spectral
+eigenvalues.  This is the concrete trace interface used before inserting an
+Ising-specific dispersion relation. -/
+theorem ising_transfer_symmetric_trace_eq_sum_eigenvalues (w : ℕ) (K : ℝ) :
+    Matrix.trace (isingTransferSymmetric w K) =
+      ∑ j, ((ising_transfer_symmetric_isHermitian w K).eigenvalues j : ℝ) := by
+  exact (ising_transfer_symmetric_isHermitian w K).trace_eq_sum_eigenvalues
 
 /-- The diagonal gauge carries a positive symmetric eigenvector to a
 positive eigenvector for the original periodic row transfer. -/

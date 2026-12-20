@@ -71,4 +71,17 @@ theorem wightman_field_covariance_on_orbit
   refine ⟨U, fun g => by rw [hU, hUnit], fun g a b => ?_⟩
   rw [hAct, hU, hU, hAct, hMul]
 
+theorem wightman_covariance_vacuum_fixed
+    {G A H : Type*} [Monoid G] [MulOneClass A] [AddCommGroup A] [Module ℂ A]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (ρ : G →* (A ≃ₗ[ℂ] A)) (j : A →ₗ[ℂ] H) (hj : DenseRange j)
+    (act : A → H → H) (hAct : ∀ a b, act a (j b) = j (a * b))
+    (hGram : ∀ g a b, ⟪j (ρ g a), j (ρ g b)⟫_ℂ = ⟪j a, j b⟫_ℂ)
+    (hUnit : ∀ g, ρ g 1 = 1) (hMul : ∀ g a b, ρ g (a * b) = ρ g a * ρ g b) :
+    ∃ U : G →* (H ≃ₗᵢ[ℂ] H), ∀ g, U g (act 1 (j 1)) = act 1 (j 1) := by
+  obtain ⟨U, hFix, hCov⟩ := wightman_field_covariance_on_orbit ρ j hj act hAct hGram hUnit hMul
+  refine ⟨U, fun g => ?_⟩
+  rw [hCov g 1 1, hUnit]
+  rw [hAct, hFix g, hAct]
+
 end Coelestis.QuantumFieldTheory

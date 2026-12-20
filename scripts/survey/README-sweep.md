@@ -5,12 +5,17 @@
 
 Search chemistry, physics and materials science separately; a repository may span disciplines but is counted once overall. Quantum computing belongs to physics, including circuits, algorithms, error correction and quantum information. Exclusions in earlier surveys may be reassessed.
 
-**先看本轮输出目录的 `physical.md` 或 `physical.csv`。** 这份复验清单来自
-[物质科学选录](../../census/survey/physical-selection.csv)。每项都要有具体的科学对象、
-Lean 声明、固定版本和适用范围。P0 优先复验，P1 后续核查，compare 先与已有理论比较。
-宽检索的关键词命中仅供发现线索。正式引入另走[入库流程](ADMISSION.md)。
+Start with `screen.csv` in the output directory. Keyword matches are leads. Verify each Lean declaration against its pinned source before [admission](ADMISSION.md).
 
-**Start with `physical.md` or `physical.csv` in the current output directory.** This revalidation list comes from the [physical-science selection](../../census/survey/physical-selection.csv). Each item needs a concrete scientific object, Lean declaration, pinned version and scope. Revalidate P0 first, check P1 subsequently, and compare entries marked compare with existing theories first. Broad keyword hits are discovery leads only. Formal imports follow the separate [admission workflow](ADMISSION.md).
+从输出目录的 `screen.csv` 开始。关键词命中只提供线索。[入库](ADMISSION.md)前须逐条核对固定版本的 Lean 源码。
+
+Optionally supply `census/survey/physical-selection.local.csv` with the header below. The sweep filters those declarations into local `physical.csv` and `physical.md`, excluded from the ZIP. Without input, no declaration screening runs.
+
+可选用以下表头建立本地选录表 `census/survey/physical-selection.local.csv`。筛选结果写入本地 `physical.csv` 和 `physical.md`，不进入压缩包。未提供选录表时跳过声明筛选。
+
+```csv
+priority,repository,revision,version,path,line,declaration,field,result,scope
+```
 
 The sweep is separate from the release monitor. It never imports a library or
 changes a scientific record. Use Python 3.11+. Online runs require an authenticated GitHub CLI.

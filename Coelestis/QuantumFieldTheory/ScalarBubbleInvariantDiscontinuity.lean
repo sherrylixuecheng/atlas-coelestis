@@ -1,5 +1,6 @@
 import Coelestis.QuantumFieldTheory.ScalarBubbleHolomorphic
 import Coelestis.QuantumFieldTheory.ScalarBubblePhaseSpace
+import Coelestis.QuantumFieldTheory.UnequalMassBubbleCut
 
 /-!
 # QF-32 · Discontinuity in external invariant energy
@@ -11,6 +12,8 @@ argument difference. The integrated jump agrees in the limit with the
 constant-width parameter jump and hence with the equal-mass two-body
 phase-space factor. The starting amplitude is the analytic continuation
 of the subtracted radial bubble.
+Human route: Cutkosky's cutting rule,
+https://doi.org/10.1103/PhysRevLett.10.132.
 -/
 
 set_option autoImplicit false
@@ -199,5 +202,160 @@ theorem scalar_bubble_external_cut_eq_shell (m E k e₁ e₂ : ℝ)
   dsimp only
   rw [← hEq]
   exact scalar_bubble_external_invariant_cut m (E ^ 2) hm hs ε hε hLim
+
+theorem scalar_bubble_cut_phase_space_positive (m E k e₁ e₂ : ℝ)
+    (hm : 0 < m) (hE : 2 * m < E) (h : cutkoskyTwoBodyShell m m E k e₁ e₂)
+    (hk : 0 < k) :
+    0 < twoBodyCutAngularIntegral k e₁ e₂
+      (deriv (fun r : ℝ => Real.sqrt (r ^ 2 + m ^ 2) +
+        Real.sqrt (r ^ 2 + m ^ 2) - E) k) := by
+  have hformula := two_body_cut_angular_integral m m E k e₁ e₂ h hk
+  dsimp only at hformula
+  rw [hformula]
+  obtain ⟨_, he₁, he₂, hsum, _, _⟩ := h
+  have hEp : 0 < E := by linarith
+  positivity
+
+theorem scalar_bubble_cut_limit_coefficient_ne_zero (m E k e₁ e₂ : ℝ)
+    (hm : 0 < m) (hE : 2 * m < E) (h : cutkoskyTwoBodyShell m m E k e₁ e₂)
+    (hk : 0 < k) :
+    ((((4 * Real.pi) ^ 2 * twoBodyCutAngularIntegral k e₁ e₂
+      (deriv (fun r : ℝ => Real.sqrt (r ^ 2 + m ^ 2) +
+        Real.sqrt (r ^ 2 + m ^ 2) - E) k) : ℝ) : ℂ) * Complex.I) ≠ 0 := by
+  have hpos := scalar_bubble_cut_phase_space_positive m E k e₁ e₂ hm hE h hk
+  have hreal : 0 < (4 * Real.pi) ^ 2 * twoBodyCutAngularIntegral k e₁ e₂
+      (deriv (fun r : ℝ => Real.sqrt (r ^ 2 + m ^ 2) +
+        Real.sqrt (r ^ 2 + m ^ 2) - E) k) := by positivity
+  exact mul_ne_zero (ofReal_ne_zero.mpr (ne_of_gt hreal)) (by norm_num)
+
+theorem scalar_bubble_external_cut_nontrivial (m E k e₁ e₂ : ℝ)
+    (hm : 0 < m) (hE : 2 * m < E) (h : cutkoskyTwoBodyShell m m E k e₁ e₂)
+    (ε : ℕ → ℝ) (hε : ∀ n, 0 < ε n) (hLim : Tendsto ε atTop (𝓝 0))
+    (hk : 0 < k) :
+    let g := deriv (fun r : ℝ => Real.sqrt (r ^ 2 + m ^ 2) +
+      Real.sqrt (r ^ 2 + m ^ 2) - E) k
+    Tendsto (fun n => scalarBubbleAnalytic m ⟨E ^ 2, ε n⟩ -
+      scalarBubbleAnalytic m ⟨E ^ 2, -ε n⟩) atTop
+      (𝓝 ((((4 * Real.pi) ^ 2 * twoBodyCutAngularIntegral k e₁ e₂ g : ℝ) : ℂ) * I)) ∧
+      ((((4 * Real.pi) ^ 2 * twoBodyCutAngularIntegral k e₁ e₂ g : ℝ) : ℂ) * I) ≠ 0 := by
+  dsimp only
+  exact ⟨scalar_bubble_external_cut_eq_shell m E k e₁ e₂ hm hE h ε hε hLim,
+    scalar_bubble_cut_limit_coefficient_ne_zero m E k e₁ e₂ hm hE h hk⟩
+
+theorem scalar_bubble_unequal_mass_threshold_assembly (m₁ m₂ s : ℝ)
+    (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) :
+    Tendsto (unequalBubbleJump m₁ m₂ s) (𝓝[>] 0)
+      (𝓝 (unequalBubbleDiscLimit m₁ m₂ s)) ∧
+      Continuous (unequalBubbleDiscLimit m₁ m₂) := by
+  exact ⟨unequal_bubble_disc_tendsto m₁ m₂ s hm₁ hm₂,
+    unequal_bubble_disc_limit_continuous m₁ m₂ hm₁ hm₂⟩
+
+theorem scalar_bubble_unequal_mass_cut_density_positive
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    0 < unequalCutDensity m₁ m₂ (Real.sqrt s) := by
+  have hsp : 0 < s := lt_of_le_of_lt (sq_nonneg _) hs
+  have hK := unequal_bubble_kallen_pos m₁ m₂ s hm₁ hm₂ hs
+  unfold unequalCutDensity
+  rw [Real.sq_sqrt hsp.le]
+  positivity
+
+theorem scalar_bubble_unequal_mass_above_threshold_nonzero
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    unequalBubbleDiscLimit m₁ m₂ s ≠ 0 := by
+  unfold unequalBubbleDiscLimit
+  rw [if_neg (not_le.mpr hs)]
+  have hK := unequal_bubble_kallen_pos m₁ m₂ s hm₁ hm₂ hs
+  have hspos : 0 < s := lt_of_le_of_lt (sq_nonneg _) hs
+  have hcoef : 0 < 2 * Real.pi * Real.sqrt (unequalBubbleKallen s (m₁ ^ 2) (m₂ ^ 2)) / s := by
+    positivity
+  have hne : (-(2 * Real.pi * Real.sqrt
+      (unequalBubbleKallen s (m₁ ^ 2) (m₂ ^ 2)) / s) : ℝ) ≠ 0 :=
+    ne_of_lt (neg_lt_zero.mpr hcoef)
+  exact mul_ne_zero (ofReal_ne_zero.mpr hne) Complex.I_ne_zero
+
+theorem scalar_bubble_equal_mass_unequal_route_agreement
+    (m s : ℝ) (hm : 0 < m) (hs : 4 * m ^ 2 < s) :
+    unequalBubbleDiscLimit m m s =
+      ((-(2 * Real.pi * Real.sqrt (1 - 4 * m ^ 2 / s)) : ℝ) : ℂ) * Complex.I := by
+  exact unequal_bubble_equal_mass m s hm hs
+
+/-! The unequal-mass Feynman-parameter boundary value and the two-body
+phase-space route have the same closed-form coefficient above threshold. -/
+theorem scalar_bubble_unequal_mass_disc_eq_cut_density
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    unequalBubbleDiscLimit m₁ m₂ s =
+      (-4 : ℂ) * I * (unequalCutDensity m₁ m₂ (Real.sqrt s) : ℂ) := by
+  exact tendsto_nhds_unique
+    (unequal_bubble_disc_tendsto m₁ m₂ s hm₁ hm₂)
+    (unequal_bubble_cutkosky m₁ m₂ s hm₁ hm₂ hs)
+
+theorem scalar_bubble_unequal_mass_disc_re_zero
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    (unequalBubbleDiscLimit m₁ m₂ s).re = 0 := by
+  rw [scalar_bubble_unequal_mass_disc_eq_cut_density m₁ m₂ s hm₁ hm₂ hs]
+  simp [Complex.mul_re]
+
+theorem scalar_bubble_unequal_mass_disc_im_negative
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    (unequalBubbleDiscLimit m₁ m₂ s).im < 0 := by
+  rw [scalar_bubble_unequal_mass_disc_eq_cut_density m₁ m₂ s hm₁ hm₂ hs]
+  have hρ := scalar_bubble_unequal_mass_cut_density_positive m₁ m₂ s hm₁ hm₂ hs
+  simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.I_re, Complex.I_im, mul_zero, sub_zero, zero_mul, one_mul]
+  norm_num at *
+  linarith
+
+theorem scalar_bubble_unequal_mass_disc_pure_negative_imaginary
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    (unequalBubbleDiscLimit m₁ m₂ s).re = 0 ∧
+      (unequalBubbleDiscLimit m₁ m₂ s).im < 0 := by
+  exact ⟨scalar_bubble_unequal_mass_disc_re_zero m₁ m₂ s hm₁ hm₂ hs,
+    scalar_bubble_unequal_mass_disc_im_negative m₁ m₂ s hm₁ hm₂ hs⟩
+
+/-! Parent-level unequal-mass cutting statement: above the two-particle
+threshold the boundary-value discontinuity converges to the Cutkosky density
+and that coefficient is genuinely nonzero.  This is the finite-dimensional
+one-loop assembly corresponding to the human cutting-rule route cited above. -/
+theorem scalar_bubble_unequal_mass_cut_nontrivial
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    Tendsto (unequalBubbleJump m₁ m₂ s) (𝓝[>] 0)
+      (𝓝 (-(4 : ℂ) * I * (unequalCutDensity m₁ m₂ (Real.sqrt s) : ℂ))) ∧
+      unequalBubbleDiscLimit m₁ m₂ s ≠ 0 := by
+  have hcut := unequal_bubble_cutkosky m₁ m₂ s hm₁ hm₂ hs
+  have hne := scalar_bubble_unequal_mass_above_threshold_nonzero m₁ m₂ s hm₁ hm₂ hs
+  refine ⟨?_, hne⟩
+  exact hcut
+
+/-! The Cutkosky limit and its sign information form one physical
+signature: above threshold the discontinuity is a nonzero, purely negative
+imaginary multiple of the positive phase-space density. -/
+theorem scalar_bubble_unequal_mass_cut_physical_signature
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : (m₁ + m₂) ^ 2 < s) :
+    Tendsto (unequalBubbleJump m₁ m₂ s) (𝓝[>] 0)
+      (𝓝 (-(4 : ℂ) * I * (unequalCutDensity m₁ m₂ (Real.sqrt s) : ℂ))) ∧
+      (unequalBubbleDiscLimit m₁ m₂ s).re = 0 ∧
+      (unequalBubbleDiscLimit m₁ m₂ s).im < 0 ∧
+      unequalBubbleDiscLimit m₁ m₂ s ≠ 0 := by
+  have hcut := scalar_bubble_unequal_mass_cut_nontrivial m₁ m₂ s hm₁ hm₂ hs
+  have hsign := scalar_bubble_unequal_mass_disc_pure_negative_imaginary
+    m₁ m₂ s hm₁ hm₂ hs
+  exact ⟨hcut.1, hsign.1, hsign.2, hcut.2⟩
+
+/-! The complementary branch of the normal-threshold assembly. -/
+theorem scalar_bubble_unequal_mass_cut_vanishes_at_or_below_threshold
+    (m₁ m₂ s : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
+    (hs : s ≤ (m₁ + m₂) ^ 2) :
+    Tendsto (unequalBubbleJump m₁ m₂ s) (𝓝[>] 0) (𝓝 0) ∧
+      unequalBubbleDiscLimit m₁ m₂ s = 0 := by
+  exact ⟨unequal_bubble_disc_below m₁ m₂ s hm₁ hm₂ hs,
+    by simp [unequalBubbleDiscLimit, hs]⟩
 
 end Coelestis.QuantumFieldTheory

@@ -79,4 +79,8 @@ theorem schwinger_longitudinal_log_rate (b L p : ℝ) (hb : 0 < b) (hL : 0 < L) 
   rw [Real.log_pow]
   ring
 
+theorem schwinger_longitudinal_bins_zero (b L : ℝ) (hb : 0 < b) (hL : 0 < L) :
+    schwingerLongitudinalBins b L 0 = ∅ := by
+  simp [schwingerLongitudinalBins, hb, hL]
+
 end Coelestis.QuantumFieldTheory

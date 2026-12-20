@@ -7,6 +7,14 @@ if [[ -e "$out" ]]; then
   echo "Choose a fresh output directory: $out" >&2
   exit 1
 fi
+# Local previews may use a dirty worktree. Release builds opt in to this gate
+# so concurrent edits cannot be presented as the committed snapshot.
+if [[ "${ATLAS_RELEASE_SNAPSHOT:-0}" == 1 ]]; then
+  if ! git diff --quiet HEAD -- || [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
+    echo "Release snapshot requires a clean worktree at HEAD; refusing dirty source tree." >&2
+    exit 1
+  fi
+fi
 # Check the existing snapshot before creating output or exporting other data.
 # This validates catalogue and selected roots only; it does not rebuild Lean
 # or prove that the snapshot captures the latest proof dependencies.

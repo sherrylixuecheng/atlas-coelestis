@@ -29,6 +29,15 @@ theorem fss_reflection_kernel {ι κ : Type*} [Fintype ι]
   sorry
 end Coelestis.CriticalPhenomena
 
+namespace Coelestis.CriticalPhenomena
+
+theorem fss_reflection_kernel_diag_nonneg {ι κ : Type*} [Fintype ι]
+    (S : Finset κ) (J : κ → ℝ) (hJ : ∀ k ∈ S, 0 ≤ J k) (u : κ → ι → ℝ)
+    (i : ι) :
+    0 ≤ Real.exp (∑ k ∈ S, J k * (u k i * u k i)) := by sorry
+
+end Coelestis.CriticalPhenomena
+
 end
 
 /-!

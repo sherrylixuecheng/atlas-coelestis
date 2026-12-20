@@ -93,4 +93,13 @@ theorem ising_squared_toeplitz_det (k : ℝ) (N : ℕ) :
   rw [Matrix.det_mul, hDetD, one_mul, Fin.prod_univ_succ, hDiag0] at h
   simpa only [hDiagS, Finset.prod_const_one, mul_one] using h
 
+theorem ising_squared_toeplitz_det_ne_zero {k : ℝ} (hk : |k| < 1) (N : ℕ) :
+    (isingSquaredToeplitz k (N + 1)).det ≠ 0 := by
+  rw [ising_squared_toeplitz_det]
+  have hbounds : -1 < k ∧ k < 1 := abs_lt.mp hk
+  have hprod : 0 < (k + 1) * (1 - k) :=
+    mul_pos (by linarith [hbounds.1]) (by linarith [hbounds.2])
+  intro hzero
+  nlinarith [hprod]
+
 end Coelestis.CriticalPhenomena

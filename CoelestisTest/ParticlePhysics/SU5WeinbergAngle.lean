@@ -1,4 +1,5 @@
 import Coelestis.ParticlePhysics.SU5WeinbergAngle
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
 # Tests for `sin²θ_W = 3/8` in SU(5)

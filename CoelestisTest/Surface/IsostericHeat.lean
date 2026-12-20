@@ -29,7 +29,7 @@ example : langmuirCoverage (langmuirConstant 1 5 1 1) (isostericPressure 1 5 1 (
   have hP : 0 ≤ isostericPressure 1 5 1 (1 / 2) 1 := by
     unfold isostericPressure langmuirConstant
     positivity
-  exact (langmuir_isostere_iff (by norm_num) (by norm_num) (by norm_num) hP).2 rfl
+  exact (langmuir_isostere_iff (by norm_num) (by norm_num) hP).2 rfl
 
 /-- Test 3. -/
 example (T : ℝ) (hT : 0 < T) :

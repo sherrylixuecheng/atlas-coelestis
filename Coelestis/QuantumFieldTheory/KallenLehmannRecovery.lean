@@ -83,4 +83,39 @@ theorem kl_no_spacelike_weight
   have hs : z.1 ^ 2 - (∑ j, z.2 j ^ 2) < 0 := hz.1
   exact not_le.mpr (sub_neg.mp hs)
 
+/-! A direct mass-spectrum readout from the recovered positive measure.
+
+This is the scalar spectral step used in the Källén--Lehmann route: once an
+explicit positive product factorization is supplied and the momentum factor
+is normalized as a probability measure, every integrable function of the
+invariant mass is represented by its one-dimensional mass spectrum.  The
+factorization is an assumption and is not derived from field axioms here.
+-/
+theorem kl_two_point_mass_representation
+    (μ : Measure (ℝ × (Fin 3 → ℝ))) (ρ : Measure ℝ)
+    (ν : Measure (Fin 3 → ℝ)) [SigmaFinite ρ] [SigmaFinite ν]
+    [IsProbabilityMeasure ν]
+    (hfactor : μ.map klMassCoordinates = ρ.prod ν)
+    (g : ℝ → ℂ) (hg : Integrable g ρ) :
+    (∫ z, g (klMassCoordinates z).1 ∂μ) = ∫ m, g m ∂ρ := by
+  have hprodint : Integrable (fun z : ℝ × (Fin 3 → ℝ) => g z.1) (ρ.prod ν) :=
+    hg.comp_fst ν
+  have hmap : Measurable klMassCoordinates := by
+    unfold klMassCoordinates
+    fun_prop
+  have hfm : AEStronglyMeasurable (fun y : ℝ × (Fin 3 → ℝ) => g y.1)
+      (Measure.map klMassCoordinates μ) := by
+    rw [hfactor]
+    exact hprodint.aestronglyMeasurable
+  change (∫ z, (fun y : ℝ × (Fin 3 → ℝ) => g y.1) (klMassCoordinates z) ∂μ) = _
+  calc
+    _ = ∫ y, (fun y : ℝ × (Fin 3 → ℝ) => g y.1) y ∂(Measure.map klMassCoordinates μ) := by
+      symm
+      exact integral_map hmap.aemeasurable hfm
+    _ = ∫ y, (fun y : ℝ × (Fin 3 → ℝ) => g y.1) y ∂(ρ.prod ν) := by rw [hfactor]
+    _ = ∫ m, g m ∂ρ := by
+      change (∫ y, g y.1 ∂(ρ.prod ν)) = _
+      rw [integral_prod (fun y : ℝ × (Fin 3 → ℝ) => g y.1) hprodint]
+      simp
+
 end Coelestis.QuantumFieldTheory

@@ -75,4 +75,10 @@ theorem schwinger_dirac_representation_contraction
     (fun i => gammaMatrix_anticomm _ k) (hCoord p) (hCoord q) (hCoord k)
     (gammaMatrix_anticomm k p) (gammaMatrix_anticomm k q)
 
+/-- The frame has four diagonal Minkowski directions. -/
+theorem schwinger_frame_metric_zero_sum :
+    ∑ i : Fin 4, schwingerFrameMetric i = -2 := by
+  norm_num [schwingerFrameMetric, minkowskiMatrix.as_diagonal, schwingerFrame,
+    finSumFinEquiv, Fin.sum_univ_succ, Fin.addCases]
+
 end Coelestis.QuantumFieldTheory

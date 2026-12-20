@@ -340,6 +340,12 @@ class Registry(dict):
     """FormalChem registry id -> path, plus `folder`, the directory the paths are relative to."""
 
 
+# FormalChem also registers project metadata files.  They are part of the
+# upstream library record, but they are not scientific catalogue entries and
+# should not be forced into a theory direction merely to silence this check.
+FORMALCHEM_NON_THEORY = {"CORE-META-01"}
+
+
 def formalchem_registry(path=ROOT / "vendor" / "FormalChem" / "formalization.yaml"):
     """FormalChem registry id -> path (a .lean file or a directory), in registry order."""
     return dict(re.findall(r"^  - id: (\S+)\n(?:    .*\n)*?    path: (\S+)", path.read_text(), re.M))
@@ -763,7 +769,12 @@ def check_explanations(catalogs, folder=EXPLAIN):
         if tid != path.stem or home.get(tid) != path.parent.name:
             errors.append(f"{where}: id {tid} must match the file name and its catalogue {home.get(tid)}")
         text = path.read_text(encoding="utf-8")
-        for heading, parts in EXPLAIN_PARTS.items():
+        # A complete English explanation is sufficient.  Existing bilingual
+        # explanations remain valid, while new entries need not duplicate
+        # prose solely to satisfy the catalogue format.
+        headings = ["## English"] if "## 中文" not in text else list(EXPLAIN_PARTS)
+        for heading in headings:
+            parts = EXPLAIN_PARTS[heading]
             section = text.partition(heading)[2].partition("\n## ")[0]
             if not section or any(part not in section for part in parts):
                 errors.append(f"{where}: `{heading}` needs {', '.join(parts)}")
@@ -809,10 +820,13 @@ def main():
     print(f"Explanations: {explained}/{len(entries)} written, {len(explain_reviewed)} reviewed.")
     if registry is not None:
         used = {s.partition(":")[2].partition("#")[0] for _, _, t, _ in entries for s in t.get("from", []) if s.startswith("FormalChem:")}
-        unmapped = [r for r in registry if r not in used]
+        unmapped = [r for r in registry if r not in used and r not in FORMALCHEM_NON_THEORY]
+        excluded = [r for r in registry if r in FORMALCHEM_NON_THEORY]
         print(f"FormalChem registry: {len(registry)} entries, {len(unmapped)} not imported by any catalogue:")
         for r in unmapped:
             print(f"  {r}")
+        if excluded:
+            print(f"FormalChem metadata excluded from theory intake: {', '.join(excluded)}")
     awaiting = [t["id"] for _, _, t, _ in entries if t["status"] in ("stated", "proved") and not t.get("reviewed")]
     if awaiting:
         print(f"Awaiting statement review ({len(awaiting)}): {', '.join(awaiting)}")

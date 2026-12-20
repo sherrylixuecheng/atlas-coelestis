@@ -38,7 +38,7 @@ example : (Real.sqrt 2 - 1) / 1 = Real.sqrt 2 - 1 := by
     fin_cases j <;> simp [sqDist, octahedronVertices, Fin.sum_univ_three]
   · intro j l hjl
     fin_cases j <;> fin_cases l <;>
-      simp_all [sqDist, octahedronVertices, Fin.sum_univ_three] <;> nlinarith
+      simp [sqDist, octahedronVertices, Fin.sum_univ_three] at hjl ⊢ <;> nlinarith [h2]
   · exact ⟨0, 2, by decide, by simp [sqDist, octahedronVertices, Fin.sum_univ_three]; nlinarith⟩
 
 /-- Test 3. -/
@@ -66,7 +66,6 @@ example : ∀ j l : Fin 6, j ≠ l →
     rw [show (2 : ℝ) = Real.sqrt 4 by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
     exact Real.sqrt_le_sqrt (by norm_num)
-  norm_num
   linarith
 
 end Coelestis.Inorganic.RadiusRatioTest

@@ -1,5 +1,5 @@
+import CoelestisStatements.GeneralRelativity.CompleteNullCongruenceArea
 import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
 # GR-27 · Later null-cut area in injective coordinate charts
@@ -15,7 +15,7 @@ the event horizon remain separate.
 
 set_option autoImplicit false
 
-open MeasureTheory Set
+open MeasureTheory MeasureTheory.Measure Set
 open scoped ENNReal
 
 namespace Coelestis.GeneralRelativity
@@ -24,7 +24,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   [MeasurableSpace V] [BorelSpace V]
 
 /-- Area of the two cohorts is the sum of the two actual chart Jacobian integrals. -/
-theorem null_cut_chart_area_decomposition (μ : Measure V) [μ.IsAddHaarMeasure]
+theorem null_cut_chart_area_decomposition (μ : Measure V) [IsAddHaarMeasure μ]
     (old new : V → V) (old' new' : V → V →L[ℝ] V) (A B : Set V)
     (hA : MeasurableSet A) (hB : MeasurableSet B)
     (hOldDiff : ∀ x ∈ A, HasFDerivWithinAt old (old' x) A x)
@@ -34,10 +34,13 @@ theorem null_cut_chart_area_decomposition (μ : Measure V) [μ.IsAddHaarMeasure]
     (∫⁻ x in (old '' A ∪ new '' B), ρ x ∂μ) =
       (∫⁻ x in A, ENNReal.ofReal |(old' x).det| * ρ (old x) ∂μ) +
       ∫⁻ x in B, ENNReal.ofReal |(new' x).det| * ρ (new x) ∂μ := by
-  sorry
+  rw [Measure.restrict_union hDisjoint (measurable_image_of_fderivWithin hB hNewDiff hNewInj),
+    lintegral_add_measure, lintegral_image_eq_lintegral_abs_det_fderiv_mul μ hA hOldDiff hOldInj,
+    lintegral_image_eq_lintegral_abs_det_fderiv_mul μ hB hNewDiff hNewInj]
+
 /-- Nonnegative future expansion gives the area comparison for the later image
 union when the transported old-cohort density is its chart Jacobian. -/
-theorem null_cut_chart_area_monotone (μ : Measure V) [μ.IsAddHaarMeasure]
+theorem null_cut_chart_area_monotone (μ : Measure V) [IsAddHaarMeasure μ]
     (old new : V → V) (old' new' : V → V →L[ℝ] V) (A B : Set V)
     (hA : MeasurableSet A) (hB : MeasurableSet B)
     (hOldDiff : ∀ x ∈ A, HasFDerivWithinAt old (old' x) A x)
@@ -54,5 +57,23 @@ theorem null_cut_chart_area_monotone (μ : Measure V) [μ.IsAddHaarMeasure]
     (hPullback : ∀ x ∈ A, ENNReal.ofReal (J x (t x)) =
       ENNReal.ofReal |(old' x).det| * ρ (old x)) :
     (∫⁻ x in A, ENNReal.ofReal (J x 0) ∂μ) ≤ ∫⁻ x in (old '' A ∪ new '' B), ρ x ∂μ := by
-  sorry
+  rw [null_cut_chart_area_decomposition μ old new old' new' A B hA hB hOldDiff hNewDiff
+    hOldInj hNewInj hDisjoint ρ]
+  refine le_trans ?_ (le_add_of_nonneg_right zero_le)
+  apply lintegral_mono_ae
+  filter_upwards [ae_restrict_mem hA] with x hx
+  rw [← hPullback x hx]
+  apply ENNReal.ofReal_le_ofReal
+  have hMono : MonotoneOn (J x) (Icc 0 (t x)) := by
+    apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 (t x)) (hDensity x hx)
+    · rw [interior_Icc]
+      exact fun s hs => (hTransport x hx s hs).hasDerivWithinAt
+    · rw [interior_Icc]
+      intro s hs
+      exact mul_nonneg
+        (null_expansion_nonneg_of_future_regular (θ x) (θ' x) hm
+          (hExpansion x hx) (hRaychaudhuri x hx) hs.1.le)
+        (hNonnegative x hx s hs)
+  exact hMono ⟨le_rfl, hLater x hx⟩ ⟨hLater x hx, le_rfl⟩ (hLater x hx)
+
 end Coelestis.GeneralRelativity

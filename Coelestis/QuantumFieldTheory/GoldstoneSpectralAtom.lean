@@ -68,4 +68,11 @@ theorem goldstone_massless_atom_of_nonzero_pairing
   intro hz
   exact hBroken (by simp [measureReal_def, hz])
 
+theorem goldstone_massless_weight_nonzero
+    (μ : Measure ℝ≥0) [IsFiniteMeasure μ] (w : ℝ≥0 → ℂ)
+    (hWeighted : Integrable (fun s : ℝ≥0 => ((s : ℝ) : ℂ) * w s) μ)
+    (hWard : ∀ A : Set ℝ≥0, MeasurableSet A → (∫ s in A, ((s : ℝ) : ℂ) * w s ∂μ) = 0)
+    (hBroken : (∫ s, w s ∂μ) ≠ 0) : w 0 ≠ 0 :=
+  (goldstone_massless_atom_of_nonzero_pairing μ w hWeighted hWard hBroken).2
+
 end Coelestis.QuantumFieldTheory

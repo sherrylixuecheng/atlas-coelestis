@@ -78,6 +78,16 @@ theorem fss_reflection_kernel {ι κ : Type*} [Fintype ι]
 
 end Coelestis.CriticalPhenomena
 
+namespace Coelestis.CriticalPhenomena
+
+theorem fss_reflection_kernel_diag_nonneg {ι κ : Type*} [Fintype ι]
+    (S : Finset κ) (J : κ → ℝ) (hJ : ∀ k ∈ S, 0 ≤ J k) (u : κ → ι → ℝ)
+    (i : ι) :
+    0 ≤ Real.exp (∑ k ∈ S, J k * (u k i * u k i)) := by
+  positivity
+
+end Coelestis.CriticalPhenomena
+
 end
 
 /-!
@@ -124,6 +134,13 @@ theorem fss_reflection_cauchy_schwarz {ι κ : Type*} [Fintype ι]
   have h := discrim_le_zero hquad
   unfold discrim at h
   nlinarith only [h]
+
+theorem fss_reflection_quadratic_nonneg {ι κ : Type*} [Fintype ι]
+    (S : Finset κ) (J : κ → ℝ) (hJ : ∀ k ∈ S, 0 ≤ J k) (u : κ → ι → ℝ)
+    (a : ι → ℝ) :
+    0 ≤ a ⬝ᵥ ((Matrix.of fun i j =>
+      Real.exp (∑ k ∈ S, J k * (u k i * u k j))) *ᵥ a) := by
+  exact (fss_reflection_kernel S J hJ u).dotProduct_mulVec_nonneg a
 
 end Coelestis.CriticalPhenomena
 

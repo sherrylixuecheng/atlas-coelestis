@@ -1,0 +1,47 @@
+import Coelestis.QuantumInformation.SpectralVonNeumannEntropy
+
+/-!
+# Tests for the spectral von Neumann entropy (QI-01)
+
+Known answer: the zero matrix has all eigenvalues zero, so its entropy is `0`.
+Witness: the `1 × 1` identity is a density matrix, the identity is unitary, and the
+two bounds pin its entropy to `log 1 = 0`; unitary invariance applies to it.
+-/
+
+namespace Coelestis.QuantumInformation.Test
+
+open Matrix
+open scoped ComplexOrder
+
+set_option autoImplicit false
+
+/-- Known answer: the entropy of the zero matrix is `0`. -/
+example (d : ℕ) (hZ : (0 : Matrix (Fin d) (Fin d) ℂ).IsHermitian) :
+    spectralVonNeumannEntropy hZ = 0 := by
+  have hZero : hZ.eigenvalues = 0 := hZ.eigenvalues_eq_zero_iff.mpr rfl
+  have hEach : ∀ i, hZ.eigenvalues i = 0 := fun i => congrFun hZero i
+  simp only [spectralVonNeumannEntropy, hEach, Real.negMulLog_zero, Finset.sum_const_zero]
+
+/-- The density-matrix hypotheses hold together for the `1 × 1` identity. -/
+example : (1 : Matrix (Fin 1) (Fin 1) ℂ).PosSemidef ∧
+    (1 : Matrix (Fin 1) (Fin 1) ℂ).trace = 1 :=
+  ⟨Matrix.PosSemidef.one, by simp [Matrix.trace_one]⟩
+
+/-- The one-dimensional state has zero entropy, by the two bounds. -/
+example : spectralVonNeumannEntropy
+    (Matrix.isHermitian_one : (1 : Matrix (Fin 1) (Fin 1) ℂ).IsHermitian) = 0 := by
+  have hTrace : (1 : Matrix (Fin 1) (Fin 1) ℂ).trace = 1 := by simp [Matrix.trace_one]
+  have hLower := spectralVonNeumannEntropy_nonneg Matrix.isHermitian_one
+    Matrix.PosSemidef.one hTrace
+  have hUpper := spectralVonNeumannEntropy_le_log_dim Matrix.isHermitian_one
+    Matrix.PosSemidef.one hTrace
+  simp only [Nat.cast_one, Real.log_one] at hUpper
+  exact le_antisymm hUpper hLower
+
+/-- Unitary invariance applied with the identity unitary. -/
+example (d : ℕ) (ρ : Matrix (Fin d) (Fin d) ℂ) (hρ : ρ.IsHermitian)
+    (hConj : ((1 : Matrix (Fin d) (Fin d) ℂ) * ρ * star 1).IsHermitian) :
+    spectralVonNeumannEntropy hConj = spectralVonNeumannEntropy hρ :=
+  spectralVonNeumannEntropy_unitary_conj hρ (Submonoid.one_mem _) hConj
+
+end Coelestis.QuantumInformation.Test

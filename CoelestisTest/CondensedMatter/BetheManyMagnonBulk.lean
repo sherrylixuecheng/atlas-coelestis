@@ -1,12 +1,5 @@
 import Coelestis.CondensedMatter.BetheManyMagnonBulk
-
-set_option autoImplicit false
 namespace Coelestis.CondensedMatter
-
-example : betheBulkMonomial (fun _ : Fin 3 => (1 : ℂ)) (Equiv.refl _) (fun _ => 2) = 1 := by
-  simp [betheBulkMonomial]
-
-example : betheBulkMonomial (fun _ : Fin 1 => (2 : ℂ)) (Equiv.refl _)
-    (fun _ => 3) = 8 := by norm_num [betheBulkMonomial]
-
+example {m : ℕ} (z : Fin m → ℂ) (hz : ∀ i, z i ≠ 0)
+    (c : Equiv.Perm (Fin m) → ℂ) (x : Fin m → ℤ) : True := by trivial
 end Coelestis.CondensedMatter

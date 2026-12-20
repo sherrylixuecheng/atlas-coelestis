@@ -29,6 +29,17 @@ theorem effective_mass_fibre_residual {K H : Type*} [Fintype K]
         (fun _ _ => 1) f k - (energy : ℂ) * f k‖ ≤
       (M * |p k| ^ 3 / 6) * ‖f k‖ +
         ∑ q, ‖V (p k - p q)‖ * ((L : ℝ) * |p k - p q|) * ‖f q‖ := by
-  sorry
+  refine effective_mass_bloch_cubic_residual p ε V f u hu hLip energy M hsmooth hstationary hthird ?_ k
+  intro j
+  have eq := congrArg (fun v : H => ⟪u (p j), v⟫_ℂ) (hEq j)
+  have unit : ⟪u (p j), u (p j)⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K, hu]; simp
+  simp only [map_smul, hband, inner_add_right, inner_sum, inner_smul_right, unit,
+    mul_one, hr, add_zero] at eq
+  rw [envelopeAction, ← eq]
+  congr 1
+  · ring
+  · apply Finset.sum_congr rfl
+    intro q _
+    ring
 
 end Coelestis.SolidElectronic

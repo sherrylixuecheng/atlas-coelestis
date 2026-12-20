@@ -144,4 +144,8 @@ theorem scalar_bubble_normal_cut (m s : ℝ) (hm : 0 < m) (hs : 4 * m^2 < s) :
   simp [c, Complex.real_smul, Complex.ofReal_mul, d]
   <;> ring
 
+theorem scalarBubbleRegulator_pos (n : ℕ) : 0 < scalarBubbleRegulator n := by
+  unfold scalarBubbleRegulator
+  positivity
+
 end Coelestis.QuantumFieldTheory

@@ -41,4 +41,10 @@ theorem scalar_continuation_boundary {U : Set ℂ} {F G : ℂ → ℂ}
     (hb : Tendsto (fun n => G (z n)) atTop (𝓝 b)) : a = b := by
   exact tendsto_nhds_unique (ha.congr' (hz.mono fun _ hn => he hn)) hb
 
+/-- The continuation statement is reflexive when both representatives coincide. -/
+theorem equal_time_scalar_continuation_self {U : Set ℂ} {F : ℂ → ℂ} :
+    EqOn F F U := by
+  intro z hz
+  rfl
+
 end Coelestis.QuantumFieldTheory

@@ -58,4 +58,8 @@ theorem gp_density_mix_strict_local_energy (a b da db g V : ℝ)
   rw [hs]
   linarith
 
+theorem gp_density_mix_sq_nonneg (u v : ℝ → ℝ) (x : ℝ) : 0 ≤ gpDensityMix u v x ^ 2 := by
+  unfold gpDensityMix
+  positivity
+
 end Coelestis.AMOPhysics

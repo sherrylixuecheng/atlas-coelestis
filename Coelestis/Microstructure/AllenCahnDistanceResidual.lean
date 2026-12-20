@@ -49,4 +49,15 @@ theorem allenCahn_distance_zero_residual_iff {ε s dt lap : ℝ} (hε : 0 < ε) 
   rw [allenCahn_distance_residual hε, sub_self, mul_zero, add_zero, mul_eq_zero]
   simp [(allenCahnWave_deriv_pos hε s).ne', sub_eq_zero]
 
+/-- Under the eikonal constraint, vanishing of the chain-rule residual is
+equivalent to equality of the distance time derivative and Laplacian. -/
+theorem allenCahn_distance_residual_eikonal_iff
+    {ε s dt lap gradSq : ℝ} (hε : 0 < ε) (hGrad : gradSq = 1) :
+    deriv (allenCahnWave ε) s * dt -
+      (deriv (deriv (allenCahnWave ε)) s * gradSq +
+        deriv (allenCahnWave ε) s * lap) +
+      (allenCahnWave ε s ^ 3 - allenCahnWave ε s) / ε ^ 2 = 0 ↔ dt = lap := by
+  rw [allenCahn_distance_residual hε, hGrad]
+  simp [(allenCahnWave_deriv_pos hε s).ne', sub_eq_zero]
+
 end Coelestis.Microstructure

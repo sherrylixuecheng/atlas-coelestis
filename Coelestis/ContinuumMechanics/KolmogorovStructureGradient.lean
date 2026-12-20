@@ -66,4 +66,15 @@ theorem kolmogorov_structure_gradient {Ω : Type*} [MeasurableSpace Ω]
     simpa [Real.norm_eq_abs] using hω r
   simpa [D] using hle
 
+theorem kolmogorov_structure_gradient_abs_le
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (g dg : ℝ → Ω → ℝ) (M K r : ℝ) (hM : 0 ≤ M) (hK : 0 ≤ K)
+    (hg : ∀ s, AEStronglyMeasurable (g s) μ)
+    (hdg : AEStronglyMeasurable (dg r) μ)
+    (hd : ∀ᵐ ω ∂μ, ∀ s, HasDerivAt (fun t => g t ω) (dg s ω) s)
+    (hval : ∀ᵐ ω ∂μ, ∀ s, |g s ω| ≤ M)
+    (hder : ∀ᵐ ω ∂μ, ∀ s, |dg s ω| ≤ K) :
+    |∫ ω, 2 * g r ω * dg r ω ∂μ| ≤ 2 * M * K := by
+  exact (kolmogorov_structure_gradient μ g dg M K r hM hK hg hdg hd hval hder).2
+
 end Coelestis.ContinuumMechanics

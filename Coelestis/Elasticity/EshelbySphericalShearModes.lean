@@ -108,4 +108,16 @@ theorem eshelby_spherical_shear_matching_iff (lam μ A a b c d : ℝ)
     refine ⟨Prod.ext ?_ ?_, Prod.ext ?_ ?_, ?_, ?_, ?_, ?_⟩ <;>
       field_simp [hD, hD'] <;> ring
 
+/-- Under the physical positivity assumptions, the matched quadrupolar
+coefficient is strictly positive. -/
+theorem eshelby_spherical_shear_b_pos (lam μ A a b c d : ℝ)
+    (hμ : 0 < μ) (hbulk : 0 < 3 * lam + 2 * μ)
+    (hmatch : EshelbyShearMatching lam μ A a b c d) :
+    0 < b := by
+  have hpos : 0 < lam + 2 * μ := by linarith
+  have hLam : 0 < lam + μ := by linarith
+  have hb := (eshelby_spherical_shear_matching_iff lam μ A a b c d hμ hbulk).mp hmatch
+  rw [hb.2.2.1]
+  exact div_pos hLam hpos
+
 end Coelestis.Elasticity

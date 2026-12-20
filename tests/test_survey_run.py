@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/survey"))
 import run as survey_run
@@ -39,6 +40,15 @@ class SurveyRunTests(unittest.TestCase):
         survey_run.changes(self.folder, new)
         self.assertEqual((new/"changes.csv").read_text().splitlines()[1:],
                          ["lab/q,atlas,reference,mapped"])
+
+    def test_local_selection_stays_out_of_archive(self):
+        for name in ("physical.csv", "physical.md"):
+            (self.folder / name).write_text("private")
+        (self.folder / "screen.csv").write_text("repository,atlas\n")
+        with patch.object(survey_run, "validate"), patch.object(survey_run, "step"):
+            survey_run.finish(self.folder, self.folder)
+        with ZipFile(self.folder / "atlas-github-survey.zip") as archive:
+            self.assertEqual(archive.namelist(), ["changes.csv"])
 
     def test_failure_keeps_last_complete_scan(self):
         marker = self.folder / "latest"

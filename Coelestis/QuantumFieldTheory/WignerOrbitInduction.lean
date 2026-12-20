@@ -72,6 +72,13 @@ theorem wigner_induced_map_one (o : X) (boost : X → G) (hBoost : ∀ x, boost 
   ext f x
   simp [wignerInducedMap, wigner_orbit_cocycle_one]
 
+/-- The induced action sends the zero wavefunction to zero. -/
+theorem wigner_induced_map_zero (o : X) (boost : X → G) (hBoost : ∀ x, boost x • o = x)
+    (ρ : MulAction.stabilizer G o →* (V ≃ₗᵢ[ℂ] V)) (g : G) :
+    wignerInducedMap o boost hBoost ρ g 0 = 0 := by
+  ext x
+  simp [wignerInducedMap]
+
 /-- The little-group induction action preserves the squared norm over an invariant momentum measure. -/
 theorem wigner_induced_integrated_norm [MeasurableSpace X] (μ : Measure X)
     (o : X) (boost : X → G) (hBoost : ∀ x, boost x • o = x)

@@ -33,4 +33,16 @@ theorem mhd_displacement_sq_ge_of_release_from_rest
     ‖q 0‖ ^ 2 - ⟪q 0, A (q 0)⟫_ℝ * t ^ 2 ≤ ‖q t‖ ^ 2 := by
   sorry
 
+
+
+/-- Statement mirror added for the registered local proof. -/
+theorem mhd_displacement_sq_gt_of_negative_potential
+    (A : H →L[ℝ] H) (hSym : ∀ x y, ⟪A x, y⟫_ℝ = ⟪x, A y⟫_ℝ)
+    (q v : ℝ → H) (hq : ∀ t, HasDerivAt q (v t) t)
+    (hv : ∀ t, HasDerivAt v (-A (q t)) t) (hRest : v 0 = 0)
+    {t : ℝ} (ht : 0 < t)
+    (hNeg : ⟪q 0, A (q 0)⟫_ℝ < 0) :
+    ‖q 0‖ ^ 2 < ‖q t‖ ^ 2 := by
+  sorry
+
 end Coelestis.Plasma

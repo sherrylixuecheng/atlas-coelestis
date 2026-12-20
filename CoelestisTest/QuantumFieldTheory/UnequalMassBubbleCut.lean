@@ -66,3 +66,5 @@ theorem density_known : unequalCutDensity 1 2 (Real.sqrt 10) = Real.pi * 3 / 20 
   ring
 
 end Coelestis.QuantumFieldTheory.Test
+
+#check unequal_bubble_disc_limit_ne_zero_above

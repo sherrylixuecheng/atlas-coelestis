@@ -74,4 +74,24 @@ theorem summable_norm_dysonOrderedTerm [NormOneClass B] (A : ℝ → B) (hA : Co
     (fun n => dysonOrderedTerm_norm_le A hA T M hM hBound n t ht)
     (Real.summable_pow_div_factorial (M * t))
 
+/-- The summed ordered series is bounded by the corresponding exponential majorant. -/
+theorem norm_tsum_dysonOrderedTerm_le_exp [NormOneClass B] (A : ℝ → B) (hA : Continuous A)
+    (T M : ℝ) (hM : 0 ≤ M) (hBound : ∀ s ∈ Icc 0 T, ‖A s‖ ≤ M)
+    (t : ℝ) (ht : t ∈ Icc 0 T) :
+    ‖∑' n, dysonOrderedTerm A n t‖ ≤ Real.exp (M * t) := by
+  have hnormSummable : Summable (fun n => ‖dysonOrderedTerm A n t‖) :=
+    summable_norm_dysonOrderedTerm A hA T M hM hBound t ht
+  have hnorm : ‖∑' n, dysonOrderedTerm A n t‖ ≤ ∑' n, ‖dysonOrderedTerm A n t‖ :=
+    norm_tsum_le_tsum_norm hnormSummable
+  have hmajor : (∑' n, ‖dysonOrderedTerm A n t‖) ≤
+      ∑' n, (M * t)^n / (n ! : ℝ) := by
+    exact hnormSummable.tsum_le_tsum
+      (fun n => dysonOrderedTerm_norm_le A hA T M hM hBound n t ht)
+      (Real.summable_pow_div_factorial (M * t))
+  have hExp : HasSum (fun n : ℕ => (M * t)^n / (n ! : ℝ)) (Real.exp (M * t)) := by
+    rw [Real.exp_eq_exp_ℝ]
+    exact NormedSpace.expSeries_div_hasSum_exp (M * t)
+  rw [hExp.tsum_eq] at hmajor
+  exact hnorm.trans hmajor
+
 end Coelestis.QuantumDynamics

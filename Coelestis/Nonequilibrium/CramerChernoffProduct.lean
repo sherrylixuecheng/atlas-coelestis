@@ -45,4 +45,13 @@ theorem cramer_chernoff_product {Ω ι : Type*} [MeasurableSpace Ω]
   · intro ht
     simpa only [h_exp] using measure_le_le_exp_cgf ((s.card : ℝ) * a) ht hS
 
+theorem cramer_chernoff_product_zero_t {Ω ι : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (s : Finset ι)
+    (X : ι → Ω → ℝ) (hX : ∀ i, Measurable (X i)) (hind : iIndepFun X μ)
+    (Y : Ω → ℝ) (hident : ∀ i, IdentDistrib (X i) Y μ μ)
+    (a : ℝ) (hmgf : Integrable (fun ω => Real.exp (0 * Y ω)) μ) :
+    μ.real {ω | (s.card : ℝ) * a ≤ ∑ i ∈ s, X i ω} ≤ 1 := by
+  have h := (cramer_chernoff_product μ s X hX hind Y hident a 0 hmgf).1 le_rfl
+  simpa using h
+
 end Coelestis.Nonequilibrium

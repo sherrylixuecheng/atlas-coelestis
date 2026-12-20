@@ -70,4 +70,8 @@ theorem ward_pathSum_derivative {ι σ : Type*} (paths : Finset σ)
     simp only [d, mul_assoc]]
   ring
 
+theorem wardPathAmplitude_nil {ι : Type*} (K : ι → ι → ℂ) (i j : ι) :
+    wardPathAmplitude K i j [] = K i j := by
+  rfl
+
 end Coelestis.QuantumFieldTheory

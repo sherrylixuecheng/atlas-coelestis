@@ -445,3 +445,7 @@
 "LandauDamping/LandauDamping/Book/PublicAssembly/IndependentTheorem.lean" = "GPT-6.2 Sol medium"
 "LandauDamping/LandauDamping/Book/PublicAssembly/SourcePositiveConclusion.lean" = "GPT-6.2 Sol medium"
 "LandauDamping/LandauDamping/Physical/SourceScatteringPhysical.lean" = "GPT-6.2 Sol medium"
+"axiomatic-qft/QFT/OS/Reconstruction/SpectralDecomposition.lean" = "GPT-6.2 Sol medium"
+"axiomatic-qft/QFT/OS/Vacuum/FreeWitness.lean" = "GPT-6.2 Sol medium"
+"axiomatic-qft/QFT/OS/Vacuum/FourMomentumSpectral.lean" = "GPT-6.2 Sol medium"
+"axiomatic-qft/QFT/OS/Bridge/CompactTranslate.lean" = "GPT-6.2 Sol medium"

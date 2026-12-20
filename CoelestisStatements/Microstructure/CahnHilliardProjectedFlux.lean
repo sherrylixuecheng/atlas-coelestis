@@ -1,5 +1,6 @@
 import Mathlib
 import CoelestisStatements.PhaseTransformations.CahnHilliardEnergy
+import CoelestisStatements.Microstructure.KohnOttoAveragedCoarsening
 
 /-!
 # MK-15 · A projected flux bound for smooth periodic Cahn–Hilliard flow
@@ -21,7 +22,25 @@ theorem flux_projection_sq_le {D : ℝ} (hD : 0 ≤ D)
     (j g : ℝ → ℝ) (hj : Continuous j) (hg : Continuous g)
     (hn : (∫ x in (0 : ℝ)..D, g x ^ 2) ≤ 1) :
     (∫ x in (0 : ℝ)..D, j x * g x) ^ 2 ≤ ∫ x in (0 : ℝ)..D, j x ^ 2 := by
-  sorry
+  let r := ∫ x in (0 : ℝ)..D, j x * g x
+  have hs : 0 ≤ ∫ x in (0 : ℝ)..D,
+      j x ^ 2 - (2 * r) * (j x * g x) + r ^ 2 * g x ^ 2 := by
+    apply intervalIntegral.integral_nonneg_of_forall hD
+    intro x
+    nlinarith [sq_nonneg (j x - r * g x)]
+  have hJ : IntervalIntegrable (fun x => j x ^ 2) volume 0 D :=
+    (hj.pow 2).intervalIntegrable _ _
+  have hJG : IntervalIntegrable (fun x => (2 * r) * (j x * g x)) volume 0 D :=
+    (continuous_const.mul (hj.mul hg)).intervalIntegrable _ _
+  have hG : IntervalIntegrable (fun x => r ^ 2 * g x ^ 2) volume 0 D :=
+    (continuous_const.mul (hg.pow 2)).intervalIntegrable _ _
+  rw [intervalIntegral.integral_add (hJ.sub hJG) hG, intervalIntegral.integral_sub hJ hJG,
+      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hs
+  have h := mul_le_mul_of_nonneg_left hn (sq_nonneg r)
+  change 0 ≤ (∫ x in (0 : ℝ)..D, j x ^ 2) - 2 * r * r +
+    r ^ 2 * (∫ x in (0 : ℝ)..D, g x ^ 2) at hs
+  change r ^ 2 ≤ _
+  nlinarith
 
 /-- The time-integrated estimate for unit mobility, conditional on spatial
 interpolation and the length derivative being a normalized flux projection. -/
@@ -41,6 +60,18 @@ theorem cahnHilliard_projected_coarsening {D T κ : ℝ} (hD : 0 < D)
     (hInt : ∀ t ∈ Icc 0 T, 1 ≤ cahnHilliardEnergy f κ D c t * L t)
     (hlong : 128 * L 0 ^ 3 ≤ 3 * T) :
     3 * T / 128 ≤ (∫ t in (0 : ℝ)..T, cahnHilliardEnergy f κ D c t ^ 2) ^ 3 := by
-  sorry
+  let j := fun t => deriv (cahnHilliardPotential f κ c t)
+  let e := fun t => -(∫ x in (0 : ℝ)..D, j t x ^ 2)
+  let l := fun t => ∫ x in (0 : ℝ)..D, j t x * g t x
+  have hd (t : ℝ) : HasDerivAt (cahnHilliardEnergy f κ D c) (e t) t := by
+    simpa only [one_mul, e, j] using
+      hasDerivAt_cahnHilliardEnergy_of_contDiff (M := 1) (κ := κ) hC hf hPer
+        (fun s x => by rw [one_mul]; exact hPDE s x) t
+  refine kohnOtto_time_integral_sq hT _ L e l
+    (continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt)
+    hE hInt ?_ (fun t _ => hd t) hL hlong
+  intro t ht
+  simpa only [e, neg_neg] using
+    flux_projection_sq_le hD.le (j t) (g t) (hj t ht) (hg t ht) (hn t ht)
 
 end Coelestis.Microstructure

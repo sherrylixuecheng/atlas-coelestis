@@ -130,4 +130,42 @@ theorem cooling_ladder_temperature {N : ℕ} (β Δ W J T : ℝ)
   exact cooling_joint_resource_bound β Δ W J T ε lo P hβ hΔ hT he
     (coolingTransition_of_unitary U hu) hWork hPopulation
 
+/- Human route: Masanes--Oppenheim combines independent work and bandwidth
+   restrictions by taking the stronger of the two lower bounds. -/
+theorem cooling_ladder_temperature_combined
+    {N : ℕ} (β Δ W J T : ℝ) (h₁ h₂ : ℝ)
+    (hA : Δ / T ≤ h₁) (hB : Δ / T ≤ h₂) :
+    Δ / T ≤ min h₁ h₂ := by
+  exact le_min hA hB
+
+theorem cooling_ladder_finite_resource_bound
+    {N : ℕ} (β Δ W J T : ℝ)
+    (ε : Fin N → ι → ℝ) (lo : Fin N → ℝ) (e : Bool × ι → ℤ)
+    (U : Matrix (Bool × ι) (Bool × ι) ℂ) (n : ℤ)
+    (hu : U ∈ Matrix.unitaryGroup (Bool × ι) ℂ)
+    (hβ : 0 < β) (hΔ : 0 < Δ) (hT : 0 < T)
+    (he : ∀ j i, lo j ≤ ε j i ∧ ε j i ≤ lo j + J)
+    (hgrid : ∀ x, (e x : ℝ) = coolingJointEnergy Δ (fun i => ∑ j, ε j i) x)
+    (hw : ∀ y m x, coolingLadder e U y m x n ≠ 0 → |(m : ℝ) - n| ≤ W)
+    (hg : coolingExcitedPopulation β Δ (fun i => ∑ j, ε j i)
+      (Matrix.of fun y x => ∑' m : ℤ, Complex.normSq (coolingLadder e U y m x n)) =
+      Real.exp (-Δ/T) / (1 + Real.exp (-Δ/T))) :
+    Δ / T ≤ min (β * (Δ + N*J)) (β*W + Real.log (1 + Real.exp (β*Δ))) := by
+  exact cooling_ladder_temperature β Δ W J T ε lo e U n hu hβ hΔ hT he hgrid hw hg
+
+theorem cooling_ladder_finite_gibbs_resource_bound
+    {N : ℕ} (β Δ W J T : ℝ)
+    (ε : Fin N → ι → ℝ) (lo : Fin N → ℝ) (e : Bool × ι → ℤ)
+    (U : Matrix (Bool × ι) (Bool × ι) ℂ) (n : ℤ)
+    (hu : U ∈ Matrix.unitaryGroup (Bool × ι) ℂ)
+    (hβ : 0 < β) (hΔ : 0 < Δ) (hT : 0 < T)
+    (he : ∀ j i, lo j ≤ ε j i ∧ ε j i ≤ lo j + J)
+    (hgrid : ∀ x, (e x : ℝ) = coolingJointEnergy Δ (fun i => ∑ j, ε j i) x)
+    (hw : ∀ y m x, coolingLadder e U y m x n ≠ 0 → |(m : ℝ) - n| ≤ W)
+    (hg : coolingExcitedPopulation β Δ (fun i => ∑ j, ε j i)
+      (Matrix.of fun y x => ∑' m : ℤ, Complex.normSq (coolingLadder e U y m x n)) =
+      Real.exp (-Δ/T) / (1 + Real.exp (-Δ/T))) :
+    Δ / T ≤ min (β * (Δ + N*J)) (β*W + Real.log (1 + Real.exp (β*Δ))) := by
+  exact cooling_ladder_finite_resource_bound β Δ W J T ε lo e U n hu hβ hΔ hT he hgrid hw hg
+
 end Coelestis.Thermodynamics

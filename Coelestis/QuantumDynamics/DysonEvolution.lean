@@ -78,4 +78,14 @@ theorem dysonEvolution_hasDerivAt [NormOneClass B] (A : ℝ → B) (hA : Continu
   rw [← hDerivative]
   exact hasDerivAt_tsum_of_isPreconnected hu isOpen_Ioo isPreconnected_Ioo hd hb ht hsum ht
 
+/-! A scope-closed assembly of the finite-interval Dyson result.  This is the
+forward interior ODE statement supplied by the ordered-series construction.
+It does not assert a logarithm, a Magnus expansion, or the sharp π criterion. -/
+theorem dysonEvolution_initial_and_ode [NormOneClass B] (A : ℝ → B) (hA : Continuous A)
+    (T M : ℝ) (hM : 0 ≤ M) (hBound : ∀ s ∈ Icc 0 T, ‖A s‖ ≤ M)
+    (t : ℝ) (ht : t ∈ Ioo 0 T) :
+    dysonEvolution A 0 = 1 ∧
+      HasDerivAt (dysonEvolution A) (A t * dysonEvolution A t) t := by
+  exact ⟨dysonEvolution_zero A, dysonEvolution_hasDerivAt A hA T M hM hBound t ht⟩
+
 end Coelestis.QuantumDynamics

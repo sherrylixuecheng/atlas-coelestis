@@ -93,4 +93,21 @@ theorem ising_transfer_positive_eigenpair (w : ℕ) (K : ℝ) :
     (fun i j => (ising_transfer_symmetric_gauge w K i j).1)
   exact ⟨r, hr, _, ising_transfer_eigenvector_from_symmetric w K r v hv he⟩
 
+theorem ising_transfer_positive_eigenvector_nezero (w : ℕ) (K : ℝ)
+    (r : ℝ) (v : (Fin (w + 1) → Bool) → ℝ)
+    (hv : ∀ i, 0 < v i) :
+    v ≠ 0 := by
+  intro h
+  have hzero : v (fun _ => false) = 0 := by simpa [h]
+  exact (hv (fun _ => false)).ne' hzero
+
+end Coelestis.CriticalPhenomena
+
+namespace Coelestis.CriticalPhenomena
+
+theorem ising_transfer_positive_eigenpair_exists (w : ℕ) (K : ℝ) :
+    ∃ r : ℝ, 0 < r ∧ ∃ v : (Fin (w + 1) → Bool) → ℝ,
+      (∀ i, 0 < v i) ∧ isingTorusTransfer w K *ᵥ v = r • v :=
+  ising_transfer_positive_eigenpair w K
+
 end Coelestis.CriticalPhenomena

@@ -51,4 +51,9 @@ theorem affine_faddeevPopov_insertion
     |LinearMap.det L.toLinearMap| * (∫ g, w (L g + c) ∂μ) = 1 := by
   exact (affine_faddeevPopov_jacobian μ L c w).trans hw
 
+theorem affine_faddeevPopov_zero_slice_at_zero
+    {V : Type*} [AddCommGroup V] [Module ℝ V] (L : V ≃ₗ[ℝ] V) :
+    ∃! g, L g = 0 := by
+  simpa using affine_faddeevPopov_unique_slice L 0
+
 end Coelestis.QuantumFieldTheory

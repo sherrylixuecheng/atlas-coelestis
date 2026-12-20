@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
@@ -71,8 +71,8 @@ noncomputable def linearStress (σc σa L x : ℝ) : ℝ := σc + (σa - σc) * 
 theorem hasDerivAt_stressForce (Ω σc σa L x : ℝ) :
     HasDerivAt (fun y => Ω * linearStress σc σa L y) (Ω * ((σa - σc) / L)) x := by
   have h : HasDerivAt (fun y => σc + (σa - σc) * y / L) ((σa - σc) / L) x := by
-    have := ((hasDerivAt_id x).const_mul (σa - σc)).div_const L
-    simpa using this.const_add σc
+    exact HasDerivAt.congr_deriv
+      ((((hasDerivAt_id x).const_mul (σa - σc)).div_const L).const_add σc) (by ring)
   exact h.const_mul Ω
 
 /-- Net atomic flux `c B (Z* e ρ j + Ω (σa − σc) / L)` under wind force and back stress. -/
@@ -110,6 +110,7 @@ theorem blech_criterion {c B Zstar e ρ j Ω L Δσmax : ℝ} (hc : 0 < c) (hB :
   · intro h
     refine ⟨Zstar * e * ρ * j * L / Ω, 0, ?_, ?_⟩
     · rw [sub_zero, div_le_iff₀ hΩ]; nlinarith
-    · field_simp
+    · rw [sub_zero]
+      field_simp
 
 end Coelestis.DefectsDiffusion

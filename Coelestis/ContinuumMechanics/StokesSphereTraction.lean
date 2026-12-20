@@ -253,4 +253,30 @@ theorem stokes_sphere_cartesian_solution_drag (a μ U : ℝ) (e : Fin 3 → ℝ)
     obtain ⟨hA, hB, _⟩ := stokes_sphere_wall_momentum a μ U ha
     simp [stokesCartesianVelocity, hx, hA, hB]
 
+/-- Assembly of the explicit field equations, drag, and the radial far-field bounds. -/
+theorem stokes_sphere_cartesian_solution_drag_with_far_field_bound
+    (a μ U : ℝ) (e : Fin 3 → ℝ) (ha : 0 < a) :
+    let u := stokesCartesianVelocity (stokesSphereA a U) (stokesSphereB a U) e
+    let p := fun x => stokesSpherePressure a μ U (stokesCartesianRadius x) * (∑ j, e j * x j)
+    ((∀ x, a ≤ stokesCartesianRadius x →
+      (∑ i, stokesPartial (fun y => u y i) i x) = 0 ∧
+        ∀ i, μ * (∑ j, stokesPartial (stokesPartial (fun y => u y i) j) j x) =
+          stokesPartial p i x) ∧
+      (∀ x, stokesCartesianRadius x = a → ∀ i, u x i = 0) ∧
+      (∀ i, stokesSphereForce a μ U e i = 6 * π * μ * a * U * e i)) ∧
+    (∀ x i, 0 < stokesCartesianRadius x →
+      let r := stokesCartesianRadius x
+      let c := 3 * a * U / 4
+      let d := a ^ 3 * U / 4
+      let E := ∑ j, |e j|
+      |stokesCartesianVelocity (stokesSphereA a U) (stokesSphereB a U) e x i - U * e i| ≤
+        (|c| / r + |d| / r ^ 3) * |e i| +
+          (|c| / r + |3 * d| / r ^ 3) * E ∧
+      |stokesSpherePressure a μ U r * (∑ j, e j * x j)| ≤
+        |3 * μ * a * U / 2| * E / r ^ 2) := by
+  dsimp only
+  refine ⟨stokes_sphere_cartesian_solution_drag a μ U e ha, ?_⟩
+  intro x i hr
+  exact stokes_sphere_cartesian_far_field_bound a μ U e x i hr
+
 end Coelestis.ContinuumMechanics

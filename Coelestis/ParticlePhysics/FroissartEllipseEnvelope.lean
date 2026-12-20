@@ -54,4 +54,10 @@ theorem froissart_ellipse_exponential_envelope (a M : ℝ) (ha : 0 ≤ a) (hM : 
       rw [hexp, show -(a / 2) * (l : ℝ) = -((a / 2) * l) by ring, Real.exp_neg,
         div_eq_mul_inv]
 
+theorem froissart_ellipse_envelope_at_zero (a M : ℝ) (ha : 0 ≤ a) (hM : 0 ≤ M)
+    (L : Finset ℕ) (A : ℕ → ℝ) (hA : ∀ l ∈ L, 0 ≤ A l)
+    (hcap : (∑ l ∈ L, A l * ellipticLegendreKernel a l) ≤ M)
+    (hl : 0 ∈ L) : A 0 ≤ 3 * M := by
+  simpa using froissart_ellipse_exponential_envelope a M ha hM L A hA hcap 0 hl
+
 end Coelestis.ParticlePhysics

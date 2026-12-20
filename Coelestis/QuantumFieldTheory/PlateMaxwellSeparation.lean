@@ -83,4 +83,13 @@ theorem plate_maxwell_conductor_boundary (q ω : ℝ) (E H : ℝ → Fin 3 → �
     have hZ : (-I * (ω : ℂ)) * E a 0 = 0 := by simpa [hD] using hComponent.symm
     exact ⟨(mul_eq_zero.mp hZ).resolve_left hFactor, hY⟩
 
+theorem plate_maxwell_scalar_equations_same_profile
+    (q ω : ℝ) (E H : ℝ → Fin 3 → ℂ)
+    (hFaraday : ∀ z, plateFourierCurl q E z = (I * (ω : ℂ)) • H z)
+    (hAmpere : ∀ z, plateFourierCurl q H z = (-I * (ω : ℝ)) • E z) (z : ℝ) :
+    deriv (deriv (fun x => E x 1)) z - ((q : ℂ)^2 - (ω : ℂ)^2) * E z 1 = 0 := by
+  have h := (plate_maxwell_scalar_equations q ω E H hFaraday (by
+    simpa using hAmpere) z).1
+  linear_combination h
+
 end Coelestis.QuantumFieldTheory

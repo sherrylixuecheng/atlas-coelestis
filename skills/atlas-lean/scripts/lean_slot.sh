@@ -17,7 +17,7 @@ case $mode in
          done
          cmd=(lake build "$@") ;;
   compare|compare-local)
-         [[ $# == 1 && $1 =~ '^[A-Z]+-[0-9]+$' ]] || usage
+         [[ $# == 1 && $1 =~ '^[A-Z]+-[0-9]+(\.[0-9]+)?$' ]] || usage
          cmd=(python3.11 scripts/comparator.py --run)
          [[ $mode == compare-local ]] && cmd+=(--no-sandbox)
          cmd+=("$1") ;;

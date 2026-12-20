@@ -66,4 +66,11 @@ theorem unruh_bogoliubov_planck (α β : ℂ) (x : ℝ) (hx : 0 < x)
   have hPlanck := planck_of_recurrence hx (hSquare.trans (congrArg _ hNormalize))
   exact ⟨hPlanck, by rw [hPlanck]; exact (rindler_number_law x hx).2⟩
 
+theorem unruh_mode_overlap_planck
+    (α β : ℂ) (x : ℝ) (hx : 0 < x)
+    (hn : ‖α‖ ^ 2 - ‖β‖ ^ 2 = 1)
+    (hr : ‖β‖ = Real.exp (-x / 2) * ‖α‖) :
+    ‖β‖ ^ 2 = 1 / (Real.exp x - 1) :=
+  (unruh_bogoliubov_planck α β x hx hn hr).1
+
 end Coelestis.QuantumFieldTheory

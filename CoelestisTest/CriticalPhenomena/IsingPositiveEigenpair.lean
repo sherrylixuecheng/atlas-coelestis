@@ -13,3 +13,9 @@ example : ∃ r : ℝ, 0 < r ∧ ∃ v : (Fin 1 → Bool) → ℝ,
   ising_transfer_positive_eigenpair 0 0
 
 end Coelestis.CriticalPhenomena
+
+namespace Coelestis.CriticalPhenomena
+
+#check ising_transfer_positive_eigenpair_exists
+
+end Coelestis.CriticalPhenomena

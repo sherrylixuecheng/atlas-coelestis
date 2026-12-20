@@ -64,13 +64,14 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
   gap. Changing a reviewed statement needs a new human review. Ambiguous mathematics: stop and ask.
 - **Other authors' drafts are theirs.** Don't edit claimed drafts (other sessions, Codex/GPT) unless the
   owner approved that specific batch; import them and build on top in a new file instead.
-- No downloads or clones; no git commits unless asked; never set `reviewed`.
+- When no exact upstream proof exists, hand the explicit remaining gap to the selected writer. If GPT-6.2 Sol medium is requested, use that exact model and effort for new proof work. Preserve the audit as provenance.
+- Downloads and clones of relevant upstream sources are allowed when needed. For admission, select only the necessary files and dependencies, pin the source, and preserve the licence, attribution and porting records. No git commits unless asked; never set `reviewed`.
 
 ## Workflow
-1. **Find what exists.** Check `docs/proof-queue.md` for live claims and pending verification, including overlapping modules under other IDs. Search `catalog/`, `Coelestis/`, `vendor/`, `docs/generated/census.md`, `docs/imports.md` for the entry,
+1. **Audit online and local formalizations before proving.** Check `docs/proof-queue.md` for live claims and pending verification, including overlapping modules under other IDs. Search `catalog/`, `Coelestis/`, `vendor/`, `docs/generated/census.md`, `docs/imports.md` and current upstream Lean repositories for the entry,
    its `draft_modules`, crosslisted propositions and the theorems you can reuse. Read the entry `note`
    for the owner's chosen version (and any "Reading fixed by the project owner").
-   Prefer an existing licensed result. For ports follow `scripts/survey/ADMISSION.md`, select just
+   Prefer an existing licensed result. Search exact declaration names and theorem shapes. Record the repository URL, pinned commit or tag, license, exact declaration, hypotheses, conclusion and proof status. Match quantifiers, domains, dimensions and physical assumptions before reuse. For a library-wide audit, inspect every `proved-partial` entry and prioritize owner-selected entries such as QI-125 and SS-11. For ports follow `scripts/survey/ADMISSION.md`, select just
    the required import closure, preserve source and licence, log edits in PORTING.md and fixes.toml.
 2. **Fix the scope** with [scientific scope](reference/scientific-scope.md). Write the statement first.
 3. **Write three files** per [module template](reference/module-template.md). In build-enabled work,

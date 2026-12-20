@@ -82,4 +82,10 @@ theorem ising_current_switch_equiv {E V : Type*} [Finite E]
   · intro C
     exact Subtype.ext (hinv C.1)
 
+theorem ising_current_parity_self_toggle {E V : Type*} [Finite E]
+    (incident : V → Set E) (C : Set E) (v : V) :
+    isingCurrentParity incident (C ∆ C) v = 0 := by
+  rw [symmDiff_self]
+  simp [isingCurrentParity]
+
 end Coelestis.CriticalPhenomena

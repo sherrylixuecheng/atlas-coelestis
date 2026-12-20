@@ -1,4 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Algebra.Order.Field
 
@@ -84,7 +84,8 @@ theorem soluteDrag_eq_max_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (v : �
 /-- `1/β` maximises the drag over all velocities. -/
 theorem soluteDrag_isMaxOn {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) :
     IsMaxOn (soluteDrag α β) Set.univ (1 / β) := fun v _ => by
-  simp only [Set.mem_setOf_eq, soluteDrag_inv hβ]
+  show soluteDrag α β v ≤ soluteDrag α β (1 / β)
+  rw [soluteDrag_inv hβ]
   exact soluteDrag_le hα hβ v
 
 private lemma drivingForce_sub {M α β : ℝ} (hM : M ≠ 0) (v₀ v₁ : ℝ) :
@@ -127,7 +128,7 @@ theorem drivingForce_strictMonoOn_iff {M α β : ℝ} (hM : 0 < M) (hα : 0 ≤ 
   constructor
   · intro hmono
     by_contra hcrit
-    push_neg at hcrit
+    push Not at hcrit
     obtain ⟨v₀, v₁, h0, h01, hlt⟩ := drivingForce_decrease (α := α) hM hβ hcrit
     have := hmono (Set.mem_Ici.mpr h0.le) (Set.mem_Ici.mpr (h0.trans h01).le) h01
     linarith
@@ -145,7 +146,7 @@ theorem drivingForce_strictMonoOn_iff {M α β : ℝ} (hM : 0 < M) (hα : 0 ≤ 
     have ha : 0 ≤ a := mul_nonneg hβ.le h0
     have hb : 0 ≤ b := mul_nonneg hβ.le h1
     have hαM : 0 ≤ α * M := mul_nonneg hα hM.le
-    rcases le_or_lt (a * b) 1 with hs | hs
+    rcases le_or_gt (a * b) 1 with hs | hs
     · nlinarith [mul_nonneg hαM (sub_nonneg.mpr hs), sq_nonneg a, sq_nonneg b,
         mul_nonneg (sq_nonneg a) (sq_nonneg b)]
     · have key : 0 < (1 + a ^ 2) * (1 + b ^ 2) + 8 * (1 - a * b) := by
@@ -163,9 +164,11 @@ theorem drivingForce_multivalued {M α β : ℝ} (hM : 0 < M) (hα : 0 ≤ α) (
     ∃ F v₀ v₂ : ℝ, 0 < v₀ ∧ v₀ < v₂ ∧ drivingForce M α β v₀ = F ∧ drivingForce M α β v₂ = F := by
   obtain ⟨v₀, v₁, h0, h01, hlt⟩ := drivingForce_decrease (α := α) hM hβ hcrit
   have hcont : Continuous (drivingForce M α β) := by
-    unfold drivingForce soluteDrag
-    refine (continuous_id.div_const M).add (Continuous.div (continuous_const.mul continuous_id)
-      (by fun_prop) fun v => by positivity)
+    have e : drivingForce M α β = fun v => v / M + α * v / (1 + β ^ 2 * v ^ 2) := rfl
+    rw [e]
+    exact (continuous_id.div_const M).add ((continuous_const.mul continuous_id).div
+      (continuous_const.add (continuous_const.mul (continuous_id.pow 2)))
+      fun v => (by positivity : (0 : ℝ) < 1 + β ^ 2 * v ^ 2).ne')
   have hP : ∀ v, 0 ≤ v → 0 ≤ soluteDrag α β v := fun v hv => by
     unfold soluteDrag; positivity
   set V := M * drivingForce M α β v₀ + v₁
@@ -177,12 +180,10 @@ theorem drivingForce_multivalued {M α β : ℝ} (hM : 0 < M) (hα : 0 ≤ α) (
   have hFV : drivingForce M α β v₀ ≤ drivingForce M α β V := by
     have hV0 : 0 ≤ V := le_trans (h0.trans h01).le hV1
     have hPV := hP V hV0
-    simp only [drivingForce] at hPV ⊢
-    have : (M * drivingForce M α β v₀ + v₁) / M = drivingForce M α β v₀ + v₁ / M := by
-      field_simp
-    simp only [V, this]
+    have hVM : V / M = drivingForce M α β v₀ + v₁ / M := by
+      simp only [V]; field_simp
     have : 0 ≤ v₁ / M := div_nonneg (h0.trans h01).le hM.le
-    unfold drivingForce at *
+    show drivingForce M α β v₀ ≤ V / M + soluteDrag α β V
     linarith
   obtain ⟨v₂, hv₂, hFv₂⟩ := intermediate_value_Icc hV1 hcont.continuousOn
     ⟨hlt.le, hFV⟩

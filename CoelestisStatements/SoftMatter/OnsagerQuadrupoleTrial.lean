@@ -28,6 +28,52 @@ theorem onsager_quadrupole_trial_beats_isotropy (gain : ℝ) (hgain : 1 / 5 < ga
     (∫ x in (-1 : ℝ)..1, onsagerQuadrupoleTrial x * onsagerTrialQuadrupole x / 2) = 1 / 5 ∧
     (∫ x in (-1 : ℝ)..1, onsagerQuadrupoleTrial x * Real.log (onsagerQuadrupoleTrial x) / 2)
       - gain < 0 := by
-  sorry
+  have hpos (x : ℝ) : 0 < onsagerQuadrupoleTrial x := by
+    unfold onsagerQuadrupoleTrial onsagerTrialQuadrupole
+    nlinarith [sq_nonneg x]
+  have hp : Continuous onsagerTrialQuadrupole := by
+    unfold onsagerTrialQuadrupole
+    fun_prop
+  have hr : Continuous onsagerQuadrupoleTrial := by
+    unfold onsagerQuadrupoleTrial
+    exact continuous_const.add hp
+  have hlin := (hp.div_const 2).intervalIntegrable (μ := MeasureTheory.volume) (-1 : ℝ) 1
+  have hquad : IntervalIntegrable (fun x => onsagerTrialQuadrupole x ^ 2 / 2)
+      MeasureTheory.volume (-1 : ℝ) 1 :=
+    ((hp.pow 2).div_const 2).intervalIntegrable (-1 : ℝ) 1
+  have hm := maierSaupe_isotropic_moments
+  change (∫ x in (-1 : ℝ)..1, onsagerTrialQuadrupole x / 2) = 0 ∧
+    (∫ x in (-1 : ℝ)..1, onsagerTrialQuadrupole x ^ 2 / 2) = 1 / 5 ∧ _ at hm
+  refine ⟨hpos, ?_, ?_, ?_⟩
+  · calc
+      _ = ∫ x in (-1 : ℝ)..1, (1 / 2 : ℝ) + onsagerTrialQuadrupole x / 2 := by
+        apply intervalIntegral.integral_congr
+        intro x _
+        unfold onsagerQuadrupoleTrial
+        ring
+      _ = 1 := by
+        rw [intervalIntegral.integral_add (by simp) hlin, hm.1, intervalIntegral.integral_const]
+        norm_num
+  · calc
+      _ = ∫ x in (-1 : ℝ)..1, onsagerTrialQuadrupole x / 2 +
+          onsagerTrialQuadrupole x ^ 2 / 2 := by
+        apply intervalIntegral.integral_congr
+        intro x _
+        unfold onsagerQuadrupoleTrial
+        ring
+      _ = 1 / 5 := by
+        rw [intervalIntegral.integral_add hlin hquad, hm.1, hm.2.1, zero_add]
+  · have hEntropy : Continuous (fun x : ℝ => onsagerQuadrupoleTrial x *
+        Real.log (onsagerQuadrupoleTrial x) / 2) :=
+      (hr.mul (hr.log (fun x => (hpos x).ne'))).div_const 2
+    have hCost := intervalIntegral.integral_mono_on (μ := MeasureTheory.volume)
+      (show (-1 : ℝ) ≤ 1 by norm_num) (hEntropy.intervalIntegrable _ _)
+      (hlin.add hquad) (fun x _ => by
+        have hx := Real.log_le_sub_one_of_pos (hpos x)
+        have hx' := mul_le_mul_of_nonneg_left hx (hpos x).le
+        unfold onsagerQuadrupoleTrial at hx' ⊢
+        nlinarith)
+    rw [intervalIntegral.integral_add hlin hquad, hm.1, hm.2.1, zero_add] at hCost
+    linarith
 
 end Coelestis.SoftMatter

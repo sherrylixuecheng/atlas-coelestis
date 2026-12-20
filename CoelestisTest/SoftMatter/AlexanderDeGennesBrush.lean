@@ -28,6 +28,7 @@ example : brushHeight 3 1 2 = 3 := by
 example (h : ℝ) (hh : 0 < h) : 3 ≤ brushFreeEnergy 1 1 2 h := by
   have := brushFreeEnergy_isMinOn (N := 1) (a := 1) (σ := 2) (by norm_num) (by norm_num)
     (by norm_num) hh
-  simpa [brushHeight, brushFreeEnergy] using this
+  norm_num [brushHeight, brushFreeEnergy] at this ⊢
+  linarith
 
 end Coelestis.SoftMatter.Test

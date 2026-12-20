@@ -12,6 +12,10 @@ given continuous solution onto a normalized Lipschitz Bloch band. The
 quadratic effective-mass action differs from the projected energy by
 explicit dispersion, Bloch-overlap and band-complement contributions.
 This estimate takes the continuum fibre equation and band as inputs.
+
+The projection and Taylor steps follow the finite-band envelope argument of
+Luttinger and Kohn, 1955, *Motion of electrons and holes in perturbed
+periodic fields*. The microscopic Bloch reduction remains an explicit input.
 -/
 
 open Set MeasureTheory

@@ -137,7 +137,9 @@ def main():
         if args.receipts:
             cmd.append("--json")
         started = time.monotonic()
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        lake_env = os.environ.copy()
+        lake_env["PATH"] = str(Path.home() / ".elan" / "bin") + os.pathsep + lake_env.get("PATH", "")
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=lake_env)
         verdict = {0: "accepted", 1: "REJECTED", 2: "COULD NOT START"}.get(r.returncode, f"exit {r.returncode}")
         ok = r.returncode == 0
         if args.receipts:

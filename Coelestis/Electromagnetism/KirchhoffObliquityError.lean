@@ -133,4 +133,11 @@ theorem kirchhoff_paraxial_normal_aperture_error
   rw [norm_mul, mul_comm (bound S)]
   exact mul_le_mul_of_nonneg_left (hKernel.trans hMono) (norm_nonneg _)
 
+/-- The aperture error bound is nonnegative under the observation-distance hypothesis. -/
+theorem kirchhoff_paraxial_normal_aperture_error_nonneg
+    (k z S : ℝ) (hz : 0 < z) (hS : 0 ≤ S) :
+    0 ≤ ((|k| * (2 * (S / (2 * z^2)) + |k| * (S^2 / (8 * z^3))) +
+      (3 * (S / (2 * z^2)) + |k| * (S^2 / (8 * z^3))) / z) / z) := by
+  positivity
+
 end Coelestis.Electromagnetism

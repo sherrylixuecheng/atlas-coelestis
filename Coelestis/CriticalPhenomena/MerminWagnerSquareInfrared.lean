@@ -57,4 +57,16 @@ theorem merminWagner_square_log_lower (N : ℕ) (q h : ℝ)
   simp only [Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast] at hlog
   exact (div_le_div_of_nonneg_right hlog hc.le).trans hsum
 
+theorem merminWagnerSquareModes_nonneg (N : ℕ) (q h : ℝ)
+    (hh : 0 < h) : 0 ≤ merminWagnerSquareModes N q h := by
+  unfold merminWagnerSquareModes
+  apply Finset.sum_nonneg
+  intro n hn
+  apply Finset.sum_nonneg
+  intro j hj
+  apply inv_nonneg.mpr
+  have hcosn : Real.cos (q * n) ≤ 1 := Real.cos_le_one _
+  have hcosj : Real.cos (q * j) ≤ 1 := Real.cos_le_one _
+  linarith
+
 end Coelestis.CriticalPhenomena

@@ -18,9 +18,9 @@ Open [AN-02](http://127.0.0.1:8731/?star=AN-02&lang=en) and choose **Planetary s
 
 打开 [AN-02](http://127.0.0.1:8731/?star=AN-02&lang=zh) 的「行星系」，点金色行星读特例，再点中央恒星追溯该命题的 Lean 引用。顶部可切换中心命题或返回「相邻理论」。DF-05 另有一个数值基准。其他有明确前置命题的条目从「行星系 → 命题轨道」进入。蓝色行星只表示目录中明确登记的前置命题。没有引用快照时仍可读源码。
 
-Gold companions follow the [editorial triage](../docs/proposition-candidates/vendor-triage.md). Keep them separate from permanent IDs and proof edges. When changing the pinned upstream revision, check the source anchors in `js/cosmos.js` against the vendored declarations and run `python3.11 -m unittest discover -s tests -p test_orbit_sources.py`.
+Gold companions follow the [editorial triage](../docs/proposition-candidates/README.md#special-cases). Keep them separate from permanent IDs and proof edges. When changing the pinned upstream revision, check the source anchors in `js/cosmos.js` against the vendored declarations and run `python3.11 -m unittest discover -s tests -p test_orbit_sources.py`.
 
-金色伴星遵循[编辑筛选流程](../docs/proposition-candidates/vendor-triage.md)，与永久编号和证明依赖边分开维护。更新上游固定版本时，应将 `js/cosmos.js` 的源码锚点与第三方声明逐项核对，并运行 `python3.11 -m unittest discover -s tests -p test_orbit_sources.py`。
+金色伴星遵循[编辑筛选流程](../docs/proposition-candidates/README.md#special-cases)，与永久编号和证明依赖边分开维护。更新上游固定版本时，应将 `js/cosmos.js` 的源码锚点与第三方声明逐项核对，并运行 `python3.11 -m unittest discover -s tests -p test_orbit_sources.py`。
 
 ## Discover and reflect · 探寻与思考
 

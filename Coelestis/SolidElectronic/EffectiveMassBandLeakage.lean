@@ -3,6 +3,10 @@ import Coelestis.SolidElectronic.EffectiveMassTaylorWindow
 /-!
 # BS-09 · Complement leakage in the finite microscopic fibre equation
 
+The finite-fibre projection estimate is the explicit gap-controlled part of the
+effective-mass programme of Luttinger and Kohn (1955), DOI
+`10.1103/PhysRev.97.869`; it does not formalize their microscopic limit.
+
 Decompose the exact coupled eigenstate into its component along each
 normalized Bloch eigenvector and an orthogonal complement. A lower
 singular-value bound at the target energy on that complement controls

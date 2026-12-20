@@ -169,3 +169,17 @@ theorem ising_squared_symbol_toeplitz_limit {k : ℝ} (hk : |k| < 1) :
   exact tendsto_const_nhds
 
 end Coelestis.CriticalPhenomena
+
+namespace Coelestis.CriticalPhenomena
+
+theorem ising_squared_symbol_toeplitz_limit_zero :
+    Tendsto
+      (fun N : ℕ => (Matrix.of (fun i j : Fin (N + 1) =>
+        AddCircle.fourierCoeff (isingSquaredSymbol 0) ((i.val : ℤ) - (j.val : ℤ)))).det)
+      atTop (𝓝 (1 : ℂ)) := by
+  have hlim := ising_squared_symbol_toeplitz_limit (k := 0) (by norm_num)
+  rw [(ising_diagonal_szego_hasSum (k := 0) (by norm_num)).tsum_eq] at hlim
+  norm_num at hlim
+  exact hlim
+
+end Coelestis.CriticalPhenomena

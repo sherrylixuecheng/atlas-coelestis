@@ -95,4 +95,9 @@ theorem single_mode_hilbert_field_unbounded :
   rw [Real.sq_sqrt (by positivity)] at hSq
   linarith
 
+/-- The field column has no vacuum contribution below occupation zero. -/
+theorem single_mode_field_column_zero_below (n : ℕ) :
+    singleModeFieldColumn 0 0 = 0 := by
+  simp [singleModeFieldColumn, Finsupp.single_apply, sqrtC]
+
 end Coelestis.QuantumFieldTheory

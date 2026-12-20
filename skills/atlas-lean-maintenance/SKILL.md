@@ -18,6 +18,14 @@ python3.11 -B skills/atlas-lean-maintenance/scripts/audit.py --worktree
 
 The first command pins a commit. The second observes live files, including new catalogue files. Report them separately. For a requested release use its exact revision. Use --top N to vary the shortlist. Exit 2 for a snapshot mismatch means the graph cannot support current counts. Inspect changed declarations first. Do not regenerate a snapshot or substitute release counts for live ones. Matching roots cannot detect a changed proof body with the same name. Check the relevant Git diff and snapshot provenance before relying on an edge.
 
+## Online Lean formalization audit
+
+Before proposing a new proof for any `proved-partial` entry, search the local vendor tree and current public Lean repositories. Search exact declaration names, module names and normalized theorem shapes. Record the repository URL, pinned commit or tag, license, exact declaration, hypotheses, conclusion and proof status. Match quantifiers, domains, dimensions, units, signs, limits, boundary conditions and physical inputs. A paper citation, similar name or unproved statement does not establish reusable proof coverage.
+
+For an audit of all `proved-partial` entries, enumerate the live catalogue and report the population. Inspect `from`, `draft_modules`, crosslists and local modules. Prioritize owner-selected entries, beginning with QI-125 and SS-11 when requested. Import only the smallest verified closure and preserve source and license. Keep the parent partial while any scope remains open.
+
+When no exact reusable proof exists, hand the explicit remaining implication to the selected proof writer. If GPT-6.2 Sol medium is requested, use that exact model and effort. Keep audit evidence separate from proof-writer attribution.
+
 ## Five maintenance questions
 
 1. **Scientific fidelity.** Follow the numbered proposition to the declaration, underlying definitions, tests and exact cited passage. For an import use its pinned source and porting notes. Compare quantifiers, domains, dimensions, units, signs, limits, boundary conditions and model inputs. Identify what follows and what was assumed. Look for vacuous hypotheses, a conclusion hidden in a definition, or a finite example carrying a general title. Seek a nontrivial witness and a known limiting case. If evidence is absent, mark the gap. Never infer scientific accuracy from compilation or a title rating.

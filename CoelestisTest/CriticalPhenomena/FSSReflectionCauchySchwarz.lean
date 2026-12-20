@@ -16,6 +16,12 @@ example : (Matrix.of fun _ _ : Unit => Real.exp (0 : ℝ)).PosSemidef := by
 
 end Coelestis.CriticalPhenomena
 
+namespace Coelestis.CriticalPhenomena
+
+#check fss_reflection_kernel_diag_nonneg
+
+end Coelestis.CriticalPhenomena
+
 end
 
 section

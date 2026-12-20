@@ -1,4 +1,6 @@
 import Mathlib.Data.Matrix.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
@@ -71,7 +73,7 @@ theorem chargeFlux_eq_zero_iff (L : Matrix (Fin 2) (Fin 2) ℝ) {T : ℝ} (hT : 
   constructor
   · intro h
     field_simp at h ⊢
-    linear_combination T * h
+    linarith
   · intro h
     rw [h]
     field_simp
@@ -82,12 +84,13 @@ theorem heatFlux_eq_peltier (L : Matrix (Fin 2) (Fin 2) ℝ) {T : ℝ} (hL : L 0
     heatFlux L T E 0 = peltier L * chargeFlux L T E 0 := by
   simp only [heatFlux, chargeFlux, peltier]
   field_simp
+  ring
 
 /-- `Π = T S` iff the cross coefficients are equal, `L₁₀ = L₀₁`. -/
 theorem kelvin_iff_symmetric (L : Matrix (Fin 2) (Fin 2) ℝ) {T : ℝ} (hT : T ≠ 0)
     (hL : L 0 0 ≠ 0) : peltier L = T * seebeck L T ↔ L 1 0 = L 0 1 := by
   simp only [peltier, seebeck]
-  rw [mul_div_assoc', mul_div_mul_left _ _ hT, div_left_inj' hL]
+  rw [mul_div_assoc', mul_div_mul_left _ _ hT, div_left_inj₀ hL]
 
 /-- **Second Kelvin relation in a field.** Under Onsager–Casimir reciprocity
 `L(m)ᵢⱼ = εᵢ εⱼ L(m̄)ⱼᵢ` with parities `±1` and equal parities of the two currents,

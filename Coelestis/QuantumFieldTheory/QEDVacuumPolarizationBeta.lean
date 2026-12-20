@@ -59,4 +59,9 @@ theorem qed_one_loop_beta (e₀ t : ℝ) (hBranch : 0 < e₀⁻¹^2 - qedPolariz
   field_simp [Real.pi_ne_zero, hS]
   <;> ring
 
+theorem qed_one_loop_charge_pos (e₀ t : ℝ) (hBranch : 0 < e₀⁻¹^2 - qedPolarizationLog t) :
+    0 < qedOneLoopCharge e₀ t := by
+  unfold qedOneLoopCharge
+  exact inv_pos.mpr (Real.sqrt_pos.2 hBranch)
+
 end Coelestis.QuantumFieldTheory

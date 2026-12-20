@@ -63,8 +63,8 @@ def finish(folder, previous):
     changes(previous, folder)
     archive = folder / "atlas-github-survey.zip"
     with ZipFile(archive, "a") as z:
-        for file in ("changes.csv", "physical.csv", "physical.md"):
-            z.write(folder / file, file)
+        # Keep locally curated declaration notes out of the shareable archive.
+        z.write(folder / "changes.csv", "changes.csv")
         if z.testzip() is not None:
             raise ValueError("Invalid survey archive")
 

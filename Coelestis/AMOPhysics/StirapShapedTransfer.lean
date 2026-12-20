@@ -122,4 +122,8 @@ theorem stirap_detuned_target_limit {K L : ℝ} (A : ℕ → ℝ) (hA : ∀ n, 0
     zero_mul, add_zero, even_two.neg_pow]
   exact h
 
+theorem stirap_shaped_transfer_error_nonneg {A K : ℝ} (hA : 0 < A) (hK : 0 ≤ K)
+    (y : ℝ) : 0 ≤ K / A + y ^ 2 := by
+  positivity
+
 end Coelestis.AMOPhysics

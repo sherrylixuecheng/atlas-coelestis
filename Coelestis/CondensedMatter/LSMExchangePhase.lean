@@ -93,4 +93,10 @@ theorem lsm_twist_energy_normalized_exchange {ι : Type*} [Fintype ι]
       Complex.mul_re, Complex.add_re, Complex.add_im, Complex.mul_im, c, s]
   simpa only [he, mul_one] using lsm_min_twist_cost hN c s 1 hB
 
+theorem lsm_oriented_hopping_abs_re_le_one {ι : Type*} [Fintype ι]
+    (ψ : ι → ℂ) (e : ι ≃ ι) (S : Finset ι)
+    (hψ : ∑ x, ‖ψ x‖ ^ 2 = 1) :
+    |(lsmOrientedHopping ψ e S).re| ≤ 1 := by
+  exact (Complex.abs_re_le_norm _).trans (lsm_oriented_hopping_bound ψ e S hψ)
+
 end Coelestis.CondensedMatter

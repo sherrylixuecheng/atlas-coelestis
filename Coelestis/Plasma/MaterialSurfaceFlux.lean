@@ -68,4 +68,18 @@ theorem material_surface_flux_eq
     (hb x τ) (hu x τ) (hv x τ)
   exact is_const_of_deriv_eq_zero (fun τ => (h τ).differentiableAt) (fun τ => (h τ).deriv) t s
 
+/-- In the incompressible case the induction equation has no trace correction. -/
+theorem hasDerivAt_materialFluxFrame_det_incompressible
+    (b u v : ℝ → Fin 3 → ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ)
+    (htr : A 0 0 + A 1 1 + A 2 2 = 0)
+    (hb : ∀ i, HasDerivAt (fun s => b s i) (A.mulVec (b t) i) t)
+    (hu : ∀ i, HasDerivAt (fun s => u s i) (A.mulVec (u t) i) t)
+    (hv : ∀ i, HasDerivAt (fun s => v s i) (A.mulVec (v t) i) t) :
+    HasDerivAt (fun s => (materialFluxFrame (b s) (u s) (v s)).det) 0 t := by
+  apply hasDerivAt_materialFluxFrame_det b u v A t
+  · intro i
+    simpa [htr] using hb i
+  · exact hu
+  · exact hv
+
 end Coelestis.Plasma

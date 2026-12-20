@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # The Gamow peak of thermonuclear reaction rates
@@ -107,37 +108,47 @@ theorem gamowExponent_hasDerivAt {kT EG E : ℝ} (hGamow : 0 < EG) (hE : 0 < E) 
     HasDerivAt (gamowExponent kT EG)
       (-1 / kT + Real.sqrt EG / (2 * E * Real.sqrt E)) E := by
   have hs : 0 < Real.sqrt E := Real.sqrt_pos.mpr hE
-  have hfun : gamowExponent kT EG = fun y => -y / kT - Real.sqrt EG * (Real.sqrt y)⁻¹ := by
+  have hfun : gamowExponent kT EG = fun y => (-1 / kT) * y - Real.sqrt EG * (Real.sqrt y)⁻¹ := by
     funext y
     rw [gamowExponent, Real.sqrt_div hGamow.le, div_eq_mul_inv (Real.sqrt EG)]
+    ring
   rw [hfun]
-  have hsqrt := Real.hasDerivAt_sqrt hE.ne'
-  have h1 : HasDerivAt (fun y : ℝ => -y / kT) (-1 / kT) E := by
-    simpa using ((hasDerivAt_id E).neg).div_const kT
-  have h2 := (hsqrt.inv hs.ne').const_mul (Real.sqrt EG)
-  convert h1.sub h2 using 1
-  have hsq : Real.sqrt E ^ 2 = E := Real.sq_sqrt hE.le
-  field_simp
-  rw [← hsq]
-  ring
+  have h1 : HasDerivAt (fun y : ℝ => (-1 / kT) * y) ((-1 / kT) * 1) E :=
+    (hasDerivAt_id E).const_mul (-1 / kT)
+  have h2 : HasDerivAt (fun y : ℝ => Real.sqrt EG * (Real.sqrt y)⁻¹)
+      (Real.sqrt EG * (-(1 / (2 * Real.sqrt E)) / Real.sqrt E ^ 2)) E :=
+    ((Real.hasDerivAt_sqrt hE.ne').inv hs.ne').const_mul (Real.sqrt EG)
+  have hval : (-1 / kT) * 1 - Real.sqrt EG * (-(1 / (2 * Real.sqrt E)) / Real.sqrt E ^ 2)
+      = -1 / kT + Real.sqrt EG / (2 * E * Real.sqrt E) := by
+    obtain ⟨t, ht, rfl⟩ : ∃ t : ℝ, 0 < t ∧ E = t ^ 2 :=
+      ⟨Real.sqrt E, hs, (Real.sq_sqrt hE.le).symm⟩
+    rw [Real.sqrt_sq ht.le]
+    field_simp
+    ring
+  rw [← hval]
+  exact h1.sub h2
 
 /-- Second derivative of the Gamow exponent: `φ''(E) = −3√E_G/(4E²√E)` for `E > 0`. -/
 theorem gamowExponent_deriv_hasDerivAt {kT EG E : ℝ} (hE : 0 < E) :
     HasDerivAt (fun y : ℝ => -1 / kT + Real.sqrt EG / (2 * y * Real.sqrt y))
       (-(3 * Real.sqrt EG) / (4 * E ^ 2 * Real.sqrt E)) E := by
   have hs : 0 < Real.sqrt E := Real.sqrt_pos.mpr hE
-  have hsqrt := Real.hasDerivAt_sqrt hE.ne'
   have hden : HasDerivAt (fun y : ℝ => 2 * y * Real.sqrt y)
-      (2 * Real.sqrt E + 2 * E * (1 / (2 * Real.sqrt E))) E := by
-    have := ((hasDerivAt_id E).const_mul 2).mul hsqrt
-    simpa [mul_comm, mul_left_comm, mul_assoc] using this
+      (2 * 1 * Real.sqrt E + 2 * E * (1 / (2 * Real.sqrt E))) E :=
+    ((hasDerivAt_id E).const_mul 2).mul (Real.hasDerivAt_sqrt hE.ne')
   have hne : 2 * E * Real.sqrt E ≠ 0 := by positivity
   have h := ((hasDerivAt_const E (Real.sqrt EG)).div hden hne).const_add (-1 / kT)
-  convert h using 1
-  have hsq : Real.sqrt E ^ 2 = E := Real.sq_sqrt hE.le
-  field_simp
-  rw [← hsq]
-  ring
+  have hval : (0 * (2 * E * Real.sqrt E)
+        - Real.sqrt EG * (2 * 1 * Real.sqrt E + 2 * E * (1 / (2 * Real.sqrt E))))
+        / (2 * E * Real.sqrt E) ^ 2
+      = -(3 * Real.sqrt EG) / (4 * E ^ 2 * Real.sqrt E) := by
+    obtain ⟨t, ht, rfl⟩ : ∃ t : ℝ, 0 < t ∧ E = t ^ 2 :=
+      ⟨Real.sqrt E, hs, (Real.sq_sqrt hE.le).symm⟩
+    rw [Real.sqrt_sq ht.le]
+    field_simp
+    ring
+  rw [← hval]
+  exact h
 
 /-- At the Gamow peak the exponent is stationary, `φ'(E₀) = 0`, and its curvature is that of
 the Gaussian of width `Δ = 4√(E₀kT/3)`: `φ''(E₀) = −8/Δ²`. -/

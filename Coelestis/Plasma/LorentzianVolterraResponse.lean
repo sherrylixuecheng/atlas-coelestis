@@ -95,4 +95,17 @@ theorem abs_lorentzian_volterra_response_le
   exact mul_le_mul_of_nonneg_left
     (mul_le_of_le_one_right (abs_nonneg _) (Real.abs_cos_le_one _)) (Real.exp_nonneg _)
 
+/-- The supplied Volterra law determines at most one continuous field. -/
+theorem lorentzian_volterra_response_unique
+    (E₁ E₂ : ℝ → ℝ) (a ω C : ℝ)
+    (hE₁ : Continuous E₁) (hE₂ : Continuous E₂)
+    (hEq₁ : ∀ t : ℝ, Real.exp (a * t) * E₁ t =
+      C - ω ^ 2 * (∫ s in 0..t, ∫ r in 0..s, Real.exp (a * r) * E₁ r))
+    (hEq₂ : ∀ t : ℝ, Real.exp (a * t) * E₂ t =
+      C - ω ^ 2 * (∫ s in 0..t, ∫ r in 0..s, Real.exp (a * r) * E₂ r)) :
+    E₁ = E₂ := by
+  funext t
+  rw [lorentzian_volterra_response E₁ a ω C hE₁ hEq₁ t,
+    lorentzian_volterra_response E₂ a ω C hE₂ hEq₂ t]
+
 end Coelestis.Plasma

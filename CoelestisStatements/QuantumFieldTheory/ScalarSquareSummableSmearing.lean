@@ -35,13 +35,49 @@ noncomputable def scalarFiniteInputModeField (a : lp (fun _ : ι => ℂ) 2)
 
 theorem scalar_number_mode_field_summable (a : lp (fun _ : ι => ℂ) 2)
     (n : ι →₀ ℕ) : Summable (fun i => scalarNumberModeField (a i) n i) := by
-  sorry
+  classical
+  letI : Fact ((1 : ℝ≥0∞) ≤ 2) := ⟨by norm_num⟩
+  let V (i : ι) : ℂ →ₗᵢ[ℂ] lp (fun _ : ι →₀ ℕ => ℂ) 2 :=
+    (lp.singleContinuousLinearMap ℂ (fun _ : ι →₀ ℕ => ℂ) 2
+      (n + Finsupp.single i 1)).toLinearMap.toLinearIsometry (lp.isometry_single (E := fun _ : ι →₀ ℕ => ℂ) (p := 2) _)
+  have hV : OrthogonalFamily ℂ (fun _ : ι => ℂ) V := by
+    intro i j hij z w
+    have hne : n + Finsupp.single i 1 ≠ n + Finsupp.single j 1 := by
+      intro e
+      exact hij (Finsupp.single_left_injective (one_ne_zero : (1 : ℕ) ≠ 0) (add_left_cancel e))
+    change ⟪lp.single (E := fun _ : ι →₀ ℕ => ℂ) 2 (n + Finsupp.single i 1) z,
+      lp.single (E := fun _ : ι →₀ ℕ => ℂ) 2 (n + Finsupp.single j 1) w⟫_ℂ = 0
+    rw [lp.inner_single_left, lp.single_apply_ne _ _ _ hne]
+    simp
+  have hCreate : Summable (fun i => V i (a i * sqrtC (n i + 1))) := by
+    apply (hV.summable_iff_norm_sq_summable _).2
+    have hSq : Summable (fun i => ‖a i‖ ^ 2) := by
+      simpa [Real.rpow_two] using (lp.memℓp a).summable (by norm_num : 0 < (2 : ℝ≥0∞).toReal)
+    refine hSq.congr_cofinite ?_
+    filter_upwards [n.support.eventually_cofinite_notMem] with i hi
+    have hn : n i = 0 := Finsupp.notMem_support_iff.mp hi
+    simp [hn, sqrtC]
+  have hAnnihilate : Summable (fun i =>
+      if 0 < n i then lp.single (E := fun _ : ι →₀ ℕ => ℂ) 2 (n - Finsupp.single i 1) (star (a i) * sqrtC (n i))
+      else (0 : lp (fun _ : ι →₀ ℕ => ℂ) 2)) := by
+    apply (summable_zero : Summable (fun _ : ι => (0 : lp (fun _ : ι →₀ ℕ => ℂ) 2))).congr_cofinite
+    filter_upwards [n.support.eventually_cofinite_notMem] with i hi
+    simp [Finsupp.notMem_support_iff.mp hi]
+  exact hCreate.add hAnnihilate
 
 /-- The finite-mode cutoff net has a Hilbert norm limit on each finite
 occupation superposition, regardless of the cardinality of the mode set. -/
 theorem scalar_square_summable_smearing (a : lp (fun _ : ι => ℂ) 2)
     (v : (ι →₀ ℕ) →₀ ℂ) :
     HasSum (scalarFiniteInputModeField a v) (∑' i, scalarFiniteInputModeField a v i) := by
-  sorry
+  classical
+  have h (s : Finset (ι →₀ ℕ)) :
+      Summable (fun i => ∑ n ∈ s, v n • scalarNumberModeField (a i) n i) := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | insert n s hn hs =>
+      simpa only [Finset.sum_insert hn] using
+        (((scalar_number_mode_field_summable a n).const_smul (v n)).add hs)
+  exact (h v.support).hasSum
 
 end Coelestis.QuantumFieldTheory

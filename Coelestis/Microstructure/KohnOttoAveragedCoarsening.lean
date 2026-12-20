@@ -70,7 +70,7 @@ theorem kohnOtto_integrated_energy_cube {T : ℝ} (hT : 0 ≤ T)
             (weight ^ 2 / E s ^ 2) * (-e s - l s ^ 2) =
             E s ^ 2 + weight ^ 2 * (-e s / E s ^ 2) - 2 * weight * l s := by
           field_simp [(hE s hs).ne']
-          <;> ring
+          ring
         rw [← hcalc]
         exact add_nonneg hsquare hscaled
     have hb := hm hzero ht ht.1
@@ -89,7 +89,6 @@ theorem kohnOtto_integrated_energy_cube {T : ℝ} (hT : 0 ≤ T)
       have hext := mul_le_mul_of_nonneg_left hdrop (sq_nonneg (E t * d))
       have hcancel : (E t * d) ^ 2 * (E t)⁻¹ = E t * d ^ 2 := by
         field_simp [(hE t ht).ne']
-        <;> ring
       rw [hcancel] at hext
       change 2 * (E t * d) * d ≤ _ at hlarge
       have hAd' : E t * d ^ 2 ≤ A t := by nlinarith

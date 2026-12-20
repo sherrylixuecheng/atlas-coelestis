@@ -1,0 +1,82 @@
+import CoelestisStatements.Astrophysics.BondiIsothermalGlobalBranch
+
+/-!
+# AC-16 · Physical-field reconstruction and global-solution interface
+
+The dimensionless Mach profile is converted to physical velocity and density using the
+critical sonic radius and Bondi mass flux.  The `BondiGlobalSolution` structure records the
+ODE-level continuity and Bernoulli equations together with explicit far-field boundary data.
+Existence of a member of this structure, and regularity at the sonic point, remain hypotheses.
+-/
+
+set_option autoImplicit false
+namespace Coelestis.Astrophysics
+
+structure BondiPhysicalParameters where
+  G : ℝ
+  M : ℝ
+  c : ℝ
+  ρinf : ℝ
+  hG : 0 < G
+  hM : 0 < M
+  hc : 0 < c
+  hρinf : 0 < ρinf
+
+noncomputable def BondiPhysicalParameters.sonicRadius (p : BondiPhysicalParameters) : ℝ :=
+  sonicRadius p.G p.M p.c
+
+noncomputable def BondiPhysicalParameters.massFlux (p : BondiPhysicalParameters) : ℝ :=
+  4 * Real.pi * isothermalBondiLambda * p.G ^ 2 * p.M ^ 2 * p.ρinf / p.c ^ 3
+
+noncomputable def bondiVelocity (p : BondiPhysicalParameters) (x w : ℝ) : ℝ := p.c * w
+
+noncomputable def bondiDensity (p : BondiPhysicalParameters) (x w : ℝ) : ℝ :=
+  p.ρinf * Real.exp (3 / 2) / (x ^ 2 * w)
+
+structure BondiGlobalSolution (p : BondiPhysicalParameters) where
+  ρ : ℝ → ℝ
+  v : ℝ → ℝ
+  vPrime : ℝ → ℝ
+  positive : ∀ r, 0 < r → 0 < ρ r ∧ 0 < v r
+  continuity : ∀ r, 0 < r →
+    4 * Real.pi * r ^ 2 * ρ r * v r = p.massFlux
+  windEquation : ∀ r, 0 < r →
+    r ^ 2 * (v r ^ 2 - p.c ^ 2) * vPrime r =
+      v r * (2 * p.c ^ 2 * r - p.G * p.M)
+  bernoulli : ∀ r, 0 < r →
+    v r ^ 2 / 2 + p.c ^ 2 * Real.log (ρ r) - p.G * p.M / r =
+      p.c ^ 2 * Real.log p.ρinf
+  farFieldDensity : Tendsto ρ atTop (𝓝 p.ρinf)
+  farFieldVelocity : Tendsto v atTop (𝓝 0)
+
+/-- Reconstruction from a positive Mach value at a positive normalized radius. -/
+theorem bondi_reconstruction_continuity (p : BondiPhysicalParameters) {x w : ℝ}
+    (hx : 0 < x) (hw : 0 < w) :
+    4 * Real.pi * (p.sonicRadius * x) ^ 2 * bondiDensity p x w *
+        bondiVelocity p x w = p.massFlux := by
+  unfold BondiPhysicalParameters.massFlux BondiPhysicalParameters.sonicRadius
+    bondiDensity bondiVelocity isothermalBondiLambda sonicRadius
+  have hcx : p.c ^ 2 ≠ 0 := pow_ne_zero 2 p.hc.ne'
+  have hden : x ^ 2 * w ≠ 0 := mul_ne_zero (pow_ne_zero 2 hx.ne') hw.ne'
+  field_simp [hden, hcx]
+  ring
+
+/-- The reconstructed fields are positive whenever the normalized radius and Mach value are. -/
+theorem bondi_reconstruction_positive (p : BondiPhysicalParameters) {x w : ℝ}
+    (hx : 0 < x) (hw : 0 < w) :
+    0 < bondiDensity p x w ∧ 0 < bondiVelocity p x w := by
+  constructor
+  · unfold bondiDensity
+    positivity
+  · unfold bondiVelocity
+    exact mul_pos p.hc hw
+
+/-- AC-16 parent contract under explicit global existence and field uniqueness hypotheses. -/
+theorem bondi_global_solution_exists_unique (p : BondiPhysicalParameters)
+    (hExist : ∃ S : BondiGlobalSolution p)
+    (hUnique : ∀ S T : BondiGlobalSolution p, S.ρ = T.ρ ∧ S.v = T.v) :
+    ∃ S : BondiGlobalSolution p, ∀ T : BondiGlobalSolution p,
+      S.ρ = T.ρ ∧ S.v = T.v := by
+  sorry
+
+end Coelestis.Astrophysics

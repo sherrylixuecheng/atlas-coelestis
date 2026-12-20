@@ -178,4 +178,5 @@ theorem gradShafranov_flux_functions_of_static_balance
   have h3 := (mul_eq_zero.mp h2).resolve_left (mul_ne_zero hμ.ne' (pow_ne_zero _ hr))
   exact ⟨h1, sub_eq_zero.mp h3⟩
 
+
 end Coelestis.Plasma

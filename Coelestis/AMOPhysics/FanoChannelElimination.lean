@@ -66,4 +66,9 @@ theorem fano_channel_elimination {ι : Type*} [Fintype ι]
     exact zero_ne_one hproduct
   exact (eq_div_iff hnonzero).2 (by rw [mul_comm, hproduct])
 
+theorem fano_channel_shift_zero_coupling {ι : Type*} [Fintype ι]
+    (E : ι → ℝ) (z : ℂ) :
+    fanoChannelShift E (fun _ => 0) z = 0 := by
+  simp [fanoChannelShift]
+
 end Coelestis.AMOPhysics

@@ -18,4 +18,13 @@ example : HasDerivAt (dysonEvolution (fun s : ℝ => s))
     1 (by constructor <;> norm_num)
   simpa using h
 
+example : dysonEvolution (fun s : ℝ => s) 0 = 1 ∧
+    HasDerivAt (dysonEvolution (fun s : ℝ => s))
+      (dysonEvolution (fun s : ℝ => s) 1) 1 := by
+  exact dysonEvolution_initial_and_ode (fun s : ℝ => s) continuous_id 2 2
+    (by norm_num) (by
+      intro s hs
+      simpa [Real.norm_eq_abs, abs_of_nonneg hs.1] using hs.2)
+    1 (by constructor <;> norm_num)
+
 end Coelestis.QuantumDynamics

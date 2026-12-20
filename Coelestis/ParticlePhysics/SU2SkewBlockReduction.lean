@@ -63,4 +63,10 @@ theorem su2_skew_two_signed_coefficient (Q : Matrix (Fin 2) (Fin 2) ℝ)
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> linarith [h 0 0, h 1 1, h 0 1]
 
+theorem su2_skew_two_diagonal_zero (Q : Matrix (Fin 2) (Fin 2) ℝ)
+    (hQ : Qᵀ = -Q) : Q 0 0 = 0 ∧ Q 1 1 = 0 := by
+  have h (i : Fin 2) : Q i i = -Q i i := by
+    simpa using congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M i i) hQ
+  constructor <;> linarith [h 0, h 1]
+
 end Coelestis.ParticlePhysics

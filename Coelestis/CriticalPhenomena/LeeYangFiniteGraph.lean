@@ -163,4 +163,10 @@ theorem leeYang_finite_graph_circle (s : Finset E) (i j : E → V) (a : E → �
   rw [hzero, zero_mul] at hinv
   exact (leeYang_finite_graph_stable s i j a ha (fun _ => z⁻¹) (fun _ => hsmall) hinv).elim
 
+theorem leeYang_empty_graph_stable (i j : E → V) (a : E → ℝ)
+    (z : V → ℂ) (hz : ∀ v, ‖z v‖ < 1) :
+    leeYangCoeffEval Finset.univ (leeYangGraphWeight (∅ : Finset E) i j a) z ≠ 0 := by
+  simpa using leeYang_finite_graph_stable (s := (∅ : Finset E)) i j a
+    (by simp) z hz
+
 end Coelestis.CriticalPhenomena

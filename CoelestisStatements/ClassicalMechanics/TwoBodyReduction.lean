@@ -1,3 +1,4 @@
+import Coelestis.Shared.CrossDerivative
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
@@ -87,6 +88,25 @@ structure IsTwoBodyMotion (m₁ m₂ : ℝ) (F : (Fin 3 → ℝ) → Fin 3 → �
   /-- Newton's second law for the second body: the opposite force (third law). -/
   hasDerivAt_mom₂ : ∀ t, HasDerivAt (fun s => m₂ • v₂ s) (-F (r₁ t - r₂ t)) t
 
+/-! ### Helpers -/
+
+private theorem hasDerivAt_vel_of_mom {m : ℝ} (hm : m ≠ 0) {v : ℝ → Fin 3 → ℝ}
+    {f : Fin 3 → ℝ} {t : ℝ} (h : HasDerivAt (fun s => m • v s) f t) :
+    HasDerivAt v (m⁻¹ • f) t := by
+  refine (h.const_smul m⁻¹).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => ?_)
+  simp [smul_smul, inv_mul_cancel₀ hm]
+
+private theorem twoBodyReducedMass_mul_inv_add_inv {m₁ m₂ : ℝ} (hm₁ : m₁ ≠ 0) (hm₂ : m₂ ≠ 0)
+    (hM : m₁ + m₂ ≠ 0) : twoBodyReducedMass m₁ m₂ * (m₁⁻¹ + m₂⁻¹) = 1 := by
+  rw [twoBodyReducedMass, inv_add_inv hm₁ hm₂, div_mul_div_comm,
+    mul_comm (m₁ * m₂) (m₁ + m₂)]
+  exact div_self (mul_ne_zero hM (mul_ne_zero hm₁ hm₂))
+
+private theorem twoBody_massFraction_add {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) :
+    m₂ / (m₁ + m₂) + m₁ / (m₁ + m₂) = 1 := by
+  rw [← add_div, add_comm m₂ m₁, div_self hM]
+
+
 /-! ### Centre of mass -/
 
 /-- The centre of mass moves with the centre-of-mass velocity. -/
@@ -94,34 +114,60 @@ theorem twoBody_hasDerivAt_centreOfMass {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) �
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     HasDerivAt (fun s => twoBodyCentreOfMass m₁ m₂ (r₁ s) (r₂ s))
       (twoBodyCentreOfMass m₁ m₂ (v₁ t) (v₂ t)) t := by
-  sorry
+  unfold twoBodyCentreOfMass
+  exact (((h.hasDerivAt_pos₁ t).const_smul m₁).add
+    ((h.hasDerivAt_pos₂ t).const_smul m₂)).const_smul (m₁ + m₂)⁻¹
+
+/-- **The centre of mass is not accelerated:** the centre-of-mass velocity has derivative `0`. -/
 
 /-- **The centre of mass is not accelerated:** the centre-of-mass velocity has derivative `0`. -/
 theorem twoBody_centreOfMass_accel_zero {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) → Fin 3 → ℝ}
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     HasDerivAt (fun s => twoBodyCentreOfMass m₁ m₂ (v₁ s) (v₂ s)) 0 t := by
-  sorry
+  unfold twoBodyCentreOfMass
+  exact (((h.hasDerivAt_mom₁ t).add (h.hasDerivAt_mom₂ t)).const_smul (m₁ + m₂)⁻¹).congr_deriv
+    (by rw [add_neg_cancel, smul_zero])
+
+/-- **Conservation of total momentum** `m₁ v₁ + m₂ v₂`. -/
 
 /-- **Conservation of total momentum** `m₁ v₁ + m₂ v₂`. -/
 theorem twoBody_totalMomentum_const {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) → Fin 3 → ℝ}
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     m₁ • v₁ t + m₂ • v₂ t = m₁ • v₁ 0 + m₂ • v₂ 0 := by
-  sorry
+  have hd : ∀ s, HasDerivAt (fun y => m₁ • v₁ y + m₂ • v₂ y) 0 s := fun s =>
+    ((h.hasDerivAt_mom₁ s).add (h.hasDerivAt_mom₂ s)).congr_deriv (add_neg_cancel _)
+  exact is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
+
+/-- **The centre of mass moves uniformly:** `R(t) = R(0) + t V(0)`. -/
 
 /-- **The centre of mass moves uniformly:** `R(t) = R(0) + t V(0)`. -/
 theorem twoBody_centreOfMass_uniform {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) → Fin 3 → ℝ}
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     twoBodyCentreOfMass m₁ m₂ (r₁ t) (r₂ t) =
       twoBodyCentreOfMass m₁ m₂ (r₁ 0) (r₂ 0) + t • twoBodyCentreOfMass m₁ m₂ (v₁ 0) (v₂ 0) := by
-  sorry
+  have hV : ∀ s, twoBodyCentreOfMass m₁ m₂ (v₁ s) (v₂ s) =
+      twoBodyCentreOfMass m₁ m₂ (v₁ 0) (v₂ 0) := fun s =>
+    is_const_of_deriv_eq_zero
+      (fun y => (twoBody_centreOfMass_accel_zero h y).differentiableAt)
+      (fun y => (twoBody_centreOfMass_accel_zero h y).deriv) s 0
+  have hg : ∀ s, HasDerivAt (fun y => twoBodyCentreOfMass m₁ m₂ (r₁ y) (r₂ y) -
+      y • twoBodyCentreOfMass m₁ m₂ (v₁ 0) (v₂ 0)) 0 s := by
+    intro s
+    refine ((twoBody_hasDerivAt_centreOfMass h s).sub
+      ((hasDerivAt_id s).smul_const (twoBodyCentreOfMass m₁ m₂ (v₁ 0) (v₂ 0)))).congr_deriv ?_
+    rw [hV s, one_smul, sub_self]
+  have hc := is_const_of_deriv_eq_zero (fun s => (hg s).differentiableAt)
+    (fun s => (hg s).deriv) t 0
+  simp only [zero_smul, sub_zero] at hc
+  exact eq_add_of_sub_eq hc
 
 /-! ### The relative motion -/
 
 /-- The relative coordinate `r = r₁ - r₂` has velocity `v₁ - v₂`. -/
 theorem twoBody_hasDerivAt_relative {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) → Fin 3 → ℝ}
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
-    HasDerivAt (fun s => r₁ s - r₂ s) (v₁ t - v₂ t) t := by
-  sorry
+    HasDerivAt (fun s => r₁ s - r₂ s) (v₁ t - v₂ t) t :=
+  (h.hasDerivAt_pos₁ t).sub (h.hasDerivAt_pos₂ t)
 
 /-- **Reduced one-body equation** `μ r̈ = F(r)`: the derivative of `μ (v₁ - v₂)` is
 `F(r₁ - r₂)`, with `μ = m₁ m₂ / (m₁ + m₂)`. -/
@@ -129,7 +175,12 @@ theorem twoBody_reducedMass_equation {m₁ m₂ : ℝ} (hm₁ : 0 < m₁) (hm₂
     {F : (Fin 3 → ℝ) → Fin 3 → ℝ} {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ}
     (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     HasDerivAt (fun s => twoBodyReducedMass m₁ m₂ • (v₁ s - v₂ s)) (F (r₁ t - r₂ t)) t := by
-  sorry
+  have hM : m₁ + m₂ ≠ 0 := (add_pos hm₁ hm₂).ne'
+  have h1 := hasDerivAt_vel_of_mom hm₁.ne' (h.hasDerivAt_mom₁ t)
+  have h2 := hasDerivAt_vel_of_mom hm₂.ne' (h.hasDerivAt_mom₂ t)
+  refine ((h1.sub h2).const_smul (twoBodyReducedMass m₁ m₂)).congr_deriv ?_
+  rw [smul_neg, sub_neg_eq_add, ← add_smul, smul_smul,
+    twoBodyReducedMass_mul_inv_add_inv hm₁.ne' hm₂.ne' hM, one_smul]
 
 /-- **Central forces: the relative angular momentum is conserved.** If `F(x) = f(x) x`, then
 `r × μ ṙ` is constant along the motion. -/
@@ -138,7 +189,18 @@ theorem twoBody_relativeAngularMomentum_const {m₁ m₂ : ℝ} (hm₁ : 0 < m�
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     twoBodyAngularMomentum (twoBodyReducedMass m₁ m₂) (r₁ t - r₂ t) (v₁ t - v₂ t) =
       twoBodyAngularMomentum (twoBodyReducedMass m₁ m₂) (r₁ 0 - r₂ 0) (v₁ 0 - v₂ 0) := by
-  sorry
+  have hd : ∀ s, HasDerivAt (fun y => twoBodyAngularMomentum (twoBodyReducedMass m₁ m₂)
+      (r₁ y - r₂ y) (v₁ y - v₂ y)) 0 s := by
+    intro s
+    refine (Coelestis.Shared.hasDerivAt_cross (twoBody_hasDerivAt_relative h s)
+      (twoBody_reducedMass_equation hm₁ hm₂ h s)).congr_deriv ?_
+    show (v₁ s - v₂ s) ⨯₃ (twoBodyReducedMass m₁ m₂ • (v₁ s - v₂ s)) +
+      (r₁ s - r₂ s) ⨯₃ F (r₁ s - r₂ s) = 0
+    rw [hCentral]
+    generalize v₁ s - v₂ s = w
+    generalize r₁ s - r₂ s = d
+    simp [map_smul, cross_self]
+  exact is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
 
 /-! ### Splitting of kinetic energy and angular momentum -/
 
@@ -148,7 +210,15 @@ theorem twoBody_kineticEnergy_split {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (
     twoBodyKineticEnergy m₁ v₁ + twoBodyKineticEnergy m₂ v₂ =
       twoBodyKineticEnergy (m₁ + m₂) (twoBodyCentreOfMass m₁ m₂ v₁ v₂) +
         twoBodyKineticEnergy (twoBodyReducedMass m₁ m₂) (v₁ - v₂) := by
-  sorry
+  have hc : (m₁ + m₂)⁻¹ * (m₁ + m₂) = 1 := inv_mul_cancel₀ hM
+  simp only [twoBodyKineticEnergy, twoBodyCentreOfMass, twoBodyReducedMass, dotProduct,
+    Fin.sum_univ_three, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  linear_combination (-(m₁ * (v₁ 0 ^ 2 + v₁ 1 ^ 2 + v₁ 2 ^ 2) + m₂ * (v₂ 0 ^ 2 + v₂ 1 ^ 2 + v₂ 2 ^ 2)
+      + (m₁ + m₂)⁻¹ * ((m₁ * v₁ 0 + m₂ * v₂ 0) ^ 2 + (m₁ * v₁ 1 + m₂ * v₂ 1) ^ 2
+        + (m₁ * v₁ 2 + m₂ * v₂ 2) ^ 2)) / 2) * hc
+
+/-- **Angular momentum splits** into the centre-of-mass part and the relative part:
+`r₁ × m₁v₁ + r₂ × m₂v₂ = R × MV + (r₁ - r₂) × μ(v₁ - v₂)`. -/
 
 /-- **Angular momentum splits** into the centre-of-mass part and the relative part:
 `r₁ × m₁v₁ + r₂ × m₂v₂ = R × MV + (r₁ - r₂) × μ(v₁ - v₂)`. -/
@@ -157,29 +227,64 @@ theorem twoBody_angularMomentum_split {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0)
       twoBodyAngularMomentum (m₁ + m₂) (twoBodyCentreOfMass m₁ m₂ x₁ x₂)
           (twoBodyCentreOfMass m₁ m₂ v₁ v₂) +
         twoBodyAngularMomentum (twoBodyReducedMass m₁ m₂) (x₁ - x₂) (v₁ - v₂) := by
-  sorry
+  have hc : (m₁ + m₂)⁻¹ * (m₁ + m₂) = 1 := inv_mul_cancel₀ hM
+  funext i
+  fin_cases i
+  · simp [twoBodyAngularMomentum, twoBodyCentreOfMass, twoBodyReducedMass, cross_apply]
+    linear_combination (-(m₁ * (x₁ 1 * v₁ 2 - x₁ 2 * v₁ 1) + m₂ * (x₂ 1 * v₂ 2 - x₂ 2 * v₂ 1)
+      + (m₁ + m₂)⁻¹ * ((m₁ * x₁ 1 + m₂ * x₂ 1) * (m₁ * v₁ 2 + m₂ * v₂ 2)
+        - (m₁ * x₁ 2 + m₂ * x₂ 2) * (m₁ * v₁ 1 + m₂ * v₂ 1)))) * hc
+  · simp [twoBodyAngularMomentum, twoBodyCentreOfMass, twoBodyReducedMass, cross_apply]
+    linear_combination (-(m₁ * (x₁ 2 * v₁ 0 - x₁ 0 * v₁ 2) + m₂ * (x₂ 2 * v₂ 0 - x₂ 0 * v₂ 2)
+      + (m₁ + m₂)⁻¹ * ((m₁ * x₁ 2 + m₂ * x₂ 2) * (m₁ * v₁ 0 + m₂ * v₂ 0)
+        - (m₁ * x₁ 0 + m₂ * x₂ 0) * (m₁ * v₁ 2 + m₂ * v₂ 2)))) * hc
+  · simp [twoBodyAngularMomentum, twoBodyCentreOfMass, twoBodyReducedMass, cross_apply]
+    linear_combination (-(m₁ * (x₁ 0 * v₁ 1 - x₁ 1 * v₁ 0) + m₂ * (x₂ 0 * v₂ 1 - x₂ 1 * v₂ 0)
+      + (m₁ + m₂)⁻¹ * ((m₁ * x₁ 0 + m₂ * x₂ 0) * (m₁ * v₁ 1 + m₂ * v₂ 1)
+        - (m₁ * x₁ 1 + m₂ * x₂ 1) * (m₁ * v₁ 0 + m₂ * v₂ 0)))) * hc
 
 /-! ### Reconstruction -/
 
 /-- **Reconstruction of the first body:** `r₁ = R + (m₂ / M) (r₁ - r₂)`. -/
 theorem twoBody_reconstruct_pos₁ {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (x₁ x₂ : Fin 3 → ℝ) :
     x₁ = twoBodyCentreOfMass m₁ m₂ x₁ x₂ + (m₂ / (m₁ + m₂)) • (x₁ - x₂) := by
-  sorry
+  have hc : (m₁ + m₂)⁻¹ * (m₁ + m₂) = 1 := inv_mul_cancel₀ hM
+  funext i
+  simp only [twoBodyCentreOfMass, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  linear_combination (-(x₁ i)) * hc
+
+/-- **Reconstruction of the second body:** `r₂ = R - (m₁ / M) (r₁ - r₂)`. -/
 
 /-- **Reconstruction of the second body:** `r₂ = R - (m₁ / M) (r₁ - r₂)`. -/
 theorem twoBody_reconstruct_pos₂ {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (x₁ x₂ : Fin 3 → ℝ) :
     x₂ = twoBodyCentreOfMass m₁ m₂ x₁ x₂ - (m₁ / (m₁ + m₂)) • (x₁ - x₂) := by
-  sorry
+  have hc : (m₁ + m₂)⁻¹ * (m₁ + m₂) = 1 := inv_mul_cancel₀ hM
+  funext i
+  simp only [twoBodyCentreOfMass, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  linear_combination (-(x₂ i)) * hc
+
+/-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have centre of mass `X`. -/
 
 /-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have centre of mass `X`. -/
 theorem twoBody_centreOfMass_of_reduced {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (X x : Fin 3 → ℝ) :
     twoBodyCentreOfMass m₁ m₂ (X + (m₂ / (m₁ + m₂)) • x) (X - (m₁ / (m₁ + m₂)) • x) = X := by
-  sorry
+  have hc : (m₁ + m₂)⁻¹ * (m₁ + m₂) = 1 := inv_mul_cancel₀ hM
+  funext i
+  simp only [twoBodyCentreOfMass, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  linear_combination (X i) * hc
+
+/-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have separation `x`. -/
 
 /-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have separation `x`. -/
 theorem twoBody_relative_of_reduced {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (X x : Fin 3 → ℝ) :
     (X + (m₂ / (m₁ + m₂)) • x) - (X - (m₁ / (m₁ + m₂)) • x) = x := by
-  sorry
+  calc (X + (m₂ / (m₁ + m₂)) • x) - (X - (m₁ / (m₁ + m₂)) • x)
+      = (m₂ / (m₁ + m₂) + m₁ / (m₁ + m₂)) • x := by rw [add_smul]; abel
+    _ = x := by rw [twoBody_massFraction_add hM, one_smul]
+
+/-- **Converse:** a uniformly moving centre of mass `R` (`Ṙ = V`, `V̇ = 0`) and a solution `r` of
+the reduced equation `μ r̈ = F(r)` give a two-body motion `r₁ = R + (m₂/M) r`,
+`r₂ = R - (m₁/M) r`. -/
 
 /-- **Converse:** a uniformly moving centre of mass `R` (`Ṙ = V`, `V̇ = 0`) and a solution `r` of
 the reduced equation `μ r̈ = F(r)` give a two-body motion `r₁ = R + (m₂/M) r`,
@@ -192,6 +297,27 @@ theorem isTwoBodyMotion_of_reduced {m₁ m₂ : ℝ} (hm₁ : 0 < m₁) (hm₂ :
     IsTwoBodyMotion m₁ m₂ F
       (fun t => R t + (m₂ / (m₁ + m₂)) • r t) (fun t => R t - (m₁ / (m₁ + m₂)) • r t)
       (fun t => V t + (m₂ / (m₁ + m₂)) • v t) (fun t => V t - (m₁ / (m₁ + m₂)) • v t) := by
-  sorry
+  have hM : m₁ + m₂ ≠ 0 := (add_pos hm₁ hm₂).ne'
+  refine ⟨fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_⟩
+  · have h := (hR t).add ((hr t).const_smul (m₂ / (m₁ + m₂)))
+    exact h
+  · have h := (hR t).sub ((hr t).const_smul (m₁ / (m₁ + m₂)))
+    exact h
+  · show HasDerivAt (fun s => m₁ • (V s + (m₂ / (m₁ + m₂)) • v s))
+      (F ((R t + (m₂ / (m₁ + m₂)) • r t) - (R t - (m₁ / (m₁ + m₂)) • r t))) t
+    rw [twoBody_relative_of_reduced hM]
+    refine ((((hV t).const_smul m₁).add (hv t)).congr_deriv
+      (by rw [smul_zero, zero_add])).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun s => ?_)
+    show m₁ • (V s + (m₂ / (m₁ + m₂)) • v s) = m₁ • V s + twoBodyReducedMass m₁ m₂ • v s
+    rw [smul_add, smul_smul, twoBodyReducedMass, mul_div_assoc]
+  · show HasDerivAt (fun s => m₂ • (V s - (m₁ / (m₁ + m₂)) • v s))
+      (-F ((R t + (m₂ / (m₁ + m₂)) • r t) - (R t - (m₁ / (m₁ + m₂)) • r t))) t
+    rw [twoBody_relative_of_reduced hM]
+    refine ((((hV t).const_smul m₂).sub (hv t)).congr_deriv
+      (by rw [smul_zero, zero_sub])).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun s => ?_)
+    show m₂ • (V s - (m₁ / (m₁ + m₂)) • v s) = m₂ • V s - twoBodyReducedMass m₁ m₂ • v s
+    rw [smul_sub, smul_smul, twoBodyReducedMass, mul_comm m₁ m₂, mul_div_assoc]
 
 end Coelestis.ClassicalMechanics

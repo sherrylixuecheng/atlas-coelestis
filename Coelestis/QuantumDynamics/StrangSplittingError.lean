@@ -86,6 +86,7 @@ private lemma norm_half_sq_le (x : R) : ‖(2⁻¹ : ℝ) • x ^ 2‖ ≤ ‖x�
   gcongr
   exact norm_pow_le x 2
 
+omit [CompleteSpace R] in
 private lemma norm_taylor2_le (x : R) : ‖taylor2 x‖ ≤ 1 + ‖x‖ + ‖x‖ ^ 2 / 2 := by
   have := norm_half_sq_le x
   calc ‖taylor2 x‖ ≤ ‖(1 : R) + x‖ + ‖(2⁻¹ : ℝ) • x ^ 2‖ := norm_add_le _ _

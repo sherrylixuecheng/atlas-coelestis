@@ -982,7 +982,7 @@ covers = "Wightman axioms, PCT, spin-statistics, Haag–Ruelle"
 tier = 3
 plan = "vendored"
 census = "https://github.com/P3r0o0/axiomatic-qft-lean"
-note = "Vendored in vendor/axiomatic-qft/: the 54-module closure of the PCT and spin-statistics theorems; 2 files changed (PORTING.md). Single author; non-vacuity of the hypotheses not checked."
+note = "Vendored in vendor/axiomatic-qft/: the 86-module combined closure of PCT, spin-statistics and OS reconstruction, with six ported files documented in PORTING.md. The pin v4.36.0 denotes the upstream Lean/Mathlib version, not a repository tag; the source is fixed by commit. Non-vacuity of the hypotheses is not established."
 
 [[library]]
 id = "EpsilonEridani"

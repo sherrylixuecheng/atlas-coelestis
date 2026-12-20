@@ -84,4 +84,16 @@ theorem spin_curie_weak_field (n : ℕ) (ρ : ℝ) {g μB kB T : ℝ} (hkB : 0 <
   rw [show 1 / (kB * T) * (g * μB * B) = c * B by simp only [c, mul_assoc]]
   field_simp
 
+/-- At the spin-only value `g = 2`, the Curie-law coefficient uses the
+spin-only effective moment. -/
+theorem spin_only_curie_weak_field (n : ℕ) (ρ : ℝ) {μB kB T : ℝ}
+    (hkB : 0 < kB) (hT : 0 < T) (hμB : 0 ≤ μB) (hμB_ne : μB ≠ 0) :
+    Tendsto (fun B => ρ * meanMoment n 2 μB B (1 / (kB * T)) / B)
+      (𝓝[≠] 0)
+      (𝓝 (ρ * (Real.sqrt ((n : ℝ) * (n + 2)) * μB) ^ 2 / (3 * kB * T))) := by
+  have h := spin_curie_weak_field n ρ (g := 2) (μB := μB) (kB := kB) (T := T)
+    hkB hT (by simpa using (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) hμB_ne))
+  rw [spin_only_effective_moment n rfl hμB] at h
+  exact h
+
 end Coelestis.Inorganic

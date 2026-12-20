@@ -61,4 +61,18 @@ theorem dirac_cone_total_flux (m : ℝ) (hm : m ≠ 0) :
   have h := (tendsto_const_nhds (x := m / (2 * |m|))).sub hzero
   simpa only [sub_zero, ← dirac_cone_disk_flux m _ hm] using h
 
+theorem dirac_cone_flux_sign (m R : ℝ) (hm : 0 < m) (hR : 0 ≤ R) :
+    0 ≤ ∫ r in (0 : ℝ)..R, diracConeRadialBerry m r := by
+  rw [dirac_cone_disk_flux m R hm.ne']
+  have hroot : m ≤ Real.sqrt (m ^ 2 + R ^ 2) := by
+    have hs : 0 ≤ Real.sqrt (m ^ 2 + R ^ 2) := Real.sqrt_nonneg _
+    have hsq : m ^ 2 ≤ m ^ 2 + R ^ 2 := by nlinarith [sq_nonneg R]
+    nlinarith [Real.sq_sqrt (by positivity : 0 ≤ m ^ 2 + R ^ 2)]
+  have hden : 0 < 2 * m * Real.sqrt (m ^ 2 + R ^ 2) := by positivity
+  apply sub_nonneg.mpr
+  have hfrac : m / (2 * Real.sqrt (m ^ 2 + R ^ 2)) ≤ m / (2 * m) := by
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+    nlinarith [hroot]
+  simpa [abs_of_pos hm] using hfrac
+
 end Coelestis.CondensedMatter

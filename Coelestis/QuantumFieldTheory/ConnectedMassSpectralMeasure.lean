@@ -1,4 +1,5 @@
 import Hilbert6.Spectral.OperatorIntegral
+import Hilbert6.Spectral.Unbounded.Integral
 import Mathlib.Tactic
 
 /-!
@@ -61,5 +62,14 @@ theorem connected_mass_measure_integral (P : ProjectionValuedMeasure X H) (massS
   rw [connectedMassMeasure, integral_map hMass.aemeasurable hf.1.aestronglyMeasurable,
     P.inner_integral hComp]
   <;> rfl
+
+/-- A vanishing field-created vector produces the zero connected mass measure. -/
+theorem connected_mass_measure_zero_of_zero_field
+    (P : ProjectionValuedMeasure X H) (massSq : X → ℝ≥0)
+    (vacuum : H) (hField : (0 : H) = 0) :
+    connectedMassMeasure P massSq vacuum 0 = 0 := by
+  rw [connectedMassMeasure, connectedFieldVector]
+  have hz : (0 : H) - ⟪vacuum, (0 : H)⟫_ℂ • vacuum = 0 := by simp
+  rw [hz, Hilbert6.Spectral.Unbounded.assoc_zero P, Measure.map_zero]
 
 end Coelestis.QuantumFieldTheory

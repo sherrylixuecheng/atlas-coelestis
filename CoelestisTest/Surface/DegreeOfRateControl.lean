@@ -31,7 +31,7 @@ example : ∑ i, degreeOfRateControl serialTurnover ![(1 : ℝ), 3] i = 1 := by
   have hk : ∀ i, 0 < (![(1 : ℝ), 3] : Fin 2 → ℝ) i := by
     intro i; fin_cases i <;> norm_num
   refine degreeOfRateControl_sum serialTurnover _ (serialTurnover_differentiableAt hk) ?_
-    (fun t ht => serialTurnover_smul _ ht)
+    (fun t _ => serialTurnover_smul _ t)
   simp [serialTurnover, Fin.sum_univ_two]; norm_num
 
 /-- Test 3. -/
@@ -42,7 +42,7 @@ example : degreeOfRateControl serialTurnover ![(1 : ℝ), 3] 1 <
   rw [serial_degreeOfRateControl hk 0, serial_degreeOfRateControl hk 1]
   have : 0 < serialTurnover ![(1 : ℝ), 3] := by
     simp [serialTurnover, Fin.sum_univ_two]; norm_num
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   linarith [div_lt_div_of_pos_left this (by norm_num : (0:ℝ) < 1) (by norm_num : (1:ℝ) < 3),
     div_one (serialTurnover ![(1 : ℝ), 3])]
 

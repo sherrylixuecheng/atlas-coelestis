@@ -45,4 +45,13 @@ theorem haar_localGauge_expectation_zero
   simpa using (integral_congr_ae hCentered :
     (∫ x, (∫ g, A (g • x) ∂haar) ∂μ) = ∫ _ : Ω, (0 : ℝ) ∂μ)
 
+/-- A gauge-invariant observable has the same value after local Haar averaging. -/
+theorem haar_localGauge_average_invariant
+    {G Ω : Type*} [Group G] [MeasurableSpace G] [MeasurableSpace Ω] [MulAction G Ω]
+    (haar : Measure G) [IsProbabilityMeasure haar]
+    (A : Ω → ℝ) (hOrbit : ∀ g : G, ∀ x : Ω, A (g • x) = A x) (x : Ω) :
+    (∫ g, A (g • x) ∂haar) = A x := by
+  simp_rw [hOrbit]
+  simp
+
 end Coelestis.QuantumFieldTheory

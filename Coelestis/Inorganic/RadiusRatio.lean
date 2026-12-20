@@ -82,7 +82,7 @@ private lemma ratio_of_contact {a b s rp rm : ℝ} (hrm : 0 < rm) (hrp : 0 ≤ r
     eq_div_iff hsb.ne']
   have : rp * Real.sqrt b * |s| + rm * Real.sqrt b * |s| = 2 * Real.sqrt a * rm * |s| := by
     have h1 : (rp + rm) * (Real.sqrt b * |s|) = Real.sqrt a * |s| * (2 * rm) := by
-      rw [hx, hy]; ring
+      rw [hx, hy]
     linarith
   have h2 := mul_right_cancel₀ hs.ne' (show (rp * Real.sqrt b + rm * Real.sqrt b) * |s| =
     (2 * Real.sqrt a * rm) * |s| by linarith)
@@ -101,13 +101,13 @@ private lemma noOverlap_iff_of_contact {a b s rp rm : ℝ} (hrm : 0 < rm) (hrp :
   · intro h
     have h' : (2 * Real.sqrt a * rm) ^ 2 ≤ ((rp + rm) * Real.sqrt b) ^ 2 := by
       have : (2 * rm) ^ 2 * a ≤ b * (rp + rm) ^ 2 := by
-        rw [le_div_iff₀ ha] at h
-        · nlinarith [h]
+        rw [← mul_div_assoc, le_div_iff₀ ha] at h
+        exact h
       nlinarith [this]
     exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 h'
   · intro h
     have h' := pow_le_pow_left₀ (by positivity) h 2
-    rw [le_div_iff₀ ha]
+    rw [← mul_div_assoc, le_div_iff₀ ha]
     nlinarith [h']
 
 /-! ### Distances in the four polyhedra -/
@@ -120,7 +120,7 @@ private lemma triangle_center (s : ℝ) (j : Fin 3) :
 private lemma triangle_edge (s : ℝ) (j l : Fin 3) (hjl : j ≠ l) :
     sqDist (triangleVertices s j) (triangleVertices s l) = 3 * s ^ 2 := by
   have h3 := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
-  fin_cases j <;> fin_cases l <;> simp_all [sqDist, triangleVertices, Fin.sum_univ_three] <;>
+  fin_cases j <;> fin_cases l <;> simp [sqDist, triangleVertices, Fin.sum_univ_three] at hjl ⊢ <;>
     nlinarith [h3]
 
 private lemma tetrahedron_center (s : ℝ) (j : Fin 4) :

@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
@@ -80,7 +83,7 @@ theorem brushFreeEnergy_isMinOn {N a σ : ℝ} (hN : 0 < N) (ha : 0 < a) (hσ : 
   have hh : 0 < h := hh
   have hH := brushHeight_pos hN ha hσ
   have := brushFreeEnergy_sub hN ha hσ hh
-  simp only [Set.mem_setOf_eq]
+  show brushFreeEnergy N a σ (brushHeight N a σ) ≤ brushFreeEnergy N a σ h
   have : 0 ≤ (h - brushHeight N a σ) ^ 2 * (h + 2 * brushHeight N a σ) / (N * a ^ 2 * h) := by
     positivity
   linarith
@@ -110,8 +113,9 @@ theorem hasDerivAt_brushFreeEnergy {N a σ h : ℝ} (hh : h ≠ 0) :
     simpa using (hasDerivAt_pow 2 h).div_const (N * a ^ 2)
   have h2 : HasDerivAt (fun x : ℝ => a ^ 3 * σ * N ^ 2 / x) (-(a ^ 3 * σ * N ^ 2) / h ^ 2) h := by
     simpa [div_eq_mul_inv] using (hasDerivAt_inv hh).const_mul (a ^ 3 * σ * N ^ 2)
-  convert h1.add h2 using 1
-  ring
+  have e : brushFreeEnergy N a σ = fun x => x ^ 2 / (N * a ^ 2) + a ^ 3 * σ * N ^ 2 / x := rfl
+  rw [e]
+  exact HasDerivAt.congr_deriv (HasDerivAt.add h1 h2) (by ring)
 
 /-- **Stationarity.** On `h > 0` the derivative vanishes exactly at `h*`. -/
 theorem hasDerivAt_brushFreeEnergy_eq_zero_iff {N a σ h : ℝ} (hN : 0 < N) (ha : 0 < a)
@@ -126,7 +130,7 @@ theorem hasDerivAt_brushFreeEnergy_eq_zero_iff {N a σ h : ℝ} (hN : 0 < N) (ha
   rw [hcube]
   constructor
   · intro e
-    exact (pow_left_injective₀ hh.le hH.le (by norm_num : (3 : ℕ) ≠ 0)) e
+    exact (pow_left_inj₀ hh.le hH.le (by norm_num : (3 : ℕ) ≠ 0)).mp e
   · rintro rfl; rfl
 
 /-- The brush height is linear in the chain length. -/

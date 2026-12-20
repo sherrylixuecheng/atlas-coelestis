@@ -25,14 +25,23 @@ noncomputable def ghostTop (n : ℕ) : (⋀[ℝ]^n (Fin n → ℝ)) →ₗ[ℝ] 
 
 theorem ghostTop_normalized (n : ℕ) :
     ghostTop n (exteriorPower.ιMulti ℝ n (Pi.basisFun ℝ (Fin n))) = 1 := by
-  sorry
+  rw [ghostTop, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti,
+    Module.Basis.det_self]
 
 /-- The orientation is fixed by assigning the ordered standard wedge value one. -/
 theorem ghost_response_determinant {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ)
     (I : (⋀[ℝ]^n (Fin n → ℝ)) →ₗ[ℝ] ℝ)
     (hI : I (exteriorPower.ιMulti ℝ n (Pi.basisFun ℝ (Fin n))) = 1) :
     I (exteriorPower.ιMulti ℝ n (fun i j => M i j)) = M.det := by
-  sorry
+  let e := Pi.basisFun ℝ (Fin n)
+  let f := I.compAlternatingMap (exteriorPower.ιMulti ℝ n)
+  have hf : f e = 1 := hI
+  have ht : e.toMatrix (fun i j => M i j) = M.transpose := by
+    ext i j
+    simp [e, Module.Basis.toMatrix_apply, Pi.basisFun_repr]
+  change f (fun i j => M i j) = _
+  rw [f.eq_smul_basis_det e, hf, one_smul, Module.Basis.det_apply, ht,
+    Matrix.det_transpose]
 
 /-- For a family of odd antighosts, the variation of the gauge fermion is
 the multiplier term minus the ghost term. Nilpotency on the conditions and
@@ -47,7 +56,14 @@ theorem brst_gauge_fixing_exact {R ι : Type*} [Ring R] [Fintype ι]
     (hF : ∀ i, s (s (F i)) = 0) :
     s (∑ i, bar i * F i) = (∑ i, (B i * F i - bar i * s (F i))) ∧
       s (∑ i, (B i * F i - bar i * s (F i))) = 0 := by
-  sorry
+  have he : s (∑ i, bar i * F i) = ∑ i, (B i * F i - bar i * s (F i)) := by
+    rw [map_sum]
+    exact Finset.sum_congr rfl fun i _ => by rw [rule true (hbar i), if_pos rfl, hB]
+  refine ⟨he, ?_⟩
+  rw [← he, map_sum, map_sum]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  rw [brst_square_mul s graded degree rule true (hbar i), hB, haux, hF,
+    zero_mul, mul_zero, add_zero]
 
 /-- In the affine slice model a signed ghost insertion returns the orientation
 of the slice. A reflected gauge coordinate reverses this sign. -/
@@ -56,6 +72,13 @@ theorem ghost_affine_insertion {n : ℕ} (L : (Fin n → ℝ) ≃ₗ[ℝ] (Fin n
     (hw : (∫ y, w y) = 1) :
     ghostTop n (exteriorPower.ιMulti ℝ n (fun i j => LinearMap.toMatrix' L.toLinearMap i j)) *
       (∫ g, w (L g + c)) = if 0 < LinearMap.det L.toLinearMap then 1 else -1 := by
-  sorry
+  rw [ghost_response_determinant (LinearMap.toMatrix' L.toLinearMap) _ (ghostTop_normalized n),
+    LinearMap.det_toMatrix']
+  have h := affine_faddeevPopov_insertion MeasureTheory.volume L c w hw
+  split
+  next hp => rwa [abs_of_pos hp] at h
+  next hn =>
+    rw [abs_of_nonpos (le_of_not_gt hn), neg_mul] at h
+    exact neg_eq_iff_eq_neg.mp h
 
 end Coelestis.QuantumFieldTheory

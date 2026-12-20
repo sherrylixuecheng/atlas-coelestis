@@ -30,6 +30,13 @@ theorem space_group_defect_cocycle {G V : Type*} [Group G] [AddCommGroup V]
   simp only [spaceGroupDefect, smul_sub, smul_add, mul_smul, mul_assoc]
   abel
 
+theorem space_group_defect_eq_zero_of_hom
+    {G V : Type*} [Group G] [AddCommGroup V] [DistribMulAction G V]
+    (u : G → V) (hu : ∀ g h, u (g * h) = u g + g • u h) :
+    ∀ g h, spaceGroupDefect u g h = 0 := by
+  intro g h
+  simp [spaceGroupDefect, hu]
+
 /-- Multiplication by the point-group order makes the defect a lattice coboundary. -/
 theorem space_group_defect_annihilated {G V : Type*} [Group G] [Fintype G]
     [AddCommGroup V] [DistribMulAction G V] (u : G → V) (L : AddSubgroup V)
