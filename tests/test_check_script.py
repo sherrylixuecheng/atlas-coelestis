@@ -27,6 +27,8 @@ class CheckScriptTest(unittest.TestCase):
             "    def test_current(self): self.assertNotIn('STALE_SNAPSHOT', os.environ)\n"
         )
         shutil.copyfile(SCRIPT, scripts / "check.sh")
+        queue_checker = Path(__file__).resolve().parents[1] / "scripts" / "check_proof_queue.py"
+        shutil.copyfile(queue_checker, scripts / "check_proof_queue.py")
         for name in ("check_catalog", "check_proposition_review", "sandbox_receipts", "export_sky",
                      "check_site_data", "readme_progress", "check_vendor_imports"):
             (scripts / f"{name}.py").write_text("")
@@ -79,6 +81,14 @@ class CheckScriptTest(unittest.TestCase):
         result = self.run_check("--lean", BUILD_STATUS="7", BUILD_OUTPUT="error: failed")
         self.assert_failed_log(result, "lean", 7, "error: failed")
         self.assertIn("error: failed", result.stdout)
+
+    def test_error_output_fails_even_when_lake_exits_successfully(self):
+        result = self.run_check("--lean", BUILD_OUTPUT="error: failed")
+        self.assert_failed_log(result, "lean", 1, "error: failed")
+
+    def test_statement_error_output_fails_even_when_lake_exits_successfully(self):
+        result = self.run_check("--lean", STATEMENTS_OUTPUT="✖ statement failed")
+        self.assert_failed_log(result, "statements", 1, "✖ statement failed")
 
     def test_success_runs_both_builds_and_forwards_comparator_option(self):
         result = self.run_check("--lean", "--no-sandbox")

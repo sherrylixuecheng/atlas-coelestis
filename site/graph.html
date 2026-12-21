@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="css/graph.css">
 <header>
   <a id="home" href="index.html"><img src="assets/moon.webp" alt=""><span>Atlas Coelestis<small></small></span></a>
-  <nav><button data-view="global"></button><button data-view="science"></button><button data-view="lean"></button><button data-view="dual"></button></nav>
-  <div class="lookup"><input type="search" autocomplete="off" id="find" aria-controls="matches"><div id="matches" hidden></div></div>
-  <button id="lang"></button>
+  <nav aria-label="图谱视图 · Graph views"><button type="button" data-view="global"></button><button type="button" data-view="science"></button><button type="button" data-view="lean"></button><button type="button" data-view="dual"></button></nav>
+  <div class="lookup"><label class="visually-hidden" for="find">搜索理论 · Search theories</label><input type="search" autocomplete="off" id="find" aria-controls="matches" aria-autocomplete="list"><div id="matches" role="status" aria-live="polite" hidden></div></div>
+  <button type="button" id="lang"></button>
 </header>
 <main>
   <section>
@@ -19,7 +19,7 @@
       <output id="hover" hidden></output>
       <svg id="chart" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" role="group"></svg>
     </div>
-    <div id="scale"><button id="minus">−</button><button id="fit">◎</button><button id="plus">+</button></div>
+    <div id="scale"><button type="button" id="minus" aria-label="缩小 · Zoom out">−</button><button type="button" id="fit" aria-label="适合视图 · Fit view">◎</button><button type="button" id="plus" aria-label="放大 · Zoom in">+</button></div>
     <div id="legend"></div>
   </section>
   <aside>

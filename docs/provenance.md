@@ -170,11 +170,11 @@ The public record retains the input bundle and receipt hashes, direct source
 and configuration hashes, permitted axioms, declaration names, UTC timestamp,
 sandbox flag, comparator steps and default kernel verdict. It omits build logs,
 account information and job paths. A changed proof, statement, target list,
-toolchain or `lake-manifest.json` invalidates the match. `lakefile.toml` is
-recorded but not compared, because it lists every library and changes whenever
-an unrelated module is added. A change to a transitive dependency
+toolchain, `lake-manifest.json` or `lakefile.toml` invalidates the match. The
+Lakefile is part of the comparator input because it defines the target and
+imports. A change to a transitive dependency
 requires a new run to claim verification of the new bundle. This historical
 record does not confer human scientific review or replace the CI admission gate.
 
 
-公开记录保留输入包及回执哈希、直接源码与配置哈希、允许公理、声明名、UTC 时间、沙箱标志、比较器步骤及默认内核结论；省略构建日志、账户信息和任务路径。证明、声明、目标列表、工具链或 `lake-manifest.json` 改变后匹配失效。记录但不比较 `lakefile.toml`，因为它列出全部库，新增无关模块也会改变。传递依赖改变后，若要声称新输入包已验证必须重跑。历史记录不代表人工科学审核，也不替代 CI 准入门槛。
+公开记录保留输入包及回执哈希、直接源码与配置哈希、允许公理、声明名、UTC 时间、沙箱标志、比较器步骤及默认内核结论；省略构建日志、账户信息和任务路径。证明、声明、目标列表、工具链、`lake-manifest.json` 或 `lakefile.toml` 改变后匹配失效。Lakefile 属于比较器输入，因为它定义目标和导入。传递依赖改变后，若要声称新输入包已验证必须重跑。历史记录不代表人工科学审核，也不替代 CI 准入门槛。

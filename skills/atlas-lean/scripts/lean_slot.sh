@@ -1,6 +1,8 @@
 #!/bin/zsh
 # Share four job slots with other Atlas sessions. Never default to a full build.
-export PATH=$HOME/.elan/bin:$PATH
+if [[ -n ${HOME:-} ]]; then
+  export PATH="$HOME/.elan/bin:$PATH"
+fi
 cd "${ATLAS_ROOT:-$PWD}" || exit 2
 [[ -f Coelestis.lean && -f lean-toolchain ]] || {
   echo "Run from the Atlas Coelestis root or set ATLAS_ROOT." >&2

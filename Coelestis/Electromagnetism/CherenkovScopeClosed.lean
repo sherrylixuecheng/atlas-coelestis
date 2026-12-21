@@ -1,4 +1,5 @@
 import Coelestis.Electromagnetism.CherenkovParentAssembly
+open Filter Topology
 
 /-!
 # EL-45 · Scope-closed prescribed-track energy spectrum

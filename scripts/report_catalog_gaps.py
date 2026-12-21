@@ -5,6 +5,7 @@ This report deliberately does not invent bibliography keys or explanations.
 Those require a source check or editorial writing pass.
 """
 from pathlib import Path
+import json
 import tomllib
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,12 +26,36 @@ def explanation_ids():
     return {path.stem for path in folder.glob("*/*.md")} if folder.is_dir() else set()
 
 
+def concordance_ids():
+    """Return IDs with a hand-curated site selection, without guessing sources.
+
+    The JavaScript object is JSON-compatible by construction.  A missing or
+    malformed site file is reported as an unavailable input rather than
+    turning every catalogue entry into a false gap.
+    """
+    path = ROOT / "site" / "js" / "concordance.js"
+    if not path.is_file():
+        return None
+    _, marker, tail = path.read_text().partition("const concordance = ")
+    if not marker:
+        return None
+    try:
+        return set(json.loads(tail.split("\n};", 1)[0] + "\n}").keys())
+    except (json.JSONDecodeError, IndexError):
+        return None
+
+
 def main():
     entries = load_entries()
     explained = explanation_ids()
     missing_refs = [(file, t) for file, t in entries if not t.get("ref")]
     missing_notes = [(file, t) for file, t in entries if not t.get("note")]
     missing_explanations = [(file, t) for file, t in entries if t["id"] not in explained]
+    selected = concordance_ids()
+    imported = [(file, t) for file, t in entries if t.get("status") == "imported"]
+    missing_concordance = ([item for item in imported if item[1]["id"] not in selected]
+                           if selected is not None else [])
+    selected_count = len(imported) - len(missing_concordance) if selected is not None else None
 
     lines = [
         "# Catalogue metadata gap report",
@@ -44,6 +69,8 @@ def main():
         f"- Missing bibliography links: **{len(missing_refs)}**",
         f"- Missing catalogue notes: **{len(missing_notes)}**",
         f"- Missing bilingual explanations: **{len(missing_explanations)}**",
+        f"- Imported entries with concordance selections: **{selected_count if selected_count is not None else 'unavailable'}**",
+        f"- Imported entries missing concordance selections: **{len(missing_concordance) if selected is not None else 'unavailable'}**",
         "",
         "## Missing bibliography links",
         "",
@@ -56,6 +83,15 @@ def main():
     lines += ["", "## Missing bilingual explanations", ""]
     for file, t in missing_explanations:
         lines.append(f"- `{t['id']}` — {t.get('name', '')} (`catalog/{file}`)")
+    lines += ["", "## Missing concordance selections", "",
+              "<!-- concordance-gaps: status=imported; selection is editorial and source-preserving -->"]
+    if selected is None:
+        lines.append("- **Unavailable** — `site/js/concordance.js` could not be read as a JSON-compatible object.")
+    elif not missing_concordance:
+        lines.append("- None")
+    else:
+        for file, t in missing_concordance:
+            lines.append(f"- [ ] `{t['id']}` — {t.get('name', '')} (`catalog/{file}`)")
     lines += ["", "## Intake policy", "", "1. Add a bibliography key only after checking an API record or the original paper.",
               "2. Write an explanation only when the statement, assumptions and limits are understood.",
               "3. A missing bibliography or explanation does not imply that the Lean statement is false.",

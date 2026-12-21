@@ -9,6 +9,9 @@ import gzip
 import hashlib
 import json
 import re
+import shutil
+import subprocess
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -225,7 +228,32 @@ def sandbox_record(theory, ledger):
                         "declarations": theory["lean"]}}
 
 
+def input_fingerprint():
+    """Hash source files whose contents feed the generated site snapshot."""
+    roots = ("ROADMAP.md", "catalog", "Coelestis", "CoelestisStatements",
+             "vendor/FormalChem", "docs/explain", "docs/generated/formalchem-blobs.json",
+             "census/libraries.toml", "catalog/verification/linux.json")
+    paths = []
+    for name in roots:
+        path = ROOT / name
+        if path.is_file():
+            paths.append(path)
+        elif path.is_dir():
+            paths.extend(p for p in path.rglob("*") if p.is_file())
+    digest = hashlib.sha256()
+    for path in sorted(paths):
+        digest.update(path.relative_to(ROOT).as_posix().encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 def main():
+    # Keep one committed source revision across the complete multi-file export.
+    # Dirty worktrees remain supported, while a branch move during generation is rejected.
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True
+    ).strip()
+    source_fingerprint = input_fingerprint()
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "site" / "sky.json"))
     args = ap.parse_args()
@@ -297,31 +325,71 @@ def main():
     assert len(directions) == 55, len(directions)
     out = {"directions": [directions[k] for k in sorted(directions)],
            "theories": theories}
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    notes = explanations()
-    concepts = write_concepts(Path(args.out).with_name("concepts.json"))
-    by_theory = {}
-    for concept in concepts:
-        parents = {pid.split(".")[0] for pid in concept["propositions"]}
-        for tid in parents.union(concept["theories"]):
-            by_theory.setdefault(tid, []).append(concept["id"])
-    for theory in theories:
-        tid = theory["id"]
-        if tid in notes:
-            theory["explained"] = True
-        if tid in by_theory:
-            theory["conceptIds"] = by_theory[tid]
-    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    Path(args.out).with_name("collections.json").write_text(json.dumps(
-        collections_data(theories, references, bib), ensure_ascii=False, separators=(",", ":")))
-    # Load the archive only in the source reader, never on the star map.
-    archive = Path(args.out).with_name("formalchem.gz")
-    packed = bytearray(gzip.compress(json.dumps(snapshot, ensure_ascii=False).encode(), compresslevel=6, mtime=0))
-    packed[9] = 255  # gzip OS byte: Python 3.11 writes the host OS, 3.12+ writes 255 ("unknown"); fix it so output is byte-stable
-    archive.write_bytes(packed)
-    Path(args.out).with_name("explain.json").write_text(json.dumps(notes, ensure_ascii=False, separators=(",", ":")))
-    charted = sum(d["charted"] for d in directions.values())
-    print(f"{len(theories)} theories, {charted}/55 charted directions -> {args.out}")
+    target = Path(args.out)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Build every related artifact in a sibling staging directory. A failed export
+    # therefore cannot leave a mixed generation in the destination directory.
+    staging = Path(tempfile.mkdtemp(prefix=f".{target.stem}.", dir=target.parent))
+    try:
+        staged_out = staging / target.name
+        notes = explanations()
+        concepts = write_concepts(staging / "concepts.json")
+        by_theory = {}
+        for concept in concepts:
+            parents = {pid.split(".")[0] for pid in concept["propositions"]}
+            for tid in parents.union(concept["theories"]):
+                by_theory.setdefault(tid, []).append(concept["id"])
+        for theory in theories:
+            tid = theory["id"]
+            if tid in notes:
+                theory["explained"] = True
+            if tid in by_theory:
+                theory["conceptIds"] = by_theory[tid]
+        staged_out.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+        (staging / "collections.json").write_text(json.dumps(
+            collections_data(theories, references, bib), ensure_ascii=False, separators=(",", ":")))
+        # Load the archive only in the source reader, never on the star map.
+        archive = staging / "formalchem.gz"
+        packed = bytearray(gzip.compress(json.dumps(snapshot, ensure_ascii=False).encode(), compresslevel=6, mtime=0))
+        packed[9] = 255  # gzip OS byte: Python 3.11 writes the host OS, 3.12+ writes 255 ("unknown"); fix it so output is byte-stable
+        archive.write_bytes(packed)
+        (staging / "explain.json").write_text(json.dumps(notes, ensure_ascii=False, separators=(",", ":")))
+        current_revision = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+        if current_revision != revision:
+            raise RuntimeError(f"source revision changed during export: {revision} -> {current_revision}")
+        if input_fingerprint() != source_fingerprint:
+            raise RuntimeError("source files changed during export")
+        names = (target.name, "collections.json", "concepts.json", "formalchem.gz", "explain.json")
+        backup = staging / "backup"
+        backup.mkdir()
+        existed = {}
+        for name in names:
+            destination = target.parent / name
+            existed[name] = destination.is_file()
+            if existed[name]:
+                shutil.copy2(destination, backup / name)
+        published = []
+        try:
+            for name in names:
+                staged = staging / name
+                if not staged.is_file():
+                    raise RuntimeError(f"export did not produce {name}")
+                staged.replace(target.parent / name)
+                published.append(name)
+        except BaseException:
+            for name in published:
+                destination = target.parent / name
+                if existed[name]:
+                    shutil.copy2(backup / name, destination)
+                elif destination.exists():
+                    destination.unlink()
+            raise
+        charted = sum(d["charted"] for d in directions.values())
+        print(f"{len(theories)} theories, {charted}/55 charted directions -> {args.out}")
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
 
 
 if __name__ == "__main__":

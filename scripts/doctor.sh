@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Check that this machine meets docs/setup.md. Prints one line per requirement; exits 1 if one is missing.
 cd "$(dirname "$0")/.."
-export PATH="$HOME/.elan/bin:$PATH"
+if [[ -n ${HOME:-} ]]; then
+  export PATH="$HOME/.elan/bin:$PATH"
+fi
 fail=0
 ok()   { printf '  ok       %s\n' "$1"; }
 miss() { printf '  MISSING  %s\n' "$1"; fail=1; }

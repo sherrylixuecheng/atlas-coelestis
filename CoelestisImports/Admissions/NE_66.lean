@@ -1,0 +1,8 @@
+import StochasticCalculus.GirsanovTheorem
+import StochasticCalculus.GirsanovConstantDrift
+
+/-!
+# NE-66 · Girsanov theorem, predictable and constant drift
+
+lean-stochastic-calculus (pin bde83968), scalar Brownian driver on a finite horizon.
+-/

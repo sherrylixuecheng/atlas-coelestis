@@ -174,6 +174,15 @@ end N
         (slots / f"slot{i}").rmdir()
     run(0, slot, "build", "D.X")
     assert not list(slots.iterdir())
+    # The runner must remain usable in CI wrappers that do not define HOME;
+    # it should leave PATH unchanged instead of constructing /.elan/bin.
+    no_home = {k: v for k, v in env.items() if k != "HOME"}
+    no_home_run = subprocess.run(
+        [slot, "build", "D.X"], env=no_home, text=True,
+        capture_output=True, timeout=4,
+    )
+    assert no_home_run.returncode == 0, no_home_run
+    assert not list(slots.iterdir())
     run(1, S / "checks.sh", "EA-20", "NE-42.1", REVIEW_RC="1")
     assert (root / "calls").read_text().splitlines()[-3:] == [
         "scripts/check_catalog.py",

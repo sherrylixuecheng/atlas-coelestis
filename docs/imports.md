@@ -1967,3 +1967,88 @@ matrix with an entrywise positive power carries every vector of total sum one to
 stationary probability vector; a Doeblin ℓ¹ contraction holds under an entry floor; and fixed
 vectors of a strongly connected nonnegative matrix are multiples of a positive one. The Metropolis
 convergence corollary for MD-05 and continuous-time chains are not covered. Human scientific review pending.
+
+### Admission documentation reconciliation · 2026-12-21
+
+The following admission anchors were compiled directly with the Atlas toolchain
+`leanprover/lean4:v4.37.0-rc2` during the 2026-12-21 maintenance pass. The entries expose
+upstream declarations only and do not claim a new local proof. Human scientific review and
+Linux sandbox comparator verification remain pending for all of them.
+
+- **CP-111 · GibbsMeasure sharp critical-temperature foundation.**
+  `CoelestisImports/Admissions/CP_111.lean` exposes `GibbsMeasure.Model.SharpCriticalTemperature`.
+  The selected scope is the definition of the two-dimensional Ising critical inverse temperature
+  as an infimum together with the proved bracket in the upstream file. It does not identify the
+  numerical value or assert the Onsager/Yang solution. Source, Apache-2.0 licence and porting
+  edits are recorded in `vendor/GibbsMeasure/PORTING.md`.
+- **SM-34 · GibbsMeasure reversed-martingale convergence foundation.**
+  `CoelestisImports/Admissions/SM_34_MartingaleConvergence.lean` exposes
+  `GibbsMeasure.Mathlib.Probability.Martingale.Convergence`. This is shared conditional-
+  expectation infrastructure and is kept independent of the aggregate GibbsMeasure root because
+  of namespace conflicts. The selected closure and Apache-2.0 source record are in
+  `vendor/GibbsMeasure/PORTING.md`.
+- **KN-33 · crnt-lean Birch existence foundation.**
+  `CoelestisImports/Admissions/KN_33.lean` exposes
+  `CRNT.Theorems.DeficiencyZero.BirchExistence`. It is an upstream analytic existence result,
+  admitted as reusable CRNT infrastructure. The MIT source and porting record are in
+  `vendor/crnt-lean/PORTING.md`.
+- **NE-05 · Brownian-motion Gaussian construction.**
+  `CoelestisImports/Admissions/NE_05.lean` exposes `BrownianMotion.Gaussian.BrownianMotion`.
+  The selected scope includes the Gaussian projective-limit construction, covariance,
+  continuous modification, martingale property and time-inversion results described by the
+  NE-05 catalogue entry. The Apache-2.0 source pin and compatibility edits are recorded in
+  `vendor/BrownianMotion/PORTING.md`.
+- **NE-60 · Brownian quadratic variation.**
+  `CoelestisImports/Admissions/NE_60.lean` exposes `StochasticCalculus.QuadraticVariation`.
+  It supplies the uniform-partition L² and in-probability convergence results for Brownian
+  quadratic variation. The Apache-2.0 source pin and edits are in
+  `vendor/StochasticCalculus/PORTING.md`.
+- **NE-61 · natural-filtration Itô integral.**
+  `CoelestisImports/Admissions/NE_61.lean` exposes `StochasticCalculus.ItoConstruction`,
+  including the norm and inner-product isometries and zero-mean result for the natural-filtration
+  integral. The source record is in `vendor/StochasticCalculus/PORTING.md`.
+- **NE-62 · characteristic-form Itô formula.**
+  `CoelestisImports/Admissions/NE_62.lean` exposes
+  `StochasticCalculus.WeightedBracketRiemann`. The selected declaration gives the
+  in-probability left-sum formulation under its explicit characteristic hypotheses. The source
+  record is in `vendor/StochasticCalculus/PORTING.md`.
+- **NE-64 · Doléans–Dade exponential.**
+  `CoelestisImports/Admissions/NE_64.lean` exposes `StochasticCalculus.DoleansDade`, including
+  the deterministic-bracket Gaussian martingale result. The source record is in
+  `vendor/StochasticCalculus/PORTING.md`.
+- **NE-65 · Novikov criterion.**
+  `CoelestisImports/Admissions/NE_65.lean` exposes `StochasticCalculus.Novikov`, with the
+  stopped stochastic exponential martingale result under the upstream packaged hypotheses.
+  The source record is in `vendor/StochasticCalculus/PORTING.md`.
+- **NE-66 · Girsanov theorem.**
+  `CoelestisImports/Admissions/NE_66.lean` exposes `StochasticCalculus.GirsanovTheorem` and
+  `GirsanovConstantDrift`, covering the predictable and constant-drift scalar cases at finite
+  horizon. The source record is in `vendor/StochasticCalculus/PORTING.md`.
+- **NE-67 · geometric Brownian motion.**
+  `CoelestisImports/Admissions/NE_67.lean` exposes
+  `StochasticCalculus.GeometricBrownianMotion`, including the explicit strong solution of the
+  scalar linear SDE in the upstream left-sum sense. The source record is in
+  `vendor/StochasticCalculus/PORTING.md`.
+- **CM-25 · TauCeti Darboux theorem.**
+  `CoelestisImports/Admissions/CM_25.lean` exposes the two Darboux declarations already mapped
+  as CM-25.1 and CM-25.2. The Apache-2.0 TauCeti pin and all compatibility edits are recorded in
+  `vendor/TauCeti/PORTING.md`; this entry remains `imported-improved` with human and Linux gates
+  pending.
+- **QI-142 · AxQMLib Fannes continuity inequality.**
+  `CoelestisImports/Admissions/QI_142.lean` exposes `AxQM.NC.Ch11.Theorem11_6`. The two weak
+  finite-dimensional Fannes bounds are mapped as QI-142.1 and QI-142.2. The source pin, MIT
+  licence and porting edits are recorded in `vendor/AxQMLib/PORTING.md`.
+- **QM-31 · AxQMLib Mirsky trace-norm inequality.**
+  `CoelestisImports/Admissions/QM_31.lean` exposes
+  `ToMathlib.Analysis.InnerProductSpace.MirskyInequality`. The selected declaration bounds the
+  sum of ordered self-adjoint eigenvalue differences by the trace norm. The source pin and
+  porting record are in `vendor/AxQMLib/PORTING.md`.
+- **SS-48 · wallpaper-groups Bieberbach plane theorem.**
+  `CoelestisImports/Admissions/SS_48.lean` exposes `WallpaperGroups.Geometry.TranslationLatticeRecovery`
+  and its `GeometricToStrong` dependencies. The selected scope is the two-dimensional point-group,
+  finite-index translation subgroup and full-rank translation-lattice results. Higher-dimensional
+  Bieberbach theorems are not covered. The source record is in `vendor/wallpaper-groups/PORTING.md`.
+
+All 17 wrappers in this reconciliation compiled in isolation during the maintenance pass after
+materializing the required vendor `.olean` files. This is a local targeted-build result only.
+Human scientific review and Linux sandbox comparator verification remain pending.

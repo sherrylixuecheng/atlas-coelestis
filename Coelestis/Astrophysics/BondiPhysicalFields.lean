@@ -110,9 +110,17 @@ theorem bondiPhysicalVelocity_sonic_derivative (p : BondiPhysicalParameters) :
       (1 / p.sonicRadius) p.sonicRadius := by
     convert (hasDerivAt_id' p.sonicRadius).div_const p.sonicRadius using 1 <;>
       field_simp
-  have hm := bondiMachProfile_sonic_derivative.comp p.sonicRadius hx
+  have hratio : p.sonicRadius / p.sonicRadius = (1 : ℝ) := div_self hrs
+  have hprof : HasDerivAt bondiMachProfile (-1) (p.sonicRadius / p.sonicRadius) := by
+    simpa [hratio] using bondiMachProfile_sonic_derivative
+  have hm : HasDerivAt (fun r : ℝ => bondiMachProfile (r / p.sonicRadius))
+      (-1 / p.sonicRadius) p.sonicRadius := by
+    have hm0 := hprof.comp_of_eq p.sonicRadius hx (Eq.refl _)
+    convert hm0 using 1 <;> simp [Function.comp_def, div_eq_mul_inv]
   have hv := (hasDerivAt_const p.sonicRadius p.c).mul hm
-  simpa [bondiPhysicalVelocity, bondiVelocity, hrs] using hv
+  change HasDerivAt (fun r : ℝ => p.c * bondiMachProfile (r / p.sonicRadius))
+      (-p.c / p.sonicRadius) p.sonicRadius
+  convert hv using 1 <;> simp [bondiVelocity, Function.comp_def, div_eq_mul_inv] <;> ring
 
 
 
@@ -149,20 +157,30 @@ theorem bondiPhysicalFields_bernoulli (p : BondiPhysicalParameters) {r : ℝ} (h
     rw [Real.log_mul (pow_ne_zero 2 hx.ne') hw.ne', Real.log_pow]
     ring
   rw [bondiPhysicalVelocity, bondiPhysicalDensity, hlog]
+  unfold bondiVelocity
   have hrel := hs.2
   unfold bondiMachPotential bondiRadiusPotential at hrel
-  unfold BondiPhysicalParameters.sonicRadius
-  field_simp [hr.ne', hrs.ne']
-  ring_nf at hrel ⊢
-  nlinarith [hrel.1]
+  have hrel0 := hrel.1
+  have hsonic : p.G * p.M / p.sonicRadius = 2 * p.c ^ 2 := by
+    unfold BondiPhysicalParameters.sonicRadius
+    field_simp [p.hG.ne', p.hM.ne', p.hc.ne']
+  have hradius : r = p.sonicRadius * (r / p.sonicRadius) := by
+    field_simp [hrs.ne']
+  have hgrav : p.G * p.M / r = 2 * p.c ^ 2 / (r / p.sonicRadius) := by
+    calc
+      p.G * p.M / r = (p.G * p.M / p.sonicRadius) / (r / p.sonicRadius) := by
+        field_simp [hr.ne', hrs.ne']
+      _ = 2 * p.c ^ 2 / (r / p.sonicRadius) := by rw [hsonic]
+  rw [hgrav]
+  linear_combination p.c ^ 2 * hrel0
 
 
 /-- AC-16 parent contract under explicit global existence and field uniqueness hypotheses. -/
 theorem bondi_global_solution_exists_unique (p : BondiPhysicalParameters)
-    (hExist : ∃ S : BondiGlobalSolution p)
+    (hExist : ∃ S : BondiGlobalSolution p, True)
     (hUnique : ∀ (S T : BondiGlobalSolution p), S.ρ = T.ρ ∧ S.v = T.v) :
-    ∃ S : BondiGlobalSolution p, ∀ (T : BondiGlobalSolution p),
-      S.ρ = T.ρ ∧ S.v = T.v := by
+    ∃ S : BondiGlobalSolution p,
+      (∀ T : BondiGlobalSolution p, S.ρ = T.ρ ∧ S.v = T.v) := by
   rcases hExist with ⟨S, _⟩
   exact ⟨S, fun T => hUnique S T⟩
 

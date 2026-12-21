@@ -98,10 +98,10 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 <!-- database-summary -->
 
-**55 research directions · 2042 entries · 1168 catalogue links**<br>
-**1354** local proofs (including 1 wrapped from upstream), **600** imported entries and **88** pending. With 445 fully covered imports, [**1799 entries have Lean proofs for their stated scope**](#evidence).<br>
-[**8021 numbered propositions**](docs/proposition-candidates/) across **1953 entries**. Independent human reviews recorded for 0.<br>
-✦ **160 imported entries extended** with **314 Atlas propositions**. Both figures are included above.
+**55 research directions · 2247 entries · 1424 catalogue links**<br>
+**1557** local proofs (including 1 wrapped from upstream), **603** imported entries and **87** pending. With 444 fully covered imports, [**2001 entries have Lean proofs for their stated scope**](#evidence).<br>
+[**8643 numbered propositions**](docs/proposition-candidates/) across **2158 entries**. Independent human reviews recorded for 0.<br>
+✦ **164 imported entries extended** with **451 Atlas propositions**. Both figures are included above.
 
 <!-- /database-summary -->
 
@@ -295,7 +295,7 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 <!-- catalogue-counts -->
 
-![Catalogue 2042, Local 1354, Imported 600, Pending 88, Full coverage 445, Partial coverage 155, Statement only 0](docs/assets/progress-en.svg?v=2042-1354-600-88-445-155-0)
+![Catalogue 2247, Local 1557, Imported 603, Pending 87, Full coverage 444, Partial coverage 159, Statement only 0](docs/assets/progress-en.svg?v=2247-1557-603-87-444-159-0)
 
 **Recorded human reviews** · 0 local statements · 0 numbered propositions.
 
@@ -304,23 +304,23 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 | Catalogue | Local | Imported | Pending |
 |:---:|:---:|:---:|:---:|
-| **2042** | **1354** | **600** | **88** |
+| **2247** | **1557** | **603** | **87** |
 
 | Imported entries | Count |
 |---|---:|
-| Full coverage | 445 |
-| Partial coverage | 155 |
+| Full coverage | 444 |
+| Partial coverage | 159 |
 | Statement only | 0 |
 
-Pending entries include 0 awaiting work, 0 with source ports pending verification, 0 with drafts pending verification, 88 with partial local proofs, 0 with local statements only and 0 disputed entries.
+Pending entries include 0 awaiting work, 0 with source ports pending verification, 0 with drafts pending verification, 87 with partial local proofs, 0 with local statements only and 0 disputed entries.
 
 Of these imports, **7** have upstream statements and local extensions, counted by coverage above.
 
-Each catalogue ID counts once. Local `proved` entries name **6103 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Each catalogue ID counts once. Local `proved` entries name **6720 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
-The catalogue cites **1465 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **458 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
+The catalogue cites **1512 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **475 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **8016 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **8638 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
 The [proof snapshot](site/README.md#proof-snapshot) contains **8016 distinct numbered Lean declarations** and **4928 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
 
@@ -378,14 +378,14 @@ Each active proposition ID counts once toward its recorded source. The table sep
 
 **[GitHub survey](census/survey/screen-merged.csv)** · found 1916, indexed 257, unindexed 1659, of those marked review 3
 
-![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-257-1659-3-1333)
+![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-257-1659-3-1338)
 
 | Source | How | Propositions | theorems / lemmas | statements only | Fields |
 |:--|:--|--:|--:|--:|--:|
 | [FormalChem](https://github.com/FormalChem/FormalChem) | local files | **303** | 298 | 5 | 23 |
 | [physlib](https://github.com/leanprover-community/physlib) | local files | **268** | 268 | 0 | 17 |
 | [lean_dft](https://github.com/hyllios/lean_dft) | local files | **254** | 254 | 0 | 15 |
-| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | local files | **130** | 130 | 0 | 20 |
+| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | local files | **131** | 131 | 0 | 20 |
 | [fqchem](https://github.com/the-matter-lab/fqchem) | local files | **48** | 48 | 0 | 11 |
 | [Lightlike](https://github.com/LightLikeProject/lightlike) | local files | **44** | 44 | 0 | 3 |
 | [crnt-lean](https://github.com/marpaia/crnt-lean) | local files | **41** | 41 | 0 | 2 |
@@ -393,15 +393,15 @@ Each active proposition ID counts once toward its recorded source. The table sep
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | local files | **32** | 32 | 0 | 6 |
 | [CutCellSymmetry](https://github.com/Fastaxx/cutcell-symmetry-lean) | local files | **23** | 23 | 0 | 1 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | local files | **23** | 23 | 0 | 1 |
+| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | local files | **20** | 20 | 0 | 5 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | local files | **19** | 19 | 0 | 2 |
-| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | local files | **19** | 19 | 0 | 5 |
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | local files | **17** | 17 | 0 | 1 |
 | [Englib](https://github.com/englib-community/Englib) | local files | **16** | 16 | 0 | 4 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | local files | **15** | 15 | 0 | 2 |
+| [LeanSolid](https://github.com/AI4Solid/LeanSolid) | local files | **13** | 13 | 0 | 1 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | **13** | 13 | 0 | 5 |
 | [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | local files | **12** | 12 | 0 | 2 |
 | [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | local files | **10** | 10 | 0 | 2 |
-| [PaulTrap3D](https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice) | local files | **10** | 10 | 0 | 1 |
 
 <!-- /library-shelf -->
 

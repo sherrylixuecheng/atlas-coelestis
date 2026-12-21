@@ -10,6 +10,7 @@ example (κ : ℝ) (hκ : 0 ≤ (κ ^ 2)⁻¹ - 2) :
     (fun x => hasDerivAt_const x 1) (fun x => hasDerivAt_const x 0)
     continuous_const continuous_const
   · norm_num
+  · norm_num
   · intro x hx
     norm_num [Real.sqrt_ne_zero'.mpr (by norm_num : (0 : ℝ) < 2)]
   · exact hκ

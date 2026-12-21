@@ -1,8 +1,10 @@
 import Coelestis.Plasma.VlasovConservationAssembly
+import Mathlib.Analysis.Calculus.ContDiff.Basic
 
 set_option autoImplicit false
 namespace Coelestis.Plasma
 open MeasureTheory
+open Topology
 
 /-- Scope-closed assembly of supplied Casimir and total-energy balances. -/
 theorem vlasov_scope_closed_mass_energy_casimir

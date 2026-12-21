@@ -178,6 +178,8 @@ import CoelestisTest.RateTheory.VariationalTST
 import CoelestisTest.RateTheory.KramersEscape
 import CoelestisTest.RateTheory.SmoluchowskiFirstPassage
 import CoelestisTest.RateTheory.WignerBell
+import CoelestisTest.ContinuumMechanics.StokesSphereParent
+import CoelestisTest.QuantumInformation.OddPauliMubObstruction
 import CoelestisTest.RateTheory.GroteHynes
 import CoelestisTest.RateTheory.SemiclassicalInstanton
 import CoelestisTest.Spectroscopy.EinsteinCoefficients
@@ -1614,3 +1616,5 @@ import CoelestisTest.SolidState.WignerSeitzCell
 import CoelestisTest.ClassicalDynamics.ShadowHamiltonianQuadratic
 import CoelestisTest.SpecialRelativity.ThomasWignerOblique
 import CoelestisTest.MeanField.StabilityHessian
+import CoelestisTest.ContinuumMechanics.EulerVorticityStretchingScopeClosed
+import CoelestisTest.Astrophysics.BondiLocalSonicRelations

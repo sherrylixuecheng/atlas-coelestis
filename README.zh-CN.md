@@ -98,10 +98,10 @@ https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
 
 <!-- database-summary -->
 
-**55 个研究方向 · 2042 条理论 · 1168 条目录关系**<br>
-本库证明 **1354** 条（含 1 条封装），上游引入 **600** 条，待完成 **88** 条。上游引入中有 445 条完整覆盖，合计 [**1799 条在所列范围内已有 Lean 证明**](#evidence)。<br>
-**1953 条理论**下已[编号 8021 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。<br>
-✦ **160 条引入并拓展**，关联 Atlas 补证的 **314 条命题**。这两项已计入以上统计。
+**55 个研究方向 · 2247 条理论 · 1424 条目录关系**<br>
+本库证明 **1557** 条（含 1 条封装），上游引入 **603** 条，待完成 **87** 条。上游引入中有 444 条完整覆盖，合计 [**2001 条在所列范围内已有 Lean 证明**](#evidence)。<br>
+**2158 条理论**下已[编号 8643 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。<br>
+✦ **164 条引入并拓展**，关联 Atlas 补证的 **451 条命题**。这两项已计入以上统计。
 
 <!-- /database-summary -->
 
@@ -295,7 +295,7 @@ $$
 
 <!-- catalogue-counts -->
 
-![全部理论 2042，本库证明 1354，上游引入 600，待完成 88，完整覆盖 445，部分覆盖 155，仅有陈述 0](docs/assets/progress-zh.svg?v=2042-1354-600-88-445-155-0)
+![全部理论 2247，本库证明 1557，上游引入 603，待完成 87，完整覆盖 444，部分覆盖 159，仅有陈述 0](docs/assets/progress-zh.svg?v=2247-1557-603-87-444-159-0)
 
 **人工审核记录**　本库理论陈述 0 条 · 编号命题 0 条。
 
@@ -304,23 +304,23 @@ $$
 
 | 全部理论 | 本库证明 | 上游引入 | 待完成 |
 |:---:|:---:|:---:|:---:|
-| **2042** | **1354** | **600** | **88** |
+| **2247** | **1557** | **603** | **87** |
 
 | 上游引入 | 条目数 |
 |---|---:|
-| 完整覆盖 | 445 |
-| 部分覆盖 | 155 |
+| 完整覆盖 | 444 |
+| 部分覆盖 | 159 |
 | 仅有陈述 | 0 |
 
-待完成的条目中，0 条待补，0 条源码已移植待核验，0 条已有证明稿待核验，88 条已有本库部分证明，0 条已有本库陈述，0 条存疑。
+待完成的条目中，0 条待补，0 条源码已移植待核验，0 条已有证明稿待核验，87 条已有本库部分证明，0 条已有本库陈述，0 条存疑。
 
 其中 **7** 条属于上游陈述与本库拓展，按上表覆盖范围计数。
 
-每个目录编号只计一次。本库 `proved` 条目列出 **6103 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
+每个目录编号只计一次。本库 `proved` 条目列出 **6720 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
 
-目录引用了 **1465 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **458 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
+目录引用了 **1512 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **475 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
 
-子编号按声明映射计数，含 **8016 条定理或引理**和 **5 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
+子编号按声明映射计数，含 **8638 条定理或引理**和 **5 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
 
 [证明快照](site/README.md#proof-snapshot)收录 **8016 个不同的已编号 Lean 声明**，其中有 **4928 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **15 个概念**，其中 **0 个**有独立审核记录。
 
@@ -378,14 +378,14 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 
 **[GitHub 普查](census/survey/screen-merged.csv)** · 发现 1916，已关联 257，未关联 1659，其中标记为 review 的仓库 3
 
-![按编号科学命题数排名的前 20 个来源](docs/assets/libraries-zh.svg?v=1916-257-1659-3-1333)
+![按编号科学命题数排名的前 20 个来源](docs/assets/libraries-zh.svg?v=1916-257-1659-3-1338)
 
 | 来源 | 方式 | 命题总数 | 定理或引理 | 仅陈述 | 领域 |
 |:--|:--|--:|--:|--:|--:|
 | [FormalChem](https://github.com/FormalChem/FormalChem) | 本地源码 | **303** | 298 | 5 | 23 |
 | [physlib](https://github.com/leanprover-community/physlib) | 本地源码 | **268** | 268 | 0 | 17 |
 | [lean_dft](https://github.com/hyllios/lean_dft) | 本地源码 | **254** | 254 | 0 | 15 |
-| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | 本地源码 | **130** | 130 | 0 | 20 |
+| [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | 本地源码 | **131** | 131 | 0 | 20 |
 | [fqchem](https://github.com/the-matter-lab/fqchem) | 本地源码 | **48** | 48 | 0 | 11 |
 | [Lightlike](https://github.com/LightLikeProject/lightlike) | 本地源码 | **44** | 44 | 0 | 3 |
 | [crnt-lean](https://github.com/marpaia/crnt-lean) | 本地源码 | **41** | 41 | 0 | 2 |
@@ -393,15 +393,15 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 本地源码 | **32** | 32 | 0 | 6 |
 | [CutCellSymmetry](https://github.com/Fastaxx/cutcell-symmetry-lean) | 本地源码 | **23** | 23 | 0 | 1 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | 本地源码 | **23** | 23 | 0 | 1 |
+| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 本地源码 | **20** | 20 | 0 | 5 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | 本地源码 | **19** | 19 | 0 | 2 |
-| [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 本地源码 | **19** | 19 | 0 | 5 |
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | 本地源码 | **17** | 17 | 0 | 1 |
 | [Englib](https://github.com/englib-community/Englib) | 本地源码 | **16** | 16 | 0 | 4 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | 本地源码 | **15** | 15 | 0 | 2 |
+| [LeanSolid](https://github.com/AI4Solid/LeanSolid) | 本地源码 | **13** | 13 | 0 | 1 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake 依赖 | **13** | 13 | 0 | 5 |
 | [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | 本地源码 | **12** | 12 | 0 | 2 |
 | [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 本地源码 | **10** | 10 | 0 | 2 |
-| [PaulTrap3D](https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice) | 本地源码 | **10** | 10 | 0 | 1 |
 
 <!-- /library-shelf -->
 

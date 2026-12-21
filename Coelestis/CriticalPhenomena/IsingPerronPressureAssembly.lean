@@ -1,5 +1,6 @@
 import Coelestis.CriticalPhenomena.IsingStripPressure
 import Coelestis.CriticalPhenomena.IsingTransferSymmetric
+import Coelestis.CriticalPhenomena.IsingPositiveEigenpair
 
 /-!
 # CP-05 · Perron transfer-matrix pressure assembly

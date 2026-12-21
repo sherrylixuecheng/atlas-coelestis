@@ -10,7 +10,7 @@ example (p : BondiPhysicalParameters) :
 example (p : BondiPhysicalParameters) :
     4 * Real.pi * (p.sonicRadius * 1) ^ 2 * bondiDensity p 1 1 *
         bondiVelocity p 1 1 = p.massFlux := by
-  simpa using bondi_reconstruction_continuity p (by norm_num) (by norm_num)
+  simpa using bondi_reconstruction_continuity p (x := 1) (w := 1) (by norm_num) (by norm_num)
 
 end Coelestis.Astrophysics
 

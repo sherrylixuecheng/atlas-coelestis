@@ -22,10 +22,21 @@ if ! "${PYTHON:-python3.11}" -m unittest discover -s tests -p test_interior.py; 
   echo "Proof snapshot validation failed; update it after building Lean, then retry." >&2
   exit 1
 fi
-mkdir -p "$out"
+parent=$(dirname "$out")
+mkdir -p "$parent"
+stage=$(mktemp -d "$parent/.pages.XXXXXX")
+cleanup() {
+  [[ -L "$out" ]] && rm -f "$out"
+  rm -rf "$stage"
+}
+trap cleanup EXIT HUP INT TERM
+ln -s "$stage" "$out"
 "${PYTHON:-python3.11}" scripts/export_sky.py --out "$out/sky.json"
-cp site/*.html site/interior.gz site/editions.json site/anatomia.json "$out/"
-cp -R site/js site/css site/fonts "$out/"
-touch "$out/.nojekyll"
-cp -R site/assets "$out/"
+cp site/*.html site/interior.gz site/editions.json site/anatomia.json "$stage/"
+cp -R site/js site/css site/fonts "$stage/"
+touch "$stage/.nojekyll"
+cp -R site/assets "$stage/"
+rm "$out"
+mv "$stage" "$out"
+trap - EXIT HUP INT TERM
 du -sh "$out"

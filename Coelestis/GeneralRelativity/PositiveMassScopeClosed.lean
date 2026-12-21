@@ -9,6 +9,7 @@ does not cover the general asymptotically flat positive mass theorem.
 -/
 
 set_option autoImplicit false
+open MeasureTheory Filter Topology
 
 namespace Coelestis.GeneralRelativity
 
@@ -20,7 +21,7 @@ theorem positive_mass_scope_closed (u : (Fin 3 → ℝ) → ℝ)
     (hSuper : ∀ x, conformalLaplacian u x ≤ 0)
     (A : ℝ) (hA : 0 ≤ A) (η : ℕ → ℝ) (hη : ∀ n, 0 ≤ η n)
     (hLimit : Tendsto η atTop (𝓝 0))
-    (hFace : ∀ n i s, |s| = (n : ℝ) → ∀ y : Fin 2 → ℝ,
+    (hFace : ∀ (n : ℕ) i s, |s| = (n : ℝ) → ∀ y : Fin 2 → ℝ,
       y ∈ Set.Icc (fun _ => -(n : ℝ)) (fun _ => (n : ℝ)) →
       |(u (i.insertNth s y)) ^ 3 - 1| ≤ η n ∧
         |conformalPartial u i (i.insertNth s y)| ≤ A / (1 + (n : ℝ)) ^ 2)

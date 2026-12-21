@@ -11,6 +11,7 @@ cd "$(dirname "$0")/.."
 # Plain commands only: `set -e` does not stop on a failure on the left of `&&`.
 python3 scripts/check_catalog.py > /dev/null
 echo "catalogue: ok"
+python3 scripts/check_proof_queue.py
 python3 scripts/check_proposition_review.py
 python3 scripts/sandbox_receipts.py
 python3 scripts/export_sky.py
@@ -23,25 +24,26 @@ if compgen -G "census/raw/*.json" > /dev/null; then python3 scripts/build_census
 if [[ "${1:-}" == "--lean" ]]; then
   python3 scripts/check_vendor_imports.py --report build/vendor-imports.tsv
   log=$(mktemp)
-  if lake build 2>&1 | tee "$log" | { grep -E "^(✖|error)" || true; }; then
-    :
-  else
-    build_status=$?
+  set +e
+  lake build 2>&1 | tee "$log"
+  build_status=${PIPESTATUS[0]}
+  set -e
+  if (( build_status != 0 )) || grep -qE "^(✖|error)" "$log"; then
     echo "lean: build failed (log: $log)"
-    exit "$build_status"
+    exit "$(( build_status == 0 ? 1 : build_status ))"
   fi
-  if grep -q "^✖" "$log"; then echo "lean: build failed (log: $log)"; exit 1; fi
   if grep -qE "declaration uses .sorry." "$log"; then echo "lean: sorry found (log: $log)"; exit 1; fi
   if grep -rnE "^\s*axiom\s" Coelestis CoelestisStatements CoelestisTest; then echo "lean: axiom declared"; exit 1; fi
   echo "lean: ok"
   # Statements are proved by `sorry` on purpose; they only have to elaborate.
   log=$(mktemp)
-  if lake build CoelestisStatements 2>&1 | tee "$log" | { grep -E "^(✖|error)" || true; }; then
-    :
-  else
-    build_status=$?
+  set +e
+  lake build CoelestisStatements 2>&1 | tee "$log"
+  build_status=${PIPESTATUS[0]}
+  set -e
+  if (( build_status != 0 )) || grep -qE "^(✖|error)" "$log"; then
     echo "statements: build failed (log: $log)"
-    exit "$build_status"
+    exit "$(( build_status == 0 ? 1 : build_status ))"
   fi
   echo "statements: ok"
   python3 scripts/comparator.py --run ${2:+"$2"}

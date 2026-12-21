@@ -1,4 +1,5 @@
 import Coelestis.Electromagnetism.CherenkovPowerLimit
+open Filter Topology
 
 /-!
 # EL-45 · Frank--Tamm parent assembly

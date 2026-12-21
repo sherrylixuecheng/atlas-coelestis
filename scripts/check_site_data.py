@@ -213,6 +213,9 @@ def main():
     missing = sorted(tid for tid, t in theories.items() if t["status"] == "imported" and tid not in concordance)
     imported = sum(t["status"] == "imported" for t in theories.values())
     print(f"site data: {len(concordance)} concordance entries, {len(excerpts)} excerpts, {len(spellings)} lexicon spellings checked")
+    # Coverage is deliberately informational.  A missing selection is an editorial
+    # backlog item and must not make this source-integrity check fail.
+    print(f"concordance coverage: selected={imported - len(missing)}/{imported} imported, missing={len(missing)}")
     if missing:
         print(f"{len(missing)}/{imported} imported entries have no concordance selection: {' '.join(missing)}")
     for note in notes:

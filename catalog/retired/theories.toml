@@ -5,5 +5,4 @@ theory = [
   {id="MR-16", merged_into="CP-11", note="Duplicate of CP-11 (Mermin-Wagner); merged 2026-12-13."},
   {id="PP-15", merged_into="PP-06", note="Jarlskog invariant, already covered by PP-06; merged 2026-12-13."},
   {id="BS-12", merged_into="SS-04", note="Its Lean content (finite-lattice Bloch block diagonalization) is SS-04; merged 2026-12-13.", propositions=[{id="BS-12.1", retired=true, note="Moved to SS-04.1 when BS-12 was merged into SS-04."}]},
-  {id="AM-54", merged_into="AM-53", note="Fano flat-continuum entry removed from the active catalogue during the Fano assembly cleanup; retain its historical ID and declarations for receipt lookup.", propositions=[{id="AM-54.1", retired=true, note="Historical mapping retained under the retired AM-54 entry."}, {id="AM-54.2", retired=true, note="Historical mapping retained under the retired AM-54 entry."}, {id="AM-54.3", retired=true, note="Historical mapping retained under the retired AM-54 entry."}]},
 ]

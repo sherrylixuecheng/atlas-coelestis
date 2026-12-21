@@ -78,10 +78,10 @@ jobs:
         run: git diff --exit-code -- site/sky.json site/collections.json site/concepts.json site/formalchem.gz site/explain.json census/sources.json docs/generated/census.md docs/generated/libraries.md README.md README.zh-CN.md docs/assets/progress-en.svg docs/assets/progress-zh.svg docs/assets/libraries-en.svg docs/assets/libraries-zh.svg
       - name: Check frontend JavaScript syntax
         run: for file in site/js/*.js; do node --check "$file"; done
-      # Every Python test except test_interior, which scripts/check.sh above already runs.
+      # Run every Python test, including the proof snapshot consistency checks.
       - name: Test Python tools
         if: ${{ !cancelled() }}
-        run: PYTHONPATH=tests python3 -m unittest $(cd tests && ls test_*.py | grep -vx test_interior.py | sed 's/\.py$//')
+        run: PYTHONPATH=tests python3 -m unittest $(cd tests && ls test_*.py | sed 's/\.py$//')
       - name: Test front end
         if: ${{ !cancelled() }}
         run: node --test tests/frontend/*.cjs tests/test-*.js
@@ -151,4 +151,5 @@ jobs:
           python3 scripts/export_interior.py
           python3 scripts/export_anatomia.py
           python3 scripts/export_editions.py
+          python3 -m unittest discover -s tests -p 'test_interior.py'
           git diff --exit-code -- site/interior.gz site/anatomia.json site/editions.json

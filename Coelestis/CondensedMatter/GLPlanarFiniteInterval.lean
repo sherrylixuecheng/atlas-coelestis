@@ -23,12 +23,15 @@ theorem gl_planar_finite_interval_firstOrder_energy
     (hA : ∀ x, HasDerivAt A (dA x) x)
     (hdf : Continuous df) (hdA : Continuous dA)
     (hBoundary : A r * f r ^ 2 = A l * f l ^ 2)
+    (hInterval : l ≤ r)
     (hFirst : ∀ x ∈ Set.uIcc l r,
       dA x = (1 - f x ^ 2) / Real.sqrt 2 ∧
       Real.sqrt 2 * df x + A x * f x = 0)
     (hCoeff : 0 ≤ (κ ^ 2)⁻¹ - 2) :
     0 ≤ ∫ x in l..r, glPlanarDensity κ (f x) (df x) (A x) (dA x) := by
   rw [gl_planar_finite_interval_firstOrder_energy κ l r f df A dA hF hA hdf hdA hBoundary hFirst]
-  exact mul_nonneg hCoeff (intervalIntegral.integral_nonneg_of_ae (Filter.Eventually.of_forall (fun _ => sq_nonneg _)))
+  exact mul_nonneg hCoeff (intervalIntegral.integral_nonneg_of_ae hInterval (by
+    filter_upwards [] with x
+    exact sq_nonneg _))
 
 end Coelestis.CondensedMatter

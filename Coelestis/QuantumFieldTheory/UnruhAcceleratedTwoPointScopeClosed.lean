@@ -17,7 +17,7 @@ theorem unruh_accelerated_scope_closed (a u ε : ℝ) (ha : 0 < a) (hε : 0 < ε
       unruhRapidityKernel ((u : ℂ) - (2 * (Real.pi : ℂ) - ε) * Complex.I) =
         unruhRapidityKernel (-(u : ℂ) - (ε : ℂ) * Complex.I) ∧
       ∃ R : ℂ → ℂ, AnalyticAt ℂ R 0 ∧
-        ∀ᶠ z in Filter.nhds (0 : ℂ), z ≠ 0 →
+        ∀ᶠ z in nhds (0 : ℂ), z ≠ 0 →
           unruhRapidityKernel z = 1 / z ^ 2 + R z := by
   exact ⟨unruh_accelerated_strip a ha,
     unruh_accelerated_reversed_regulator u ε hε hDepth,

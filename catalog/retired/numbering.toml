@@ -1,3 +1,7 @@
 # Append migration batches during curation. See docs/numbering.md.
 # Set to "frozen" in a separate revision when the owner freezes the catalogue.
 stage = "curation"
+
+[[migration]]
+reason = "Restore the active Fano flat-continuum entry after removing its erroneous retired tombstone; declarations and child IDs are unchanged."
+reuse = ["AM-54"]

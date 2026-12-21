@@ -257,7 +257,7 @@
     } catch(error){
       if(token!==generation)return;
       $('h1').textContent=tr('图谱载入失败','Graph unavailable');
-      $('#info').textContent=error.message;
+      $('#info').textContent=tr('图谱数据暂时无法读取，请稍后重试。','The graph data is temporarily unavailable. Please try again.');
       const retry=document.createElement('button');
       retry.textContent=tr('重新载入','Retry');retry.onclick=render;$('#info').append(retry);
     }
@@ -268,7 +268,7 @@
     if(!q)return;
     const rows=[...entries.values()].filter(r=>[r.id,r.name,r.lean].some(s=>String(s||"").toLowerCase().includes(q)));
     rows.sort((a,b)=>Number(b.id.toLowerCase()===q)-Number(a.id.toLowerCase()===q));
-    matches.innerHTML=rows.slice(0,20).map(r=>`<button data-id="${esc(r.id)}">${esc(r.id)} · ${esc(r.name)}</button>`).join('')||tr('未找到条目','No entries found');
+    matches.innerHTML=rows.slice(0,20).map(r=>`<button type="button" data-id="${esc(r.id)}">${esc(r.id)} · ${esc(r.name)}</button>`).join('')||tr('未找到条目','No entries found');
   };
   field.onkeydown=e=>{
     if(e.key==='Enter'&&!matches.hidden)matches.querySelector('button')?.click();

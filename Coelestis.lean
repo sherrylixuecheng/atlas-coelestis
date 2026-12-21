@@ -218,6 +218,10 @@ import Coelestis.CriticalPhenomena.CurieWeiss
 import Coelestis.CriticalPhenomena.GriffithsInequalities
 import Coelestis.NuclearPhysics.TwoNucleonExchange
 import Coelestis.ClassicalMechanics.EulerRigidBody
+import Coelestis.ContinuumMechanics.StokesSphereParent
+import Coelestis.QuantumInformation.OddPauliMubObstruction
+import Coelestis.ParticlePhysics.ChiralGaussianScopeClosed
+import Coelestis.QuantumFieldTheory.LSZJointAmputationScopeClosed
 import Coelestis.ClassicalMechanics.PoissonBracket
 
 import Coelestis.Bonding.HeitlerLondon
@@ -1601,3 +1605,5 @@ import Coelestis.SolidState.WignerSeitzCell
 import Coelestis.ClassicalDynamics.ShadowHamiltonianQuadratic
 import Coelestis.SpecialRelativity.ThomasWignerOblique
 import Coelestis.MeanField.StabilityHessian
+import Coelestis.ContinuumMechanics.EulerVorticityStretchingScopeClosed
+import Coelestis.Astrophysics.BondiLocalSonicRelations

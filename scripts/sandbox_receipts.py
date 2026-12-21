@@ -19,14 +19,15 @@ def matches(entry, config):
         return False
     paths = ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]
     paths += [config[k].replace(".", "/") + ".lean" for k in ("solution_module", "challenge_module")]
-    # lakefile.toml is recorded but not compared: it lists every library, so adding an
-    # unrelated module would otherwise invalidate every receipt.
+    # The comparator invocation is defined by lakefile.toml as well as the
+    # manifest.  Bind both files to the receipt so changing an import or target
+    # cannot leave an old Linux verdict looking current.
     return (entry["toolchain"] == (ROOT / "lean-toolchain").read_text().strip()
             and comparator.valid_acceptance(entry["lake"], config)
             and set(entry["files"]) == set(paths)
             and all((ROOT / p).is_file() and
                     hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == entry["files"][p]
-                    for p in paths if p != "lakefile.toml"))
+                    for p in paths))
 
 
 def public_entry(raw, configs):

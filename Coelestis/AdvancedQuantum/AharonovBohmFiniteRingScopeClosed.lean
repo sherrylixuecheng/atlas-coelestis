@@ -1,4 +1,3 @@
-import CoelestisStatements.AdvancedQuantum.AharonovBohmFiniteRingScopeClosed
 import Coelestis.AdvancedQuantum.MagneticFluxResolvent
 
 set_option autoImplicit false

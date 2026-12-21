@@ -76,8 +76,9 @@ class ReceiptsTest(unittest.TestCase):
             self.assertFalse(ledger.matches(entry, self.config))
         for path in entry["files"]:
             with patch.dict(entry["files"], {path: "c"*64}):
-                # The library list in lakefile.toml does not affect the checked bundle.
-                self.assertEqual(ledger.matches(entry, self.config), path == "lakefile.toml")
+                # Every comparator input is part of the receipt scope, including
+                # lakefile.toml which controls the comparator target and imports.
+                self.assertFalse(ledger.matches(entry, self.config))
         for changes in (dict(accepted=False), dict(exit_code=1), dict(input_sha256="bad")):
             with self.assertRaises(ValueError):
                 ledger.public_entry(json.dumps(dict(json.loads(raw), **changes)).encode(), configs)
