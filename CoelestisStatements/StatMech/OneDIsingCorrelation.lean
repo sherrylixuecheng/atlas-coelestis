@@ -1,7 +1,7 @@
 import ComparatorChallenges.OneDIsingCorrelation
 
 /-!
-# SM-100 (SM-09 statement) · Exact correlation of the open one-dimensional Ising chain
+# SM-38 (SM-09 statement) · Exact correlation of the open one-dimensional Ising chain
 
 The upstream proposition describes a finite chain with at least one bond,
 constant real nearest-neighbour coupling J, positive inverse temperature β,
@@ -14,7 +14,7 @@ namespace Coelestis.StatMech
 
 open ComparatorChallenges.OneDIsingCorrelation
 
-/-- Exact correlation for arbitrary ordered pairs of sites in the finite open, zero-field Ising chain (SM-100). -/
+/-- Exact correlation for arbitrary ordered pairs of sites in the finite open, zero-field Ising chain (SM-38). -/
 theorem ising_open_chain_correlation_decay : CorrelationDecay := by
   sorry
 

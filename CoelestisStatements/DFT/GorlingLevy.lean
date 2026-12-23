@@ -39,9 +39,11 @@ structure GLCoefficientEquations (e : ι → ℝ) (W U C : Matrix ι ι ℂ) (g 
   quadratic (i) : e i * b i + (W - U).mulVec a i - C i g =
     e g * b i + E₁ * a i + E₂ * (if i = g then 1 else 0)
 
-/-- DF-19.1. At fixed density the compensating local potential contributes its
-reference expectation. Adding this back and subtracting the Hartree energy
-leaves the exchange coefficient of the coupling-dependent functional. -/
+/-- DF-19.1. The first-order Görling–Levy energy coefficient is the reference
+expectation of the perturbation, `Re E₁ = Re (W - U)_gg`; adding back the local
+potential's reference expectation leaves `Re W_gg`. The real argument `hartree`
+is free and cancels from both sides. Identifying the result with the exchange
+energy `E_x = ⟨Φ|W|Φ⟩ - E_H` is an interpretation that is not formalized. -/
 theorem gorlingLevy_exchange (e : ι → ℝ) (W U C : Matrix ι ι ℂ) (g : ι)
     {a b : ι → ℂ} {E₁ E₂ : ℂ} (hartree : ℝ)
     (hCoeff : GLCoefficientEquations e W U C g a b E₁ E₂) :

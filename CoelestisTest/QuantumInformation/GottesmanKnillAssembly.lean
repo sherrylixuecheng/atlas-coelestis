@@ -17,7 +17,7 @@ namespace Coelestis.QuantumInformation.AssemblyTest
 open Coelestis.QuantumInformation
 
 /-- The test run: `|1⟩`, `Q = []`, `P = [H]`, measure `+X`. -/
-def testRun : List Bool × List (GkWord 1) × ℕ :=
+private def testRun : List Bool × List (GkWord 1) × ℕ :=
   gkRun (gkDecoder (gkBasisPrep (fun _ : Fin 1 => (1 : Fin 2)) ++ ([] ++ [GkGate.h 0]))) []
     [((false, fun _ => (1 : Fin 4)), false)]
 

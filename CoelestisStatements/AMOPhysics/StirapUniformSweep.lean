@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-20 · Uniform resonant STIRAP sweep
+# AM-19 · Uniform resonant STIRAP sweep
 
 The pulse pair has constant strength Ω and mixing angle ωt. In the rotating
 dark/bright basis let the intermediate amplitude be −i c. Assume the real

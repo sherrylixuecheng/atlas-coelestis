@@ -22,33 +22,33 @@ namespace Coelestis.SoftMatter.MayoLewisTest
 open Coelestis.SoftMatter
 
 /-- Non-vacuity: the hypotheses of PS-18.1 and PS-18.2 hold together. -/
-theorem terminal_hypotheses_satisfiable : ∃ k11 k12 k21 k22 R1 R2 M1 M2 : ℝ,
+private theorem terminal_hypotheses_satisfiable : ∃ k11 k12 k21 k22 R1 R2 M1 M2 : ℝ,
     0 < k11 ∧ 0 < k12 ∧ 0 < k21 ∧ 0 < k22 ∧ 0 < R1 ∧ 0 < R2 ∧ 0 < M1 ∧ 0 < M2 ∧
       k12 * R1 * M2 = k21 * R2 * M1 :=
   ⟨2, 1, 1, 3, 2, 4, 1, 2, by norm_num⟩
 
 /-- Known answer from the definitions: rates `8` and `28`, ratio `2/7`. -/
-theorem rate_ratio_example :
+private theorem rate_ratio_example :
     monomer1ConsumptionRate 2 1 2 4 1 / monomer2ConsumptionRate 1 3 2 4 2 = 2 / 7 := by
   norm_num [monomer1ConsumptionRate, monomer2ConsumptionRate]
 
 /-- Known answer: `mayoLewisRatio 2 3 1 2 = 2/7`. -/
-theorem mayoLewisRatio_example : mayoLewisRatio 2 3 1 2 = 2 / 7 := by
+private theorem mayoLewisRatio_example : mayoLewisRatio 2 3 1 2 = 2 / 7 := by
   norm_num [mayoLewisRatio]
 
 /-- PS-18.1 applied at the witness point agrees with the direct computation. -/
-theorem composition_example :
+private theorem composition_example :
     monomer1ConsumptionRate 2 1 2 4 1 / monomer2ConsumptionRate 1 3 2 4 2 = 2 / 7 := by
   rw [mayoLewis_composition (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
   norm_num [mayoLewisRatio]
 
 /-- Known answer: `F₁(r₁ = 2, r₂ = 3; 1/3, 2/3) = 2/9`. -/
-theorem copolymerFraction_example : copolymerFraction 2 3 (1 / 3) (2 / 3) = 2 / 9 := by
+private theorem copolymerFraction_example : copolymerFraction 2 3 (1 / 3) (2 / 3) = 2 / 9 := by
   norm_num [copolymerFraction]
 
 /-- PS-18.2 applied at the witness point: copolymer fraction `8/36 = 2/9`. -/
-theorem copolymerFraction_theorem_example :
+private theorem copolymerFraction_theorem_example :
     monomer1ConsumptionRate 2 1 2 4 1 /
         (monomer1ConsumptionRate 2 1 2 4 1 + monomer2ConsumptionRate 1 3 2 4 2) = 2 / 9 := by
   rw [mayoLewis_copolymerFraction (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -56,30 +56,30 @@ theorem copolymerFraction_theorem_example :
   norm_num [copolymerFraction]
 
 /-- Known answer: azeotrope at `f₁ = 1/3` for `r₁ = 1/5`, `r₂ = 3/5`, and it is a fixed point. -/
-theorem azeotrope_below_one_example :
+private theorem azeotrope_below_one_example :
     azeotropeFraction (1 / 5) (3 / 5) = 1 / 3 ∧
       copolymerFraction (1 / 5) (3 / 5) (1 / 3) (2 / 3) = 1 / 3 := by
   constructor <;> norm_num [azeotropeFraction, copolymerFraction]
 
 /-- Known answer: azeotrope at `f₁ = 2/3` for `r₁ = 2`, `r₂ = 3`, and it is a fixed point. -/
-theorem azeotrope_above_one_example :
+private theorem azeotrope_above_one_example :
     azeotropeFraction 2 3 = 2 / 3 ∧ copolymerFraction 2 3 (2 / 3) (1 / 3) = 2 / 3 := by
   constructor <;> norm_num [azeotropeFraction, copolymerFraction]
 
 /-- Non-vacuity of PS-18.5: both hypothesis branches can hold. -/
-theorem azeotropeFraction_spec_instances :
+private theorem azeotropeFraction_spec_instances :
     0 < azeotropeFraction (1 / 5) (3 / 5) ∧ 0 < azeotropeFraction 2 3 :=
   ⟨(azeotropeFraction_spec (by norm_num) (by norm_num) (Or.inl ⟨by norm_num, by norm_num⟩)).1,
     (azeotropeFraction_spec (by norm_num) (by norm_num) (Or.inr ⟨by norm_num, by norm_num⟩)).1⟩
 
 /-- Non-vacuity of PS-18.4: `f₁ = 1/3` is the unique azeotrope for `r₁ = 1/5`, `r₂ = 3/5`. -/
-theorem azeotrope_iff_instance :
+private theorem azeotrope_iff_instance :
     copolymerFraction (1 / 5) (3 / 5) (1 / 3) (1 - 1 / 3) = 1 / 3 :=
   (copolymerFraction_eq_self_iff_azeotrope (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)).mpr (by norm_num [azeotropeFraction])
 
 /-- Known answer, ideal case: `mayoLewisRatio 2 (1/2) 1 1 = 2`, matching PS-18.6. -/
-theorem ideal_example :
+private theorem ideal_example :
     mayoLewisRatio 2 (1 / 2) 1 1 = 2 ∧ mayoLewisRatio 2 (1 / 2) 1 1 = 2 * 1 / 1 :=
   ⟨by norm_num [mayoLewisRatio],
     mayoLewisRatio_ideal (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩

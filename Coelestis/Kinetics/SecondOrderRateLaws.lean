@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
-# Integrated rate laws for second-order kinetics
+# KN-30 · Integrated rate laws for second-order kinetics
 
 **Theory.** Two textbook second-order rate laws in a closed, isothermal, well-mixed batch
 system at constant volume, written as ordinary differential equations in time.

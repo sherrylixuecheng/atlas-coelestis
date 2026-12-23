@@ -23,17 +23,17 @@ namespace Coelestis.Thermodynamics.Test
 open Coelestis.Thermodynamics
 
 /-- Species enthalpies. -/
-noncomputable def H : Fin 4 → ℝ := ![0, 0, -110.5, -393.5]
+private noncomputable def H : Fin 4 → ℝ := ![0, 0, -110.5, -393.5]
 /-- `C + ½ O₂ → CO`. -/
-noncomputable def ν₁ : Fin 4 → ℝ := ![-1, -1/2, 1, 0]
+private noncomputable def ν₁ : Fin 4 → ℝ := ![-1, -1/2, 1, 0]
 /-- `CO + ½ O₂ → CO₂`. -/
-noncomputable def ν₂ : Fin 4 → ℝ := ![0, -1/2, -1, 1]
+private noncomputable def ν₂ : Fin 4 → ℝ := ![0, -1/2, -1, 1]
 /-- `C + O₂ → CO₂`. -/
-noncomputable def ν₃ : Fin 4 → ℝ := ![-1, -1, 0, 1]
+private noncomputable def ν₃ : Fin 4 → ℝ := ![-1, -1, 0, 1]
 /-- Moles of reference species of each element (`C`, then `O` as `O₂`) per mole of species. -/
-noncomputable def n : Fin 4 → Fin 2 → ℝ := ![![1, 0], ![0, 1], ![1, 1/2], ![1, 1]]
+private noncomputable def n : Fin 4 → Fin 2 → ℝ := ![![1, 0], ![0, 1], ![1, 1/2], ![1, 1]]
 /-- Enthalpies of the reference states (graphite, `O₂`), equal to `H 0` and `H 1`. -/
-noncomputable def Href : Fin 2 → ℝ := ![0, 0]
+private noncomputable def Href : Fin 2 → ℝ := ![0, 0]
 
 /-- Test 1. -/
 example : ∑ j : Fin 2, (1 : ℝ) * reactionEnthalpy H (![ν₁, ν₂] j) =

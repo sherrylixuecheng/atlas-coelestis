@@ -2,7 +2,7 @@ import Coelestis.QuantumInformation.TwoLevelUniversality
 import Coelestis.QuantumInformation.GottesmanKnill
 
 /-!
-# Exact universality of CNOT and single-qubit gates (proof)
+# QI-132 · Exact universality of CNOT and single-qubit gates (proof)
 
 Proofs of the statements in `CoelestisStatements/QuantumInformation/CnotUniversality.lean`,
 under the same names.

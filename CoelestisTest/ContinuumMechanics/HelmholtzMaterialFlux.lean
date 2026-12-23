@@ -1,8 +1,16 @@
 import Coelestis.ContinuumMechanics.HelmholtzMaterialFlux
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.MeasureTheory.Measure.Dirac.Basic
-import Mathlib.Tactic
+
+/-!
+# FL-42 · Tests for vorticity flux through an advected patch
+
+* Non-vacuity: a unit shear has determinant 1, so it is isochoric; it advects the identity
+  patch and preserves the flux density and the flux over a one-point parameter domain.
+* Non-vacuity of the vortex-tube statement: a tube with cap flux densities 2 and zero
+  side flux satisfies the balance.
+* Known answers: the shear determinant is 1, and the cap strength of that tube is 2.
+-/
+
+set_option autoImplicit false
 
 namespace Coelestis.ContinuumMechanics
 
@@ -25,5 +33,23 @@ example :
     (fun _ => unitShear) (fun _ => 1) (fun _ => unitShear)
     (ae_of_all _ (fun _ => unitShear_det))
     (ae_of_all _ (fun _ => (mul_one _).symm)) (integrable_const _)).2
+
+/-- A vortex tube on a one-point parameter domain with cap densities 2 and no side flux. -/
+private noncomputable def uniformTube : VortexTubeFluxData (Measure.dirac ()) where
+  bottom := fun _ => 2
+  top := fun _ => 2
+  side := fun _ => 0
+  bottom_integrable := integrable_const _
+  top_integrable := integrable_const _
+  side_zero := by simp
+  balance := by simp
+
+example : (∫ q, uniformTube.top q ∂Measure.dirac ()) =
+    ∫ q, uniformTube.bottom q ∂Measure.dirac () :=
+  uniformTube.cross_section_strength_eq
+
+/-- Known answer: the cap strength of the uniform tube is 2. -/
+example : (∫ q, uniformTube.top q ∂Measure.dirac ()) = 2 := by
+  simp [uniformTube]
 
 end Coelestis.ContinuumMechanics

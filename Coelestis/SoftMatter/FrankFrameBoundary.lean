@@ -3,7 +3,7 @@ import Coelestis.SoftMatter.FrankSaddleSplayDivergence
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
 /-!
-# PS-15 · Arbitrary director frames and the saddle-splay face flux
+# PS-54 · Arbitrary director frames and the saddle-splay face flux (part of PS-15)
 
 Conjugate the director gradient by an orthogonal frame sending the third
 axis to the director. The intrinsic squared distortions are unchanged:

@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Share four job slots with other Atlas sessions. Never default to a full build.
+# Share five job slots with other Atlas sessions. Never default to a full build.
 if [[ -n ${HOME:-} ]]; then
   export PATH="$HOME/.elan/bin:$PATH"
 fi
@@ -15,7 +15,7 @@ case $mode in
   lean) [[ $# == 1 && $1 == *.lean && $1 != -* && -f $1 ]] || usage
         cmd=(lake env lean "$@") ;;
   build) for target in "$@"; do
-           [[ $target =~ '^[[:alnum:]_]+(\.[[:alnum:]_]+)+$' ]] || usage
+           [[ $target =~ '^[[:alnum:]_]+(\.[[:alnum:]_]+)+$' || $target =~ '^\+[[:alnum:]_]+(\.[[:alnum:]_]+)*$' ]] || usage
          done
          cmd=(lake build "$@") ;;
   compare|compare-local)
@@ -48,7 +48,7 @@ reclaim() {
   return 0
 }
 while true; do
-  for i in 1 2 3 4; do
+  for i in 1 2 3 4 5; do
     slot="$S/slot$i"
     [[ -d $slot ]] && reclaim "$slot"
     if mkdir "$slot" 2>/dev/null; then

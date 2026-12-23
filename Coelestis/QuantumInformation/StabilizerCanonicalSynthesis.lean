@@ -49,14 +49,4 @@ theorem CanonicalRankPlan.final_full_rank {n : ℕ} (P : CanonicalRankPlan n) :
     (by omega) r (by simp [r]) hstep hbound
   simpa [r, min_eq_left (Nat.sub_le n (P.rank 0))] using h
 
-/-- Concatenate all successful rank-step circuits into one finite circuit. -/
-def CanonicalRankPlan.circuit {n : ℕ} (P : CanonicalRankPlan n) : List (GkGate n) :=
-  (List.finRange n).flatMap P.gates
-
-/-- The flat-map circuit length is the sum of the stage lengths. -/
-theorem CanonicalRankPlan.circuit_length_eq_sum {n : ℕ} (P : CanonicalRankPlan n) :
-    P.circuit.length = ∑ i : Fin n, (P.gates i).length := by
-  simp [CanonicalRankPlan.circuit, List.length_flatMap,
-    ← List.sum_toFinset _ (List.nodup_finRange n)]
-
 end Coelestis.QuantumInformation

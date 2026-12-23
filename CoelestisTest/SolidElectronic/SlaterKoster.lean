@@ -18,7 +18,7 @@ namespace Coelestis.SolidElectronic.Test
 
 open Coelestis.SolidElectronic Matrix
 
-theorem one_mem_SO3 : (1 : Matrix (Fin 3) (Fin 3) ℝ) ∈ specialOrthogonalGroup (Fin 3) ℝ :=
+private theorem one_mem_SO3 : (1 : Matrix (Fin 3) (Fin 3) ℝ) ∈ specialOrthogonalGroup (Fin 3) ℝ :=
   one_mem _
 
 /-- Test 1 and 2: identity rotation, bond along `z`; the rotated matrix is the bond-frame one. -/
@@ -26,16 +26,16 @@ example (Vσ Vπ : ℝ) : ppHopping Vσ Vπ (Pi.single 2 1) = bondFrameHopping V
   rw [← rotate_bondFrameHopping Vσ Vπ _ 1 one_mem_SO3 (Matrix.one_mulVec _)]; simp
 
 /-- The cyclic permutation `e_x ↦ e_y ↦ e_z ↦ e_x`, as a matrix. -/
-def cyc : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 1, 0, 0; 0, 1, 0]
+private def cyc : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 1, 0, 0; 0, 1, 0]
 
-theorem cyc_mem_SO3 : cyc ∈ specialOrthogonalGroup (Fin 3) ℝ := by
+private theorem cyc_mem_SO3 : cyc ∈ specialOrthogonalGroup (Fin 3) ℝ := by
   rw [mem_specialOrthogonalGroup_iff, mem_orthogonalGroup_iff]
   refine ⟨?_, ?_⟩
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [cyc, Matrix.mul_apply, Fin.sum_univ_three]
   · simp [cyc, det_fin_three]
 
-theorem cyc_ez : cyc *ᵥ Pi.single 2 1 = ![1, 0, 0] := by
+private theorem cyc_ez : cyc *ᵥ Pi.single 2 1 = ![1, 0, 0] := by
   ext i; fin_cases i <;> simp [cyc, mulVec, dotProduct, Fin.sum_univ_three]
 
 /-- Test 1 and 3: a rotation taking `e_z` to `e_x` exists, and the rotated bond-frame matrix has

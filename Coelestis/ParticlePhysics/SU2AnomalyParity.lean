@@ -4,7 +4,7 @@ import Mathlib.Data.Int.Basic
 import Mathlib.Tactic
 
 /-!
-# PP-37 · Parity of the index entering the ordinary SU(2) anomaly
+# PP-35 · Parity of the index entering the ordinary SU(2) anomaly
 
 The highest-weight label `n = 2j` denotes the isospin-`j` multiplet, whose
 doubled Cartan weights are `n, n - 2, ..., -n`. The quadratic index is normalized

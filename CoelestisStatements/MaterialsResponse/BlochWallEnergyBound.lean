@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic
 
 /-!
-# Bloch-wall square completion (MR-23)
+# Bloch-wall square completion (MR-22)
 
 For a one-dimensional exchange–anisotropy wall write the coefficients as
 A=α² and K=κ² with positive roots. On a finite interval the energy is

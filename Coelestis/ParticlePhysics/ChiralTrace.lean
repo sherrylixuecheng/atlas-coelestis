@@ -1,9 +1,9 @@
-import Physlib.Relativity.Fermions.Dirac.GammaMatrices
+import CoelestisShared.Physlib.Relativity
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.Ring
 
 /-!
-# Four-dimensional chiral trace for an abelian field strength (PP-36, a supplement to PP-10)
+# Four-dimensional chiral trace for an abelian field strength (PP-34, a supplement to PP-10)
 
 Use Physlib's chiral basis, Lorentz signature (+,−,−,−), and
 γ⁵ = i γ⁰γ¹γ²γ³. The six complex parameters are the lower-index

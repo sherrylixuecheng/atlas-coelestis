@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 set_option autoImplicit false
 
 /-!
-# Kinetic work in one-dimensional periodic Vlasov transport (PL-39)
+# Kinetic work in one-dimensional periodic Vlasov transport (PL-37)
 
 Use a classical solution with position of period one, a bounded velocity
 interval with vanishing distribution at both endpoints, and unit mass and

@@ -17,13 +17,20 @@
           "items": [
             "Trace preservation, composition and relaxation for a qubit amplitude-damping formula"
           ]
+        },
+        {
+          "n": 46,
+          "items": [
+            "Exact quantum phase estimation readout and the 4/π² lower bound on a T-level counting register"
+          ]
         }
       ],
       "paper": null,
       "evidence": [
-        "https://github.com/zblore/csd-lean4/blob/b958212a9c0a24d51d1e02753477ed8f9d6437e5/CsdLean4/LF6/AmplitudeDamping.lean"
+        "https://github.com/zblore/csd-lean4/blob/b958212a9c0a24d51d1e02753477ed8f9d6437e5/CsdLean4/LF6/AmplitudeDamping.lean",
+        "https://github.com/zblore/csd-lean4/blob/b958212a9c0a24d51d1e02753477ed8f9d6437e5/CsdLean4/Mathlib/QuantumInfo/PhaseEstimation.lean"
       ],
-      "notes": "Selected declarations only. Selected unchanged from v1.5.0-c2-support. For an explicit 2×2 complex matrix map, population decays with exp(−γt) and off-diagonal coherence with exp(−γt/2). The selected results prove trace preservation, composition, and the positive-rate limits of the excited and one off-diagonal entry. Complete positivity and the GKSL generator theorem lie outside this selection. Human scientific review pending."
+      "notes": "Selected declarations only. Selected unchanged from v1.5.0-c2-support. For an explicit 2×2 complex matrix map, population decays with exp(−γt) and off-diagonal coherence with exp(−γt/2). The selected results prove trace preservation, composition, and the positive-rate limits of the excited and one off-diagonal entry. Complete positivity and the GKSL generator theorem lie outside this selection. Human scientific review pending. Also selected unchanged at the same pin: CsdLean4/Mathlib/QuantumInfo/{Register,Fourier,PhaseEstimation}.lean for exact phase-estimation readout and the 4/π² bound (QI-140). The controlled-U kickback is not covered."
     }
   ],
   "gaps": []

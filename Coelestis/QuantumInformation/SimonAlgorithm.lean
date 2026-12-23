@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import CoelestisShared.QuantumBits
 
 /-!
 # QI-22 · Simon's algorithm (proof)
@@ -98,48 +99,24 @@ noncomputable def simonProb {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype β
 
 /-! ### Elementary facts about bits -/
 
-private lemma simon_zmod2_cases (a : ZMod 2) : a = 0 ∨ a = 1 := by
-  revert a; decide
-
 private lemma simonSign_eq_ofReal (b : ZMod 2) : simonSign b = (simonRSign b : ℂ) := by
   unfold simonSign simonRSign; split_ifs <;> simp
 
 private lemma simonSign_add (a b : ZMod 2) : simonSign (a + b) = simonSign a * simonSign b := by
-  rcases simon_zmod2_cases a with rfl | rfl <;> rcases simon_zmod2_cases b with rfl | rfl <;>
+  rcases CoelestisShared.QuantumBits.zmod2_cases a with rfl | rfl <;> rcases CoelestisShared.QuantumBits.zmod2_cases b with rfl | rfl <;>
     simp [simonSign, show (1 : ZMod 2) + 1 = 0 from rfl]
 
 private lemma simonRSign_add (a b : ZMod 2) :
     simonRSign (a + b) = simonRSign a * simonRSign b := by
-  rcases simon_zmod2_cases a with rfl | rfl <;> rcases simon_zmod2_cases b with rfl | rfl <;>
+  rcases CoelestisShared.QuantumBits.zmod2_cases a with rfl | rfl <;> rcases CoelestisShared.QuantumBits.zmod2_cases b with rfl | rfl <;>
     simp [simonRSign, show (1 : ZMod 2) + 1 = 0 from rfl]
 
 private lemma star_simonSign (a : ZMod 2) : star (simonSign a) = simonSign a := by
-  rcases simon_zmod2_cases a with rfl | rfl <;> simp [simonSign]
+  rcases CoelestisShared.QuantumBits.zmod2_cases a with rfl | rfl <;> simp [simonSign]
 
 private lemma simonSign_zero : simonSign 0 = 1 := by simp [simonSign]
 
 private lemma simonSign_one : simonSign 1 = -1 := by simp [simonSign]
-
-private lemma simon_sqrt2_pow_sq (n : ℕ) :
-    ((Real.sqrt 2 : ℂ)) ^ n * ((Real.sqrt 2 : ℂ)) ^ n = 2 ^ n := by
-  rw [← mul_pow, ← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]
-  simp
-
-private lemma simon_sqrt2_pow_ne_zero (n : ℕ) : ((Real.sqrt 2 : ℂ)) ^ n ≠ 0 := by
-  apply pow_ne_zero
-  exact_mod_cast (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne'
-
-private lemma simon_neg_eq_self {n : ℕ} (z : Fin n → ZMod 2) : -z = z :=
-  funext fun i => ZMod.neg_eq_self_mod_two (z i)
-
-private lemma simon_eq_of_add_eq_zero {n : ℕ} {x z : Fin n → ZMod 2} (h : x + z = 0) :
-    x = z := by
-  rw [← simon_neg_eq_self z, ← sub_eq_add_neg] at h
-  exact sub_eq_zero.mp h
-
-private lemma simon_add_self {n : ℕ} (x : Fin n → ZMod 2) : x + x = 0 := by
-  have h := add_neg_cancel x
-  rwa [simon_neg_eq_self] at h
 
 /-- Character orthogonality on `(ZMod 2)ⁿ`: `∑ₓ (−1)^{t·x} = 2ⁿ` if `t = 0` and `0` otherwise. -/
 theorem simon_sum_sign_dotProduct {n : ℕ} (t : Fin n → ZMod 2) :
@@ -151,7 +128,7 @@ theorem simon_sum_sign_dotProduct {n : ℕ} (t : Fin n → ZMod 2) :
       by_contra h
       push Not at h
       exact ht (funext h)
-    have hti : t i = 1 := (simon_zmod2_cases (t i)).resolve_left hi
+    have hti : t i = 1 := (CoelestisShared.QuantumBits.zmod2_cases (t i)).resolve_left hi
     have hEquiv := Equiv.sum_comp (Equiv.addRight (Pi.single i (1 : ZMod 2) : Fin n → ZMod 2))
       (fun x => simonSign (t ⬝ᵥ x))
     have hShift : ∑ x : Fin n → ZMod 2, simonSign (t ⬝ᵥ x)
@@ -174,15 +151,15 @@ theorem simonHadamard_mul_self (n : ℕ) : simonHadamard n * simonHadamard n = 1
         = ((2 : ℂ) ^ n)⁻¹ * simonSign ((x + z) ⬝ᵥ y) := by
     intro y
     simp only [simonHadamard, Matrix.of_apply]
-    rw [add_dotProduct, simonSign_add, dotProduct_comm y z, ← simon_sqrt2_pow_sq n]
-    have := simon_sqrt2_pow_ne_zero n
+    rw [add_dotProduct, simonSign_add, dotProduct_comm y z, ← CoelestisShared.QuantumBits.sqrt2_pow_sq n]
+    have := CoelestisShared.QuantumBits.sqrt2_pow_ne_zero n
     field_simp
   rw [Finset.sum_congr rfl (fun y _ => hEq y), ← Finset.mul_sum, simon_sum_sign_dotProduct]
   by_cases h : x = z
   · subst h
-    simp only [simon_add_self x, ↓reduceIte]
+    simp only [CoelestisShared.QuantumBits.bv_add_self x, ↓reduceIte]
     exact inv_mul_cancel₀ (pow_ne_zero n two_ne_zero)
-  · simp only [mt simon_eq_of_add_eq_zero h, h, ↓reduceIte, mul_zero]
+  · simp only [mt CoelestisShared.QuantumBits.bv_eq_of_add_eq_zero h, h, ↓reduceIte, mul_zero]
 
 /-- `H^⊗n` is unitary. -/
 theorem simonHadamard_mem_unitaryGroup (n : ℕ) :
@@ -263,8 +240,8 @@ theorem simonOutput_apply {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype β] 
   · have hfx : (b - f x = 0) ↔ f x = b := by rw [sub_eq_zero, eq_comm]
     simp only [simonKet, simonHadamard, Matrix.of_apply, dotProduct_zero, simonSign_zero,
       Pi.single_apply, Prod.mk.injEq, true_and, hfx]
-    have h2 := simon_sqrt2_pow_sq n
-    have hne := simon_sqrt2_pow_ne_zero n
+    have h2 := CoelestisShared.QuantumBits.sqrt2_pow_sq n
+    have hne := CoelestisShared.QuantumBits.sqrt2_pow_ne_zero n
     split_ifs
     · rw [← h2]; field_simp
     · simp
@@ -354,7 +331,7 @@ theorem simonProb_of_promise {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype �
       intro h
       apply hs
       have := congrArg (fun z => x + z) h
-      simpa [← add_assoc, simon_add_self] using this.symm
+      simpa [← add_assoc, CoelestisShared.QuantumBits.bv_add_self] using this.symm
     have hsplit : ∀ x' : Fin n → ZMod 2,
         (if f x = f x' then simonRSign (y ⬝ᵥ (x + x')) else 0)
           = (if x' = x then simonRSign (y ⬝ᵥ (x + x')) else 0)
@@ -369,7 +346,7 @@ theorem simonProb_of_promise {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype �
         · simp only [h1, h2, or_self, ↓reduceIte, add_zero]
     rw [Finset.sum_congr rfl fun x' _ => hsplit x', Finset.sum_add_distrib,
       Finset.sum_ite_eq', Finset.sum_ite_eq']
-    simp only [Finset.mem_univ, ite_true, simon_add_self, dotProduct_zero, ← add_assoc,
+    simp only [Finset.mem_univ, ite_true, CoelestisShared.QuantumBits.bv_add_self, dotProduct_zero, ← add_assoc,
       zero_add, dotProduct_comm y s]
     simp [simonRSign]
   rw [Finset.sum_congr rfl fun x _ => hInner x, Finset.sum_const, nsmul_eq_mul,
@@ -380,7 +357,7 @@ theorem simonProb_of_promise {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype �
   · simp only [hsy, ite_true, simonRSign]
     field_simp
     ring
-  · have h1 : s ⬝ᵥ y = 1 := (simon_zmod2_cases _).resolve_left hsy
+  · have h1 : s ⬝ᵥ y = 1 := (CoelestisShared.QuantumBits.zmod2_cases _).resolve_left hsy
     simp [h1, simonRSign]
 
 /-- **Injective `f` (the case `s = 0`).** Every outcome has probability `2⁻ⁿ`. -/
@@ -395,7 +372,7 @@ theorem simonProb_of_injective {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype
     have hiff : ∀ x', f x = f x' ↔ x = x' := fun x' => hInj.eq_iff
     simp only [hiff]
     rw [Finset.sum_ite_eq]
-    simp [simon_add_self, simonRSign]
+    simp [CoelestisShared.QuantumBits.bv_add_self, simonRSign]
   rw [Finset.sum_congr rfl fun x _ => hInner x, Finset.sum_const, nsmul_eq_mul,
     simon_card_univ]
   field_simp
@@ -410,7 +387,7 @@ theorem simon_card_orthogonal {n : ℕ} (s : Fin n → ZMod 2) (hs : s ≠ 0) :
     refine Finset.sum_congr rfl fun y _ => ?_
     by_cases h : s ⬝ᵥ y = 0
     · simp [h, simonSign_zero]; norm_num
-    · have h1 : s ⬝ᵥ y = 1 := (simon_zmod2_cases _).resolve_left h
+    · have h1 : s ⬝ᵥ y = 1 := (CoelestisShared.QuantumBits.zmod2_cases _).resolve_left h
       simp [h1, simonSign_one]
   rw [Finset.sum_add_distrib, hChar, Finset.sum_ite, Finset.sum_const_zero, add_zero,
     Finset.sum_const, nsmul_eq_mul] at hSum
@@ -468,7 +445,7 @@ theorem simon_recovery {n : ℕ} (s : Fin n → ZMod 2) (hs : s ≠ 0)
   · intro ht
     obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ hsne).mp hDim ⟨t, (hker t).mpr ht⟩
     have hc' : c • s = t := congrArg Subtype.val hc
-    rcases simon_zmod2_cases c with rfl | rfl
+    rcases CoelestisShared.QuantumBits.zmod2_cases c with rfl | rfl
     · left; rw [← hc', zero_smul]
     · right; rw [← hc', one_smul]
   · rintro (rfl | rfl)

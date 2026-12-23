@@ -24,29 +24,29 @@ namespace Coelestis.Electrochemistry.Test
 open Real Filter Topology Stoodfast.Chemistry.Grahame Stoodfast.Chemistry.Electrolyte
 
 /-- Amplitude `w = tanh(p/4)` of the Gouy–Chapman profile starting at potential `p`. -/
-def gcAmp (p : ℝ) : ℝ := (exp (p / 2) - 1) / (exp (p / 2) + 1)
+private def gcAmp (p : ℝ) : ℝ := (exp (p / 2) - 1) / (exp (p / 2) + 1)
 
 /-- Explicit Gouy–Chapman profile for `ψ'' = sinh ψ` starting at `p`. -/
-def gcProfile (p y : ℝ) : ℝ :=
+private def gcProfile (p y : ℝ) : ℝ :=
   2 * log ((1 + gcAmp p * exp (-y)) / (1 - gcAmp p * exp (-y)))
 
 /-- Its field `ψ' = −2 sinh(ψ/2)`. -/
-def gcField (p y : ℝ) : ℝ := -2 * sinh (gcProfile p y / 2)
+private def gcField (p y : ℝ) : ℝ := -2 * sinh (gcProfile p y / 2)
 
-lemma abs_gcAmp_lt_one (p : ℝ) : |gcAmp p| < 1 := by
+private lemma abs_gcAmp_lt_one (p : ℝ) : |gcAmp p| < 1 := by
   have h := exp_pos (p / 2)
   unfold gcAmp
   rw [abs_div, abs_of_pos (by linarith : (0 : ℝ) < exp (p / 2) + 1), div_lt_one (by linarith),
     abs_lt]
   constructor <;> linarith
 
-lemma abs_amp_lt_one (p : ℝ) {y : ℝ} (hy : 0 ≤ y) : |gcAmp p * exp (-y)| < 1 := by
+private lemma abs_amp_lt_one (p : ℝ) {y : ℝ} (hy : 0 ≤ y) : |gcAmp p * exp (-y)| < 1 := by
   rw [abs_mul, abs_of_pos (exp_pos _)]
   have : exp (-y) ≤ 1 := exp_le_one_iff.mpr (by linarith)
   calc |gcAmp p| * exp (-y) ≤ |gcAmp p| * 1 := by gcongr
     _ < 1 := by simpa using abs_gcAmp_lt_one p
 
-lemma gcProfile_zero (p : ℝ) : gcProfile p 0 = p := by
+private lemma gcProfile_zero (p : ℝ) : gcProfile p 0 = p := by
   have h := exp_pos (p / 2)
   unfold gcProfile gcAmp
   rw [neg_zero, exp_zero, mul_one]
@@ -55,7 +55,7 @@ lemma gcProfile_zero (p : ℝ) : gcProfile p 0 = p := by
     field_simp; ring
   rw [this, log_exp]; ring
 
-lemma sinh_half_gcProfile (p y : ℝ) (hy : 0 ≤ y) :
+private lemma sinh_half_gcProfile (p y : ℝ) (hy : 0 ≤ y) :
     sinh (gcProfile p y / 2) =
       2 * (gcAmp p * exp (-y)) / ((1 - gcAmp p * exp (-y)) * (1 + gcAmp p * exp (-y))) := by
   have hw := abs_lt.mp (abs_amp_lt_one p hy)
@@ -66,7 +66,7 @@ lemma sinh_half_gcProfile (p y : ℝ) (hy : 0 ≤ y) :
   rw [this, sinh_eq, exp_log (by positivity), exp_neg, exp_log (by positivity)]
   field_simp; ring
 
-lemma gcProfile_hasDerivAt (p : ℝ) {y : ℝ} (hy : 0 ≤ y) :
+private lemma gcProfile_hasDerivAt (p : ℝ) {y : ℝ} (hy : 0 ≤ y) :
     HasDerivAt (gcProfile p) (gcField p y) y := by
   have hw := abs_lt.mp (abs_amp_lt_one p hy)
   have hW : HasDerivAt (fun y => gcAmp p * exp (-y)) (-(gcAmp p * exp (-y))) y := by
@@ -83,7 +83,7 @@ lemma gcProfile_hasDerivAt (p : ℝ) {y : ℝ} (hy : 0 ≤ y) :
   field_simp
   ring
 
-lemma gcField_hasDerivAt (p : ℝ) {y : ℝ} (hy : 0 ≤ y) :
+private lemma gcField_hasDerivAt (p : ℝ) {y : ℝ} (hy : 0 ≤ y) :
     HasDerivAt (gcField p)
       (-(chargeDensity ![1, -1] ![1 / 2, 1 / 2] 1 1 1 1 (gcProfile p y)) / (1 * 1)) y := by
   rw [chargeDensity_zz]
@@ -96,7 +96,7 @@ lemma gcField_hasDerivAt (p : ℝ) {y : ℝ} (hy : 0 ≤ y) :
   rw [hs]
   ring
 
-lemma gcProfile_flat (p : ℝ) :
+private lemma gcProfile_flat (p : ℝ) :
     FlatDoubleLayer 1 1 (1 / 2) 1 1 1 1 1 (gcProfile p) (gcField p) := by
   have hw : Tendsto (fun y => gcAmp p * exp (-y)) atTop (𝓝 0) := by
     simpa using (tendsto_exp_neg_atTop_nhds_zero).const_mul (gcAmp p)
@@ -116,28 +116,28 @@ lemma gcProfile_flat (p : ℝ) :
   simpa [Function.comp_def] using this
 
 /-- Witness family: diffuse-layer potential at electrode potential `E`. -/
-def sternPd (E : ℝ) : ℝ :=
+private def sternPd (E : ℝ) : ℝ :=
   Classical.choose (sternDrop_surjective (eps0 := 1) (eps_r := 1) (c := 1 / 2) (N_A := 1)
     (z := 1) (e := 1) (k_B := 1) (T := 1) (C := 1) one_pos one_pos one_pos one_pos one_pos E)
 
-lemma sternPd_spec (E : ℝ) : grahame 1 1 (1 / 2) 1 1 1 1 1 (sternPd E) / 1 + sternPd E = E :=
+private lemma sternPd_spec (E : ℝ) : grahame 1 1 (1 / 2) 1 1 1 1 1 (sternPd E) / 1 + sternPd E = E :=
   Classical.choose_spec (sternDrop_surjective (eps0 := 1) (eps_r := 1) (c := 1 / 2) (N_A := 1)
     (z := 1) (e := 1) (k_B := 1) (T := 1) (C := 1) one_pos one_pos one_pos one_pos one_pos E)
 
-lemma grahame_unit (p : ℝ) : grahame 1 1 (1 / 2) 1 1 1 1 1 p = 2 * sinh (p / 2) := by
+private lemma grahame_unit (p : ℝ) : grahame 1 1 (1 / 2) 1 1 1 1 1 p = 2 * sinh (p / 2) := by
   unfold grahame
   rw [show (8 : ℝ) * 1 * 1 * (1 / 2) * 1 * 1 * 1 = 2 ^ 2 by norm_num, sqrt_sq (by norm_num)]
   ring_nf
 
 /-- Witness family: metal charge, compact-layer potential and diffuse layer at potential `E`. -/
-def sternσ (E : ℝ) : ℝ := grahame 1 1 (1 / 2) 1 1 1 1 1 (sternPd E)
-def sternφ (E x : ℝ) : ℝ := E - sternσ E * x
-def sternψ (E : ℝ) : ℝ → ℝ := gcProfile (sternPd E)
-def sternψ' (E : ℝ) : ℝ → ℝ := gcField (sternPd E)
+private def sternσ (E : ℝ) : ℝ := grahame 1 1 (1 / 2) 1 1 1 1 1 (sternPd E)
+private def sternφ (E x : ℝ) : ℝ := E - sternσ E * x
+private def sternψ (E : ℝ) : ℝ → ℝ := gcProfile (sternPd E)
+private def sternψ' (E : ℝ) : ℝ → ℝ := gcField (sternPd E)
 
 /-- **Non-vacuity**: at every electrode potential the witness is a Stern double layer with
 `φ(0) = E`, so the hypotheses of EC-21.3–EC-21.5 hold together (for every `E₀`). -/
-theorem sternFamily_spec (E : ℝ) :
+private theorem sternFamily_spec (E : ℝ) :
     SternLayer 1 1 (1 / 2) 1 1 1 1 1 1 1 (sternσ E) (sternφ E) (sternψ E) (sternψ' E) ∧
       sternφ E 0 = E := by
   have hspec := sternPd_spec E
@@ -160,16 +160,16 @@ example (E0 : ℝ) := stern_differential_capacitance (σ := sternσ) (φ := ster
   one_pos one_pos one_pos (Eventually.of_forall sternFamily_spec)
 
 /-- Known answer: in these units `C_GC(0) = 1` and `C_H = 1`. -/
-theorem gcCapacitance_unit_zero : gcCapacitance 1 1 (1 / 2) 1 1 1 1 1 0 = 1 := by
+private theorem gcCapacitance_unit_zero : gcCapacitance 1 1 (1 / 2) 1 1 1 1 1 0 = 1 := by
   unfold gcCapacitance
   rw [show (8 : ℝ) * 1 * 1 * (1 / 2) * 1 * 1 * 1 = 2 ^ 2 by norm_num, sqrt_sq (by norm_num)]
   simp
 
-theorem helmholtzCapacitance_unit : helmholtzCapacitance 1 1 = 1 := by
+private theorem helmholtzCapacitance_unit : helmholtzCapacitance 1 1 = 1 := by
   simp [helmholtzCapacitance]
 
 /-- The potential of zero charge of the witness is `E = 0` (diffuse potential `0`). -/
-lemma sternPd_zero : sternPd 0 = 0 := by
+private lemma sternPd_zero : sternPd 0 = 0 := by
   have h := sternPd_spec 0
   have h0 : grahame 1 1 (1 / 2) 1 1 1 1 1 0 / 1 + 0 = 0 := by simp [grahame]
   exact (sternDrop_strictMono (C := 1) one_pos one_pos one_half_pos one_pos one_pos one_pos
@@ -177,7 +177,7 @@ lemma sternPd_zero : sternPd 0 = 0 := by
 
 /-- **Known answer** (series law): with `C_H = C_GC = 1` at the potential of zero charge,
 `C_d = dσ/dE = 1/2`. -/
-theorem stern_witness_capacitance : HasDerivAt sternσ (1 / 2) 0 := by
+private theorem stern_witness_capacitance : HasDerivAt sternσ (1 / 2) 0 := by
   have h := stern_differential_capacitance (σ := sternσ) (φ := sternφ) (ψ := sternψ)
     (ψ' := sternψ') (E0 := 0) one_pos one_pos one_half_pos one_pos one_pos one_pos one_pos
     one_pos one_pos one_pos (Eventually.of_forall sternFamily_spec)

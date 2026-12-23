@@ -35,9 +35,9 @@ example : widomAlpha (1 / 2) + 2 * widomBeta (1 / 2) (3 / 4) + widomGamma (1 / 2
     widom_griffiths (by norm_num) (by norm_num)⟩
 
 /-- A homogeneous free energy with `a_t = 1/2`, `a_h = 1/4`. -/
-def fTest (t h : ℝ) : ℝ := t ^ 2 + t * h ^ 2
+private def fTest (t h : ℝ) : ℝ := t ^ 2 + t * h ^ 2
 
-theorem fTest_hom : ∀ l : ℝ, 0 < l → ∀ t h : ℝ,
+private theorem fTest_hom : ∀ l : ℝ, 0 < l → ∀ t h : ℝ,
     fTest (l ^ (1 / 2 : ℝ) * t) (l ^ (1 / 4 : ℝ) * h) = l * fTest t h := by
   intro l hl t h
   have h2 : (l ^ (1 / 2 : ℝ)) ^ 2 = l := by
@@ -55,7 +55,7 @@ example : (0 : ℝ) < 1 / 2 ∧ (0 : ℝ) < 1 / 4 ∧ (1 / 4 : ℝ) < 1 ∧
   ⟨by norm_num, by norm_num, by norm_num, fTest_hom⟩
 
 /-- Test 4: the susceptibility of `fTest` is `−2t`. -/
-theorem fTest_susceptibility (t : ℝ) : scalingSusceptibility fTest t 0 = -2 * t := by
+private theorem fTest_susceptibility (t : ℝ) : scalingSusceptibility fTest t 0 = -2 * t := by
   have hd : deriv (fTest t) = fun h => 2 * t * h := by
     funext h
     have hsq : HasDerivAt (fun x : ℝ => x * x) (1 * h + h * 1) h :=

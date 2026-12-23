@@ -3,7 +3,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 
 /-!
-# MR-24 · Shockley–Read–Hall recombination through a single trap level (statement)
+# MR-23 · Shockley–Read–Hall recombination through a single trap level (statement)
 
 **Theory.** Recombination of electrons and holes through a single kind of trap (deep level) in the
 gap of a non-degenerate semiconductor (Shockley and Read 1952; Hall 1952). A trap of density

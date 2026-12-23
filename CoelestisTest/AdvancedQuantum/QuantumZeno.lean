@@ -18,16 +18,16 @@ open Matrix Filter Topology
 namespace Coelestis.AdvancedQuantum.Test
 
 /-- Pauli `σₓ`. -/
-def sigmaX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+private def sigmaX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
 
 /-- The state `|0⟩`. -/
-def ket0 : Fin 2 → ℂ := ![1, 0]
+private def ket0 : Fin 2 → ℂ := ![1, 0]
 
-theorem sigmaX_isHermitian : sigmaX.IsHermitian := by
+private theorem sigmaX_isHermitian : sigmaX.IsHermitian := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [sigmaX]
 
-theorem ket0_unit : star ket0 ⬝ᵥ ket0 = 1 := by
+private theorem ket0_unit : star ket0 ⬝ᵥ ket0 = 1 := by
   simp [ket0, dotProduct, Fin.sum_univ_two]
 
 /-- Test 1: the hypotheses hold together. -/
@@ -39,11 +39,11 @@ example : projector ket0 = !![1, 0; 0, 0] := by
   fin_cases i <;> fin_cases j <;> simp [projector, ket0, vecMulVec]
 
 /-- Test 2: `⟨0|σₓ|0⟩ = 0`. -/
-theorem energyMean_sigmaX : energyMean sigmaX ket0 = 0 := by
+private theorem energyMean_sigmaX : energyMean sigmaX ket0 = 0 := by
   simp [energyMean, sigmaX, ket0, dotProduct, mulVec, Fin.sum_univ_two]
 
 /-- Test 2: `(Δσₓ)² = 1` in `|0⟩`. -/
-theorem energyVariance_sigmaX : energyVariance sigmaX ket0 = 1 := by
+private theorem energyVariance_sigmaX : energyVariance sigmaX ket0 = 1 := by
   rw [energyVariance, energyMean_sigmaX]
   simp [sigmaX, ket0, dotProduct, mulVec, Fin.sum_univ_two]
 

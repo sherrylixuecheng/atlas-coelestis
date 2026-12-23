@@ -20,11 +20,11 @@ open Coelestis.Inorganic
 
 private theorem sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
 
-theorem octahedral_unit (l : Fin 6) :
+private theorem octahedral_unit (l : Fin 6) :
     octahedral l 0 ^ 2 + octahedral l 1 ^ 2 + octahedral l 2 ^ 2 = 1 := by
   fin_cases l <;> simp [octahedral]
 
-theorem tetrahedral_unit (l : Fin 4) :
+private theorem tetrahedral_unit (l : Fin 4) :
     tetrahedral l 0 ^ 2 + tetrahedral l 1 ^ 2 + tetrahedral l 2 ^ 2 = 1 := by
   have h3 : (Real.sqrt 3)⁻¹ ^ 2 = 1 / 3 := by rw [inv_pow, sqrt3_sq]; norm_num
   fin_cases l <;> simp [tetrahedral, h3] <;> norm_num

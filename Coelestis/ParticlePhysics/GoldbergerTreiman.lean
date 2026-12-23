@@ -2,7 +2,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
 
 /-!
-# Chiral-limit Goldberger–Treiman relation (PP-20)
+# Chiral-limit Goldberger–Treiman relation (PP-18)
 
 Let `t = q²` be the invariant momentum transfer, with the spacelike convention
 `t < 0`. Write the on-shell isovector axial-current form factors as `gA` for

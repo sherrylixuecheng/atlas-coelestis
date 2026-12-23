@@ -312,16 +312,6 @@ end Determinants
 
 section Calculus
 
-/-- A function with zero derivative within `[a, b]` is constant on `[a, b]`. -/
-private lemma const_of_deriv_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : ℝ → E} {a b : ℝ} (hf : ∀ t ∈ Icc a b, HasDerivWithinAt f 0 (Icc a b) t) :
-    ∀ t ∈ Icc a b, f t = f a := by
-  intro t ht
-  have h := norm_image_sub_le_of_norm_deriv_le_segment' (f' := fun _ => (0 : E)) (C := 0) hf
-    (fun _ _ => by simp) t ht
-  rw [zero_mul, norm_le_zero_iff, sub_eq_zero] at h
-  exact h
-
 /-- `Σ_ab A_ab B_ba = tr (A B)`. -/
 private lemma sum_mul_transpose_eq_trace (A B : Matrix (Fin M) (Fin M) ℂ) :
     ∑ a, ∑ b, A a b * B b a = (A * B).trace := by
@@ -663,8 +653,8 @@ theorem tdhf_conserved (h : Matrix (Fin M) (Fin M) ℂ)
     rw [← htr t]
     exact h1
   intro t ht
-  refine ⟨?_, const_of_deriv_zero htrd t ht⟩
-  have := const_of_deriv_zero hg t ht
+  refine ⟨?_, const_of_hasDerivWithinAt_zero htrd t ht⟩
+  have := const_of_hasDerivWithinAt_zero hg t ht
   simp only [hfEnergy]
   rw [this]
 

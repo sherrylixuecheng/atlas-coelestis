@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.FanoLineShape
 import Coelestis.AMOPhysics.FanoChannelElimination
 
-/-! Scope-closed algebraic Fano profile plus finite diagonal-channel elimination. -/
+/-! AM-61 · Scope-closed algebraic Fano profile plus finite diagonal-channel elimination. -/
 
 set_option autoImplicit false
 open scoped BigOperators

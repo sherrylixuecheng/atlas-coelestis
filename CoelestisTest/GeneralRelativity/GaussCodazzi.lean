@@ -24,14 +24,14 @@ open Coelestis.GeneralRelativity
 
 /-! ## Minkowski space -/
 
-lemma flat_family (n : ℕ) :
+private lemma flat_family (n : ℕ) :
     IsSpatialMetricFamily (fun _ : Fin (n + 1) → ℝ => (1 : Matrix (Fin n) (Fin n) ℝ)) Set.univ where
   isOpen := isOpen_univ
   symm _ _ := Matrix.transpose_one
   isUnit_det _ _ := by simp
   smooth _ _ := contDiffOn_const
 
-lemma flat_extrinsicCurvature {n : ℕ} (i j : Fin n) (x : Fin (n + 1) → ℝ) :
+private lemma flat_extrinsicCurvature {n : ℕ} (i j : Fin n) (x : Fin (n + 1) → ℝ) :
     extrinsicCurvature (fun _ : Fin (n + 1) → ℝ => (1 : Matrix (Fin n) (Fin n) ℝ)) i j x = 0 := by
   simp [extrinsicCurvature, pd_const]
 

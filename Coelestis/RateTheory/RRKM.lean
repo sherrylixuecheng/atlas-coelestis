@@ -138,7 +138,6 @@ theorem rrkm_classical_strictMonoOn {n : ℕ} (h : ℝ) (ν : Fin (n + 1) → �
   have hP : 0 < ∏ i, ν i := Finset.prod_pos fun i _ => hν i
   have hQ : 0 < ∏ i, νts i := Finset.prod_pos fun i _ => hνts i
   have ha0 : 0 < a := hE₀.trans ha
-  have hb0 : 0 < b := hE₀.trans hb
   apply mul_lt_mul_of_pos_left _ (div_pos hP hQ)
   have h1 : 0 ≤ 1 - E₀ / a := by
     rw [sub_nonneg, div_le_one ha0]; exact ha.le

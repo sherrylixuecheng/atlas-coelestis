@@ -12,9 +12,9 @@ namespace Coelestis.Plasma.Test
 open Complex
 
 /-- The unit vector along `z`. -/
-noncomputable abbrev alfvenEz : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 2 1
+private noncomputable abbrev alfvenEz : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 2 1
 /-- The unit vector along `x`. -/
-noncomputable abbrev alfvenEx : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1
+private noncomputable abbrev alfvenEx : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1
 
 /-- Direct witness, independent of the proofs: with `μ₀ = ρ₀ = 1`, `B₀ = k = ẑ`, `ω = 1`,
 the shear wave `δv = x̂`, `δb = −x̂`, `δp = 0` solves the amplitude equations. -/

@@ -20,12 +20,12 @@ open ChemPaperLib.StatisticalMechanics.BoltzmannGibbs
 open Coelestis.ClassicalDynamics
 
 /-- Two levels, at energy `0` and `1`. -/
-def E2 : Bool → ℝ := fun b => if b then 1 else 0
+private def E2 : Bool → ℝ := fun b => if b then 1 else 0
 
 /-- Coupling family `U_λ = λ E`. -/
-def U2 : ℝ → Bool → ℝ := fun l x => l * E2 x
+private def U2 : ℝ → Bool → ℝ := fun l x => l * E2 x
 
-theorem U2_hasDerivAt (l : ℝ) (x : Bool) : HasDerivAt (fun s => U2 s x) (E2 x) l := by
+private theorem U2_hasDerivAt (l : ℝ) (x : Bool) : HasDerivAt (fun s => U2 s x) (E2 x) l := by
   simpa [U2] using (hasDerivAt_id l).mul_const (E2 x)
 
 /-- Test 1: the hypotheses of `freeEnergy_sub_eq_integral_canonicalAvg` are satisfiable. -/
@@ -34,12 +34,12 @@ example : ∃ (U dU : ℝ → Bool → ℝ),
       ∀ x, ContinuousOn (fun l => dU l x) (Set.Icc 0 1) :=
   ⟨U2, fun _ => E2, fun l _ x => U2_hasDerivAt l x, fun _ => continuousOn_const⟩
 
-theorem U2_zero : U2 0 = fun _ => 0 := by funext x; simp [U2]
+private theorem U2_zero : U2 0 = fun _ => 0 := by funext x; simp [U2]
 
-theorem U2_one : U2 1 = E2 := by funext x; simp [U2]
+private theorem U2_one : U2 1 = E2 := by funext x; simp [U2]
 
 /-- At `λ = 0` the canonical average of `E` is `1/2`. -/
-theorem canonicalAvg_U2_zero : canonicalAvg 1 (U2 0) E2 = 1 / 2 := by
+private theorem canonicalAvg_U2_zero : canonicalAvg 1 (U2 0) E2 = 1 / 2 := by
   rw [U2_zero]
   simp [canonicalAvg, boltz, Z, E2]
 
@@ -49,11 +49,11 @@ example : HasDerivAt (fun s => freeEnergy 1 (U2 s)) (1 / 2) 0 := by
     (fun x => U2_hasDerivAt 0 x)
   rwa [canonicalAvg_U2_zero] at h
 
-theorem freeEnergy_U2_zero : freeEnergy 1 (U2 0) = -Real.log 2 := by
+private theorem freeEnergy_U2_zero : freeEnergy 1 (U2 0) = -Real.log 2 := by
   rw [U2_zero]
   simp [freeEnergy, Z]
 
-theorem freeEnergy_U2_one : freeEnergy 1 (U2 1) = -Real.log (1 + Real.exp (-1)) := by
+private theorem freeEnergy_U2_one : freeEnergy 1 (U2 1) = -Real.log (1 + Real.exp (-1)) := by
   rw [U2_one]
   simp [freeEnergy, Z, E2, add_comm]
 

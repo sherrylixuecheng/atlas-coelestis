@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.LocalizedAcyclicRerootNeighborCorrespondence
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -117,7 +115,7 @@ theorem actualCutWalkState_start
   refine ⟨previous, oAtom, pAtom, SimpleGraph.Walk.nil, previousEq, oObserved,
     pObserved, validStart, SimpleGraph.Walk.IsPath.nil, ?_, ?_⟩
   · simpa [SimpleGraph.Walk.support_nil] using oNeP
-  · simp [SimpleGraph.Walk.penultimate_cons_nil]
+  · rfl
 
 /-- **One actual step preserves the general physical-cut state.**  The local correspondence of
 `LocalizedAcyclicRerootNeighborCorrespondence` gives the physical adjacency for the new current
@@ -165,7 +163,10 @@ theorem actualCutWalkState_step
   have fresh := MoleculeGraph.Acyclic.not_mem_support_of_adj_ne_penultimate
     input.moleculeGraph acyclic fullPath penultimateB adjacent wNeIncoming
   have fresh' : ¬ (w = pAtom ∨ w ∈ walkB.support) := by
-    simpa only [SimpleGraph.Walk.support_cons, List.mem_cons] using! fresh
+    rintro (same | present)
+    · rw [same] at fresh
+      exact fresh (SimpleGraph.Walk.start_mem_support _)
+    · exact fresh (List.mem_cons_of_mem _ present)
   have wNeP : w ≠ pAtom := fun same => fresh' (Or.inl same)
   have wNotWalk : w ∉ walkB.support := fun present => fresh' (Or.inr present)
   -- Extend the physical walk by the new physical edge.
@@ -342,7 +343,9 @@ theorem actualChildReachable_current_iff_cutBranch_general
       simpa [supportCons] using simple.support_nodup
     have chain : (oAtom :: rest).IsChain
         (fun a b => input.moleculeGraph.Adj a b) := by
-      simpa [supportCons] using! SimpleGraph.Walk.isChain_adj_support simpleWalk
+      have simplified := SimpleGraph.Walk.isChain_adj_support simpleWalk
+      simp [supportCons] at simplified ⊢
+      exact simplified
     have avoidCons : pAtom ∉ oAtom :: rest := by
       simpa [supportCons] using simpleAvoid
     have lastEq : (oAtom :: rest).getLast? = some w := by

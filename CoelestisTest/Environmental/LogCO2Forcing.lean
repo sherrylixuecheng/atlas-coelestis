@@ -2,7 +2,7 @@ import Coelestis.Environmental.LogCO2Forcing
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Tests for EG-10 · Logarithmic CO₂ radiative-forcing law
+# Tests for EG-08 · Logarithmic CO₂ radiative-forcing law
 
 1. **The hypotheses can hold together** (the statements are not vacuous): the Myhre forcing
    `F C = 5.35 ln (C / 280)` (pre-industrial reference 280 ppm) and the linear response
@@ -17,21 +17,21 @@ namespace Coelestis.Environmental.Test
 open Coelestis.Environmental
 
 /-- Myhre et al. forcing relative to 280 ppm, in W m⁻². -/
-noncomputable def myhreF (C : ℝ) : ℝ := 5.35 * Real.log (C / 280)
+private noncomputable def myhreF (C : ℝ) : ℝ := 5.35 * Real.log (C / 280)
 
 /-- Linear equilibrium response with `λ = 0.8 K per W m⁻²`. -/
-noncomputable def linT (C : ℝ) : ℝ := 0.8 * myhreF C
+private noncomputable def linT (C : ℝ) : ℝ := 0.8 * myhreF C
 
-theorem myhreF_hLog : ∀ C, 0 < C → myhreF C = 5.35 * Real.log (C / 280) := fun _ _ => rfl
+private theorem myhreF_hLog : ∀ C, 0 < C → myhreF C = 5.35 * Real.log (C / 280) := fun _ _ => rfl
 
-theorem linT_hLin : ∀ C, 0 < C → linT C = 0.8 * myhreF C := fun _ _ => rfl
+private theorem linT_hLin : ∀ C, 0 < C → linT C = 0.8 * myhreF C := fun _ _ => rfl
 
 /-- Test 1: the hypotheses of all three theorems hold together. -/
 example : (0 : ℝ) < 280 ∧ (∀ C, 0 < C → myhreF C = 5.35 * Real.log (C / 280)) ∧
     (∀ C, 0 < C → linT C = 0.8 * myhreF C) :=
   ⟨by norm_num, myhreF_hLog, linT_hLin⟩
 
-/-- Test 2a (known answer): doubling 280 → 560 ppm gives `5.35 ln 2`, from EG-10.2 with `n = 1`. -/
+/-- Test 2a (known answer): doubling 280 → 560 ppm gives `5.35 ln 2`, from EG-08.2 with `n = 1`. -/
 example : myhreF 560 = 5.35 * Real.log 2 := by
   have h := (co2Forcing_doubling (by norm_num : (0 : ℝ) < 280) myhreF_hLog).2 1
   norm_num at h ⊢

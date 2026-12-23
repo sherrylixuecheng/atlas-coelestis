@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Stokes' second problem: the oscillating plate
+# FL-53 · Stokes' second problem: the oscillating plate
 
 Theory: a viscous incompressible fluid fills the half-space `y > 0` above an infinite plate that
 oscillates in its own plane with velocity `U cos ωt`. For a unidirectional shear flow

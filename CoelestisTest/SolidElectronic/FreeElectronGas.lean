@@ -28,7 +28,7 @@ example : Tendsto (fun ℓ : ℝ => 2 * (planeWaveCount ℓ 1 : ℝ) / ℓ ^ 3) 
 example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 / 2 := ⟨one_pos, one_pos, by norm_num⟩
 
 /-- Test 2a: in a unit cube only `k = 0` lies in the unit Fermi sphere. -/
-theorem planeWaveCount_one_one : planeWaveCount 1 1 = 1 := by
+private theorem planeWaveCount_one_one : planeWaveCount 1 1 = 1 := by
   have h2pi : 1 < (2 * π / 1) ^ 2 := by nlinarith [pi_gt_three]
   have key : ∀ m : Fin 3 → ℤ,
       (2 * π / 1) ^ 2 * ∑ i, ((m i : ℤ) : ℝ) ^ 2 ≤ (1 : ℝ) ^ 2 ↔ m = 0 := by

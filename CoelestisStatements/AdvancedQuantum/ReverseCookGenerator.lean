@@ -11,6 +11,11 @@ has a strong asymptotic state. If such orbits occupy a set dense in the proposed
 scattering sector and the forward range is contained in that sector, the wave
 operator is complete there. The reverse propagation bound for specific
 Schrödinger potentials and identification of the scattering sector remain open.
+
+Convention: `H₀` and `V` are generators with the factor `-i` already absorbed, so
+`d/ds T s = T s ∘ H₀` and `d/ds U s y = -(H₀ + V) (U s y)`. For a unitary family `H₀` is
+skew-adjoint (`±i` times a Hermitian Hamiltonian, by time convention); do not substitute a
+Hermitian Hamiltonian directly.
 -/
 
 section
@@ -34,15 +39,7 @@ theorem reverseCook_cauchy {E F : Type*}
     (hDeriv : ∀ t > 1, HasDerivAt (fun s => (A s).symm y) (velocity t) t)
     (hDecay : ∀ t > 1, ‖velocity t‖ ≤ C * t ^ (-p)) :
     Cauchy (Filter.map (fun t => (A t).symm y) atTop) := by
-  have hMajor : IntegrableOn (fun t : ℝ => C * t ^ (-p)) (Ioi 1) :=
-    (integrableOn_Ioi_rpow_of_lt (show -p < -1 by linarith) zero_lt_one).const_mul C
-  have hInt : IntegrableOn velocity (Ioi 1) := by
-    apply hMajor.mono' hVelocity
-    filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-    exact hDecay t ht
-  rw [cauchy_map_iff_exists_tendsto]
-  exact ⟨_, tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi (a := 1)
-    (fun t ht => hDeriv t (mem_Ioi.mp ht)) hInt⟩
+  sorry
 
 /-- Reverse Cook bounds on a sector-dense set give asymptotic completeness for
 the supplied forward operator. -/
@@ -57,10 +54,7 @@ theorem reverseCook_complete {E F : Type*}
       (∀ t > 1, HasDerivAt (fun s => (A s).symm y) (velocity t) t) ∧
       ∀ t > 1, ‖velocity t‖ ≤ C * t ^ (-p)) :
     Set.range W = S := by
-  apply waveOperator_range_eq_of_dense_reverse_cauchy A W hForward hRange hDense
-  intro y hy
-  obtain ⟨velocity, C, p, hp, hVelocity, hDeriv, hDecay⟩ := hCook y hy
-  exact reverseCook_cauchy A y velocity C p hp hVelocity hDeriv hDecay
+  sorry
 
 end Coelestis.AdvancedQuantum
 
@@ -100,17 +94,8 @@ theorem reverseCook_generator_derivative (T U : ℝ → E ≃ₗᵢ[ℂ] E)
     (hU : HasDerivAt (fun s => U s y) (-((H₀ + V) (U t y))) t) :
     HasDerivAt (fun s => (reverseCookComparison T U s).symm y)
       (-(T t (V (U t y)))) t := by
-  change HasDerivAt (fun s => T s (U s y)) (-(T t (V (U t y)))) t
-  let R := ContinuousLinearMap.restrictScalarsL ℂ E E ℝ ℝ
-  have hTR := R.hasFDerivAt.comp_hasDerivAt t hT
-  refine (hTR.clm_apply hU).congr_deriv ?_
-  change T t (H₀ (U t y)) + T t (-((H₀ + V) (U t y))) = _
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply,
-    map_neg, map_add]
-  abel
+  sorry
 
-/-- Completeness from a reverse propagation bound expressed directly in terms of the
-interaction generator. The forward operator and the dense class of test vectors are supplied. -/
 /-- Completeness from a reverse propagation bound expressed directly in terms of the
 interaction generator. The forward operator and the dense class of test vectors are supplied. -/
 theorem reverseCook_complete_of_interaction_decay (T U : ℝ → E ≃ₗᵢ[ℂ] E) (H₀ V : E →L[ℂ] E)
@@ -123,17 +108,5 @@ theorem reverseCook_complete_of_interaction_decay (T U : ℝ → E ≃ₗᵢ[ℂ
     (hDecay : ∀ y ∈ D, ∃ C p : ℝ, 1 < p ∧
       ∀ t > 1, ‖V (U t y)‖ ≤ C * t ^ (-p)) :
     Set.range W = S := by
-  apply reverseCook_complete (reverseCookComparison T U) W hForward hRange hDense
-  intro y hy
-  obtain ⟨C, p, hp, hBound⟩ := hDecay y hy
-  let d (t : ℝ) := -(T t (V (U t y)))
-  have hTc : Continuous (fun s => (T s).toContinuousLinearEquiv.toContinuousLinearMap) :=
-    continuous_iff_continuousAt.mpr fun t => (hT t).continuousAt
-  have hUc : Continuous (fun s => U s y) :=
-    continuous_iff_continuousAt.mpr fun t => (hU y t).continuousAt
-  have hd : Continuous d := by
-    exact (hTc.clm_apply (V.continuous.comp hUc)).neg
-  refine ⟨d, C, p, hp, hd.aestronglyMeasurable, fun t _ =>
-    reverseCook_generator_derivative T U H₀ V y t (hT t) (hU y t), fun t ht => ?_⟩
-  simpa [d] using hBound t ht
+  sorry
 end Coelestis.AdvancedQuantum

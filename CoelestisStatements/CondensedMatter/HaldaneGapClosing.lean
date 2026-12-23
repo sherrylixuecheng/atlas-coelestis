@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-!
-# Haldane model gap-closing locus (CD-50, related to CD-14)
+# Haldane model gap-closing locus (CD-49, related to CD-14)
 
 Use the real and imaginary parts of two unit Bloch phases. The in-plane
 coefficients of the honeycomb Hamiltonian are proportional to the real

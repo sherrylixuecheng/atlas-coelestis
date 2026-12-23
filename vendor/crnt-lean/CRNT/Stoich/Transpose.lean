@@ -61,7 +61,7 @@ theorem finrank_range_stoichTransposeMap (N : Network S) :
     Module.finrank ℝ (LinearMap.range N.stoichTransposeMap) = N.stoichRank := by
   calc
     Module.finrank ℝ (LinearMap.range N.stoichTransposeMap)
-        = N.reactionStoichMatrixᵀ.rank := by rw [← Matrix.finrank_range_mulVecLin]; rfl
+        = N.reactionStoichMatrixᵀ.rank := Matrix.finrank_range_mulVecLin N.reactionStoichMatrixᵀ
     _ = N.reactionStoichMatrix.rank := Matrix.rank_transpose N.reactionStoichMatrix
     _ = Module.finrank ℝ (LinearMap.range N.reactionStoichMatrix.mulVecLin) := (Matrix.finrank_range_mulVecLin _).symm
     _ = Module.finrank ℝ (LinearMap.range N.stoichMap) := by

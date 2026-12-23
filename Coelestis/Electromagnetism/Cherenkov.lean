@@ -47,14 +47,14 @@ signal front in a dispersive medium.
 `n v > c` the explicit point `z − v s = |ρ| / γ`, `γ = √(n²v²/c² − 1)`, is stationary; the lower bound is
 Cauchy–Schwarz `w + |ρ| γ ≤ √(w² + ρ²) √(1 + γ²)`.
 
-**Not covered.** The derivation of the Frank–Tamm formula itself (separate entry EL-45): the Fourier-space field of a
+**Not covered.** The derivation of the Frank–Tamm formula itself (separate entry EL-44): the Fourier-space field of a
 uniformly moving charge in a dispersive medium, the radiation condition, the large-distance (Hankel)
 asymptotics or the Plemelj prescription of the transverse-momentum integral, and the energy flux
 through a cylinder around the path. Also not covered: the link to the Liénard–Wiechert potentials of
 EL-14 (stated there only for subluminal motion in vacuum), polarization of the emitted field,
 absorption, magnetic media, finite path length and transition radiation.
 
-Catalogue id EL-21; the Frank–Tamm derivation is the separate todo entry EL-45.
+Catalogue id EL-21; the Frank–Tamm derivation is the separate todo entry EL-44.
 -/
 
 namespace Coelestis.Electromagnetism

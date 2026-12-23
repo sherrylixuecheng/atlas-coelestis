@@ -18,6 +18,8 @@ dipole `⟨0|μ|1⟩ = m` and no permanent dipole, so `H(F) = [[0, −F m], [−
    evaluates to `−2|m|²/Δ`, and `2|m|²/Δ` is the energy-derivative polarizability (RS-04.8).
 -/
 
+set_option autoImplicit false
+
 namespace Coelestis.Response.Test
 
 open Matrix Filter
@@ -73,5 +75,26 @@ example {Δ : ℝ} (hΔ : 0 < Δ) (m : ℂ) (α : Matrix (Fin 1) (Fin 1) ℝ) :
       α = Matrix.of fun _ _ => 2 * Complex.normSq m / Δ := by
   rw [isFieldPolarizability_iff _ _ 0 (twoLevel_hermitian m) (twoLevel_ground hΔ)]
   constructor <;> rintro rfl <;> ext a b <;> simp [twoLevel_alpha]
+
+/-- Test 5 (concrete known answer): `Δ = 4`, `m = 1`, `F = 3/2` gives
+`E₀ = (4 − √(16 + 9)) / 2 = −1/2`. -/
+example :
+    fieldGroundEnergy (twoLevelEnergies 4) (twoLevelDipole 1) (fun _ => 3 / 2) = -1 / 2 := by
+  rw [twoLevel_fieldGroundEnergy (by norm_num)]
+  have h : √((4 : ℝ) ^ 2 + 4 * Complex.normSq 1 * (3 / 2) ^ 2) = 5 := by
+    rw [Complex.normSq_one, show (4 : ℝ) ^ 2 + 4 * 1 * (3 / 2) ^ 2 = 5 ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  simp only [twoLevelE]
+  rw [h]
+  norm_num
+
+/-- Test 6 (concrete curvature): `Δ = 2`, `m = 1` gives `E₀''(0) = −2·1/2 = −1`. -/
+example :
+    HasDerivAt (deriv (fun t => fieldGroundEnergy (twoLevelEnergies 2) (twoLevelDipole 1)
+        (fun _ => t))) (-1) 0 := by
+  have h := twoLevel_second_derivative (Δ := 2) (by norm_num) 1
+  rw [twoLevel_alpha, Complex.normSq_one] at h
+  convert h using 1
+  norm_num
 
 end Coelestis.Response.Test

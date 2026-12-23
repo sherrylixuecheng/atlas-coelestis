@@ -23,13 +23,13 @@ window.Research = (() => {
   const symbols = {
     'QI-11': [
       ['S',['CHSH.value p'],'S = E₀₀ + E₀₁ + E₁₀ − E₁₁，与 QI-04 使用同一符号约定。','S = E₀₀ + E₀₁ + E₁₀ − E₁₁, with the same sign convention as QI-04.'],
-      ['|',['|CHSH.value p|'],'对调一方的结果标签，S 变号，绝对值不变。','Swapping one party’s outcome labels reverses S and preserves its magnitude.'],
+      ['|',['|QIT.Bell.CHSH.value p|'],'对调一方的结果标签，S 变号，绝对值不变。','Swapping one party’s outcome labels reverses S and preserves its magnitude.'],
       ['≤',['IsQuantum p','2 * Real.sqrt 2'],'概率表 p 必须能由有限维量子态和局域二元测量实现。','The table p must admit a finite-dimensional quantum realization with local binary measurements.']
     ],
     'QI-04': [
       ['S',['CHSH.value p'],'S = E₀₀ + E₀₁ + E₁₀ − E₁₁。每个 E 是两方测量结果乘积的期望值。','S = E₀₀ + E₀₁ + E₁₀ − E₁₁. Each E is the mean product of the two outcomes.'],
-      ['|',['|CHSH.value p|'],'绝对值同时给出上界和下界。','The absolute value encodes both bounds.'],
-      ['≤',['(hp : IsLocal p)','≤ 2'],'该界要求概率表 p 是局域确定性策略的有限凸组合。','The bound requires p to be a finite convex combination of deterministic local strategies.']
+      ['|',['|QIT.Bell.CHSH.value p|'],'绝对值同时给出上界和下界。','The absolute value encodes both bounds.'],
+      ['≤',['(hp : QIT.Bell.IsLocal p)','≤ 2'],'该界要求概率表 p 是局域确定性策略的有限凸组合。','The bound requires p to be a finite convex combination of deterministic local strategies.']
     ],
     'QM-02': [
       ['H',['(H : Matrix (Fin n) (Fin n) ℂ)','(hH : H.IsHermitian)'],'有限维厄米矩阵，hH 是厄米性假设。','A finite Hermitian matrix, with Hermiticity witnessed by hH.'],

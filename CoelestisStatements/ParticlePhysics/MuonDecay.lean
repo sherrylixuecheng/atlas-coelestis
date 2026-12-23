@@ -3,7 +3,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Massless tree-level muon decay on the reduced Dalitz triangle (PP-19)
+# Massless tree-level muon decay on the reduced Dalitz triangle (PP-17)
 
 Take an unpolarized muon at rest with mass `m > 0`, the tree-level V−A Fermi
 contact interaction in natural units, and massless final leptons. Write

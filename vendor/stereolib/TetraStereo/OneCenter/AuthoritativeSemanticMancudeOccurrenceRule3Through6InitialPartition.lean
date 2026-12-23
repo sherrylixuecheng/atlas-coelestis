@@ -1,7 +1,5 @@
 import TetraStereo.OneCenter.AuthoritativeSemanticMancudeOccurrenceRule3Through6Backend
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -401,8 +399,9 @@ theorem DeclarativeAromaticCanonicalRule3Through5InitialPartition.sortedPosition
       target view fuel roots partition) :
     partition.sortedPositions.Perm (List.range 4) := by
   have mapped := derived.2.1.map Fin.val
-  simpa [AromaticCanonicalRule3Through5InitialPartition.sortedPositions,
-    List.finRange] using! mapped
+  have simplified := mapped
+  simp [AromaticCanonicalRule3Through5InitialPartition.sortedPositions, List.finRange] at simplified ⊢
+  exact simplified
 
 theorem DeclarativeAromaticCanonicalRule3Through5InitialPartition.adjacent_length
     {source : AuthoritativeChemicalInput} {carrierFuel fuel : Nat}

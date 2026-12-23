@@ -1,8 +1,30 @@
 import Coelestis.QuantumFieldTheory.LSZTimeSpectralReduction
 import Coelestis.QuantumFieldTheory.LSZJointMeasureAtom
 
+/-!
+# QF-154 · Scope-closed spectral-pole and joint-measure reduction
+
+This module assembles two results about supplied spectral data. First, for a
+σ-finite measure `μ` on the real line, a measurable integrable complex weight
+`V`, a mass `m` and a damping width `ε > 0`, the positive-time damped transform
+multiplied by `ε` equals the integral of `V` against `lszShellKernel m ε`.
+Second, for a finite index type `ι`, a measure `ν` on `ι → ℝ`, a measurable
+`ν`-integrable weight `W`, shell positions `shell` and positive widths
+`width i` tending to `0⁺` along a countably generated filter, the integral of
+`W` against the product of shell kernels tends to `ν.real {shell} • W shell`.
+
+Proof sketch: the conjunction of `lsz_time_amputation` and
+`lsz_joint_measure_shell_atom`.
+
+The statement does not construct a time-ordered correlator, derive a spectral
+representation, build asymptotic fields, or identify a residue with an
+interacting-QFT scattering amplitude. Catalogue: QF-154 (proposition
+QF-154.1), scope-closed child of QF-07.
+-/
+
 set_option autoImplicit false
 open Filter MeasureTheory Set
+open scoped Topology
 
 namespace Coelestis.QuantumFieldTheory
 

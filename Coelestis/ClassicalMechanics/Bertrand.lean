@@ -102,8 +102,7 @@ theorem harmonic_cartesian_periodic {x y vx vy : ℝ → ℝ} {ω : ℝ} (hω : 
   exact Prod.ext (oscillator_periodic hω hx hvx t) (oscillator_periodic hω hy hvy t)
 
 /-- A positive radial force magnitude with constant logarithmic slope on positive radii
-is a power law. For the near-circular Binet frequency, the squared frequency ratio
-is three plus this slope. -/
+is a power law. (The near-circular Binet frequency relation is not stated here.) -/
 theorem central_force_power_law_of_constant_slope {F : ℝ → ℝ} {p : ℝ}
     (hF : ∀ r, 0 < r → 0 < F r)
     (hderiv : ∀ r, 0 < r → HasDerivAt F (p * F r / r) r) :

@@ -86,4 +86,34 @@ theorem schwarzschild_first_order_profile_at_exit {ε : ℝ}
   rw [nullOrbitFirstCorrection_eq, Real.cos_arccos hLower hUpper]
   exact schwarzschild_first_order_exit_equation ε
 
+def pointLensEquation (β θ θE : ℝ) : Prop := θ ^ 2 - β * θ - θE ^ 2 = 0
+noncomputable def pointLensImagePlus (β θE : ℝ) : ℝ := (β + Real.sqrt (β ^ 2 + 4 * θE ^ 2)) / 2
+noncomputable def pointLensImageMinus (β θE : ℝ) : ℝ := (β - Real.sqrt (β ^ 2 + 4 * θE ^ 2)) / 2
+
+theorem point_lens_equation_of_deflection_geometry {β θ θE α : ℝ}
+    (hDeflect : α * θ = θE ^ 2) (hGeom : β = θ - α) : pointLensEquation β θ θE := by
+  dsimp [pointLensEquation]
+  nlinarith [congrArg (fun x : ℝ => x * θ) hGeom]
+
+theorem point_lens_image_roots {β θE : ℝ} (hθE : 0 ≤ θE) :
+    pointLensEquation β (pointLensImagePlus β θE) θE ∧ pointLensEquation β (pointLensImageMinus β θE) θE := by
+  have hs : (Real.sqrt (β ^ 2 + 4 * θE ^ 2)) ^ 2 = β ^ 2 + 4 * θE ^ 2 := by rw [Real.sq_sqrt]; positivity
+  constructor <;> dsimp [pointLensEquation, pointLensImagePlus, pointLensImageMinus] <;> nlinarith
+
+theorem point_lens_image_sum_product (β θE : ℝ) :
+    pointLensImagePlus β θE + pointLensImageMinus β θE = β ∧ pointLensImagePlus β θE * pointLensImageMinus β θE = -θE ^ 2 := by
+  have hs : (Real.sqrt (β ^ 2 + 4 * θE ^ 2)) ^ 2 = β ^ 2 + 4 * θE ^ 2 := by rw [Real.sq_sqrt]; positivity
+  constructor
+  · dsimp [pointLensImagePlus, pointLensImageMinus]; ring
+  · dsimp [pointLensImagePlus, pointLensImageMinus]; nlinarith
+
+theorem point_lens_einstein_ring_pair {θE : ℝ} (hθE : 0 ≤ θE) :
+    pointLensImagePlus 0 θE = θE ∧ pointLensImageMinus 0 θE = -θE := by
+  have hs : Real.sqrt (4 * θE ^ 2) = 2 * θE := by
+    rw [show 4 * θE ^ 2 = (2 * θE) ^ 2 by ring, Real.sqrt_sq_eq_abs, abs_of_nonneg (by positivity)]
+  constructor
+  · norm_num [pointLensImagePlus, hs]
+  · norm_num [pointLensImageMinus, hs]
+    ring
+
 end Coelestis.GeneralRelativity

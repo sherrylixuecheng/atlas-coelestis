@@ -106,7 +106,8 @@ private lemma quad_single (α : Matrix κ κ ℝ) [DecidableEq κ] (i j : κ) :
   ring
 
 omit [Fintype ι] [DecidableEq ι] in
-private lemma dipoleCoupling_isHermitian (μ : κ → Matrix ι ι ℂ) (hHerm : ∀ a, (μ a).IsHermitian)
+/-- The dipole coupling `-Σ_a F_a μ_a` of Hermitian components is Hermitian. -/
+lemma dipoleCoupling_isHermitian (μ : κ → Matrix ι ι ℂ) (hHerm : ∀ a, (μ a).IsHermitian)
     (F : κ → ℝ) : (dipoleCoupling μ F).IsHermitian := by
   unfold dipoleCoupling
   refine IsHermitian.neg ?_

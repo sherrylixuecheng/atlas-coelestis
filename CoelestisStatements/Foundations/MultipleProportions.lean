@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Dalton's law of multiple proportions from integer formulas
+# FD-07 · Dalton's law of multiple proportions from integer formulas
 
 **Theory.** When two elements `A` and `B` form several compounds, the masses of `B` that combine
 with a fixed mass of `A` stand in a ratio of small whole numbers (Dalton, 1808). In the atomic

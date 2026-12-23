@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
-# AM-37 · Radial proportionality on the positive half-line
+# AM-36 · Radial proportionality on the positive half-line
 
 Two real radial amplitudes satisfying the same reduced Schrödinger equation
 at the same energy and angular momentum satisfy f″=q f and g″=q g.

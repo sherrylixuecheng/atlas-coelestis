@@ -3,7 +3,7 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
-# BS-13 · Fourier averages on Monkhorst–Pack grids
+# BS-12 · Fourier averages on Monkhorst–Pack grids
 
 In fractional reciprocal coordinates the one-dimensional grid has points
 `u_j = j/q + (1-q)/(2q)`, for `0 ≤ j < q`. This is the zero-based form of

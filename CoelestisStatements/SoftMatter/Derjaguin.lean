@@ -5,7 +5,7 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# PS-109 · Derjaguin approximation for paraboloidal surfaces (statement)
+# PS-38 · Derjaguin approximation for paraboloidal surfaces (statement)
 
 **Theory.** The Derjaguin approximation expresses the force between two curved bodies through the
 interaction energy per unit area `W(h)` of two parallel flat plates at separation `h`. Near the
@@ -42,16 +42,16 @@ No sign, monotonicity or functional form of `W` is assumed; `D` may be any real 
 
 The statements are:
 
-* `paraboloidGap_image_Ioi` (PS-109.1): the gap maps `r ∈ (0, ∞)` onto `h ∈ (D, ∞)`.
-* `derjaguinForce_eq_integral` (PS-109.2): for every `f`, `F(D) = 2πR_eff ∫_{(D,∞)} f`.
-* `integrableOn_derjaguin_iff` (PS-109.3): the force integrand is integrable over `r > 0` iff
+* `paraboloidGap_image_Ioi` (PS-38.1): the gap maps `r ∈ (0, ∞)` onto `h ∈ (D, ∞)`.
+* `derjaguinForce_eq_integral` (PS-38.2): for every `f`, `F(D) = 2πR_eff ∫_{(D,∞)} f`.
+* `integrableOn_derjaguin_iff` (PS-38.3): the force integrand is integrable over `r > 0` iff
   `f` is integrable over `(D, ∞)` (so `hIntegrable` is exactly convergence of the force integral).
-* `derjaguinForce_eq` (PS-109.4): `F(D) = 2π R_eff W(D)`.
-* `sphereSphere_gap_eq` (PS-109.5): `D + r²/(2R₁) + r²/(2R₂)` is the paraboloidal gap with
+* `derjaguinForce_eq` (PS-38.4): `F(D) = 2π R_eff W(D)`.
+* `sphereSphere_gap_eq` (PS-38.5): `D + r²/(2R₁) + r²/(2R₂)` is the paraboloidal gap with
   `R_eff = R₁R₂/(R₁+R₂)`.
-* `derjaguinForce_sphereSphere` (PS-109.6): sphere–sphere force `2π R₁R₂/(R₁+R₂) · W(D)`.
-* `derjaguinForce_spherePlane` (PS-109.7): sphere–plane force `2π R W(D)`.
-* `sphereSphereReff_tendsto_plane` (PS-109.8): `R₁R₂/(R₁+R₂) → R₁` as `R₂ → ∞`.
+* `derjaguinForce_sphereSphere` (PS-38.6): sphere–sphere force `2π R₁R₂/(R₁+R₂) · W(D)`.
+* `derjaguinForce_spherePlane` (the PS-38.4 formula with `Reff = R`): sphere–plane force `2π R W(D)`.
+* `sphereSphereReff_tendsto_plane` (PS-38.7): `R₁R₂/(R₁+R₂) → R₁` as `R₂ → ∞`.
 
 **Not covered here.** The spheres are used only in their paraboloidal (second-order) form: the
 exact sphere geometry `h(r) = D + R₁ + R₂ − √(R₁² − r²) − √(R₂² − r²)` on `r ≤ min R₁ R₂`, the
@@ -63,8 +63,8 @@ energy version `U(D) = 2πR_eff ∫_D^∞ W`, and specific laws (van der Waals s
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SoftMatter/Derjaguin.lean` under the same names, and
-`lake comparator` checks that they prove exactly these statements. Catalogue id PS-109
-(propositions PS-109.1–PS-109.8).
+`lake comparator` checks that they prove exactly these statements. Catalogue id PS-38
+(propositions PS-38.1–PS-38.7).
 -/
 
 namespace Coelestis.SoftMatter
@@ -85,25 +85,25 @@ noncomputable def derjaguinForce (f : ℝ → ℝ) (D Reff : ℝ) : ℝ :=
 noncomputable def sphereSphereReff (R₁ R₂ : ℝ) : ℝ :=
   R₁ * R₂ / (R₁ + R₂)
 
-/-- PS-109.1: the gap maps the radial half-line `(0, ∞)` onto `(D, ∞)`. -/
+/-- PS-38.1: the gap maps the radial half-line `(0, ∞)` onto `(D, ∞)`. -/
 theorem paraboloidGap_image_Ioi (D : ℝ) {Reff : ℝ} (hR : 0 < Reff) :
     paraboloidGap D Reff '' Ioi 0 = Ioi D := by
   sorry
 
-/-- PS-109.2: change of variables. For every `f`, with no integrability assumption,
+/-- PS-38.2: change of variables. For every `f`, with no integrability assumption,
 `F(D) = 2π R_eff ∫_{(D,∞)} f(h) dh`. -/
 theorem derjaguinForce_eq_integral (f : ℝ → ℝ) (D : ℝ) {Reff : ℝ} (hR : 0 < Reff) :
     derjaguinForce f D Reff = 2 * π * Reff * ∫ h in Ioi D, f h := by
   sorry
 
-/-- PS-109.3: the force integral converges (is Lebesgue integrable over `r > 0`) exactly when the
+/-- PS-38.3: the force integral converges (is Lebesgue integrable over `r > 0`) exactly when the
 plate–plate force per area `f` is integrable over `(D, ∞)`. -/
 theorem integrableOn_derjaguin_iff (f : ℝ → ℝ) (D : ℝ) {Reff : ℝ} (hR : 0 < Reff) :
     IntegrableOn (fun r => f (paraboloidGap D Reff r) * (2 * π * r)) (Ioi 0) ↔
       IntegrableOn f (Ioi D) := by
   sorry
 
-/-- PS-109.4: **Derjaguin approximation, exact for paraboloids.** If the interaction energy per unit
+/-- PS-38.4: **Derjaguin approximation, exact for paraboloids.** If the interaction energy per unit
 area `W` has derivative `−f` on `[D, ∞)` (so `f` is the force per area), `f` is integrable on
 `(D, ∞)` and `W(h) → 0` as `h → ∞`, then `F(D) = 2π R_eff W(D)`. -/
 theorem derjaguinForce_eq (f W : ℝ → ℝ) {D Reff : ℝ} (hR : 0 < Reff)
@@ -112,13 +112,13 @@ theorem derjaguinForce_eq (f W : ℝ → ℝ) {D Reff : ℝ} (hR : 0 < Reff)
     derjaguinForce f D Reff = 2 * π * Reff * W D := by
   sorry
 
-/-- PS-109.5: two spheres of radii `R₁`, `R₂` in their paraboloidal (osculating) form,
+/-- PS-38.5: two spheres of radii `R₁`, `R₂` in their paraboloidal (osculating) form,
 `h(r) = D + r²/(2R₁) + r²/(2R₂)`, have the paraboloidal gap with `R_eff = R₁R₂/(R₁+R₂)`. -/
 theorem sphereSphere_gap_eq (D r : ℝ) {R₁ R₂ : ℝ} (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) :
     D + r ^ 2 / (2 * R₁) + r ^ 2 / (2 * R₂) = paraboloidGap D (sphereSphereReff R₁ R₂) r := by
   sorry
 
-/-- PS-109.6: Derjaguin force between two spheres (paraboloidal form):
+/-- PS-38.6: Derjaguin force between two spheres (paraboloidal form):
 `F(D) = 2π R₁R₂/(R₁+R₂) · W(D)`. -/
 theorem derjaguinForce_sphereSphere (f W : ℝ → ℝ) {D R₁ R₂ : ℝ} (hR₁ : 0 < R₁) (hR₂ : 0 < R₂)
     (hForce : ∀ h ∈ Ici D, HasDerivAt W (-f h) h) (hIntegrable : IntegrableOn f (Ioi D))
@@ -127,7 +127,7 @@ theorem derjaguinForce_sphereSphere (f W : ℝ → ℝ) {D R₁ R₂ : ℝ} (hR�
       2 * π * sphereSphereReff R₁ R₂ * W D := by
   sorry
 
-/-- PS-109.7: Derjaguin force between a sphere of radius `R` (paraboloidal form) and a flat plane:
+/-- Derjaguin force between a sphere of radius `R` (paraboloidal form) and a flat plane:
 `F(D) = 2π R W(D)`. -/
 theorem derjaguinForce_spherePlane (f W : ℝ → ℝ) {D R : ℝ} (hR : 0 < R)
     (hForce : ∀ h ∈ Ici D, HasDerivAt W (-f h) h) (hIntegrable : IntegrableOn f (Ioi D))
@@ -135,7 +135,7 @@ theorem derjaguinForce_spherePlane (f W : ℝ → ℝ) {D R : ℝ} (hR : 0 < R)
     ∫ r in Ioi (0 : ℝ), f (D + r ^ 2 / (2 * R)) * (2 * π * r) = 2 * π * R * W D := by
   sorry
 
-/-- PS-109.8: the sphere–plane radius is the plane limit of the sphere–sphere one:
+/-- PS-38.7: the sphere–plane radius is the plane limit of the sphere–sphere one:
 `R₁R₂/(R₁+R₂) → R₁` as `R₂ → ∞`. -/
 theorem sphereSphereReff_tendsto_plane (R₁ : ℝ) :
     Tendsto (fun R₂ => sphereSphereReff R₁ R₂) atTop (𝓝 R₁) := by

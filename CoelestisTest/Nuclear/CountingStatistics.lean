@@ -18,7 +18,7 @@ open MeasureTheory ProbabilityTheory Filter Topology unitInterval Coelestis.Nucl
 open scoped NNReal
 
 /-- Known answer: within one half-life a nucleus decays with probability `1/2`. -/
-theorem decayProb_halfLife : (decayProb 1 (Real.log 2) : ℝ) = 1 / 2 := by
+private theorem decayProb_halfLife : (decayProb 1 (Real.log 2) : ℝ) = 1 / 2 := by
   rw [decayProb_coe (by simpa using Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2)), one_mul,
     Real.exp_neg, Real.exp_log (by norm_num)]
   norm_num
@@ -46,7 +46,7 @@ example : (poissonMeasure 2).bind (fun n => binomial n ⟨1 / 2, by norm_num, by
   simp only [NNReal.coe_mul, coe_toNNReal, NNReal.coe_ofNat, NNReal.coe_one]
   norm_num
 
-instance : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
+private instance : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
 
 /-- Non-vacuity of the binomial theorem: three nuclei with independent exponential lifetimes,
 realized as the coordinates of the product space with the product of exponential laws. -/

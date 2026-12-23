@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.Geometry
 import Mathlib.Tactic.FinCases
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -337,7 +335,9 @@ theorem actualGeneralRigidCalibratedCenter_of_canonicalPhysicalCalibratedCenter
   · exact constitutionallyRigid_of_canonicalLigandAtomZ_injective input center hZcanonical
   · intro i
     simpa using observed i
-  · simpa [MultiCenterMolecule.configurationSign] using! signEq
+  · have simplified := signEq
+    simp [MultiCenterMolecule.configurationSign] at simplified ⊢
+    exact simplified
 
 
 
@@ -405,7 +405,9 @@ theorem canonicalLigandReindex_spec
   have h : Ecan (input.canonicalLigandReindex center i) = Em i := by
     simp [canonicalLigandReindex, Em, Ecan, Equiv.trans_apply]
   have hval := congrArg Subtype.val h
-  simpa [Em, Ecan, input.physicalLigandEquiv_apply_coe] using! hval.symm
+  have simplified := hval.symm
+  simp [Em, Ecan, input.physicalLigandEquiv_apply_coe] at simplified ⊢
+  exact simplified
 
 
 
@@ -612,8 +614,7 @@ theorem exists_canonicalFrameSlotLink
     input.exists_localizedOccurrenceFourLigandFrame_and_ligandPermutation
       singleBonded acyclic enough target targetCurrent
       input.canonicalDetectedMultiCenterMolecule rfl center rfl
-  exact ⟨frame, alpha, frameComputed, fun i => by
-    simpa using! ligandLink i⟩
+  exact ⟨frame, alpha, frameComputed, fun i => ligandLink i⟩
 
 /-- **Canonical actual root coordinate availability.**  The four canonical ligand atoms of a
 detected center have concrete source coordinates and their written order has nonzero oriented

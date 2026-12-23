@@ -20,34 +20,34 @@ namespace Coelestis.SpecialRelativity.Test
 open Lorentz.Vector LorentzGroup
 
 /-- `|3/5| < 1`. -/
-theorem abs_β35 : |(3 / 5 : ℝ)| < 1 := by rw [abs_of_pos (by norm_num)]; norm_num
+private theorem abs_β35 : |(3 / 5 : ℝ)| < 1 := by rw [abs_of_pos (by norm_num)]; norm_num
 
 /-- The unit vector `x̂` along the boost. -/
-noncomputable def xhat : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1
+private noncomputable def xhat : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1
 /-- The unit vector `ŷ` transverse to the boost. -/
-noncomputable def yhat : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 1 1
+private noncomputable def yhat : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 1 1
 
-theorem norm_xhat : ‖xhat‖ = 1 := by simp [xhat]
-theorem norm_yhat : ‖yhat‖ = 1 := by simp [yhat]
+private theorem norm_xhat : ‖xhat‖ = 1 := by simp [xhat]
+private theorem norm_yhat : ‖yhat‖ = 1 := by simp [yhat]
 
 /-- Test 1: all hypotheses of `aberration` hold together. -/
 example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ |(3 / 5 : ℝ)| < 1 ∧ ‖xhat‖ = 1 ∧ ‖yhat‖ = 1 :=
   ⟨one_pos, one_pos, abs_β35, norm_xhat, norm_yhat⟩
 
 /-- `γ(3/5) = 5/4`. -/
-theorem γ_β35 : γ (3 / 5) = 5 / 4 := by
+private theorem γ_β35 : γ (3 / 5) = 5 / 4 := by
   rw [γ, show (1 : ℝ) - (3 / 5) ^ 2 = (4 / 5) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   norm_num
 
 /-- Test 2a: the boosted frequency for `n̂ = x̂`, computed from Physlib's boost directly. -/
-theorem boosted_frequency_xhat :
+private theorem boosted_frequency_xhat :
     1 * (boost (0 : Fin 3) (3 / 5) abs_β35 • waveVector 1 1 xhat).timeComponent = 1 / 2 := by
   rw [timeComponent, boost_time_eq, γ_β35]
   simp [waveVector, xhat]
   norm_num
 
 /-- Test 2b: the closed form `√((1 - β)/(1 + β))` at `β = 3/5` is `1/2`. -/
-theorem sqrt_ratio_β35 : √((1 - 3 / 5 : ℝ) / (1 + 3 / 5)) = 1 / 2 := by
+private theorem sqrt_ratio_β35 : √((1 - 3 / 5 : ℝ) / (1 + 3 / 5)) = 1 / 2 := by
   rw [show (1 - 3 / 5 : ℝ) / (1 + 3 / 5) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
 /-- Test 2c: `doppler_longitudinal` agrees with the direct computation. -/

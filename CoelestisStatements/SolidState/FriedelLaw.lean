@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Friedel's law for point scatterers with real form factors
+# SS-38 · Friedel's law for point scatterers with real form factors
 
 **Theory.** The kinematic structure factor of a finite set of scatterers at positions `r j`
 with atomic form factors `f j h` is F(h) = Σ_j f_j(h) exp(2πi ⟨h, r_j⟩). When every form

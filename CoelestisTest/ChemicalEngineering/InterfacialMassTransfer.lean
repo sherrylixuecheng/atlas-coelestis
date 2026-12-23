@@ -18,14 +18,14 @@ namespace Coelestis.ChemicalEngineering.InterfacialMassTransferTest
 
 open Coelestis.ChemicalEngineering Coelestis.DefectsDiffusion Set Real
 
-lemma deriv_affine (a b : ℝ) : deriv (fun y : ℝ => a + b * y) = fun _ => b := by
+private lemma deriv_affine (a b : ℝ) : deriv (fun y : ℝ => a + b * y) = fun _ => b := by
   funext y
   exact ((hasDerivAt_id y).const_mul b |>.const_add a).deriv.trans (by simp)
 
 /-- The film profile `c(x) = 5 − 2x`. -/
-def filmTest (y : ℝ) : ℝ := 5 + (-2) * y
+private def filmTest (y : ℝ) : ℝ := 5 + (-2) * y
 
-lemma filmTest_steady : ∀ x ∈ Ioo (0 : ℝ) 2,
+private lemma filmTest_steady : ∀ x ∈ Ioo (0 : ℝ) 2,
     deriv (intrinsicFlux (fun _ => (3 : ℝ)) filmTest) x = 0 := by
   intro x _
   have hJ : intrinsicFlux (fun _ => (3 : ℝ)) filmTest = fun _ => -3 * (-2) := by
@@ -33,10 +33,10 @@ lemma filmTest_steady : ∀ x ∈ Ioo (0 : ℝ) 2,
     rw [intrinsicFlux, show filmTest = fun y => 5 + (-2) * y from rfl, deriv_affine]
   rw [hJ]; simp
 
-lemma filmTest_contDiff : ContDiffOn ℝ 2 filmTest (Ioo 0 2) :=
+private lemma filmTest_contDiff : ContDiffOn ℝ 2 filmTest (Ioo 0 2) :=
   (contDiff_const.add (contDiff_const.mul contDiff_id)).contDiffOn
 
-lemma filmTest_cont : ContinuousOn filmTest (Icc 0 2) :=
+private lemma filmTest_cont : ContinuousOn filmTest (Icc 0 2) :=
   (continuous_const.add (continuous_const.mul continuous_id)).continuousOn
 
 /-- Test 1: the film hypotheses hold and the flux is `6`. -/

@@ -3,7 +3,7 @@ import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Abel
 
 /-!
-# Low-degree BRST ghost differential (QF-134, supplement to QF-27)
+# Low-degree BRST ghost differential (QF-83, supplement to QF-27)
 
 For a gauge Lie algebra and a coefficient module carrying its infinitesimal
 action, the Chevalley–Eilenberg differential describes the algebraic ghost sector.

@@ -5,7 +5,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# PP-26 · Charge quantization and anomaly cancellation in SU(5) grand unification
+# PP-24 · Charge quantization and anomaly cancellation in SU(5) grand unification
 
 Georgi–Glashow SU(5) places one generation of Standard Model fermions in the representations
 `5̄ ⊕ 10` of SU(5). This file proves the charge-quantization statements that follow from the
@@ -19,7 +19,7 @@ electric charge being a generator of SU(5), and the cancellation of the gauge an
   slots `3, 4`.
 * The electric charge acts on the `5` as the real diagonal matrix `Q = diagonal q`. Being a
   generator of SU(5) means `trace Q = 0` (hypothesis `hTraceless`). Commuting with colour SU(3)
-  means `q 0 = q 1 = q 2` (hypothesis `hColourBlind`; PP-26.1 derives it from commutation with
+  means `q 0 = q 1 = q 2` (hypothesis `hColourBlind`; PP-24.1 derives it from commutation with
   the embedded symmetric colour generators, such as the Gell-Mann `λ₁`, `λ₄`, `λ₆`).
 * The `5̄` is the dual of the `5`, so its charges are `-q i`. Its fields are assigned as
   `5̄ = (d^c, d^c, d^c, e, ν)`: the anti-down triplet on the colour slots, the electron on slot 3
@@ -36,17 +36,17 @@ With these conventions the known answer is `q = (-1/3, -1/3, -1/3, 1, 0)` (the c
 
 ## Results
 
-* PP-26.1: a diagonal charge commuting with the embedded symmetric colour generators is
+* PP-24.1: a diagonal charge commuting with the embedded symmetric colour generators is
   colour blind.
-* PP-26.2: tracelessness gives `3 Q(d^c) + Q(e) + Q(ν) = 0` in the `5̄`.
-* PP-26.3: with a neutral neutrino, `Q(d) = Q(e) / 3`.
-* PP-26.4: the `10` then carries `Q(u) = -2 Q(e) / 3`, `Q(u^c) = -Q(u)`, `Q(e^c) = -Q(e)` and the
+* PP-24.2: tracelessness gives `3 Q(d^c) + Q(e) + Q(ν) = 0` in the `5̄`.
+* PP-24.3: with a neutral neutrino, `Q(d) = Q(e) / 3`.
+* PP-24.4: the `10` then carries `Q(u) = -2 Q(e) / 3`, `Q(u^c) = -Q(u)`, `Q(e^c) = -Q(e)` and the
   down quark with the same charge `Q(e) / 3` as obtained from the `5̄`; in particular
   `Q(u) - Q(d) = Q(ν) - Q(e)` as in the weak doublet.
-* PP-26.5: `Q(p) = -Q(e)` and `Q(n) = 0`.
-* PP-26.6: for traceless diagonal generators `a, b, c` of `su(n)`, the symmetric cubic anomaly
+* PP-24.5: `Q(p) = -Q(e)` and `Q(n) = 0`.
+* PP-24.6: for traceless diagonal generators `a, b, c` of `su(n)`, the symmetric cubic anomaly
   coefficient `Σ_R a b c` (trace over the weights of `R`) satisfies `A_{Λ²}(a,b,c) = (n - 4) A_n(a,b,c)`.
-* PP-26.7: hence `A_{5̄} + A_{10} = 0` for all traceless diagonal generators of `su(5)`.
+* PP-24.7: hence `A_{5̄} + A_{10} = 0` for all traceless diagonal generators of `su(5)`.
 
 Proof sketch: the charge statements are linear algebra on five numbers. For the anomaly, the sum
 over pairs `i < j` of a symmetric function is half the full double sum minus the diagonal; the
@@ -61,7 +61,7 @@ non-diagonal generators (every generator is unitarily conjugate to a diagonal on
 trace on `Λ²5` of a general generator is not formalized here). The anomaly coefficient is the
 group-theoretic trace, not derived from triangle diagrams.
 
-Catalogue propositions PP-26.1 to PP-26.7.
+Catalogue propositions PP-24.1 to PP-24.7.
 -/
 
 namespace Coelestis.ParticlePhysics
@@ -128,7 +128,7 @@ def antisymSqAnomaly {n : ℕ} (a b c : Fin n → ℝ) : ℝ :=
 
 /-! ### Charge quantization -/
 
-/-- PP-26.1. A diagonal charge on the `5` that commutes with every embedded colour generator
+/-- PP-24.1. A diagonal charge on the `5` that commutes with every embedded colour generator
 (a real symmetric traceless matrix supported on the colour block, such as the Gell-Mann
 `λ₁`, `λ₄`, `λ₆`) is colour blind. -/
 theorem colourBlind_of_commute (q : Fin 5 → ℝ)
@@ -165,7 +165,7 @@ theorem colourBlind_of_commute (q : Fin 5 → ℝ)
   have hEntry := congrFun (congrFun hComm i) j
   simpa [hG, diagonal_mul, mul_diagonal, add_apply, single_apply, hij, hij.symm] using hEntry
 
-/-- PP-26.2. Tracelessness of the charge: the charges of the `5̄` (anti-down triplet plus lepton
+/-- PP-24.2. Tracelessness of the charge: the charges of the `5̄` (anti-down triplet plus lepton
 doublet) sum to zero, `3 Q(d^c) + Q(e) + Q(ν) = 0`. -/
 theorem fiveBar_charge_sum (q : Fin 5 → ℝ) (hTraceless : (diagonal q).trace = 0)
     (hColourBlind : ∀ c c' : Fin 3, q (gutColourSlot c) = q (gutColourSlot c')) (c : Fin 3) :
@@ -185,7 +185,7 @@ theorem fiveBar_charge_sum (q : Fin 5 → ℝ) (hTraceless : (diagonal q).trace 
   rw [e2] at h2
   linear_combination -hTraceless - h0 - h1 - h2
 
-/-- PP-26.3. Charge quantization: with a neutral neutrino, `Q(d) = Q(e) / 3`. -/
+/-- PP-24.3. Charge quantization: with a neutral neutrino, `Q(d) = Q(e) / 3`. -/
 theorem down_charge_eq_third_electron (q : Fin 5 → ℝ) (hTraceless : (diagonal q).trace = 0)
     (hColourBlind : ∀ c c' : Fin 3, q (gutColourSlot c) = q (gutColourSlot c'))
     (hNeutral : gutChargeNeutrino q = 0) (c : Fin 3) :
@@ -194,7 +194,7 @@ theorem down_charge_eq_third_electron (q : Fin 5 → ℝ) (hTraceless : (diagona
   simp only [gutChargeDown]
   linear_combination -hSum / 3 + hNeutral / 3
 
-/-- PP-26.4. Charges in the `10 = Λ²5`: `Q(u) = -2 Q(e) / 3`, `Q(u^c) = -Q(u)` for distinct
+/-- PP-24.4. Charges in the `10 = Λ²5`: `Q(u) = -2 Q(e) / 3`, `Q(u^c) = -Q(u)` for distinct
 colours, `Q(e^c) = -Q(e)`, the down quark in the `10` has the charge `Q(e) / 3` found in the
 `5̄`, and `Q(u) - Q(d) = Q(ν) - Q(e)` as in the weak doublet. -/
 theorem ten_charges (q : Fin 5 → ℝ) (hTraceless : (diagonal q).trace = 0)
@@ -217,7 +217,7 @@ theorem ten_charges (q : Fin 5 → ℝ) (hTraceless : (diagonal q).trace = 0)
   · linear_combination -hNeutral
   · linear_combination -hNeutral
 
-/-- PP-26.5. The proton has the opposite charge of the electron and the neutron is neutral. -/
+/-- PP-24.5. The proton has the opposite charge of the electron and the neutron is neutral. -/
 theorem proton_charge (q : Fin 5 → ℝ) (hTraceless : (diagonal q).trace = 0)
     (hColourBlind : ∀ c c' : Fin 3, q (gutColourSlot c) = q (gutColourSlot c'))
     (hNeutral : gutChargeNeutrino q = 0) :
@@ -261,7 +261,7 @@ private lemma two_mul_sum_antisymSqPairs {n : ℕ} (g : Fin n → Fin n → ℝ)
         rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
         exact Finset.sum_congr rfl fun j _ => (hSplit i j).symm
 
-/-- PP-26.6. For traceless diagonal generators of `su(n)`, the cubic anomaly coefficient of the
+/-- PP-24.6. For traceless diagonal generators of `su(n)`, the cubic anomaly coefficient of the
 antisymmetric square is `n - 4` times that of the fundamental. -/
 theorem antisymSqAnomaly_eq (n : ℕ) (a b c : Fin n → ℝ)
     (hTracelessA : (diagonal a).trace = 0) (hTracelessB : (diagonal b).trace = 0)
@@ -289,7 +289,7 @@ theorem antisymSqAnomaly_eq (n : ℕ) (a b c : Fin n → ℝ)
   unfold antisymSqAnomaly fundAnomaly
   linear_combination hTwo / 2
 
-/-- PP-26.7. Anomaly cancellation in one SU(5) generation: for traceless diagonal generators of
+/-- PP-24.7. Anomaly cancellation in one SU(5) generation: for traceless diagonal generators of
 `su(5)`, the cubic anomaly coefficients of `5̄` and `10 = Λ²5` cancel. -/
 theorem su5_anomaly_cancels (a b c : Fin 5 → ℝ)
     (hTracelessA : (diagonal a).trace = 0) (hTracelessB : (diagonal b).trace = 0)

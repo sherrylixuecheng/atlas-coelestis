@@ -2,7 +2,7 @@ import CoelestisStatements.CondensedMatter.HeisenbergModel
 import Mathlib
 
 /-!
-# CD-11 · Saturated total spin of a permutation-invariant spin state
+# CD-84 · Saturated total spin of a permutation-invariant spin state (part of CD-11)
 
 For `N` occupied spin-half sites, a state fixed by every two-site spin
 exchange has the saturated total-spin-square eigenvalue

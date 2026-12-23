@@ -17,3 +17,20 @@ example : lsmTwistPhase (-1) (lsmShift twoSiteOccupation) = -1 := by
   norm_num [lsmTwistPhase, twoSiteOccupation, Fin.sum_univ_two]
 
 end Coelestis.CondensedMatter
+
+namespace LSMTest
+open Coelestis.CondensedMatter
+
+-- LSM twist: four sites at half filling with z = i: (↓,↑,↓,↑) has phase i² = -1 and the
+-- translated configuration has phase 1.
+private def fourSite : Fin 4 → Bool := ![true, false, true, false]
+
+private theorem fourSite_occ : lsmOccupation fourSite = 2 := by decide
+
+example : lsmTwistPhase Complex.I (lsmShift fourSite) = 1 := by
+  rw [lsmTwistPhase_shift_neg fourSite Complex.I (by norm_num [Complex.I_pow_four])
+    (by rw [fourSite_occ, Complex.I_sq])]
+  have hexp : (∑ i : Fin 4, i.val * (if fourSite i then 1 else 0)) = 2 := by decide
+  rw [lsmTwistPhase, hexp, Complex.I_sq, neg_neg]
+
+end LSMTest

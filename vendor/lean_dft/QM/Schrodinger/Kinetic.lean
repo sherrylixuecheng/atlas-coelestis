@@ -112,15 +112,15 @@ lemma _root_.QuantumMechanics.SpaceDQuantumSystem.fourier_kineticCLM (f : 𝓢(S
 
 /-- The self-adjoint kinetic operator `𝓕⁻¹ M_k 𝓕`, with maximal domain. -/
 noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA : SpaceDHilbertSpace d →ₗ.[ℂ] SpaceDHilbertSpace d :=
-  (𝓜 volume Q.kineticSymbol).unitaryConj (fourierUnitary d).symm
+  (fourierUnitary d).symm.unitaryConj (𝓜 volume Q.kineticSymbol)
 
 lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSymbol_continuous : Continuous Q.kineticSymbol := by
   unfold kineticSymbol; fun_prop
 
 lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_isSelfAdjoint : IsSelfAdjoint Q.kineticSA :=
-  LinearPMap.unitaryConj_isSelfAdjoint _ <|
-    mulOperator_isSelfAdjoint_ofReal Q.kineticSymbol_continuous.aestronglyMeasurable
-      (by funext ξ; simp only [Function.comp_apply, kineticSymbol, Complex.conj_ofReal])
+  LinearPMap.unitaryConj_isSelfAdjoint
+    (mulOperator_isSelfAdjoint_ofReal Q.kineticSymbol_continuous.aestronglyMeasurable
+      (by funext ξ; simp only [Function.comp_apply, kineticSymbol, Complex.conj_ofReal])) _
 
 lemma schwartzIncl_coe_ae (g : 𝓢(Space d, ℂ)) :
     (schwartzIncl volume g : Space d → ℂ) =ᵐ[volume] g :=
@@ -145,15 +145,15 @@ lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mulOperator_schwartz (g : 𝓢
 
 lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_kineticSA_domain_schwartz (f : 𝓢(Space d, ℂ)) :
     schwartzIncl volume f ∈ Q.kineticSA.domain := by
-  change _ ∈ ((𝓜 volume Q.kineticSymbol).unitaryConj (fourierUnitary d).symm).domain
-  rw [mem_unitaryConj_domain_iff, LinearIsometryEquiv.symm_symm, fourierUnitary_apply,
-    schwartzIncl_fourier_eq]
+  change _ ∈ ((fourierUnitary d).symm.unitaryConj (𝓜 volume Q.kineticSymbol)).domain
+  rw [LinearIsometryEquiv.mem_unitaryConj_domain_iff, LinearIsometryEquiv.symm_symm,
+    fourierUnitary_apply, schwartzIncl_fourier_eq]
   exact Q.mem_mulOperator_domain_schwartz _
 
 lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_schwartz (f : 𝓢(Space d, ℂ)) :
     Q.kineticSA ⟨schwartzIncl volume f, Q.mem_kineticSA_domain_schwartz f⟩ =
       schwartzIncl volume (Q.kineticCLM f) := by
-  refine (unitaryConj_apply (fourierUnitary d).symm (𝓜 volume Q.kineticSymbol)
+  refine (LinearIsometryEquiv.unitaryConj_map_apply
     ⟨_, Q.mem_kineticSA_domain_schwartz f⟩).trans ?_
   have h : (fourierUnitary d).symm.symm (schwartzIncl volume f) = schwartzIncl volume (𝓕 f) := by
     rw [LinearIsometryEquiv.symm_symm, fourierUnitary_apply, schwartzIncl_fourier_eq]
@@ -233,13 +233,13 @@ lemma invWeight_mul_weight' (ξ : Space d) : invWeight ξ * ((1 + ‖ξ‖ ^ 2 :
 
 lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_mulOperator_of_mem_kineticSA {χ : SpaceDHilbertSpace d} (hχ : χ ∈ Q.kineticSA.domain) :
     fourierUnitary d χ ∈ (𝓜 volume Q.kineticSymbol).domain := by
-  have := (mem_unitaryConj_domain_iff (fourierUnitary d).symm (𝓜 volume Q.kineticSymbol)).mp hχ
+  have := LinearIsometryEquiv.mem_unitaryConj_domain_iff.mp hχ
   rwa [LinearIsometryEquiv.symm_symm] at this
 
 lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_apply (χ : Q.kineticSA.domain) :
     Q.kineticSA χ = (fourierUnitary d).symm
       (𝓜 volume Q.kineticSymbol ⟨fourierUnitary d χ, Q.mem_mulOperator_of_mem_kineticSA χ.2⟩) :=
-  unitaryConj_apply (fourierUnitary d).symm (𝓜 volume Q.kineticSymbol) χ
+  LinearIsometryEquiv.unitaryConj_map_apply χ
 
 /-- If `𝓕 χ = (1 + ‖ξ‖²)⁻¹ y`, then `‖K χ‖ ≤ (2πℏ)²/2m ‖y‖`. -/
 lemma _root_.QuantumMechanics.SpaceDQuantumSystem.norm_kineticSA_le (χ : Q.kineticSA.domain) {y : SpaceDHilbertSpace d}
@@ -395,7 +395,7 @@ theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_domain : Q.kinetic
   ext ψ
   have hdom : ψ ∈ Q.kineticSA.domain ↔ MemHS (Q.kineticSymbol • ⇑(fourierUnitary d ψ)) volume :=
     ⟨Q.mem_mulOperator_of_mem_kineticSA, fun h =>
-      (mem_unitaryConj_domain_iff (fourierUnitary d).symm (𝓜 volume Q.kineticSymbol)).mpr
+      LinearIsometryEquiv.mem_unitaryConj_domain_iff.mpr
         (by rwa [LinearIsometryEquiv.symm_symm])⟩
   rw [hdom, mem_sobolevSubmodule_iff,
     TemperedDistribution.memSobolev_iff_exists_smulLeftCLM_fourier,

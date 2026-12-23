@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
-# EG-10 · Logarithmic CO₂ radiative-forcing law (statement)
+# EG-08 · Logarithmic CO₂ radiative-forcing law (statement)
 
 **Theory.** Raising the atmospheric CO₂ mixing ratio from a reference value `C₀` to `C` changes the
 net downward radiative flux at the tropopause by the *radiative forcing*
@@ -32,13 +32,13 @@ high CO₂; the overlap with H₂O, CH₄ and N₂O bands and the more accurate 
 time-dependent (transient) climate response; feedbacks that make `λ` depend on the state.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build. The
-proofs live in `Coelestis/Environmental/LogCO2Forcing.lean` under the same names. Catalogue id EG-10
-(propositions EG-10.1–EG-10.3).
+proofs live in `Coelestis/Environmental/LogCO2Forcing.lean` under the same names. Catalogue id EG-08
+(propositions EG-08.1–EG-08.3).
 -/
 
 namespace Coelestis.Environmental
 
-/-- **EG-10.1 (equal ratios give equal forcing increments).** Under the logarithmic forcing law,
+/-- **EG-08.1 (equal ratios give equal forcing increments).** Under the logarithmic forcing law,
 multiplying any positive mixing ratio `C` by a factor `k > 0` adds the forcing `α ln k`, independent
 of the starting value `C`; in particular the increment from `C` to `k C` equals that from `C'` to
 `k C'`. -/
@@ -48,7 +48,7 @@ theorem co2Forcing_ratio_increment {F : ℝ → ℝ} {α C₀ : ℝ} (hC₀ : 0 
     F (k * C) - F C = α * Real.log k ∧ F (k * C) - F C = F (k * C') - F C' := by
   sorry
 
-/-- **EG-10.2 (forcing per doubling).** Under the logarithmic forcing law, every doubling of a positive
+/-- **EG-08.2 (forcing per doubling).** Under the logarithmic forcing law, every doubling of a positive
 mixing ratio adds the forcing `α ln 2`, and `n` successive doublings of the reference mixing ratio
 give the forcing `n α ln 2`. -/
 theorem co2Forcing_doubling {F : ℝ → ℝ} {α C₀ : ℝ} (hC₀ : 0 < C₀)
@@ -57,7 +57,7 @@ theorem co2Forcing_doubling {F : ℝ → ℝ} {α C₀ : ℝ} (hC₀ : 0 < C₀)
       ∀ n : ℕ, F (2 ^ n * C₀) = n * (α * Real.log 2) := by
   sorry
 
-/-- **EG-10.3 (constant warming per doubling).** If, besides the logarithmic forcing law, the
+/-- **EG-08.3 (constant warming per doubling).** If, besides the logarithmic forcing law, the
 equilibrium temperature change responds linearly to forcing, `T C = λ F C`, then every doubling of a
 positive mixing ratio warms by the same amount `λ α ln 2` (the equilibrium climate sensitivity), and
 `n` doublings of the reference warm by `n λ α ln 2`: warming grows arithmetically while CO₂ grows

@@ -317,7 +317,7 @@ private lemma low_graph (R : ℝ) (b : SpaceDHilbertSpace d) :
       (Q.kineticSymbol_continuous.aestronglyMeasurable.smul (Lp.aestronglyMeasurable a))
     simpa [norm_mul, Real.norm_eq_abs, abs_of_nonneg hC] using hb
   have hd : low d R b ∈ Q.kineticSA.domain :=
-    (LinearPMap.mem_unitaryConj_domain_iff (fourierUnitary d).symm _).mpr
+    LinearIsometryEquiv.mem_unitaryConj_domain_iff.mpr
       (by rw [LinearIsometryEquiv.symm_symm]; exact hm)
   refine ⟨hd, ?_⟩
   rw [Q.kineticSA_apply, LinearIsometryEquiv.norm_map]

@@ -3,7 +3,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Tactic
 
 /-!
-# Sitewise Bloch recurrence of infinite ladder superpositions (BS-18)
+# Sitewise Bloch recurrence of infinite ladder superpositions (BS-17)
 
 Take any summable two-sided ladder expansion at a fixed site and time.
 Every term acquires the same phase over one Bloch period, so the

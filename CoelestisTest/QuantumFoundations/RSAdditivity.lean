@@ -19,39 +19,39 @@ open Matrix FQChem.StatePrep.PerturbationTheory
 open scoped Kronecker
 
 /-- Unperturbed energies of `A`: `0, 2`. -/
-def eA₂ : Fin 2 → ℝ := ![0, 2]
+private def eA₂ : Fin 2 → ℝ := ![0, 2]
 
 /-- Unperturbed energies of `B`: `0, 3`. -/
-def eB₂ : Fin 2 → ℝ := ![0, 3]
+private def eB₂ : Fin 2 → ℝ := ![0, 3]
 
 /-- A real symmetric perturbation of `A`. -/
-def VA₂ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 1; 1, 3]
+private def VA₂ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 1; 1, 3]
 
 /-- A real symmetric perturbation of `B`. -/
-def VB₂ : Matrix (Fin 2) (Fin 2) ℂ := !![2, 1; 1, 0]
+private def VB₂ : Matrix (Fin 2) (Fin 2) ℂ := !![2, 1; 1, 0]
 
-theorem pair_nondegenerate :
+private theorem pair_nondegenerate :
     Nondegenerate (pairEnergy eA₂ eB₂) ((0 : Fin 2), (0 : Fin 2)) := by
   rintro ⟨i, j⟩ hij
   fin_cases i <;> fin_cases j
   · exact absurd rfl hij
   all_goals norm_num [pairEnergy, eA₂, eB₂]
 
-theorem VA₂_hermitian : VA₂.IsHermitian := by
+private theorem VA₂_hermitian : VA₂.IsHermitian := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [VA₂, conjTranspose_apply]
 
-theorem VB₂_hermitian : VB₂.IsHermitian := by
+private theorem VB₂_hermitian : VB₂.IsHermitian := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [VB₂, conjTranspose_apply]
 
-theorem eA₂_nondegenerate : Nondegenerate eA₂ 0 := by
+private theorem eA₂_nondegenerate : Nondegenerate eA₂ 0 := by
   intro i hi
   fin_cases i
   · exact absurd rfl hi
   · simp [eA₂]
 
-theorem eB₂_nondegenerate : Nondegenerate eB₂ 0 := by
+private theorem eB₂_nondegenerate : Nondegenerate eB₂ 0 := by
   intro i hi
   fin_cases i
   · exact absurd rfl hi
@@ -87,7 +87,7 @@ example (ψA ψB : ℕ → Fin 2 → ℂ) (i j : Fin 2) :
   simp [productState, Finset.sum_range_succ]
 
 /-- Test 2c: the diagonal entry `(V_A ⊗ 1 + 1 ⊗ V_B)_{(0,0),(0,0)} = 1 + 2 = 3`. -/
-theorem pairPerturbation_00 :
+private theorem pairPerturbation_00 :
     pairPerturbation VA₂ VB₂ ((0 : Fin 2), (0 : Fin 2)) ((0 : Fin 2), (0 : Fin 2)) = 3 := by
   norm_num [pairPerturbation, VA₂, VB₂, kroneckerMap_apply]
 

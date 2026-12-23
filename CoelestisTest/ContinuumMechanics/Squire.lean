@@ -22,13 +22,13 @@ namespace Coelestis.ContinuumMechanics.SquireTest
 open Coelestis.ContinuumMechanics
 
 /-- Test 1a: `√(3² + 4²) = 5`. -/
-theorem squireAlpha_3_4 : squireAlpha 3 4 = 5 := by
+private theorem squireAlpha_3_4 : squireAlpha 3 4 = 5 := by
   unfold squireAlpha
   rw [show (3 : ℝ) ^ 2 + 4 ^ 2 = 5 ^ 2 by norm_num]
   exact Real.sqrt_sq (by norm_num)
 
 /-- Test 1b: `3 · 1000 / 5 = 600`. -/
-theorem squireReynolds_3_4_1000 : squireReynolds 3 4 1000 = 600 := by
+private theorem squireReynolds_3_4_1000 : squireReynolds 3 4 1000 = 600 := by
   unfold squireReynolds
   rw [show Real.sqrt (3 ^ 2 + 4 ^ 2) = squireAlpha 3 4 from rfl, squireAlpha_3_4]
   norm_num
@@ -43,16 +43,16 @@ example (U : ℝ → ℝ) (φ : ℝ → ℂ) (c : ℂ) (y : ℝ) :
   rwa [squireAlpha_3_4, squireReynolds_3_4_1000] at h
 
 /-- The test amplitude `φ(y) = y² + y⁴/6`. -/
-noncomputable def φ₀ : ℝ → ℂ := fun y => (y : ℂ) ^ 2 + (y : ℂ) ^ 4 / 6
+private noncomputable def φ₀ : ℝ → ℂ := fun y => (y : ℂ) ^ 2 + (y : ℂ) ^ 4 / 6
 
-theorem deriv_φ₀ : deriv φ₀ = fun y : ℝ => 2 * (y : ℂ) + 4 * (y : ℂ) ^ 3 / 6 := by
+private theorem deriv_φ₀ : deriv φ₀ = fun y : ℝ => 2 * (y : ℂ) + 4 * (y : ℂ) ^ 3 / 6 := by
   funext y
   have h : HasDerivAt (fun z : ℂ => z ^ 2 + z ^ 4 / 6) (2 * (y : ℂ) + 4 * (y : ℂ) ^ 3 / 6) y := by
     have := ((hasDerivAt_pow 2 (y : ℂ)).add ((hasDerivAt_pow 4 (y : ℂ)).div_const 6))
     exact this.congr_deriv (by push_cast; ring)
   exact h.comp_ofReal.deriv
 
-theorem deriv2_φ₀ : deriv (deriv φ₀) = fun y : ℝ => 2 + 2 * (y : ℂ) ^ 2 := by
+private theorem deriv2_φ₀ : deriv (deriv φ₀) = fun y : ℝ => 2 + 2 * (y : ℂ) ^ 2 := by
   funext y
   rw [deriv_φ₀]
   have h : HasDerivAt (fun z : ℂ => 2 * z + 4 * z ^ 3 / 6) (2 + 2 * (y : ℂ) ^ 2) y := by
@@ -61,7 +61,7 @@ theorem deriv2_φ₀ : deriv (deriv φ₀) = fun y : ℝ => 2 + 2 * (y : ℂ) ^ 
     exact this.congr_deriv (by simp; ring)
   exact h.comp_ofReal.deriv
 
-theorem deriv3_φ₀ : deriv (deriv (deriv φ₀)) = fun y : ℝ => 4 * (y : ℂ) := by
+private theorem deriv3_φ₀ : deriv (deriv (deriv φ₀)) = fun y : ℝ => 4 * (y : ℂ) := by
   funext y
   rw [deriv2_φ₀]
   have h : HasDerivAt (fun z : ℂ => 2 + 2 * z ^ 2) (4 * (y : ℂ)) y := by
@@ -69,14 +69,14 @@ theorem deriv3_φ₀ : deriv (deriv (deriv φ₀)) = fun y : ℝ => 4 * (y : ℂ
     exact this.congr_deriv (by ring)
   exact h.comp_ofReal.deriv
 
-theorem deriv4_φ₀ : deriv (deriv (deriv (deriv φ₀))) = fun _ : ℝ => (4 : ℂ) := by
+private theorem deriv4_φ₀ : deriv (deriv (deriv (deriv φ₀))) = fun _ : ℝ => (4 : ℂ) := by
   funext y
   rw [deriv3_φ₀]
   have h : HasDerivAt (fun z : ℂ => 4 * z) 4 (y : ℂ) := by
     simpa using (hasDerivAt_id (y : ℂ)).const_mul 4
   exact h.comp_ofReal.deriv
 
-theorem φ₀_ne_zero : φ₀ ≠ 0 := by
+private theorem φ₀_ne_zero : φ₀ ≠ 0 := by
   intro h
   have := congrFun h 1
   simp [φ₀] at this
@@ -84,7 +84,7 @@ theorem φ₀_ne_zero : φ₀ ≠ 0 := by
 
 /-- Test 2a: `(U ≡ 0, α = 1, β = 0, Re = 1, φ₀, c = 0)` is an Orr–Sommerfeld mode of the degenerate
 channel `a = b = 0`. -/
-theorem φ₀_mode : IsOrrSommerfeldMode 0 0 (fun _ => 0) 1 0 1 φ₀ 0 where
+private theorem φ₀_mode : IsOrrSommerfeldMode 0 0 (fun _ => 0) 1 0 1 φ₀ 0 where
   smooth := by
     have hRe : ContDiff ℝ 4 (fun y : ℝ => (y : ℂ)) := Complex.ofRealCLM.contDiff
     unfold φ₀

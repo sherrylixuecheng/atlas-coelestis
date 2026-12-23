@@ -16,32 +16,32 @@ namespace Coelestis.SoftMatter.Test
 open Coelestis.SoftMatter
 
 /-- The transverse stretch at `λ = 4` is `1/2`. -/
-theorem transverse_four : uniaxialTransverseStretch 4 = 1 / 2 := by
+private theorem transverse_four : uniaxialTransverseStretch 4 = 1 / 2 := by
   unfold uniaxialTransverseStretch
   rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
 /-- Test 1: the traction-free hypotheses hold at `λ = 4`, `G = 2`, `p = 1/2`. -/
-theorem traction_free_witness :
+private theorem traction_free_witness :
     (2 : ℝ) * 4 ^ 2 - 1 / 2 = 2 * (4 ^ 2 - 1 / 4) := by
   have hLateral : (2 : ℝ) * uniaxialTransverseStretch 4 ^ 2 - 1 / 2 = 0 := by
     rw [transverse_four]; norm_num
   exact neoHookean_true_stress_of_traction_free (by norm_num) rfl hLateral
 
 /-- Test 2a: energy along the path at `λ = 2`, `G = 2`. -/
-theorem energy_two : neoHookeanUniaxialEnergy 2 2 = 2 := by
+private theorem energy_two : neoHookeanUniaxialEnergy 2 2 = 2 := by
   rw [neoHookeanUniaxialEnergy_eq 2 (by norm_num)]
   norm_num
 
 /-- Test 2b: nominal stress at `λ = 2`, `G = 1`. -/
-theorem nominal_two : neoHookeanNominalStress 1 2 = 7 / 4 := by
+private theorem nominal_two : neoHookeanNominalStress 1 2 = 7 / 4 := by
   norm_num [neoHookeanNominalStress]
 
 /-- Test 2c: the uniaxial path at `λ = 4` preserves volume: `4 · (1/2) · (1/2) = 1`. -/
-theorem volume_four : (4 : ℝ) * uniaxialTransverseStretch 4 * uniaxialTransverseStretch 4 = 1 :=
+private theorem volume_four : (4 : ℝ) * uniaxialTransverseStretch 4 * uniaxialTransverseStretch 4 = 1 :=
   uniaxial_incompressible (by norm_num)
 
 /-- Test 3: small-strain slope `3G = 6` for `G = 2`. -/
-theorem young_two : HasDerivAt (neoHookeanNominalStress 2) 6 1 := by
+private theorem young_two : HasDerivAt (neoHookeanNominalStress 2) 6 1 := by
   have h := (neoHookean_young_modulus 2).2
   norm_num at h
   exact h

@@ -3,7 +3,7 @@ import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-!
-# EL-46 · Maxwell reciprocity on Cartesian boxes
+# EL-56 (scoped result for EL-45) · Maxwell reciprocity on Cartesian boxes
 
 The Maxwell equations with symmetric constitutive tensors identify the
 divergence of the reciprocity flux. Applying the divergence theorem to

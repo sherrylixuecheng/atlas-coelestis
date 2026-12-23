@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-24 · Multilevel low-saturation reduction for J_g = 1/2 → J_e = 3/2 in lin ⊥ lin
+# AM-23 · Multilevel low-saturation reduction for J_g = 1/2 → J_e = 3/2 in lin ⊥ lin
 
 Dalibard and Cohen-Tannoudji, JOSA B 6, 2023–2045 (1989), Sec. III–IV.
 
@@ -15,7 +15,7 @@ Its pumping rates are (2/9) Γ κ |a|² and (2/9) Γ κ |b|², where a and b are
 σ⁺ and σ⁻ amplitudes. Its light shifts are δκ (|a|² + |b|²/3) and
 δκ (|a|²/3 + |b|²). Here κ = Ω² / (Γ² + 4δ²). For the lin ⊥ lin intensities
 |a|² = (1 + cos θ)/2 and |b|² = (1 − cos θ)/2, these are the rates
-Γ s (1 ± cos θ)/9 and potentials δ s (2 ± cos θ)/3 (with s = κ). Earlier AM-24
+Γ s (1 ± cos θ)/9 and potentials δ s (2 ± cos θ)/3 (with s = κ). Earlier AM-23
 modules (`SisyphusPopulationLag`, `SisyphusOpticalBlochReduction`) took these as
 inputs.
 
@@ -44,7 +44,7 @@ The coherent part of the ground drift is `-iδκ[A, ρ] - (Γκ/2){A, ρ}` with
 `A = VᴴV`. A diagonal `A` and an entrywise evaluation of the recycling term give
 the rate law.
 
-Catalogue: AM-24.
+Catalogue: AM-23.
 -/
 
 set_option autoImplicit false

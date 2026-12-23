@@ -1,8 +1,8 @@
 import Mathlib.Basic.Complex.Basic
-import PhyslibAlpha.QuantumMechanics.AngularMomentum.SelectionRules
+import CoelestisShared.Physlib.QuantumMechanics
 
 /-!
-# One-electron orbital electric-dipole selection rule (AM-35)
+# One-electron orbital electric-dipole selection rule (AM-34)
 
 In a central-field orbital model, the angular subspaces are represented by the finite
 complex standard `sl₂` modules of highest weights `2 * l` and `2 * l'`. The three

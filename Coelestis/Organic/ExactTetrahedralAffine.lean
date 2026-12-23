@@ -2,7 +2,7 @@ import TetraStereo.OneCenter.AuthoritativeLocalizedTetrahedralDescriptor
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
-# OR-11 · Affine consistency of the exact tetrahedral descriptor
+# OR-10 · Affine consistency of the exact tetrahedral descriptor
 
 The four supplied positions are in fixed descending ligand priority. The exact
 rational orientation determinant scales by the determinant of the linear part

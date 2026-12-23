@@ -4,9 +4,9 @@ import CoelestisStatements.QuantumFieldTheory.GellMannLowEndpoint
 /-!
 # QF-31 · Incoming propagator meets the Gell-Mann–Low endpoint theorem
 
-Glue between `GellMannLowIncomingPropagator` and QF-137 (`gellMannLow_endpoint_eigenvector`).
+Glue between `GellMannLowIncomingPropagator` and QF-85 (`gellMannLow_endpoint_eigenvector`).
 For each switching rate `ε > 0`, the incoming state `S_{ε,g} Φ₀` comes from the switched
-dynamics. Its exact switching identity at `g = 1` is the input of QF-137, proved in
+dynamics. Its exact switching identity at `g = 1` is the input of QF-85, proved in
 `gellMannLow_incoming_identity`. The overlap is `⟨Φ₀, S_{ε,g} Φ₀⟩` and the normalized state is
 `S_{ε,g} Φ₀ / ⟨Φ₀, S_{ε,g} Φ₀⟩`. The remaining hypotheses concern only the limit `ε → 0`:
 - the overlap at unit coupling is eventually nonzero;
@@ -15,7 +15,7 @@ dynamics. Its exact switching identity at `g = 1` is the input of QF-137, proved
 The limit is then an eigenvector of `H₀ + V`.
 
 Not covered: these `ε → 0` hypotheses themselves, and identification of the limit as the
-ground state. Catalogue: QF-31, using QF-137.
+ground state. Catalogue: QF-31, using QF-85.
 -/
 
 set_option autoImplicit false

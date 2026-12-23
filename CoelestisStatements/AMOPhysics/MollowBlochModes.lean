@@ -4,7 +4,7 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic
 
 /-!
-# AM-22 · Steady state and decay modes of the resonantly driven optical Bloch system
+# AM-21 · Steady state and decay modes of the resonantly driven optical Bloch system
 
 A two-level atom in a resonant rotating frame is modeled by the affine optical Bloch
 equations with Rabi frequency `Ω`, spontaneous emission rate `Γ > 0`, and no pure

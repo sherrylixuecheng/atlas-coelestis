@@ -134,7 +134,8 @@ lemma fischerWeight_add_single (m : Fin d →₀ ℕ) (i : Fin d) :
     Finset.prod_congr rfl fun j hj => by
       simp [(Finset.ne_of_mem_erase hj).symm]
   rw [h]
-  simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, Nat.factorial_succ]
+  simp only [FunLike.coe_add, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+    Nat.factorial_succ]
   push_cast
   ring
 
@@ -158,7 +159,7 @@ lemma fischer_add_left (P P' Q : MvPolynomial (Fin d) ℝ) :
     fischer_eq_sum (S := S) (by intro m; simp +contextual [S]),
     fischer_eq_sum (S := S) (by intro m; simp +contextual [S]), ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun m _ => ?_
-  simp only [AddMonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply]
+  simp only [AddMonoidAlgebra.coeff_add, FunLike.coe_add, Finsupp.coe_add, Pi.add_apply]
   ring
 
 lemma fischer_sum_left {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial (Fin d) ℝ)

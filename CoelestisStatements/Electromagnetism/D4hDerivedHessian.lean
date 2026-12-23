@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Nondegenerate critical sites of the D4h RF potential from its derived Hessian (extension of EL-43)
+# Nondegenerate critical sites of the D4h RF potential from its derived Hessian (extension of EL-42)
 
 Theory. The reconfigurable quartic radio-frequency potential with `D₄ₕ` symmetry,
 `Φ(x, y, z) = (x⁴ − 6x²y² + y⁴) + a (8z⁴ − 24z²(x² + y²) + 3(x² + y²)²) + b (2z² − x² − y²)`,
@@ -31,11 +31,11 @@ polynomial `c₄ t⁴ + c₂ t² + c₀`, `c₃ t³ + c₁ t` or `q t² + c`, di
 and on the axis `x = y = 0` it factors, and the site equations are substituted.
 
 Not covered: the Crown-13 sites (whose nondegeneracy still uses the imported encoded entries,
-now matched to actual derivatives by EL-50), exhaustive enumeration of critical points,
+now matched to actual derivatives by EL-49), exhaustive enumeration of critical points,
 the radius bounds of the imported benchmarks, Floquet or Mathieu stability, pseudopotential
 theory, electrode synthesis and ion transport. Higher-order differentiability is not used:
 the Hessian is the matrix of iterated coordinate derivatives.
-Catalogue parent: EL-43; compare EL-50 (mixed partials of the imported gradient).
+Catalogue parent: EL-42; compare EL-49 (mixed partials of the imported gradient).
 Written by Claude Opus 5.5 medium.
 -/
 

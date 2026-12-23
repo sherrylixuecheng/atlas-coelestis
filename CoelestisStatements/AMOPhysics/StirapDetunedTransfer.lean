@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-20 · Detuned shaped-pulse STIRAP
+# AM-19 · Detuned shaped-pulse STIRAP
 
 The rotating dark, bright and intermediate amplitudes are d, b and −i c.
 The suffixes R and I give their real and imaginary parts in these coordinates.

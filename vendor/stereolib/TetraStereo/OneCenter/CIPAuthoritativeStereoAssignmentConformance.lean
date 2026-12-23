@@ -2,8 +2,6 @@ import TetraStereo.OneCenter.CIPAuthoritativeOccurrenceFactConformance
 import TetraStereo.OneCenter.CIPAuthoritativeStereogenicPerceptionConformance
 import TetraStereo.OneCenter.GeometryAnnotatedCIPAnalysis
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -69,8 +67,9 @@ theorem ChemistryNormalizationResult.authoritativeOccurrenceAssignment?_eq_some_
                     have assignmentEq : assignment =
                         { unit := StereoUnit.tetrahedral center
                           outcome := authoritativeOccurrenceOutcome fact } := by
-                      simpa [specEq, parityEq, extendedEq, factEq,
-                        authoritativeOccurrenceOutcome] using! produced.symm
+                      have simplified := produced.symm
+                      simp [specEq, parityEq, extendedEq, factEq, authoritativeOccurrenceOutcome] at simplified ⊢
+                      exact simplified
                     exact ⟨spec, parity, fact, specEq, parityEq, extendedEq,
                       (tetrahedralOccurrenceFactAuthoritative?_eq_some_iff_judgment
                         result.parsed.withExplicitHydrogens

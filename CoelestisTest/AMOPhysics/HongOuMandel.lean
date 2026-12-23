@@ -22,7 +22,7 @@ private theorem sqrt2_sq : ((Real.sqrt 2 : ℂ)) ^ 2 = 2 := by
   rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
 
 /-- The 50:50 splitter is unitary. -/
-theorem beamSplitter5050_unitary : beamSplitter5050 ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
+private theorem beamSplitter5050_unitary : beamSplitter5050 ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
   rw [Matrix.mem_unitaryGroup_iff']
   ext i j
   have hconj : (starRingEnd ℂ) ((Real.sqrt 2 : ℂ))⁻¹ = ((Real.sqrt 2 : ℂ))⁻¹ := by
@@ -32,7 +32,7 @@ theorem beamSplitter5050_unitary : beamSplitter5050 ∈ Matrix.unitaryGroup (Fin
     field_simp <;> linear_combination -sqrt2_sq
 
 /-- Every entry of the 50:50 splitter has `|Uᵢⱼ|² = 1/2`. -/
-theorem beamSplitter5050_balanced (i j : Fin 2) :
+private theorem beamSplitter5050_balanced (i j : Fin 2) :
     Complex.normSq (beamSplitter5050 i j) = 1 / 2 := by
   have h : Complex.normSq ((Real.sqrt 2 : ℂ))⁻¹ = 1 / 2 := by
     rw [map_inv₀, Complex.normSq_ofReal, Real.mul_self_sqrt (by norm_num), one_div]

@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 
 /-!
-# AM-30 · Laser rate equations: threshold, clamping and linear output
+# AM-29 · Laser rate equations: threshold, clamping and linear output
 
 Single-mode laser with a homogeneously broadened four-level gain medium, pumped at a constant
 rate. The population inversion `N` (number of inverted atoms) and the photon number `n` of the

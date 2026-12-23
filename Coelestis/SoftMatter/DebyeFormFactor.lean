@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
-# Debye scattering function of the ideal Gaussian chain (proof)
+# PS-63 · Debye scattering function of the ideal Gaussian chain (proof)
 
 Proofs of the statements in `CoelestisStatements/SoftMatter/DebyeFormFactor.lean`, under the same
 names; see that file for the theory, the setting and what is not covered.
@@ -25,7 +25,7 @@ Proof sketch:
 5. Guinier law and tail: the Taylor bound `|e^{−x} − (1 − x + x²/2 − x³/6)| ≤ 5x⁴/96` for
    `0 < x ≤ 1`, and `x g_D(x) = 2 + 2 (e^{−x} − 1)/x` with `e^{−x} → 0`, `1/x → 0`.
 
-Related catalogue entry PS-107 (radius of gyration); no catalogue id is assigned yet.
+Related catalogue entry PS-36 (radius of gyration); no catalogue id is assigned yet.
 Written by Claude Opus 5.5 medium.
 -/
 

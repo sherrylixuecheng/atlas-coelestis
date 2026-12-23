@@ -28,4 +28,17 @@ example :
 example : wannierAdjugateProjector (0 : Matrix (Fin 1) (Fin 1) ℂ) 0 = 1 := by
   simp [wannierAdjugateProjector, Matrix.adjugate_fin_one]
 
+/-- A dispersing two-band model `H(z) = diag(cos z, 3 + cos z)` with the lowest band
+`E(z) = cos z`, simple at every real momentum; the adjugate projector theorem applies. -/
+example := wannier_simple_band_adjugate_strip
+  (fun z => diagonal ![Complex.cos z, 3 + Complex.cos z]) Complex.cos 0
+  (fun i j => by fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> fun_prop)
+  Complex.differentiable_cos
+  (fun z => by simp [Complex.cos_periodic z]) Complex.cos_periodic
+  (fun x => ⟨1, 1, ![Complex.cos x, 3 + Complex.cos x], by simp, by simp, by simp, by simp,
+    fun j hj => by
+      fin_cases j
+      · exact absurd rfl hj
+      · simp⟩)
+
 end Coelestis.SolidElectronic

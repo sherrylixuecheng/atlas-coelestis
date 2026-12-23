@@ -24,16 +24,16 @@ namespace Coelestis.GeneralRelativity.Test.OppenheimerSnyder
 
 open Coelestis.GeneralRelativity
 
-theorem sinChi_one : osSinChi 1 = 4 / 5 := by norm_num [osSinChi]
+private theorem sinChi_one : osSinChi 1 = 4 / 5 := by norm_num [osSinChi]
 
-theorem cosChi_one : osCosChi 1 = 3 / 5 := by norm_num [osCosChi]
+private theorem cosChi_one : osCosChi 1 = 3 / 5 := by norm_num [osCosChi]
 
-theorem mass_known : osMass 2 1 = 64 / 125 := by norm_num [osMass, osSinChi]
+private theorem mass_known : osMass 2 1 = 64 / 125 := by norm_num [osMass, osSinChi]
 
-theorem radius0_known : osRadius 2 1 0 = 8 / 5 := by
+private theorem radius0_known : osRadius 2 1 0 = 8 / 5 := by
   rw [osRadius, (os_initial_rest (by norm_num : (0 : ℝ) < 2)).1, sinChi_one]; norm_num
 
-theorem sphere_spatial_metric_known (i j : Fin 3) :
+private theorem sphere_spatial_metric_known (i j : Fin 3) :
     flrwMetric (osScale 2) 1 ![0, 1, 0, 0] i.succ j.succ =
       (64 / 25 : ℝ) * (1 : Matrix (Fin 3) (Fin 3) ℝ) i j := by
   have hx : spatialNormSq (![0, 1, 0, 0] : Fin 4 → ℝ) = (1 : ℝ) ^ 2 := by
@@ -41,26 +41,26 @@ theorem sphere_spatial_metric_known (i j : Fin 3) :
   rw [os_sphere_areal (by norm_num : (1 : ℝ) ≠ 0) hx i j]
   norm_num [radius0_known]
 
-theorem starts_outside_horizon : 2 * osMass 2 1 < osRadius 2 1 0 := by
+private theorem starts_outside_horizon : 2 * osMass 2 1 < osRadius 2 1 0 := by
   rw [mass_known, radius0_known]; norm_num
 
-theorem collapseTime_known : osCollapseTime 2 = π := by unfold osCollapseTime; ring
+private theorem collapseTime_known : osCollapseTime 2 = π := by unfold osCollapseTime; ring
 
-theorem collapseTime_closedForm :
+private theorem collapseTime_closedForm :
     π / 2 * √(osRadius 2 1 0 ^ 3 / (2 * osMass 2 1)) = π := by
   rw [mass_known, radius0_known]
   have : ((8 : ℝ) / 5) ^ 3 / (2 * (64 / 125)) = 2 ^ 2 := by norm_num
   rw [this, sqrt_sq (by norm_num)]; ring
 
-theorem cycloid_quarter : osScale 2 (2 / 2 * (π / 2 + sin (π / 2))) = 1 := by
+private theorem cycloid_quarter : osScale 2 (2 / 2 * (π / 2 + sin (π / 2))) = 1 := by
   rw [(os_cycloid (by norm_num : (2 : ℝ) ≠ 0) (π / 2)).2]; simp
 
-theorem density_initial : osDensity 2 0 = 3 / (32 * π) := by
+private theorem density_initial : osDensity 2 0 = 3 / (32 * π) := by
   rw [osDensity, (os_initial_rest (by norm_num : (0 : ℝ) < 2)).1]; ring
 
 /-- The exterior hypotheses hold together: a horizon-free open set of proper times and a
 Schwarzschild time function on it. -/
-theorem exterior_hypotheses_satisfiable :
+private theorem exterior_hypotheses_satisfiable :
     ∃ (J : Set ℝ) (T : ℝ → ℝ), J.Nonempty ∧ IsOpen J ∧ J ⊆ osInterval 2 ∧
       (∀ τ ∈ J, osRadius 2 1 τ ≠ 2 * osMass 2 1) ∧
       ∀ τ ∈ J, HasDerivAt T (osCosChi 1 / (1 - 2 * osMass 2 1 / osRadius 2 1 τ)) τ := by
@@ -93,7 +93,7 @@ theorem exterior_hypotheses_satisfiable :
     (hcont.stronglyMeasurableAtFilter hJo τ hτ) (hcont.continuousAt (hJo.mem_nhds hτ))
 
 /-- The junction conditions instantiated for the witness above. -/
-theorem junction_witness :
+private theorem junction_witness :
     ∃ (J : Set ℝ) (T : ℝ → ℝ), J.Nonempty ∧ ∀ τ ∈ J,
       inducedMetric (flrwMetric (osScale 2) 1) (osInPoint 1 τ) (osInFrame 1) =
         inducedMetric (schMetric (osMass 2 1)) (osExteriorCurve T (osRadius 2 1) τ)
@@ -109,7 +109,7 @@ theorem junction_witness :
       (os_second_junction (by norm_num) (by norm_num) hJ hJI hJH hT hτ).1⟩⟩
 
 /-- Negative test: an exterior mass `M′ = 2M` admits no matching time function at `τ = 0`. -/
-theorem wrong_mass_not_matched (T : ℝ → ℝ) :
+private theorem wrong_mass_not_matched (T : ℝ → ℝ) :
     ¬ (metricPair (schMetric (2 * osMass 2 1)) (osExteriorCurve T (osRadius 2 1) 0)
         (osExFrame T (osRadius 2 1) 0 0) (osExFrame T (osRadius 2 1) 0 0) = -1 ∧
       secondForm (schMetric (2 * osMass 2 1)) (osExteriorCurve T (osRadius 2 1) 0)

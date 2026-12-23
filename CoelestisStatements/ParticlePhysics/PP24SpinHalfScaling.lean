@@ -2,7 +2,7 @@ import CoelestisStatements.ParticlePhysics.PartonDiracRepresentation
 import CoelestisStatements.ParticlePhysics.PartonShellConvolution
 
 /-!
-# PP-24.1 · Prescribed spin-half parton trace and shell scaling identity
+# PP-50 · Prescribed spin-half parton trace and shell scaling identity
 
 This child fixes a finite-dimensional, massless collinear one-photon parton model.
 The Dirac current numerator is the four-dimensional chiral Clifford trace, and the

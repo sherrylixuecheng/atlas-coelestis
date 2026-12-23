@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.OpticalPumping
 
 /-!
-# Tests for AM-31 · Optical pumping
+# Tests for AM-30 · Optical pumping
 
 Non-vacuity: the D1 data (`Γ = (Γp, 0)`, branching rows `(2/3, 1/3)` and `(0, 1)`) satisfy every
 hypothesis of the general theorems (nonnegative rates and branching ratios, unit row sums, no
@@ -61,7 +61,7 @@ example : meanIndex (fun _ : Fin 2 => 1 / ((1 : ℕ) + 1 : ℝ)) <
 
 /-- A three-level example (`J = 1`, `m = −1, 0, +1`) satisfying the selection rule hypotheses:
 decays from `m' = m + 1` with branching `1/2` back and `1/2` up; `m = +1` is dark. -/
-noncomputable def threeBranching : Fin 3 → Fin 3 → ℝ :=
+private noncomputable def threeBranching : Fin 3 → Fin 3 → ℝ :=
   ![![1 / 2, 1 / 2, 0], ![0, 1 / 2, 1 / 2], ![0, 0, 1]]
 
 example : (∀ i j, 0 ≤ threeBranching i j) ∧ (∀ i, ∑ j, threeBranching i j = 1) ∧

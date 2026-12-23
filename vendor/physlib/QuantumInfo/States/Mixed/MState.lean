@@ -868,9 +868,10 @@ theorem pure_iff_rank_eq_one {d : Type*} [Fintype d] [DecidableEq d] (ρ : MStat
       apply le_antisymm
       · have h_outer_product : LinearMap.range (Matrix.mulVecLin (Matrix.vecMulVec v (conj v))) ≤ Submodule.span ℂ {v} := by
           rintro x ⟨ u, rfl ⟩ ; obtain ⟨ c, hc ⟩ := h_outer_product u; aesop;
-        rw [ ← Matrix.finrank_range_mulVecLin ]
+        rw [← Matrix.finrank_range_mulVecLin]
         exact le_trans ( Submodule.finrank_mono h_outer_product ) ( finrank_span_le_card _ ) |> le_trans <| by simp ;
-      · contrapose! hv_ne_zero; simp_all [ ← Matrix.finrank_range_mulVecLin, Submodule.eq_bot_iff ] ;
+      · contrapose! hv_ne_zero
+        simp_all [ ← Matrix.finrank_range_mulVecLin, Submodule.eq_bot_iff ] ;
         ext i; specialize hv_ne_zero ( Pi.single i 1 ) ; simp_all [ Matrix.vecMulVec ] ;
         simpa using congr_fun hv_ne_zero i;
     exact h_rank _ ( fun h => by simpa [ h ] using w.exists_ne_zero );
@@ -939,7 +940,7 @@ theorem Ket.IsProd_iff_rank_eq_one {d₁ d₂ : Type*} [Fintype d₁] [Fintype d
         rintro x ⟨ y, rfl ⟩;
         rw [ Submodule.mem_span_singleton ];
         exact ⟨ ∑ j, ψ' j * y j, by ext i; simp [ Matrix.mulVec, dotProduct, mul_comm, mul_left_comm, Finset.mul_sum _ _ _ ] ⟩;
-      rw [ ← Matrix.finrank_range_mulVecLin ]
+      rw [← Matrix.finrank_range_mulVecLin]
       exact le_trans ( Submodule.finrank_mono h_range ) ( finrank_span_le_card _ ) |> le_trans <| by norm_num;
     cases h_rank.eq_or_lt <;> simp_all [ ← Matrix.finrank_range_mulVecLin, Submodule.eq_bot_iff ];
     · have := ψ.exists_ne_zero
@@ -1375,7 +1376,7 @@ theorem PosDef_mix {d : Type*} [Fintype d] [DecidableEq d] {σ₁ σ₂ : MState
 /-- If one state is positive definite and the mixture is nondegenerate, their mixture is also positive definite. -/
 theorem PosDef_mix_of_ne_zero {d : Type*} [Fintype d] [DecidableEq d] {σ₁ σ₂ : MState d}
     (hσ₁ : σ₁.m.PosDef) (p : Prob) (hp : p ≠ 0) : (p [σ₁ ↔ σ₂]).m.PosDef := by
-  rw [← zero_lt_iff] at hp
+  rw [← pos_iff_ne_zero] at hp
   exact (hσ₁.smul hp).add_posSemidef (σ₂.psd.rsmul (1 - p).zero_le)
 
 /-- If the second state is positive definite and the mixture is nondegenerate, their mixture is also positive definite. -/

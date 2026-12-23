@@ -21,14 +21,14 @@ example : (twoWaveHamiltonian 1 1 1).IsHermitian ∧
     upperBand 1 1 1 - lowerBand 1 1 1 = 2 * ‖(1 : ℂ)‖ :=
   ⟨twoWaveHamiltonian_isHermitian 1 1 1, (upperBand_sub_lowerBand_eq_iff 1 1 1).mpr rfl⟩
 
-theorem halfSplitting_bragg : halfSplitting 1 1 1 = 1 := by
+private theorem halfSplitting_bragg : halfSplitting 1 1 1 = 1 := by
   simp [halfSplitting]
 
 /-- Test 2: at the Bragg plane with `V = 1` the levels are `0` and `2`. -/
 example : lowerBand 1 1 1 = 0 ∧ upperBand 1 1 1 = 2 := by
   simp only [lowerBand, upperBand, halfSplitting_bragg]; norm_num
 
-theorem halfSplitting_345 : halfSplitting 3 (-3) 4 = 5 := by
+private theorem halfSplitting_345 : halfSplitting 3 (-3) 4 = 5 := by
   rw [halfSplitting, show ((3 : ℝ) - -3) / 2 = 3 by norm_num, show ‖(4 : ℂ)‖ = 4 by simp,
     show (3 : ℝ) ^ 2 + 4 ^ 2 = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 

@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
-# Metabolic control analysis connectivity theorems
+# BC-14 · Metabolic control analysis connectivity theorems
 
 Same rate law as BC-06 (`CoelestisStatements.Biochemistry.MetabolicControl`): finitely many
 reactions `ι` and metabolites `μ`, the rate of reaction `i` at capacities `e` and concentrations

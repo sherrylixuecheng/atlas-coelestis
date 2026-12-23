@@ -17,7 +17,7 @@ namespace Coelestis.Bonding.Test
 
 open Coelestis.Bonding
 
-lemma hη : ∀ i : Fin 2, 0 < (![1, 1] : Fin 2 → ℝ) i := by
+private lemma hη : ∀ i : Fin 2, 0 < (![1, 1] : Fin 2 → ℝ) i := by
   intro i; fin_cases i <;> norm_num
 
 /-- Test 1: the hypotheses are satisfiable. -/

@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.Gamma
 
 /-!
-# AM-26 · Principal quadratures of a single-mode squeezed vacuum
+# AM-25 · Principal quadratures of a single-mode squeezed vacuum
 
 Use the Schrödinger representation in the principal quadrature frame, with
 (X=x) and (P=-i\,d/dx\,/2), so that the vacuum variance is (1/4).

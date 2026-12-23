@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# AM-42 · Finite-lattice Gross–Pitaevskii ground-state density
+# AM-41 · Finite-lattice Gross–Pitaevskii ground-state density
 
 On a nonempty finite lattice, the density is nonnegative with total mass one. For real
 nonnegative site amplitudes it is the square of the amplitude. The kinetic hopping has
@@ -19,7 +19,7 @@ coefficient of the squared density.
 The compact simplex gives existence. The midpoint inequality for the geometric mean makes
 the hopping term convex, and the onsite interaction makes the full energy strictly midpoint
 convex. Together these give a unique ground-state density and hence a unique nonnegative
-amplitude. This finite-lattice result leaves the continuum harmonic-trap problem (AM-28),
+amplitude. This finite-lattice result leaves the continuum harmonic-trap problem (AM-27),
 strict positivity, phase characterization and the stationary equation open.
 -/
 

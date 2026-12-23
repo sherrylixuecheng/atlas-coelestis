@@ -1,6 +1,28 @@
 import Coelestis.Plasma.MHDLineTiedCoercivity
 import Coelestis.Plasma.MHDLineTiedEnergyCriterion
 
+/-!
+# PL-79 · Scope-closed line-tied scalar energy criterion and coercivity
+
+On an interval `[0, L]` with `L > 0`, the tension `T` is continuous and
+bounded below by `T₀ > 0` on the interval. The displacement `u` has a
+continuous derivative `du` everywhere and is pinned at the left end,
+`u 0 = 0`. The quadratic-form hypothesis `hQ` states that
+`∫₀ᴸ T (v')² ≥ 0` for every smooth `v` fixed at both ends. The conclusion is
+pointwise nonnegative tension on `[0, L]`, nonnegative energy
+`∫₀ᴸ T (du)²`, and the coercive bound
+`T₀ ∫₀ᴸ u² ≤ L² ∫₀ᴸ T (du)²`.
+
+Proof sketch: `mhd_line_tied_energy_iff_tension` turns `hQ` into pointwise
+nonnegative tension; the energy is then an integral of a nonnegative
+integrand; `mhd_line_tied_coercivity` gives the coercive bound.
+
+No ideal-MHD PDE, force-operator domain, pressure or current-driven terms,
+multidimensional domain, spectral completeness, or general energy-principle
+iff theorem is asserted. Catalogue: PL-79 (proposition PL-79.1), independent
+scope-closed child of PL-10.
+-/
+
 set_option autoImplicit false
 
 namespace Coelestis.Plasma

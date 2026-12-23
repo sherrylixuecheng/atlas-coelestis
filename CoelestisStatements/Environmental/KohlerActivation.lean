@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# EG-09 · Köhler theory of cloud-droplet activation (statement)
+# EG-07 · Köhler theory of cloud-droplet activation (statement)
 
 **Theory.** (Köhler 1936.) A cloud droplet forms on a soluble aerosol particle. Two effects set the
 water vapour pressure over a solution droplet of radius `r`: curvature raises it (Kelvin equation,
@@ -40,7 +40,7 @@ vapour supply (`S` changing as droplets grow), and growth kinetics generally.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Environmental/KohlerActivation.lean` under the same names.
-Catalogue id EG-09 (propositions EG-09.1–EG-09.10).
+Catalogue id EG-07 (propositions EG-07.1–EG-07.10).
 -/
 
 namespace Coelestis.Environmental

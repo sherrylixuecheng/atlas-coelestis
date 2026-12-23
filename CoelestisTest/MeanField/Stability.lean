@@ -20,18 +20,18 @@ namespace Coelestis.MeanField.Test
 open Matrix Coelestis.MeanField
 
 /-- Stable blocks `A = (2)`. -/
-def A₁ : Matrix (Fin 1) (Fin 1) ℝ := !![2]
+private def A₁ : Matrix (Fin 1) (Fin 1) ℝ := !![2]
 /-- Stable blocks `B = (1)`. -/
-def B₁ : Matrix (Fin 1) (Fin 1) ℝ := !![1]
+private def B₁ : Matrix (Fin 1) (Fin 1) ℝ := !![1]
 
-theorem A₁_isHermitian : A₁.IsHermitian := by
+private theorem A₁_isHermitian : A₁.IsHermitian := by
   ext i j; fin_cases i; fin_cases j; rfl
 
-theorem B₁_isHermitian : B₁.IsHermitian := by
+private theorem B₁_isHermitian : B₁.IsHermitian := by
   ext i j; fin_cases i; fin_cases j; rfl
 
 /-- A `1 × 1` real matrix with a positive entry is positive definite. -/
-theorem posDef_of_pos {c : ℝ} (hc : 0 < c) : (!![c] : Matrix (Fin 1) (Fin 1) ℝ).PosDef := by
+private theorem posDef_of_pos {c : ℝ} (hc : 0 < c) : (!![c] : Matrix (Fin 1) (Fin 1) ℝ).PosDef := by
   rw [posDef_iff_dotProduct_mulVec]
   refine ⟨by ext i j; fin_cases i; fin_cases j; rfl, fun x hx => ?_⟩
   have hx0 : x 0 ≠ 0 := fun h => hx (by ext i; fin_cases i; exact h)
@@ -68,12 +68,12 @@ example : secondOrderEnergy A₁ B₁ ![1] ![0] = 1 := by
   simp [secondOrderEnergy, stabilityMatrix, dotProduct, mulVec, A₁, B₁]
 
 /-- Real-stable but complex-unstable blocks `A = (1)`, `B = (2)`. -/
-def A₂ : Matrix (Fin 1) (Fin 1) ℝ := !![1]
+private def A₂ : Matrix (Fin 1) (Fin 1) ℝ := !![1]
 /-- Real-stable but complex-unstable blocks `A = (1)`, `B = (2)`. -/
-def B₂ : Matrix (Fin 1) (Fin 1) ℝ := !![2]
+private def B₂ : Matrix (Fin 1) (Fin 1) ℝ := !![2]
 
 /-- Test 3a: the complex direction `(x, y) = (1, −1)` lowers the energy by `1`. -/
-theorem complex_direction : secondOrderEnergy A₂ B₂ ![1] ![-1] = -1 := by
+private theorem complex_direction : secondOrderEnergy A₂ B₂ ![1] ![-1] = -1 := by
   simp [secondOrderEnergy, stabilityMatrix, dotProduct, mulVec, A₂, B₂]
   norm_num
 

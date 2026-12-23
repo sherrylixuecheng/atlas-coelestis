@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Tactic
 
 /-!
-# EA-10 · Arctangent core of the Peierls–Nabarro equation
+# EA-35 · Arctangent core of the Peierls–Nabarro equation
 
 For core width `w > 0` and Burgers magnitude `b > 0`, the displacement is
 `b/2 + (b/π) arctan(x/w)`. Its derivative is a Lorentzian. The elastic
@@ -13,6 +13,11 @@ cutoff interval. Evaluating that integral and the sinusoidal restoring
 traction gives the continuum force balance with positive elastic
 coefficient and the corresponding matched traction amplitude. Lattice
 sampling and the Peierls stress are outside the scope of this result.
+
+The elastic coefficient `K` multiplies `∫ (ρ(y) − ρ(x))/(x − y) dy` with no `1/(2π)`:
+it absorbs the textbook factor, so `K = K_std/(2π)` (for an edge dislocation
+`K = μ/(2π(1−ν))`, for a screw `K = μ/(2π)`). The width `w` is a free parameter, not
+tied to the interplanar spacing.
 -/
 
 set_option autoImplicit false

@@ -561,7 +561,9 @@ theorem compareSparseCanonicalLayer_eq_compareLex_aligned
           cases valuesCompared : compareValue leftValue rightValue with
           | lt => rfl
           | gt => rfl
-          | eq => simpa [valuesCompared] using! recursive
+          | eq => have simplified := recursive
+                  simp [valuesCompared] at simplified ⊢
+                  exact simplified
 
 /-- Zero-fill corresponding spheres and retain the union address schedule sphere by sphere. -/
 def alignSparseCanonicalLayers {α : Type*} (zero : α) :
@@ -935,7 +937,9 @@ theorem compareSparseCanonicalLayers_eq_compareLex_aligned
           leftLayer rightLayer with
       | lt => rfl
       | gt => rfl
-      | eq => simpa [layerDecision] using! recursive
+      | eq => have simplified := recursive
+              simp [layerDecision] at simplified ⊢
+              exact simplified
 
 /-! ## Semantic ordering of the zero-filled union schedule -/
 

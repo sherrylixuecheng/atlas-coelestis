@@ -3,7 +3,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic.Module
 
 /-!
-# Gell–Mann–Low endpoint limit (QF-137, supplement to QF-31)
+# Gell–Mann–Low endpoint limit (QF-85, supplement to QF-31)
 
 At unit coupling, write the incoming switched state as its scalar reference overlap
 times the normalized state. Use units with ħ = 1. Given the exact endpoint switching

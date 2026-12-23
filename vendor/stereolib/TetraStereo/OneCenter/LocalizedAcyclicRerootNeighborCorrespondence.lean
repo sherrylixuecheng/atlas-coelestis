@@ -4,8 +4,6 @@ import TetraStereo.OneCenter.LocalizedParentFrameHistory
 import TetraStereo.OneCenter.LocalizedOutwardRerootDependencySupport
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -980,7 +978,9 @@ theorem actualChildReachable_current_iff_cutBranch
       simpa [supportCons] using simple.support_nodup
     have chain : (oAtom :: rest).IsChain
         (fun a b => input.moleculeGraph.Adj a b) := by
-      simpa [supportCons] using! SimpleGraph.Walk.isChain_adj_support simpleWalk
+      have simplified := SimpleGraph.Walk.isChain_adj_support simpleWalk
+      simp [supportCons] at simplified ⊢
+      exact simplified
     have avoidCons : pAtom ∉ oAtom :: rest := by
       simpa [supportCons] using simpleAvoid
     have lastEq : (oAtom :: rest).getLast? = some w := by

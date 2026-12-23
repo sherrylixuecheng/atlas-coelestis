@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# PP-32 · Tree-level electroweak neutral mass eigenmodes
+# PP-30 · Tree-level electroweak neutral mass eigenmodes
 
 The neutral quadratic form from the Higgs doublet at symmetry-breaking
 scale v is v²(g W³−g′B)²/4. In this two-component sector the neutral

@@ -1,6 +1,6 @@
 import Coelestis.CondensedMatter.TransverseIsingDimer
 
-/-! # Transverse Ising dimer tests (CD-51, a finite subcase of CD-24) -/
+/-! # Transverse Ising dimer tests (CD-50, a finite subcase of CD-23) -/
 
 namespace Coelestis.CondensedMatter
 

@@ -3,7 +3,7 @@ import Coelestis.ParticlePhysics.SU2PfaffianConcatenation
 import Coelestis.ParticlePhysics.SU2FourModePfaffian
 import Coelestis.ParticlePhysics.SU2CoupledKernel
 
-/-! Finite matrix/Pfaffian assembly for PP-14.1. Continuum and topological claims are excluded. -/
+/-! PP-51 · Finite matrix/Pfaffian assembly for PP-14.1. Continuum and topological claims are excluded. -/
 set_option autoImplicit false
 open Matrix
 namespace Coelestis.ParticlePhysics

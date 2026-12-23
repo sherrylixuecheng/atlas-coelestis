@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.FanoChannelElimination
 
 /-!
-# AM-29 · Optical resolvent matrix element in a finite Friedrichs model
+# AM-28 · Optical resolvent matrix element in a finite Friedrichs model
 
 A transition excites both the discrete level and the diagonal channels.
 Eliminating the channels with this source yields a direct response plus

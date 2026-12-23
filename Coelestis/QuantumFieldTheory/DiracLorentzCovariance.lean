@@ -1,10 +1,8 @@
-import Physlib.Relativity.Fermions.Dirac.GammaMatrices
-import Physlib.Relativity.SL2C.Basic
-import Physlib.Relativity.Tensors.RealTensor.Vector.Tensorial
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Tactic
 
 /-!
-# QF-141 · Lorentz covariance of the Dirac equation
+# QF-89 · Lorentz covariance of the Dirac equation
 
 **Theory.** For `A ∈ SL(2, ℂ)` with image `Λ(A)` in the restricted Lorentz group, the spinor
 representation `S(A)` on Dirac spinors intertwines the gamma matrices with the vector
@@ -36,7 +34,7 @@ fields: Physlib's `Dirac` type carries no topology, so derivatives of Dirac-valu
 available; only the plane-wave/momentum-space form is proved. Parity, time reversal and the
 non-orthochronous components of the Lorentz group are not treated.
 
-Catalogue id: QF-141 (direction 37). Builds on RQ-01 (gamma matrices) and SR-14 (SL(2,ℂ) cover).
+Catalogue id: QF-89 (direction 37). Builds on RQ-01 (gamma matrices) and SR-14 (SL(2,ℂ) cover).
 -/
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# QF-24 · Normalization and Planck occupation of a Rindler mode
+# QF-140 · Normalization and Planck occupation of a Rindler mode (part of QF-24)
 
 Assume the single-mode Bogoliubov amplitude relation
 |β| = exp(−πωc/a)|α| and canonical norm difference one. The pair probability

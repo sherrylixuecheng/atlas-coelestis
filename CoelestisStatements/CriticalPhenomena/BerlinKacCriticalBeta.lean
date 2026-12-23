@@ -227,4 +227,144 @@ theorem berlinKac_phaseTransition_iff (d : ℕ) :
 
 end Consequences
 
+/-!
+## CP-59.18–CP-59.28 · Non-analytic limiting free energy at `β_c` for `d ≥ 3`
+
+Merged from the former module `BerlinKacNonAnalyticity` (written by Claude Opus 5.5 medium).
+With `F_β(u) = β u - ∫ log (u + g)` (`berlinKacLimitAction`, CP-58) and `β_c = ∫ g⁻¹`, the
+**limiting variational free energy** is `ψ_d(β) = inf_{u ≥ 0} F_β(u)`
+(`berlinKacVariationalFreeEnergy`). For `d ≥ 3` we prove: `g > 0` a.e. on the cube, `g⁻¹` and
+`log g` are integrable and `∫ g⁻¹ = β_c`; (i) `ψ_d(β) = -∫ log g` for `β ≥ β_c`; the infimum is
+attained at the positive spherical root `m*` when it exists; (ii) `ψ_d(β) < -∫ log g` for
+`0 < β < β_c`; (iii) no analytic germ at `β_c` agrees with `a ψ_d + b` (`a, b` analytic,
+`a(β_c) ≠ 0`), in particular for the free energy per site `-(ψ_d/2 + log (2π/β)/2)/β`; and
+`ψ_d` is the limit of the per-site hard-constraint log-partition function (up to
+`log (2π/β)/2`) for `0 < β < β_c` and of the per-site torus saddle action for `β ≥ β_c`.
+
+**Proof sketch.** The integrated logarithmic tangent inequality (`berlinKac_integrated_tangent`,
+CP-56) at `b = g`, `b = m* + g` and `b = m*/2 + g`; the identity principle
+(`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) for (iii); `β_c < ∞` for `d ≥ 3` gives
+`g > 0` a.e. and `|log g| ≤ 2d + g⁻¹`.
+
+**Not covered.** The thermodynamic limit of the hard-constraint free energy in the condensed
+phase `β ≥ β_c`, so non-analyticity is proved for the limiting variational free energy and
+transfers to the physical free energy only through the uncondensed-phase identification; the
+order of the transition and critical exponents; analyticity of `ψ_d` for `d ≤ 2`; the
+real-space matrix form. `ψ_d` uses Lean's `Real.log 0 = 0` on the null set `{g = 0}`.
+-/
+
+/-- The limiting variational free energy `ψ_d(β) = inf_{u ≥ 0} (β u - ∫_{[0,1)^d} log (u + g))`. -/
+noncomputable def berlinKacVariationalFreeEnergy (d : ℕ) (β : ℝ) : ℝ :=
+  ⨅ u : Set.Ici (0 : ℝ), berlinKacLimitAction (volume.restrict (bkCube d)) bkCubeGap β u
+
+section Integrability
+
+variable (d : ℕ)
+
+/-- For `d ≥ 3` the symbol is positive almost everywhere on the cube. -/
+theorem berlinKac_cube_gap_pos_ae (hd : 3 ≤ d) :
+    ∀ᵐ x ∂volume.restrict (bkCube d), 0 < bkCubeGap x := by
+  sorry
+
+/-- For `d ≥ 3`, `g⁻¹` is integrable on the cube. -/
+theorem berlinKac_cube_integrable_inv_gap (hd : 3 ≤ d) :
+    IntegrableOn (fun x : Fin d → ℝ => (bkCubeGap x)⁻¹) (bkCube d) := by
+  sorry
+
+/-- For `d ≥ 3`, `∫ g⁻¹ = β_c` as a real number. -/
+theorem berlinKac_cube_integral_inv_gap (hd : 3 ≤ d) :
+    ∫ x in bkCube d, (bkCubeGap x)⁻¹ = (berlinKacCriticalBeta d).toReal := by
+  sorry
+
+/-- For `d ≥ 3`, `log g` is integrable on the cube (`|log g| ≤ 2d + g⁻¹`). -/
+theorem berlinKac_cube_integrable_log_gap (hd : 3 ≤ d) :
+    IntegrableOn (fun x : Fin d → ℝ => Real.log (bkCubeGap x)) (bkCube d) := by
+  sorry
+
+end Integrability
+
+section Variational
+
+variable (d : ℕ)
+
+/-- **(i) Condensed side.** For `d ≥ 3` and `β ≥ β_c`, `ψ_d(β) = -∫ log g`. -/
+theorem berlinKac_variationalFreeEnergy_eq_of_criticalBeta_le (hd : 3 ≤ d) {β : ℝ}
+    (hβ : (berlinKacCriticalBeta d).toReal ≤ β) :
+    berlinKacVariationalFreeEnergy d β = -∫ x in bkCube d, Real.log (bkCubeGap x) := by
+  sorry
+
+/-- **The infimum is attained at the spherical root.** For `d ≥ 3`, if `m* > 0` solves
+`∫ (m* + g)⁻¹ = β`, then `ψ_d(β) = F_β(m*)`. -/
+theorem berlinKac_variationalFreeEnergy_eq_root (hd : 3 ≤ d) {β ms : ℝ} (hms : 0 < ms)
+    (hI : ∫ x in bkCube d, (ms + bkCubeGap x)⁻¹ = β) :
+    berlinKacVariationalFreeEnergy d β =
+      berlinKacLimitAction (volume.restrict (bkCube d)) bkCubeGap β ms := by
+  sorry
+
+/-- **(ii) Uncondensed side.** For `d ≥ 3` and `0 < β < β_c`, `ψ_d(β) < -∫ log g`. -/
+theorem berlinKac_variationalFreeEnergy_lt (hd : 3 ≤ d) {β : ℝ} (hβ : 0 < β)
+    (hβc : β < (berlinKacCriticalBeta d).toReal) :
+    berlinKacVariationalFreeEnergy d β < -∫ x in bkCube d, Real.log (bkCubeGap x) := by
+  sorry
+
+end Variational
+
+section NonAnalytic
+
+variable (d : ℕ)
+
+/-- **(iii) Non-analyticity at `β_c`.** For `d ≥ 3`, for any functions `a, b` analytic at
+`β_c` with `a(β_c) ≠ 0`, no function analytic at `β_c` agrees with `a ψ_d + b` on a
+neighbourhood of `β_c`. With `a = 1`, `b = 0`: `ψ_d` is not real-analytic at `β_c`. -/
+theorem berlinKac_variationalFreeEnergy_not_analyticAt (hd : 3 ≤ d) (a b : ℝ → ℝ)
+    (ha : AnalyticAt ℝ a (berlinKacCriticalBeta d).toReal)
+    (hb : AnalyticAt ℝ b (berlinKacCriticalBeta d).toReal)
+    (ha0 : a (berlinKacCriticalBeta d).toReal ≠ 0) :
+    ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (berlinKacCriticalBeta d).toReal ∧
+      f =ᶠ[𝓝 (berlinKacCriticalBeta d).toReal]
+        fun β => a β * berlinKacVariationalFreeEnergy d β + b β := by
+  sorry
+
+/-- **The free energy per site is not analytic at `β_c`.** For `d ≥ 3`,
+`f(β) = -(ψ_d(β)/2 + log (2π/β)/2)/β` admits no analytic germ at `β_c`. -/
+theorem berlinKac_freeEnergyDensity_not_analyticAt (hd : 3 ≤ d) :
+    ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (berlinKacCriticalBeta d).toReal ∧
+      f =ᶠ[𝓝 (berlinKacCriticalBeta d).toReal]
+        fun β => -(berlinKacVariationalFreeEnergy d β / 2 + Real.log (2 * π / β) / 2) / β := by
+  sorry
+
+end NonAnalytic
+
+section Thermodynamic
+
+variable (d : ℕ)
+
+/-- **Uncondensed phase: `ψ_d` is the hard-constraint free energy.** For `d ≥ 3` and
+`0 < β < β_c`, the per-site log-partition function of the hard spherical constraint on the
+periodic hypercube converges to `ψ_d(β)/2 + log (2π/β)/2`. -/
+theorem berlinKac_torus_freeEnergy_limit_variational (hd : 3 ≤ d) (β : ℝ) (hβ : 0 < β)
+    (hβc : β < (berlinKacCriticalBeta d).toReal) :
+    Tendsto (fun L : ℕ =>
+        (Real.log (berlinKacHardPartition
+            (fun k : Fin d → Fin (L + 1) => -(β * berlinKacTorusGap d L k))) +
+          (Fintype.card (Fin d → Fin (L + 1)) : ℝ) / 2 *
+            Real.log (Fintype.card (Fin d → Fin (L + 1)))) /
+          (Fintype.card (Fin d → Fin (L + 1)) : ℝ)) atTop
+      (𝓝 (berlinKacVariationalFreeEnergy d β / 2 + Real.log (2 * π / β) / 2)) := by
+  sorry
+
+/-- **Condensed phase: `ψ_d` is the limit of the torus saddle action.** For `d ≥ 3` and
+`β ≥ β_c`, the per-site CP-44 saddle action converges to `ψ_d(β) = -∫ log g` (CP-57 with its
+positivity and integrability hypotheses discharged). -/
+theorem berlinKac_torus_condensed_limit_variational (hd : 3 ≤ d) (β : ℝ)
+    (hβc : (berlinKacCriticalBeta d).toReal ≤ β) :
+    ∃ m : ℕ → ℝ, (∀ L, 0 < m L ∧ berlinKacResolvent (berlinKacTorusGap d L) (m L) =
+        (Fintype.card (Fin d → Fin (L + 1)) : ℝ) * β) ∧
+      Tendsto (fun L => berlinKacSaddleAction (berlinKacTorusGap d L) β (m L) /
+        (Fintype.card (Fin d → Fin (L + 1)) : ℝ)) atTop
+        (𝓝 (berlinKacVariationalFreeEnergy d β)) := by
+  sorry
+
+end Thermodynamic
+
 end Coelestis.CriticalPhenomena

@@ -4,8 +4,6 @@ import TetraStereo.OneCenter.LocalizedGeneralRigidPhysicalKeyTransport
 import TetraStereo.OneCenter.LocalizedPhysicalPseudoEndToEnd
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -359,7 +357,7 @@ theorem mirror_data {i j : Fin 4}
         (globalCarrierFuel_adequate input) related)
     (fun x y related => by
       have h := readerThm x y related
-      simpa using! h)
+      have simplified := h; simp at simplified ⊢; exact simplified)
     evalFuel relatedStart (S.rule4aKey_built i) (S.rule4aKey_built j)
 
 /-- Readings built at an alternative and at its swapped alternative on a mirror pair of slots have

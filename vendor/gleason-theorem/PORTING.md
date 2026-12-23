@@ -84,12 +84,12 @@ needs `noncomputable`.
 | `Gleason/Continuity/Auxiliary/ClosedQuadratic.lean` | (C), (I), (J) | `simpa … using` → `using!` (1×); `rfl` after the `simp` that no longer unfolds `ContinuousMap.coeFnLinearMap`; `LinearMap.finiteDimensional_range (K := ℝ) (V := …) (V₂ := C(spherePoint3, ℝ))` |
 | `Gleason/Continuity/Auxiliary/ContinuousEndpoint.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Continuity/Auxiliary/ContinuousWithoutIndependence.lean` | (C) | `simpa … using` → `using!` (5×) |
-| `Gleason/Continuity/Auxiliary/GreatCircleContinuity.lean` | (H) | `.smul/.add` → `.fun_smul/.fun_add` |
+| `Gleason/Continuity/Auxiliary/GreatCircleContinuity.lean` | (H) | `continuous_equatorPoint`: the `.smul/.add` term proof (now Pi-valued) replaced by `fun_prop` after the `unfold` |
 | `Gleason/Continuity/Defect/Basic.lean` | (D) | local `simp` attribute block for the basic `inner` lemmas after the imports |
 | `Gleason/Continuity/Defect/HadamardTransform.lean` | (D) | local `simp` attribute block for the basic `inner` lemmas after the imports |
 | `Gleason/Continuity/Defect/NormalizedGap.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Continuity/GlobalOscillation.lean` | (B), (C), (D) | `simpa … using` → `using!` (2×); local `simp` attribute block for the basic `inner` lemmas after the imports; `s.restrict seed` → `s.domRestrict seed` (2×) |
-| `Gleason/Continuity/NearInfimumOscillation.lean` | (C), (D), (H), (J), (L) | `simpa … using` → `using!` (8×); local `simp` attribute block for the basic `inner` lemmas after the imports; `by continuity` (timed out) → `by fun_prop` at one site; `.smul/.add` → `.fun_smul/.fun_add` (3 sites); `isOpen_preimage _` → `isOpen_preimage (Set.Ioi 0)` (2×); `horizontalRadius_ne_zero_of_gleasonPsiSwap_neg (x := x0)` (2×, whnf timeout otherwise) |
+| `Gleason/Continuity/NearInfimumOscillation.lean` | (C), (D), (H), (J), (L) | `simpa … using` → `using!` (7×); local `simp` attribute block for the basic `inner` lemmas after the imports; `by continuity` (timed out) → `by fun_prop` at one site; `.smul/.add` → `.fun_smul/.fun_add` (3 sites); `isOpen_preimage _` → `isOpen_preimage (Set.Ioi 0)` (2×); `horizontalRadius_ne_zero_of_gleasonPsiSwap_neg (x := x0)` (2×, whnf timeout otherwise) |
 | `Gleason/Continuity/Theorem.lean` | (B), (C), (D), (H), (I), (K), (M) | `simpa … using` → `using!` (23×); local `simp` attribute block for the basic `inner` lemmas after the imports; `Finset.sum_eq_add_sum_diff_singleton` → `…_sdiff_singleton_of_mem` (2×); `rfl` after `simp +decide` (leftover `1 x = x`); `dsimp [sfun]` (no progress) removed; `.mul` → `.fun_mul` and `using!` → `using` in `hconst2`; `dsimp [K]`/`dsimp [S, …]` → `show Module.finrank ℂ (Submodule.span …) = 3` (rw motive error); `simp` + `ContinuousMap.coeFnLinearMap_apply`; `isOpen_preimage (Set.Ioi 0)` |
 | `Gleason/Finite/Polarization/Continuity.lean` | (C) | `simpa … using` → `using!` (2×) |
 | `Gleason/Finite/Polarization/LeftScalar.lean` | (C) | `simpa … using` → `using!` (1×) |
@@ -104,7 +104,7 @@ needs `noncomputable`.
 | `Gleason/Harmonic/Auxiliary/Exclusion.lean` | (C) | `simpa … using` → `using!` (2×) |
 | `Gleason/Harmonic/Auxiliary/GlobalLowProjection.lean` | (A), (C) | `simpa … using` → `using!` (1×); import `Mathlib.Topology.Algebra.Module.LinearMap` → `…ContinuousLinearMap.Basic` |
 | `Gleason/Harmonic/Auxiliary/GlobalOscillationBridge.lean` | (C), (M) | `simpa … using` → `using!` (4×); `dsimp [K]`/`dsimp [S, …]` → `show Module.finrank ℂ (Submodule.span …) = 3` (rw motive error) |
-| `Gleason/Harmonic/Auxiliary/PoleAverage.lean` | (K) | `simp` + `ContinuousMap.coeFnLinearMap_apply` (deprecated, no longer `@[simp]`) |
+| `Gleason/Harmonic/Auxiliary/PoleAverage.lean` | (K) | `simp` + `ContinuousMap.coeFnLinearMap` (unfold the deprecated map; its `_apply` lemma is no longer `@[simp]`) |
 | `Gleason/Harmonic/Auxiliary/SectorGlue.lean` | (C) | `simpa … using` → `using!` (2×) |
 | `Gleason/Harmonic/Auxiliary/SingleWitness.lean` | (C), (I) | `simpa … using` → `using!` (1×); `rfl` after `convert hframe using 1` |
 | `Gleason/Harmonic/Fischer/FischerAmbient.lean` | (G) | `MvPolynomial.coeff d p` → `p.coeff d` (5 sites) |
@@ -117,8 +117,8 @@ needs `noncomputable`.
 | `Gleason/Harmonic/Fischer/FischerRotationGeneral.lean` | (C), (F) | `simpa … using` → `using!` (1×); `open … Laplacian` (for `Δ`) |
 | `Gleason/Harmonic/GreatCircle/GreatCircleBasisGeneral.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/HighDegree/EvenBoundedLowDegree.lean` | (B) | `Polynomial.eval_finset_sum` → `eval_finsetSum` |
-| `Gleason/Harmonic/HighDegree/EvenBoundedPolyDegree.lean` | (I) | `· rfl` after `convert … using 1` (`bind₁ f p = aeval f p`) |
-| `Gleason/Harmonic/HighDegree/EvenBoundedProjection.lean` | (C), (J), (K) | `simpa … using` → `using!` (4×); new `instance …CLM_hasOpNorm` (= `ContinuousLinearMap.hasOpNorm` with explicit arguments; instance search no longer finds it for maps out of this submodule of `C(spherePoint3, ℝ)`); new helper `norm_…CLM_nonneg`; `le_opNorm` with explicit `𝕜 𝕜₂ E F` and `using!`; four `simpa [def] using! linearProjOfIsCompl_…` → `exact …` (the deprecated lemma now `simp`s to `True`) |
+| `Gleason/Harmonic/HighDegree/EvenBoundedPolyDegree.lean` | (I) | `convert … using 1` (no longer identifies `bind₁ f p` with `aeval f p`) → `rw [← MvPolynomial.aeval_eq_bind₁]`, then `IsHomogeneous.aeval` with `rwa [one_mul]` |
+| `Gleason/Harmonic/HighDegree/EvenBoundedProjection.lean` | (C), (J), (K) | `simpa … using` → `using!` (2×); new `instance …CLM_hasOpNorm` (= `ContinuousLinearMap.hasOpNorm` with explicit arguments; instance search no longer finds it for maps out of this submodule of `C(spherePoint3, ℝ)`); new helper `norm_…CLM_nonneg`; `le_opNorm` with explicit `𝕜 𝕜₂ E F`; four `simpa [def] using linearProjOfIsCompl_…` (the deprecated lemma now `simp`s to `True`) → `exact Submodule.projectionOnto_apply_left`/`projectionOnto_apply_eq_zero_iff` for the complement pair |
 | `Gleason/Harmonic/HighDegree/EvenCoordPoly.lean` | (C), (G) | `simpa … using` → `using!` (1×); line 98: `using!` → `using` with `← MvPolynomial.aeval_eq_bind₁, MvPolynomial.aeval_X_left_apply` added |
 | `Gleason/Harmonic/HighDegree/EvenDensity.lean` | (C) | `simpa … using` → `using!` (3×) |
 | `Gleason/Harmonic/HighDegree/EvenLowConcrete.lean` | (C) | `simpa … using` → `using!` (1×) |
@@ -132,11 +132,11 @@ needs `noncomputable`.
 | `Gleason/Harmonic/HighDegree/HighEvenUnionNorthZonalApprox.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/HighDegree/HighEvenUnionNorthZonalLowSquaredProfileExact.lean` | (C) | `simpa … using` → `using!` (2×) |
 | `Gleason/Harmonic/HighDegree/HighEvenUnionProfilePolyApprox.lean` | (B) | `Polynomial.eval_finset_sum` → `eval_finsetSum` |
-| `Gleason/Harmonic/HighDegree/HighEvenUnionReduction.lean` | (I) | `rfl` after `convert hclosedPreimage using 1` |
+| `Gleason/Harmonic/HighDegree/HighEvenUnionReduction.lean` | (I) | `convert hclosedPreimage using 1` (left an `rfl` goal) → `exact hclosedPreimage` (the comap carrier is the preimage by definition) |
 | `Gleason/Harmonic/HighDegree/HighEvenUnionSquaredQuotientExtension.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/HighDegree/HighEvenUnionSquaredQuotientOnPos.lean` | (C), (M) | `simpa … using` → `using!` (9×); `simp only [s, Set.setOf_and]` before 7 `refine (isClosed_le …).inter ?_` (the `let` set is no longer unfolded to `∩` by unification) |
-| `Gleason/Harmonic/PoleAverage/PoleAverageL2Bound.lean` | (C), (J), (K) | `simpa … using` → `using!` (1×); `hpre`: `simp [e]` → manual cancellation (`rw [LinearEquiv.apply_symm_apply]`, `conv_lhs`, `Subtype.ext (continuousToLp_compContinuous_symm …)`); `hsmul`: `have h1 := e.symm_apply_apply ⟨f, hf⟩`, `simpa [B, Bₗ, h1] using hBu` (the `ofBijective` simp lemmas no longer fire) |
-| `Gleason/Harmonic/PoleAverage/PoleAverageLift.lean` | (B), (C), (H), (J) | `simpa … using` → `using!` (7×); `Continuous.subtype_mk (f := …)` explicit (whnf timeout otherwise); `.smul/.add` → `.fun_smul/.fun_add`; `s.restrict` → `s.domRestrict` |
+| `Gleason/Harmonic/PoleAverage/PoleAverageL2Bound.lean` | (C), (J), (K) | `simpa … using` → `using!` (1×); `hpre`: `simp [e]` → `rw [e.symm_apply_eq]`, `Subtype.ext`, rewrite with `e (e.symm u) = u` and close by `rfl`; `hsmul`: rewrite `f` as `(e.symm (e ⟨f, hf⟩)).1` and `exact hBu` (the `ofBijective` simp lemmas no longer fire) |
+| `Gleason/Harmonic/PoleAverage/PoleAverageLift.lean` | (B), (C), (H), (J) | `simpa … using` → `using!` (7×); `continuous_greatCircleParamPoint`: ambient continuity proved first by `fun_prop`, then `.subtype_mk` (inferring the function inside `Continuous.subtype_mk` times out; replaces upstream's `.smul/.add` term); `s.restrict` → `s.domRestrict` |
 | `Gleason/Harmonic/Profile/LowProfileDerivatives.lean` | (C), (F), (K), (L), (M) | `simpa … using` → `using!` (5×); `open … Laplacian` (for `Δ`); `complexRealBasis_*` lemmas added to one `simp` list; `iteratedDeriv_const_mul h c` → `iteratedDeriv_const_mul c h` (6×); `  lemma iteratedDeriv_two_sq_mul_one_add_sq_pow` dedented to column 0 (its tactic block was rejected) |
 | `Gleason/Harmonic/Profile/LowProfileVanishing.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/Profile/SquaredProfileLowmodeAmbient.lean` | (C), (J) | `simpa … using` → `using!` (1×); `positivity` → `add_pos_of_pos_of_nonneg one_pos (norm_…CLM_nonneg hN)` (2×) |
@@ -149,13 +149,13 @@ needs `noncomputable`.
 | `Gleason/Harmonic/Rotation/RotatedSector.lean` | (C), (F) | `simpa … using` → `using!` (9×); `open … Laplacian` (for `Δ`) |
 | `Gleason/Harmonic/Rotation/RotationHarmonic.lean` | (F) | `open … Laplacian` (for `Δ`) |
 | `Gleason/Harmonic/Sectors/HarmonicB.lean` | (C), (F) | `simpa … using` → `using!` (13×); `open … Laplacian` (for `Δ`) |
-| `Gleason/Harmonic/Sectors/HarmonicBWitness.lean` | (C), (F), (K) | `simpa … using` → `using!` (11×); `open … Laplacian` (for `Δ`); new lemmas `complexRealBasis_inl_zero/inl_one/inr_zero` (`OrthonormalBasis.prod_apply` no longer fires on `complexRealBasis`: `Unique.fintype` vs `Fin.fintype 1`), added to 3 `simp` lists |
+| `Gleason/Harmonic/Sectors/HarmonicBWitness.lean` | (C), (F), (K) | `simpa … using` → `using!` (11×); `open … Laplacian` (for `Δ`); new lemmas `complexRealBasis_inl_zero/inl_one/inr_zero` (`OrthonormalBasis.prod_apply` no longer fires on `complexRealBasis` in `simp`/`rw`: `Unique.fintype` vs `Fin.fintype 1`; proved as term-mode `prod_apply … |>.trans` plus `simp`), added to 3 `simp` lists |
 | `Gleason/Harmonic/Sphere/S2DistinguishedSquaredQuotientNonfixed.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/Sphere/S2ExceptionalSectorReduction.lean` | (E) | `comap ((sector n).subtypeL : sector n →ₗ[ℝ] C(S2, ℝ))` |
 | `Gleason/Harmonic/Sphere/S2FinalWitnessReduction.lean` | (C) | `simpa … using` → `using!` (2×) |
 | `Gleason/Harmonic/Sphere/S2L2Frame.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/Sphere/S2L2Odd.lean` | (C), (E) | `simpa … using` → `using!` (2×); `LinearMap.ker T` → `LinearMap.ker (T : L2S2Geom →ₗ[ℝ] L2S2Geom)` (4×) |
-| `Gleason/Harmonic/Sphere/S2PoleAverageExceptionalDegree.lean` | (K) | `simp` + `ContinuousMap.coeFnLinearMap_apply` |
+| `Gleason/Harmonic/Sphere/S2PoleAverageExceptionalDegree.lean` | (K) | `simp` + `ContinuousMap.coeFnLinearMap` (unfold the deprecated map) |
 | `Gleason/Harmonic/Sphere/S2WitnessMeridian.lean` | (C) | `simpa … using` → `using!` (3×) |
 | `Gleason/Harmonic/Sphere/SphereFrame.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/Sphere/SphereFrameQ02.lean` | (A), (F) | `open … Laplacian` (for `Δ`); new `import Mathlib.LinearAlgebra.Complex.FiniteDimensional` (`Complex.finrank_real_complex`) |
@@ -170,8 +170,8 @@ needs `noncomputable`.
 | `Gleason/Harmonic/Zonal/NorthZonalReduction.lean` | (B), (J) | `s.restrict` → `s.domRestrict`; `exact Submodule.mem_comap.mp (…invariant_under_spherePrecomp e hf_mem)` (whnf timeout otherwise) |
 | `Gleason/Harmonic/Zonal/NorthZonalSectorStruct.lean` | (C) | `simpa … using` → `using!` (1×) |
 | `Gleason/Harmonic/Zonal/NorthZonalSquaredFactor.lean` | (C), (L) | `simpa … using` → `using!` (2×); `ContDiffAt.differentiableAt` now takes `n ≠ 0`: `(by norm_num : (1 : WithTop ℕ∞) ≤ 2)` → `(by norm_num)` |
-| `Gleason/Harmonic/Zonal/NorthZonalSquaredFactorBridge.lean` | (B), (C), (L), (M) | `simpa … using` → `using!` (5×); `(by norm_num [halfRadius])` → `(show (0 : ℝ) < halfRadius by unfold halfRadius; norm_num)`; `taylor_mean_remainder_lagrange_iteratedDeriv` now uses `x₀ ≠ x` and `uIcc`/`uIoo`: pass `hzpos.ne`, `(by rwa [Set.uIcc_of_le hzpos.le])`, then rewrite `hx'`, `hrem` with `uIoo_of_le`/`uIcc_of_le`; `unitIcc.restrict` → `unitIcc.domRestrict` |
-| `Gleason/Harmonic/Zonal/NorthZonalSquaredProfileDynamics.lean` | (J) | `ContinuousMap.norm_le_of_nonempty (α := Set.Icc (0 : ℝ) 1) (E := ℝ) …` stated as `have key` first, then `refine key.2 ?_` (whnf timeout inside `refine`; no heartbeat change) |
+| `Gleason/Harmonic/Zonal/NorthZonalSquaredFactorBridge.lean` | (B), (C), (L), (M) | `simpa … using` → `using!` (4×); `(by norm_num [halfRadius])` → `(show (0 : ℝ) < halfRadius by unfold halfRadius; norm_num)`; `taylor_mean_remainder_lagrange_iteratedDeriv` now uses `x₀ ≠ x` and `uIcc`/`uIoo`: pass `hzpos.ne`, `(by rwa [Set.uIcc_of_le hzpos.le])`, then rewrite `hx'`, `hrem` with `uIoo_of_le`/`uIcc_of_le`; `unitIcc.restrict` → `unitIcc.domRestrict` |
+| `Gleason/Harmonic/Zonal/NorthZonalSquaredProfileDynamics.lean` | (J) | `refine (ContinuousMap.norm_le_of_nonempty …).2 ?_` (whnf timeout) → `rw [ContinuousMap.norm_le_of_nonempty]`; no heartbeat change |
 | `Gleason/Harmonic/Zonal/NorthZonalSquaredProfileFixedPolynomial.lean` | (B) | `finset_sum_coeff`, `eval_finset_sum`, `integral_finset_sum` → `finsetSum` forms |
 | `Gleason/Harmonic/Zonal/NorthZonalSquaredQuotientFixedContinuous.lean` | (B) | Finset rename |
 | `Gleason/Harmonic/Zonal/NorthZonalSquaredQuotientOperator.lean` | (B), (C), (K) | `simpa … using` → `using!` (1×); new `rfl` lemma `sqMulCosSelfContinuous_apply` used in 3 `simp` lists in place of the definition (`ContinuousMap.coe_mk` no longer fires); `finsetSum` renames |
@@ -193,7 +193,7 @@ needs `noncomputable`.
 | `SphericalHarmonics/GeometricInvariant.lean` | (C), (E) | `simpa … using` → `using!` (1×); `hmap`: `Submodule.map (Rotation.compL2Rotation (𝕜 := ℝ) ρ : L2S2Geom →ₗ[ℝ] L2S2Geom)` |
 | `SphericalHarmonics/Geometry.lean` | (B) | `EuclideanSpace.norm_single` → `PiLp.norm_single` |
 | `SphericalHarmonics/LowDegree.lean` | (G) | `MvPolynomial.coeff a p` → `p.coeff a` (8 sites) |
-| `SphericalHarmonics/NorthAxisAverageSector.lean` | (J) | `haveI : CompleteSpace (sector n)`; `intervalIntegral_comp_comm (𝕜 := ℝ)`; `rw … ; rfl` → `rw [map_smul]; exact congrArg _ (….symm)` |
+| `SphericalHarmonics/NorthAxisAverageSector.lean` | (J) | `haveI : CompleteSpace (sector n)`; `intervalIntegral_comp_comm (𝕜 := ℝ)`; `rw … ; rfl` → a `calc` through `(2π)⁻¹ • ∫ subtypeL (G t)` using `congrArg _ hcomm.symm` (the instance paths differ, so `rw` cannot match) |
 | `SphericalHarmonics/NorthFixedDimension.lean` | (C), (G) | `simpa … using` → `using!` (2×); `MvPolynomial.coeff a p` → `p.coeff a` (61 sites) |
 | `SphericalHarmonics/Orthogonality.lean` | (I) | `ring_nf` after a goal-closing `simp` in `laplacian_angularDeriv` removed |
 | `SphericalHarmonics/Polynomial.lean` | (C) | `simpa … using` → `using!` (4×) |
@@ -202,7 +202,7 @@ needs `noncomputable`.
 | `SphericalHarmonics/SectorOrthogonality.lean` | (C), (I), (L) | `simpa … using` → `using!` (15×); `hasDerivAt_integral_of_dominated_loc_of_deriv_le`: `(ε := 1) (by norm_num)` → `(s := Metric.ball 0 1) (Metric.ball_mem_nhds _ (by norm_num))` (3×); `· rfl` after 3 `convert … using 1` |
 | `SphericalHarmonics/SectorProjectionInvariant.lean` | (C), (L) | `simpa … using` → `using!` (23×); `(ε := 1)` → `(s := Metric.ball t₀ 1) (Metric.ball_mem_nhds _ (by norm_num))` (3×) |
 | `SphericalHarmonics/Zonal.lean` | (C) | `simpa … using` → `using!` (2×) |
-| `SphericalHarmonics/ZonalFixed.lean` | (B), (C), (J) | `simpa … using` → `using!` (2×); `s.restrict` → `s.domRestrict`; `haveI : CompleteSpace W` and `CompleteSpace (sector n)` (no longer instances); `Convex.set_average_mem (E := sector n) (μ := volume) (s := …) (t := …) (f := G)` (timeout otherwise); `intervalIntegral_comp_comm (𝕜 := ℝ)` closed by `exact congrArg _ (….symm)` |
+| `SphericalHarmonics/ZonalFixed.lean` | (B), (C), (J) | `simpa … using` → `using!` (2×); `s.restrict` → `s.domRestrict`; `haveI : CompleteSpace W`, and one `haveI : CompleteSpace (sector n)` after `hGInt` (no longer instances); `Convex.set_average_mem (E := sector n) (μ := volume) (s := …) (t := …) (f := G)` (timeout otherwise); `intervalIntegral_comp_comm (𝕜 := ℝ)` used in a `calc` via `congrArg _ hcomm.symm` |
 | `SphericalHarmonics/ZonalHit.lean` | (C), (E) | `simpa … using` → `using!` (1×); `comap ((sector n).subtypeL : sector n →ₗ[ℝ] C(S2, ℝ))` |
 
 

@@ -1,7 +1,7 @@
 import Coelestis.DefectsDiffusion.BrouwerPowerLaws
 
 /-!
-# Tests for DD-13 · Kröger–Vink defect equilibria and Brouwer power laws
+# Tests for DD-12 · Kröger–Vink defect equilibria and Brouwer power laws
 
 1. **The hypotheses can hold together (Regime I)**: `K_R = 4`, `p_O₂ = 1`, `n = 2`,
    `[V_O^••] = 1`, `K_i = 2`, `p = 1` satisfy `v n² p_O₂^{1/2} = K_R`, `n = 2v` and `n p = K_i`,
@@ -28,19 +28,19 @@ private lemma rpow_of_pow_neg {b : ℝ} (hb : 0 < b) (k : ℕ) (r : ℝ) (hr : r
   rw [← Real.rpow_natCast, ← Real.rpow_mul hb.le, mul_comm, hr, Real.rpow_neg_one]
 
 /-- Test 2: `n(4, 1) = 2`. -/
-theorem reducedElectrons_four_one : reducedElectrons 4 1 = 2 := by
+private theorem reducedElectrons_four_one : reducedElectrons 4 1 = 2 := by
   unfold reducedElectrons
   rw [Real.one_rpow, show (2 * 4 : ℝ) = 2 ^ (3 : ℕ) by norm_num,
     rpow_of_pow (by norm_num) 3 _ (by norm_num)]
   norm_num
 
 /-- Test 2: `[V_O^••](4, 1) = 1`. -/
-theorem reducedVacancies_four_one : reducedVacancies 4 1 = 1 := by
+private theorem reducedVacancies_four_one : reducedVacancies 4 1 = 1 := by
   unfold reducedVacancies
   norm_num
 
 /-- Test 2: at `p_O₂ = 64` the electron concentration halves to `1`. -/
-theorem reducedElectrons_four_sixtyfour : reducedElectrons 4 64 = 1 := by
+private theorem reducedElectrons_four_sixtyfour : reducedElectrons 4 64 = 1 := by
   unfold reducedElectrons
   rw [show (2 * 4 : ℝ) = 2 ^ (3 : ℕ) by norm_num, rpow_of_pow (by norm_num) 3 _ (by norm_num),
     show (64 : ℝ) = 2 ^ (6 : ℕ) by norm_num, rpow_of_pow_neg (by norm_num) 6 _ (by norm_num)]
@@ -58,14 +58,14 @@ example : (1 : ℝ) * 2 ^ 2 * (1 : ℝ) ^ ((1 : ℝ) / 2) = 4 ∧ (2 : ℝ) = 2 
     reduced_regime_holes (by norm_num) (by norm_num) (by norm_num) hMass hNeutral hIntrinsic⟩
 
 /-- Test 4: `n(K_R = 2, [A′] = 1, p_O₂ = 16) = 1`. -/
-theorem acceptorElectrons_two_one_sixteen : acceptorElectrons 2 1 16 = 1 := by
+private theorem acceptorElectrons_two_one_sixteen : acceptorElectrons 2 1 16 = 1 := by
   unfold acceptorElectrons
   rw [show (2 * 2 / 1 : ℝ) = 2 ^ (2 : ℕ) by norm_num, rpow_of_pow (by norm_num) 2 _ (by norm_num),
     show (16 : ℝ) = 2 ^ (4 : ℕ) by norm_num, rpow_of_pow_neg (by norm_num) 4 _ (by norm_num)]
   norm_num
 
 /-- Test 4: the acceptor-regime holes at `K_i = 2`, `K_R = 2`, `[A′] = 1`, `p_O₂ = 16` are `2`. -/
-theorem acceptorHoles_two_two_one_sixteen : acceptorHoles 2 2 1 16 = 2 := by
+private theorem acceptorHoles_two_two_one_sixteen : acceptorHoles 2 2 1 16 = 2 := by
   unfold acceptorHoles
   rw [show (1 / (2 * 2) : ℝ) = (1 / 2) ^ (2 : ℕ) by norm_num,
     rpow_of_pow (by norm_num) 2 _ (by norm_num),

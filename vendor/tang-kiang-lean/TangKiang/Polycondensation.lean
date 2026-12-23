@@ -54,9 +54,9 @@ theorem hasSum_sq_mul_geom {p : ℝ} (hp : |p| < 1) :
   have h1p := one_sub_ne_zero hp
   have hU' : U = p * (1 + p) / (1 - p) ^ 3 := by
     rw [eq_div_iff (pow_ne_zero 3 h1p)]
-    field_simp at hq
-    have : U * (1 - p) ^ 3 * (1 - p) = p * (1 + p) * (1 - p) := by linear_combination (1 - p) * hq
-    exact mul_right_cancel₀ h1p this
+    have hinv : (1 - p) * (1 - p)⁻¹ = 1 := mul_inv_cancel₀ h1p
+    have hsq : (1 - p) ^ 2 * (p / (1 - p) ^ 2) = p := mul_div_cancel₀ p (pow_ne_zero 2 h1p)
+    linear_combination (1 - p) ^ 2 * hq + 2 * p * hsq + p * (1 - p) * hinv
   rw [← hU']
   exact hU
 
@@ -80,10 +80,12 @@ theorem hasSum_cube_mul_geom {p : ℝ} (hp : |p| < 1) :
   have h1p := one_sub_ne_zero hp
   have hU' : U = p * (1 + 4 * p + p ^ 2) / (1 - p) ^ 4 := by
     rw [eq_div_iff (pow_ne_zero 4 h1p)]
-    field_simp at hq
-    have : U * (1 - p) ^ 4 * (1 - p) ^ 3 = p * (1 + 4 * p + p ^ 2) * (1 - p) ^ 3 := by
-      linear_combination (1 - p) ^ 3 * hq
-    exact mul_right_cancel₀ (pow_ne_zero 3 h1p) this
+    have hinv : (1 - p) * (1 - p)⁻¹ = 1 := mul_inv_cancel₀ h1p
+    have hsq : (1 - p) ^ 2 * (p / (1 - p) ^ 2) = p := mul_div_cancel₀ p (pow_ne_zero 2 h1p)
+    have hcu : (1 - p) ^ 3 * (p * (1 + p) / (1 - p) ^ 3) = p * (1 + p) :=
+      mul_div_cancel₀ _ (pow_ne_zero 3 h1p)
+    linear_combination (1 - p) ^ 3 * hq + 3 * p * hcu + 3 * p * (1 - p) * hsq
+      + p * (1 - p) ^ 2 * hinv
   rw [← hU']
   exact hU
 
@@ -254,14 +256,18 @@ theorem equilibrium_ratios {m₁ N₀ b : ℝ} (hb : 0 < b) (hN : N₀ ≠ 0) (h
   have h1p := one_sub_ne_zero hp
   rw [Mw_eq hp hN, Mz_eq hp hN hp', Mn_eq hp hN]
   have h2b : (2 + b) ≠ 0 := by positivity
+  have hsub : 1 - 1 / (1 + b) = b / (1 + b) := by
+    rw [eq_div_iff h1b, sub_mul, one_div_mul_cancel h1b, one_mul, add_sub_cancel_left]
+  have hadd : 1 + 1 / (1 + b) = (2 + b) / (1 + b) := by
+    rw [eq_div_iff h1b, add_mul, one_div_mul_cancel h1b]
+    ring
+  rw [hsub, hadd]
   have hb0 : b ≠ 0 := hb.ne'
   constructor
+  · rw [div_div_div_cancel_right₀ (div_ne_zero hb0 h1b)]
+    exact mul_div_cancel_left₀ _ hm
   · field_simp
-    ring_nf
-    field_simp
-  · field_simp
-    ring_nf
-    field_simp
+    ring
 
 theorem flory_ratios_at_zero : (2 + (0 : ℝ)) / (1 + 0) = 2 ∧
     (3 + ((0 : ℝ) ^ 2 + 3 * 0) / (2 + 0)) / (1 + 0) = 3 := by

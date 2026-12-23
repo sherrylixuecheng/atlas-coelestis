@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
-import Physlib.Relativity.Tensors.RealTensor.Vector.MinkowskiProduct
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-07 · The Lorentz-force equation of motion preserves the mass shell (proof)
@@ -51,7 +51,8 @@ noncomputable def fieldTensorMatrix (c : ℝ) (E B : EuclideanSpace ℝ (Fin 3))
 `(F x)^μ = F^μ_ν x^ν`. -/
 noncomputable def fieldTensor (c : ℝ) (E B : EuclideanSpace ℝ (Fin 3)) :
     Lorentz.Vector 3 →ₗ[ℝ] Lorentz.Vector 3 :=
-  Matrix.mulVecLin (fieldTensorMatrix c E B)
+  (Lorentz.Vector.valLinearEquiv 3).symm.toLinearMap ∘ₗ
+    Matrix.mulVecLin (fieldTensorMatrix c E B) ∘ₗ (Lorentz.Vector.valLinearEquiv 3).toLinearMap
 
 private lemma fieldTensor_apply (c : ℝ) (E B : EuclideanSpace ℝ (Fin 3)) (x : Lorentz.Vector 3)
     (μ : Fin 1 ⊕ Fin 3) : fieldTensor c E B x μ = (fieldTensorMatrix c E B).mulVec x μ := rfl

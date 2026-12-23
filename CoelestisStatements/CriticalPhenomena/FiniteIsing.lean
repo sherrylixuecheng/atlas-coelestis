@@ -1,6 +1,7 @@
 import Physlib.StatisticalMechanics.CanonicalEnsemble.Finite
 import PhyslibAlpha.CondensedMatter.IsingModel.Basic
 
+/- Narrow Physlib dependency: no existing CoelestisShared.Physlib wrapper exports Physlib.StatisticalMechanics.CanonicalEnsemble.Finite and PhyslibAlpha.CondensedMatter.IsingModel.Basic. -/
 /-!
 # Finite-graph Lenz–Ising model (CP-02)
 

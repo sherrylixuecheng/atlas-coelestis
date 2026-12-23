@@ -24,39 +24,39 @@ open scoped ComplexOrder
 /-! ### The two-configuration model `[[0, 2], [2, 3]]` -/
 
 /-- Blocks of `[[0, 2], [2, 3]]`. -/
-noncomputable abbrev A₂ : Matrix (Fin 1) (Fin 1) ℂ := !![0]
-noncomputable abbrev B₂ : Matrix (Fin 1) (Fin 1) ℂ := !![2]
-noncomputable abbrev C₂ : Matrix (Fin 1) (Fin 1) ℂ := !![2]
-noncomputable abbrev D₂ : Matrix (Fin 1) (Fin 1) ℂ := !![3]
+private noncomputable abbrev A₂ : Matrix (Fin 1) (Fin 1) ℂ := !![0]
+private noncomputable abbrev B₂ : Matrix (Fin 1) (Fin 1) ℂ := !![2]
+private noncomputable abbrev C₂ : Matrix (Fin 1) (Fin 1) ℂ := !![2]
+private noncomputable abbrev D₂ : Matrix (Fin 1) (Fin 1) ℂ := !![3]
 
 /-- Test 1a: the two-configuration Hamiltonian is Hermitian. -/
-theorem pair_isHermitian : (fromBlocks A₂ B₂ C₂ D₂).IsHermitian := by
+private theorem pair_isHermitian : (fromBlocks A₂ B₂ C₂ D₂).IsHermitian := by
   refine IsHermitian.fromBlocks ?_ ?_ ?_ <;>
     · ext i j; fin_cases i; fin_cases j; simp
 
-theorem pair_res_neg_one : ((-1 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂) = !![-4] := by
+private theorem pair_res_neg_one : ((-1 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂) = !![-4] := by
   ext i j; fin_cases i; fin_cases j; norm_num
 
 /-- Test 1b: `E = −1` is not an eigenvalue of `H_QQ = 3`. -/
-theorem pair_det_neg_one : ((-1 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂).det ≠ 0 := by
+private theorem pair_det_neg_one : ((-1 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂).det ≠ 0 := by
   rw [pair_res_neg_one]; norm_num
 
-theorem pair_inv_neg_one : ((-1 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂)⁻¹ = !![-1 / 4] := by
+private theorem pair_inv_neg_one : ((-1 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂)⁻¹ = !![-1 / 4] := by
   rw [pair_res_neg_one]
   apply Matrix.inv_eq_left_inv
   ext i j; fin_cases i; fin_cases j; norm_num
 
 /-- Test 2a: `H_eff(−1) = 4 / (−1 − 3) = −1`, so `E = −1 = H_eff(E)`. -/
-theorem pair_effHam_neg_one : effHam A₂ B₂ C₂ D₂ (-1) = !![-1] := by
+private theorem pair_effHam_neg_one : effHam A₂ B₂ C₂ D₂ (-1) = !![-1] := by
   rw [effHam, pair_inv_neg_one]
   ext i j; fin_cases i; fin_cases j; norm_num
 
-theorem pair_res_four : ((4 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂) = !![1] := by
+private theorem pair_res_four : ((4 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₂) = !![1] := by
   ext i j; fin_cases i; fin_cases j; norm_num
 
 /-- Test 2b: `H_eff(4) = 4 / (4 − 3) = 4`, so the other eigenvalue `E = 4` also solves
 `E = H_eff(E)`. -/
-theorem pair_effHam_four : effHam A₂ B₂ C₂ D₂ 4 = !![4] := by
+private theorem pair_effHam_four : effHam A₂ B₂ C₂ D₂ 4 = !![4] := by
   rw [effHam, pair_res_four]
   have : (!![1] : Matrix (Fin 1) (Fin 1) ℂ)⁻¹ = !![1] := by
     apply Matrix.inv_eq_left_inv
@@ -107,10 +107,10 @@ example (E : ℝ) : (effHam A₂ B₂ C₂ D₂ (E : ℂ)).IsHermitian ∧
 /-! ### A 3×3 example `[[0, 1, 1], [1, 1, 0], [1, 0, 1]]` -/
 
 /-- Blocks of `[[0, 1, 1], [1, 1, 0], [1, 0, 1]]` with `P` the first basis vector. -/
-noncomputable abbrev A₃ : Matrix (Fin 1) (Fin 1) ℂ := !![0]
-noncomputable abbrev B₃ : Matrix (Fin 1) (Fin 2) ℂ := !![1, 1]
-noncomputable abbrev C₃ : Matrix (Fin 2) (Fin 1) ℂ := !![1; 1]
-noncomputable abbrev D₃ : Matrix (Fin 2) (Fin 2) ℂ := 1
+private noncomputable abbrev A₃ : Matrix (Fin 1) (Fin 1) ℂ := !![0]
+private noncomputable abbrev B₃ : Matrix (Fin 1) (Fin 2) ℂ := !![1, 1]
+private noncomputable abbrev C₃ : Matrix (Fin 2) (Fin 1) ℂ := !![1; 1]
+private noncomputable abbrev D₃ : Matrix (Fin 2) (Fin 2) ℂ := 1
 
 /-- Test 1e: the 3×3 Hamiltonian is Hermitian. -/
 example : (fromBlocks A₃ B₃ C₃ D₃).IsHermitian := by

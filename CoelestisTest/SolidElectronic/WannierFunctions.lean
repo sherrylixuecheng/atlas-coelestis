@@ -22,7 +22,7 @@ open scoped InnerProductSpace ComplexConjugate
 variable {G : Type*} [AddCommGroup G] [Fintype G]
 
 /-- Non-vacuity: an orthonormal Bloch family on the two-cell periodic lattice `ZMod 2`. -/
-theorem nonvacuous_zmod2 :
+private theorem nonvacuous_zmod2 :
     ∃ ψ : AddChar (ZMod 2) ℂ → EuclideanSpace ℂ (ZMod 2 × Unit),
       Orthonormal ℂ ψ ∧ IsBlochFamily ψ :=
   ⟨planeWave, planeWave_orthonormal, planeWave_isBloch⟩

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# NE-16 · Finite-time uncertainty from stationary jump moment equations
+# NE-43 · Finite-time uncertainty from stationary jump moment equations (part of NE-16)
 
 For one orientation per edge, a and b are the two stationary fluxes.
 The compensated signed count Z for weights z has jumps ±z and its
@@ -22,7 +22,8 @@ noncomputable def networkScore (a b : ℝ) : ℝ := (a-b)/(a+b)
 /-- The source from forward and backward jumps is the stationary flux. -/
 theorem network_score_source {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     networkScore a b * (a+b) = a-b := by
-  rw [networkScore, div_eq_mul_inv, mul_assoc, inv_mul_cancel₀ (add_pos ha hb).ne', mul_one]
+  unfold networkScore
+  exact div_mul_cancel₀ (a - b) (add_pos ha hb).ne'
 
 /-- The quadratic variation per time of the compensated score is bounded
 by half the stationary entropy production rate. -/
@@ -30,41 +31,47 @@ theorem network_score_information {E : Type*} [Fintype E] (a b : E → ℝ)
     (ha : ∀ e, 0 < a e) (hb : ∀ e, 0 < b e) :
     2 * (∑ e, (networkScore (a e) (b e))^2 * (a e+b e)) ≤
       ∑ e, (a e-b e) * Real.log (a e/b e) := by
-  have ordered {p q : ℝ} (hq : 0 < q) (hqp : q ≤ p) :
-      2 * (networkScore p q)^2 * (p + q) ≤ (p - q) * Real.log (p/q) := by
-    have hSum : 0 < p + q := add_pos (hq.trans_le hqp) hq
-    have hNonneg : 0 ≤ networkScore p q := div_nonneg (sub_nonneg.mpr hqp) hSum.le
-    have hLt : networkScore p q < 1 := (div_lt_one hSum).2 (by linarith only [hq])
-    have hRatio : (1 + networkScore p q) / (1 - networkScore p q) = p/q := by
-      unfold networkScore
-      field_simp [hq.ne', hSum.ne']
-      ring
-    have hLog : 2 * networkScore p q ≤ Real.log (p/q) := by
-      have hSeries := Real.sum_range_le_log_div hNonneg hLt 1
-      rw [hRatio] at hSeries
+  -- Scalar form in the score s ∈ (-1, 1): 2 s² ≤ s · log((1+s)/(1-s)).
+  have hScalar : ∀ s : ℝ, -1 < s → s < 1 →
+      2 * s ^ 2 ≤ s * Real.log ((1 + s) / (1 - s)) := by
+    intro s hLower hUpper
+    rcases le_or_gt 0 s with hNonneg | hNeg
+    · have hSeries := Real.sum_range_le_log_div hNonneg hUpper 1
       norm_num at hSeries
-      linarith only [hSeries]
-    calc
-      2 * (networkScore p q)^2 * (p + q) = (p - q) * (2 * networkScore p q) := by
-        rw [pow_two, mul_assoc, mul_assoc, network_score_source (hq.trans_le hqp) hq]
-        ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left hLog (sub_nonneg.mpr hqp)
+      nlinarith [mul_le_mul_of_nonneg_left hSeries hNonneg]
+    · have hSeries := Real.sum_range_le_log_div (neg_nonneg.mpr hNeg.le)
+        (by linarith) 1
+      norm_num at hSeries
+      have hFlip : Real.log ((1 + -s) / (1 + s)) =
+          -Real.log ((1 + s) / (1 - s)) := by
+        rw [← Real.log_inv, inv_div]
+        congr 1
+      rw [hFlip] at hSeries
+      nlinarith [mul_le_mul_of_nonneg_left hSeries (neg_nonneg.mpr hNeg.le)]
   rw [Finset.mul_sum]
-  apply Finset.sum_le_sum
-  intro e _
-  let p := a e
-  let q := b e
-  have hp : 0 < p := ha e
-  have hq : 0 < q := hb e
-  change 2 * ((networkScore p q)^2 * (p + q)) ≤ (p - q) * Real.log (p/q)
-  rcases le_total q p with hqp | hpq
-  · simpa only [mul_assoc] using ordered hq hqp
-  · have hScore : networkScore q p = -networkScore p q := by
-      rw [networkScore, networkScore, add_comm q p, ← neg_div, neg_sub]
-    have hEntropy : (q - p) * Real.log (q/p) = (p - q) * Real.log (p/q) := by
-      rw [Real.log_div hq.ne' hp.ne', Real.log_div hp.ne' hq.ne']
-      ring
-    simpa only [hScore, neg_sq, add_comm q p, hEntropy, mul_assoc] using ordered hp hpq
+  refine Finset.sum_le_sum fun e _ => ?_
+  have hA : 0 < a e := ha e
+  have hB : 0 < b e := hb e
+  have hTotal : 0 < a e + b e := add_pos hA hB
+  have hFlux : networkScore (a e) (b e) * (a e + b e) = a e - b e :=
+    network_score_source hA hB
+  have hUpper : networkScore (a e) (b e) < 1 :=
+    lt_of_mul_lt_mul_right (by rw [hFlux]; linarith) hTotal.le
+  have hLower : -1 < networkScore (a e) (b e) :=
+    lt_of_mul_lt_mul_right (by rw [hFlux]; linarith) hTotal.le
+  have hRatio : (1 + networkScore (a e) (b e)) / (1 - networkScore (a e) (b e)) =
+      a e / b e := by
+    rw [div_eq_div_iff (sub_pos.mpr hUpper).ne' hB.ne']
+    linear_combination hFlux
+  have hEdge := hScalar _ hLower hUpper
+  rw [hRatio] at hEdge
+  calc
+    2 * (networkScore (a e) (b e) ^ 2 * (a e + b e))
+        = (2 * networkScore (a e) (b e) ^ 2) * (a e + b e) := by ring
+    _ ≤ (networkScore (a e) (b e) * Real.log (a e / b e)) * (a e + b e) :=
+        mul_le_mul_of_nonneg_right hEdge hTotal.le
+    _ = (networkScore (a e) (b e) * (a e + b e)) * Real.log (a e / b e) := by ring
+    _ = (a e - b e) * Real.log (a e / b e) := by rw [hFlux]
 
 /-- Stationarity is in weak form. The input evolution holds for each
 fixed test u. It is evaluated with u=m(t) only after differentiation. -/
@@ -81,48 +88,58 @@ theorem network_score_conditional_zero {V E : Type*} [Fintype V] [Fintype E]
           networkScore (a e) (b e) * (a e+b e)) * (u (dst e)-u (src e)))
     (T : ℝ) (hT : 0 < T) : ∀ i, m T i = 0 := by
   classical
-  let energy (t : ℝ) := ∑ i, π i * m t i ^ 2
-  let dissipation (t : ℝ) := ∑ e, (a e + b e) * (m t (dst e) - m t (src e))^2
-  have hContinuous : ContinuousOn energy (Ici 0) :=
-    continuousOn_finsetSum _ fun i _ => continuousOn_const.mul ((hc i).pow 2)
-  have hHomogeneous (t : ℝ) (ht : 0 < t) (u : V → ℝ) :
-      (∑ i, π i * dm t i * u i) = ∑ e,
-        (a e * m t (src e) - b e * m t (dst e)) * (u (dst e) - u (src e)) := by
-    have hForward := he t ht u
-    simp only [network_score_source (ha _) (hb _), add_mul, Finset.sum_add_distrib] at hForward
-    simpa only [hstat u, add_zero] using hForward
-  have hDerivative (t : ℝ) (ht : 0 < t) : HasDerivAt energy (-dissipation t) t := by
-    have hChain : HasDerivAt energy (2 * ∑ i, π i * dm t i * m t i) t := by
-      rw [Finset.mul_sum]
-      apply HasDerivAt.fun_sum
-      intro i _
-      apply (((hd t ht i).pow 2).const_mul (π i)).congr_deriv
-      norm_num
+  -- Weighted energy of the conditional score and its time derivative.
+  let W : ℝ → ℝ := fun t => ∑ k, π k * m t k ^ 2
+  let rate : ℝ → ℝ := fun t => ∑ k, π k * (2 * m t k * dm t k)
+  have hW : ∀ t, 0 < t → HasDerivAt W (rate t) t := by
+    intro t ht
+    refine HasDerivAt.fun_sum fun k _ => ?_
+    have hSq := ((hd t ht k).mul (hd t ht k)).const_mul (π k)
+    convert hSq using 1
+    · funext s
+      simp only [Pi.mul_apply]
       ring
-    apply hChain.congr_deriv
-    rw [hHomogeneous t ht (m t), Finset.mul_sum]
-    -- The difference between energy change and negative dissipation is a stationary flux.
-    apply sub_eq_zero.mp
-    unfold dissipation
-    rw [sub_neg_eq_add, ← Finset.sum_add_distrib, ← hstat (fun i => m t i ^ 2)]
-    exact Finset.sum_congr rfl fun e _ => by ring
-  have hAntitone : AntitoneOn energy (Ici 0) := by
-    apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici _) hContinuous
-      (f' := fun t => -dissipation t)
-    · intro t ht
-      rw [interior_Ici] at ht
-      exact (hDerivative t ht).hasDerivWithinAt
-    · intro t _
-      exact neg_nonpos.mpr (Finset.sum_nonneg fun e _ =>
-        mul_nonneg (add_pos (ha e) (hb e)).le (sq_nonneg _))
-  have hTerm (i : V) : 0 ≤ π i * m T i ^ 2 := mul_nonneg (hp i).le (sq_nonneg _)
-  have hInitial : energy 0 = 0 := by simp [energy, h0]
-  have hEnergyZero : energy T = 0 :=
-    le_antisymm ((hAntitone self_mem_Ici hT.le hT.le).trans_eq hInitial)
-      (Finset.sum_nonneg fun i _ => hTerm i)
+    · ring
+  have hRateNonpos : ∀ t, 0 < t → rate t ≤ 0 := by
+    intro t ht
+    have hTest := he t ht (m t)
+    have hSquares : ∑ e, (a e - b e) * (m t (dst e) ^ 2 - m t (src e) ^ 2) = 0 :=
+      hstat fun k => m t k ^ 2
+    have hLinear : ∑ e, (a e - b e) * (m t (dst e) - m t (src e)) = 0 := hstat (m t)
+    have hRate : rate t = 2 * ∑ k, π k * dm t k * m t k := by
+      simp only [rate, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun k _ => by ring
+    rw [hRate, hTest, Finset.mul_sum]
+    have hSplit : ∀ e, 2 * ((a e * m t (src e) - b e * m t (dst e) +
+        networkScore (a e) (b e) * (a e + b e)) * (m t (dst e) - m t (src e))) =
+        (a e - b e) * (m t (dst e) ^ 2 - m t (src e) ^ 2) +
+          2 * ((a e - b e) * (m t (dst e) - m t (src e))) -
+          (a e + b e) * (m t (dst e) - m t (src e)) ^ 2 := by
+      intro e
+      rw [network_score_source (ha e) (hb e)]
+      ring
+    rw [Finset.sum_congr rfl fun e _ => hSplit e, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib, hSquares, ← Finset.mul_sum, hLinear]
+    have hDiss : 0 ≤ ∑ e, (a e + b e) * (m t (dst e) - m t (src e)) ^ 2 :=
+      Finset.sum_nonneg fun e _ => mul_nonneg (add_pos (ha e) (hb e)).le (sq_nonneg _)
+    linarith
+  -- Mean value theorem on [0, T].
+  have hWcont : ContinuousOn W (Icc 0 T) :=
+    continuousOn_finsetSum _ fun k _ =>
+      continuousOn_const.mul (((hc k).mono Icc_subset_Ici_self).pow 2)
+  obtain ⟨ξ, hξ, hSlope⟩ :=
+    exists_hasDerivAt_eq_slope W rate hT hWcont fun t ht => hW t ht.1
+  have hW0 : W 0 = 0 := by simp [W, h0]
+  rw [hW0, sub_zero, sub_zero, eq_div_iff hT.ne'] at hSlope
+  have hTerm : ∀ k, 0 ≤ π k * m T k ^ 2 := fun k => mul_nonneg (hp k).le (sq_nonneg _)
+  have hWle : W T ≤ 0 := by
+    rw [← hSlope]
+    exact mul_nonpos_of_nonpos_of_nonneg (hRateNonpos ξ hξ.1) hT.le
+  have hWT : W T = 0 := le_antisymm hWle (Finset.sum_nonneg fun k _ => hTerm k)
   intro i
-  have hEntry := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hTerm i)).1 hEnergyZero
-    i (Finset.mem_univ i)
-  exact sq_eq_zero_iff.mp ((mul_eq_zero.mp hEntry).resolve_left (hp i).ne')
+  have hZero := (Finset.sum_eq_zero_iff_of_nonneg fun k _ => hTerm k).mp hWT i
+    (Finset.mem_univ i)
+  have hSq : m T i ^ 2 = 0 := (mul_eq_zero.mp hZero).resolve_left (hp i).ne'
+  exact pow_eq_zero_iff two_ne_zero |>.mp hSq
 
 end Coelestis.Nonequilibrium

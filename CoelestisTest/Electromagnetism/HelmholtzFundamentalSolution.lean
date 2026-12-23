@@ -18,7 +18,7 @@ open Coelestis.Electromagnetism
 
 /-- Hypotheses can hold together: a smooth bump gives a nonzero `C²` compactly supported
 test function. -/
-theorem testFunction_witness :
+private theorem testFunction_witness :
     ∃ φ : EuclideanSpace ℝ (Fin 3) → ℂ, ContDiff ℝ 2 φ ∧ HasCompactSupport φ ∧ φ 0 = 1 := by
   let f : ContDiffBump (0 : EuclideanSpace ℝ (Fin 3)) := ⟨1, 2, by norm_num, by norm_num⟩
   refine ⟨fun x => ((f x : ℝ) : ℂ), ?_, ?_, ?_⟩
@@ -27,23 +27,23 @@ theorem testFunction_witness :
   · simp [f.one_of_mem_closedBall (Metric.mem_closedBall_self (by norm_num))]
 
 /-- The identity applied to the bump: its pairing with `G` is `-1`. -/
-theorem bump_pairing (k : ℝ) :
+private theorem bump_pairing (k : ℝ) :
     ∃ φ : EuclideanSpace ℝ (Fin 3) → ℂ, ContDiff ℝ 2 φ ∧ HasCompactSupport φ ∧
       ∫ x, helmholtzGreen3 k x * (coordLaplacian3 φ x + (k : ℂ) ^ 2 * φ x) = -1 := by
   obtain ⟨φ, hS, hC, h0⟩ := testFunction_witness
   exact ⟨φ, hS, hC, by rw [helmholtzGreen3_fundamental_solution k φ hS hC, h0]⟩
 
 /-- Known answer: `G` with `k = 0` at a unit vector is `1/(4π)`. -/
-theorem helmholtzGreen3_unit :
+private theorem helmholtzGreen3_unit :
     helmholtzGreen3 0 (EuclideanSpace.single 0 (1 : ℝ)) = 1 / (4 * π) := by
   simp [helmholtzGreen3]
 
 /-- Known answer: `G 0 = 0` by the division convention. -/
-theorem helmholtzGreen3_origin (k : ℝ) : helmholtzGreen3 k 0 = 0 := by
+private theorem helmholtzGreen3_origin (k : ℝ) : helmholtzGreen3 k 0 = 0 := by
   simp [helmholtzGreen3]
 
 /-- Known answer: the coordinate Laplacian of a constant vanishes. -/
-theorem coordLaplacian3_const (c : ℂ) (x : EuclideanSpace ℝ (Fin 3)) :
+private theorem coordLaplacian3_const (c : ℂ) (x : EuclideanSpace ℝ (Fin 3)) :
     coordLaplacian3 (fun _ => c) x = 0 := by
   simp [coordLaplacian3]
 

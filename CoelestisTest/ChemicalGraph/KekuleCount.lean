@@ -21,7 +21,7 @@ namespace Coelestis.ChemicalGraph.KekuleCountTest
 open SimpleGraph Equiv Coelestis.ChemicalGraph
 
 /-- Test 1a: the ring condition holds for benzene `C₆`. -/
-lemma ringCondition_benzene :
+private lemma ringCondition_benzene :
     ∀ (v : Fin 6) (p : (cycleGraph 6).Walk v v), p.IsCycle → ¬ 4 ∣ p.length := by
   intro v p hp h4
   have hle : p.length ≤ 6 := by
@@ -37,24 +37,24 @@ lemma ringCondition_benzene :
     exact key _ _ _ _ h1 h2 h3 h4 (by simpa using hp.support_nodup)
 
 /-- Test 2a: ethylene `P₂` has `det A = -1`, computed directly. -/
-lemma det_ethylene : ((pathGraph 2).adjMatrix ℤ).det = -1 := by
+private lemma det_ethylene : ((pathGraph 2).adjMatrix ℤ).det = -1 := by
   rw [Matrix.det_fin_two]
   decide
 
 /-- Test 2b: butadiene `P₄` has `det A = 1`, computed directly. -/
-lemma det_butadiene : ((pathGraph 4).adjMatrix ℤ).det = 1 := by
+private lemma det_butadiene : ((pathGraph 4).adjMatrix ℤ).det = 1 := by
   rw [Matrix.det_succ_row_zero]
   simp [Fin.sum_univ_succ, Matrix.det_succ_row_zero, Matrix.submatrix]
   decide
 
 /-- Test 2c: benzene `C₆` has `det A = -4`, computed directly. -/
-lemma det_benzene : ((cycleGraph 6).adjMatrix ℤ).det = -4 := by
+private lemma det_benzene : ((cycleGraph 6).adjMatrix ℤ).det = -4 := by
   rw [Matrix.det_succ_row_zero]
   simp [Fin.sum_univ_succ, Matrix.det_succ_row_zero, cycleGraph_adj, Matrix.submatrix]
   decide
 
 /-- Test 2d: cyclobutadiene `C₄` has `det A = 0`, computed directly. -/
-lemma det_cyclobutadiene : ((cycleGraph 4).adjMatrix ℤ).det = 0 := by
+private lemma det_cyclobutadiene : ((cycleGraph 4).adjMatrix ℤ).det = 0 := by
   rw [Matrix.det_succ_row_zero]
   simp [Fin.sum_univ_succ, Matrix.det_succ_row_zero, cycleGraph_adj, Matrix.submatrix]
   decide
@@ -87,7 +87,7 @@ example : kekuleCount (cycleGraph 6) = 2 := by
   exact Nat.pow_left_injective two_ne_zero h'
 
 /-- Test 2h: cyclobutadiene has four edge permutations, hence `K(C₄) = 2` by CG-06.3 … -/
-lemma kekuleCount_cyclobutadiene : kekuleCount (cycleGraph 4) = 2 := by
+private lemma kekuleCount_cyclobutadiene : kekuleCount (cycleGraph 4) = 2 := by
   have h := card_adjPerms_eq_kekuleCount_sq (cycleGraph 4)
     (IsBipartite.cycleGraph_of_even (by decide))
   have hc : (Finset.univ.filter

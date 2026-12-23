@@ -687,6 +687,8 @@ def check(catalogs, registry=None):
                 errors.append(f"{where}: missing or invalid proof model in by")
             if t.get("status") != "proved" and "by" in t:
                 errors.append(f"{where}: by is only for local proofs")
+            if "reviewed" in t and not valid_proposition_review(t["reviewed"]):
+                errors.append(f'{where}: reviewed must be "<name> YYYY-MM-DD"')
             if t.get("setting") not in SETTING:
                 errors.append(f"{where}: setting {t.get('setting')!r} not in {sorted(SETTING)}")
             if str(t.get("status", "")).startswith("imported") and not t.get("from"):
@@ -818,6 +820,21 @@ def main():
     unlinked = sum(1 for _, _, t, _ in entries if not t.get("ref"))
     print(f"\n{len(entries)} theories; {unlinked} without a bibliography link.")
     print(f"Explanations: {explained}/{len(entries)} written, {len(explain_reviewed)} reviewed.")
+    reviewed_theories = sum(bool(t.get("reviewed")) for _, _, t, _ in entries)
+    reviewed_local = sum(bool(t.get("reviewed")) for _, _, t, _ in entries if t.get("status") == "proved")
+    reviewed_imported = sum(bool(t.get("reviewed")) for _, _, t, _ in entries if str(t.get("status", "")).startswith("imported"))
+    print(f"Human statement reviews: {reviewed_theories}/{len(entries)} theories "
+          f"({reviewed_local} proved, {reviewed_imported} imported).")
+    ledger = ROOT / "catalog/verification/linux.json"
+    linux_verified = set()
+    if ledger.is_file():
+        try:
+            linux_verified = set(json.loads(ledger.read_text()).get("verified", {}))
+        except (json.JSONDecodeError, AttributeError, TypeError):
+            linux_verified = set()
+    proved_ids = {t["id"] for _, _, t, _ in entries if t.get("status") == "proved"}
+    print(f"Linux sandbox comparator receipts: {len(proved_ids & linux_verified)}/{len(proved_ids)} proved entries; "
+          "this receipt is separate from local status and human review.")
     if registry is not None:
         used = {s.partition(":")[2].partition("#")[0] for _, _, t, _ in entries for s in t.get("from", []) if s.startswith("FormalChem:")}
         unmapped = [r for r in registry if r not in used and r not in FORMALCHEM_NON_THEORY]

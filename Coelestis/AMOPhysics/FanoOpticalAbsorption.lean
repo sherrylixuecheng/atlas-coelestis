@@ -2,7 +2,7 @@ import Coelestis.AMOPhysics.FanoAffineContinuum
 import Mathlib
 
 /-!
-# AM-29 · Driven continuum absorption from the Friedrichs equations
+# AM-55 · Driven continuum absorption from the Friedrichs equations (part of AM-28)
 
 On a finite band the real continuum transition is t times the real
 coupling c(u), with discrete transition d. Write B = ∫ c(u) ψ(u) du.

@@ -4,9 +4,10 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import CoelestisShared.RealElementary
 
 /-!
-# MR-32 · Landau–Devonshire ferroelectric susceptibility (statement)
+# MR-31 · Landau–Devonshire ferroelectric susceptibility (statement)
 
 **Theory.** Landau–Devonshire theory of a uniaxial ferroelectric. The free-energy density of a
 polarization `P` in an applied field `E` at temperature `T` is
@@ -46,7 +47,7 @@ latent heat; fluctuations beyond mean field; the derivation of the coefficients 
 model. The two-sided inverse-branch result assumes continuity at zero field. The quartic result
 below `T₀` constructs separate branches on the two field half-lines.
 
-Catalogue id MR-32. This file is a statement only: the proofs are `sorry` and it is never part of
+Catalogue id MR-31. This file is a statement only: the proofs are `sorry` and it is never part of
 the default build.
 -/
 
@@ -148,7 +149,7 @@ theorem curieWeiss_landauDevonshire {a T₀ b T : ℝ} (ha : 0 < a) (hb : 0 < b)
     HasDerivAt Peq (a * (T - T₀))⁻¹ 0 := by
   sorry
 
-/-- **(MR-32.19) No continuous global quartic selection below the transition.** At fixed
+/-- **(MR-31.19) No continuous global quartic selection below the transition.** At fixed
 `T < T₀` with `a, b > 0` and `c = 0`, every selection of global minimizers is discontinuous
 at zero field. A nonzero field fixes the allowed sign of the polarization, while neither
 of the two zero-field minimizers vanishes. -/

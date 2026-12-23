@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Real.Sqrt
-import Physlib.QuantumMechanics.Hydrogen.Rydberg
+import CoelestisShared.Physlib.QuantumMechanics
 
 /-!
 # Moseley scaling for the Kα line (SP-19)

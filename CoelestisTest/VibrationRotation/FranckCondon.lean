@@ -43,7 +43,7 @@ example (ψ : FormalFock Unit ℂ) : lowerLowering 0 ψ = annihilate () ψ := by
   rw [lowerLowering_eq]; simp
 
 /-- Test 3a: `d = √2` gives `S = 1`. -/
-theorem huangRhys_sqrt2 : huangRhys (Real.sqrt 2) = 1 := by
+private theorem huangRhys_sqrt2 : huangRhys (Real.sqrt 2) = 1 := by
   rw [huangRhys, Real.sq_sqrt (by norm_num)]; norm_num
 
 /-- Test 3b: for `S = 1` the `0–0` and `0–1` bands both have factor `e^{-1}`. -/

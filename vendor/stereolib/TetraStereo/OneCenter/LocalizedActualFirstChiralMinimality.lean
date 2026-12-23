@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.LocalizedCumulativeKeyObservableOrder
 import TetraStereo.OneCenter.LocalizedParametricCumulativeLabels
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -342,8 +340,6 @@ theorem node_minimal
       (toOfficialSourceTree arm.tree).declarativeAddressing) (parent := node)
       (count := sortedTrees.length) hdense hi
     have addrFlat : child.1 = node.1 ++ [i] := by
-      rw [(toOfficialSourceTree arm.tree).declarativeAddressing_address,
-        (toOfficialSourceTree arm.tree).declarativeAddressing_address] at addr
       exact addr
     refine ⟨child, slotSome, addrFlat, ?_⟩
     rw [addrFlat, decoratedSubtreeAt?_append arm.tree node.1 [i], lookup]

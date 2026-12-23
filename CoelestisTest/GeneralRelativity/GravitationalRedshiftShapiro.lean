@@ -21,7 +21,7 @@ namespace Coelestis.GeneralRelativity.Test
 open Coelestis.GeneralRelativity
 
 /-- Test 1: flat-space light ray as a witness for GR-20.1. -/
-theorem flat_null_travelTime :
+private theorem flat_null_travelTime :
     (fun s : ℝ => s) 1 - (fun s : ℝ => s) 0 =
       ∫ s in (0 : ℝ)..1,
         √((fun _ (v : ℝ) => v ^ 2) ((fun s : ℝ => s) s) ((fun _ => (1 : ℝ)) s) /
@@ -37,18 +37,18 @@ private theorem sqrt_four : √(-(-4 : ℝ)) = 2 := by
   rw [neg_neg, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
 /-- Test 2: the emitter hypothesis holds for crests at `t = k` when `g_tt(e) = −1`, `νE = 1`. -/
-theorem emit_witness (k : ℕ) :
+private theorem emit_witness (k : ℕ) :
     staticProperTime (-1) ((k + 1 : ℕ) : ℝ) - staticProperTime (-1) (k : ℝ) = 1 / 1 := by
   simp [staticProperTime]
 
 /-- Test 2: direct computation of the receiver spacing is `2`. -/
-theorem receiver_spacing (k : ℕ) :
+private theorem receiver_spacing (k : ℕ) :
     staticProperTime (-4) (((k + 1 : ℕ) : ℝ) + 3) - staticProperTime (-4) ((k : ℝ) + 3) = 2 := by
   simp only [staticProperTime, sqrt_four]
   push_cast; ring
 
 /-- Test 2: GR-20.2 gives the same value. -/
-theorem receiver_spacing_formula (k : ℕ) :
+private theorem receiver_spacing_formula (k : ℕ) :
     staticProperTime (-4) (((k + 1 : ℕ) : ℝ) + 3) - staticProperTime (-4) ((k : ℝ) + 3) =
       1 / (1 * √((-1) / (-4) : ℝ)) :=
   static_redshift (-1) (-4) 1 3 (fun k => (k : ℝ)) (fun k => (k : ℝ) + 3) (by norm_num)
@@ -74,7 +74,7 @@ example : √((1 + 2 * (1 : ℝ) / 4) / (1 - 2 * 1 / 4)) - (1 + 2 * 1 / 4) ≤ 8
   (weakField_lightCone_firstOrder 1 4 zero_le_one (by norm_num) (by norm_num)).2
 
 /-- Test 5: one-way time for `b = 1`, `x₁ = 0`, `x₂ = 3/4` is `3/4 + 2M ln 2`. -/
-theorem shapiroOneWay_example (M : ℝ) :
+private theorem shapiroOneWay_example (M : ℝ) :
     shapiroOneWay M 1 0 (3 / 4) = 3 / 4 + 2 * M * Real.log 2 := by
   rw [shapiroOneWay_eq M 1 0 (3 / 4) one_pos]
   have h : √((3 / 4 : ℝ) ^ 2 + 1 ^ 2) = 5 / 4 := by

@@ -92,6 +92,28 @@ class PropositionHistoryTest(unittest.TestCase):
         path.write_text(path.read_text().replace("QM-02", "QM-01"))
         self.check()
 
+    def test_drop_deletes_without_tombstone_and_frees_the_id(self):
+        self.baseline([active(), active("QM-02.2", "Other")])
+        self.write([active(lean="Replacement")])
+        self.check(succeeds=False, message="reassigned")
+        self.policy('[[migration]]\nreason="vacuous"\ndrop=["QM-02.1", "QM-02.2"]')
+        self.check()
+        self.policy('[[migration]]\nreason="vacuous"\ndrop=["QM-02.3"]')
+        self.check(succeeds=False, message="drop requires an existing ID")
+
+    def test_drop_removes_a_tombstone(self):
+        self.baseline([active(), retired("QM-02.2")])
+        self.write([active()])
+        self.check(succeeds=False, message="ID deleted")
+        self.policy('[[migration]]\nreason="clean"\ndrop=["QM-02.2"]')
+        self.check()
+
+    def test_drop_whole_theory_removes_its_children(self):
+        self.baseline([active(), retired("QM-02.2")])
+        self.policy('[[migration]]\nreason="vacuous"\ndrop=["QM-02"]')
+        (self.root / "catalog/01_QuantumFoundations.toml").write_text("")
+        self.check()
+
     def test_reuse_requires_retirement_and_replacement(self):
         self.baseline([retired()])
         self.policy('[[migration]]\nreason="refill"\nreuse=["QM-02.1"]')

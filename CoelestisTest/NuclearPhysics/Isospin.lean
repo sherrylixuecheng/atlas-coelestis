@@ -17,10 +17,10 @@ namespace Coelestis.NuclearPhysics.Test
 open Matrix Complex
 
 /-- An isospin rotation by `π` about the third axis: `diag(i, -i)`. -/
-def rotZ : Matrix (Fin 2) (Fin 2) ℂ := !![I, 0; 0, -I]
+private def rotZ : Matrix (Fin 2) (Fin 2) ℂ := !![I, 0; 0, -I]
 
 /-- Test 1: `diag(i, -i)` is in `SU(2)`. -/
-theorem rotZ_mem : rotZ ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+private theorem rotZ_mem : rotZ ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
   rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff']
   refine ⟨?_, ?_⟩
   · ext a b; fin_cases a <;> fin_cases b <;>
@@ -28,7 +28,7 @@ theorem rotZ_mem : rotZ ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
   · simp [rotZ, Matrix.det_fin_two]
 
 /-- Test 1: `rotZ` is not the identity, so the witness is a genuine rotation. -/
-theorem rotZ_ne_one : rotZ ≠ 1 := by
+private theorem rotZ_ne_one : rotZ ≠ 1 := by
   intro h
   have h00 := congrFun (congrFun h 0) 0
   have hre := congrArg Complex.re h00
@@ -47,24 +47,24 @@ example : nucleonCharge 1 *ᵥ protonState = (1 : ℂ) • protonState ∧
   nucleonCharge_proton_neutron 1 rfl
 
 /-- Test 2: Levi-Civita values. -/
-theorem isospinEpsilon_values :
+private theorem isospinEpsilon_values :
     isospinEpsilon 0 1 2 = 1 ∧ isospinEpsilon 1 0 2 = -1 ∧ isospinEpsilon 2 0 1 = 1 ∧
       isospinEpsilon 0 0 1 = 0 := by
   norm_num [isospinEpsilon]
 
 /-- Test 3: `T₃ = diag(½, -½)`. -/
-theorem isospinOp_two_eq : isospinOp 2 = !![(1 / 2 : ℂ), 0; 0, -1 / 2] := by
+private theorem isospinOp_two_eq : isospinOp 2 = !![(1 / 2 : ℂ), 0; 0, -1 / 2] := by
   ext a b; fin_cases a <;> fin_cases b <;> simp [isospinOp, pauli]
   ring
 
 /-- Test 3: `[T₁, T₂] = i T₃`. -/
-theorem isospin_commutator_zero_one :
+private theorem isospin_commutator_zero_one :
     isospinOp 0 * isospinOp 1 - isospinOp 1 * isospinOp 0 = I • isospinOp 2 := by
   rw [isospin_commutator]
   simp [Fin.sum_univ_three, isospinEpsilon]
 
 /-- Test 4: with `B = 1`, the charge operator is `diag(1, 0)`. -/
-theorem nucleonCharge_one_eq : nucleonCharge 1 = !![(1 : ℂ), 0; 0, 0] := by
+private theorem nucleonCharge_one_eq : nucleonCharge 1 = !![(1 : ℂ), 0; 0, 0] := by
   ext a b; fin_cases a <;> fin_cases b <;>
     simp [nucleonCharge, isospinOp, pauli]
   norm_num

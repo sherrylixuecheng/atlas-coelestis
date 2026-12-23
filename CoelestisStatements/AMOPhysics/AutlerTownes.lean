@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# AM-19 · AC Stark shift and Autler–Townes splitting of a driven transition (statement)
+# AM-18 · AC Stark shift and Autler–Townes splitting of a driven transition (statement)
 
 **Theory.** An atomic transition `|g⟩ ↔ |e⟩` of frequency `ω₀` driven by a classical
 monochromatic field of frequency `ω_L` and Rabi frequency `Ω` is described, in the rotating-wave
@@ -50,8 +50,8 @@ shifts, and quantized-field (Jaynes–Cummings, AM-11) dressed states; strong pr
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/AMOPhysics/AutlerTownes.lean` under the same names, and
-`lake comparator` checks that they prove exactly these statements. Catalogue id AM-19
-(propositions AM-19.1–AM-19.8).
+`lake comparator` checks that they prove exactly these statements. Catalogue id AM-18
+(propositions AM-18.1–AM-18.8).
 -/
 
 namespace Coelestis.AMOPhysics
@@ -98,7 +98,7 @@ def IsProbeLine (H : Matrix (Fin 3) (Fin 3) ℝ) (ω : ℝ) : Prop :=
 
 /-! ### Results -/
 
-/-- AM-19.1. Dressed energies: `det(λ·1 - H) = (λ - λ₊)(λ - λ₋)` with
+/-- AM-18.1. Dressed energies: `det(λ·1 - H) = (λ - λ₊)(λ - λ₋)` with
 `λ± = (-Δ ± √(Δ² + Ω²))/2`; their sum is `-Δ`, their product `-Ω²/4` and their difference
 the generalized Rabi frequency `√(Δ² + Ω²)`. -/
 theorem drivenHamiltonian_det_sub (Δ Ω l : ℝ) :
@@ -109,7 +109,7 @@ theorem drivenHamiltonian_det_sub (Δ Ω l : ℝ) :
       dressedPlus Δ Ω - dressedMinus Δ Ω = generalizedRabi Δ Ω := by
   sorry
 
-/-- AM-19.2. The mixing angle: for `(Δ, Ω) ≠ 0`, `cos 2θ = Δ/s`, `sin 2θ = Ω/s`, and the bare-state
+/-- AM-18.2. The mixing angle: for `(Δ, Ω) ≠ 0`, `cos 2θ = Δ/s`, `sin 2θ = Ω/s`, and the bare-state
 populations of the upper dressed state are `cos²θ = (1 + Δ/s)/2` (ground) and
 `sin²θ = (1 - Δ/s)/2` (excited), `s = √(Δ² + Ω²)`. -/
 theorem drivenMixingAngle_cos_sin (Δ Ω : ℝ) (hNonzero : 0 < Δ ^ 2 + Ω ^ 2) :
@@ -119,7 +119,7 @@ theorem drivenMixingAngle_cos_sin (Δ Ω : ℝ) (hNonzero : 0 < Δ ^ 2 + Ω ^ 2)
       Real.sin (drivenMixingAngle Δ Ω) ^ 2 = (1 - Δ / generalizedRabi Δ Ω) / 2 := by
   sorry
 
-/-- AM-19.3. Dressed eigenvectors: `|+⟩ = cos θ |g⟩ + sin θ |e⟩` and `|-⟩ = -sin θ |g⟩ + cos θ |e⟩`,
+/-- AM-18.3. Dressed eigenvectors: `|+⟩ = cos θ |g⟩ + sin θ |e⟩` and `|-⟩ = -sin θ |g⟩ + cos θ |e⟩`,
 with `θ = ½ arg(Δ + iΩ)`, are eigenvectors of `H` with energies `λ₊` and `λ₋`. -/
 theorem drivenHamiltonian_mulVec_eigen (Δ Ω : ℝ) :
     drivenHamiltonian Δ Ω *ᵥ
@@ -132,7 +132,7 @@ theorem drivenHamiltonian_mulVec_eigen (Δ Ω : ℝ) :
         ![-Real.sin (drivenMixingAngle Δ Ω), Real.cos (drivenMixingAngle Δ Ω)] := by
   sorry
 
-/-- AM-19.4. Resonance `Δ = 0`: the dressed energies are `±|Ω|/2`, the splitting is `|Ω|`, and for
+/-- AM-18.4. Resonance `Δ = 0`: the dressed energies are `±|Ω|/2`, the splitting is `|Ω|`, and for
 `Ω > 0` the mixing angle is `π/4` (equal superpositions). Off resonance the splitting
 `√(Δ² + Ω²)` is never smaller than `|Ω|`, with equality only at `Δ = 0`. -/
 theorem driven_resonance (Δ Ω : ℝ) :
@@ -141,7 +141,7 @@ theorem driven_resonance (Δ Ω : ℝ) :
       |Ω| ≤ generalizedRabi Δ Ω ∧ (generalizedRabi Δ Ω = |Ω| ↔ Δ = 0) := by
   sorry
 
-/-- AM-19.5. The ground-state light shift is a dressed energy, the one closer to the bare ground
+/-- AM-18.5. The ground-state light shift is a dressed energy, the one closer to the bare ground
 energy `0`; the excited level is shifted by the opposite amount, its dressed energy being
 `-Δ - lightShift`. -/
 theorem lightShift_dressed (Δ Ω : ℝ) :
@@ -151,7 +151,7 @@ theorem lightShift_dressed (Δ Ω : ℝ) :
       |lightShift Δ Ω| ≤ |-Δ - lightShift Δ Ω| := by
   sorry
 
-/-- AM-19.6. AC Stark shift with an explicit error bound: for every `Δ ≠ 0` and every `Ω`,
+/-- AM-18.6. AC Stark shift with an explicit error bound: for every `Δ ≠ 0` and every `Ω`,
 `|lightShift - Ω²/(4Δ)| ≤ Ω⁴/(16|Δ|³)` and `|lightShift| ≤ Ω²/(4|Δ|)`. Hence the light shift is
 `Ω²/(4Δ)` to leading order in `Ω/Δ` (positive for blue detuning `Δ > 0`, negative for red). -/
 theorem lightShift_approx (Δ Ω : ℝ) (hΔ : Δ ≠ 0) :
@@ -159,7 +159,7 @@ theorem lightShift_approx (Δ Ω : ℝ) (hΔ : Δ ≠ 0) :
       |lightShift Δ Ω| ≤ Ω ^ 2 / (4 * |Δ|) := by
   sorry
 
-/-- AM-19.7. With `Ω ≠ 0`, the weak probe has lines at signed energy differences
+/-- AM-18.7. With `Ω ≠ 0`, the weak probe has lines at signed energy differences
 `ω₀ + λ₊` and `ω₀ + λ₋` (`λ± = (-Δ ± √(Δ² + Ω²))/2`). Positive-frequency absorption requires
 the corresponding difference to be positive. The splitting is `√(Δ² + Ω²)`, equal to `|Ω|` on
 resonance. The probe level `|a⟩` is an eigenstate of energy `0`. -/
@@ -170,7 +170,7 @@ theorem autlerTownes_probeLine_iff (ω₀ Δ Ω : ℝ) (hΩ : Ω ≠ 0) (ω : �
       (ω₀ + dressedPlus Δ Ω) - (ω₀ + dressedMinus Δ Ω) = generalizedRabi Δ Ω := by
   sorry
 
-/-- AM-19.8. Line strengths of the doublet: `(0, cos θ, sin θ)` and `(0, -sin θ, cos θ)` are
+/-- AM-18.8. Line strengths of the doublet: `(0, cos θ, sin θ)` and `(0, -sin θ, cos θ)` are
 normalized eigenvectors of the Autler–Townes Hamiltonian with energies `ω₀ + λ₊` and `ω₀ + λ₋`;
 their probe matrix elements are `cos θ` and `-sin θ`, so the two lines have relative weights
 `cos²θ = (1 + Δ/s)/2` and `sin²θ = (1 - Δ/s)/2` when `(Δ, Ω) ≠ 0`. -/

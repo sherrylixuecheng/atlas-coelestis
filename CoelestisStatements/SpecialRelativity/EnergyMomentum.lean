@@ -1,5 +1,4 @@
-import Physlib.Relativity.Tensors.RealTensor.Vector.MinkowskiProduct
-import Physlib.Relativity.LorentzGroup.Boosts.Basic
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-06 · Energy–momentum relation `E² = p²c² + m²c⁴` and mass–energy equivalence (statement)
@@ -53,7 +52,7 @@ noncomputable def momentum (m c : ℝ) (v : EuclideanSpace ℝ (Fin 3)) : Euclid
 /-- The four-momentum `p = (E/c, p⃗)` of a particle of rest mass `m` with velocity `v⃗`, as a Physlib
 Lorentz vector: time component `E / c`, space components those of `p⃗ = γ m v⃗`. -/
 noncomputable def fourMomentum (m c : ℝ) (v : EuclideanSpace ℝ (Fin 3)) : Lorentz.Vector 3 :=
-  fun μ => Sum.elim (fun _ => energy m c v / c) (fun i => momentum m c v i) μ
+  ⟨fun μ => Sum.elim (fun _ => energy m c v / c) (fun i => momentum m c v i) μ⟩
 
 /-- The time component of the four-momentum is `E / c`. -/
 theorem fourMomentum_timeComponent (m c : ℝ) (v : EuclideanSpace ℝ (Fin 3)) :

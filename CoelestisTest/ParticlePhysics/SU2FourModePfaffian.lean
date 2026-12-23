@@ -12,7 +12,7 @@ example : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := by
 
 end
 
-/-! PP-14 checks for a nontrivial coupled crossing and its displaced zero. -/
+/-! PP-45 checks for a nontrivial coupled crossing and its displaced zero. -/
 
 set_option autoImplicit false
 

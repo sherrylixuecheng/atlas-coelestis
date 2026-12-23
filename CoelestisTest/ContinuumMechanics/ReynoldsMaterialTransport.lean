@@ -1,4 +1,5 @@
 import Coelestis.ContinuumMechanics.ReynoldsMaterialTransport
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-!
 # FL-25 tests
@@ -41,3 +42,35 @@ example (μ : Measure ℝ) [IsFiniteMeasure μ] (t₀ : ℝ) :
   · simp
 
 end Coelestis.ContinuumMechanics.Test
+
+-- Reynolds material transport: a point mass translated with unit speed, density q = x².
+namespace RTTest
+open Coelestis.ContinuumMechanics
+open MeasureTheory Filter
+open scoped Topology
+
+example : HasDerivAt (fun t : ℝ => (2 + t) ^ 2) 4 0 := by
+  have h := reynolds_material_transport (Measure.dirac ()) (fun t => Measure.dirac (2 + t))
+    (fun t _ => 2 + t) (fun _ _ => 1) (fun p => p.2 ^ 2)
+    (fun p => (2 * p.2) • ContinuousLinearMap.snd ℝ ℝ ℝ) (fun _ _ => 1) (fun _ _ => 0)
+    (fun _ => 6) 0 (Set.Ioo (-1) 1) (Ioo_mem_nhds (by norm_num) (by norm_num))
+    (Eventually.of_forall fun t => by simp [integral_dirac])
+    (by simp [integral_dirac])
+    (ae_of_all _ fun _ t _ => (hasDerivAt_id t).const_add 2)
+    (ae_of_all _ fun _ t _ => by
+      have := (hasFDerivAt_snd (p := (t, 2 + t)) (𝕜 := ℝ) (E := ℝ) (F := ℝ)).pow 2
+      convert this using 1
+      ext <;> simp <;> ring)
+    (ae_of_all _ fun _ t _ => by simpa using hasDerivAt_const t (1 : ℝ))
+    (Eventually.of_forall fun _ => Integrable.of_finite.aestronglyMeasurable)
+    Integrable.of_finite Integrable.of_finite.aestronglyMeasurable
+    (ae_of_all _ fun _ t ht => by
+      simp only [reynoldsMaterialRate, Set.mem_Ioo] at ht ⊢
+      simp
+      rw [abs_of_pos (by linarith [ht.1])]
+      linarith [ht.2])
+    (integrable_const _)
+  rw [show (4 : ℝ) = 2 * 2 by norm_num]
+  simpa [integral_dirac, reynoldsMaterialRate] using h
+
+end RTTest

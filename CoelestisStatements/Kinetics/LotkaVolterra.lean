@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# First integral of the Lotka–Volterra system
+# KN-31 · First integral of the Lotka–Volterra system
 
 **Theory.** The Lotka–Volterra equations
 `dx/dt = α x - β x y`, `dy/dt = δ x y - γ y`

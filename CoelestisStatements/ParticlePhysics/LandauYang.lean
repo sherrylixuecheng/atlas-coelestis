@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 
 /-!
-# PP-22 · Landau–Yang theorem: a massive spin-1 particle cannot decay into two photons (statement)
+# PP-20 · Landau–Yang theorem: a massive spin-1 particle cannot decay into two photons (statement)
 
 **Theory.** A massive particle of spin `J = 1` cannot decay into two real photons (Landau 1948;
 Yang 1950). In the rest frame of the decaying particle the photons fly back to back with momenta
@@ -40,13 +40,13 @@ vanish.
   physically meaningful inputs.
 
 **Results.**
-* PP-22.1 (`landauYang_zAxis`): for `k = e_z`, invariance under the quarter turn about `z`
+* PP-20.1 (`landauYang_zAxis`): for `k = e_z`, invariance under the quarter turn about `z`
   (a rotation about the photon axis, i.e. helicity conservation), covariance under the half turn
   about `x` (which reverses the photon axis) and Bose symmetry already force
   `M e_z ε ε₁ ε₂ = 0` for all `ε` and all `ε₁, ε₂ ⊥ e_z`.
-* PP-22.2 (`exists_rotation_to_ez`): every unit vector is carried to `e_z` by some proper
+* PP-20.2 (`exists_rotation_to_ez`): every unit vector is carried to `e_z` by some proper
   rotation.
-* PP-22.3 (`landauYang`): a rotation-covariant, Bose-symmetric amplitude vanishes for every unit
+* PP-20.3 (`landauYang`): a rotation-covariant, Bose-symmetric amplitude vanishes for every unit
   `k`, every spin-1 polarization `ε` and all transverse `ε₁, ε₂ ⊥ k`.
 * Supporting facts: the quarter turn and half turn lie in SO(3), and orthogonal matrices preserve
   transversality (`lyTransverse_rotate`).
@@ -59,7 +59,7 @@ show that the `J = 0` amplitudes `ε₁ · ε₂` and `k · (ε₁ × ε₂)` sa
 hypotheses and are nonzero, and that dropping Bose symmetry or transversality allows nonzero
 `J = 1` amplitudes.
 
-Catalogue propositions PP-22.1 to PP-22.3.
+Catalogue propositions PP-20.1 to PP-20.3.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 -/
@@ -123,7 +123,7 @@ theorem lyTransverse_rotate {R : Matrix (Fin 3) (Fin 3) ℝ} (hOrth : Rᵀ * R =
     LyTransverse (R *ᵥ k) (lyRotate R ε) ↔ LyTransverse k ε := by
   sorry
 
-/-- **PP-22.1.** For photons along `±e_z`, invariance under the quarter turn about `z`, covariance
+/-- **PP-20.1.** For photons along `±e_z`, invariance under the quarter turn about `z`, covariance
 under the half turn about `x` (which reverses `e_z`) and Bose symmetry force the amplitude to
 vanish on transverse photon polarizations. -/
 theorem landauYang_zAxis (M : LyAmplitude)
@@ -139,12 +139,12 @@ theorem landauYang_zAxis (M : LyAmplitude)
     M lyEz ε ε₁ ε₂ = 0 := by
   sorry
 
-/-- **PP-22.2.** For every unit vector `k ∈ ℝ³` there is a proper rotation sending `k` to `e_z`. -/
+/-- **PP-20.2.** For every unit vector `k ∈ ℝ³` there is a proper rotation sending `k` to `e_z`. -/
 theorem exists_rotation_to_ez (k : Fin 3 → ℝ) (hUnit : k ⬝ᵥ k = 1) :
     ∃ R ∈ specialOrthogonalGroup (Fin 3) ℝ, R *ᵥ k = lyEz := by
   sorry
 
-/-- **PP-22.3 (Landau–Yang).** A rotation-covariant, Bose-symmetric two-photon amplitude of a
+/-- **PP-20.3 (Landau–Yang).** A rotation-covariant, Bose-symmetric two-photon amplitude of a
 spin-1 particle at rest vanishes for every unit photon direction `k`, every spin-1 polarization
 `ε` and all transverse photon polarizations `ε₁, ε₂ ⊥ k`. -/
 theorem landauYang (M : LyAmplitude) (hCov : LyRotationCovariant M)

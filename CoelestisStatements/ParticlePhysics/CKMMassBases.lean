@@ -2,7 +2,7 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
-# PP-31 · CKM matrix from unitary mass bases
+# PP-29 · CKM matrix from unitary mass bases
 
 Write the up- and down-type left-handed weak-basis vectors as U u and D d,
 where u and d are mass-basis columns and U and D are unitary. With a

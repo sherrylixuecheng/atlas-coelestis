@@ -167,8 +167,9 @@ theorem exists_canonicalRule3ReferenceCursor_canonicalDoubleBondInitialRight
       localizedCanonicalDoubleBondInitialPhysicalEndpointCursorFrame] using physical.1
   · simpa [endpointCursor,
       localizedCanonicalDoubleBondInitialPhysicalEndpointCursorFrame] using physical.2.1
-  · simpa [endpointCursor,
-      localizedCanonicalDoubleBondInitialPhysicalEndpointCursorFrame] using! positive
+  · have simplified := positive
+    simp [endpointCursor, localizedCanonicalDoubleBondInitialPhysicalEndpointCursorFrame] at simplified ⊢
+    exact simplified
   · exact referenceFacts.1
   · rw [show endpointCursor.occurrence.1.node.parent? = some bond.1.1 by
       simpa [endpointCursor,

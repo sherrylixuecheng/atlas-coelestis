@@ -1,7 +1,7 @@
 import CoelestisStatements.AdvancedQuantum.MagneticFluxResolvent
 
 /-!
-# QA-11.1 · Finite-radius ring spectrum is periodic in the flux quantum
+# QA-65 · Finite-radius ring spectrum is periodic in the flux quantum (part of QA-11)
 
 For the fixed-radius magnetic ring, the Fourier-mode energies are indexed by
 integers.  Shifting the dimensionless flux by an integer only relabels those

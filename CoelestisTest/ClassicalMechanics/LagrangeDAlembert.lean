@@ -46,24 +46,24 @@ private theorem hasDerivAt_wire_t (q : Fin 1 → ℝ) (t : ℝ) :
   simpa [wire] using ((hasDerivAt_id t).const_add (q 0)).smul_const e
 
 /-- Test 2: `∂r/∂q₀ = e`. -/
-theorem wire_constraintTangent (q : Fin 1 → ℝ) (t : ℝ) :
+private theorem wire_constraintTangent (q : Fin 1 → ℝ) (t : ℝ) :
     constraintTangent wire 0 q t 0 = e := by
   rw [constraintTangent, (hasFDerivAt_wire_q q t).fderiv]
   simp
 
 /-- Test 2: `ṙ(q, q̇, t) = (q̇₀ + 1) e`. -/
-theorem wire_velocity (q qdot : Fin 1 → ℝ) (t : ℝ) :
+private theorem wire_velocity (q qdot : Fin 1 → ℝ) (t : ℝ) :
     constrainedVelocity wire 0 q qdot t = (qdot 0 + 1) • e := by
   rw [constrainedVelocity, (hasFDerivAt_wire_q q t).fderiv, (hasDerivAt_wire_t q t).deriv]
   simp [add_smul]
 
 /-- Test 2: `T = ½ · 2 · (q̇₀ + 1)² = (q̇₀ + 1)²`. -/
-theorem wire_kineticEnergy (q qdot : Fin 1 → ℝ) (t : ℝ) :
+private theorem wire_kineticEnergy (q qdot : Fin 1 → ℝ) (t : ℝ) :
     constrainedKineticEnergy (fun _ => 2) wire q qdot t = (qdot 0 + 1) ^ 2 := by
   simp [constrainedKineticEnergy, wire_velocity, norm_smul, norm_e]
 
 /-- Test 2: `∂T/∂q̇₀ = 2 (q̇₀ + 1)`, using `∂ṙ/∂q̇ = ∂r/∂q` inside the proof of the library. -/
-theorem wire_momentum (q qdot : Fin 1 → ℝ) (t : ℝ) :
+private theorem wire_momentum (q qdot : Fin 1 → ℝ) (t : ℝ) :
     partialQDot (constrainedKineticEnergy (fun _ => 2) wire) q qdot t 0 = 2 * (qdot 0 + 1) := by
   have h : HasDerivAt (fun x : ℝ => (x + 1) ^ 2) (2 * (qdot 0 + 1)) (qdot 0) := by
     simpa using ((hasDerivAt_id (qdot 0)).add_const 1).fun_pow 2
@@ -83,7 +83,7 @@ private theorem uniform_contDiff (c : ℝ) : ContDiff ℝ 2 (uniform c) := by
 
 /-- Test 1: the hypotheses of `dAlembert_iff_eulerLagrange` hold together (bead on the sliding
 wire, uniform motion, zero potential). -/
-theorem wire_hypotheses (c t : ℝ) :
+private theorem wire_hypotheses (c t : ℝ) :
     DAlembertPrinciple (fun _ => 2) wire
         (fun i => -particleGradient (fun _ _ => 0) (fun i => wire i (uniform c t) t) t i)
         (uniform c) t ↔
@@ -93,7 +93,7 @@ theorem wire_hypotheses (c t : ℝ) :
 
 /-- Test 1: with no applied force, the uniform motion has zero acceleration and satisfies
 d'Alembert's principle, hence (by the theorem) Lagrange's equations. -/
-theorem wire_uniform_lagrange (c t : ℝ) :
+private theorem wire_uniform_lagrange (c t : ℝ) :
     LagrangeEquations (fun _ => 2) wire (fun _ => 0) (uniform c) t := by
   have hpos : deriv (fun s => wire 0 (uniform c s) s) = fun _ => (c + 1) • e := by
     funext s

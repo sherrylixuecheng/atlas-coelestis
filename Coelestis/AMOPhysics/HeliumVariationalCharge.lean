@@ -4,7 +4,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
 /-!
-# Variational effective nuclear charge of helium-like atoms
+# AM-56 · Variational effective nuclear charge of helium-like atoms
 
 Theory: for a two-electron atom of nuclear charge `Z` (helium for `Z = 2`), the trial state is a
 product of two hydrogenic 1s orbitals with an adjustable charge `ζ` (the effective nuclear

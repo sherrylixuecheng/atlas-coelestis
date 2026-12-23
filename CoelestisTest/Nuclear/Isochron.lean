@@ -63,8 +63,15 @@ example :
 /-- Non-vacuity of the Pb–Pb hypotheses: two samples with ²⁰⁴Pb = 1, initial ratios
 `a₀ = b₀ = 0`, ²³⁸U₀ = 1, 2 and ²³⁵U₀ chosen so that the present ²³⁵U/²³⁸U ratio is `r = 1`
 (`U5₀ = U8₀ e^{(λ₂₃₅ − λ₂₃₈)t}`), with `λ₂₃₈ = 1`, `λ₂₃₅ = 2`, `t = 1`. All hypotheses of
-`pbPb_age_of_two_samples` hold with `t' = t`. -/
-example : True := by
+`pbPb_age_of_two_samples` hold with `t' = t`. Known answer: the isochron slope through the two
+samples equals `pbPbSlope 1 2 1 1`. -/
+example : pbPbSlope 1 2 1 1 =
+    ((0 + ((![1, 2] : Fin 2 → ℝ) 1 * Real.exp 1 -
+          batemanN1 2 ((![1, 2] : Fin 2 → ℝ) 1 * Real.exp 1) 1)) / 1 -
+      (0 + ((![1, 2] : Fin 2 → ℝ) 0 * Real.exp 1 -
+          batemanN1 2 ((![1, 2] : Fin 2 → ℝ) 0 * Real.exp 1) 1)) / 1) /
+    ((0 + ((![1, 2] : Fin 2 → ℝ) 1 - batemanN1 1 ((![1, 2] : Fin 2 → ℝ) 1) 1)) / 1 -
+      (0 + ((![1, 2] : Fin 2 → ℝ) 0 - batemanN1 1 ((![1, 2] : Fin 2 → ℝ) 0) 1)) / 1) := by
   let U8₀ : Fin 2 → ℝ := ![1, 2]
   let U5₀ : Fin 2 → ℝ := fun i => U8₀ i * Real.exp 1
   let U8 : Fin 2 → ℝ := fun i => batemanN1 1 (U8₀ i) 1
@@ -102,6 +109,6 @@ example : True := by
     (fun i => 0 + (U8₀ i - U8 i)) (fun i => 0 + (U5₀ i - U5 i)) 1 2 1 0 0 1 one_pos one_pos
     one_lt_two one_pos (fun _ => one_ne_zero) (fun _ => by norm_num) (fun _ => by norm_num)
     (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) hRatio 0 1 hij one_pos hslope
-  trivial
+  exact hslope
 
 end Coelestis.Nuclear.Test

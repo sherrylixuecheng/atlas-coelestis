@@ -25,10 +25,8 @@ namespace CertifiedLocalizedCIPInput
 def localizedOrderTwoSimpleGraph (input : CertifiedLocalizedCIPInput) :
     SimpleGraph input.Atom where
   Adj left right := input.moleculeGraph.bond left right = 2
-  symm := by
-    constructor
-    intro left right doubleBond
-    simpa [input.moleculeGraph.bond_symm left right] using doubleBond
+  symm := ⟨fun left right doubleBond => by
+    simpa [input.moleculeGraph.bond_symm left right] using doubleBond⟩
   loopless := by
     constructor
     intro atom doubleBond

@@ -1,6 +1,6 @@
 import Coelestis.QuantumFieldTheory.GellMannLowIncomingPropagator
 import Coelestis.QuantumFieldTheory.GellMannLowEndpoint
-import Coelestis.QuantumFieldTheory.GellMannLowFreeEvolution
+import CoelestisShared.GellMannLowFreeEvolution
 
 /-!
 # QF-31 · The incoming adiabatically switched state: existence and uniqueness
@@ -29,7 +29,7 @@ Results:
 - `incomingSwitchedState_unique`: it is unique.
 - `incomingSwitchedState_existsUnique`: both together.
 - `incomingSwitchedState_endpoint_eigenvector`: the incoming states, one for each `ε`, feed
-  the endpoint theorem QF-137. If the overlap with `Φ₀` at unit coupling (time `0`) is
+  the endpoint theorem QF-85. If the overlap with `Φ₀` at unit coupling (time `0`) is
   eventually nonzero, the overlap-normalized state converges as `ε → 0`, and `i ε` times its
   coupling derivative at unit coupling tends to zero, then the limit is an eigenvector of
   `H₀ + W`. The coupling `g` enters through the time `log g / ε` at which the ramp
@@ -52,7 +52,7 @@ Not covered:
 - identification of the limit with the interacting ground state, and of the state with the
   perturbation series.
 
-Catalogue: QF-31, using QF-137.
+Catalogue: QF-31, using QF-85.
 -/
 
 set_option autoImplicit false
@@ -61,6 +61,8 @@ open Filter Set
 open scoped Topology InnerProductSpace
 
 namespace Coelestis.QuantumFieldTheory
+
+open CoelestisShared.GellMannLowFreeEvolution
 
 section AbstractGlobal
 
@@ -159,32 +161,9 @@ def IsIncomingSwitchedState (H₀ W : E →L[ℂ] E) (E₀ : ℝ) (Φ₀ : E) (�
 private noncomputable def swRamp (H₀ W : E →L[ℂ] E) (ε t : ℝ) : E →L[ℂ] E :=
   (-(Complex.I * ((Real.exp (ε * t) : ℝ) : ℂ))) • interactionPicture H₀ W t
 
-private lemma sw_freeEvolution_inv (H₀ : E →L[ℂ] E) (a : ℝ) :
-    freeEvolution H₀ (-a) * freeEvolution H₀ a = 1 :=
-  GellMannLowFreeEvolution.evolution_neg_mul H₀ a
-
-private lemma sw_freeEvolution_inv' (H₀ : E →L[ℂ] E) (a : ℝ) :
-    freeEvolution H₀ a * freeEvolution H₀ (-a) = 1 := by
-  simpa using sw_freeEvolution_inv H₀ (-a)
-
-private lemma sw_freeEvolution_continuous (H₀ : E →L[ℂ] E) : Continuous (freeEvolution H₀) :=
-  GellMannLowFreeEvolution.evolution_continuous H₀
-
-private lemma sw_freeEvolution_hasDerivAt (H₀ : E →L[ℂ] E) (t : ℝ) :
-    HasDerivAt (freeEvolution H₀) (freeEvolution H₀ t * (Complex.I • H₀)) t :=
-  GellMannLowFreeEvolution.evolution_hasDerivAt H₀ t
-
-private lemma sw_commute (H₀ : E →L[ℂ] E) (t : ℝ) :
-    Commute (Complex.I • H₀) (freeEvolution H₀ t) :=
-  GellMannLowFreeEvolution.commute_evolution H₀ t
-
-private lemma sw_mem_unitary (H₀ : E →L[ℂ] E) (hH₀ : IsSelfAdjoint H₀) (t : ℝ) :
-    freeEvolution H₀ t ∈ unitary (E →L[ℂ] E) :=
-  GellMannLowFreeEvolution.evolution_mem_unitary H₀ hH₀ t
-
 private lemma sw_norm_apply (H₀ : E →L[ℂ] E) (hH₀ : IsSelfAdjoint H₀) (t : ℝ) (v : E) :
     ‖freeEvolution H₀ t v‖ = ‖v‖ :=
-  ContinuousLinearMap.norm_map_of_mem_unitary (sw_mem_unitary H₀ hH₀ t) v
+  ContinuousLinearMap.norm_map_of_mem_unitary (freeEvolution_mem_unitary H₀ hH₀ t) v
 
 private lemma sw_norm_phase (t E₀ : ℝ) :
     ‖Complex.exp (-((t : ℂ) * ((E₀ : ℂ) * Complex.I)))‖ = 1 := by
@@ -199,7 +178,7 @@ private lemma sw_phase_hasDerivAt (E₀ t : ℝ) (c : ℂ) :
 private lemma sw_norm_ramp_le [Nontrivial E] (H₀ W : E →L[ℂ] E) (hH₀ : IsSelfAdjoint H₀)
     (ε t : ℝ) : ‖swRamp H₀ W ε t‖ ≤ ‖W‖ * Real.exp (ε * t) := by
   have hU (s : ℝ) : ‖freeEvolution H₀ s‖ = 1 :=
-    CStarRing.norm_of_mem_unitary (sw_mem_unitary H₀ hH₀ s)
+    CStarRing.norm_of_mem_unitary (freeEvolution_mem_unitary H₀ hH₀ s)
   unfold swRamp interactionPicture
   rw [norm_smul, norm_neg, norm_mul, Complex.norm_I, one_mul, Complex.norm_real,
     Real.norm_eq_abs, Real.abs_exp, mul_comm ‖W‖]
@@ -213,8 +192,8 @@ private lemma sw_ramp_continuous (H₀ W : E →L[ℂ] E) (ε : ℝ) : Continuou
   unfold swRamp interactionPicture
   have : Continuous fun t : ℝ => (-(Complex.I * ((Real.exp (ε * t) : ℝ) : ℂ))) := by
     fun_prop
-  exact this.smul (((sw_freeEvolution_continuous H₀).mul continuous_const).mul
-    ((sw_freeEvolution_continuous H₀).comp continuous_neg))
+  exact this.smul (((freeEvolution_continuous H₀).mul continuous_const).mul
+    ((freeEvolution_continuous H₀).comp continuous_neg))
 
 /-- **Existence of the incoming switched state**, with the Dyson-series rate
 `‖exp (i (H₀ - E₀) t) ψ(t) - Φ₀‖ ≤ (exp (‖W‖ exp (ε t) / ε) - 1) ‖Φ₀‖`. -/
@@ -235,7 +214,7 @@ theorem incomingSwitchedState_exists [Nontrivial E] (H₀ W : E →L[ℂ] E) (hH
       simp only [c, one_mul, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
     have hop : referenceFrame H₀ E₀ t * X t = Uin t := by
       simp only [referenceFrame, X]
-      rw [smul_mul_smul_comm, hph, one_smul, ← mul_assoc, sw_freeEvolution_inv', one_mul]
+      rw [smul_mul_smul_comm, hph, one_smul, ← mul_assoc, freeEvolution_mul_neg, one_mul]
     show (referenceFrame H₀ E₀ t * X t) Φ₀ = _
     rw [hop]
   -- derivative of the operator form
@@ -247,7 +226,7 @@ theorem incomingSwitchedState_exists [Nontrivial E] (H₀ W : E →L[ℂ] E) (hH
     intro t
     have hNeg : HasDerivAt (fun s => freeEvolution H₀ (-s))
         (-(freeEvolution H₀ (-t) * (Complex.I • H₀))) t := by
-      have := (sw_freeEvolution_hasDerivAt H₀ (-t)).hasFDerivAt.comp_hasDerivAt t
+      have := (freeEvolution_hasDerivAt H₀ (-t)).hasFDerivAt.comp_hasDerivAt t
         (hasDerivAt_neg t)
       simpa [Function.comp_def] using this
     exact (sw_phase_hasDerivAt E₀ t 1).smul (hNeg.mul (hUd t))
@@ -256,11 +235,11 @@ theorem incomingSwitchedState_exists [Nontrivial E] (H₀ W : E →L[ℂ] E) (hH
     intro t
     set a := freeEvolution H₀ (-t)
     set u := Uin t
-    have hc : a * (Complex.I • H₀) = (Complex.I • H₀) * a := ((sw_commute H₀ (-t)).eq).symm
+    have hc : a * (Complex.I • H₀) = (Complex.I • H₀) * a := ((commute_freeEvolution H₀ (-t)).eq).symm
     have hW : a * (swRamp H₀ W ε t * u) =
         (-(Complex.I * ((Real.exp (ε * t) : ℝ) : ℂ))) • (W * (a * u)) := by
       have h1 : a * freeEvolution H₀ t = 1 := by
-        simpa using sw_freeEvolution_inv H₀ t
+        simpa using freeEvolution_neg_mul H₀ t
       simp only [swRamp, interactionPicture, smul_mul_assoc, mul_smul_comm]
       congr 1
       calc a * (freeEvolution H₀ t * W * freeEvolution H₀ (-t) * u)
@@ -324,7 +303,7 @@ theorem incomingSwitchedState_unique (H₀ W : E →L[ℂ] E) (hH₀ : IsSelfAdj
     have hχ : HasDerivAt χ (deriv ψ₁ t - deriv ψ₂ t) t :=
       (hd₁ t).hasDerivAt.sub (hd₂ t).hasDerivAt
     have hUℝ := (ContinuousLinearMap.restrictScalarsL ℂ E E ℝ ℝ).hasFDerivAt.comp_hasDerivAt t
-      (sw_freeEvolution_hasDerivAt H₀ t)
+      (freeEvolution_hasDerivAt H₀ t)
     have hUχ : HasDerivAt (fun s => freeEvolution H₀ s (χ s))
         ((freeEvolution H₀ t * (Complex.I • H₀)) (χ t) +
           freeEvolution H₀ t (deriv ψ₁ t - deriv ψ₂ t)) t :=
@@ -378,7 +357,7 @@ theorem incomingSwitchedState_existsUnique [Nontrivial E] (H₀ W : E →L[ℂ] 
   obtain ⟨ψ, hψ, -⟩ := incomingSwitchedState_exists H₀ W hH₀ Φ₀ E₀ hε
   exact ⟨ψ, hψ, fun ψ' hψ' => incomingSwitchedState_unique H₀ W hH₀ Φ₀ E₀ hε hψ' hψ⟩
 
-/-- **Gell-Mann–Low endpoint from the incoming switched states (QF-137).** For each rate
+/-- **Gell-Mann–Low endpoint from the incoming switched states (QF-85).** For each rate
 `ε > 0` let `ψ ε` be the incoming switched state. Coupling `g` is reached at time `log g / ε`,
 so unit coupling is time `0`. If the overlap `⟨Φ₀, ψ ε 0⟩` is eventually nonzero, the
 overlap-normalized state converges to `χ` as `ε → 0⁺`, and `i ε` times its coupling derivative

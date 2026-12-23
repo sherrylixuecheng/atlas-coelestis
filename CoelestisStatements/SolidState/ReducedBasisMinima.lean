@@ -34,61 +34,18 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private lemma reduced_gram_second (d₁ d₂ c : ℝ) (h : 0 ≤ d₁) (hOrder : d₁ ≤ d₂)
-    (hRed : 2 * |c| ≤ d₁) (m n : ℤ) (hn : n ≠ 0) :
-    d₂ ≤ (m : ℝ) ^ 2 * d₁ + 2 * ((m : ℝ) * n) * c + (n : ℝ) ^ 2 * d₂ := by
-  have hnI : (1 : ℤ) ≤ n ^ 2 := by
-    have := sq_pos_of_ne_zero hn
-    omega
-  have hInteger : (1 : ℤ) ≤ m ^ 2 + n ^ 2 - |m * n| := by
-    by_contra! hLt
-    have hLe : m ^ 2 + n ^ 2 - |m * n| ≤ 0 := by omega
-    by_cases hmn : 0 ≤ m * n
-    · rw [abs_of_nonneg hmn] at hLe
-      nlinarith [sq_nonneg (m - n)]
-    · rw [abs_of_neg (lt_of_not_ge hmn)] at hLe
-      nlinarith [sq_nonneg (m + n)]
-  have hnR : (1 : ℝ) ≤ (n : ℝ) ^ 2 := by exact_mod_cast hnI
-  have hR : (1 : ℝ) ≤ (m : ℝ) ^ 2 + (n : ℝ) ^ 2 - |(m : ℝ) * n| := by
-    exact_mod_cast hInteger
-  have hCross : -(d₁ * |(m : ℝ) * n|) ≤ 2 * ((m : ℝ) * n) * c := by
-    calc
-      _ ≤ -|2 * c * ((m : ℝ) * n)| := by
-        rw [abs_mul (2 * c) ((m : ℝ) * n), abs_mul 2 c, abs_of_nonneg (by norm_num : 0 ≤ (2 : ℝ))]
-        exact neg_le_neg (mul_le_mul_of_nonneg_right hRed (abs_nonneg _))
-      _ ≤ _ := by simpa only [mul_assoc, mul_comm c] using
-        (neg_abs_le (2 * c * ((m : ℝ) * n)))
-  nlinarith [mul_nonneg (sub_nonneg.mpr hOrder) (sub_nonneg.mpr hnR),
-    mul_nonneg h (sub_nonneg.mpr hR)]
-
-private lemma norm_combination_sq (b₁ b₂ : E) (m n : ℝ) :
-    ‖m • b₁ + n • b₂‖ ^ 2 = m ^ 2 * ‖b₁‖ ^ 2 + 2 * (m * n) * ⟪b₁, b₂⟫ + n ^ 2 * ‖b₂‖ ^ 2 := by
-  rw [norm_add_sq_real, norm_smul, norm_smul, real_inner_smul_left, real_inner_smul_right,
-    Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow, sq_abs, sq_abs]
-  ring
-
 /-- Second minimum: a reduced basis bounds below by `‖b₂‖` every integer combination whose
 `b₂`-coefficient is nonzero. -/
 theorem reduced_basis_second_minimum (b₁ b₂ : E) (hOrder : ‖b₁‖ ≤ ‖b₂‖)
     (hRed : 2 * |⟪b₁, b₂⟫| ≤ ‖b₁‖ ^ 2) (m n : ℤ) (hn : n ≠ 0) :
     ‖b₂‖ ≤ ‖(m : ℝ) • b₁ + (n : ℝ) • b₂‖ := by
-  have hSq : ‖b₁‖ ^ 2 ≤ ‖b₂‖ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hOrder 2
-  have h := reduced_gram_second (‖b₁‖ ^ 2) (‖b₂‖ ^ 2) ⟪b₁, b₂⟫ (sq_nonneg _) hSq hRed m n hn
-  rw [← norm_combination_sq b₁ b₂ (m : ℝ) (n : ℝ)] at h
-  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h
+  sorry
 
 /-- First minimum: a reduced basis bounds below by `‖b₁‖` every nonzero integer combination. -/
 theorem reduced_basis_first_minimum (b₁ b₂ : E) (hOrder : ‖b₁‖ ≤ ‖b₂‖)
     (hRed : 2 * |⟪b₁, b₂⟫| ≤ ‖b₁‖ ^ 2) (m n : ℤ) (hPair : m ≠ 0 ∨ n ≠ 0) :
     ‖b₁‖ ≤ ‖(m : ℝ) • b₁ + (n : ℝ) • b₂‖ := by
-  rcases eq_or_ne n 0 with rfl | hn
-  · have hm := hPair.resolve_right (not_not.mpr rfl)
-    have hmR : (1 : ℝ) ≤ |(m : ℝ)| := by
-      rw [← Int.cast_abs]
-      exact_mod_cast Int.one_le_abs hm
-    rw [Int.cast_zero, zero_smul, add_zero, norm_smul, Real.norm_eq_abs]
-    linarith [mul_le_mul_of_nonneg_right hmR (norm_nonneg b₁)]
-  · exact hOrder.trans (reduced_basis_second_minimum b₁ b₂ hOrder hRed m n hn)
+  sorry
 
 /-- `‖b₁‖` is the least norm of a nonzero integer combination and `‖b₂‖` the least norm of a
 combination with nonzero `b₂`-coefficient. -/
@@ -96,12 +53,6 @@ theorem reduced_basis_successive_minima (b₁ b₂ : E) (hOrder : ‖b₁‖ ≤
     (hRed : 2 * |⟪b₁, b₂⟫| ≤ ‖b₁‖ ^ 2) :
     IsLeast {r : ℝ | ∃ m n : ℤ, (m ≠ 0 ∨ n ≠ 0) ∧ r = ‖(m : ℝ) • b₁ + (n : ℝ) • b₂‖} ‖b₁‖ ∧
       IsLeast {r : ℝ | ∃ m n : ℤ, n ≠ 0 ∧ r = ‖(m : ℝ) • b₁ + (n : ℝ) • b₂‖} ‖b₂‖ := by
-  refine ⟨⟨⟨1, 0, Or.inl one_ne_zero, by simp⟩, ?_⟩, ⟨⟨0, 1, one_ne_zero, by simp⟩, ?_⟩⟩
-  · intro r hr
-    obtain ⟨m, n, hPair, rfl⟩ := hr
-    exact reduced_basis_first_minimum b₁ b₂ hOrder hRed m n hPair
-  · intro r hr
-    obtain ⟨m, n, hn, rfl⟩ := hr
-    exact reduced_basis_second_minimum b₁ b₂ hOrder hRed m n hn
+  sorry
 
 end Coelestis.SolidState

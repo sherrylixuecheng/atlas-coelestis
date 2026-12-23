@@ -30,7 +30,7 @@ example : opticalTime 1 1 1 1 2 3 1 = 3 * √2 := by
   unfold opticalTime; norm_num [h8]; ring
 
 /-- Test 2b: the straight line through `x = 1` satisfies Snell's law with equal indices. -/
-theorem straight_snell : (1 : ℝ) * sinAngle 1 1 = 1 * sinAngle 2 (3 - 1) := by
+private theorem straight_snell : (1 : ℝ) * sinAngle 1 1 = 1 * sinAngle 2 (3 - 1) := by
   have h8 : √8 = 2 * √2 := by
     rw [show (8 : ℝ) = 2 ^ 2 * 2 by norm_num, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
   have : (0 : ℝ) < √2 := by positivity
@@ -42,7 +42,7 @@ example : IsMinOn (opticalTime 1 1 1 1 2 3) (Icc 0 3) 1 :=
     ⟨zero_le_one, by norm_num⟩).2 straight_snell
 
 /-- Test 3a: `n₁ sin θ₁ = n₂ sin θ₂` at `x = 3` for `n₁ = 1`, `n₂ = 6/5`, `a = 4`, `b = √3`, `d = 4`. -/
-theorem refraction_snell : (1 : ℝ) * sinAngle 4 3 = 6 / 5 * sinAngle (√3) (4 - 3) := by
+private theorem refraction_snell : (1 : ℝ) * sinAngle 4 3 = 6 / 5 * sinAngle (√3) (4 - 3) := by
   have h3 : (√3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have h25 : √(25 : ℝ) = 5 := by
     rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
@@ -51,7 +51,7 @@ theorem refraction_snell : (1 : ℝ) * sinAngle 4 3 = 6 / 5 * sinAngle (√3) (4
   unfold sinAngle; rw [h3]; norm_num [h25, h4]
 
 /-- Test 3b: hence `x = 3` is the least-time crossing point on `[0, 4]` ... -/
-theorem refraction_min : IsMinOn (opticalTime 1 (6 / 5) 1 4 (√3) 4) (Icc 0 4) 3 :=
+private theorem refraction_min : IsMinOn (opticalTime 1 (6 / 5) 1 4 (√3) 4) (Icc 0 4) 3 :=
   (isMinOn_Icc_iff_snell one_pos (by norm_num) one_pos (by norm_num)
     (Real.sqrt_pos.2 (by norm_num)) (by norm_num) ⟨by norm_num, by norm_num⟩).2 refraction_snell
 

@@ -9,14 +9,19 @@ import Coelestis.Correlation.FullCI
 2. **Known answers**: two electrons in four spin-orbitals give `C(4, 2) = 6` determinants and a
    six-dimensional `N`-electron space; the FCI matrix of `H = 1` is the identity (the determinants
    are orthonormal), so its eigenvalues, and the FCI energy, are all `1`.
+3. **Ground-state theorem applied**: for `K = 4`, `N = 2`, `H = 1` the uniform CI vector is a
+   ground eigenvector, so `fci_ground_state` gives the variational bound
+   `1 ≤ ⟨Φ|H|Φ⟩ / ‖Φ‖²` on the two-electron space.
 -/
+
+set_option autoImplicit false
 
 namespace Coelestis.Correlation.Test
 
 open Matrix QM.ManyBody
 
 /-- Test 1a: the identity orbital matrix is unitary. -/
-theorem one_unitary {K : ℕ} : (1 : Matrix (Fin K) (Fin K) ℂ) ∈ unitaryGroup (Fin K) ℂ :=
+private theorem one_unitary {K : ℕ} : (1 : Matrix (Fin K) (Fin K) ℂ) ∈ unitaryGroup (Fin K) ℂ :=
   one_mem _
 
 /-- Test 1b: the hypotheses of `fci_ground_state` / `fci_spectrum` are satisfiable:
@@ -36,7 +41,7 @@ example : Module.finrank ℂ (numSector 4 2) = 6 := by
   rfl
 
 /-- Test 2c: the FCI matrix of `H = 1` is the identity, for any orthonormal orbitals. -/
-theorem fciMatrix_one {K N : ℕ} {u : Matrix (Fin K) (Fin K) ℂ} (hu : u ∈ unitaryGroup (Fin K) ℂ) :
+private theorem fciMatrix_one {K N : ℕ} {u : Matrix (Fin K) (Fin K) ℂ} (hu : u ∈ unitaryGroup (Fin K) ℂ) :
     fciMatrix N u (1 : FockOp K) = 1 := by
   ext S T
   have h := orthonormal_iff_ite.mp (slaterState_orthonormal (N := N) hu) S T
@@ -44,7 +49,7 @@ theorem fciMatrix_one {K N : ℕ} {u : Matrix (Fin K) (Fin K) ℂ} (hu : u ∈ u
   exact (Matrix.one_apply).symm
 
 /-- Test 2d: for `H = 1` the FCI energy is `1` whenever there is a determinant. -/
-example {K N : ℕ} [Nonempty (Conf K N)] {u : Matrix (Fin K) (Fin K) ℂ}
+private theorem fciEnergy_one {K N : ℕ} [Nonempty (Conf K N)] {u : Matrix (Fin K) (Fin K) ℂ}
     (hu : u ∈ unitaryGroup (Fin K) ℂ) (hCI : (fciMatrix N u (1 : FockOp K)).IsHermitian) :
     (⨅ i, hCI.eigenvalues i) = 1 := by
   have hev : ∀ i, hCI.eigenvalues i = 1 := fun i => by
@@ -55,5 +60,24 @@ example {K N : ℕ} [Nonempty (Conf K N)] {u : Matrix (Fin K) (Fin K) ℂ}
     rw [h1, Set.mem_singleton_iff] at h
     exact h
   simp [hev]
+
+private instance : Nonempty (Conf 4 2) := ⟨⟨{0, 1}, by decide⟩⟩
+
+/-- Test 3: all hypotheses of `fci_ground_state` hold for `H = 1` on two electrons in four
+spin-orbitals, and its variational part gives `1 ≤ ⟨Φ|H|Φ⟩ / ‖Φ‖²`. -/
+example : ∀ Φ ∈ numSector 4 2, Φ ≠ 0 →
+    (1 : ℝ) ≤ (inner ℂ Φ (toFockCLM (1 : FockOp 4) Φ)).re / ‖Φ‖ ^ 2 := by
+  have hCI : (fciMatrix 2 (1 : Matrix (Fin 4) (Fin 4) ℂ) (1 : FockOp 4)).IsHermitian :=
+    fciMatrix_isHermitian Matrix.isHermitian_one
+  have hc : (fun _ : Conf 4 2 => (1 : ℂ)) ≠ 0 := fun h =>
+    one_ne_zero (congrFun h (Classical.arbitrary _))
+  have hEig : fciMatrix 2 (1 : Matrix (Fin 4) (Fin 4) ℂ) (1 : FockOp 4) *ᵥ
+      (fun _ : Conf 4 2 => (1 : ℂ)) =
+      ((⨅ i, hCI.eigenvalues i : ℝ) : ℂ) • (fun _ : Conf 4 2 => (1 : ℂ)) := by
+    rw [fciEnergy_one one_unitary hCI, fciMatrix_one one_unitary, one_mulVec]
+    simp
+  have h := (fci_ground_state one_unitary (numSector_invariant (Commute.one_left _)) hCI
+    (fun _ => 1) hc hEig).2.2.2
+  rwa [fciEnergy_one one_unitary hCI] at h
 
 end Coelestis.Correlation.Test

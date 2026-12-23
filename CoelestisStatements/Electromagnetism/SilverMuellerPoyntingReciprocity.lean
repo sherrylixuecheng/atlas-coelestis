@@ -1,7 +1,7 @@
 import CoelestisStatements.Electromagnetism.RadiationFluxCancellation
 
 /-!
-# EL-46 · Reciprocity from the Silver–Müller residual and Poynting flux
+# EL-45 · Reciprocity from the Silver–Müller residual and Poynting flux
 
 Use the magnetic field and the Silver–Müller residual scaled by the radius
 on an enclosing sphere. Positive real impedance makes the real outgoing

@@ -1,7 +1,7 @@
 import Coelestis.SolidElectronic.GrapheneDiracPoints
 
 /-!
-# Tests for BS-19 · Dirac points of the nearest-neighbour honeycomb tight-binding model
+# Tests for BS-18 · Dirac points of the nearest-neighbour honeycomb tight-binding model
 
 1. **The hypotheses can hold together**: with `t = 1`, `a = 1` (so `t > 0`, `a > 0`) the
    band-touching characterisation applies at `K` (with `G = 0`) and the bands do touch there; the

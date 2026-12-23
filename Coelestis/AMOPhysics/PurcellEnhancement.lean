@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 
 /-!
-# Single-mode Purcell enhancement (AM-27)
+# Single-mode Purcell enhancement (AM-26)
 
 A weakly coupled two-level electric dipole emits into an isolated cavity resonance with
 a Lorentzian density of states per unit angular frequency. The reference is an infinite,

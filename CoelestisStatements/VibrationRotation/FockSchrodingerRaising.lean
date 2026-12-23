@@ -1,5 +1,5 @@
 import BosonicLean.Fock.Ladder
-import Physlib.QuantumMechanics.HarmonicOscillator.Eigenstates
+import CoelestisShared.Physlib.Mechanics
 import Mathlib.Tactic
 
 /-!

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# CE-10 · Existence of the positive first Graetz mode
+# CE-16 · Existence of the positive first Graetz mode (part of CE-10)
 
 Theory. The radial Graetz eigenproblem for fully developed Hagen–Poiseuille flow in a
 circular tube with uniform wall temperature: find `q > 0` and `R` on `[0,1]` with
@@ -27,7 +27,7 @@ Proof sketch.
   `(Y² + Z²) e^{Lx}` is nondecreasing on `[ε, x₁]`, which forces `Y(ε) = 0` for small `ε`,
   contradicting `Y(0) = 1`. Hence the zero is at `x = 1` and `Y(·; q*) > 0` on `(0,1)`.
 
-Catalogue id: CE-10 (existence step of the first Graetz mode).
+Catalogue id: CE-16 (existence step of the first Graetz mode, part of CE-10).
 
 Not covered: uniqueness or simplicity of the first eigenvalue, the higher modes,
 completeness of the eigenfunctions, the series solution of the full Graetz problem in

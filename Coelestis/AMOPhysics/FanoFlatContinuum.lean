@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# AM-29 · A flat continuum produces the elastic Fano pole
+# AM-28 · A flat continuum produces the elastic Fano pole
 
 A flat finite band with positive coupling density g gives the projected
 discrete-level self-energy g ∫ (z−u)⁻¹ du. Evaluate the integral in the

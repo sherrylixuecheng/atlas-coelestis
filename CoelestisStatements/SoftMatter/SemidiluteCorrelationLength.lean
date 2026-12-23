@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Semidilute polymer solutions: correlation length ξ ~ R_g (c/c*)^{−ν/(3ν−1)}
+# PS-67 · Semidilute polymer solutions: correlation length ξ ~ R_g (c/c*)^{−ν/(3ν−1)}
 
 **Theory.** A chain of `N` monomers of size `a` has radius of gyration `R_g = a N^ν` (Flory
 exponent `ν`). Chains start to overlap at the monomer concentration

@@ -2,7 +2,7 @@ import CoelestisStatements.QuantumFieldTheory.GoldstoneSpectralAtom
 import CoelestisStatements.QuantumFieldTheory.GoldstoneSoftExcitations
 
 /-!
-# QF-11 · Scope-closed spectral atom and soft-excitation assembly
+# QF-155 · Scope-closed spectral atom and soft-excitation assembly (part of QF-11)
 
 This entry assembles two conditional consequences.  A finite spectral measure
 on mass-square with an explicit Ward-weighted integral condition and a nonzero

@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import CoelestisShared.RealElementary
 
 /-!
 # PT-07 · Landau theory of phase transitions (statement)

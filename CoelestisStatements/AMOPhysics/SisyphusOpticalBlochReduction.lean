@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-24 · Weak optical pumping from radiatively damped Bloch equations
+# AM-23 · Weak optical pumping from radiatively damped Bloch equations
 
 For one weak circular absorption channel, solve the steady coherence
 and excitation equations with a fixed total population. The squared

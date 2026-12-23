@@ -1,7 +1,7 @@
 import Coelestis.SolidElectronic.MarzariVanderbilt
 
 /-!
-# Tests for BS-15 · Marzari–Vanderbilt spread decomposition
+# Tests for BS-14 · Marzari–Vanderbilt spread decomposition
 
 1. **The hypotheses can hold together.** The one-dimensional nearest-neighbour shell
    `b = ±β`, `w_b = 1/(2β²)` (MV's simple-cubic shell in one dimension) has positive weights
@@ -25,15 +25,15 @@ open scoped InnerProductSpace ComplexConjugate
 /-! ### A complete shell in one dimension -/
 
 /-- Weights `w_b = 1/(2β²)` of the one-dimensional nearest-neighbour shell. -/
-noncomputable def shellW (β : ℝ) : Bool → ℝ := fun _ => 1 / (2 * β ^ 2)
+private noncomputable def shellW (β : ℝ) : Bool → ℝ := fun _ => 1 / (2 * β ^ 2)
 
 /-- Vectors `b = ±β` of the one-dimensional nearest-neighbour shell. -/
-def shellVec (β : ℝ) : Bool → Fin 1 → ℝ := fun b _ => if b then β else -β
+private def shellVec (β : ℝ) : Bool → Fin 1 → ℝ := fun b _ => if b then β else -β
 
-theorem shellW_pos {β : ℝ} (hβ : β ≠ 0) (b : Bool) : 0 < shellW β b := by
+private theorem shellW_pos {β : ℝ} (hβ : β ≠ 0) (b : Bool) : 0 < shellW β b := by
   unfold shellW; positivity
 
-theorem shell1d_complete {β : ℝ} (hβ : β ≠ 0) (α γ : Fin 1) :
+private theorem shell1d_complete {β : ℝ} (hβ : β ≠ 0) (α γ : Fin 1) :
     ∑ b, shellW β b * shellVec β b α * shellVec β b γ = if α = γ then 1 else 0 := by
   rw [Subsingleton.elim α γ, ite_eq_left_iff.2 (fun h => absurd rfl h)]
   simp only [Fintype.sum_bool, shellW, shellVec, ite_true, Bool.false_eq_true, ite_false]
@@ -46,7 +46,7 @@ variable {G : Type*} [AddCommGroup G] [Fintype G]
 
 /-- Non-vacuity: on the two-cell ring `ZMod 2`, a Bloch band normalized at every `k`, a
 complete shell with positive weights and a unitary gauge field (the identity) exist together. -/
-theorem nonvacuous_zmod2 :
+private theorem nonvacuous_zmod2 :
     ∃ (ψ : Fin 1 → AddChar (ZMod 2) ℂ → EuclideanSpace ℂ (ZMod 2 × Unit))
       (w : Bool → ℝ) (bVec : Bool → Fin 1 → ℝ) (U : AddChar (ZMod 2) ℂ → Matrix (Fin 1) (Fin 1) ℂ),
       (∀ n, IsBlochFamily (ψ n)) ∧ (∀ k, Orthonormal ℂ fun n => ψ n k) ∧ (∀ b, 0 < w b) ∧
@@ -65,25 +65,25 @@ example :
 /-! ### One overlap `M = 1/2` -/
 
 /-- The overlap family with one k-point, one neighbour, one band and `M = 1/2`. -/
-noncomputable def halfM : Unit → Unit → Matrix (Fin 1) (Fin 1) ℂ := fun _ _ => fun _ _ => 1 / 2
+private noncomputable def halfM : Unit → Unit → Matrix (Fin 1) (Fin 1) ℂ := fun _ _ => fun _ _ => 1 / 2
 
 private lemma log_half_im : (Complex.log (1 / 2 : ℂ)).im = 0 := by
   rw [show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by push_cast; ring,
     ← Complex.ofReal_log (by norm_num), Complex.ofReal_im]
 
-theorem spreadI_half : spreadI (fun _ : Unit => (1 : ℝ)) halfM = 3 / 4 := by
+private theorem spreadI_half : spreadI (fun _ : Unit => (1 : ℝ)) halfM = 3 / 4 := by
   simp only [spreadI, halfM, Fintype.card_unit, Nat.cast_one, inv_one, one_mul,
     Finset.univ_unique, Finset.sum_singleton]
   rw [show ‖(1 / 2 : ℂ)‖ = 1 / 2 by simp]
   norm_num
 
-theorem spreadOD_half : spreadOD (fun _ : Unit => (1 : ℝ)) halfM = 0 := by
+private theorem spreadOD_half : spreadOD (fun _ : Unit => (1 : ℝ)) halfM = 0 := by
   simp [spreadOD]
 
-theorem spreadD_half : spreadD (fun _ : Unit => (1 : ℝ)) (fun (_ : Unit) (_ : Fin 1) => (1 : ℝ)) halfM = 0 := by
+private theorem spreadD_half : spreadD (fun _ : Unit => (1 : ℝ)) (fun (_ : Unit) (_ : Fin 1) => (1 : ℝ)) halfM = 0 := by
   simp [spreadD, wannierCentre, halfM]
 
-theorem spread_half : spread (fun _ : Unit => (1 : ℝ)) (fun (_ : Unit) (_ : Fin 1) => (1 : ℝ)) halfM = 3 / 4 := by
+private theorem spread_half : spread (fun _ : Unit => (1 : ℝ)) (fun (_ : Unit) (_ : Fin 1) => (1 : ℝ)) halfM = 3 / 4 := by
   simp only [spread, secondMoment, wannierCentre, halfM, log_half_im]
   simp only [Fintype.card_unit, Nat.cast_one, inv_one, one_mul, Finset.univ_unique,
     Finset.sum_singleton]

@@ -1,6 +1,0 @@
-import Coelestis.CriticalPhenomena.IsingSpectralPressureParentAssembly
-import CoelestisStatements.CriticalPhenomena.IsingSpectralPressureParentAssembly
-namespace Coelestis.CriticalPhenomena
-example : True := by trivial
-#check ising_spectral_pressure_parent_bridge
-end Coelestis.CriticalPhenomena

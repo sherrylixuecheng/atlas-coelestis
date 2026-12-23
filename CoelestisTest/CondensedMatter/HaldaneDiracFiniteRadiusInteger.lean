@@ -1,5 +1,7 @@
 import Coelestis.CondensedMatter.HaldaneDiracFiniteRadiusInteger
 
+open Filter MeasureTheory Set intervalIntegral
+open scoped Topology
 namespace Coelestis.CondensedMatter
 
 /-- A concrete opposite-mass pair satisfies the required gap assumptions. -/
@@ -29,3 +31,15 @@ example :
   exact h
 
 end Coelestis.CondensedMatter
+
+open Coelestis.CondensedMatter Filter Matrix
+open scoped Topology
+
+-- Unequal opposite masses 2 and -5 still give the integer 1.
+example :
+    Tendsto
+      (fun R : ℝ =>
+        (∫ r in (0 : ℝ)..R, diracConeRadialBerry (2 : ℝ) r) -
+          (∫ r in (0 : ℝ)..R, diracConeRadialBerry (-5 : ℝ) r))
+      atTop (𝓝 (1 : ℝ)) :=
+  haldane_finite_radius_dirac_integer 2 (-5) (by norm_num) (by norm_num)

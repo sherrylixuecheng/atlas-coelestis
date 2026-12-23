@@ -1,4 +1,4 @@
-# Imported work · 上游成果与移植记录
+# Imported work
 
 The [Source and licence register](generated/source-licenses.md) summarizes upstream sources, versions and local licence files.
 
@@ -10,9 +10,7 @@ existing imports. The guide separates preparation, verification and explicit
 application. A successful build does not establish scientific fidelity or
 independent human review.
 
-[来源与许可登记表](generated/source-licenses.md)列出了上游仓库、版本及本地许可文件。查找新的公开物质科学成果时，先读 [GitHub 普查说明](../scripts/survey/README-sweep.md)，再按[入库指南](../scripts/survey/ADMISSION.md)逐一核对声明、前提、固定版本与已有目录的关系。准备、验证和实际引入分开进行。编译通过后仍需核对科学原意，并单独记录人工审阅。
-
-### Scope of imported results · 引入结果的适用范围
+### Scope of imported results
 
 - **VR-03** now also indexes five Physlib results (VR-03.7–11) after a
   [compatibility update](../vendor/physlib/PORTING.md). They establish domain membership, the
@@ -25,9 +23,10 @@ independent human review.
 - **DF-24** concerns uniform control of two quadratic response forms for a periodic
   electron gas. Its Sobolev threshold makes no claim about the nonlinear functional.
 
-This library is pinned to Lean v4.37.0-rc2 / Mathlib 0c200c9b. FormalChem, lean_dft and Physlib
-(which lean_dft requires) are on v4.36.0 and have no rc2 release, so they cannot be required directly:
-their source is vendored under `vendor/<name>/` with its licence and ported to rc2.
+This library is pinned to Lean v4.37.0-rc2 / Mathlib 0c200c9b. FormalChem and lean_dft are on
+v4.36.0 and Physlib (which lean_dft requires) is on v4.37.0; none has an rc2 release, so they cannot
+be required directly: their source is vendored under `vendor/<name>/` with its licence and ported to
+rc2.
 
 Counts in the table are retained `.lean` files, including root modules, as of
 2026-12-15; they do not imply that every retained file is a selected proposition
@@ -40,7 +39,7 @@ dependency. Preserve the selected proof, its provenance and licence.
 | Library | Status |
 |---|---|
 | FormalChem | vendored in `vendor/FormalChem/`; 721 Lean files retained; see its `PORTING.md` |
-| lean_dft (+ Physlib) | `vendor/lean_dft/` retains 555 Lean files; `vendor/physlib/` retains 751 across Physlib, PhyslibAlpha and QuantumInfo |
+| lean_dft (+ Physlib) | `vendor/lean_dft/` retains 555 Lean files; `vendor/physlib/` retains 1051 from Physlib master `b320f771` across Physlib, PhyslibAlpha and QuantumInfo |
 | wallpaper-groups | vendored in `vendor/wallpaper-groups/`; 40 Lean files retained |
 | stoodfast-lean | vendored in `vendor/stoodfast-lean/`; 69 Lean files retained |
 | fqchem | vendored in `vendor/fqchem/` (11 files changed; `Complexity/AaronsonAmbainis` and `integrations/` left out, they need packages we do not import); 89 Lean files retained (208 in the initial port) |
@@ -102,13 +101,17 @@ Stern–Geary relation is EC-01.2–EC-01.4. Englib's `Environmental.Plume` and 
 monotonicity and bounds of a formula taken as a definition and are not indexed. NP-15 (point reactor kinetics) uses Englib `Resources.Nuclear.PointKinetics`, `Xenon` and `KEff`; only
 exponential-mode solutions of the point kinetics equations are proved. CE-03.4–CE-03.5 (McCabe–Thiele stage-to-stage stepping and the exact rational column check) use Englib `Chemical.Distillation`.
 
+PhyslibAlpha's `CondensedMatter.Crystal.Symmetry` supplies SS-47, the discrete periodic-crystal point-group quotient by translations and the finite unit-cell bond criterion for bond-preserving cell symmetries. The admission is recorded in `CoelestisImports/Admissions/SS_47.lean`; geometric point-group classification remains in SS-02 and SS-10.
+
+wallpaper-groups' `Geometry.GeometricToStrong` and `Geometry.TranslationLatticeRecovery` supply SS-48, Bieberbach's first theorem in dimension two: for a subgroup of plane motions acting properly discontinuously and cocompactly, the point group is finite (`MotionSubgroup.pointGroup_finite`), the pure translations have finite index, and the translation vectors form a discrete module spanning the plane that is the carrier of a rank-two lattice. The modules are copied unchanged and admitted through `CoelestisImports/Admissions/SS_48.lean`; dimension n > 2 and Bieberbach's second and third theorems are not covered.
+
 Directions 44–54 index further vendored results: SS-08 (Lagrange–Gauss reduced basis of a planar lattice, existence only) and
 SS-02.21 (planar point-group restriction) from LeanCondensedMatter `Crystal`; SS-09 (the 17 wallpaper classes up to translation- or
 motion-type-preserving isomorphism, not affine conjugacy) from wallpaper-groups; EA-17 (Korn's first inequality for C² compactly
 supported fields on ℝⁿ), EA-18 (weak stationarity ⇔ Navier–Lamé equations) and EA-19 (Saint-Venant torsion, Prandtl function,
 circular and elliptical torques) from lean-mechanics `ContinuumMechanics.Elastostatics`; FL-17 (circular Couette flow), FL-09.3
-(normal-shock pressure ratio), DD-15 (Deal–Grove oxidation), MR-17 (Stoner–Wohlfarth astroid, minimality of the switching field
-not proved) and MR-18 (Thomas–Fermi screening length) from stoodfast-lean; SM-12.4 (⟨W⟩ ≥ ΔF from a Crooks relation) from
+(normal-shock pressure ratio), DD-14 (Deal–Grove oxidation), MR-16 (Stoner–Wohlfarth astroid, minimality of the switching field
+not proved) and MR-17 (Thomas–Fermi screening length) from stoodfast-lean; SM-12.4 (⟨W⟩ ≥ ΔF from a Crooks relation) from
 CrooksJarzynskiLean. The stoodfast-lean models take their reduced equations (Couette ODE, Deal–Grove growth law, linear screening)
 as definitions.
 
@@ -116,15 +119,22 @@ AM-16.6 and AM-16.7 use the unmodified `Stoodfast.Physics.StatMech.Planck` modul
 `stoodfast-lean` (Apache-2.0). They compare spectral radiance with the Rayleigh–Jeans and Wien
 approximations at fixed positive temperature. The Wien limit concerns the high-frequency tail.
 
+MR-46.1 selects `Stoodfast.Physics.FermiDirac.seebeck_acoustic_mul_tendsto_atTop` from the unmodified
+`Stoodfast.Physics.StatMech.Sommerfeld` module, built through
+[`CoelestisImports/Admissions/MR_46.lean`](../CoelestisImports/Admissions/MR_46.lean). For the unnormalised
+Fermi–Dirac integrals it proves η(2F_1/F_0 − η) → π²/3 as η → +∞, the degenerate (Mott) limit of the
+acoustic-scattering Seebeck combination. The transport model that identifies this combination with the
+Seebeck coefficient and the general Mott formula are not formalized. Human scientific review pending.
+
 QF-06.3 records `QFT.weakLocality_of_wightman_pct` from the existing `axiomatic-qft` copy.
 
-QF-14.1 selects `QFT.fullEuclid_os_wightman_full_reconstruction_of_linearGrowth`
+QF-160.1 (child of QF-14) selects `QFT.fullEuclid_os_wightman_full_reconstruction_of_linearGrowth`
 from the same pinned [axiomatic-qft source](../vendor/axiomatic-qft/PORTING.md).
 The theorem assumes the full Euclidean OS axioms and an explicit linear-growth
 condition. It gives all-order reconstruction and locality on the stated domains;
 agreement on all noncoincident configurations additionally requires eta = ±1.
 The unique normalized vacuum variant needs additional assumptions and is not
-selected. QF-128 remains a separately developed finite-kernel model; no formal
+selected. QF-77 remains a separately developed finite-kernel model; no formal
 implication between it and this import is asserted. Human scientific review is pending.
 This converse uses the stronger zero-momentum spectrum condition. The companion equivalence
 combines this implication with the forward direction and is not counted a second time.
@@ -137,8 +147,10 @@ invariance. General CIP completeness and independent validation against IUPAC re
 
 - Repository: https://github.com/hyllios/lean_dft, Apache-2.0. Pinned commit
   `407549a12ba3e35ee5228f88227db08cdcec80d0` (2026-12-10). It contains no `sorry` (checked by grep).
-- Vendored in `vendor/lean_dft/` with the Physlib it pins in `vendor/physlib/` (commit `7d983883`), both
-  ported to v4.37.0-rc2: 35 + 15 files changed, each listed in the two `PORTING.md` files.
+- Vendored in `vendor/lean_dft/`, ported to v4.37.0-rc2. lean_dft pins Physlib `7d983883`; Atlas
+  vendors Physlib master `b320f771` (2026-12-20) in `vendor/physlib/` instead, so lean_dft carries
+  adaptations to the newer Physlib API. Changed files: 38 lean_dft + 50 Physlib, each listed in
+  the two `PORTING.md` files.
 - Research-level many-body theory and DFT, in three layers (ForMathlib ← QM ← DFT):
   - Fock space, Slater states, 1- and 2-RDMs, natural orbitals, Coleman N-representability,
     Klyachko constraints, Hartree–Fock, Koopmans, Bach–Lieb–Loss–Solovej (no unfilled shells);
@@ -154,10 +166,10 @@ invariance. General CIP completeness and independent validation against IUPAC re
 - QM-01 uses `QM.Finite.States` for finite-dimensional expectations, variances and pure-state decompositions. The Born weights sum to one in an orthonormal eigenbasis. Their interpretation as measurement probabilities remains a postulate.
 - The finite-mode Lieb principle in `QM.ManyBody.HartreeFock` is indexed once at MF-02.1 and referenced by MF-08. The commutator and occupied–virtual block results in `QM.ManyBody.HartreeFockAufbau` assume global minimization (MF-02.8, MF-04.1). MF-09.1 gives non-strict ordering only.
 - QM-18 (Temple and Kato–Temple, `QM.Finite.Galerkin.Residual`), MB-18 (η-pairing ODLRO, `QM.ManyBody.EtaPairing`), CR-13 (ring-CCD equals the RPA plasmon formula, `QM.ManyBody.Response.RingRiccati`), DF-18 (Harriman N-representability on the interval and the ring) and DF-08.3–DF-08.9 (exchange and correlation scaling, `DFT.Continuum.General.CoordinateScaling`) index existing lean_dft theorems. QM-17 (Courant–Fischer) uses PhyslibAlpha `Mathematics.TauCeti.Analysis.InnerProductSpace.CourantFischer`.
-- CD-55 indexes the Fukui–Hatsugai–Suzuki lattice Chern number of `QM.Finite.Topology.LatticeChern` (integrality, gauge invariance, dependence only on the occupied projectors); CD-54 builds the finite-grid TKNN statement on it. MB-31 indexes the Slater–Condon rules of `QM.ManyBody.Wavefunction.SlaterCondon`; MB-32 uses them to discharge the matrix-element hypotheses of CR-04.
+- CD-54 indexes the Fukui–Hatsugai–Suzuki lattice Chern number of `QM.Finite.Topology.LatticeChern` (integrality, gauge invariance, dependence only on the occupied projectors); CD-53 builds the finite-grid TKNN statement on it. MB-31 indexes the Slater–Condon rules of `QM.ManyBody.Wavefunction.SlaterCondon`; MB-32 uses them to discharge the matrix-element hypotheses of CR-04.
 - QM-19.1 uses `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_nuclear` from the vendored `lean_dft` module `QM.Schrodinger.Kato.Theorem`. For each real or imaginary component of an eigenfunction of the closed clamped-nucleus molecular Coulomb Hamiltonian, the spherical average of its continuous representative has right derivative `-Z_k ψ̃(X)` at an isolated electron–nucleus coalescence, in Hartree atomic units.
 - VR-10 (Pöschl–Teller potential) uses Physlib `QuantumMechanics.PoschlTeller.Scattering`, now imported by `CoelestisImports.lean`: scattering states as generalized eigenvectors and reflectionlessness for integer depth parameter. The bound states are an upstream TODO and are not covered.
-- Directions 32–40 use further Physlib and PhyslibAlpha modules, all now imported by `CoelestisImports.lean`: CM-17 (simple pendulum), CM-18 (damped oscillator), CM-19 (Hohmann transfer and its two-impulse optimality), CM-20 (Norton's dome), CM-21 (Souriau moment map and Galilean mass cocycle), CM-22 (central-force Liouville integrability), EL-16 (Kirchhoff propagator and strong Huygens principle), QA-17 (Weyl's essential-spectrum theorem), QA-18 (Nelson's analytic vectors), QF-17 (Klein–Gordon Green operators), QF-18 (QED Lagrangian invariance), QF-19 (pure U(1) anomaly equations), PP-17 (two-Higgs-doublet Gram vectors and stability) and AM-16 (Planck and Rayleigh–Jeans), plus new propositions on EL-05, EL-06, SR-01, PP-12 and AM-02. PhyslibAlpha `GaugeTheory.LocalField.JetRep` and `BeyondTheStandardModel.TwoHDM.Invariants` do not build on v4.37.0-rc2, so the Standard Model Lagrangian invariants and the 2HDM polynomial-invariant result are not indexed.
+- Directions 32–40 use further Physlib and PhyslibAlpha modules, all now imported by `CoelestisImports.lean`: CM-17 (simple pendulum), CM-18 (damped oscillator), CM-19 (Hohmann transfer and its two-impulse optimality), CM-20 (Norton's dome), CM-21 (Souriau moment map and Galilean mass cocycle), CM-22 (central-force Liouville integrability), EL-16 (Kirchhoff propagator and strong Huygens principle), QA-17 (Weyl's essential-spectrum theorem), QA-18 (Nelson's analytic vectors), QF-17 (Klein–Gordon Green operators), QF-18 (QED Lagrangian invariance), QF-19 (pure U(1) anomaly equations), PP-15 (two-Higgs-doublet Gram vectors and stability) and AM-16 (Planck and Rayleigh–Jeans), plus new propositions on EL-05, EL-06, SR-01, PP-12 and AM-02. PhyslibAlpha `GaugeTheory.LocalField.JetRep` and `BeyondTheStandardModel.TwoHDM.Invariants` do not build on v4.37.0-rc2, so the Standard Model Lagrangian invariants and the 2HDM polynomial-invariant result are not indexed.
 
 ## AxQMLib
 
@@ -165,16 +177,15 @@ invariance. General CIP completeness and independent validation against IUPAC re
 - AM-09.1 gives the transition probability as one minus the survival probability of a fixed two-level block. AM-09.2 gives the survival amplitude. Both require nonzero generalized Rabi frequency and start from a constant Hamiltonian with real coupling.
 - QI-07.1 and QI-07.2 take Lieb's concavity theorem from `ToMathlib.Analysis.InnerProductSpace.LiebConcavityTrace`, already built in the AxQMToMathlib subset: joint concavity of Re Tr(K† A^q K B^r) on positive semidefinite operators over the whole simplex q, r ≥ 0, q + r ≤ 1, for any K.
 - QI-19.1 and QI-19.2 take joint convexity of the quantum relative entropy from `ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropy`, also in the AxQMToMathlib subset: D(rho||sigma) = Re Tr rho(log rho - log sigma) is jointly convex on strictly positive (full-rank) operators, for two terms on EuclideanSpace and for finite convex combinations on any finite-dimensional complex inner product space.
-- QI-123 uses partial-trace monotonicity of the relative entropy, D(Tr_F ρ‖Tr_F σ) ≤ D(ρ‖σ) under the support condition, from `ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropyMonotone`. That module and three helpers (`DepolarizingTwirl`, `DepolarizingPartialTrace`, `QuantumRelativeEntropyConvexNonfaithful`) were added verbatim from the same pinned commit on 2026-12-17 and are not yet built. See [PORTING.md](../vendor/AxQMLib/PORTING.md).
+- QI-123 uses partial-trace monotonicity of the relative entropy, D(Tr_F ρ‖Tr_F σ) ≤ D(ρ‖σ) under the support condition, from `ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropyMonotone`. That module and three helpers (`DepolarizingTwirl`, `DepolarizingPartialTrace`, `QuantumRelativeEntropyConvexNonfaithful`) are included in the `AxQMToMathlib` build globs at the same pinned commit. See [PORTING.md](../vendor/AxQMLib/PORTING.md).
+- Fannes' inequality (Nielsen & Chuang Theorem 11.6, eqs. 11.44 and 11.45), `AxQM.State.abs_vonNeumannEntropy_sub_le_fannes` and `_weak` in `AxQM.NC.Ch11.Theorem11_6`, is vendored unchanged from the same pinned commit with five helper modules (`AxQM.Postulates.API.Fannes`, `AxQM.Postulates.API.TraceDistance`, and `EigenvalueMonotone`, `MirskyInequality`, `PosNegPart` under `ToMathlib.Analysis.InnerProductSpace`; 849 lines). The vendored AxQMLib subset now has 120 files (29 under `AxQM/`, 91 under `ToMathlib/`). Catalogued as QI-142.1 (eq. 11.44) and QI-142.2 (eq. 11.45). The helper `IsSelfAdjoint.sum_abs_eigenvalues_sub_le_traceNorm` in `ToMathlib.Analysis.InnerProductSpace.MirskyInequality` (Mirsky's inequality in the trace norm, N&C eq. 11.46) is catalogued as QM-31.1. See [PORTING.md](../vendor/AxQMLib/PORTING.md).
 
-## Candidates not yet imported · 尚未引入的候选库
+## Candidates not yet imported
 
 Every other library found by the census is listed once in [`libraries.md`](generated/libraries.md), with its licence,
 pin, directions, priority tier and import plan (generated from `census/libraries.toml`). Several aggregators
 (DeepMind formal-papers, LeanPool) contain AI-written "megatheorem" axioms, and some repositories claim very
 large results without independent review: audit axioms and statements before depending on any of them.
-
-其余候选库在[库清单](generated/libraries.md)中各列一次。该清单由 `census/libraries.toml` 生成，记录许可、固定版本、方向、优先级和引入计划。部分汇编库（如 DeepMind formal-papers、LeanPool）含有 AI 写成的“巨定理”公理，也有仓库的重大主张尚未得到独立审阅。依赖这些结果之前，须检查实际陈述和公理。
 
 ## FormalChem
 
@@ -210,7 +221,7 @@ supplies an exhaustive 3×3 triangular spin crossing check and a separate
 finite integer-weight identity conditional on event duality and two symmetries.
 No infinite-cluster claim or construction of a Gibbs measure is imported.
 
-### AM-32 · Photon counting
+### AM-31 · Photon counting
 
 [EnglundPhysics](../vendor/EnglundPhysics/PORTING.md) supplies the bound on
 a detector interval containing at least two photons under the assumed Poisson
@@ -220,8 +231,8 @@ count law. It does not validate a particular detector or derive that law.
 
 [Python admission guide](../scripts/survey/ADMISSION.md)
 covers pinned source inspection, staging, Lean verification, and explicit application.
-
-[可复现的入库流程](../scripts/survey/ADMISSION.md)依次说明如何检查固定版本源码、准备暂存副本、运行 Lean 验证和明确执行入库。下文按目录编号和上游库记录各批次的选择依据、依赖、移植改动及科学边界。
+The sections below record each batch by catalogue ID and upstream library: the selection
+rationale, dependencies, porting edits and scientific scope.
 
 ### FL-26 · BlasiusWeyl
 
@@ -241,7 +252,7 @@ In a finite binding model, n times the change in log median X activity equals th
 
 The result excludes a one-sided local minimum along the specified admissible cosine perturbation for a Band state under dead loading. This is a pathwise instability statement in the one-dimensional phase-field model, not a general theorem that every Band state is unstable under arbitrary perturbations; it does not prove convergence to a crack or a Griffith limit.
 
-### CD-27 · HubbardMoments
+### CD-26 · HubbardMoments
 
 [hubbard-spectral-moments](https://github.com/zhineos/hubbard-spectral-moments/tree/68828a3248f465cd00a88ca6c12a0bf187cb0549), Apache-2.0, upstream v4.35.0. Ported dependencies are listed below.
 
@@ -259,7 +270,7 @@ For the specific cone42M7 mass-action system with rate list (1,1,3,9,12,1,1), tw
 
 One-dimensional harmonic bar bonded to a rigid substrate ahead of the tip, with Hellan's prescribed steady unloading field, stress E epsilon and energy density E epsilon^2/2. Under c>0, E=ρ c^2, G0=E ε₀^2/2>0 and Γ>0, a speed 0≤v<c satisfying the tip energy criterion exists exactly when Γ≤G0, and equals c(G0-Γ)/(G0+Γ). Equality gives v=0, so the threshold includes the stationary boundary case. This imports the actual continuum-bar declaration, not Main's atomistic chain parameter specialization. Distinct from EA-06's static infinite-plate Griffith energy and EA-26's phase-field instability. No discrete-chain admissibility, bond-snapping derivation, general fracture dynamics or multidimensional claim. Human scientific review remains pending.
 
-### CD-28 · FermionicLean
+### CD-27 · FermionicLean
 
 [FermionicLean](https://github.com/etjoa002/FermionicLean/tree/f2a5c8696de6d20167e190b46fe94c6e45011427), Apache-2.0, upstream v4.35.0-rc3. Ported dependencies are listed below.
 
@@ -295,6 +306,12 @@ Bounded open C1 graph bodies in dimension m+1: constructs the geometric trace an
 - `PDE/Spaces/Sobolev/Calculus/Pullback/FirstOrder/PullbackBounds.lean` — upstream uses the old MemLp definition as an eLpNorm bound. Use memLp_iff_eLpNorm_of_isFiniteMeasure on the compact-restricted finite volume, preserving the permitted p=0 case; statement unchanged. GPT-6.1 Sol medium.
 - `PDE/Spaces/Sobolev/Calculus/Slicing/FirstOrder.lean` — convert the L1 mollification seminorm bound with memLp_iff_eLpNorm_of_ne_zero and use MemLp.eLpNorm_lt_top; statements unchanged. GPT-6.1 Sol medium.
 - `PDE/Spaces/Sobolev/Inequalities/Sobolev/FirstOrder/Global.lean` — use MemLp.eLpNorm_lt_top for derivative norm bounds. Add explicit p'≠0 hypothesis to internal general memLp_pStar_of_sobolevSpace, because Lean 4.37 MemLp at exponent zero requires finite support measure whereas the old norm condition did not. Its unique internal caller uses pStar under p<n and derives pStar≠0 from one_le_pStar, so exported embedding consumers and both selected Betti statements are unchanged. Convert finite norm result with memLp_iff_eLpNorm_of_ne_zero. GPT-6.1 Sol medium.
+
+[PDEAtlas](https://github.com/lean-dojo/PDEAtlas/tree/31093401370ba22116568624ad96f6999631386e) at `31093401370ba22116568624ad96f6999631386e` (2026-12-21 extension), Apache-2.0. Adds 58 modules for the CE-10 weak spectral theory (`PDE.Elliptic.Variational.WeakSpectrum`, `DirichletSpectrum`) and the FL-20 interval sine completeness and heat flow (`PDE.Analysis.Fourier.SineSeries.IntervalL2`, `PDE.Parabolic.Heat.Spectral.L2Cauchy`, `IntervalCauchy`); the 152 older dependencies stay at `5667695a`. No catalogue entry is registered yet. Compatibility ports by Claude Opus 5.5 medium, statements unchanged:
+
+- `PDE/Analysis/Integration/DerivativeEnergy.lean` — drop the `CAS.IntegrationTactic` import (absent from the vendored SymLean pin) and replace its seven `cas` calls with Mathlib proofs. Claude Opus 5.5 medium.
+- `PDE/Parabolic/Heat/Spectral/HilbertEvolution.lean` — `NNReal.coe_nonneg` for `val_nonneg`, `lp.coeFn_sub` for `FunLike.coe_sub`. Claude Opus 5.5 medium.
+- `PDE/Spaces/Sobolev/Inequalities/Poincare/BoundedDomain.lean` — `pow_le_pow_left₀ zero_le` for `pow_le_pow_left` on `ℝ≥0∞`. Claude Opus 5.5 medium.
 
 [SymLean](https://github.com/lean-dojo/SymLean/tree/27d1ee4cf3ecfca6255ab19679a7850be10caa10) at `27d1ee4cf3ecfca6255ab19679a7850be10caa10`, Apache-2.0. Only the 101 dependency modules needed by EA-25 are included. No website fonts or CASOracle files are included. No source edits.
 
@@ -344,7 +361,7 @@ Selected algebraic nondegeneracy result for the cubic phase used in a two-qudit 
 
 Only the explicit combinatorial IsAMEGraph condition for Z_d-weighted four-vertex graphs (canonical graph states) is selected; its link to Hilbert-space AME states is not formalised. No claim about all quantum states or arbitrary stabilizer subgroups. Scientific human review pending. Pinned LICENSE contains Apache 2.0 text but GitHub licence classifier reports NOASSERTION; admit.py cannot accept without manual licence review. Source root is lean/.
 
-### EL-31 · QuantumCircuits
+### EL-30 · QuantumCircuits
 
 [lean-quantum-circuits](https://github.com/2003230/lean-quantum-circuits/tree/5e5cb88dcdf15bbffcd825859a9eee184800ebc3), Apache-2.0, upstream v4.33.1. Proof-only compatibility port.
 
@@ -444,11 +461,11 @@ A consistent four-species, five-reaction network has positive kernel flux and an
 
 - `proofs/DUnstableCores/SupportedWeightNormalization.lean` uses `Matrix.toBlock p p` in the two auxiliary diagonal-block equalities and removes the deprecated `Matrix.toSquareBlockProp` name from three simplifications for Lean v4.37.0-rc2. Fixer GPT-6.1 Sol medium. The indexed theorem file and statement are unchanged. All 23 selected modules compile with the port, and the indexed theorem uses the standard three axioms.
 
-### PP-28 · A4BFB
+### PP-26 · A4BFB
 
 [A4-3HDM-BFB](https://github.com/YouhangPan/A4-3HDM-BFB/tree/01fc733632ec557bde1b19a7c2a3e99a37d3af45), MIT, upstream v4.37.0-rc1. Unchanged files, no porting edits.
 
-For three arbitrary complex doublets, the conjunction of the specified real-coupling inequalities (including guarded inequalities and a disjunction) implies nonnegativity of the A4-symmetric quartic potential expressed through cyclic Gram entries. The theorem establishes sufficiency for the quartic form; necessity, quadratic terms and vacuum classification are outside scope. PP-17 covers the distinct two-doublet model. Human scientific review pending.
+For three arbitrary complex doublets, the conjunction of the specified real-coupling inequalities (including guarded inequalities and a disjunction) implies nonnegativity of the A4-symmetric quartic potential expressed through cyclic Gram entries. The theorem establishes sufficiency for the quartic form; necessity, quadratic terms and vacuum classification are outside scope. PP-15 covers the distinct two-doublet model. Human scientific review pending.
 
 Release v1.0.0. The fifteen selected Lean files are unchanged. The two manuscript-check modules are taken from `formal/checks/`; the remaining modules are from `formal/A4Proof/`. All fifteen compile under Atlas Lean v4.37.0-rc2, and `A4Manuscript.manuscript_suffices` uses the standard three axioms.
 
@@ -547,7 +564,7 @@ The selected module is byte-for-byte upstream.
 
 For any finite sample of vectors in complex Euclidean space, the squared-overlap kernel gives a positive semidefinite Gram matrix. For a family of complex linear isometric equivalences and any reference vector, applying the first map and then the inverse of the second gives a squared return overlap equal to the feature-state kernel. Both probability interpretations take a unit reference vector. The selected declarations cover the kernel and overlap identity. Quantum advantage, specific gate implementations and training guarantees are outside their scope. Human scientific review pending.
 
-### EL-32 · ContactLensOptics
+### EL-31 · ContactLensOptics
 
 [p01-verified-cl-optics](https://github.com/hamiltoneyeinc/p01-verified-cl-optics/tree/d7bfe371abb99a55f1ff2a13b231154ca6d24f5b), Apache-2.0, release `v1.0.0`.
 
@@ -563,7 +580,7 @@ The source describes compilation with Lean 4.11 and ships no toolchain pin. Upst
 
 Two finite exact instances. The explicitly specified open nine-site SSH Hamiltonian with alternating integer hopping magnitudes 3 and 7 annihilates the supplied nonzero vector, supported on the odd sites. For a five-site product state with local amplitudes 3/5 and 4/5, all 25 two-point Jordan–Wigner expectations and all 5 one-point expectations match the specified rational formulas with integer normalization 25^5. Time evolution, entanglement asymmetry dynamics, arbitrary-chain classification, topological invariants and the thermodynamic limit are outside this selection. Human scientific review pending.
 
-### EL-33 · TearFilmOptics
+### EL-32 · TearFilmOptics
 
 [p11-tear-bv-stability-odes](https://github.com/hamiltoneyeinc/p11-tear-bv-stability-odes/tree/24c2c3aff69090f9de04638014b111321d7d46a3), Apache-2.0, release `v1.0.0`.
 
@@ -601,7 +618,7 @@ Selected from v0.1.0. The model assumes a differentiable trajectory with mutual 
 
 Selected from v1.0 with the original file prefix and a one-line Mathlib compatibility edit. The forward and reversed finite encoded records are built from the stipulated Bernoulli direction law, with a finite nonempty label space, a label permutation, and a Boolean label function. The selected results give a relative-entropy rate, a total-variation and Bayes-error relation, and likelihood-ratio fluctuation identities. Their scope is the finite record laws. The identification with a physical dynamical entropy production requires the specified external model. Human scientific review pending.
 
-### EL-34 · MaxwellThreeEqualCharges
+### EL-33 · MaxwellThreeEqualCharges
 
 [yooeonwoo/maxwell-three-equal-charges-lean](https://github.com/yooeonwoo/maxwell-three-equal-charges-lean/tree/7071d9b92fa329003551f1dbd4ad5365b55b8619), release `v1.0.0`, commit `7071d9b92fa329003551f1dbd4ad5365b55b8619`, Apache-2.0.
 
@@ -609,7 +626,7 @@ The upstream Solution.lean is placed under MaxwellThreeEqualCharges/Solution.lea
 
 Three pairwise distinct points in Euclidean three-space, real nonzero charges of equal absolute value, and nondegenerate Hessian of the inverse-distance potential at every off-source critical point. The theorem treats exactly three point charges of equal nonzero magnitude. Unequal magnitudes, larger charge configurations and degenerate equilibria are outside the bound. Human scientific review pending.
 
-### EL-35 · MyopiaTolerance
+### EL-34 · MyopiaTolerance
 
 [hamiltoneyeinc/p06-myopia-tolerance-benchmark](https://github.com/hamiltoneyeinc/p06-myopia-tolerance-benchmark/tree/155af8774a61c3288d541afc5b16d504cde7b47f), release `v1.0.0`, commit `155af8774a61c3288d541afc5b16d504cde7b47f`, Apache-2.0.
 
@@ -625,11 +642,11 @@ Selected Lean source copied unchanged.
 
 For any 16 × 16 matrix over Gaussian integers, the theorem family relates defined one-, two- and three-qubit erasure sums, trace multiples of the identity and the four-qubit spin flip. The selected results are exact Gaussian-integer matrix identities. Spectral majorization of the four-qubit depolarizing channel and results for arbitrary complex density matrices are outside the selected Lean statements. Human scientific review pending.
 
-### EL-36 · PresbyopiaOptics
+### EL-35 · PresbyopiaOptics
 
 [hamiltoneyeinc/p10-presbyopia-pharmaco-stack](https://github.com/hamiltoneyeinc/p10-presbyopia-pharmaco-stack/tree/acaf9c39b01b7822e30981f9bdb133ebb7d6abd0), Apache-2.0, release `v1.0.0`.
 
-Two exponential chain-rule proofs use the current composition normal form and the positive-denominator inequality uses div_lt_div_iff₀. These proof compatibility changes are credited to GPT-6.1 Sol medium. The module imports the single Atlas copy of OptoFormalWave2.MyopiaTolerance from EL-35 (release v1.0.0, commit 155af8774a61c3288d541afc5b16d504cde7b47f). The separate commercial-data terms and upstream NOTICE are retained.
+Two exponential chain-rule proofs use the current composition normal form and the positive-denominator inequality uses div_lt_div_iff₀. These proof compatibility changes are credited to GPT-6.1 Sol medium. The module imports the single Atlas copy of OptoFormalWave2.MyopiaTolerance from EL-34 (release v1.0.0, commit 155af8774a61c3288d541afc5b16d504cde7b47f). The separate commercial-data terms and upstream NOTICE are retained.
 
 For distinct real rates the specified Bateman aqueous-compartment function satisfies its driven ODE. The optical statements compare center-near and center-distance models with complementary pupil fractions and the stipulated asymptotic coherent Strehl formula. The statements concern prescribed pharmacokinetic and optical models. A drug-to-pupil coupling theorem, equal-rate Bateman solution, full wave optics and clinical outcomes are outside this selection. Human scientific review pending.
 
@@ -641,7 +658,7 @@ The 50-module dependency closure rooted at PaperVerify.MLWaveExample was copied 
 
 The modal spectral model uses a positive Dirichlet eigenvalue and a two-component real datum. Its specified Mittag–Leffler propagator has an explicit two-component formula. Vanishing of one nonzero datum is equivalent to vanishing of the full mode and to a zero of the selected scalar function. The exceptional-order and time classification assumes the explicit finite-cap zero, exhaustiveness, ordering, junction and positivity hypotheses, with the defined tail functions above index 400. Full spatial PDE existence and unconditional finite-cap certification are outside this selection. Human scientific review pending.
 
-### AM-33 · UniversalPhysicsTensor
+### AM-32 · UniversalPhysicsTensor
 
 [Universal-Physics-Tensor](https://github.com/danielsimonjr/Universal-Physics-Tensor/tree/4d59d5bab14faa64378d514fc240124b4ec11241), MIT, upstream v4.34.1. Unchanged files, no porting edits.
 
@@ -659,7 +676,7 @@ Selected unchanged from release v4.0.0. The standalone module was relocated from
 
 Selected unchanged from release v0.1.0. Any natural register count m and one marked label among four. Each register starts in the uniform state. The parallel phase action uses the same singleton marker at each register, followed by the tensor power of the defined four-dimensional diffusion. The output is exactly the basis vector with the marked label in every register. The construction uses a shared target, one application of the parallel phase action and explicit state amplitudes. Query lower bounds and general search-space sizes are outside this selection. Human scientific review pending.
 
-### EL-37 · TorusLatticePhysics
+### EL-36 · TorusLatticePhysics
 
 [torus-physics](https://github.com/fiedorowiczsz-eng/torus-physics/tree/8722eac552b24489784fdd8018d066232da1a41b), Apache-2.0, upstream v4.37.0-rc1. Unchanged files, no porting edits.
 
@@ -681,7 +698,7 @@ Selected Lean source copied unchanged.
 
 The spherical norm constraint gives a cleared-denominator radius formula on finite configurations. For a specified excess free-energy density, the discrete slab force at fixed total magnetization differs from that at fixed magnetization density by an explicit density shift, with a quadratic specialization. The model uses the upstream abstract ring and ordered-field interfaces. The excess free-energy density is an input. The Berlin–Kac partition integral, the infinite-lattice free energy and the phase transition remain outside this selection. Human scientific review pending.
 
-### EL-38 · MagneticHolonomy
+### EL-37 · MagneticHolonomy
 
 [lluiseriksson/magnetic-holonomy-gauge-qms-ricci-collapse](https://github.com/lluiseriksson/magnetic-holonomy-gauge-qms-ricci-collapse/tree/e15c4687fb1bc9a4d6d966932925141afec74206), MIT, release `v1.0.1`, upstream Lean `v4.36.0`.
 
@@ -783,7 +800,7 @@ Finite index type, m pairs with parameters κ, α, β, w satisfying Hyp (all pos
 
 H and mu are symmetric integer 2x2 matrices; psi arbitrary integer 2x2. twoL=2HMH-H^2M-MH^2. Defines commutator dpsi, cross term and fourGamma2 and proves the trace-expression identity. No positivity/density hypothesis or general operator mean/complete curvature theorem is certified by this selection. QA-13 GKSL generator classification is different; no proof dependency inferred. Human scientific review pending.
 
-### PP-29 · D4TrialityCert
+### PP-27 · D4TrialityCert
 
 [d4-triality-ym-symanzik-dichotomy](https://github.com/lluiseriksson/d4-triality-ym-symanzik-dichotomy/tree/0c100b2855bec3e9e2986d2d04fcdf307a5b03a4), MIT, upstream v4.36.0. Unchanged files, no porting edits.
 
@@ -807,7 +824,7 @@ Selected unchanged from v1.1. The predicate requires a complex unit vector and a
 
 Selected unchanged from v1.0.0. The result concerns an affine semidefinite relaxation of a trace energy, with explicitly supplied real PSD D, Q and G constraints, a supplied trace value c and a dual certificate given by one LDL factorization, two Gram multipliers and a trace-adjoint identity. The trace remains an explicit hypothesis. The selection makes no identification with MB-09’s ordered-pair convention. Human scientific review pending.
 
-### CD-31 · HeavyFermionKondoFlow
+### CD-30 · HeavyFermionKondoFlow
 
 [heavy-fermions](https://github.com/lege-artis/heavy-fermions/tree/215a9381b8cf78978b99fede4e7621f0ea5cf787), Apache-2.0, upstream v4.36.0. Unchanged files, no porting edits.
 
@@ -970,7 +987,7 @@ An abstract generator with antisymmetric P, symmetric nonnegative G, P(·,dS)=0 
 
 Total trace under qubit reset and computational-basis measurement with classical memory. Selected from [`v0.9.0`](https://github.com/qqq-wisc/tzap/tree/1a0552cb78ed9fb991f96760eef64e37583a7be8). The input is a family of finite complex matrices over bit-string basis states, indexed by the classical memory. Reset sums two Kraus conjugations. Measurement overwrites a valid classical bit and discards the outcome when the classical index is out of range. Both steps preserve the sum of block traces for arbitrary input matrices. This selection formalizes the explicit circuit memory update. It does not establish full compiler correctness, positivity, or complete positivity of a general instrument. Human scientific review pending. [Porting record](../vendor/TzapLean/PORTING.md).
 
-### EL-39 · SzlVerifiedFrontier
+### EL-38 · SzlVerifiedFrontier
 
 Thickness perturbation bound for a single lossless propagation factor. Selected from [`v0.1.0`](https://github.com/szl-holdings/szl-verified-frontier/tree/371acbfc3bcbc2153da935d9977386783fd297f6). For a fixed real wavenumber k≥0 and arbitrary real d and δ, the complex propagation factor P(d)=exp(idk) obeys |P(d+δ)−P(d)|≤k|δ|. The derivative and unit-modulus identities are supporting steps. This result bounds the scalar factor in an ideal lossless layer. It gives no bound for multilayer reflection, transmission, absorption, or an experimental device. Human scientific review pending. [Porting record](../vendor/SzlVerifiedFrontier/PORTING.md).
 
@@ -990,7 +1007,7 @@ The finite canonical model has one ground level of energy 0 and g excited states
 
 On a finite nonempty state space, the Gibbs distribution maximizes Shannon entropy at its mean energy over nonnegative normalized distributions with that same mean. The inverse temperature is any real number. The entropy of a product of independent Bernoulli laws is the sum of the binary entropies. The product identity also holds algebraically for arbitrary real parameters. The selected module proves finite entropy identities. Human scientific review is pending. [Porting record](../vendor/RegisterGravity/PORTING.md).
 
-### CD-32 · RFFieldMoments
+### CD-31 · RFFieldMoments
 
 [rf-heisenberg-lean](https://github.com/yeahplus/rf-heisenberg-lean/tree/22b235eb69a65223b6bb5b6a887bea3107152666), Apache-2.0, upstream v4.24.0. Unchanged files, no porting edits.
 
@@ -1087,7 +1104,7 @@ Original declaration anchors at the pinned release
 - [PPTThreeQubit.ppt3_family_gme](https://github.com/cmbant/ppt-gme-three-qubit/blob/28f3b5458d2e8f3928709908a8159c26ea15e1f8/lean/PPTThreeQubit/FamilyGME.lean#L65)
 - [PPTThreeQubit.ppt3_family_explicit_member](https://github.com/cmbant/ppt-gme-three-qubit/blob/28f3b5458d2e8f3928709908a8159c26ea15e1f8/lean/PPTThreeQubit/FamilyGME.lean#L89)
 
-### EL-40 · LeanBioPassiveRC
+### EL-39 · LeanBioPassiveRC
 
 Release [`v0.1.0`](https://github.com/fractastical/leanbio/tree/5735f7de0d5c2889f7ab41642cd344c30dd99993), upstream Lean `v4.35.0`, Apache-2.0.
 
@@ -1147,11 +1164,11 @@ Let T and V be symmetric endomorphisms of a finite-dimensional complex inner-pro
 
 The Bell component arrays Φ⁻ and Ψ⁺ are unnormalized. If the outer product of two real two-component vectors equals a linear combination of these arrays entry by entry, both coefficients vanish. This gives the real product-vector obstruction in the explicit two-rebit plane. The four-rebit frame-bus identities of QI-33 concern a different construction. Density-operator support identification and finite-copy conversion claims lie outside the selected declaration. Human scientific review pending.
 
-### EL-41 · YeeAxialBenchmark
+### EL-40 · YeeAxialBenchmark
 
 [tomzhu0225/vlasov-maxwell-pic-benchmark](https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark/tree/df84b392f55dca98356b462950b86ed63e90e27b), MIT selected Lean source, release `v2.0.3`, upstream Lean `v4.34.1`. Selected only `lean/YeeAxial.lean` with its root licence. [Porting record](../vendor/YeeAxialBenchmark/PORTING.md).
 
-Electric and magnetic fields are real functions on the unbounded integer cubic grid. For fixed real r, the step adds r times the forward curl of B to E, then subtracts r times the backward curl of the new E from B. Initially vanishing backward magnetic divergence, axial magnetic component, and axial backward electric curl remain zero at every natural step. The backward curl of an axial potential with E=0 gives compatible initial data. EL-37 treats a different current/charge update. Stability, numerical convergence, finite boundaries, and particle dynamics lie outside the selection. Human scientific review pending.
+Electric and magnetic fields are real functions on the unbounded integer cubic grid. For fixed real r, the step adds r times the forward curl of B to E, then subtracts r times the backward curl of the new E from B. Initially vanishing backward magnetic divergence, axial magnetic component, and axial backward electric curl remain zero at every natural step. The backward curl of an axial potential with E=0 gives compatible initial data. EL-36 treats a different current/charge update. Stability, numerical convergence, finite boundaries, and particle dynamics lie outside the selection. Human scientific review pending.
 
 
 ### QI-68 · Mean binary Pauli syndrome disagreement under uniform sampling
@@ -1241,7 +1258,7 @@ A fixed Boolean sign assignment to the nine symbolic two-qubit Pauli observables
 - [PauliDoilyBridge.DoilyContextuality.t2b_mermin_square_exact_1](https://github.com/0thernes/pauli-doily-bridge/blob/47bd84811a8a3a1e840b512aad6d0f34090c1928/lean/PauliDoilyBridge/DoilyContextuality.lean#L175)
 - [PauliDoilyBridge.DoilyContextuality.t2c_doily_lower_bound_pure_kernel](https://github.com/0thernes/pauli-doily-bridge/blob/47bd84811a8a3a1e840b512aad6d0f34090c1928/lean/PauliDoilyBridge/DoilyContextuality.lean#L237)
 
-### CD-34 · Conditional uniform spectral-gap bounds for periodic spin-one Heisenberg chains
+### CD-33 · Conditional uniform spectral-gap bounds for periodic spin-one Heisenberg chains
 
 [v1.0.0](https://github.com/LionSR/CertifiedGaps/tree/b5791b74b8c585e717561b543e271a38c656eedb), upstream Lean `v4.36.0-rc1`. See the [porting and licence record](../vendor/CertifiedGaps/PORTING.md).
 
@@ -1270,7 +1287,7 @@ Finite set of oriented edges with source and target maps, quaternion edge fields
 
 - [YangMillsLattice.CoulombEstimates.stability](https://github.com/agupta/math/blob/e4990d8d62c644e5e11f04219feffe9de1b7c134/yang-mills-lattice/lean/YangMillsLattice/CoulombEstimates.lean#L248)
 
-### CD-35 · QuadBBH
+### CD-34 · QuadBBH
 
 [quadirectional-topological-conduit v1.0.0](https://github.com/0thernes/quadirectional-topological-conduit/releases/tag/v1.0.0), commit `426bbc8163b52af4887ea00dcc0c686fa2461a45`, Apache-2.0 proof code, upstream Lean v4.35.0. The selected Lean files are byte-identical to the pinned upstream files.
 
@@ -1367,11 +1384,11 @@ Finite real block matrix H₀ = [[c²I, cK], [cKᵀ, −c²I]] with c > 0 and a 
 
 [Selected files, licence and port record](../vendor/KineticBalanceDirac/PORTING.md).
 
-### CD-36 · WindingRidgeLaw
+### CD-35 · WindingRidgeLaw
 
 [math-v2.0.2 at e7fc9f08bdc38e39356c507b7872dd2b352dac31](https://github.com/cvaldepenas/winding-metastability/tree/e7fc9f08bdc38e39356c507b7872dd2b352dac31). Upstream Lean `v4.32.0-rc1`. MIT proof code.
 
-Setting: N cosine bonds with angles dᵢ ∈ (−π, π) summing to the winding 2πk (k a natural number), stiffness κ > 0, and a bond i⋆ of maximal |dᵢ|, with m = |d_{i⋆}|. Conclusion: the energy κ Σᵢ(1 − cos dᵢ) is at least κ[(1 − cos m) + (N − 1)(1 − cos((2πk − m)/(N − 1)))] when N ≥ 3 and the residual mean (2πk − m)/(N − 1) lies in [0, 3/4] (CD-36.1). For unit winding k = 1 and N ≥ 10 the residual-mean condition holds automatically, giving the same bound with 2π in place of 2πk (CD-36.2). The bound is static: no dynamics, barrier crossing or persistence times are derived. Human scientific review pending.
+Setting: N cosine bonds with angles dᵢ ∈ (−π, π) summing to the winding 2πk (k a natural number), stiffness κ > 0, and a bond i⋆ of maximal |dᵢ|, with m = |d_{i⋆}|. Conclusion: the energy κ Σᵢ(1 − cos dᵢ) is at least κ[(1 − cos m) + (N − 1)(1 − cos((2πk − m)/(N − 1)))] when N ≥ 3 and the residual mean (2πk − m)/(N − 1) lies in [0, 3/4] (CD-35.1). For unit winding k = 1 and N ≥ 10 the residual-mean condition holds automatically, giving the same bound with 2π in place of 2πk (CD-35.2). The bound is static: no dynamics, barrier crossing or persistence times are derived. Human scientific review pending.
 
 [Selected files, licence and port record](../vendor/WindingRidgeLaw/PORTING.md).
 
@@ -1492,7 +1509,7 @@ https://github.com/lluiseriksson/lgt-recoverability-wilson-2d-v2/releases/tag/v1
 
 Selected source `lean/LgtRecoverabilityWilsonV2.lean` copied unchanged to `LgtRecoverabilityWilsonV2.lean`. Sole selected upstream module; only Lean core or existing Mathlib imports. Other declarations retained to preserve source module, not independently catalogued. No porting edits or local proof authorship.
 
-Explicit natural-number link bitmasks for 3x2 and 4x2 square-lattice tori. Every star/plaquette overlap has even parity, and XORs of all stars or all plaquettes vanish. On the 4x2 torus the two supplied flux-loop masks Φx, Φy have even overlap with every plaquette, and four column masks are pairwise disjoint and cover the 16 links. These are finite F2 incidence certificates. No operator-algebra identification, recovery-length or confinement theorem is asserted. The same file's uncatalogued cert_ladder_4x1_exact_incidence (line 272) checks star/plaquette parity and the global Gauss identity on the open 4x1 ladder of QF-52.3; QF-52 gives incidence certificates on open patches. CD-26 (toric code on an L x L torus) is the operator theory whose star/plaquette commutation these bit checks mirror on two non-square tori. Human scientific review pending.
+Explicit natural-number link bitmasks for 3x2 and 4x2 square-lattice tori. Every star/plaquette overlap has even parity, and XORs of all stars or all plaquettes vanish. On the 4x2 torus the two supplied flux-loop masks Φx, Φy have even overlap with every plaquette, and four column masks are pairwise disjoint and cover the 16 links. These are finite F2 incidence certificates. No operator-algebra identification, recovery-length or confinement theorem is asserted. The same file's uncatalogued cert_ladder_4x1_exact_incidence (line 272) checks star/plaquette parity and the global Gauss identity on the open 4x1 ladder of QF-52.3; QF-52 gives incidence certificates on open patches. CD-25 (toric code on an L x L torus) is the operator theory whose star/plaquette commutation these bit checks mirror on two non-square tori. Human scientific review pending.
 
 ### QM-23, GR-34 · NestedFlow
 
@@ -1546,7 +1563,7 @@ QF-52.4 selects the general local incidence result from a second source. Horizon
 
 [Selected declaration](https://github.com/lluiseriksson/z2-lgt-cmi-recoverability-v2/blob/3a2ace951eaf46ae98709b32b9e3ab9208156b24/lean/Z2LgtCmiV2.lean#L107) · [Licence and pinned source](../vendor/Z2RectGaugeIncidence/PORTING.md).
 
-### CD-37 · PairMotion
+### CD-36 · PairMotion
 
 [interaction-controlled-pair-dynamics](https://github.com/zhineos/interaction-controlled-pair-dynamics/tree/1bf5e3dc775af08cf6ba701c262d127800dba56d), Apache-2.0, upstream v4.35.0. Paper-cited author tag v1.0.0 at this commit, archived at https://zenodo.org/records/24863709. Unchanged files, no porting edits.
 
@@ -1564,7 +1581,7 @@ Selected source `theory/cDFT_Lean/CDFT/WdaPlanarNull.lean` copied unchanged to `
 
 The mixed-minor symbol x_i y_j - x_j y_i vanishes for collinear wave vectors and its squared-minor sum equals p²q² on two orthogonal coordinate waves. Integrable compactly supported line derivatives have zero weighted product-measure projection when the weight is constant along the line and the product is integrable. Six explicit two-dimensional Fourier modes have twelve closing ordered triads, each with unit absolute signed area. These are algebraic and integration certificates used for classical-density-functional kernel null directions. No full functional non-identifiability, adsorption prediction or numerical solver validation is asserted. Human scientific review pending.
 
-### PP-30 · N2GaugeClassification
+### PP-28 · N2GaugeClassification
 
 [leonardo-rastelli/N2LagrangianGaugeTheoriesClassification v1.0](https://github.com/leonardo-rastelli/N2LagrangianGaugeTheoriesClassification/tree/3d638de1772cea16c6c4a9e111aa32e2c72282bf), Apache-2.0, upstream Lean v4.35.0. Vanishing encoded one-loop beta coefficient holds exactly when all representations are among the fundamental and adjoint and the multiplicities are one full adjoint or eight fundamental halves. The theorem classifies the encoded one-loop index-balance predicate. It takes the index contribution formulas as the model and does not construct the quantum field theory or derive a continuum beta function. Human scientific review pending.
 
@@ -1586,7 +1603,7 @@ Two explicit families of generators given by binary X and Z bitmasks. Their symp
 
 [Author tag v1.0.2](https://github.com/lluiseriksson/quantum-wasserstein-qec-geometry/tree/v1.0.2) · [Source selection and licence](../vendor/QuantumWassersteinQEC/PORTING.md).
 
-### AM-34 · PassiveQuantumFilter
+### AM-33 · PassiveQuantumFilter
 
 A symmetric 2×2 quadratic response with integer coefficients and arbitrary integer scale D. Four specified calibration actions and two directional passivity tests force the response to be the constant D times the identity. The result concerns the polynomial response and these samples. A spectral noise model or a universal claim about passive quantum architectures lies outside the selected declaration. Human scientific review pending.
 
@@ -1618,13 +1635,13 @@ For arbitrary two-by-two matrices L and X and scalar c over the Gaussian integer
 
 [Author tag v1.0.2](https://github.com/lluiseriksson/irreducible-healing-davies-phase-ricci/tree/v1.0.2) · [Source selection and licence](../vendor/IrreducibleHealingDaviesPhaseRicci/PORTING.md).
 
-### CD-38 · GaugeTwistedQMC
+### CD-37 · GaugeTwistedQMC
 
 The selected declarations concern two explicitly given six-by-six matrices. The integer-scaled C₄ π-flux block has the displayed eigenvector and formal eigenvalue 4+2√2 in ℤ[√2]. The twice-scaled centered K₄ chiral block over Gaussian integers is Hermitian, changes sign under entrywise complex conjugation followed by conjugation by the antipodal matrix, has squared trace moment 24, and satisfies M³=12M with M nonzero. A derivation of these blocks from a full spin Hilbert space, variational comparisons and optimization over flux choices remain outside the selection. Human scientific review pending.
 
 [Author tag v1.0.1](https://github.com/lluiseriksson/gauge-twisted-quantum-max-cut/tree/v1.0.1) · [Source selection and licence](../vendor/GaugeTwistedQMC/PORTING.md).
 
-### CD-39 · LoomSciPhys
+### CD-38 · LoomSciPhys
 
 [jiyanjiang/loomsciformal v0.50.0](https://github.com/jiyanjiang/loomsciformal/tree/519d5114d908dc0ef8132442c3ede4a4f055b9b0), MIT code, upstream Lean v4.12.0. For complex coupling J, the uniform spin-½ Heisenberg triangle H = J(S_A·S_B + S_B·S_C + S_A·S_C) on the eight-dimensional product basis has four displayed unnormalized quartet vectors with eigenvalue 3J/4 and four displayed doublet vectors with eigenvalue −3J/4; for real J the matrix is Hermitian. The fully polarized quartet vector is the N = 3 triangle instance of the polarized eigenstate in CD-01, whose Hamiltonian −J Σ S_i·S_j has the opposite sign convention (energy −3J/4 there). The eight vectors are not shown to be linearly independent or to span the space, so these eigenvector equations do not by themselves give the full spectrum or the quartet–doublet gap. Human scientific review pending.
 
@@ -1640,7 +1657,7 @@ https://github.com/weyl-lang/weyl/releases/tag/v0.1.0; commit `c6e0d7632c664ba91
 
 Selected source `lean/WeylLib/Gauge.lean` copied unchanged to `WeylLib/Gauge.lean`. Sole selected upstream module; only Lean core or existing Mathlib imports. Other declarations retained to preserve source module, not independently catalogued. No porting edits or local proof authorship.
 
-Finite group labels on a finite edge set, over a commutative scalar ring. Oriented incident-edge lists and plaquette paths are explicit lattice inputs. A simple vertex incidence and a path closed relative to that vertex imply its gauge-transformation matrix commutes with the trivial-holonomy projector. Gauge transformations at vertices with disjoint outgoing lists and disjoint incoming lists commute. Two trivial-holonomy projectors commute. These are operator identities on configuration-indexed finite matrices. QF-49 gives finite F₂ bitmask incidence certificates in a separate model. For G = ℤ₂ these identities give the commuting-stabilizer half of the toric code (CD-26). QF-41 proves the same holonomy-conjugation mechanism for SU(N) plaquette holonomies. No full toric-code spectrum, ground-space degeneracy, dynamics or continuum gauge field is asserted. Human scientific review pending.
+Finite group labels on a finite edge set, over a commutative scalar ring. Oriented incident-edge lists and plaquette paths are explicit lattice inputs. A simple vertex incidence and a path closed relative to that vertex imply its gauge-transformation matrix commutes with the trivial-holonomy projector. Gauge transformations at vertices with disjoint outgoing lists and disjoint incoming lists commute. Two trivial-holonomy projectors commute. These are operator identities on configuration-indexed finite matrices. QF-49 gives finite F₂ bitmask incidence certificates in a separate model. For G = ℤ₂ these identities give the commuting-stabilizer half of the toric code (CD-25). QF-41 proves the same holonomy-conjugation mechanism for SU(N) plaquette holonomies. No full toric-code spectrum, ground-space degeneracy, dynamics or continuum gauge field is asserted. Human scientific review pending.
 
 ### QF-54 · ConstLinkSU2
 
@@ -1698,17 +1715,17 @@ https://github.com/Steve11ex/compatible-spin-alignment/tree/83ebc86e8da0b02e2aec
 
 ### QI-92 · QECLean
 
-The [toric-code distance declaration](https://github.com/QECLean/QECLean/blob/47876ae4e0e204e850ae30993d12a3c22c6e4511/QEC/Stabilizer/Codes/Toric/Distance.lean#L43) extends the same Apache-2.0 QECLean v0.2.0 source already used for QI-38. The exact source and transitive modules passed Atlas Lean elaboration and the named axiom audit. A square periodic lattice of integer side L≥2 and the source edge-indexed toric stabilizer code, encoding two logical qubits in 2L² physical qubits. The code has distance L. Every nontrivial logical Pauli of positive weight has weight at least L, and the explicit horizontal X loop attains L. The result concerns distance of the specified stabilizer code. It does not prove Hamiltonian ground-energy degeneracy, dynamical or thermal stability, or a continuum limit. QECLean also proves StabilizerCode.finrank_codespace (codespace dimension 2^k) and defines toricStabilizerCode with k = 2; these are a candidate for importing CD-26 and are not selected here. Human scientific review pending.
+The [toric-code distance declaration](https://github.com/QECLean/QECLean/blob/47876ae4e0e204e850ae30993d12a3c22c6e4511/QEC/Stabilizer/Codes/Toric/Distance.lean#L43) extends the same Apache-2.0 QECLean v0.2.0 source already used for QI-38. The exact source and transitive modules passed Atlas Lean elaboration and the named axiom audit. A square periodic lattice of integer side L≥2 and the source edge-indexed toric stabilizer code, encoding two logical qubits in 2L² physical qubits. The code has distance L. Every nontrivial logical Pauli of positive weight has weight at least L, and the explicit horizontal X loop attains L. The result concerns distance of the specified stabilizer code. It does not prove Hamiltonian ground-energy degeneracy, dynamical or thermal stability, or a continuum limit. QECLean also proves StabilizerCode.finrank_codespace (codespace dimension 2^k) and defines toricStabilizerCode with k = 2; these are a candidate for importing CD-25 and are not selected here. Human scientific review pending.
 
 ### QF-56 · YangMillsTorusPeriodicity
 
 [consensusframework/yang-mills-mass-gap zenodo-v62](https://github.com/consensusframework/yang-mills-mass-gap/tree/57893cf2d46ef7b8c58b569c0cdc87171638f3fa), Apache-2.0 source, upstream Lean v4.15.0. The [port record](../vendor/YangMillsTorusPeriodicity/PORTING.md) lists the eight selected and dependency modules. The setting is a group with a measurable space, a link measure, a real-valued function on the group, a real inverse coupling β, and a finite periodic four-dimensional lattice of nonzero integer extent N. The source predicate requires an exponential bound at every translation count k, with a prefactor for each loop, site and direction. The predicate is equivalent to having positive exponent and vanishing quantified connected correlations. A positive zero-translation loop autocorrelation rules it out at every exponent. This is the source predicate at fixed extent and arbitrary translation count. Transfer spectra, infinite-volume clustering and continuum existence are outside this result. QF-37's strong-coupling clustering bounds correlations by the torus distance between supports, a different predicate from the all-translation-count decay ruled out here. Human scientific review pending.
 
-### EL-43 · PaulTrap3D
+### EL-42 · PaulTrap3D
 
 [paul-trap-3d-harmonic-lattice](https://github.com/ivan-fr/paul-trap-3d-harmonic-lattice/tree/128bbf7c1e41916c95986ce5d9046b05de2f0c88), MIT, upstream v4.36.0. Unchanged files, no porting edits.
 
-The specified real quartic D4h RF spatial potential has zero Laplacian: its first and diagonal second partial derivatives are derived as Mathlib HasDerivAt statements (EL-43.5–EL-43.10) and the diagonal second derivatives sum to zero. The Cross-5, Octa-7 and Crown-13 parameter choices give the listed nondegenerate critical sites with the stated radius bounds. These are explicit witnesses, not exhaustive counts or a proof of Floquet stability, electrode synthesis, or ion transport. The off-diagonal Hessian entries hessXY, hessXZ and hessYZ (ReconfigurableD4h.lean lines 66–68) are encoded polynomials, not derived from the potential. Not covered: a derivation of the mixed second partial derivatives, so the nondegeneracy of the critical sites rests on encoded Hessian entries. Human scientific review pending.
+The specified real quartic D4h RF spatial potential has zero Laplacian: its first and diagonal second partial derivatives are derived as Mathlib HasDerivAt statements (EL-42.5–EL-42.10) and the diagonal second derivatives sum to zero. The Cross-5, Octa-7 and Crown-13 parameter choices give the listed nondegenerate critical sites with the stated radius bounds. These are explicit witnesses, not exhaustive counts or a proof of Floquet stability, electrode synthesis, or ion transport. The off-diagonal Hessian entries hessXY, hessXZ and hessYZ (ReconfigurableD4h.lean lines 66–68) are encoded polynomials, not derived from the potential. Not covered: a derivation of the mixed second partial derivatives, so the nondegeneracy of the critical sites rests on encoded Hessian entries. Human scientific review pending.
 
 [Source selection and licence](../vendor/PaulTrap3D/PORTING.md).
 
@@ -1885,6 +1902,26 @@ Georgii Theorem (8.7), in infinite volume. For configurations S → E over an ar
 
 [Pinned v4.34.1 source](https://github.com/or4nge19/GibbsMeasure/tree/0be14fa913f7bbf29b27d72b104148430bb6e70d) · [Selected files, licence and toolchain edits](../vendor/GibbsMeasure/PORTING.md).
 
+The vendored selection from the same commit was extended on 2026-12-21 with all 84 modules of
+`GibbsMeasure/Model/` and their import closure (374 files in all), ported to Atlas's Lean and
+Mathlib pin with small compatibility edits listed in the porting log. It includes Georgii
+Theorem (6.9) at the sharp Peierls threshold in `GibbsMeasure.Model.SharpPhaseTransition`:
+for the zero-field, unit-coupling Ising ferromagnet on the square lattice with `Real.log 9 ≤ 2β`,
+`MeasureTheory.GibbsMeasure.PeierlsSharp.exists_two_shiftInvariant_gibbs_sharp` gives two
+distinct shift-invariant Gibbs measures exchanged by the spin flip. The module builds with the
+anchor `CoelestisImports/Admissions/CP_03.lean`; CP-03.1 now maps the exact
+phase-coexistence declaration into the catalogue. The admission is intentionally
+narrow and does not cover the exact critical temperature or Yang magnetization law.
+Human scientific review and Linux sandbox comparator verification remain pending.
+
+### SM-37 · GibbsMeasure pressure
+
+The vendored Apache-2.0 `GibbsMeasure` selection (pin `0be14fa9`, 2026-12-21 extension, file copied unchanged) supplies `GibbsMeasure.Specification.Pressure`. For an absolutely summable, shift-invariant potential on ℤ^d with a probability a priori measure, `Potential.tendsto_logZ_div_card_pressure` (SM-37.1, Georgii Theorem (15.30)(a)) gives |Λ_j|⁻¹ log Z_{Λ_j}(ω_j) → P(Φ) along boxes whose sides all diverge, for arbitrary boundary conditions; `Potential.tendsto_logZ_div_card_pressure_cube` (SM-37.2) is the cube form and `Potential.convexOn_pressure` (SM-37.3, Georgii Proposition (16.1)(a)) gives convexity of the pressure. Atlas admits the module through `CoelestisImports/Admissions/SM_37.lean`. General van Hove sequences, periodic boundary conditions and continuum gases are not covered. Human scientific review and Linux sandbox comparator verification remain pending.
+
+### CP-109 · GibbsMeasure harmonic crystal
+
+The vendored Apache-2.0 `GibbsMeasure` selection (pin `0be14fa9`, 2026-12-21 extension) supplies Georgii's Example (13.43). For the nearest-neighbour harmonic crystal on ℤ^d (homogeneous Gaussian coupling J(0) = β, J(±e_l) = −β/(2d), β > 0, real spins), `Potential.nonempty_G_harmonicCrystalCoupling_iff` (CP-109.1) shows that a Gibbs probability measure exists at zero field iff d ≥ 3; `Potential.not_nonempty_G_harmonicCrystalCoupling` (CP-109.2) excludes Gibbs measures for d ≤ 2 at every constant field; `Potential.not_countable_extremePoints_G_harmonicCrystalCoupling` (CP-109.3) gives uncountably many extreme Gibbs measures for d ≥ 3; and `Potential.isInvariant_spinTranslation_const_harmonicCrystalCoupling` (CP-109.4) records the uniform-shift symmetry of the specification. Atlas admits the modules through `CoelestisImports/Admissions/CP_109.lean`. `GaussianHarmonicCrystalLowDim.lean` and `GaussianHomogeneousExtreme.lean` are copied unchanged; `GaussianHomogeneous.lean` carries the porting edit listed in PORTING.md. Georgii's Theorem (13.36) and Corollary (13.41) for general couplings are present but not mapped. Human scientific review and Linux sandbox comparator verification remain pending.
+
 ### CP-17 · PaperLib
 
 The Apache-2.0 [PaperLib selection](../vendor/PaperLib/PORTING.md) supplies two proofs for independent nearest-neighbor bond percolation on the infinite square lattice. CP-17.1 gives the upper bound `p_c ≤ 1/2` at every vertex. CP-17.2 bounds the probability that any fixed vertex belongs to an infinite open cluster by `θ(p,x) ≥ 2p−1` for `p ≥ 1/2`. PaperLib derives the estimate from planar crossing duality and Duminil-Copin–Tassion sharpness. The [TauCeti dependencies](../vendor/TauCeti/PORTING.md) construct and analyze infinite independent products. The selected files and dependencies compile unchanged on Atlas's Lean/Mathlib pin. Harris's nonpercolation at `p = 1/2` and the exact equality remain open in Atlas. Human scientific review is pending.
@@ -1907,7 +1944,9 @@ starting arbitrarily early. The coordinate geodesic equation, the observer
 covector derivative, interval integrability and γ > 0 or γ > 1 are explicit
 hypotheses. The catalogue records partial coverage because the global
 Lorentzian manifold and geodesic inextendibility remain outside the
-formalization. Both declarations build and use only standard axioms with the
+formalization. AC-43 additionally records four finite-interval coordinate-model bounds and integral identities from the same module, with the scope explicitly limited to an arbitrary real normed space. These four declarations do not add Lorentzian geometry or global inextendibility. See the AC-43 catalogue entry for the proposition-level mapping.
+
+Both declarations build and use only standard axioms with the
 Atlas toolchain. Human scientific review is pending. See the
 [source and verification record](../vendor/bgv-lean/PORTING.md) and
 [Borde, Guth and Vilenkin, Sec. III](https://arxiv.org/abs/gr-qc/0110012).
@@ -1968,6 +2007,471 @@ stationary probability vector; a Doeblin ℓ¹ contraction holds under an entry 
 vectors of a strongly connected nonnegative matrix are multiples of a positive one. The Metropolis
 convergence corollary for MD-05 and continuous-time chains are not covered. Human scientific review pending.
 
+### QI-140 · CSDDamping phase estimation
+
+[csd-lean4](https://github.com/zblore/csd-lean4/tree/b958212a9c0a24d51d1e02753477ed8f9d6437e5), Apache-2.0, upstream v4.33.0, the pin already vendored for QA-24. Unchanged files, no porting edits. See the vendored [PORTING.md](../vendor/CSDDamping/PORTING.md).
+
+QI-140.1–QI-140.3 select three declarations from the Mathlib-only modules `CsdLean4.Mathlib.QuantumInfo.Register`, `.Fourier` and `.PhaseEstimation`, now roots of the `CSDDamping` Lake library. On a T-level counting register the inverse quantum Fourier transform sends the phase state of an exact phase j₀/T to |j₀⟩, so j₀ is read out with probability 1; for an arbitrary real phase the nearest counting index is read out with probability at least 4/π². The controlled-U phase kickback, the T = 2^t specialisation and success amplification are not covered. Human scientific review pending.
+
+### CG-20 · CslibForest
+
+[cslib-frontier](https://github.com/cslib-community/cslib-frontier/tree/183716a81d5c7cb46ad6b44df3e562bb7f09d8f8), Apache-2.0, upstream v4.37.0 with Mathlib b19a33db. Four compatibility edits in a nine-file closure; the leanprover/cslib dependency is dropped. See the vendored [PORTING.md](../vendor/CslibForest/PORTING.md).
+
+CG-20.1 selects `Cslib.InterlacingFamilies.matchingPoly_eq_charpoly_of_isAcyclic`: for a finite forest, the matching polynomial summed over sets of vertex-disjoint edges equals the characteristic polynomial of the real adjacency matrix. The result is over ℝ and independent of the local Sachs proof of CG-05. Graphs with cycles are not covered. CG-20.2 selects `Cslib.InterlacingFamilies.abs_lt_two_mul_sqrt_of_isAcyclic` from the same file: for a finite forest with every vertex degree at most d ≥ 2, every real root of the adjacency characteristic polynomial satisfies |λ| < 2√(d − 1) (Heilmann–Lieb). It rewrites with CG-20.1 and applies the file's bound for matching-polynomial roots of an arbitrary finite graph, which is not mapped separately. Human scientific review pending.
+
+### KN-14 · crnt-lean tree-constant foundation
+
+The vendored MIT-licensed `crnt-lean` closure supplies `CRNT.Equilibria.TreeConstants`,
+including `Network.treeConstant_kineticKernel`, the directed Matrix–Tree theorem in
+kinetic-kernel form, rooted-tree flow balance, and weak-reversibility consequences.
+Atlas admits this upstream module through `CoelestisImports/Admissions/KN_14.lean`.
+The determinantal or cofactor presentation remains a separate formalization target.
+The exact upstream commit and porting edits are recorded in
+[`vendor/crnt-lean/PORTING.md`](../vendor/crnt-lean/PORTING.md).
+
+### KN-14 · terminal kinetic-kernel dimension
+
+The vendored MIT-licensed `crnt-lean` closure also supplies
+`CRNT.Deficiency.TerminalKernelDimension`. Its theorems identify the kinetic-Laplacian
+kernel with the span of terminal strong-linkage-class modes and identify its dimension
+with the number of terminal strong linkage classes. Atlas admits this foundation through
+`CoelestisImports/Admissions/KN_14_TerminalKernelDimension.lean`. The exact source and
+porting edits are recorded in `vendor/crnt-lean/PORTING.md`.
+
+The KN-14 admission also exposes `CRNT.Deficiency.TerminalSLCKernel` through
+`CoelestisImports/Admissions/KN_14_TerminalSLCKernel.lean`. It supplies a strictly
+positive kinetic-kernel mode on each terminal strong linkage class and uniqueness
+up to scalar for vectors supported on that class. The determinant/cofactor form of
+the Matrix–Tree theorem remains separate.
+
+### CRNT.Theorems.DeficiencyZero.BirchExistence · crnt-lean Birch existence foundation
+
+The vendored MIT-licensed `crnt-lean` closure supplies the analytic core of Birch existence through
+`CRNT.Theorems.DeficiencyZero.BirchExistence`. The admitted declarations include the dual objective
+lower bound, coercivity, finite-dimensional minimizer, first-order orthogonality, and the existence
+statement `CRNT.birch_existence`. The exact upstream commit and porting edits are recorded in
+[`vendor/crnt-lean/PORTING.md`](../vendor/crnt-lean/PORTING.md). The admission does not add a new local
+proof or extend the theorem beyond its finite-dimensional positive-vector setting. It is shared
+infrastructure, not the admission of a catalogue entry; KN-04 and KN-21 rely on it through their
+own source modules.
+
+### KN-14 · terminal strong-linkage-class kernel mode
+
+`CRNT.Deficiency.TerminalSLCKernel` supplies a positive kinetic-kernel mode supported
+on a terminal strong linkage class. Atlas admits it through
+`CoelestisImports/Admissions/KN_14_TerminalSLCKernel.lean` from the vendored MIT
+`crnt-lean` closure. The source pin and porting edits are recorded in
+`vendor/crnt-lean/PORTING.md`.
+
+### QA-16.1 · Hilbert6 bounded spectral theorem
+
+The vendored Apache-2.0 `hilbert6` source supplies
+`Hilbert6.Spectral.SpectralTheorem`, including
+`Hilbert6.Spectral.existsUnique_spectralMeasure` for bounded self-adjoint operators.
+The admission anchor is
+`CoelestisImports/Admissions/QA_16_SpectralTheorem.lean`. Source pinning and porting edits are
+recorded in `vendor/hilbert6/PORTING.md`. The unbounded Cayley theorem is admitted
+separately.
+
+### QA-16 support · Hilbert6 spectral admissions overview
+
+The Apache-2.0 vendored `hilbert6` closure supplies the bounded self-adjoint spectral theorem through `Hilbert6.Spectral.SpectralTheorem` and the unbounded self-adjoint Cayley-transform theorem through `Hilbert6.Spectral.Unbounded.Cayley`. Atlas exposes these declarations through `CoelestisImports/Admissions/QA_16_SpectralTheorem.lean` and `CoelestisImports/Admissions/QA_16_Cayley.lean`. The source pin and porting edits are recorded in [`vendor/hilbert6/PORTING.md`](../vendor/hilbert6/PORTING.md).
+
+### QA-16.2 · Hilbert6 unbounded Cayley spectral theorem
+
+The vendored Apache-2.0 `hilbert6` source supplies
+`Hilbert6.Spectral.Unbounded.Cayley`, including
+`Hilbert6.Spectral.Unbounded.existsUnique_spectralMeasure_unbounded` for densely
+defined self-adjoint operators. The admission anchor is
+`CoelestisImports/Admissions/QA_16_Cayley.lean`.
+
+### GibbsMeasure.Specification.Existence · GibbsMeasure existence foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies `GibbsMeasure.Specification.Existence`.
+The module includes the local thermodynamic-limit result
+`MeasureTheory.GibbsMeasure.exists_isLocalThermodynamicLimit_mem_GP` under its quasilocality
+and local equicontinuity hypotheses, together with compact-spin weak existence
+`MeasureTheory.GibbsMeasure.existence_of_gibbsMeasure_compact_weak`. Atlas admits this
+module through `CoelestisImports/Admissions/GibbsMeasure_Foundations.lean`. These results provide existence
+of Gibbs measures in the stated settings and do not formalize a model-specific phase
+transition or uniqueness theorem. This anchor and the other GibbsMeasure foundation anchors below are
+shared infrastructure, not admissions of a single catalogue entry: every GibbsMeasure-based entry
+(SM-37, CP-03, CP-13, CP-109, CP-111) imports them transitively. Source pinning and porting edits are recorded in
+`vendor/GibbsMeasure/PORTING.md`.
+
+### GibbsMeasure.Topology.ClusterPoints · GibbsMeasure cluster-point foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Topology.ClusterPoints`. The admitted declarations include
+`MeasureTheory.GibbsMeasure.exists_isProjectiveLimit_finVolMeasure`,
+`MeasureTheory.GibbsMeasure.exists_tendsto_of_locallyEquicontinuous`, and
+`MeasureTheory.GibbsMeasure.exists_mapClusterPt_of_locallyEquicontinuous`.
+They formalize cluster-point and local-convergence existence under the stated
+standard-Borel and local-equicontinuity hypotheses. The admission anchor is
+`CoelestisImports/Admissions/GibbsMeasure_Foundations_ClusterPoints.lean`. This module remains an
+independent admission because its Kolmogorov extension namespace conflicts with
+the Mathlib declaration already used by the aggregate import root. Source pinning
+and porting edits are recorded in `vendor/GibbsMeasure/PORTING.md`.
+
+### QA-16 support · Hilbert6 bounded Borel functional calculus
+
+The vendored Apache-2.0 `hilbert6` closure supplies `Hilbert6.Spectral.BorelCalculus`.
+It includes the bounded quadratic-form construction, the unique operator-valued Borel
+calculus, linearity, multiplicativity and the Borel-generating class results for bounded
+self-adjoint operators. The admission anchor is
+`CoelestisImports/Admissions/QA_16_BorelCalculus.lean`. Source pinning and porting
+edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### QA-16 support · Hilbert6 bounded spectral prerequisites
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.Basic`. It provides the reusable bounded-operator,
+resolvent, adjoint, projection norm, simple-function approximation, and bounded
+convergence infrastructure used by the later spectral modules. The admission
+anchor is `CoelestisImports/Admissions/QA_16_SpectralBasic.lean`. Source pinning
+and porting edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### QA-16 support · Hilbert6 projection-valued measure foundation
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.ProjectionValuedMeasure`. The module defines projection-valued
+measures on measurable spaces and proves the associated scalar measure,
+orthogonality over disjoint measurable sets, finite-partition norm identities,
+and convergence of mutually orthogonal projection sums. Atlas exposes this
+module through `CoelestisImports/Admissions/QA_16_ProjectionValuedMeasure.lean`.
+The source pin and porting edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### QA-16 support · Hilbert6 operator-valued integral
+
+The vendored Apache-2.0 `hilbert6` closure supplies `Hilbert6.Spectral.OperatorIntegral`.
+It defines the bounded measurable operator-valued integral against a projection-valued measure,
+with linearity, indicator evaluation, norm bounds, multiplicativity, and conjugation/adjoint
+compatibility. The admission anchor is
+`CoelestisImports/Admissions/QA_16_OperatorIntegral.lean`. Source pinning and porting edits
+are recorded in `vendor/hilbert6/PORTING.md`.
+
+### QA-16 support · Hilbert6 continuous functional calculus
+
+The vendored Apache-2.0 `hilbert6` closure supplies `Hilbert6.Spectral.ContinuousCalculus`.
+It provides the continuous functional calculus for bounded self-adjoint operators and its
+compatibility with the spectral representation. The admission anchor is
+`CoelestisImports/Admissions/QA_16_ContinuousCalculus.lean`. Source pinning and porting edits
+are recorded in `vendor/hilbert6/PORTING.md`.
+
+### FL-22 · PDEAtlas Euclidean derivative calculus foundation
+
+The vendored Apache-2.0 PDEAtlas closure supplies `PDE.FDeriv.Calculus`, including coordinate derivative and Laplacian rules, advective derivative identities, and first- and second-order chain rules under the explicit regularity hypotheses in the upstream module. Atlas admits this module through `CoelestisImports/Admissions/FL_22_FDerivCalculus.lean`. The selected declarations provide reusable calculus infrastructure for fluid and continuum-mechanics formalizations. Source pinning and compatibility edits are recorded in `vendor/BettiPDE/PORTING.md`.
+
+### GibbsMeasure.Mathlib.Probability.Martingale.Convergence · GibbsMeasure reversed-martingale convergence foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Mathlib.Probability.Martingale.Convergence`. The admission exposes the
+reversed-martingale conditional-expectation results, including almost-everywhere
+convergence under an antitone filtration and the corresponding integrability and
+Lp convergence statements. It is kept as an independent admission because the
+GibbsMeasure Kolmogorov extension namespace conflicts with the Mathlib declaration
+used by the aggregate import root. The source pin and porting edits are recorded in
+`vendor/GibbsMeasure/PORTING.md`.
+
+### QA-16 support · Hilbert6 unbounded functional calculus
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.Unbounded.FunctionalCalculus`. It defines the spectral measure
+of a self-adjoint unbounded operator and the associated measurable functional
+calculus, including the identity integral and uniqueness of the spectral measure
+under the stated domain hypotheses. The admission anchor is
+`CoelestisImports/Admissions/QA_16_UnboundedFunctionalCalculus.lean`. Source pinning
+and porting edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### GibbsMeasure.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic · GibbsMeasure conditional-expectation foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic`.
+The module extends Mathlib's conditional expectation with finite-measure set-integral
+identities, integrability transfer and almost-everywhere identification lemmas for
+indicator functions. Atlas admits it through
+`CoelestisImports/Admissions/GibbsMeasure_Foundations_ConditionalExpectation.lean`. It remains an
+independent admission because the GibbsMeasure Kolmogorov extension namespace conflicts
+with the Mathlib declaration used by the aggregate import root. Source pinning and
+porting edits are recorded in `vendor/GibbsMeasure/PORTING.md`.
+
+
+### MarkovProcess · continuous-path Markov-process foundation
+
+The vendored Apache-2.0 `MarkovProcess` admission exposes the selected 100-module transitive
+closure of `MarkovProcess.Main`. It supplies reusable APIs for Feller semigroups, continuous-path
+processes, finite-dimensional marginals, Kolmogorov regularity, stopping-time restart and strong
+Markov constructions. The admission anchor is
+`CoelestisImports/Admissions/MarkovProcess.lean`. The upstream pin, license, exclusions and the
+five Atlas Mathlib compatibility edits are recorded in `vendor/MarkovProcess/PORTING.md`; the
+source registry is `census/libraries.toml`. No Atlas catalogue proposition is claimed by this
+admission yet.
+
+### BrownianMotion · Brownian motion and Kolmogorov–Chentsov foundation
+
+The vendored Apache-2.0 `BrownianMotion` library is the sorry-free 69-module selection of
+[RemyDegenne/brownian-motion](https://github.com/RemyDegenne/brownian-motion) at commit
+`8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`, admitted as a shared foundation. It constructs a real
+Brownian motion with continuous, locally Hölder paths (`ProbabilityTheory.brownian`,
+`ProbabilityTheory.isBrownianReal_brownian`) from the Gaussian projective limit and the
+Kolmogorov–Chentsov theorem (`ProbabilityTheory.exists_modification_holder`), and supplies
+Gaussian-process, Choquet-capacity, debut and measurable-section, càdlàg, predictable-process and
+simple-process stochastic-integral groundwork. The predicates `IsPreBrownianReal` and
+`IsBrownianReal` are Mathlib's. Upstream modules containing `sorry` (Doob L^p, Doob–Meyer, Komlós,
+local martingales, optional sampling, uniform integrability, square-integrable martingales,
+quadratic variation, law of the iterated logarithm) and their dependents are not vendored. The Lake
+library `BrownianMotion` is not a default target. Selection, exclusions and the six API-compatibility
+edits are recorded in `vendor/BrownianMotion/PORTING.md`. No Atlas catalogue proposition is claimed
+by this admission yet.
+
+### StochasticCalculus · Itô calculus, Girsanov and Black–Scholes foundation
+
+The vendored Apache-2.0 `StochasticCalculus` library is the full 66-module library of
+[savarin/lean-stochastic-calculus](https://github.com/savarin/lean-stochastic-calculus) at commit
+`bde839683ba3cf1bf149355a40e9de9522babe92`, admitted as a shared foundation. It constructs the Itô
+integral of predictable square-integrable integrands against Brownian motion
+(`StochasticCalculus.naturalItoIntegral`, isometry `StochasticCalculus.norm_naturalItoIntegral`),
+proves the quadratic variation of Brownian motion
+(`StochasticCalculus.quadraticVariation_brownian_interval`), a general time-dependent Itô formula
+for Itô processes (`StochasticCalculus.exists_ito_formula_of_characteristics`), the Doléans-Dade
+exponential, Novikov's condition, the predictable Girsanov theorem
+(`StochasticCalculus.GirsanovDensityData.isPreBrownianReal_girsanovShiftedBrownian_predictable`),
+geometric Brownian motion as a strong solution of the linear SDE, and the Black–Scholes call price
+under the risk-neutral measure (`StochasticCalculus.BlackScholes.black_scholes`). It uses Mathlib's
+`IsBrownianReal`, the same definition as `vendor/BrownianMotion`. The Palomar challenge and solution
+files are not vendored. The Lake library `StochasticCalculus` is not a default target. API-compatibility
+edits in 19 files are recorded in `vendor/StochasticCalculus/PORTING.md`. No Atlas catalogue
+proposition is claimed by this admission yet.
+
+### First duplicate-source comparison · read-only reconciliation
+
+The first source comparison is declaration-level. A shared theory title is not
+enough to remove a source, so the entries below retain provenance until their
+hypotheses and conclusions have been compared line by line.
+
+| Entry | Sources currently indexed | Initial maintenance decision |
+|---|---|---|
+| `NE-08` | Ripple CTMC; CrooksJarzynskiLean | Keep Ripple for the finite-generator Kolmogorov propositions. Keep CrooksJarzynskiLean for path-law, concatenation and reversal propositions. No duplicate theorem has been established. |
+| `QD-01` | lean_dft; fqchem | Keep the first three bounded-family propagator results from lean_dft. Keep the FQChem unitary-evolution result as a distinct differentiable-group formulation until the domains are matched. |
+| `DF-02` | FormalChem; lean_dft | Keep the finite constrained-search result from FormalChem and the lattice Hohenberg–Kohn results from lean_dft. The counterexamples remain separate propositions. |
+| `SM-01` | FormalChem; lean_dft | Keep FormalChem's classical Boltzmann identities and lean_dft's finite quantum Gibbs package. They are complementary scopes. |
+| `SM-02` | lean_dft; LeanCondensedMatter; RegisterGravity | Keep the quantum finite-dimensional variational results and the Shannon maximum-entropy result separate. The RegisterGravity entry is not a replacement for the operator formulation. |
+| `SM-03` | FormalChem; lean_dft | Compare the classical heat-capacity identity with the finite quantum fluctuation identity before considering a split or merge. |
+| `SM-10` | LeanCondensedMatter; lean_dft | Keep the spectral and trace formulations as separate propositions. They share a theorem family but not an identical contract. |
+| `SS-02` | wallpaper-groups; crystallographic-restriction; LeanCondensedMatter | Keep the planar classification, general integral-matrix restriction, and atomic-configuration corollary distinct. |
+| `EA-17` | lean-mechanics; LeanSolid | Keep the smooth compact-support and Sobolev-domain inequalities as separate scope levels. |
+| `EA-18` | lean-mechanics; LeanSolid | Keep the stationarity equivalence and the clamped weak-solution existence theorem separate. |
+
+This comparison does not delete vendor files, change catalogue status, or
+promote a canonical source. The next step is to record declaration-level
+equivalence only where the hypotheses and conclusions are genuinely identical.
+
+### QA-16 support · Hilbert6 Borel-class bootstrap
+
+The vendored Apache-2.0 `hilbert6` closure supplies `Hilbert6.Spectral.BorelClasses`.
+It formalizes the monotone-class and Borel-generation infrastructure that extends
+continuous functional calculus to bounded Borel functions. Atlas admits this module
+through `CoelestisImports/Admissions/QA_16_BorelClasses.lean`. Source pinning and
+porting edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### QA-16 support · Hilbert6 unbounded spectrum foundation
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.Unbounded.Spectrum`. It defines the resolvent and spectrum of a
+densely defined partially defined operator, relates the construction to bounded
+operators, and proves that the spectrum of a self-adjoint unbounded operator is real.
+Atlas admits this module through
+`CoelestisImports/Admissions/QA_16_UnboundedSpectrum.lean`. Source pinning and
+porting edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### GibbsMeasure.Mathlib.Probability.TailTriviality · GibbsMeasure tail-triviality foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Mathlib.Probability.TailTriviality`. The module formalizes the conditional-expectation
+form of tail triviality and the Georgii zero-one law, including
+`MeasureTheory.forall_measure_eq_zero_or_one_iInf_iff` and the directed-index variant.
+Atlas admits this module through `CoelestisImports/Admissions/GibbsMeasure_Foundations_TailTriviality.lean`.
+It remains an independent admission because the GibbsMeasure Kolmogorov extension namespace
+conflicts with the Mathlib declaration used by the aggregate import root. Source pinning and
+porting edits are recorded in `vendor/GibbsMeasure/PORTING.md`.
+
+### FL-22 · PDEAtlas compact-support integration by parts
+
+The vendored Apache-2.0 PDEAtlas closure supplies
+`PDE.Analysis.Calculus.IntegrationByParts.CompactSupport`. Its central declaration
+`PDE.integral_fderiv_eq_zero_of_hasCompactSupport` states that every directional
+derivative of a compactly supported continuously differentiable scalar function on
+a finite-dimensional real normed space has zero integral with respect to an additive
+Haar measure. Atlas admits this reusable weak-form identity through
+`CoelestisImports/Admissions/FL_22_IntegrationByPartsCompactSupport.lean`.
+The source pin and compatibility edits are recorded in `vendor/BettiPDE/PORTING.md`.
+
+### FL-22 · PDEAtlas dominated convergence in Lᵖ
+
+The vendored Apache-2.0 PDEAtlas closure supplies `PDE.Analysis.MeasureTheory.DominatedLp`.
+It provides domination-preserving uniform integrability and uniform tightness, together
+with an almost-everywhere dominated convergence theorem for `Lᵖ` norms under the explicit
+measurability and exponent hypotheses. Atlas admits this module through
+`CoelestisImports/Admissions/FL_22_DominatedLp.lean`. Source pinning and compatibility
+edits are recorded in `vendor/BettiPDE/PORTING.md`.
+
+### FL-22 · PDEAtlas rank-one determinant foundation
+
+The vendored Apache-2.0 PDEAtlas closure supplies
+`PDE.Analysis.LinearAlgebra.Determinant.RankOne`. It proves the determinant of
+`id + ℓ.smulRight v` is `1 + ℓ v`, together with the determinant-one shear
+corollary when `ℓ v = 0`. Atlas admits this module through
+`CoelestisImports/Admissions/FL_22_RankOneDeterminant.lean`. Source pinning and
+compatibility edits are recorded in `vendor/BettiPDE/PORTING.md`.
+
+### GibbsMeasure.Mathlib.Probability.Kernel.Proper · GibbsMeasure proper-kernel foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Mathlib.Probability.Kernel.Proper`. The module records reusable
+integration consequences of proper probability kernels, including pulling out
+bounded measurable factors and almost-everywhere constancy under a proper kernel.
+Atlas admits it through `CoelestisImports/Admissions/GibbsMeasure_Foundations_ProperKernel.lean`.
+It remains an independent admission because the GibbsMeasure probability closure
+conflicts with declarations already used by the aggregate import root. Source
+pinning and porting edits are recorded in `vendor/GibbsMeasure/PORTING.md`.
+
+### QA-16 support · Hilbert6 unbounded spectral eigenvectors
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.Unbounded.Eigenvector`. It proves spectral-measure moments and variance
+identities for vectors in the operator domain, and identifies spectral projections and bounded
+functional-calculus actions on eigenvectors. Atlas admits this reusable module through
+`CoelestisImports/Admissions/QA_16_UnboundedEigenvector.lean`. Source pinning and porting edits
+are recorded in `vendor/hilbert6/PORTING.md`.
+
+### GibbsMeasure.Mathlib.Probability.Kernel.Composition.MeasureComp · GibbsMeasure kernel-composition foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Mathlib.Probability.Kernel.Composition.MeasureComp`. The module proves
+integral composition and bind identities for integrable functions under composed
+probability kernels. Atlas admits it through
+`CoelestisImports/Admissions/GibbsMeasure_Foundations_MeasureKernelComposition.lean`. It remains an
+independent admission because the GibbsMeasure probability closure conflicts with
+the aggregate Mathlib import root. Source pinning and porting edits are recorded in
+`vendor/GibbsMeasure/PORTING.md`.
+
+### QA-16 support · Hilbert6 unbounded-operator basics
+
+The vendored Apache-2.0 `hilbert6` closure supplies `Hilbert6.Spectral.Unbounded.Basic`.
+It defines dense-domain operators, adjoints, symmetric operators and positive operators,
+with the associated domain and inner-product lemmas. Atlas admits this reusable foundation
+through `CoelestisImports/Admissions/QA_16_UnboundedBasic.lean`. Source pinning and porting
+edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### GibbsMeasure.Mathlib.MeasureTheory.MeasurableSpace.TrivialOn · GibbsMeasure measurable zero-one-law foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Mathlib.MeasureTheory.MeasurableSpace.TrivialOn`. The module proves
+measurability for an infimum of sigma-algebras and the almost-everywhere constancy
+of measurable maps under a probability zero-one law. Atlas admits it through
+`CoelestisImports/Admissions/GibbsMeasure_Foundations_TrivialOn.lean`. It remains an independent
+admission because the GibbsMeasure probability closure conflicts with declarations
+used by the aggregate import root. Source pinning and porting edits are recorded in
+`vendor/GibbsMeasure/PORTING.md`.
+
+### FL-22 · PDEAtlas Lipschitz chain-rule foundation
+
+The vendored Apache-2.0 PDEAtlas closure supplies `PDE.Analysis.Calculus.LipschitzChainRule`.
+It provides almost-everywhere derivative and chain-rule statements for a Lipschitz outer map
+and a measurable inner function that is differentiable almost everywhere. Atlas admits this
+module through `CoelestisImports/Admissions/FL_22_LipschitzChainRule.lean`. Source pinning and
+compatibility edits are recorded in `vendor/BettiPDE/PORTING.md`.
+### QA-16 support · Hilbert6 unbounded direct sums
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.Unbounded.DirectSum`. It formalizes Hilbert-space direct sums,
+internal orthogonal decompositions and componentwise self-adjoint operators on
+their maximal domains. Atlas admits this module through
+`CoelestisImports/Admissions/QA_16_UnboundedDirectSum.lean`. Source pinning and
+porting edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+
+### FL-22 · PDEAtlas graph-shear foundation
+
+The vendored Apache-2.0 PDEAtlas closure supplies `PDE.Analysis.Calculus.Graph.Shear`.
+It defines the graph shear homeomorphism, proves product-measure preservation and the
+epigraph integral change of variables, and gives the first-derivative pullback formula
+for a C¹ graph shear. Atlas admits the module through
+`CoelestisImports/Admissions/FL_22_GraphShear.lean`. Source pinning and compatibility
+edits are recorded in `vendor/BettiPDE/PORTING.md`.
+
+### FL-22 · LeanSolid vector-valued L² foundation
+
+The vendored Apache-2.0 LeanSolid source supplies `LeanSolid.Math.VectorL2`.
+It decomposes vector-valued `L²` fields into finitely many scalar coordinates and
+assembles scalar coordinate fields back into a vector-valued field, with the
+corresponding almost-everywhere identities. Atlas builds this reusable module
+as a root of the `LeanSolid` library in `lakefile.toml`; no admission file imports it. Source and dependency
+pins are recorded in `vendor/LeanSolid/PORTING.md`.
+
+### FL-22 · PDEAtlas smooth truncation foundation
+
+The vendored Apache-2.0 PDEAtlas source supplies `PDE.Analysis.Calculus.SmoothTruncation`.
+It provides smooth bounded truncations with derivative control for variational and continuum
+models. Atlas builds this reusable module through the `PDE.+` glob of the `BettiPDE`
+library in `lakefile.toml`; no admission file imports it. Source and compatibility edits are
+recorded in `vendor/BettiPDE/PORTING.md`.
+
+### QA-16 support · Hilbert6 abstract functional calculus
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.Unbounded.AbstractCalculus`. It constructs a projection-valued measure from
+an abstract continuous functional calculus and recovers the bounded normal spectral theorem.
+Atlas admits this reusable module through
+`CoelestisImports/Admissions/QA_16_AbstractCalculus.lean`. Source pinning and porting edits are
+recorded in `vendor/hilbert6/PORTING.md`.
+
+### QA-16 support · Hilbert6 commuting unbounded operators
+
+The vendored Apache-2.0 `hilbert6` closure supplies
+`Hilbert6.Spectral.Unbounded.Commuting`. It defines unitary commutation for densely defined
+operators and proves the associated conjugation and bounded-approximant lemmas. Atlas admits
+this reusable module through `CoelestisImports/Admissions/QA_16_Commuting.lean`. Source pinning
+and porting edits are recorded in `vendor/hilbert6/PORTING.md`.
+
+### GibbsMeasure.Prereqs.Kernel.Feller · GibbsMeasure Feller-kernel foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies `GibbsMeasure.Prereqs.Kernel.Feller`.
+It defines the `ProbabilityTheory.Kernel.IsFeller` interface and the induced bounded-continuous
+kernel action and contraction operator for Markov kernels. Atlas admits this reusable topology and
+probability-kernel infrastructure through `CoelestisImports/Admissions/GibbsMeasure_Foundations_FellerKernel.lean`.
+It remains independent from the aggregate import root because the GibbsMeasure probability closure
+has namespace conflicts there. Source pinning and porting edits are recorded in
+`vendor/GibbsMeasure/PORTING.md`.
+
+### GibbsMeasure.Mathlib.Topology.Order.LiminfLimsup · GibbsMeasure ultrafilter liminf/limsup foundation
+
+The vendored Apache-2.0 `GibbsMeasure` closure supplies
+`GibbsMeasure.Mathlib.Topology.Order.LiminfLimsup`. Its compact-order lemmas compare an ultrafilter
+limit with `limsup` and `liminf` along a coarser filter. Atlas admits this reusable topology module
+through `CoelestisImports/Admissions/GibbsMeasure_Foundations_UltrafilterLiminfLimsup.lean`. It remains independent
+from the aggregate import root because the GibbsMeasure probability closure has namespace conflicts
+there. Source pinning and porting edits are recorded in `vendor/GibbsMeasure/PORTING.md`.
+
+### GR-14, GR-27 · pseudo-riemannian singularity-theorem selection (not admitted)
+
+The vendored Apache-2.0 `pseudo-riemannian` closure (or4nge19, commit `751b4067`, 278 files,
+library `PseudoRiemannian`) supplies the Hawking and Penrose singularity theorems
+(`PseudoRiemannian.TimeOrientation.hawking`, `penrose`), the Raychaudhuri identity for geodesic
+vector fields, null focusing and the area transport of a Lie-transported null cut. It builds at the
+Atlas pin with only the standard axioms. No catalogue entry imports it yet: GR-14 and GR-27 are
+owned by GPT-6.2 Sol medium, which decides the admissions. Source pinning and
+porting edits are recorded in `vendor/pseudo-riemannian/PORTING.md`.
+
+### CM-25, PL-06, FL-07 · TauCeti differential-forms selection
+
+`vendor/TauCeti` also holds a 520-file closure from TauCeti commit `e0e414ce` (Mathlib v4.37.0-rc1)
+for manifold Stokes, the de Rham complex, the Poincaré lemma, Lie derivatives and Lie transport of
+forms, and the Darboux theorem. It builds at the Atlas pin with only the standard axioms after 25
+porting edits. CM-25 admits the two Darboux declarations mapped in the catalogue. PL-06 and FL-07
+remain unadmitted and are owned by GPT-6.2 Sol medium. The three CP-17 Probability files keep their
+earlier pin and still build. Per-file pins and edits are recorded in `vendor/TauCeti/PORTING.md`.
+
 ### Admission documentation reconciliation · 2026-12-21
 
 The following admission anchors were compiled directly with the Atlas toolchain
@@ -1975,20 +2479,20 @@ The following admission anchors were compiled directly with the Atlas toolchain
 upstream declarations only and do not claim a new local proof. Human scientific review and
 Linux sandbox comparator verification remain pending for all of them.
 
-- **CP-111 · GibbsMeasure sharp critical-temperature foundation.**
-  `CoelestisImports/Admissions/CP_111.lean` exposes `GibbsMeasure.Model.SharpCriticalTemperature`.
+- **GibbsMeasure.Model.SharpCriticalTemperature · GibbsMeasure sharp critical-temperature foundation.**
+  `CoelestisImports/Admissions/GibbsMeasure_SharpCriticalTemperature.lean` exposes `GibbsMeasure.Model.SharpCriticalTemperature`.
   The selected scope is the definition of the two-dimensional Ising critical inverse temperature
   as an infimum together with the proved bracket in the upstream file. It does not identify the
-  numerical value or assert the Onsager/Yang solution. Source, Apache-2.0 licence and porting
+  numerical value or assert the Onsager/Yang solution. No catalogue entry admits it yet. Source, Apache-2.0 licence and porting
   edits are recorded in `vendor/GibbsMeasure/PORTING.md`.
-- **SM-34 · GibbsMeasure reversed-martingale convergence foundation.**
-  `CoelestisImports/Admissions/SM_34_MartingaleConvergence.lean` exposes
+- **GibbsMeasure.Mathlib.Probability.Martingale.Convergence · GibbsMeasure reversed-martingale convergence foundation.**
+  `CoelestisImports/Admissions/GibbsMeasure_Foundations_MartingaleConvergence.lean` exposes
   `GibbsMeasure.Mathlib.Probability.Martingale.Convergence`. This is shared conditional-
   expectation infrastructure and is kept independent of the aggregate GibbsMeasure root because
   of namespace conflicts. The selected closure and Apache-2.0 source record are in
   `vendor/GibbsMeasure/PORTING.md`.
-- **KN-33 · crnt-lean Birch existence foundation.**
-  `CoelestisImports/Admissions/KN_33.lean` exposes
+- **CRNT.Theorems.DeficiencyZero.BirchExistence · crnt-lean Birch existence foundation.**
+  `CoelestisImports/Admissions/CRNT_BirchExistence.lean` exposes
   `CRNT.Theorems.DeficiencyZero.BirchExistence`. It is an upstream analytic existence result,
   admitted as reusable CRNT infrastructure. The MIT source and porting record are in
   `vendor/crnt-lean/PORTING.md`.
@@ -1998,34 +2502,34 @@ Linux sandbox comparator verification remain pending for all of them.
   continuous modification, martingale property and time-inversion results described by the
   NE-05 catalogue entry. The Apache-2.0 source pin and compatibility edits are recorded in
   `vendor/BrownianMotion/PORTING.md`.
-- **NE-60 · Brownian quadratic variation.**
-  `CoelestisImports/Admissions/NE_60.lean` exposes `StochasticCalculus.QuadraticVariation`.
+- **NE-57 · Brownian quadratic variation.**
+  `CoelestisImports/Admissions/NE_57.lean` exposes `StochasticCalculus.QuadraticVariation`.
   It supplies the uniform-partition L² and in-probability convergence results for Brownian
   quadratic variation. The Apache-2.0 source pin and edits are in
   `vendor/StochasticCalculus/PORTING.md`.
-- **NE-61 · natural-filtration Itô integral.**
-  `CoelestisImports/Admissions/NE_61.lean` exposes `StochasticCalculus.ItoConstruction`,
+- **NE-58 · natural-filtration Itô integral.**
+  `CoelestisImports/Admissions/NE_58.lean` exposes `StochasticCalculus.ItoConstruction`,
   including the norm and inner-product isometries and zero-mean result for the natural-filtration
   integral. The source record is in `vendor/StochasticCalculus/PORTING.md`.
-- **NE-62 · characteristic-form Itô formula.**
-  `CoelestisImports/Admissions/NE_62.lean` exposes
+- **NE-59 · characteristic-form Itô formula.**
+  `CoelestisImports/Admissions/NE_59.lean` exposes
   `StochasticCalculus.WeightedBracketRiemann`. The selected declaration gives the
   in-probability left-sum formulation under its explicit characteristic hypotheses. The source
   record is in `vendor/StochasticCalculus/PORTING.md`.
-- **NE-64 · Doléans–Dade exponential.**
-  `CoelestisImports/Admissions/NE_64.lean` exposes `StochasticCalculus.DoleansDade`, including
+- **NE-61 · Doléans–Dade exponential.**
+  `CoelestisImports/Admissions/NE_61.lean` exposes `StochasticCalculus.DoleansDade`, including
   the deterministic-bracket Gaussian martingale result. The source record is in
   `vendor/StochasticCalculus/PORTING.md`.
-- **NE-65 · Novikov criterion.**
-  `CoelestisImports/Admissions/NE_65.lean` exposes `StochasticCalculus.Novikov`, with the
+- **NE-62 · Novikov criterion.**
+  `CoelestisImports/Admissions/NE_62.lean` exposes `StochasticCalculus.Novikov`, with the
   stopped stochastic exponential martingale result under the upstream packaged hypotheses.
   The source record is in `vendor/StochasticCalculus/PORTING.md`.
-- **NE-66 · Girsanov theorem.**
-  `CoelestisImports/Admissions/NE_66.lean` exposes `StochasticCalculus.GirsanovTheorem` and
+- **NE-63 · Girsanov theorem.**
+  `CoelestisImports/Admissions/NE_63.lean` exposes `StochasticCalculus.GirsanovTheorem` and
   `GirsanovConstantDrift`, covering the predictable and constant-drift scalar cases at finite
   horizon. The source record is in `vendor/StochasticCalculus/PORTING.md`.
-- **NE-67 · geometric Brownian motion.**
-  `CoelestisImports/Admissions/NE_67.lean` exposes
+- **NE-64 · geometric Brownian motion.**
+  `CoelestisImports/Admissions/NE_64.lean` exposes
   `StochasticCalculus.GeometricBrownianMotion`, including the explicit strong solution of the
   scalar linear SDE in the upstream left-sum sense. The source record is in
   `vendor/StochasticCalculus/PORTING.md`.

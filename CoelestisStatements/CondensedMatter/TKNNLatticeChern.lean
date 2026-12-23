@@ -2,7 +2,7 @@ import QM.Finite.Topology.LatticeChern
 import Mathlib.Tactic
 
 /-!
-# CD-54 · Finite-grid TKNN: lattice Hall conductance is (e²/h) times an integer Chern number
+# CD-53 · Finite-grid TKNN: lattice Hall conductance is (e²/h) times an integer Chern number
 
 Local extension of the imported-partial entry CD-12 (TKNN formula). This is the
 **finite-grid (Fukui–Hatsugai–Suzuki) version** of the theorem, not the continuum one.

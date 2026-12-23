@@ -4,7 +4,7 @@ import CoelestisStatements.ParticlePhysics.SU2FourModePfaffian
 import CoelestisStatements.ParticlePhysics.SU2CoupledKernel
 
 /-!
-# PP-14.1 · Scope-closed finite skew-block/Pfaffian parity assembly
+# PP-51 · Scope-closed finite skew-block/Pfaffian parity assembly (part of PP-14)
 
 This statement assembles only finite-dimensional real matrix algebra: a skew block
 congruence, the four-mode Pfaffian Schur formula, the corresponding kernel

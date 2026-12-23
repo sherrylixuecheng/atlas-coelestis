@@ -54,11 +54,14 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
   author attribution, pre-review notes, ratings or snapshots.
 
 ## Hard limits
-- **Builds only through `"$S/lean_slot.sh"`** (`lean <file>` or `build <Module> …`). Four slots limit cooperating invocations, not Lake worker threads. Each slot records its owner's PID; the runner itself reclaims a slot whose recorded process has exited. Never delete a slot by hand. Never run a bare whole-project `lake build`, `scripts/check.sh`,
+- **Builds only through `"$S/lean_slot.sh"`** (`lean <file>` or `build <Module> …`). Five slots limit cooperating invocations, not Lake worker threads. Each slot records its owner's PID; the runner itself reclaims a slot whose recorded process has exited. Never delete a slot by hand. Never run a bare whole-project `lake build`, `scripts/check.sh`,
   or the exporters (`export_sky.py`, `export_interior`, `export_anatomia`, `readme_progress`,
   `build_census.py`, `source_licenses.py`); the owner regenerates those.
 - No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` in `Coelestis/` or `CoelestisTest/`.
   Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- Assembly, scope-closed and parent modules (`Assembly`, `ScopeClosed`, `Parent` in the file name) need no
+  test file of their own; a definitions-only module passes when statement and proof match and a test exists.
+  Never add a placebo test such as `example : True` or `(0 : ℝ) = 0`.
 - **Statements are a contract.** Never weaken, strengthen or reword a statement to make a proof go
   through; if the drafts prove less than the entry name, state exactly what they prove and report the
   gap. Changing a reviewed statement needs a new human review. Ambiguous mathematics: stop and ask.
@@ -68,7 +71,7 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
 - Downloads and clones of relevant upstream sources are allowed when needed. For admission, select only the necessary files and dependencies, pin the source, and preserve the licence, attribution and porting records. No git commits unless asked; never set `reviewed`.
 
 ## Workflow
-1. **Audit online and local formalizations before proving.** Check `docs/proof-queue.md` for live claims and pending verification, including overlapping modules under other IDs. Search `catalog/`, `Coelestis/`, `vendor/`, `docs/generated/census.md`, `docs/imports.md` and current upstream Lean repositories for the entry,
+1. **Audit online and local formalizations before proving.** Check `docs/proof-queue.local.md` for live claims and pending verification, including overlapping modules under other IDs. Search `catalog/`, `Coelestis/`, `vendor/`, `docs/generated/census.md`, `docs/imports.md` and current upstream Lean repositories for the entry,
    its `draft_modules`, crosslisted propositions and the theorems you can reuse. Read the entry `note`
    for the owner's chosen version (and any "Reading fixed by the project owner").
    Prefer an existing licensed result. Search exact declaration names and theorem shapes. Record the repository URL, pinned commit or tag, license, exact declaration, hypotheses, conclusion and proof status. Match quantifiers, domains, dimensions and physical assumptions before reuse. For a library-wide audit, inspect every `proved-partial` entry and prioritize owner-selected entries such as QI-125 and SS-11. For ports follow `scripts/survey/ADMISSION.md`, select just
@@ -93,7 +96,7 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
 6. **Register only with owner approval** following [registration](reference/registration.md).
    Full registration includes proposition pre-review notes and title ratings unless deferred.
    These do not grant human review. Compare `"$S/checks.sh" <theory-or-proposition-ID> …`
-   before and after editing. Imported dependencies alone never determine draft ownership.
+   before and after editing. Imported dependencies alone never determine draft ownership. A scope-closed child does not complete its broader parent. Keep the parent `proved-partial` while parent claims remain open, and retire a child only through a recorded migration and permanent tombstone after the parent itself is fully proved and the child has no independent scope, assumptions, provenance or downstream dependency.
 
 ## How far to split a proof · 证明拆到哪一步
 

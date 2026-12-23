@@ -1,7 +1,7 @@
 import Coelestis.QuantumFieldTheory.FiniteMassSpectralMeasure
 
 /-!
-# QF-209 · Finite positive spectral measure and two-point kernel assembly
+# QF-157 · Finite positive spectral measure and two-point kernel assembly
 
 A finite collection of nonnegative mass-squared atoms and overlap amplitudes
 assembles into a positive spectral measure and its Euclidean two-point kernel.

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# QF-24 · Boundary values of the Rindler Mellin coefficient
+# QF-143 · Boundary values of the Rindler Mellin coefficient (part of QF-24)
 
 For positive real damping, the Mellin integral equals the Gamma coefficient
 times a complex power. The same analytic expression has boundary values

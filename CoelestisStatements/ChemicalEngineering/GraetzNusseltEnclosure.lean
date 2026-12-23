@@ -1,7 +1,7 @@
 import CoelestisStatements.ChemicalEngineering.GraetzSturmOrthogonality
 
 /-!
-# CE-10 · Enclosing the limiting circular-tube Nusselt number
+# CE-19 · Enclosing the limiting circular-tube Nusselt number (part of CE-10)
 
 Compare a positive radial mode to two integer polynomials P in r².
 Their coefficients start at 10⁹. Round the recurrence

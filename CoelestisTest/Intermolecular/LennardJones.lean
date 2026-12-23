@@ -40,7 +40,7 @@ example : ljPotential 120 3.4 3.4 = 0 :=
 example : ljPotential 120 3.4 (ljMinimum 3.4) = -120 := ljPotential_ljMinimum (by norm_num)
 
 /-- Test 3: agreement with FormalChem's `ljPair` in the squared reduced distance. -/
-theorem ljPotential_eq_formalChem_ljPair (ε : ℝ) {σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r) :
+private theorem ljPotential_eq_formalChem_ljPair (ε : ℝ) {σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r) :
     ljPotential ε σ r = ε * LJ8SoundnessKernel.ljPair ((r / ljMinimum σ) ^ 2) := by
   have h6 : ljMinimum σ ^ 6 = 2 * σ ^ 6 := by
     rw [ljMinimum, mul_pow, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]

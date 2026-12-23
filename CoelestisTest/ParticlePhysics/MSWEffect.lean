@@ -1,7 +1,7 @@
 import Coelestis.ParticlePhysics.MSWEffect
 
 /-!
-# Tests for PP-25 · MSW effect
+# Tests for PP-23 · MSW effect
 
 1. **The hypotheses can hold together** (the statements are not vacuous): `E = 1`, `Δm² = 1`,
    `θ = π/4`, `G_F = N_e = 1` satisfy `E ≠ 0`, `Δm² ≠ 0` and

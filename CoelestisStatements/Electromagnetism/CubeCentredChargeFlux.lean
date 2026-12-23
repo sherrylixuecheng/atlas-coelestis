@@ -7,7 +7,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic
 
 /-!
-# Gauss flux of a point charge at the centre of a cube (EL-79, extension of EL-02)
+# Gauss flux of a point charge at the centre of a cube (EL-77, extension of EL-02)
 
 Theory. Gauss's flux theorem for a point charge, checked by direct integration on a cube centred
 on the charge: the flux of the inverse-square field through the cube is 4π, i.e. q/ε₀ in SI units.
@@ -43,11 +43,11 @@ value is 4 arctan(1/√3) = 2π/3. Each of the other five faces reduces to the s
 pointwise (relabel coordinates, flip the sign on the faces with inward-pointing coordinate axis).
 
 Not covered: Step B, the flux through a general box (or a general closed surface) containing the
-charge, e.g. by the divergence theorem on the box minus a small ball around the charge (EL-48
+charge, e.g. by the divergence theorem on the box minus a small ball around the charge (EL-47
 gives the ball flux); off-centre charges; curved surfaces and a general surface-integral
 framework; charge distributions and the differential form of Gauss's law (EL-02.3).
 
-Catalogue id: EL-79 (extension of EL-02). Written by Claude Opus 5.5 medium.
+Catalogue id: EL-77 (extension of EL-02). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

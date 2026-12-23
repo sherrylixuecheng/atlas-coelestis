@@ -1,4 +1,4 @@
-import Physlib.Relativity.LorentzAlgebra.Basic
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # Commutation relations of the Lorentz algebra so(1,3) (SR-08 extension)

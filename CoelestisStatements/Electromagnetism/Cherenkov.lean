@@ -47,7 +47,7 @@ signal front in a dispersive medium.
 `n v > c` the explicit point `z − v s = |ρ| / γ`, `γ = √(n²v²/c² − 1)`, is stationary; the lower bound is
 Cauchy–Schwarz `w + |ρ| γ ≤ √(w² + ρ²) √(1 + γ²)`.
 
-**Not covered.** The derivation of the Frank–Tamm formula itself (separate entry EL-45): the Fourier-space field of a
+**Not covered.** The derivation of the Frank–Tamm formula itself (separate entry EL-44): the Fourier-space field of a
 uniformly moving charge in a dispersive medium, the radiation condition, the large-distance (Hankel)
 asymptotics or the Plemelj prescription of the transverse-momentum integral, and the energy flux
 through a cylinder around the path. Also not covered: the link to the Liénard–Wiechert potentials of
@@ -56,7 +56,7 @@ absorption, magnetic media, finite path length and transition radiation.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Electromagnetism/Cherenkov.lean` under the same names.
-Catalogue id EL-21; the Frank–Tamm derivation is the separate todo entry EL-45.
+Catalogue id EL-21; the Frank–Tamm derivation is the separate todo entry EL-44.
 -/
 
 namespace Coelestis.Electromagnetism

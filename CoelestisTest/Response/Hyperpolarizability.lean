@@ -22,17 +22,17 @@ open Matrix Filter
 open scoped Topology
 
 /-- Two levels with energies `0` and `Δ`. -/
-def energies (Δ : ℝ) : Fin 2 → ℝ := ![0, Δ]
+private def energies (Δ : ℝ) : Fin 2 → ℝ := ![0, Δ]
 
 /-- One field direction; real dipole matrix `[[p, q], [q, r]]`. -/
-noncomputable def dipole (p q r : ℝ) : Fin 1 → Matrix (Fin 2) (Fin 2) ℂ :=
+private noncomputable def dipole (p q r : ℝ) : Fin 1 → Matrix (Fin 2) (Fin 2) ℂ :=
   fun _ => !![(p : ℂ), q; q, r]
 
-theorem dipole_hermitian (p q r : ℝ) (a : Fin 1) : (dipole p q r a).IsHermitian := by
+private theorem dipole_hermitian (p q r : ℝ) (a : Fin 1) : (dipole p q r a).IsHermitian := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [dipole, conjTranspose_apply]
 
-theorem energies_ground {Δ : ℝ} (hΔ : 0 < Δ) : IsSimpleGround (energies Δ) 0 := by
+private theorem energies_ground {Δ : ℝ} (hΔ : 0 < Δ) : IsSimpleGround (energies Δ) 0 := by
   intro n hn
   fin_cases n
   · exact absurd rfl hn
@@ -41,7 +41,7 @@ theorem energies_ground {Δ : ℝ} (hΔ : 0 < Δ) : IsSimpleGround (energies Δ)
 private lemma univ_erase_zero : (Finset.univ : Finset (Fin 2)).erase 0 = {1} := by decide
 
 /-- Test 1a: the two-level Orr–Ward first hyperpolarizability `β = 6 q² (r − p) / Δ²`. -/
-theorem twoLevel_beta (Δ p q r : ℝ) (a b c : Fin 1) :
+private theorem twoLevel_beta (Δ p q r : ℝ) (a b c : Fin 1) :
     sosHyperpolarizability (energies Δ) (dipole p q r) 0 a b c = 6 * q ^ 2 * (r - p) / Δ ^ 2 := by
   simp only [sosHyperpolarizability, orrWardTerm, univ_erase_zero, Finset.sum_singleton,
     dipole, energies]
@@ -53,7 +53,7 @@ theorem twoLevel_beta (Δ p q r : ℝ) (a b c : Fin 1) :
   ring
 
 /-- Test 1b: the two-level polarizability `α = 2 q² / Δ`. -/
-theorem twoLevel_alpha (Δ p q r : ℝ) (a b : Fin 1) :
+private theorem twoLevel_alpha (Δ p q r : ℝ) (a b : Fin 1) :
     sosPolarizability (energies Δ) (dipole p q r) 0 a b = 2 * q ^ 2 / Δ := by
   simp only [sosPolarizability, of_apply, univ_erase_zero, Finset.sum_singleton, dipole,
     energies]
@@ -74,16 +74,16 @@ example (Δ p q r : ℝ) (F : Fin 1 → ℝ) :
 /-! ### Test 2: an exact eigenvalue branch -/
 
 /-- `s(t) = √((1 − t)² + 4t²)`. -/
-noncomputable def sq (t : ℝ) : ℝ := Real.sqrt ((1 - t) ^ 2 + 4 * t ^ 2)
+private noncomputable def sq (t : ℝ) : ℝ := Real.sqrt ((1 - t) ^ 2 + 4 * t ^ 2)
 
 /-- The exact lower eigenvalue `E(t) = (1 − t − s(t)) / 2` of `[[0, −t], [−t, 1 − t]]`. -/
-noncomputable def exactE (t : ℝ) : ℝ := (1 - t - sq t) / 2
+private noncomputable def exactE (t : ℝ) : ℝ := (1 - t - sq t) / 2
 
 /-- Excited-state amplitude of the intermediate-normalized eigenvector. -/
-noncomputable def amp (t : ℝ) : ℝ := 2 * t / (sq t + 1 - t)
+private noncomputable def amp (t : ℝ) : ℝ := 2 * t / (sq t + 1 - t)
 
 /-- The intermediate-normalized eigenvector `(1, 2t / (s + 1 − t))`. -/
-noncomputable def exactψ (t : ℝ) : Fin 2 → ℂ := ![1, (amp t : ℂ)]
+private noncomputable def exactψ (t : ℝ) : Fin 2 → ℂ := ![1, (amp t : ℂ)]
 
 private lemma radicand_pos (t : ℝ) : 0 < (1 - t) ^ 2 + 4 * t ^ 2 := by
   nlinarith [sq_nonneg (5 * t - 1)]
@@ -129,7 +129,7 @@ private lemma row1 (t : ℝ) : -t + (1 - t) * amp t = exactE t * amp t := by
 
 /-- Test 2a (non-vacuity): the exact eigenpair is an intermediate-normalized smooth branch for
 `H₀ = diag(0, 1)`, `μ = [[0, 1], [1, 1]]`, field direction `u = 1`. -/
-theorem exact_branch :
+private theorem exact_branch :
     IsFieldEigenBranch (energies 1) (dipole 0 1 1) 0 (fun _ => 1) exactE exactψ := by
   refine ⟨contDiff_exactψ, Filter.Eventually.of_forall fun t => ⟨?_, by simp [exactψ]⟩⟩
   ext i

@@ -1,4 +1,4 @@
-import Physlib.Relativity.Fermions.Dirac.GammaMatrices
+import CoelestisShared.Physlib.Relativity
 import Coelestis.QuantumFieldTheory.SchwingerGammaContraction
 import Mathlib.Tactic
 

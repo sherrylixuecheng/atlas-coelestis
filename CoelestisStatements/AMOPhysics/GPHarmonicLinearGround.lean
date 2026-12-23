@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-28 · Linear one-dimensional harmonic-trap minimum
+# AM-27 · Linear one-dimensional harmonic-trap minimum
 
 Use oscillator units and zero interaction. For real continuously
 differentiable amplitudes with square-integrable amplitude, derivative,

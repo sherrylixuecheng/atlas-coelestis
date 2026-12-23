@@ -17,23 +17,23 @@ namespace Coelestis.ClassicalMechanics.Test
 open EuclideanSpace
 
 /-- Masses `(1, 2, 3)`. -/
-noncomputable def masses : Fin 3 → ℝ := ![1, 2, 3]
+private noncomputable def masses : Fin 3 → ℝ := ![1, 2, 3]
 
 /-- The three unit vectors of `ℝ³`, an equilateral triangle of side `√2`. -/
-noncomputable def unitTriangle : Fin 3 → EuclideanSpace ℝ (Fin 3) :=
+private noncomputable def unitTriangle : Fin 3 → EuclideanSpace ℝ (Fin 3) :=
   ![single 0 1, single 1 1, single 2 1]
 
-theorem masses_pos : ∀ i, 0 < masses i := by
+private theorem masses_pos : ∀ i, 0 < masses i := by
   intro i; fin_cases i <;> norm_num [masses]
 
-theorem norm_single_sub_single (i j : Fin 3) (hij : i ≠ j) :
+private theorem norm_single_sub_single (i j : Fin 3) (hij : i ≠ j) :
     ‖(single i 1 : EuclideanSpace ℝ (Fin 3)) - single j 1‖ = Real.sqrt 2 := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_three]
   congr 1
   fin_cases i <;> fin_cases j <;> simp_all <;> norm_num
 
 /-- Witness: the hypotheses hold together, so the unit triangle is a central configuration. -/
-theorem unitTriangle_central (G : ℝ) : IsCentralConfiguration G masses unitTriangle :=
+private theorem unitTriangle_central (G : ℝ) : IsCentralConfiguration G masses unitTriangle :=
   isCentralConfiguration_of_equilateral G (Real.sqrt 2) masses unitTriangle masses_pos
     (by positivity)
     (norm_single_sub_single 0 1 (by decide))

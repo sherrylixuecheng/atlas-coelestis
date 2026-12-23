@@ -41,7 +41,7 @@ example : cosMatrixElement 0 0 0 0 =
   cosMatrixElement_eq 0 0 0 0 (by simp) (by simp)
 
 /-- The allowed transition `J = 0 → 1`: `⟨10| cos θ |00⟩ = 1/√3`, in particular nonzero. -/
-theorem cosMatrixElement_one_zero : cosMatrixElement 1 0 0 0 = ((1 / Real.sqrt 3 : ℝ) : ℂ) := by
+private theorem cosMatrixElement_one_zero : cosMatrixElement 1 0 0 0 = ((1 / Real.sqrt 3 : ℝ) : ℂ) := by
   rw [cosMatrixElement_succ_zero 0]
   norm_num
 
@@ -50,11 +50,11 @@ example : cosMatrixElement 1 0 0 0 ≠ 0 := by
   positivity
 
 /-- `P_0 = 1` from the Rodrigues definition. -/
-theorem legendreP_zero (x : ℝ) : legendreP 0 x = 1 := by
+private theorem legendreP_zero (x : ℝ) : legendreP 0 x = 1 := by
   rw [← legendrePoly_eval]; simp [legendrePoly]
 
 /-- `P_1(x) = x` from the Rodrigues definition. -/
-theorem legendreP_one' (x : ℝ) : legendreP 1 x = x := by
+private theorem legendreP_one' (x : ℝ) : legendreP 1 x = x := by
   rw [← legendrePoly_eval]
   simp [legendrePoly]
   ring

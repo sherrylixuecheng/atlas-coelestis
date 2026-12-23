@@ -26,11 +26,11 @@ example : tan (deflectionAngle (√(1 + (2 * 1 * 1 / 1) ^ 2)) / 2) = 1 / (2 * 1 
   (tan_half_deflectionAngle 1 1 1 one_pos one_pos one_pos).2.2
 
 /-- Test 2: `e = 2` gives asymptotes at `π/3` and deflection `π/3`. -/
-theorem asymptoteAngle_two : asymptoteAngle 2 = π / 3 := by
+private theorem asymptoteAngle_two : asymptoteAngle 2 = π / 3 := by
   rw [asymptoteAngle, show (1 : ℝ) / 2 = cos (π / 3) by rw [cos_pi_div_three]]
   exact arccos_cos (by positivity) (by linarith [pi_pos])
 
-theorem deflectionAngle_two : deflectionAngle 2 = π / 3 := by
+private theorem deflectionAngle_two : deflectionAngle 2 = π / 3 := by
   rw [deflectionAngle, asymptoteAngle_two]; ring
 
 example : Filter.Tendsto (repulsiveOrbitRadius 1 2) (nhdsWithin (π / 3) (Set.Iio (π / 3)))
@@ -39,12 +39,12 @@ example : Filter.Tendsto (repulsiveOrbitRadius 1 2) (nhdsWithin (π / 3) (Set.Ii
   rwa [asymptoteAngle_two] at h
 
 /-- Test 3: right-angle scattering at `b = k/(2E)`. -/
-theorem impactParameter_pi_div_two (k E : ℝ) : impactParameter k E (π / 2) = k / (2 * E) := by
+private theorem impactParameter_pi_div_two (k E : ℝ) : impactParameter k E (π / 2) = k / (2 * E) := by
   rw [impactParameter, show π / 2 / 2 = π / 4 by ring, cot_eq_cos_div_sin, cos_pi_div_four,
     sin_pi_div_four, div_self (by positivity), mul_one]
 
 /-- Test 4: `k = 4`, `E = 1`, `θ = π/2` gives `dσ/dΩ = 4`. -/
-theorem crossSection_pi_div_two : differentialCrossSection (impactParameter 4 1) (π / 2) = 4 := by
+private theorem crossSection_pi_div_two : differentialCrossSection (impactParameter 4 1) (π / 2) = 4 := by
   rw [rutherford_crossSection 4 1 (π / 2) (by norm_num) one_pos (by positivity)
     (by linarith [pi_pos]), show π / 2 / 2 = π / 4 by ring, sin_pi_div_four]
   have h2 : (√2 / 2) ^ 4 = 1 / 4 := by

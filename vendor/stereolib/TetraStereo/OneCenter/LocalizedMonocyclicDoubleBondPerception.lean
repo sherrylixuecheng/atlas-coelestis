@@ -64,11 +64,8 @@ def localizedInducedCycleGraph
     SimpleGraph input.Atom where
   Adj left right := left ∈ vertices ∧ right ∈ vertices ∧
     input.moleculeGraph.Adj left right
-  symm := by
-    constructor
-    intro left right adjacent
-    exact ⟨adjacent.2.1, adjacent.1,
-      (input.moleculeGraph.adj_symm).mp adjacent.2.2⟩
+  symm := ⟨fun _ _ adjacent =>
+    ⟨adjacent.2.1, adjacent.1, (input.moleculeGraph.adj_symm).mp adjacent.2.2⟩⟩
   loopless := by
     constructor
     intro atom adjacent

@@ -21,7 +21,7 @@ namespace Coelestis.Inorganic.RacahTest
 open Coelestis.Inorganic
 
 /-- The Racah term energies of `d²` as a function of the term `(L, 2S)`. -/
-noncomputable def racahEnergy (F0 F2 F4 : ℝ) : ℕ × ℕ → ℝ := fun t =>
+private noncomputable def racahEnergy (F0 F2 F4 : ℝ) : ℕ × ℕ → ℝ := fun t =>
   if t = (3, 2) then racahA F0 F2 F4 - 8 * racahB F0 F2 F4
   else if t = (1, 2) then racahA F0 F2 F4 + 7 * racahB F0 F2 F4
   else if t = (4, 0) then racahA F0 F2 F4 + 4 * racahB F0 F2 F4 + 2 * racahC F0 F2 F4
@@ -29,7 +29,7 @@ noncomputable def racahEnergy (F0 F2 F4 : ℝ) : ℕ × ℕ → ℝ := fun t =>
   else racahA F0 F2 F4 + 14 * racahB F0 F2 F4 + 7 * racahC F0 F2 F4
 
 /-- Test 1: the Racah energies satisfy the diagonal-sum rule. -/
-theorem racahEnergy_rule (F0 F2 F4 : ℝ) (a b : ℤ) :
+private theorem racahEnergy_rule (F0 F2 F4 : ℝ) (a b : ℤ) :
     d2BlockSum F0 F2 F4 a b =
       (d2Terms.map fun t => ((termBox t).count (a, b) : ℝ) * racahEnergy F0 F2 F4 t).sum :=
   (d2_term_energies F0 F2 F4 _).mpr (by simp [racahEnergy]) a b

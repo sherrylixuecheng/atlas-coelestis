@@ -20,12 +20,12 @@ namespace Coelestis.ChemicalEngineering.Test
 open Coelestis.ChemicalEngineering
 
 /-- Feed fractions. -/
-noncomputable def z : Fin 2 → ℝ := ![1/2, 1/2]
+private noncomputable def z : Fin 2 → ℝ := ![1/2, 1/2]
 /-- Equilibrium ratios. -/
-noncomputable def K : Fin 2 → ℝ := ![2, 1/2]
+private noncomputable def K : Fin 2 → ℝ := ![2, 1/2]
 
 /-- Test 1. -/
-theorem rr_half : rachfordRice z K (1 / 2) = 0 := by
+private theorem rr_half : rachfordRice z K (1 / 2) = 0 := by
   simp [rachfordRice, Fin.sum_univ_two, z, K]
   norm_num
 

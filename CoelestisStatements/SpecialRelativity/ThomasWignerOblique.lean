@@ -46,7 +46,7 @@ oblique boosts (proved only for perpendicular boosts in SR-11); conjugation by a
 put the first boost on another axis; 3+1 dimensions; Thomas precession of an accelerated frame
 and its small-velocity limit.
 
-Catalogue id: SR-11 extension (proposed; not registered). Written by Claude Opus 5.5 medium.
+Catalogue id: SR-24 (extension of SR-11). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

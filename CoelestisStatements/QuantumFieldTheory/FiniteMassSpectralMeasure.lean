@@ -2,7 +2,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
-# Finite mass-squared spectral measure (QF-127)
+# Finite mass-squared spectral measure (QF-76)
 
 A finite set of orthonormal channel coordinates has specified nonnegative mass
 squares and complex overlaps with a state. The diagonal quadratic form of any

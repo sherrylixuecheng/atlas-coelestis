@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.LocalizedActualOrderedEvaluatorPreservation
 import TetraStereo.OneCenter.TrackedLocalizedLigandSortCompleteness
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -207,7 +205,9 @@ theorem orderedComparison_eq_strictRank_of_slotZ
               (cursorAtom singleBonded acyclic (frame.cursorAt right)) := (slotZ_eq right).symm)
     have result := orderedComparison_eq_of_physicalOutcome input target view frame derived
       singleBonded acyclic physical (by decide : Ordering.lt ≠ Ordering.eq)
-    simpa [strictRankComparison, compare_lt_iff_lt.mpr hlt] using! result
+    have simplified := result
+    simp [strictRankComparison, compare_lt_iff_lt.mpr hlt] at simplified ⊢
+    exact simplified
   · have physical := frameSlotPhysicalOutcome_gt_of_slotZ_gt input target view frame derived
       singleBonded acyclic (left := left) (right := right) (by
         calc
@@ -218,7 +218,9 @@ theorem orderedComparison_eq_strictRank_of_slotZ
               (cursorAtom singleBonded acyclic (frame.cursorAt left)) := (slotZ_eq left).symm)
     have result := orderedComparison_eq_of_physicalOutcome input target view frame derived
       singleBonded acyclic physical (by decide : Ordering.gt ≠ Ordering.eq)
-    simpa [strictRankComparison, compare_gt_iff_gt.mpr hgt] using! result
+    have simplified := result
+    simp [strictRankComparison, compare_gt_iff_gt.mpr hgt] at simplified ⊢
+    exact simplified
 
 /-- A first-sphere atomic-number order on the actual four frame slots is an independent physical
 highest-first order.  `slotZ` is the atomic number of the source atom at each cursor; callers can

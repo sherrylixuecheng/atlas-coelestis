@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# TH-23 · Finite-time cooling from a time-dependent master equation
+# TH-35 · Finite-time cooling from a time-dependent master equation
 
 Take a two-state system with any finite set of auxiliary states. The
 rates may vary with time. Bound only jumps from the excited sector to

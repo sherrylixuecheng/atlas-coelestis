@@ -19,7 +19,7 @@ namespace Coelestis.Astrophysics.Test
 open Real Set
 
 /-- The `n = 1` (`sinc`) polytrope as a polytropic hydrostatic star. -/
-theorem sincPolytrope :
+private theorem sincPolytrope :
     IsPolytropicHydrostaticStar 1 (1 * π) (fun r => 1 * sinc (r / 1) ^ 1)
       (fun r => 2 * π * sinc (r / 1) ^ (1 + 1))
       (fun r => -(4 * π * 1 ^ 3 * 1 * ((r / 1) ^ 2 * deriv sinc (r / 1))))

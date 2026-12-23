@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Algebra.Lie.OfAssociative
 
 /-!
-# BS-20 · Nielsen–Martin quantum stress theorem, finite-dimensional version (proof)
+# BS-19 · Nielsen–Martin quantum stress theorem, finite-dimensional version (proof)
 
 **Theory.** Nielsen and Martin (1985): for a crystal under a homogeneous strain `ε`, the
 macroscopic stress is the strain derivative of the ground-state energy per volume,
@@ -75,7 +75,7 @@ diffeomorphism `φ(s) = (δ/2) arctan(2s/δ)`, which maps `ℝ` into `(−δ, δ
 `(δ/2) tan(2y/δ)`. The strain results restrict to the line `t ↦ tΔ` (inside the ball for
 `|t| < δ/(‖Δ‖ + 1)`) and use the chain rule `d/dt H(tΔ) = DH(0)Δ`; the trace uses linearity of
 `DH(0)` and of the inner product; the dilation derivative is the derivative of the exponentials; the
-zero-pressure results take real parts of QM-05's `virial_homogeneous`. Catalogue id BS-20.
+zero-pressure results take real parts of QM-05's `virial_homogeneous`. Catalogue id BS-19.
 -/
 
 namespace Coelestis.SolidElectronic

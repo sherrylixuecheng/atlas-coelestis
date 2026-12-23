@@ -1,6 +1,6 @@
 import CoelestisStatements.CondensedMatter.NagaokaOneHole
 
-/-! Conditional complete-positive-graph specialization of the Tasaki one-hole theorem. -/
+/-! CD-93 · Conditional complete-positive-graph specialization of the Tasaki one-hole theorem. -/
 set_option autoImplicit false
 open scoped BigOperators Matrix
 namespace Coelestis.CondensedMatter

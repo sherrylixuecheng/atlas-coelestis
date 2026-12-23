@@ -1,6 +1,6 @@
 import Coelestis.ParticlePhysics.PartonShellConvolution
 
-/-! PP-24 · A constant unit test recovers the nontrivial reciprocal slope. -/
+/-! PP-22 · A constant unit test recovers the nontrivial reciprocal slope. -/
 set_option autoImplicit false
 open MeasureTheory Filter
 open scoped Topology BoundedContinuousFunction

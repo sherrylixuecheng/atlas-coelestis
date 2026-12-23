@@ -21,46 +21,46 @@ namespace Coelestis.QuantumFoundations.Test
 open Matrix Filter Topology Coelestis.Correlation
 
 /-- `H₀ = diag(0, 0, 1)`. -/
-def H₀d : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 0; 0, 0, 0; 0, 0, 1]
+private def H₀d : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 0; 0, 0, 0; 0, 0, 1]
 
 /-- The perturbation coupling the degenerate pair. -/
-def Vd : Matrix (Fin 3) (Fin 3) ℂ := !![0, 1, 0; 1, 0, 0; 0, 0, 0]
+private def Vd : Matrix (Fin 3) (Fin 3) ℂ := !![0, 1, 0; 1, 0, 0; 0, 0, 0]
 
 /-- Projector on the degenerate level. -/
-def Pd : Matrix (Fin 3) (Fin 3) ℂ := !![1, 0, 0; 0, 1, 0; 0, 0, 0]
+private def Pd : Matrix (Fin 3) (Fin 3) ℂ := !![1, 0, 0; 0, 1, 0; 0, 0, 0]
 
-theorem Pd_H₀d : Pd * H₀d = (0 : ℂ) • Pd := by
+private theorem Pd_H₀d : Pd * H₀d = (0 : ℂ) • Pd := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [Pd, H₀d, Matrix.mul_apply, Fin.sum_univ_three]
 
-theorem Pd_idem : Pd * Pd = Pd := by
+private theorem Pd_idem : Pd * Pd = Pd := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [Pd, Matrix.mul_apply, Fin.sum_univ_three]
 
-theorem Pd_herm : Pdᴴ = Pd := by
+private theorem Pd_herm : Pdᴴ = Pd := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [Pd, Matrix.conjTranspose_apply]
 
-theorem Vd_herm : Vd.IsHermitian := by
+private theorem Vd_herm : Vd.IsHermitian := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [Vd, Matrix.conjTranspose_apply]
 
 /-- Exact eigenvectors `(1, ±1, 0)`. -/
-def ψp : ℝ → Fin 3 → ℂ := fun _ => ![1, 1, 0]
-def ψm : ℝ → Fin 3 → ℂ := fun _ => ![1, -1, 0]
+private def ψp : ℝ → Fin 3 → ℂ := fun _ => ![1, 1, 0]
+private def ψm : ℝ → Fin 3 → ℂ := fun _ => ![1, -1, 0]
 
-theorem eig_plus (t : ℝ) : (H₀d + (t : ℂ) • Vd) *ᵥ ψp t = (t : ℂ) • ψp t := by
+private theorem eig_plus (t : ℝ) : (H₀d + (t : ℂ) • Vd) *ᵥ ψp t = (t : ℂ) • ψp t := by
   ext i; fin_cases i <;> simp [H₀d, Vd, ψp, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-theorem eig_minus (t : ℝ) : (H₀d + (t : ℂ) • Vd) *ᵥ ψm t = (-(t : ℂ)) • ψm t := by
+private theorem eig_minus (t : ℝ) : (H₀d + (t : ℂ) • Vd) *ᵥ ψm t = (-(t : ℂ)) • ψm t := by
   ext i; fin_cases i <;> simp [H₀d, Vd, ψm, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-theorem hasDerivAt_ofReal : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := by
+private theorem hasDerivAt_ofReal : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := by
   simpa using (hasDerivAt_id (0 : ℝ)).ofReal_comp
 
-theorem hasDerivAt_neg_ofReal : HasDerivAt (fun t : ℝ => -(t : ℂ)) (-1) 0 :=
+private theorem hasDerivAt_neg_ofReal : HasDerivAt (fun t : ℝ => -(t : ℂ)) (-1) 0 :=
   hasDerivAt_ofReal.neg
 
-theorem ψp_in_level : Pd *ᵥ ψp 0 = ψp 0 := by
+private theorem ψp_in_level : Pd *ᵥ ψp 0 = ψp 0 := by
   ext i; fin_cases i <;> simp [Pd, ψp, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-theorem ψm_in_level : Pd *ᵥ ψm 0 = ψm 0 := by
+private theorem ψm_in_level : Pd *ᵥ ψm 0 = ψm 0 := by
   ext i; fin_cases i <;> simp [Pd, ψm, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
 /-- Known answer: `PVP (1, 1, 0) = +1 · (1, 1, 0)`, obtained from QM-07.1 applied to the branch. -/
@@ -167,15 +167,15 @@ example : ∀ᶠ t : ℝ in 𝓝[≠] 0, (t : ℂ) ≠ -(t : ℂ) :=
 /-! ### Second order, block form -/
 
 /-- Excited block `D₀ = (1)`. -/
-def D₀s : Matrix (Fin 1) (Fin 1) ℂ := !![1]
+private def D₀s : Matrix (Fin 1) (Fin 1) ℂ := !![1]
 
 /-- Coupling of the first level state to the excited state, strength `2`. -/
-def Bs : Matrix (Fin 2) (Fin 1) ℂ := !![2; 0]
+private def Bs : Matrix (Fin 2) (Fin 1) ℂ := !![2; 0]
 
 /-- The perturbation in block form (no `V_GG`, no `V_QQ`). -/
-def Vs : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℂ := fromBlocks 0 Bs Bsᴴ 0
+private def Vs : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℂ := fromBlocks 0 Bs Bsᴴ 0
 
-theorem resolvent_s : ((0 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₀s)⁻¹ = !![-1] := by
+private theorem resolvent_s : ((0 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₀s)⁻¹ = !![-1] := by
   have h : (0 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) - D₀s = !![-1] := by
     ext i j; fin_cases i; fin_cases j; simp [D₀s]
   rw [h]

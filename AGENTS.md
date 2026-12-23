@@ -12,6 +12,8 @@ what the task needs, and finish only when a check passes.
 | `CoelestisStatements/<Dir>/*.lean` | Reviewed statements, proved by `sorry`; not in the default build | Statement tasks, then a person's review |
 | `Coelestis/<Dir>/*.lean` | Our proofs, same file paths and theorem names as the statements, namespace `Coelestis.<Dir>` | Formalization tasks |
 | `CoelestisTest/<Dir>/*.lean` | Tests of statements and definitions: non-vacuity witnesses, known answers | With every statement |
+| `CoelestisShared/*.lean` | Proved Lean code shared by proofs and statements; no `sorry` | Formalization tasks that need a definition on both sides |
+| `CoelestisImports/` | Direct imports of admitted upstream results, one file per admission in `Admissions/` | Import and admission tasks |
 | `vendor/<lib>/` | Third-party Lean code kept under its own licence | Porting only; every change is recorded in its `PORTING.md` |
 | `census/` | Survey of existing Lean work in the physical sciences (`raw/` per area, merged `sources.json`, import list `libraries.toml`) | Survey tasks |
 | `concepts/*.toml` | Bilingual concepts and editorial links to theories and numbered propositions | Concept curation |
@@ -54,7 +56,7 @@ change the input and rerun the script.
   instead of defining parallel ones. If something is missing in Mathlib, add a small local lemma
   next to its first use.
 - **`sorry` only in `CoelestisStatements/`, no new `axiom` anywhere.** There `sorry` marks a statement
-  awaiting its proof; `Coelestis/` and `CoelestisTest/` build with none.
+  awaiting its proof; `Coelestis/`, `CoelestisShared/` and `CoelestisTest/` build with none.
 - **Scripts stay small.** Standard library only, one job per script, no configuration options
   that nothing uses.
 
@@ -88,7 +90,7 @@ Lean build, the `sorry` and `axiom` checks, the statement build and the comparat
 
 ## Admitting a theorem
 
-Use `by` only for the local proof author. New proof authors must be `Claude Opus 5.5 medium` or `GPT-6.2 Sol medium`; other models may work on non-proof code. Legacy author labels remain valid only while their proofs await a verified rewrite, and must not be changed before the replacement is verified. Keep imported sources in `from`. For a changed imported file, record the edit in its PORTING.md and the model in [catalog/ports/fixes.toml](catalog/ports/fixes.toml) under its exact path relative to vendor/. Use `unknown` for an unconfirmed fixer. Never infer authorship from queue claims or verification runs. See [provenance](docs/provenance.md).
+Use `by` only for the local proof author. New proof authors must be `Claude Opus 5.5 medium` or `GPT-6.2 Sol medium`; other models may work on non-proof code. Legacy author labels remain valid only while their proofs await a verified rewrite, and must not be changed before the replacement is verified. Keep imported sources in `from`. For a changed imported file, record the edit in its PORTING.md and the model in [catalog/ports/fixes.toml](catalog/ports/fixes.toml) under its exact path relative to vendor/. Credit an unconfirmed fixer to `Claude Opus 5.5 medium` (owner direction 2026-12-23). Never infer authorship from queue claims or verification runs. See [provenance](docs/provenance.md).
 
 For scientific extensions, keep the imported parent and its sources. Set `status = "imported-improved"`, choose `coverage = "partial"` or `"full"` for the combined scope, and list the IDs of the direct or derived local proofs in both `crosslist` and `extensions`. Keep their `by` on the owning `proved` entry. See [extensions](docs/provenance.md#extensions).
 
@@ -96,7 +98,7 @@ Every theorem enters in two steps, modelled on formal-conjectures (statements) a
 `lake comparator` (proofs). A person's attention goes only to the statement; the proof is checked by
 machine, whoever or whatever wrote it.
 
-At the project owner's direction, QI-04.2 and QI-11.2–QI-11.4 are indexed provisionally before human scientific review
+At the project owner's direction, QI-04.2, QI-11.2–QI-11.4, FL-06.1, FL-62.1, AC-44, CE-29, CD-97, EA-15.6–EA-15.10, PT-21, QD-40, QF-161, QI-143 and RT-17 are indexed provisionally before human scientific review
 and before the sandboxed comparator run. Missing `reviewed` fields and catalogue notes record these
 pending checks. Do not infer scientific approval from `status = "proved"`.
 
@@ -104,6 +106,9 @@ pending checks. Do not infer scientific approval from `status = "proved"`.
    with Mathlib definitions where possible, and a module docstring giving the theory, the setting, the
    assumptions and what is not covered. In the same change add `CoelestisTest/<Dir>/<File>.lean` with at
    least a witness that the hypotheses can hold together and one known-answer check of the definitions.
+   Assembly, scope-closed and parent modules (file names containing `Assembly`, `ScopeClosed` or
+   `Parent`) need no test file of their own: their component modules carry the tests. Never add a
+   placebo test such as `example : True` or `(0 : ℝ) = 0`.
    A person reviews the statement against the source; then the entry gets `status = "stated"` and
    `reviewed = "<name> YYYY-MM-DD"`. Changing a reviewed statement needs a new review.
 2. **Proof.** Add `Coelestis/<Dir>/<File>.lean` with the same theorem names and real proofs, set

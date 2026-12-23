@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
-# Depletion approximation of the abrupt p-n junction
+# MR-34 · Depletion approximation of the abrupt p-n junction
 
 **Theory.** In the depletion approximation an abrupt p-n junction at `x = 0` carries the space
 charge `ρ = −q N_A` on `(−x_p, 0)` (ionized acceptors) and `ρ = +q N_D` on `(0, x_n)` (ionized

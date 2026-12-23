@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic
 
 /-!
-# Phase-averaged two-dimensional Landau response (MR-21)
+# Phase-averaged two-dimensional Landau response (MR-20)
 
 For a two-dimensional parabolic band with per-spin constant density of
 states g, take equally spaced orbital levels (j+1/2)h of degeneracy gh

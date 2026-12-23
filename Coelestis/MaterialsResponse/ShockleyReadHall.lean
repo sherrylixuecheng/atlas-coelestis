@@ -4,10 +4,10 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 
 /-!
-# MR-24 · Shockley–Read–Hall recombination through a single trap level (proof)
+# MR-23 · Shockley–Read–Hall recombination through a single trap level (proof)
 
 Proofs of the statements in `CoelestisStatements/MaterialsResponse/ShockleyReadHall.lean`, under
-the same names. Catalogue id MR-24.
+the same names. Catalogue id MR-23.
 
 **Proof sketch.**
 * Detailed balance: multiplying `c_n n₀ N_t (1 − f₀) = e_n N_t f₀` by

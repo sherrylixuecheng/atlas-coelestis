@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# Kinetic versus thermodynamic control of competing products
+# OR-13 · Kinetic versus thermodynamic control of competing products
 
 **Theory.** A reactant `A` can give two products `B` and `C`. Under **kinetic control** the
 products form by irreversible first-order steps `A → B` (rate constant `k₁`) and `A → C` (`k₂`);

@@ -75,7 +75,8 @@ private lemma pressure_hasDerivAt {a b RT v : ℝ} (hB : 0 < b) (hbv : b < v) :
     field_simp
     ring
 
-private lemma energy_hasDerivAt {a b RT v : ℝ} (hB : 0 < b) (hbv : b < v) :
+/-- The van der Waals Helmholtz energy has derivative `-p(v)` for `v > b`. -/
+lemma maxwellVdwEnergy_hasDerivAt {a b RT v : ℝ} (hB : 0 < b) (hbv : b < v) :
     HasDerivAt (maxwellVdwEnergy a b RT) (-maxwellVdwPressure a b RT v) v := by
   have hv0 : v ≠ 0 := (hB.trans hbv).ne'
   have hd := ((Real.hasDerivAt_log (sub_pos.mpr hbv).ne').comp v
@@ -90,7 +91,7 @@ private lemma energy_hasDerivAt {a b RT v : ℝ} (hB : 0 < b) (hbv : b < v) :
 private lemma gibbs_hasDerivAt {a b RT p v : ℝ} (hB : 0 < b) (hbv : b < v) :
     HasDerivAt (fun y => maxwellVdwEnergy a b RT y + p * y)
       (p - maxwellVdwPressure a b RT v) v :=
-  ((energy_hasDerivAt (a := a) (RT := RT) hB hbv).add
+  ((maxwellVdwEnergy_hasDerivAt (a := a) (RT := RT) hB hbv).add
     ((hasDerivAt_id' v).const_mul p)).congr_deriv (by ring)
 
 /-- `p(v) = p` cleared of denominators. -/
@@ -215,7 +216,8 @@ private lemma anti_of_deriv {G G' : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
       exact hneg z hz)
   exact hanti (left_mem_Icc.mpr hxy.le) (right_mem_Icc.mpr hxy.le) hxy
 
-private lemma mono_of_deriv {G G' : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
+/-- A function with positive derivative on `(x, y)`, differentiable on `[x, y]`, increases. -/
+lemma lt_of_hasDerivAt_pos_on {G G' : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
     (hd : ∀ z ∈ Icc x y, HasDerivAt G (G' z) z) (hpos : ∀ z ∈ Ioo x y, 0 < G' z) :
     G x < G y := by
   have hmono := strictMonoOn_of_deriv_pos (convex_Icc x y)
@@ -340,7 +342,7 @@ theorem vdw_maxwell_supporting_line {a b RT vl vg p : ℝ} (hB : 0 < b) (hRT : 0
     · rcases lt_or_gt_of_ne hne2 with h2 | h2
       · rcases le_or_gt v w with h3 | h3
         · -- `v_l < v ≤ w`: the slope is positive on `(v_l, v)`.
-          exact mono_of_deriv (G := fun y => maxwellVdwEnergy a b RT y + p * y)
+          exact lt_of_hasDerivAt_pos_on (G := fun y => maxwellVdwEnergy a b RT y + p * y)
             (G' := fun x => p - maxwellVdwPressure a b RT x) h1
             (fun z hz => hd z (hl.trans_le hz.1)) (fun z hz => by
               have hz1 : b < z := hl.trans hz.1
@@ -371,7 +373,7 @@ theorem vdw_maxwell_supporting_line {a b RT vl vg p : ℝ} (hB : 0 < b) (hRT : 0
               maxwellVdwEnergy a b RT v + p * v := hlt
           linarith
       · -- `v > v_g`: the slope is positive on `(v_g, v)`.
-        have hlt := mono_of_deriv (G := fun y => maxwellVdwEnergy a b RT y + p * y)
+        have hlt := lt_of_hasDerivAt_pos_on (G := fun y => maxwellVdwEnergy a b RT y + p * y)
           (G' := fun x => p - maxwellVdwPressure a b RT x) h2
           (fun z hz => hd z ((hl.trans hlg).trans_le hz.1)) (fun z hz => by
             have hz1 : b < z := (hl.trans hlg).trans hz.1

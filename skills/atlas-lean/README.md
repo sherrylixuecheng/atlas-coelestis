@@ -65,6 +65,9 @@ The advisory `REVIEW` notices flag helper visibility, missing active proposition
 theorems or mirrored lemmas, and numbered declarations missing a statement mirror. They leave the
 exit status and repository files unchanged.
 
+只含定义的模块在陈述与证明一致且有测试时通过；汇总类模块（文件名含 Assembly、ScopeClosed、Parent）可不单独写测试。
+Definitions-only modules pass when statement and proof match and a test exists; assembly-type modules (Assembly, ScopeClosed, Parent) need no test file of their own.
+
 ## 共建 · Work with an agent
 
 支持仓库技能的客户端可读取 [SKILL.md](SKILL.md)。也可以把下列任务连同文件路径交给助手，或自己逐项核对。
@@ -77,8 +80,8 @@ An agent can read [SKILL.md](SKILL.md) directly. Try this read-only task with an
 - [模块模板 · Module template](reference/module-template.md) — 分开写陈述、证明与测试。Write the statement, proof and tests separately.
 - [入库清单 · Registration](reference/registration.md) — 核对来源、署名与覆盖范围。Check provenance, attribution and scope.
 
-构建辅助脚本还需要 zsh 和[项目工具链](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/docs/setup.md)。本地协调文件 `docs/proof-queue.md` 不随仓库分发。若没有共享队列，请先与维护者确认分工。入库遵循[仓库规则](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/AGENTS.md)。
-Build helpers also require zsh and the [project toolchain](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/docs/setup.md). The local coordination file `docs/proof-queue.md` is not distributed. Coordinate with maintainers before claiming work. Follow the [repository rules](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/AGENTS.md) for admission.
+构建辅助脚本还需要 zsh 和[项目工具链](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/docs/setup.md)。本地协调文件 `docs/proof-queue.local.md` 不随仓库分发。若没有共享队列，请先与维护者确认分工。入库遵循[仓库规则](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/AGENTS.md)。
+Build helpers also require zsh and the [project toolchain](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/docs/setup.md). The local coordination file `docs/proof-queue.local.md` is not distributed. Coordinate with maintainers before claiming work. Follow the [repository rules](https://github.com/sherrylixuecheng/atlas-coelestis/blob/main/AGENTS.md) for admission.
 
 Lean 检查给定陈述的证明。比较器核对登记的陈述与证明，科学审阅仍需判断这个陈述是否忠实于原问题。
 Lean checks the proof of a stated claim. The comparator checks it against the registered statement. Scientific reviewers still have to judge whether that statement captures the intended science.

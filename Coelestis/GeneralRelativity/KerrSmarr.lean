@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Smarr formula and irreducible mass of a Kerr black hole
+# GR-59 · Smarr formula and irreducible mass of a Kerr black hole
 
 Theory: for a Kerr black hole of mass `M` and angular momentum `J = aM` (units
 `G = c = ħ = k_B = 1`) the horizon quantities satisfy Smarr's mass formula

@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# NE-40 · Biased continuous-time walk thermodynamic uncertainty relation
+# NE-37 · Biased continuous-time walk thermodynamic uncertainty relation
 
 For a positive observation time and positive forward/backward rates with nonzero drift,
 the one-current thermodynamic uncertainty inequality follows from the first term of the

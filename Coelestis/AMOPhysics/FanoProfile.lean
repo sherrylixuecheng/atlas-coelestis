@@ -2,14 +2,14 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!
-# AM-41 · Reduced Fano line profile
+# AM-40 · Reduced Fano line profile
 
 The input is Fano's normalized rational profile (1961, Eq. 21), with real asymmetry
 parameter `q` and real reduced detuning `ε`. The intensity is nonnegative and vanishes
 exactly when the numerator vanishes. Its global upper bound follows by writing the
 difference, over the common denominator, as the square `(q * ε - 1)^2`.
 
-Deriving the reduced profile from the continuum Hamiltonian belongs to AM-29.
+Deriving the reduced profile from the continuum Hamiltonian belongs to AM-28.
 -/
 
 namespace Coelestis.AMOPhysics

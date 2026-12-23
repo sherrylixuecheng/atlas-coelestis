@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Dissociative Langmuir isotherm
+# SF-19 · Dissociative Langmuir isotherm
 
 **Theory.** For dissociative adsorption `A₂(g) + 2 * ⇌ 2 A*` on ideal Langmuir sites, the
 adsorption rate is proportional to the gas pressure and to the probability that two

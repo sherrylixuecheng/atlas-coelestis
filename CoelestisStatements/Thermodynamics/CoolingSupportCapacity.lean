@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# TH-23 · Cooling obstruction with a finite accessible output sector
+# TH-39 · Cooling obstruction with a finite accessible output sector
 
 Let S be a set of occupied input microstates with population at least m,
 G all reachable ground-system slots including bath and work labels.

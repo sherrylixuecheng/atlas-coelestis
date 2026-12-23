@@ -7,7 +7,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 
 /-!
-# AM-31 · Optical pumping: σ⁺ light polarizes the ground sublevels
+# AM-30 · Optical pumping: σ⁺ light polarizes the ground sublevels
 
 Kastler optical pumping as a Markov rate equation on the populations of the ground Zeeman
 sublevels. The `d` ground sublevels are labelled by `i : Fin d`, with `i` standing for
@@ -56,7 +56,7 @@ Clebsch–Gordan coefficients are not imposed; excited-state populations, Zeeman
 hyperfine coherences, hyperfine-resolved pumping, light shifts, radiation trapping, nonuniform
 relaxation and the time dependence `p(t) → p∞` are not treated.
 
-Catalogue id: AM-31 (depends AM-05).
+Catalogue id: AM-30 (depends AM-05).
 -/
 
 namespace Coelestis.AMOPhysics

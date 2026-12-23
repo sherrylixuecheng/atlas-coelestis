@@ -3,8 +3,6 @@ import TetraStereo.OneCenter.LocalizedFullCompoundTieLabelDecoding
 import TetraStereo.OneCenter.Rule4c5SparseSourceDecisionFidelity
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
@@ -423,7 +421,9 @@ theorem compareSparseLayers_actualRule5_lastProjection
   have step := compareSparseLayers_extendLocalizedRule5_lastProjection leftReference
     rightReference probe rightKey.descriptor rightImage
   rw [lastProjection_extendLocalizedPriorityLayers, lastProjection_extendLocalizedPriorityLayers]
-  simpa only [extendLocalizedPriorityLayers, extendLocalizedPriorityLayer, List.map_map] using! step
+  have simplified := step
+  simp only [extendLocalizedPriorityLayers, extendLocalizedPriorityLayer, List.map_map] at simplified ⊢
+  exact simplified
 
 /-- **Reusable actual-builder last-component identity (no reference).**  Two actual Rule-4a builds
 whose readers are everywhere `none` on their reachable closures, together with an exact Rule-4a
@@ -787,22 +787,30 @@ theorem compareLocalizedRerootCompoundRule5Readings_eq_lastProjection
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5NoRule4bReference .R) leftRead leftFuel leftCursor =
             some leftReading.commonR := by
-        simpa [leftReferenceEq] using! leftCommonRComputed
+        have simplified := leftCommonRComputed
+        simp [leftReferenceEq] at simplified ⊢
+        exact simplified
       have leftCommonSNone :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5NoRule4bReference .S) leftRead leftFuel leftCursor =
             some leftReading.commonS := by
-        simpa [leftReferenceEq] using! leftCommonSComputed
+        have simplified := leftCommonSComputed
+        simp [leftReferenceEq] at simplified ⊢
+        exact simplified
       have rightCommonRNone :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5NoRule4bReference .R) rightRead rightFuel rightCursor =
             some rightReading.commonR := by
-        simpa [rightReferenceEq] using! rightCommonRComputed
+        have simplified := rightCommonRComputed
+        simp [rightReferenceEq] at simplified ⊢
+        exact simplified
       have rightCommonSNone :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5NoRule4bReference .S) rightRead rightFuel rightCursor =
             some rightReading.commonS := by
-        simpa [rightReferenceEq] using! rightCommonSComputed
+        have simplified := rightCommonSComputed
+        simp [rightReferenceEq] at simplified ⊢
+        exact simplified
       have leftBaseComputed :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               .rule4a leftRead leftFuel leftCursor = some leftPrior.rule4bKey :=
@@ -901,22 +909,30 @@ theorem compareLocalizedRerootCompoundRule5Readings_eq_lastProjection
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5 leftReference .R) leftRead leftFuel leftCursor =
             some leftReading.commonR := by
-        simpa [leftReferenceEq] using! leftCommonRComputed
+        have simplified := leftCommonRComputed
+        simp [leftReferenceEq] at simplified ⊢
+        exact simplified
       have leftCommonSSome :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5 leftReference .S) leftRead leftFuel leftCursor =
             some leftReading.commonS := by
-        simpa [leftReferenceEq] using! leftCommonSComputed
+        have simplified := leftCommonSComputed
+        simp [leftReferenceEq] at simplified ⊢
+        exact simplified
       have rightCommonRSome :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5 rightReference .R) rightRead rightFuel rightCursor =
             some rightReading.commonR := by
-        simpa [rightReferenceEq] using! rightCommonRComputed
+        have simplified := rightCommonRComputed
+        simp [rightReferenceEq] at simplified ⊢
+        exact simplified
       have rightCommonSSome :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule5 rightReference .S) rightRead rightFuel rightCursor =
             some rightReading.commonS := by
-        simpa [rightReferenceEq] using! rightCommonSComputed
+        have simplified := rightCommonSComputed
+        simp [rightReferenceEq] at simplified ⊢
+        exact simplified
       have leftBaseComputed :
           input.buildLocalizedRerootCumulativeRule45KeyWithRead?
               (.rule4b leftReference) leftRead leftFuel leftCursor = some leftPrior.rule4bKey :=

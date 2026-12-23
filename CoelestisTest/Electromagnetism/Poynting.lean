@@ -16,13 +16,15 @@ import Coelestis.Electromagnetism.Poynting
    the Joule power goes into the field energy: `∂ₜu = −J · E = t |j|² / ε₀`.
 -/
 
+set_option autoImplicit false
+
 namespace Coelestis.Electromagnetism.Test.Poynting
 
 open Coelestis.Electromagnetism Space Time
 open scoped InnerProductSpace
 
 /-- The unit coordinate vectors of Euclidean 3-space. -/
-noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
 
 /-- Test 1: uniform static fields `E = e₀`, `B = e₁`, `J = 0` satisfy all hypotheses of
 `poynting_theorem` at every point, with `μ₀ = 1`, `ε₀ = 1`. -/
@@ -57,7 +59,8 @@ example (ε₀ μ₀ : ℝ) (E : EuclideanSpace ℝ (Fin 3)) :
 
 /-- Test 3: a uniform current `j` charging the uniform field `E(t) = −(t/ε₀) j` (with `B = 0`):
 the field energy grows at the Joule rate `∂ₜu = t |j|² / ε₀`. -/
-example {ε₀ μ₀ : ℝ} (hε₀ : ε₀ ≠ 0) (hμ₀ : μ₀ ≠ 0) (j : EuclideanSpace ℝ (Fin 3))
+private theorem charging_rate {ε₀ μ₀ : ℝ} (hε₀ : ε₀ ≠ 0) (hμ₀ : μ₀ ≠ 0)
+    (j : EuclideanSpace ℝ (Fin 3))
     (t : Time) (x : Space) :
     ∂ₜ (fun s => emEnergyDensity ε₀ μ₀ (-(s.val / ε₀) • j) 0) t = t.val * ‖j‖ ^ 2 / ε₀ := by
   have hdE : ∂ₜ (fun s : Time => -(s.val / ε₀) • j) t = -(1 / ε₀) • j := by
@@ -76,5 +79,10 @@ example {ε₀ μ₀ : ℝ} (hε₀ : ε₀ ≠ 0) (hμ₀ : μ₀ ≠ 0) (j : E
     Space.div_const, Pi.zero_apply, add_zero] at H
   rw [H, inner_smul_right, real_inner_self_eq_norm_sq]
   ring
+
+/-- Test 3, concrete: `ε₀ = 2`, `μ₀ = 1`, `j = e₀` gives the Joule rate `t / 2`. -/
+example (t : Time) (x : Space) :
+    ∂ₜ (fun s => emEnergyDensity 2 1 (-(s.val / 2) • e 0) 0) t = t.val / 2 :=
+  (charging_rate (ε₀ := 2) (μ₀ := 1) (by norm_num) (by norm_num) (e 0) t x).trans (by simp [e])
 
 end Coelestis.Electromagnetism.Test.Poynting

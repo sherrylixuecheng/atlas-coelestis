@@ -2,8 +2,6 @@ import TetraStereo.OneCenter.LocalizedActualPhysicalKeySeparation
 import TetraStereo.OneCenter.LocalizedEmptyRule4bReferenceDecoding
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
@@ -163,7 +161,9 @@ theorem labelTable_allNone_node_label {input : CertifiedLocalizedCIPInput} {carr
       subst node
       have rootTable : tree.labelTable.getD 0 [] =
           [(([], tree.label) : OfficialSparseEntry (Option LocalizedAuxiliaryLabel))] := by
-        simpa using! table_getD_zero (fun node => node.label) tree
+        have simplified := table_getD_zero (fun node => node.label) tree
+        simp at simplified ⊢
+        exact simplified
       obtain ⟨layer, layerPresent, entryPresent⟩ :=
         exists_mem_layer_of_getD_zero_eq_singleton rootTable
       simpa using allNone layer layerPresent ([], tree.label) entryPresent

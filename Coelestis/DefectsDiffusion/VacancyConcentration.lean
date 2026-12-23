@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import CoelestisShared.RealElementary
 
 /-!
 # DD-03 · Equilibrium vacancy concentration (proof)
@@ -105,12 +106,6 @@ theorem deriv_configFreeEnergy_eq_zero_iff_eq {N kT gf n : ℝ} (hN : 0 < N) (hk
   · intro h
     linarith
 
-/-- `n/(N+n)` is strictly increasing on `n > 0`. -/
-private theorem fraction_lt {N a b : ℝ} (hN : 0 < N) (ha : 0 < a) (hab : a < b) :
-    a / (N + a) < b / (N + b) := by
-  rw [div_lt_div_iff₀ (by linarith) (by linarith)]
-  nlinarith
-
 /-- Sign of the derivative relative to `n*`. -/
 private theorem deriv_sign {N kT gf n : ℝ} (hN : 0 < N) (hkT : 0 < kT) (hgf : 0 < gf)
     (hn : 0 < n) :
@@ -123,13 +118,13 @@ private theorem deriv_sign {N kT gf n : ℝ} (hN : 0 < N) (hkT : 0 < kT) (hgf : 
   have key : gf + kT * (-gf / kT) = 0 := by field_simp; ring
   constructor
   · intro hlt
-    have h := fraction_lt hN hs hlt
+    have h := CoelestisShared.RealElementary.div_add_lt_div_add hN hs hlt
     rw [hfr] at h
     have := Real.log_lt_log (Real.exp_pos _) h
     rw [Real.log_exp] at this
     nlinarith
   · intro hlt
-    have h := fraction_lt hN hn hlt
+    have h := CoelestisShared.RealElementary.div_add_lt_div_add hN hn hlt
     rw [hfr] at h
     have := Real.log_lt_log hr h
     rw [Real.log_exp] at this

@@ -16,7 +16,7 @@ namespace Coelestis.ParticlePhysics.ThreeFlavourOscillationTest
 open Matrix Complex ComplexConjugate Coelestis.ParticlePhysics
 
 /-- The identity mixing matrix is unitary. -/
-theorem one_mem_unitary : (1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ unitaryGroup (Fin 3) ℂ :=
+private theorem one_mem_unitary : (1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ unitaryGroup (Fin 3) ℂ :=
   Submonoid.one_mem _
 
 /-- Non-vacuity of the headline: the formula applies to the identity mixing matrix. -/

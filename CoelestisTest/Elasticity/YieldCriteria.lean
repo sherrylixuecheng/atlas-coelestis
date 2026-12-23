@@ -17,24 +17,24 @@ namespace Coelestis.Elasticity.Test
 open Coelestis.Elasticity Matrix
 
 /-- The identity frame is orthogonal. -/
-theorem one_orth : (1 : Matrix (Fin 3) (Fin 3) ℝ)ᵀ * 1 = 1 := by simp
+private theorem one_orth : (1 : Matrix (Fin 3) (Fin 3) ℝ)ᵀ * 1 = 1 := by simp
 
 /-- A quarter-turn about the third axis. -/
-noncomputable def quarterTurn : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, 0; 1, 0, 0; 0, 0, 1]
+private noncomputable def quarterTurn : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, 0; 1, 0, 0; 0, 0, 1]
 
 /-- The quarter-turn is orthogonal. -/
-theorem quarterTurn_orth : quarterTurnᵀ * quarterTurn = 1 := by
+private theorem quarterTurn_orth : quarterTurnᵀ * quarterTurn = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [quarterTurn, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
 
 /-- Pure shear in principal axes. -/
-noncomputable def pureShear : Matrix (Fin 3) (Fin 3) ℝ := diagonal ![1, -1, 0]
+private noncomputable def pureShear : Matrix (Fin 3) (Fin 3) ℝ := diagonal ![1, -1, 0]
 
 /-- A diagonal stress is symmetric. -/
-theorem pureShear_symm : pureShearᵀ = pureShear := diagonal_transpose _
+private theorem pureShear_symm : pureShearᵀ = pureShear := diagonal_transpose _
 
-theorem pureShear_tresca : trescaStress pureShear = 2 := by
+private theorem pureShear_tresca : trescaStress pureShear = 2 := by
   rw [pureShear, trescaStress_diagonal]
   show max (max |(1 : ℝ) - (-1)| |(-1 : ℝ) - 0|) |(0 : ℝ) - 1| = 2
   have e1 : |(1 : ℝ) - (-1)| = 2 := by norm_num
@@ -42,7 +42,7 @@ theorem pureShear_tresca : trescaStress pureShear = 2 := by
   have e3 : |(0 : ℝ) - 1| = 1 := by norm_num
   rw [e1, e2, e3, max_eq_left (by norm_num : (1 : ℝ) ≤ 2), max_eq_left (by norm_num : (1 : ℝ) ≤ 2)]
 
-theorem pureShear_vonMises : vonMisesStress pureShear = Real.sqrt 3 := by
+private theorem pureShear_vonMises : vonMisesStress pureShear = Real.sqrt 3 := by
   rw [pureShear, vonMisesStress_diagonal]
   show Real.sqrt ((((1 : ℝ) - (-1)) ^ 2 + ((-1 : ℝ) - 0) ^ 2 + ((0 : ℝ) - 1) ^ 2) / 2) =
     Real.sqrt 3

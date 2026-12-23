@@ -36,22 +36,6 @@ noncomputable def maierSaupeEnergy {ι : Type*} [Fintype ι]
 theorem maierSaupe_stationary_iff {ι : Type*} [Fintype ι] [Nonempty ι]
     (w p : ι → ℝ) (a s : ℝ) (hw : ∀ i, 0 < w i) (ha : 0 < a) :
     deriv (maierSaupeEnergy w p a) s = 0 ↔ s = maierSaupeMean w p a s := by
-  have hZpos : 0 < maierSaupePartition w p a s :=
-    Finset.sum_pos (fun i _ => mul_pos (hw i) (Real.exp_pos _)) Finset.univ_nonempty
-  have hZ : HasDerivAt (maierSaupePartition w p a)
-      (a * ∑ i, p i * (w i * Real.exp (a * s * p i))) s := by
-    rw [Finset.mul_sum]
-    refine HasDerivAt.fun_sum (u := Finset.univ) fun i _ => ?_
-    have hArg : HasDerivAt (fun t : ℝ => a * t * p i) (a * p i) s := by
-      simpa using (((hasDerivAt_id s).const_mul a).mul_const (p i))
-    exact (hArg.exp.const_mul (w i)).congr_deriv (by ring)
-  have hQuadratic : HasDerivAt (fun t : ℝ => a * t ^ 2 / 2) (a * s) s := by
-    exact ((((hasDerivAt_id' s).pow 2).const_mul a).div_const 2).congr_deriv (by ring)
-  have hEnergy : HasDerivAt (maierSaupeEnergy w p a)
-      (a * (s - maierSaupeMean w p a s)) s := by
-    exact (hQuadratic.sub (hZ.log hZpos.ne')).congr_deriv (by
-      unfold maierSaupeMean
-      ring)
-  rw [hEnergy.deriv, mul_eq_zero, or_iff_right ha.ne', sub_eq_zero]
+  sorry
 
 end Coelestis.SoftMatter

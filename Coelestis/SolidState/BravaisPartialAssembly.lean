@@ -5,7 +5,7 @@ import Coelestis.SolidState.SellingReduction
 import Coelestis.SolidState.OrthorhombicCentering
 import Coelestis.SolidState.PrimitiveOrthorhombicHolohedry
 
-/-! SS-11 finite Bravais-cell assembly. -/
+/-! SS-41 · SS-11 finite Bravais-cell assembly. -/
 set_option autoImplicit false
 namespace Coelestis.SolidState
 

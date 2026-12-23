@@ -151,7 +151,7 @@ theorem termBoxSum_injective {T T' : Multiset (ℕ × ℕ)} (h : termBoxSum T = 
     T = T' := by
   sorry
 
-/-- Proof auxiliary · IC-01.17. -/
+/-- Proof auxiliary. -/
 theorem isHundGround_iff_of_mem {T : Multiset (ℕ × ℕ)} {g : ℕ × ℕ} (hg : g ∈ T)
     (h : ∀ t ∈ T, IsHundGround T t ↔ t = g) (t : ℕ × ℕ) : IsHundGround T t ↔ t = g := by
   sorry

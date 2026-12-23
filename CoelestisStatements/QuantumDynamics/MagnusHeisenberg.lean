@@ -60,62 +60,7 @@ theorem magnusTriangular_exact (a b c : ℝ → ℂ)
     let K := fun t : ℝ => (1 / 2 : ℂ) *
       (∫ s in 0..t, a s * B s - A s * b s)
     let U := fun t => magnusTriangularExp (A t) (B t) (C t + K t)
-    U 0 = 1 ∧ ∀ t, HasDerivAt U (magnusTriangular (a t) (b t) (c t) * U t) t := fun t : ℝ => ∫ s in 0..t, a s
-    let B := fun t : ℝ => ∫ s in 0..t, b s
-    let C := fun t : ℝ => ∫ s in 0..t, c s
-    let K := fun t : ℝ => (1 / 2 : ℂ) *
-      (∫ s in 0..t, a s * B s - A s * b s)
-    let U := fun t => magnusTriangularExp (A t) (B t) (C t + K t)
     U 0 = 1 ∧ ∀ t, HasDerivAt U (magnusTriangular (a t) (b t) (c t) * U t) t := by
-  dsimp only
-  let A := fun t : ℝ => ∫ s in 0..t, a s
-  let B := fun t : ℝ => ∫ s in 0..t, b s
-  let C := fun t : ℝ => ∫ s in 0..t, c s
-  let K := fun t : ℝ => (1 / 2 : ℂ) * (∫ s in 0..t, a s * B s - A s * b s)
-  change magnusTriangularExp (A 0) (B 0) (C 0 + K 0) = 1 ∧
-    ∀ t, HasDerivAt (fun s => magnusTriangularExp (A s) (B s) (C s + K s))
-      (magnusTriangular (a t) (b t) (c t) * magnusTriangularExp (A t) (B t) (C t + K t)) t
-  have primitive_deriv (f : ℝ → ℂ) (hf : Continuous f) (t : ℝ) :
-      HasDerivAt (fun u => ∫ s in 0..u, f s) (f t) t :=
-    intervalIntegral.integral_hasDerivAt_right (hf.intervalIntegrable _ _)
-      hf.aestronglyMeasurable.stronglyMeasurableAtFilter hf.continuousAt
-  have hA : Continuous A := continuous_iff_continuousAt.mpr fun t =>
-    (primitive_deriv a ha t).continuousAt
-  have hB : Continuous B := continuous_iff_continuousAt.mpr fun t =>
-    (primitive_deriv b hb t).continuousAt
-  have hK (t : ℝ) : HasDerivAt K ((1 / 2 : ℂ) * (a t * B t - A t * b t)) t :=
-    (primitive_deriv _ ((ha.mul hB).sub (hA.mul hb)) t).const_mul _
-  have hZ (t : ℝ) : HasDerivAt
-      (fun s => C s + K s + (1 / 2 : ℂ) * (A s * B s))
-      (c t + a t * B t) t := by
-    apply (((primitive_deriv c hc t).add (hK t)).add
-      (((primitive_deriv a ha t).mul (primitive_deriv b hb t)).const_mul _)).congr_deriv
-    ring
-  have hEntry (x y z : ℂ) : magnusTriangularExp x y z =
-      !![1, x, z + (1 / 2 : ℂ) * (x * y); 0, 1, y; 0, 0, 1] := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [magnusTriangularExp, magnusTriangular, pow_two, Matrix.mul_apply, Fin.sum_univ_succ]
-  refine ⟨?_, fun t => ?_⟩
-  · rw [hEntry]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [A, B, C, K]
-  · have hProduct :
-        magnusTriangular (a t) (b t) (c t) *
-          magnusTriangularExp (A t) (B t) (C t + K t) =
-          magnusTriangular (a t) (b t) (c t + a t * B t) := by
-      rw [hEntry]
-      ext i j
-      fin_cases i <;> fin_cases j <;>
-        simp [magnusTriangular, Matrix.mul_apply, Fin.sum_univ_succ, add_comm]
-    rw [hProduct]
-    simp_rw [hEntry]
-    refine hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => ?_
-    fin_cases i <;> fin_cases j <;>
-      simp [magnusTriangular, hasDerivAt_const]
-    · exact primitive_deriv a ha t
-    · simpa only [one_div] using hZ t
-    · exact primitive_deriv b hb t
-end Coelestis.QuantumDynamics
+  sorry
 
 end Coelestis.QuantumDynamics

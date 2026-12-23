@@ -2,7 +2,7 @@
 // Each row names targets, relation, evidence, Chinese scope and English scope.
 window.KG.premises = [
   {
-    "targets":["MR-32.6"], "kind":"restricted", "evidence":["MR-32.4"],
+    "targets":["MR-31.6"], "kind":"restricted", "evidence":["MR-31.4"],
     "zh":"零场两支分别取 +Pₛ 和 −Pₛ。正支的右导数与负支的左导数均为 1/[2a(T₀−T)]，两支不能拼成连续的全局平衡选择。",
     "en":"At zero field the branches end at +Pₛ and −Pₛ. The right derivative of the positive branch and the left derivative of the negative branch both equal 1/[2a(T₀−T)]. The branches cannot form a continuous global selection."
   },
@@ -67,12 +67,12 @@ window.KG.premises = [
     "en":"For t > 0, U ≥ 0 and 0 < |x| < 1, choose the unique physical root z ∈ (|x|,1]. A prescribed z still needs checking."
   },
   {
-    "targets":["PS-128.1","PS-128.2","PS-130.3"], "kind":"discharged_by", "evidence":["PS-127.1"],
+    "targets":["PS-57.1","PS-57.2","PS-59.3"], "kind":"discharged_by", "evidence":["PS-56.1"],
     "zh":"方格自回避行走计数的 n 次根有极限。可取该极限为 μ，尚不能据此推出标度指数。",
     "en":"The nth roots of square-lattice walk counts converge. Choose that limit as μ. This alone does not establish the scaling exponent."
   },
   {
-    "targets":["PS-128.2"], "kind":"open_obligation", "evidence":[],
+    "targets":["PS-57.2"], "kind":"open_obligation", "evidence":[],
     "zh":"仍需独立建立中心化对数比余项的可和幂界。",
     "en":"The summable power bound on the centred log-ratio remainder still needs independent justification."
   },
@@ -82,22 +82,22 @@ window.KG.premises = [
     "en":"With the Onsager expansion and an o(√c) remainder, take the finite slope supplied by the expansion."
   },
   {
-    "targets":["AM-56.1"], "kind":"discharged_by", "evidence":["AM-52.2"],
+    "targets":["AM-55.1"], "kind":"discharged_by", "evidence":["AM-51.2"],
     "zh":"若谱带上 c(u)² = mu+k，仿射自能的边界极限给出对应的能移和展宽。驱动方程仍须成立。",
     "en":"For c(u)² = mu+k on the band, the affine self-energy limit supplies the corresponding shift and width. The driven equations are still required."
   },
   {
-    "targets":["AM-56.1","AM-53.2"], "kind":"witness", "evidence":["AM-46.2"],
+    "targets":["AM-55.1","AM-52.2"], "kind":"witness", "evidence":["AM-45.2"],
     "zh":"在连续耦合、局部割线有界等条件下可构造一族驱动解，未验证任意指定的解族。",
     "en":"Continuous coupling with a local secant bound and the stated nonzero conditions gives one driven solution family, not every prescribed family."
   },
   {
-    "targets":["QF-192.2"], "kind":"discharged_by", "evidence":["QF-195.1"],
+    "targets":["QF-140.2"], "kind":"discharged_by", "evidence":["QF-143.1"],
     "zh":"对具有共同因子的 Mellin 边界系数，取 x = 2πω 可得到所需模比。",
     "en":"For Mellin boundary coefficients with a common factor, x = 2πω gives the required amplitude ratio."
   },
   {
-    "targets":["QF-192.2"], "kind":"physical_assumption", "evidence":["QF-146.3"],
+    "targets":["QF-140.2"], "kind":"physical_assumption", "evidence":["QF-94.3"],
     "zh":"Abel 系数的应用仍要求模平方之差为 1。模比本身不提供归一化。",
     "en":"The Abel application still assumes a difference of squared norms equal to one. The ratio alone does not supply normalization."
   },

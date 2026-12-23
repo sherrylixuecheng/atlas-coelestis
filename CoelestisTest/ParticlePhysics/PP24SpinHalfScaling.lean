@@ -23,7 +23,7 @@ example :
         (𝓝[>] 0) (𝓝 (0 : ℂ))) ∧ ((1 / 2 : ℝ) * 0 = 2 * (1 / 2 : ℝ) * (0 / 2)) := by
   have h := pp24_spin_half_trace_convolution_scaling
     (0 : Lorentz.Vector) 0 0 0 (beam 1 1) (beam 0 (-1)) (1 / 2)
-    (fun _ => 0) (0 : Fin 1 ⊕ Fin 3) (0 : Fin 1 ⊕ Fin 3)
+    (fun _ => 0) (Sum.inl 0 : Fin 1 ⊕ Fin 3) (Sum.inl 0 : Fin 1 ⊕ Fin 3)
     (BoundedContinuousFunction.const ℝ (0 : ℝ))
     (by norm_num [disDot, beam, minkowskiMatrix.as_diagonal, Fintype.sum_sum_type,
       Fin.sum_univ_succ, Matrix.diagonal_apply])

@@ -146,8 +146,9 @@ def poleAverageCenteredConstraintLinear :
     poleAverageCenteredConstraintLinear f z =
       poleAverageLinear (sphereFrameCentered f) z +
         ((sphereFrameCentered f) z) / 2 := by
+  -- PORT (rc2): `coeFnLinearMap_apply` is deprecated and no longer `@[simp]`; unfold the map.
   simp [poleAverageCenteredConstraintLinear, div_eq_mul_inv, add_comm,
-    ContinuousMap.coeFnLinearMap_apply] -- PORT (rc2): no longer `@[simp]` (deprecated)
+    ContinuousMap.coeFnLinearMap]
   ring_nf
 
 theorem mem_continuousSphereGreatCircleConstraintSubmodule_iff_poleAverageCenteredConstraint

@@ -3,7 +3,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
-# Cahn solute drag: maximum drag force and the critical mobility product
+# MK-47 · Cahn solute drag: maximum drag force and the critical mobility product
 
 **Theory.** Cahn (1962) interpolated the impurity-drag force on a moving grain boundary between
 the low-velocity (linear) and high-velocity (`1/v`) limits as

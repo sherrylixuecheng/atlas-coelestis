@@ -20,11 +20,11 @@ example : partialTraceB (1 : CMatrix (Bool × Bool)) true true = 2 := by
   simp [partialTraceB, Fintype.sum_bool] <;> norm_num
 
 /-- Kraus operators of the completely dephasing qubit channel: the projectors `|j⟩⟨j|`. -/
-noncomputable def dephasingKraus (j : Bool) : CMatrix Bool :=
+private noncomputable def dephasingKraus (j : Bool) : CMatrix Bool :=
   Matrix.diagonal fun k => if k = j then 1 else 0
 
 /-- The dephasing projectors satisfy the completeness relation `Σ_j K_j† K_j = 1`. -/
-theorem dephasingKraus_complete : ∑ j, star (dephasingKraus j) * dephasingKraus j = 1 := by
+private theorem dephasingKraus_complete : ∑ j, star (dephasingKraus j) * dephasingKraus j = 1 := by
   ext k l
   cases k <;> cases l <;>
     simp [dephasingKraus, Fintype.sum_bool, Matrix.star_eq_conjTranspose,

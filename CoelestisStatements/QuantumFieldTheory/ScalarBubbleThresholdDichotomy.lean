@@ -27,10 +27,6 @@ theorem scalar_bubble_unequal_mass_threshold_dichotomy
     (s ≤ (m₁ + m₂) ^ 2 ∧
       Tendsto (unequalBubbleJump m₁ m₂ s) (𝓝[>] 0) (𝓝 0) ∧
       unequalBubbleDiscLimit m₁ m₂ s = 0) := by
-  rcases lt_or_ge ((m₁ + m₂) ^ 2) s with hs | hs
-  · left
-    exact ⟨hs, scalar_bubble_unequal_mass_cut_physical_signature m₁ m₂ s hm₁ hm₂ hs⟩
-  · right
-    exact ⟨hs, scalar_bubble_unequal_mass_cut_vanishes_at_or_below_threshold m₁ m₂ s hm₁ hm₂ hs⟩
+  sorry
 
 end Coelestis.QuantumFieldTheory

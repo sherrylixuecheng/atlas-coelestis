@@ -112,7 +112,7 @@ theorem det_updateRow_swap (N : Matrix V V S) {u v : V} (huv : u ≠ v) :
       · simp [hN3, updateRow_apply, huv, huv.symm, Pi.single_apply, hju, hjv,
           Ne.symm hju, Ne.symm hjv]
   rw [key, Equiv.Perm.sign_swap huv] at hperm
-  simp at hperm ⊢
+  simp only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_one_mul] at hperm
   rw [hperm, neg_neg]
 
 /-- 引理 4：同时改动两行时行列式的多线性展开（四项）。 -/

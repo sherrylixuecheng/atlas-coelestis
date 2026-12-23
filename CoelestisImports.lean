@@ -157,7 +157,8 @@ import LiebThirring.Theorems.StabilityOfMatter
 import LiebThirring.Theorems.StabilityOfMatterReal
 import QuantumInfo.Operators.Unitary
 import PhyslibAlpha.QuantumMechanics.Hydrogen.FineStructure
-import PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.Realization.FieldStrength
+import PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.AdjointFamily.GaugeLaw
+import PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.AdjointFamily.CovariantDeriv
 import PhyslibAlpha.Mathematics.TauCeti.Analysis.InnerProductSpace.CourantFischer
 import Physlib.QuantumMechanics.PoschlTeller.Scattering
 import Physlib.ClassicalMechanics.Pendulum.SimplePendulum.SmallAngle
@@ -165,6 +166,7 @@ import Physlib.ClassicalMechanics.Pendulum.SimplePendulum.Solution
 import Physlib.ClassicalMechanics.Pendulum.SimplePendulum.PeriodFormula
 import Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic
 import Physlib.ClassicalMechanics.DampedHarmonicOscillator.Solution
+import Physlib.ClassicalMechanics.HarmonicOscillator.Solution.Basic
 import PhyslibAlpha.ClassicalMechanics.OrbitalMechanics.Hohmann.Dynamics.PublicStatement
 import PhyslibAlpha.ClassicalMechanics.OrbitalMechanics.Hohmann.Optimality.PublicStatement
 import PhyslibAlpha.ClassicalMechanics.NortonDome.Determinism
@@ -181,8 +183,8 @@ import PhyslibAlpha.ClassicalFieldTheory.WaveEquation.Kirchhoff.Propagator
 import PhyslibAlpha.ClassicalFieldTheory.WaveEquation.Poincare
 import Physlib.Relativity.LorentzGroup.Restricted.FromBoostRotation
 import Physlib.Relativity.LorentzAlgebra.ExponentialMap
-import PhyslibAlpha.Relativity.LorentzGroup.Invariants.RankTwo
-import PhyslibAlpha.Relativity.LorentzGroup.Invariants.RankFour
+import PhyslibAlpha.Relativity.Tensors.ComplexTensor.Metrics.Basic
+import PhyslibAlpha.Relativity.Tensors.ComplexTensor.Vector.ContractionTensor
 import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.EssentialSpectrum.Weyl
 import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.AnalyticVector.Nelson
 import PhyslibAlpha.ClassicalFieldTheory.KleinGordon.Solution

@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.RamseyFringes
 
 /-!
-# Tests for AM-21 · Ramsey separated oscillatory fields
+# Tests for AM-20 · Ramsey separated oscillatory fields
 
 1. **The hypotheses can hold together** (the statements are not vacuous): `Ω = 1` is a nonzero
    Rabi frequency; `Ω = 1`, `τ = π/2` is a pair of `π/2` pulses (`Ωτ = π/2`); `T = 1 > 0` is a

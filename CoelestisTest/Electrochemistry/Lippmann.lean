@@ -24,13 +24,13 @@ open Filter ChemPaperLib.Thermodynamics.GibbsDuhem
 open scoped Topology
 
 /-- Surface excess energy of a constant-capacitance double layer with one adsorbed species. -/
-noncomputable def capU (T₀ γ₀ μ₀ C : ℝ) (y : State (Option Unit)) : ℝ :=
+private noncomputable def capU (T₀ γ₀ μ₀ C : ℝ) (y : State (Option Unit)) : ℝ :=
   T₀ * y.1 + γ₀ * y.2.1 + μ₀ * y.2.2 (some ()) + (y.2.2 none) ^ 2 / (2 * C * y.2.1)
 
 /-- States of positive area. -/
-def posArea : Set (State (Option Unit)) := {y | 0 < y.2.1}
+private def posArea : Set (State (Option Unit)) := {y | 0 < y.2.1}
 
-theorem capU_extensive (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) :
+private theorem capU_extensive (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) :
     ExtensiveOn (capU T₀ γ₀ μ₀ C) posArea where
   isOpen := isOpen_lt continuous_const (continuous_fst.comp continuous_snd)
   smul_mem := fun y hy a ha => by
@@ -44,7 +44,7 @@ theorem capU_extensive (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) :
     have : y.2.1 ≠ 0 := hy'.ne'
     field_simp
 
-theorem capU_hasFDerivAt (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) (y : State (Option Unit))
+private theorem capU_hasFDerivAt (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) (y : State (Option Unit))
     (hy : 0 < y.2.1) :
     HasFDerivAt (capU T₀ γ₀ μ₀ C)
       (T₀ • ContinuousLinearMap.fst ℝ ℝ _ +
@@ -87,7 +87,7 @@ theorem capU_hasFDerivAt (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) (y : State (Opt
 
 /-- Test 2a (known answer): the intensive variables of the constant-capacitance model are
 `T = T₀`, `-γ = -(γ₀ - q² / (2 C A²))`, `E = q / (C A)` and `μ = μ₀`. -/
-theorem capU_intensive (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) (y : State (Option Unit))
+private theorem capU_intensive (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) (y : State (Option Unit))
     (hy : 0 < y.2.1) :
     intensiveVariables (capU T₀ γ₀ μ₀ C) y =
       (T₀, -(γ₀ - (y.2.2 none) ^ 2 / (2 * C * y.2.1 ^ 2)),
@@ -99,13 +99,13 @@ theorem capU_intensive (T₀ γ₀ μ₀ C : ℝ) (hC : 0 < C) (y : State (Optio
   · rcases o with _ | ⟨⟩ <;> simp
 
 /-- The equilibrium path at unit area: charge `C e` at electrode potential `e`. -/
-def capPath (C S₀ n₀ : ℝ) (e : ℝ) : State (Option Unit) :=
+private def capPath (C S₀ n₀ : ℝ) (e : ℝ) : State (Option Unit) :=
   (S₀, 1, fun o => o.elim (C * e) (fun _ => n₀))
 
 /-- The interfacial tension along the path. -/
-noncomputable def capGamma (γ₀ C : ℝ) (e : ℝ) : ℝ := γ₀ - C / 2 * e ^ 2
+private noncomputable def capGamma (γ₀ C : ℝ) (e : ℝ) : ℝ := γ₀ - C / 2 * e ^ 2
 
-theorem capPath_hasDerivAt (C S₀ n₀ e : ℝ) :
+private theorem capPath_hasDerivAt (C S₀ n₀ e : ℝ) :
     HasDerivAt (capPath C S₀ n₀) ((0 : ℝ), (0 : ℝ), fun o => o.elim C (fun _ => 0)) e := by
   refine (hasDerivAt_const e S₀).prodMk ((hasDerivAt_const e (1 : ℝ)).prodMk ?_)
   rw [hasDerivAt_pi]
@@ -114,7 +114,7 @@ theorem capPath_hasDerivAt (C S₀ n₀ e : ℝ) :
   · simpa using (hasDerivAt_id' e).const_mul C
   · simpa using hasDerivAt_const e n₀
 
-theorem capPath_intensive (T₀ γ₀ μ₀ C S₀ n₀ : ℝ) (hC : 0 < C) (e : ℝ) :
+private theorem capPath_intensive (T₀ γ₀ μ₀ C S₀ n₀ : ℝ) (hC : 0 < C) (e : ℝ) :
     intensiveVariables (capU T₀ γ₀ μ₀ C) (capPath C S₀ n₀ e) =
       (T₀, -capGamma γ₀ C e, fun o => o.elim e (fun _ => μ₀)) := by
   rw [capU_intensive T₀ γ₀ μ₀ C hC _ (by simp [capPath])]
@@ -127,6 +127,54 @@ theorem capPath_intensive (T₀ γ₀ μ₀ C S₀ n₀ : ℝ) (hC : 0 < C) (e :
     · simp only [capPath, Option.elim]
       field_simp
     · rfl
+
+private theorem capGamma_hasDerivAt (γ₀ C e : ℝ) : HasDerivAt (capGamma γ₀ C) (-(C * e)) e := by
+  unfold capGamma
+  convert ((hasDerivAt_id' e).pow 2).const_mul (C / 2) |>.const_sub γ₀ using 1
+  ring
+
+/-- Known answer: at `γ₀ = 1`, `C = 1/5`, the tension at `e = 1/2` is `1 - 1/40`. -/
+example : capGamma 1 (1 / 5) (1 / 2) = 1 - 1 / 40 := by
+  norm_num [capGamma]
+
+/-- EC-19.1 on the model with `C = 1/5`: the interfacial Gibbs adsorption equation along the
+equilibrium path, with every hypothesis discharged. -/
+example (T₀ γ₀ μ₀ S₀ n₀ E : ℝ) :=
+  interfacial_gibbs_adsorption (capU_extensive T₀ γ₀ μ₀ (1 / 5) (by norm_num))
+    (fun y hy => (capU_hasFDerivAt T₀ γ₀ μ₀ (1 / 5) (by norm_num) y hy).differentiableAt
+      |>.differentiableWithinAt)
+    (x := capPath (1 / 5) S₀ n₀) (t := E)
+    (dq := ((0 : ℝ), -(-((1 / 5 : ℝ) * E)), fun o => o.elim (1 : ℝ) (fun _ => 0)))
+    (by simp [posArea, capPath]) (by simp [capPath]) (capPath_hasDerivAt (1 / 5) S₀ n₀ E)
+    (by
+      have hfun : intensiveVariables (capU T₀ γ₀ μ₀ (1 / 5)) ∘ capPath (1 / 5) S₀ n₀ =
+          fun e => (T₀, -capGamma γ₀ (1 / 5) e, fun o => o.elim e (fun _ => μ₀)) :=
+        funext (capPath_intensive T₀ γ₀ μ₀ (1 / 5) S₀ n₀ (by norm_num))
+      rw [hfun]
+      refine (hasDerivAt_const E T₀).prodMk
+        ((capGamma_hasDerivAt γ₀ (1 / 5) E).neg.prodMk ?_)
+      rw [hasDerivAt_pi]
+      intro o
+      cases o with
+      | none => exact hasDerivAt_id' E
+      | some i => simpa using hasDerivAt_const E μ₀)
+
+/-- EC-19.3 on the model with `C = 1/5`: the second derivative of the tension is `-C`. -/
+example (γ₀ E : ℝ) : HasDerivAt (deriv (capGamma γ₀ (1 / 5))) (-(1 / 5)) E :=
+  capacitance_eq_neg_second_deriv (σ := fun e => (1 / 5 : ℝ) * e)
+    (Eventually.of_forall fun e => capGamma_hasDerivAt γ₀ (1 / 5) e)
+    (by simpa using (hasDerivAt_id' E).const_mul (1 / 5 : ℝ))
+
+/-- EC-19.4 on the model: the tension is stationary at the potential of zero charge. -/
+example (γ₀ : ℝ) : deriv (capGamma γ₀ (1 / 5)) 0 = 0 :=
+  (electrocapillary_max_at_pzc (σ := fun e => (1 / 5 : ℝ) * e)
+    (capGamma_hasDerivAt γ₀ (1 / 5) 0)).1.mpr (by norm_num)
+
+/-- EC-19.6 on the model: the parabola gives `γ(1/2) = γ(0) - 1/40` for `C = 1/5`. -/
+example (γ₀ : ℝ) : capGamma γ₀ (1 / 5) (1 / 2) = capGamma γ₀ (1 / 5) 0 - 1 / 40 := by
+  rw [(parabolic_electrocapillary (γ := capGamma γ₀ (1 / 5)) (C := 1 / 5) (Epzc := 0)
+    (fun e => by rw [sub_zero]; exact capGamma_hasDerivAt γ₀ (1 / 5) e)).1 (1 / 2)]
+  norm_num
 
 /-- Test 1: every hypothesis of `lippmann_equation` holds for the constant-capacitance model,
 so the statement is not vacuous. -/

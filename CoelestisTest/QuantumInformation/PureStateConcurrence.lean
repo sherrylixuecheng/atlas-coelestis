@@ -15,12 +15,12 @@ namespace Coelestis.QuantumInformation.ConcurrenceTest
 open Coelestis.QuantumInformation
 
 /-- The Bell state `(|00⟩ + |11⟩)/√2`. -/
-noncomputable def bell : Fin 2 × Fin 2 → ℂ := fun p => if p.1 = p.2 then ((√2)⁻¹ : ℝ) else 0
+private noncomputable def bell : Fin 2 × Fin 2 → ℂ := fun p => if p.1 = p.2 then ((√2)⁻¹ : ℝ) else 0
 
 /-- The product state `|0⟩ ⊗ (|0⟩ + |1⟩)`. -/
-def prod0plus : Fin 2 × Fin 2 → ℂ := fun p => if p.1 = 0 then 1 else 0
+private def prod0plus : Fin 2 × Fin 2 → ℂ := fun p => if p.1 = 0 then 1 else 0
 
-theorem bell_concurrence : pureConcurrence bell = 1 := by
+private theorem bell_concurrence : pureConcurrence bell = 1 := by
   have h2 : (√2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have hD : bell (0, 0) * bell (1, 1) - bell (0, 1) * bell (1, 0) = ((1 / 2 : ℝ) : ℂ) := by
     simp only [bell]
@@ -39,7 +39,7 @@ example : ‖∑ i, ∑ j, bell i * ckwSpinFlipOp i j * bell j‖ = 1 := by
   rw [← pureConcurrence_eq_spinFlip, bell_concurrence]
 
 /-- Non-vacuity: `|0⟩ ⊗ (|0⟩ + |1⟩)` is a product state. -/
-theorem prod_isProduct : IsProductState prod0plus :=
+private theorem prod_isProduct : IsProductState prod0plus :=
   ⟨![1, 0], ![1, 1], fun i j => by fin_cases i <;> fin_cases j <;> simp [prod0plus]⟩
 
 /-- Known answer: its concurrence is zero. -/

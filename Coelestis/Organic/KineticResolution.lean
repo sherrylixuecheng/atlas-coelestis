@@ -3,10 +3,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
-# OR-10 · Kinetic resolution: conversion, selectivity factor and enantiomeric excess (proof)
+# OR-09 · Kinetic resolution: conversion, selectivity factor and enantiomeric excess (proof)
 
 Proofs of the statements in `CoelestisStatements/Organic/KineticResolution.lean`, under the same
-names. Catalogue id OR-10.
+names. Catalogue id OR-09.
 
 **Proof sketch.** First-order decay: `x(s) e^{k s}` has derivative `0`, so `x t = x 0 · e^{−k t}`.
 With a racemic start `x_F 0 = x_S 0 = x₀`, one has `(1 − C)(1 − ee) = x_F/x₀ = e^{−k_F t}` and

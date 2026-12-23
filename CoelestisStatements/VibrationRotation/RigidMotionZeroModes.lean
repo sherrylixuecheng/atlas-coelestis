@@ -37,7 +37,7 @@ Not covered: equality of the rank with `3N − 6` (a nondegenerate minimum), mas
 Eckart frame (VR-02), the Wilson GF correspondence of nonzero modes (VR-17), the classification
 of the stationary point, and anything beyond the Hessian at a single point.
 
-Related: QF-123 (`goldstone_hessian_zero_mode`), the generic symmetry zero-mode lemma used for the
+Related: QF-73 (`goldstone_hessian_zero_mode`), the generic symmetry zero-mode lemma used for the
 rotations; MD-03 (equivariance).
 
 Catalogue id: VR-24 (extension of VR-01). Written by Claude Opus 5.5 medium.

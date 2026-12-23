@@ -12,7 +12,7 @@ open scoped Matrix
 namespace Coelestis.CondensedMatter
 
 /-- Orbital `m` of the triangle is site `m / 2` with spin bit `m % 2`. -/
-def triangleModes : Fin 6 ≃ Fin 3 × Bool where
+private def triangleModes : Fin 6 ≃ Fin 3 × Bool where
   toFun m := (⟨m.val / 2, by omega⟩, decide (m.val % 2 = 1))
   invFun p := ⟨2 * p.1.val + (if p.2 then 1 else 0), by
     have := p.1.isLt
@@ -25,35 +25,35 @@ def triangleModes : Fin 6 ≃ Fin 3 × Bool where
     fin_cases a <;> cases b <;> rfl
 
 /-- Unit hopping between distinct sites of the triangle. -/
-def triangleHopping (i j : Fin 3) : ℝ := if i = j then 0 else 1
+private def triangleHopping (i j : Fin 3) : ℝ := if i = j then 0 else 1
 
-theorem triangleModes_order : ∀ a b : Fin 6, (triangleModes a).1 < (triangleModes b).1 → a < b := by
+private theorem triangleModes_order : ∀ a b : Fin 6, (triangleModes a).1 < (triangleModes b).1 → a < b := by
   decide
 
-theorem triangle_enum_card (i : Fin 3) : Fintype.card {j : Fin 3 // j ≠ i} = Fintype.card (Fin 2) := by
+private theorem triangle_enum_card (i : Fin 3) : Fintype.card {j : Fin 3 // j ≠ i} = Fintype.card (Fin 2) := by
   fin_cases i <;> rfl
 
 /-- An enumeration of the two occupied sites around each hole. -/
-noncomputable def triangleEnum (i : Fin 3) : Fin 2 ≃ {j : Fin 3 // j ≠ i} :=
+private noncomputable def triangleEnum (i : Fin 3) : Fin 2 ≃ {j : Fin 3 // j ≠ i} :=
   (Fintype.equivOfCardEq (triangle_enum_card i)).symm
 
-instance triangle_sector_nonempty : Nonempty (OneHoleDownSector (ι := Fin 3) 0) :=
+private instance triangle_sector_nonempty : Nonempty (OneHoleDownSector (ι := Fin 3) 0) :=
   ⟨⟨0, ⟨fun _ => false, by simp [oneHoleDownCount]⟩⟩⟩
 
-theorem triangleHopping_symm (i j : Fin 3) : triangleHopping i j = triangleHopping j i := by
+private theorem triangleHopping_symm (i j : Fin 3) : triangleHopping i j = triangleHopping j i := by
   unfold triangleHopping
   by_cases h : i = j
   · simp [h]
   · simp [h, Ne.symm h]
 
-theorem triangleHopping_nonneg (i j : Fin 3) : 0 ≤ triangleHopping i j := by
+private theorem triangleHopping_nonneg (i j : Fin 3) : 0 ≤ triangleHopping i j := by
   unfold triangleHopping
   split <;> norm_num
 
-theorem triangleHopping_pos (i j : Fin 3) (hij : i ≠ j) : 0 < triangleHopping i j := by
+private theorem triangleHopping_pos (i j : Fin 3) (hij : i ≠ j) : 0 < triangleHopping i j := by
   simp [triangleHopping, hij]
 
-theorem triangle_site_connected (i j : Fin 3) :
+private theorem triangle_site_connected (i j : Fin 3) :
     Relation.ReflTransGen (fun a b => 0 < triangleHopping a b) i j := by
   by_cases h : i = j
   · subst h
@@ -62,7 +62,7 @@ theorem triangle_site_connected (i j : Fin 3) :
 
 /-- Non-vacuity: every hypothesis of the headline holds on the triangle in the
 sector with no `true` spins. -/
-theorem nagaoka_triangle_applies :
+private theorem nagaoka_triangle_applies :
     ∃ (k : ℝ) (p : Fin 3 → ℝ), (∀ i, 0 < p i) ∧
       (∀ i, ∑ j, triangleHopping i j * p j = k * p i) ∧
       ∀ v : OneHoleDownSector (ι := Fin 3) 0 → ℝ,
@@ -81,17 +81,17 @@ theorem nagaoka_triangle_applies :
     (oneHole_complete_graph_sector_connected triangleHopping triangleHopping_pos 0)
 
 /-- Hole at site 0, spins `false` on sites 1 and 2. -/
-def triangleSource : (i : Fin 3) × oneHoleSpinConfig i := ⟨0, fun _ => false⟩
+private def triangleSource : (i : Fin 3) × oneHoleSpinConfig i := ⟨0, fun _ => false⟩
 
 /-- Hole at site 1, spins `false` on sites 0 and 2. -/
-def triangleTarget : (i : Fin 3) × oneHoleSpinConfig i := ⟨1, fun _ => false⟩
+private def triangleTarget : (i : Fin 3) × oneHoleSpinConfig i := ⟨1, fun _ => false⟩
 
-theorem triangleSource_occupation : oneHoleOccupation triangleModes triangleSource = {2, 4} := by
+private theorem triangleSource_occupation : oneHoleOccupation triangleModes triangleSource = {2, 4} := by
   ext m
   rw [mem_oneHoleOccupation]
   fin_cases m <;> simp [triangleModes, triangleSource]
 
-theorem triangleTarget_occupation : oneHoleOccupation triangleModes triangleTarget = {0, 4} := by
+private theorem triangleTarget_occupation : oneHoleOccupation triangleModes triangleTarget = {0, 4} := by
   ext m
   rw [mem_oneHoleOccupation]
   fin_cases m <;> simp [triangleModes, triangleTarget]
@@ -99,7 +99,7 @@ theorem triangleTarget_occupation : oneHoleOccupation triangleModes triangleTarg
 /-- Known answer: the electron on orbital 2 (site 1) hops into the hole at site 0.
 The projected U = ∞ Hamiltonian has matrix element `+T = 1` between the occupation sets
 `{2, 4}` and `{0, 4}`; in the hole gauge `(-1)^1 (-1)^0` this is `-1`. -/
-theorem nagaoka_triangle_known_entry :
+private theorem nagaoka_triangle_known_entry :
     nagaokaHamiltonian triangleModes triangleHopping {0, 4} {2, 4} = 1 := by
   have h := nagaoka_hamiltonian_entry triangleModes triangleModes_order triangleHopping
     (fun i => by simp [triangleHopping]) triangleSource triangleTarget

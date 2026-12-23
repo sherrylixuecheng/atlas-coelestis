@@ -3,8 +3,6 @@ import TetraStereo.OneCenter.LocalizedActualNearestCompoundReadings
 import TetraStereo.OneCenter.LocalizedPhysicalPseudoEndToEnd
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -577,7 +575,7 @@ theorem exists_actualSlot_compoundReading_stageFor_signed_of_physicalAtom
       (ActualReaderPhysicalBranchInverse.topTarget_current input c)
   obtain ⟨index, ligandEq⟩ :=
     (input.certified.detectedOneCenterMolecule centerT).ligandAtom_surjective
-      oAtom (by simpa [centerT] using! adjacent)
+      oAtom (by have simplified := adjacent; simp [centerT] at simplified ⊢; exact simplified)
   have ligandEq' : input.certified.canonicalLigandAtom centerT index = oAtom := ligandEq
   let slot : Fin 4 := alpha.symm index
   have oObserved : (frame.cursorAt slot).occurrence.1.node.current? = some oAtom := by
@@ -813,11 +811,9 @@ theorem exists_pair_throughRule5_signed_pseudo_of_physicalMirrorTransport
       ((localizedPhysicalCompoundFrameKeyOfComputed input
         input.certified.detectedMultiCenterMolecule domain.graphEq c frame' frameComputed'
         (alpha'.symm j)).prior.references) true := by
-    simpa [localizedPhysicalCompoundFrameKeyOfComputed,
-      LocalizedActualPhysicalKeySeparation.frameSlotKey,
-      localizedPhysicalCompoundFrameView,
-      LocalizedActualPhysicalKeySeparation.actualPhysicalView,
-      hOcc] using! shapeFrame
+    have simplified := shapeFrame
+    simp [localizedPhysicalCompoundFrameKeyOfComputed, LocalizedActualPhysicalKeySeparation.frameSlotKey, localizedPhysicalCompoundFrameView, LocalizedActualPhysicalKeySeparation.actualPhysicalView, hOcc] at simplified ⊢
+    exact simplified
 
   obtain ⟨leftReading, rightReading, leftRule5Eq, rightRule5Eq, priorTieF197, relation⟩ :=
     forward shapeF197

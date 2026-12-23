@@ -1,4 +1,5 @@
 import Mathlib
+import CoelestisStatements.QuantumInformation.GottesmanKnill
 set_option autoImplicit false
 namespace Coelestis.QuantumInformation
 open scoped Matrix

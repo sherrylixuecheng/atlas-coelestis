@@ -63,16 +63,18 @@ theorem P_succ (k : ℕ) (t : ℝ) (a b : α) :
         ∑ i, J.rate i a * J.P k (t - s) (J.next i a) b := rfl
 
 theorem continuous_P (k : ℕ) : ∀ a b : α, Continuous fun t => J.P k t a b := by
+  -- The no-jump term, elaborated on its own so that unification does not unfold it.
+  have hstay : ∀ a b : α,
+      Continuous fun t : ℝ => Real.exp (-(J.q a * t)) * (if a = b then (1 : ℝ) else 0) :=
+    fun a b => by fun_prop
   induction k with
   | zero =>
     intro a b; simp only [P_zero]
-    show Continuous fun t => Real.exp (-(J.q a * t)) * (if a = b then (1 : ℝ) else 0)
-    fun_prop
+    exact hstay a b
   | succ k ih =>
       intro a b
       simp only [P_succ]
-      refine Continuous.add
-        (f := fun t => Real.exp (-(J.q a * t)) * (if a = b then (1 : ℝ) else 0)) (by fun_prop) ?_
+      refine (hstay a b).add ?_
       have hF : Continuous (Function.uncurry fun (t s : ℝ) => Real.exp (-(J.q a * s)) *
           ∑ i, J.rate i a * J.P k (t - s) (J.next i a) b) := by
         refine Continuous.mul (by fun_prop) (continuous_finsetSum _ fun i _ => ?_)

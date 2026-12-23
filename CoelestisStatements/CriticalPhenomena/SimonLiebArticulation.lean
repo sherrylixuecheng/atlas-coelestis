@@ -32,4 +32,15 @@ theorem simon_lieb_articulation_factorization {L R : Type*} [Fintype L] [Fintype
       (∑ x, wL b x) * ∑ y, wR b y * v y) / Z
     AB = AM * MB := by
   sorry
+
+theorem simon_lieb_articulation_zero_observable {L R : Type*} [Fintype L] [Fintype R]
+    (flipL : L ≃ L) (flipR : R ≃ R)
+    (wL : Bool → L → ℝ) (wR : Bool → R → ℝ)
+    (hL : ∀ x, wL false x = wL true (flipL x))
+    (hR : ∀ y, wR false y = wR true (flipR y))
+    (hZL : ∑ x, wL true x ≠ 0) (hZR : ∑ y, wR true y ≠ 0) :
+    ((∑ b : Bool, (if b then 1 else -1) * (∑ x, wL b x) * ∑ y, wR b y) /
+      (∑ b : Bool, (∑ x, wL b x) * (∑ y, wR b y))) = 0 ∧
+      (∑ b : Bool, (∑ x, wL b x) * (∑ y, wR b y)) ≠ 0 := by
+  sorry
 end Coelestis.CriticalPhenomena

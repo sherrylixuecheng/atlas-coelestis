@@ -56,7 +56,7 @@ intermediate value theorem: `F_k(0) = (n − k)β_n > 0` and `F_k(b) < 0` for la
 and charge balance (AN-01); a closed form of the maximiser for `n ≥ 3`; error bounds for the
 approximation `h*² ≈ K_k K_{k+1}`.
 
-Catalogue id: EG-14 (extension of EG-01). Written by Claude Opus 5.5 medium.
+Catalogue id: EG-12 (extension of EG-01). Written by Claude Opus 5.5 medium.
 Source to be checked (Bjerrum's speciation fractions; triage cites Bjerrum 1914 and Butler 1964,
 not verified here).
 -/

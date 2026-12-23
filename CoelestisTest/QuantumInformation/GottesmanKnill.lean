@@ -45,10 +45,10 @@ example : (gkGateUpdate (GkGate.cnot (0 : Fin 3) 1 (by decide)) ((0 : ZMod 4), !
     = 2 := by decide
 
 /-- The Bell circuit: `H` on qubit 0, then CNOT with control 0 and target 1. -/
-def gkBellCircuit : List (GkGate 2) := [GkGate.h 0, GkGate.cnot 0 1 (by decide)]
+private def gkBellCircuit : List (GkGate 2) := [GkGate.h 0, GkGate.cnot 0 1 (by decide)]
 
 /-- The input generators `Z_0`, `Z_1` of `|00⟩`. -/
-def gkZGens : Fin 2 → ZMod 4 × (Fin 2 → Fin 4) :=
+private def gkZGens : Fin 2 → ZMod 4 × (Fin 2 → Fin 4) :=
   fun i => ((0 : ZMod 4), Function.update (fun _ => (0 : Fin 4)) i 3)
 
 /-- Classical update: `Z ⊗ I ↦ X ⊗ X` and `I ⊗ Z ↦ Z ⊗ Z`. -/

@@ -34,7 +34,7 @@ example (N V : ℕ) :
   have hz : clusterOp (0 : Matrix (Fin V) (Fin N) ℂ) = 0 := by simp [clusterOp]
   simp [hz, refDet]
 
-theorem refOrb_orth (N V : ℕ) :
+private theorem refOrb_orth (N V : ℕ) :
     ∀ a b, star (refOrb N V a) ⬝ᵥ refOrb N V b = if a = b then 1 else 0 := by
   intro a b
   by_cases h : a = b
@@ -42,7 +42,7 @@ theorem refOrb_orth (N V : ℕ) :
   · simp [refOrb, dotProduct, Pi.single_apply, Fin.castAdd_inj, h, Ne.symm h]
 
 /-- Test 1b: the hypotheses of `thouless_slater_state` hold for `Ψ = |Φ₀⟩`. -/
-theorem refDet_hyp (N V : ℕ) :
+private theorem refDet_hyp (N V : ℕ) :
     IsNState N (WithLp.toLp 2 (refDet N V) : Fock (N + V)) ∧
       rdm1 (WithLp.toLp 2 (refDet N V) : Fock (N + V)) *
           rdm1 (WithLp.toLp 2 (refDet N V) : Fock (N + V)) =
@@ -65,7 +65,7 @@ example (N V : ℕ) : ∃! t : Matrix (Fin V) (Fin N) ℂ, ∃ c : ℂ, c ≠ 0 
 /-! ### Two spin orbitals, one electron -/
 
 /-- Test 2a (known answer): `exp(t c₁† c₀)|{0}⟩ = |{0}⟩ + t |{1}⟩`. -/
-theorem exp_clusterOp_one_one (t : Matrix (Fin 1) (Fin 1) ℂ) :
+private theorem exp_clusterOp_one_one (t : Matrix (Fin 1) (Fin 1) ℂ) :
     NormedSpace.exp (clusterOp t) *ᵥ refDet 1 1 =
       Pi.single ({0} : Finset (Fin 2)) 1 + t 0 0 • Pi.single ({1} : Finset (Fin 2)) 1 := by
   rw [exp_clusterOp_mulVec_refDet, strV_succ, strV_zero, vac, creV, Fin.sum_univ_two,
@@ -73,15 +73,15 @@ theorem exp_clusterOp_one_one (t : Matrix (Fin 1) (Fin 1) ℂ) :
   simp [thoulessOrb, jwSign, below]
 
 /-- The rotated orbital `cos θ e₀ + sin θ e₁`. -/
-noncomputable def rotOrb1 (θ : ℝ) : Fin 1 → Fin (1 + 1) → ℂ :=
+private noncomputable def rotOrb1 (θ : ℝ) : Fin 1 → Fin (1 + 1) → ℂ :=
   fun _ => ![(Real.cos θ : ℂ), (Real.sin θ : ℂ)]
 
-theorem occBlock_rotOrb1 (θ : ℝ) : occBlock (rotOrb1 θ) = !![(Real.cos θ : ℂ)] := by
+private theorem occBlock_rotOrb1 (θ : ℝ) : occBlock (rotOrb1 θ) = !![(Real.cos θ : ℂ)] := by
   ext i b
   fin_cases i; fin_cases b
   rfl
 
-theorem amplitude_rotOrb1 (θ : ℝ) (hθ : Real.cos θ ≠ 0) :
+private theorem amplitude_rotOrb1 (θ : ℝ) (hθ : Real.cos θ ≠ 0) :
     virBlock (rotOrb1 θ) * (occBlock (rotOrb1 θ))⁻¹ = !![(Real.tan θ : ℂ)] := by
   have hc : (Real.cos θ : ℂ) ≠ 0 := by exact_mod_cast hθ
   have hinv : (occBlock (rotOrb1 θ))⁻¹ = !![(Real.cos θ : ℂ)⁻¹] := by

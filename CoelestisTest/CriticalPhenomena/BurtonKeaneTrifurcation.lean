@@ -24,7 +24,7 @@ example : bkTranslate (1, 2) (0, 0) = (1, 2) := by simp [bkTranslate]
 
 -- The counting lemma is sharp on the star with three leaves: the centre `0` is a branch point
 -- relative to the leaves `{1, 2, 3}`, and `1 + 2 = 3`.
-def bkTestStarGraph : SimpleGraph (Fin 4) := SimpleGraph.fromRel fun i j ↦ i = 0 ∧ j ≠ 0
+private def bkTestStarGraph : SimpleGraph (Fin 4) := SimpleGraph.fromRel fun i j ↦ i = 0 ∧ j ≠ 0
 
 example : IsBranchPoint bkTestStarGraph {1, 2, 3} 0 := by
   have hadj : ∀ j : Fin 4, j ≠ 0 → bkTestStarGraph.Adj 0 j := fun j hj ↦ by

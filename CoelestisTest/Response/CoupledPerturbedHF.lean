@@ -22,19 +22,19 @@ namespace Coelestis.Response.CPHFTest
 open Matrix Filter
 open scoped Topology
 
-abbrev Orb := Fin 1 ⊕ Fin 1
+private abbrev Orb := Fin 1 ⊕ Fin 1
 
 /-! ### Non-interacting known answer -/
 
 /-- Orbital energies `ε_i = 0`, `ε_a = 2`. -/
-def εFree : Orb → ℝ := Sum.elim (fun _ => 0) (fun _ => 2)
+private def εFree : Orb → ℝ := Sum.elim (fun _ => 0) (fun _ => 2)
 
 /-- The off-diagonal perturbation `V_ai = V_ia = 1`. -/
-def VFree : Matrix Orb Orb ℝ := ovDensity (fun _ => 1)
+private def VFree : Matrix Orb Orb ℝ := ovDensity (fun _ => 1)
 
-def eriZero : Orb → Orb → Orb → Orb → ℝ := fun _ _ _ _ => 0
+private def eriZero : Orb → Orb → Orb → Orb → ℝ := fun _ _ _ _ => 0
 
-lemma ovDensity_isSymm (U : Fin 1 × Fin 1 → ℝ) : (ovDensity U : Matrix Orb Orb ℝ).IsSymm := by
+private lemma ovDensity_isSymm (U : Fin 1 × Fin 1 → ℝ) : (ovDensity U : Matrix Orb Orb ℝ).IsSymm := by
   ext p q
   rcases p with i | a <;> rcases q with j | b <;> simp [ovDensity]
 
@@ -84,27 +84,27 @@ example (ε : Orb → ℝ) (ai bj : Fin 1 × Fin 1) :
 /-! ### Non-vacuity with a nonzero interaction -/
 
 /-- Hubbard-type two-electron integrals `(pq|rs) = δ_pq δ_rs`. -/
-def eriHub : Orb → Orb → Orb → Orb → ℝ := fun p q r s => if p = q ∧ r = s then 1 else 0
+private def eriHub : Orb → Orb → Orb → Orb → ℝ := fun p q r s => if p = q ∧ r = s then 1 else 0
 
-lemma eriHub_isRealERI : IsRealERI eriHub := by
+private lemma eriHub_isRealERI : IsRealERI eriHub := by
   intro p q r s
   simp only [eriHub]
   exact ⟨if_congr ⟨fun h => ⟨h.1.symm, h.2⟩, fun h => ⟨h.1.symm, h.2⟩⟩ rfl rfl,
     if_congr and_comm rfl rfl⟩
 
-def hHub : Matrix Orb Orb ℝ := diagonal (Sum.elim (fun _ => 0) (fun _ => 1))
-def VHub : Matrix Orb Orb ℝ := diagonal (Sum.elim (fun _ => 1) (fun _ => 2))
+private def hHub : Matrix Orb Orb ℝ := diagonal (Sum.elim (fun _ => 0) (fun _ => 1))
+private def VHub : Matrix Orb Orb ℝ := diagonal (Sum.elim (fun _ => 1) (fun _ => 2))
 /-- Canonical orbital energies of the reference: `F(0, occProj) = diag(1, 3)`. -/
-def εHub : Orb → ℝ := Sum.elim (fun _ => 1) (fun _ => 3)
+private def εHub : Orb → ℝ := Sum.elim (fun _ => 1) (fun _ => 3)
 
-lemma rhfFock_hub (t : ℝ) :
+private lemma rhfFock_hub (t : ℝ) :
     rhfFock hHub VHub eriHub t occProj = diagonal (Sum.elim (fun _ => 1 + t) (fun _ => 3 + 2 * t)) := by
   ext p q
   rcases p with i | a <;> rcases q with j | b <;>
     simp [rhfFock, rhfTwoElectron, hHub, VHub, eriHub, occProj, Fintype.sum_sum_type,
       Fin.eq_zero] <;> ring
 
-lemma occProj_isRHFSolution (t : ℝ) :
+private lemma occProj_isRHFSolution (t : ℝ) :
     IsRHFSolution (rhfFock hHub VHub eriHub t occProj) (occProj : Matrix Orb Orb ℝ) 1 where
   symm := by ext p q; rcases p with i | a <;> rcases q with j | b <;> simp [occProj, Fin.eq_zero]
   idem := by
@@ -118,7 +118,7 @@ lemma occProj_isRHFSolution (t : ℝ) :
     rcases p with i | a <;> rcases q with j | b <;>
       simp [occProj, Matrix.mul_apply, Fintype.sum_sum_type, Fin.eq_zero]
 
-lemma cphfMatrix_hub : cphfMatrix εHub eriHub = 1 := by
+private lemma cphfMatrix_hub : cphfMatrix εHub eriHub = 1 := by
   ext ai bj
   obtain rfl := Subsingleton.elim ai bj
   simp [cphfMatrix, εHub, eriHub]

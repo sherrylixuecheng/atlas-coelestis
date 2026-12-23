@@ -31,15 +31,7 @@ theorem allenCahn_distance_residual {ε s dt lap gradSq : ℝ} (hε : 0 < ε) :
 /-- The standing-wave slope is positive for every finite distance and positive thickness. -/
 theorem allenCahnWave_deriv_pos {ε : ℝ} (hε : 0 < ε) (s : ℝ) :
     0 < deriv (allenCahnWave ε) s := by
-  let width := Real.sqrt 2 * ε
-  have hw : 0 < width := by dsimp [width]; positivity
-  have h := (Stoodfast.Fields.Mechanics.hasDerivAt_tanh' (s / width)).comp s
-    ((hasDerivAt_id s).div_const width)
-  change HasDerivAt (fun x : ℝ => Real.tanh (x / width))
-    (1 / Real.cosh (s / width) ^ 2 * (1 / width)) s at h
-  change 0 < deriv (fun x : ℝ => Real.tanh (x / width)) s
-  rw [h.deriv]
-  exact mul_pos (div_pos one_pos (sq_pos_of_pos (Real.cosh_pos _))) (div_pos one_pos hw)
+  sorry
 
 /-- At a smooth signed-distance point, the positive profile slope reduces zero residual to d_t = Δd. -/
 theorem allenCahn_distance_zero_residual_iff {ε s dt lap : ℝ} (hε : 0 < ε) :

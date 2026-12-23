@@ -19,18 +19,18 @@ namespace Coelestis.QuantumFoundations.Test
 open Matrix FQChem.StatePrep.PerturbationTheory
 
 /-- Unperturbed energies `0, 2`. -/
-def e₂ : Fin 2 → ℝ := ![0, 2]
+private def e₂ : Fin 2 → ℝ := ![0, 2]
 
 /-- A real symmetric perturbation. -/
-def V₂ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 1; 1, 3]
+private def V₂ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 1; 1, 3]
 
-theorem e₂_nondegenerate : Nondegenerate e₂ 0 := by
+private theorem e₂_nondegenerate : Nondegenerate e₂ 0 := by
   intro i hi
   fin_cases i
   · exact absurd rfl hi
   · simp [e₂]
 
-theorem V₂_hermitian : V₂.IsHermitian := by
+private theorem V₂_hermitian : V₂.IsHermitian := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [V₂, conjTranspose_apply]
 
@@ -40,14 +40,14 @@ example : ∃ (ψ : ℕ → Fin 2 → ℂ) (E : ℕ → ℂ),
   ⟨_, _, rsEquations_rsState e₂ V₂ 0 e₂_nondegenerate, V₂_hermitian, e₂_nondegenerate⟩
 
 /-- The first-order state `ψ⁽¹⁾ = (0, V₁₀ / (e₀ − e₁)) = (0, −1/2)`. -/
-theorem psi1 : rsState e₂ V₂ 0 1 = ![0, -1 / 2] := by
+private theorem psi1 : rsState e₂ V₂ 0 1 = ![0, -1 / 2] := by
   funext i
   rw [rsState]
   fin_cases i <;> simp [rsState, V₂, e₂, mulVec, dotProduct, Fin.sum_univ_two]
   norm_num
 
 /-- The second-order state `ψ⁽²⁾ = (0, [(Vψ⁽¹⁾)₁ − E⁽¹⁾ψ⁽¹⁾₁] / (e₀ − e₁)) = (0, 1/2)`. -/
-theorem psi2 : rsState e₂ V₂ 0 2 = ![0, 1 / 2] := by
+private theorem psi2 : rsState e₂ V₂ 0 2 = ![0, 1 / 2] := by
   funext i
   rw [rsState]
   fin_cases i
@@ -58,7 +58,7 @@ theorem psi2 : rsState e₂ V₂ 0 2 = ![0, 1 / 2] := by
     norm_num
 
 /-- Test 2a: `E⁽³⁾ = (V ψ⁽²⁾)₀ = 1/2`, straight from the recursion. -/
-theorem E3_direct : rsEnergy e₂ V₂ 0 3 = 1 / 2 := by
+private theorem E3_direct : rsEnergy e₂ V₂ 0 3 = 1 / 2 := by
   rw [rsEnergy, psi2]
   simp [V₂, mulVec, dotProduct, Fin.sum_univ_two]
 

@@ -30,16 +30,16 @@ open scoped RealInnerProductSpace
 /-! ### Fair-coin one-bond chain on the line -/
 
 /-- The fair coin: probability `½` on each of `true`, `false`. -/
-noncomputable def coin : Measure Bool := (1 / 2 : ENNReal) • (Measure.dirac true + Measure.dirac false)
+private noncomputable def coin : Measure Bool := (1 / 2 : ENNReal) • (Measure.dirac true + Measure.dirac false)
 
-instance : IsProbabilityMeasure coin := by
+private instance : IsProbabilityMeasure coin := by
   constructor
   simp [coin, ENNReal.inv_two_add_inv_two, one_div]
 
 /-- The bond `+1` (heads) or `-1` (tails). -/
-def coinBond : Fin 1 → Bool → ℝ := fun _ ω => if ω then 1 else -1
+private def coinBond : Fin 1 → Bool → ℝ := fun _ ω => if ω then 1 else -1
 
-lemma coin_map_not : coin.map not = coin := by
+private lemma coin_map_not : coin.map not = coin := by
   rw [coin, Measure.map_smul, Measure.map_add _ _ measurable_from_top,
     Measure.map_dirac' measurable_from_top, Measure.map_dirac' measurable_from_top]
   all_goals first
@@ -47,7 +47,7 @@ lemma coin_map_not : coin.map not = coin := by
     | simp [add_comm]
 
 /-- Test 1a: the hypotheses of `freelyJointed_of_indep` hold for the fair-coin bond. -/
-theorem coin_hypotheses :
+private theorem coin_hypotheses :
     (∀ i, AEStronglyMeasurable (coinBond i) coin) ∧
     (∀ i, ∀ᵐ ω ∂coin, ‖coinBond i ω‖ = 1) ∧
     (∀ i, coin.map (coinBond i) = coin.map (fun ω => -coinBond i ω)) ∧
@@ -66,15 +66,15 @@ example : ∫ ω, ‖∑ i, coinBond i ω‖ ^ 2 ∂coin = (1 : ℕ) * 1 ^ 2 :=
 /-! ### Simple cubic lattice -/
 
 /-- The six bond directions of the simple cubic lattice. -/
-noncomputable def cubic : Fin 6 → EuclideanSpace ℝ (Fin 3) :=
+private noncomputable def cubic : Fin 6 → EuclideanSpace ℝ (Fin 3) :=
   ![EuclideanSpace.single 0 1, EuclideanSpace.single 1 1, EuclideanSpace.single 2 1,
     -EuclideanSpace.single 0 1, -EuclideanSpace.single 1 1, -EuclideanSpace.single 2 1]
 
-lemma cubic_sum : ∑ d, cubic d = 0 := by
+private lemma cubic_sum : ∑ d, cubic d = 0 := by
   simp [Fin.sum_univ_six, cubic]
   abel
 
-lemma cubic_norm (d : Fin 6) : ‖cubic d‖ = 1 := by
+private lemma cubic_norm (d : Fin 6) : ‖cubic d‖ = 1 := by
   fin_cases d <;> simp [cubic]
 
 /-- Test 2a: on the cubic lattice with unit bonds, `⟨R⟩ = 0` and `⟨R²⟩ = N`. -/
@@ -87,18 +87,18 @@ example (N : ℕ) :
 /-! ### Two-bond freely rotating chain in the plane -/
 
 /-- Bonds `(1, 0)` and `(3/5, 4/5)`: unit length, `cos θ = 3/5`. -/
-noncomputable def planar : Fin 2 → Unit → EuclideanSpace ℝ (Fin 2) :=
+private noncomputable def planar : Fin 2 → Unit → EuclideanSpace ℝ (Fin 2) :=
   ![fun _ => EuclideanSpace.single 0 1,
     fun _ => (3 / 5 : ℝ) • EuclideanSpace.single 0 1 + (4 / 5 : ℝ) • EuclideanSpace.single 1 1]
 
-lemma planar_norm :
+private lemma planar_norm :
     ‖(3 / 5 : ℝ) • EuclideanSpace.single (0 : Fin 2) (1 : ℝ) +
       (4 / 5 : ℝ) • EuclideanSpace.single 1 1‖ = 1 := by
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]
   simp [Fin.sum_univ_two, PiLp.single_apply]
   norm_num
 
-lemma planar_corr (i j : Fin 2) :
+private lemma planar_corr (i j : Fin 2) :
     ∫ ω, ⟪planar i ω, planar j ω⟫ ∂(Measure.dirac ()) =
       1 ^ 2 * (3 / 5 : ℝ) ^ Int.natAbs ((i : ℤ) - j) := by
   rw [integral_dirac]
@@ -106,7 +106,7 @@ lemma planar_corr (i j : Fin 2) :
     simp [planar, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right,
       EuclideanSpace.inner_single_left, planar_norm]
 
-lemma planar_int (i j : Fin 2) :
+private lemma planar_int (i j : Fin 2) :
     Integrable (fun ω => ⟪planar i ω, planar j ω⟫) (Measure.dirac ()) :=
   Integrable.of_finite
 
@@ -123,10 +123,10 @@ example : ‖∑ i, planar i ()‖ ^ 2 = 16 / 5 := by
 /-! ### Infinite orthonormal chain (`c = 0`) -/
 
 /-- Bond `i` is the `i`-th unit vector of `ℓ²(ℕ)`. -/
-noncomputable def orthoBond : ℕ → Unit → lp (fun _ : ℕ => ℝ) 2 :=
+private noncomputable def orthoBond : ℕ → Unit → lp (fun _ : ℕ => ℝ) 2 :=
   fun i _ => lp.single 2 i (1 : ℝ)
 
-lemma orthoBond_corr (i j : ℕ) :
+private lemma orthoBond_corr (i j : ℕ) :
     ∫ ω, ⟪orthoBond i ω, orthoBond j ω⟫ ∂(Measure.dirac ()) =
       1 ^ 2 * (0 : ℝ) ^ Int.natAbs ((i : ℤ) - j) := by
   rw [integral_dirac]

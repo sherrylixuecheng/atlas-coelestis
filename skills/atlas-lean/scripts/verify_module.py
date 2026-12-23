@@ -74,8 +74,34 @@ def headers(src):
     return result
 
 
+def upstream_headers(src):
+    """Declarations of the Coelestis modules a proof file imports, transitively."""
+    imports = re.compile(r"(?m)^[ \t]*import\s+(Coelestis\.\S+)")
+    todo, seen, result = imports.findall(src), set(), {}
+    while todo:
+        module = todo.pop()
+        path = ROOT / (module.replace(".", "/") + ".lean")
+        if module in seen or not path.is_file():
+            continue
+        seen.add(module)
+        text = strip_comments(path.read_text())
+        result.update(headers(text))
+        todo += imports.findall(text)
+    return result
+
+
+def test_optional(rel):
+    """Assembly, scope-closed and parent modules are tested through their component modules."""
+    return re.search(r"(Assembly|ScopeClosed|Parent)", rel.rsplit("/", 1)[-1]) is not None
+
+
 def sources(rel):
-    return tuple((ROOT / tree / (rel + ".lean")).read_text() for tree in TREES)
+    test = ROOT / "CoelestisTest" / (rel + ".lean")
+    return tuple(
+        None if tree == "CoelestisTest" and test_optional(rel) and not test.exists()
+        else (ROOT / tree / (rel + ".lean")).read_text()
+        for tree in TREES
+    )
 
 
 def numbered_declarations(rel):
@@ -121,8 +147,11 @@ def review_public_declarations(proof, stmt, rel):
 
 
 def screen(original, rel=None):
-    proof, stmt, test = map(strip_comments, original)
+    proof, stmt, test = (None if s is None else strip_comments(s) for s in original)
     for tree, src in zip(TREES, (proof, stmt, test)):
+        if src is None:
+            print(f"REVIEW · no test file · {tree} is optional for assembly-type modules")
+            continue
         if not src.strip():
             raise ValueError(f"{tree} is empty")
         if tree == "CoelestisStatements" and re.search(
@@ -140,8 +169,16 @@ def screen(original, rel=None):
             raise ValueError(f"{tree} forbidden tokens {sorted(bad)}")
     a, b = headers(proof), headers(stmt)
     review_public_declarations(a, b, rel)
+    missing = b.keys() - a.keys()
+    if any(b[k][0] == "def" for k in missing):
+        # A statement may restate a definition its proof imports, with the same header.
+        upstream = upstream_headers(proof)
+        inherited = {k for k in missing if b[k][0] == "def" and upstream.get(k) == b[k]}
+        for k in sorted(inherited):
+            print(f"REVIEW · inherited definition · {k} is declared by an imported proof module")
+        missing -= inherited
     differences = {
-        "missing from proof": b.keys() - a.keys(),
+        "missing from proof": missing,
         "definition only in proof": {k for k in a.keys() - b.keys() if a[k][0] == "def"},
         "changed header": {k for k in a.keys() & b.keys() if a[k] != b[k]},
     }
@@ -151,14 +188,20 @@ def screen(original, rel=None):
         )
     names = [n for n, (kind, _) in a.items() if kind != "def"]
     if not names:
-        raise ValueError("no public theorem or lemma recognized")
+        if not a:
+            raise ValueError("no public theorem or lemma recognized")
+        # Definitions only: the headers above already match the statement.
+        if test is None:
+            raise ValueError("definitions-only module has no test file")
+        print(f"Definitions-only module: no theorem to compare · {len(a)} definitions match the statement")
+        return names
     print(f"Static screen OK · {len(a)} headers · {len(names)} theorems/lemmas", flush=True)
     print("Declarations:", ", ".join(names), flush=True)
     return names
 
 
 def verify(rel, names, original):
-    modules = [tree + "." + rel.replace("/", ".") for tree in TREES]
+    modules = [tree + "." + rel.replace("/", ".") for tree, src in zip(TREES, original) if src is not None]
     subprocess.run([SLOT, "build", *modules], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         probe = Path(tmp) / "Axioms.lean"

@@ -19,26 +19,26 @@ namespace Coelestis.Symmetry.Test.HamiltonianBlock
 open Module Representation Coelestis.Symmetry Coelestis.Symmetry.Test
 
 /-- The two-site Hamiltonian `H = [[a, b], [b, a]] = a·1 + b·swap`. -/
-noncomputable def hamAB (a b : ℂ) : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 → ℂ) :=
+private noncomputable def hamAB (a b : ℂ) : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 → ℂ) :=
   a • LinearMap.id + b • swapRep (Equiv.swap 0 1)
 
-theorem hamAB_apply (a b : ℂ) (v : Fin 2 → ℂ) :
+private theorem hamAB_apply (a b : ℂ) (v : Fin 2 → ℂ) :
     hamAB a b v 0 = a * v 0 + b * v 1 ∧ hamAB a b v 1 = b * v 0 + a * v 1 := by
   simp [hamAB, swapRep, LinearMap.funLeft]
   ring
 
-theorem perm_two_cases (g : Equiv.Perm (Fin 2)) : g = 1 ∨ g = Equiv.swap 0 1 := by
+private theorem perm_two_cases (g : Equiv.Perm (Fin 2)) : g = 1 ∨ g = Equiv.swap 0 1 := by
   revert g; decide
 
 /-- Known answer: `H` commutes with the symmetry operations. -/
-theorem hamAB_inv (a b : ℂ) (g : Equiv.Perm (Fin 2)) :
+private theorem hamAB_inv (a b : ℂ) (g : Equiv.Perm (Fin 2)) :
     hamAB a b ∘ₗ swapRep g = swapRep g ∘ₗ hamAB a b := by
   ext v i
   rcases perm_two_cases g with rfl | rfl <;> fin_cases i <;>
     simp [hamAB, swapRep, LinearMap.funLeft, one_symm_two]
 
 /-- Known answer: `P_+ v` is an eigenvector with eigenvalue `a + b`. -/
-theorem hamAB_P_triv (a b : ℂ) (v : Fin 2 → ℂ) :
+private theorem hamAB_P_triv (a b : ℂ) (v : Fin 2 → ℂ) :
     hamAB a b (isotypicProjector trivRep swapRep v) =
       (a + b) • isotypicProjector trivRep swapRep v := by
   funext i
@@ -48,7 +48,7 @@ theorem hamAB_P_triv (a b : ℂ) (v : Fin 2 → ℂ) :
   · simp only [Fin.mk_one, Fin.isValue, h1, P_triv_apply, Pi.smul_apply, smul_eq_mul]; ring
 
 /-- Known answer: `P_- v` is an eigenvector with eigenvalue `a - b`. -/
-theorem hamAB_P_sign (a b : ℂ) (v : Fin 2 → ℂ) :
+private theorem hamAB_P_sign (a b : ℂ) (v : Fin 2 → ℂ) :
     hamAB a b (isotypicProjector signRep swapRep v) =
       (a - b) • isotypicProjector signRep swapRep v := by
   funext i
@@ -108,7 +108,7 @@ example (a b : ℂ) : hamAB a b (isotypicProjector trivRep swapRep ![1, 1]) =
   · simp [h1, add_comm]
 
 /-- The trivial isotypic component of `ℂ²` under the swap is the line spanned by `(1, 1)`. -/
-theorem isotypicComponent_triv_swap :
+private theorem isotypicComponent_triv_swap :
     isotypicComponent trivRep swapRep = Submodule.span ℂ {![1, 1]} := by
   rw [← range_isotypicProjector]
   ext w
@@ -122,14 +122,14 @@ theorem isotypicComponent_triv_swap :
     fin_cases i <;> simp [P_triv_apply]
 
 /-- The trivial isotypic component as a subrepresentation. -/
-noncomputable def trivComponent : Subrepresentation swapRep :=
+private noncomputable def trivComponent : Subrepresentation swapRep :=
   ⟨isotypicComponent trivRep swapRep, fun g v hv => by
     rw [← range_isotypicProjector] at hv ⊢
     obtain ⟨w, rfl⟩ := hv
     exact ⟨swapRep g w, by
       rw [← LinearMap.comp_apply, isotypicProjector_comp_rho, LinearMap.comp_apply]⟩⟩
 
-instance : trivComponent.toRepresentation.IsIrreducible := by
+private instance : trivComponent.toRepresentation.IsIrreducible := by
   apply isIrreducible_of_finrank_eq_one
   change finrank ℂ (isotypicComponent trivRep swapRep) = 1
   rw [isotypicComponent_triv_swap]
@@ -141,7 +141,7 @@ example (a b : ℂ) : ∃ c : ℂ, ∀ v ∈ isotypicComponent trivRep swapRep, 
     trivComponent rfl
 
 /-- Known answer for SY-04.5: the scalar is `a + b`. -/
-theorem hamAB_on_trivComponent (a b : ℂ) :
+private theorem hamAB_on_trivComponent (a b : ℂ) :
     ∀ v ∈ isotypicComponent trivRep swapRep, hamAB a b v = (a + b) • v := by
   intro v hv
   rw [← range_isotypicProjector] at hv
@@ -154,7 +154,7 @@ example (a b : ℂ) {v : Fin 2 → ℂ} (hv : v ∈ isotypicComponent signRep sw
   hamiltonian_mem_isotypicComponent signRep swapRep (hamAB a b) (hamAB_inv a b) hv
 
 /-- The trivial representation is a complete set of irreducibles for the trivial group. -/
-theorem unit_complete : ∀ (U : Type) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
+private theorem unit_complete : ∀ (U : Type) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     (τ : Representation ℂ Unit U), τ.IsIrreducible →
       ∃ _i : Unit, Nonempty (τ.Equiv (Representation.trivial ℂ Unit ℂ)) := by
   intro U _ _ _ τ hτ

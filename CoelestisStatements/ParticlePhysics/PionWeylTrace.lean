@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PP-18 · Helicity suppression from the two-component spin sum
+# PP-16 · Helicity suppression from the two-component spin sum
 
 Use the pion rest frame. The charged lepton and the massless neutrino
 have opposite three-momenta of magnitude p. For a left-handed time current

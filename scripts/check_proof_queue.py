@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Validate the optional local proof queue without publishing its contents."""
+"""Validate the optional public-shaped queue table without auditing local worklists.
+
+The repository queue is intentionally local-only and currently uses a historical
+layout. A missing public-shaped table is therefore a successful, explicit skip.
+"""
 from __future__ import annotations
 
-import argparse
 import re
 from pathlib import Path
 
@@ -43,15 +46,12 @@ def check(path: Path) -> list[str]:
     # Keep those usable during migration and report them without treating them
     # as an auditable queue.
     if not found:
-        print(f"{path}: no auditable queue table found (local-only format)")
+        print(f"{path}: SKIP local-only queue (no public auditable queue table found)")
     return errors
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--path", type=Path, default=DEFAULT)
-    args = parser.parse_args()
-    errors = check(args.path)
+    errors = check(DEFAULT)
     for error in errors:
         print(error)
     return 1 if errors else 0

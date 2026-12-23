@@ -1,0 +1,30 @@
+{
+  "area": "CslibForest",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "cslib-frontier",
+      "url": "https://github.com/cslib-community/cslib-frontier",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.37.0",
+      "last_push": "2026-12-20",
+      "size": "unknown",
+      "sorry": "unchecked",
+      "directions": [
+        {
+          "n": 14,
+          "items": [
+            "Matching polynomial of a forest equals the characteristic polynomial of its adjacency matrix"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/cslib-community/cslib-frontier/blob/183716a81d5c7cb46ad6b44df3e562bb7f09d8f8/CslibFrontier/Foundations/Combinatorics/Expander/GodsilAndStrictRamanujan/ForestMatchingPoly.lean"
+      ],
+      "notes": "Selected declarations only. Nine-file closure at commit 183716a81d5c7cb46ad6b44df3e562bb7f09d8f8 with four compatibility edits (vendor/CslibForest/PORTING.md); the leanprover/cslib dependency is dropped. For a finite forest the matching polynomial equals the characteristic polynomial of the real adjacency matrix. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

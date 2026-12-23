@@ -4,8 +4,6 @@ import TetraStereo.OneCenter.LocalizedAutomaticComparisonRank
 import TetraStereo.OneCenter.LocalizedTrackedSortSourcePairFidelity
 import TetraStereo.OneCenter.LocalizedOccurrenceRule45Descriptor
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -395,7 +393,9 @@ theorem compoundThroughRule5_commonR_ne_of_priorTie
         (keys i).rule5Readings (keys j).rule5Readings := by
     have htied : Ordering.byKey (fun key => key.prior)
         input.compareLocalizedRerootCompoundRule4bcKeys (keys i) (keys j) = Ordering.eq := by
-      simpa [Ordering.byKey] using! htie
+      have simplified := htie
+      simp [Ordering.byKey] at simplified ⊢
+      exact simplified
     simpa [compoundKeyComparison, compareLocalizedRerootCompoundRule45Keys, Ordering.byKey] using
       (localizedCompareLex_eq_right_of_eq
         (cmp₁ := Ordering.byKey (fun key => key.prior)

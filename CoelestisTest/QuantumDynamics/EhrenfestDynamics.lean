@@ -77,4 +77,22 @@ example (t : ℝ) (ht : t ∈ Icc 0 1) :
     coupledTrajectory t ht]
   norm_num [ehrenfestEnergy, state_energy, position]
 
+/-- Known answer at the endpoint `t = 1`: kinetic energy `1/2` and electronic energy `-1/2`
+cancel, as energy conservation from the initial value `0` requires. -/
+example : ehrenfestEnergy affineHamiltonian 1 (position 1) (-1) (state 1) = 0 := by
+  rw [ehrenfest_energy_conserved (fun t _ => affineHamiltonian_symmetric (position t))
+    coupledTrajectory 1 ⟨zero_le_one, le_rfl⟩]
+  norm_num [ehrenfestEnergy, state_energy, position]
+
+example : (1 : ℝ)⁻¹ / 2 * ‖(-1 : ℝ)‖ ^ 2 = 1 / 2 ∧
+    (⟪state 1, affineHamiltonian (position 1) (state 1)⟫_ℂ).re = -1 / 2 := by
+  refine ⟨by norm_num, ?_⟩
+  rw [state_energy]
+  norm_num [position]
+
+/-- Norm conservation applied at the concrete time `t = 1/2`. -/
+example : ‖state (1 / 2)‖ = ‖state 0‖ :=
+  ehrenfest_norm_conserved (fun t _ => affineHamiltonian_symmetric (position t))
+    coupledTrajectory (1 / 2) ⟨by norm_num, by norm_num⟩
+
 end CoelestisTest.QuantumDynamics

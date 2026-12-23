@@ -1,7 +1,7 @@
 import Coelestis.Thermodynamics.CoolingJointResources
 
 /-!
-# TH-23 · Cooling with gates of bounded energy support
+# TH-37 · Cooling with gates of bounded energy support
 
 Each gate may change at most K terms of a diagonal bath Hamiltonian.
 A nonzero matrix element of the circuit has at least one contributing

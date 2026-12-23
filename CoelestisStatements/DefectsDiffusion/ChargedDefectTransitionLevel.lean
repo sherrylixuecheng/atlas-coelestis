@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
-# Charged-defect formation energy and thermodynamic transition levels
+# DD-22 · Charged-defect formation energy and thermodynamic transition levels
 
 **Theory.** In the supercell formalism for point defects (Zhang–Northrup 1991; review
 Freysoldt et al. 2014), a defect `X` in charge state `q` has formation energy
@@ -42,7 +42,7 @@ envelope), and negative-U ordering.
 
 **Proof sketch.** Expand the definition; the differences are affine in `E_F` with slope `q − q'`.
 
-Catalogue id: unassigned (new). Written by Claude Opus 5.5 medium.
+Catalogue id: DD-22. Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

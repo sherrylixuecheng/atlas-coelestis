@@ -1,5 +1,5 @@
 import Coelestis.Astrophysics.DistanceRedshiftSecondOrder
-import Physlib.Cosmology.FLRW.DeSitter
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # Tests for the second-order distance–redshift expansion (AC-07 gap)

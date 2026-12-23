@@ -23,7 +23,7 @@ example : (0 : ℝ) ≤ 4 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 4 + 1 := by norm_n
 example : (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 + 1 := by norm_num
 
 /-- Test 2a: `√(4 · 1) = 2`. -/
-theorem sqrt_four_mul_one : Real.sqrt (4 * 1) = 2 := by
+private theorem sqrt_four_mul_one : Real.sqrt (4 * 1) = 2 := by
   rw [mul_one, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
 /-- Test 2b: beams of intensity 4 and 1 give a bright fringe of 9 ... -/

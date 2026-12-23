@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import CoelestisShared.RealElementary
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -358,30 +359,12 @@ theorem morse_bound_state_bound {depth : ℝ} {n : ℕ} (hBound : (n : ℝ) < de
   have hnn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   exact level_bound (by linarith) hBound
 
-private lemma tendsto_sech {κ : ℝ} (hκ : 0 < κ) :
-    Tendsto (fun t : ℝ => (Real.cosh (κ * t))⁻¹) atTop (𝓝 0) ∧
-      Tendsto (fun t : ℝ => (Real.cosh (κ * t))⁻¹) atBot (𝓝 0) := by
-  have hPos : Tendsto (fun t : ℝ => Real.exp (κ * t)) atTop atTop :=
-    Real.tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop hκ)
-  have hNeg : Tendsto (fun t : ℝ => Real.exp (-(κ * t))) atBot atTop := by
-    apply Real.tendsto_exp_atTop.comp
-    simpa [neg_mul] using tendsto_id.const_mul_atBot_of_neg (neg_lt_zero.mpr hκ)
-  have hCoshTop : Tendsto (fun t : ℝ => Real.cosh (κ * t)) atTop atTop := by
-    apply tendsto_atTop_mono (fun t => ?_) (hPos.atTop_div_const (by norm_num : 0 < (2 : ℝ)))
-    rw [Real.cosh_eq]
-    linarith [Real.exp_pos (-(κ * t))]
-  have hCoshBot : Tendsto (fun t : ℝ => Real.cosh (κ * t)) atBot atTop := by
-    apply tendsto_atTop_mono (fun t => ?_) (hNeg.atTop_div_const (by norm_num : 0 < (2 : ℝ)))
-    rw [Real.cosh_eq]
-    linarith [Real.exp_pos (κ * t)]
-  exact ⟨tendsto_inv_atTop_zero.comp hCoshTop, tendsto_inv_atTop_zero.comp hCoshBot⟩
-
 /-- Each bound level `n < λ - 1/2` decays at both spatial infinities. -/
 theorem morse_bound_state_decay {depth : ℝ} {n : ℕ} (hBound : (n : ℝ) < depth - 1 / 2) :
     Tendsto (morseLevel depth n (depth - 1 / 2)) atTop (𝓝 0) ∧
       Tendsto (morseLevel depth n (depth - 1 / 2)) atBot (𝓝 0) := by
   obtain ⟨C, hC⟩ := morse_bound_state_bound hBound
-  obtain ⟨hTop, hBot⟩ := tendsto_sech (κ := (depth - 1 / 2 - n) / 2) (by linarith)
+  obtain ⟨hTop, hBot⟩ := CoelestisShared.RealElementary.tendsto_sech (κ := (depth - 1 / 2 - n) / 2) (by linarith)
   have key : ∀ l : Filter ℝ,
       Tendsto (fun t : ℝ => (Real.cosh ((depth - 1 / 2 - n) / 2 * t))⁻¹) l (𝓝 0) →
       Tendsto (morseLevel depth n (depth - 1 / 2)) l (𝓝 0) := by

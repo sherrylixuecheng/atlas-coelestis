@@ -37,7 +37,7 @@ private theorem continuous_max0 : Continuous (fun x : ℝ => max x 0) :=
 
 /-- Non-vacuity: all hypotheses of `depletion_field_neutrality` and `depletion_width_maxField`
 hold together for the symmetric unit junction. -/
-example :
+private lemma witness_hyps :
     (0 : ℝ) < 1 ∧
       ContinuousOn witnessField (Set.Icc (-1) 1) ∧
       (∀ x ∈ Set.Ioo (-1 : ℝ) 0, HasDerivAt witnessField (-(1 * 1) / 1) x) ∧
@@ -111,5 +111,26 @@ example : depletionMaxField 1 1 1 1 1 = 1 ∧ |witnessField 0| = 1 := by
     simp only [depletionMaxField]
     rw [h, Real.sqrt_one]
   · norm_num [witnessField]
+
+/-- The headline theorems applied to the witness: width `x_p + x_n = W(1)`, the peak field is
+at the junction, the field on the p side at `x = −1/2` is `−1/2`, and neutrality holds. -/
+example : (1 : ℝ) + 1 = depletionWidth 1 1 1 1 (1 - 0) ∧
+    |witnessField 0| = depletionMaxField 1 1 1 1 (1 - 0) ∧
+    |witnessField (1 / 2)| ≤ |witnessField 0| ∧
+    witnessField (-1 / 2) = -(1 * 1) * (-1 / 2 + 1) / 1 := by
+  obtain ⟨-, hc, hP, hN, hEp, hEn, hψc, hFP, hFN, hDrop⟩ := witness_hyps
+  obtain ⟨hW, hPeak, hMax, -⟩ := depletion_width_maxField 1 1 1 1 1 1 1 0
+    witnessField witnessPotential one_pos one_pos one_pos one_pos one_pos one_pos
+    hc hP hN hEp hEn hψc hFP hFN hDrop
+  obtain ⟨-, hEP, -⟩ := depletion_field_neutrality 1 1 1 1 1 1 1 0
+    witnessField witnessPotential one_pos one_pos one_pos one_pos one_pos one_pos
+    hc hP hN hEp hEn hψc hFP hFN hDrop
+  exact ⟨hW, hMax, hPeak _ ⟨by norm_num, by norm_num⟩, hEP _ ⟨by norm_num, by norm_num⟩⟩
+
+/-- Mott–Schottky line for the unit junction: `1/C² = 2 (V_bi − V)(N_A + N_D)/(q ε N_A N_D) = 4`
+at `V = 0`, consistent with `C = ε/W = 1/2`. -/
+example : 1 / depletionCapacitance 1 1 1 1 (1 - 0) ^ 2 = 4 := by
+  rw [depletionCapacitance_inv_sq 1 1 1 1 1 0 one_pos one_pos one_pos one_pos (by norm_num)]
+  norm_num
 
 end CoelestisTest.MaterialsResponse

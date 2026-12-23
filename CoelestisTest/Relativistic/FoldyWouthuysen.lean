@@ -20,7 +20,7 @@ private theorem norm_sq_eq (p : EuclideanSpace ℝ (Fin 3)) :
   rw [EuclideanSpace.norm_sq_eq]; simp [Fin.sum_univ_three]
 
 /-- Known answer: `E_p = 5` for `m = 3`, `c = 1`, `p = (0, 0, 4)`. -/
-theorem diracEnergy_034 : diracEnergy 1 3 !₂[0, 0, 4] = 5 := by
+private theorem diracEnergy_034 : diracEnergy 1 3 !₂[0, 0, 4] = 5 := by
   rw [diracEnergy, norm_sq_eq, show (5 : ℝ) = Real.sqrt (5 ^ 2) by
     rw [Real.sqrt_sq (by norm_num)]]
   congr 1

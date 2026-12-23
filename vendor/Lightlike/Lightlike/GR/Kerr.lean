@@ -43,7 +43,7 @@ def kerrMetric (y : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
 def kerrU : Set (Fin 4 → ℝ) := {y | 0 < y 1 ∧ kerrD M a y ≠ 0 ∧ 0 < y 2 ∧ y 2 < π}
 
 lemma isOpen_kerrU : IsOpen (kerrU M a) := by
-  show IsOpen ({y | 0 < y 1} ∩ ({y | kerrD M a y ≠ 0} ∩ ({y | 0 < y 2} ∩ {y | y 2 < π})))
+  rw [kerrU, Set.setOf_and, Set.setOf_and, Set.setOf_and]
   refine (isOpen_lt continuous_const (continuous_apply 1)).inter
     ((isOpen_ne_fun (by unfold kerrD; fun_prop) continuous_const).inter
       ((isOpen_lt continuous_const (continuous_apply 2)).inter

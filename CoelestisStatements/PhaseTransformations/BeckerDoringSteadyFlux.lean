@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# PT-06 · Becker–Döring steady-state flux on a finite cluster chain
+# PT-17 · Becker–Döring steady-state flux on a finite cluster chain
 
 **Theory.** In the Becker–Döring model clusters of size `n` grow by attaching one monomer
 (rate coefficient `β n`) and shrink by losing one (`α (n+1)` from size `n+1`). The net flux from
@@ -35,7 +35,7 @@ integral and the resulting Zeldovich factor (see `PhaseTransformations.BeckerDor
 time-dependent Becker–Döring equations, transient nucleation, monomer depletion, and the
 choice of `f` from a cluster free energy.
 
-Catalogue id: PT-06 (extension), statement. Written by Claude Opus 5.5 medium.
+Catalogue id: PT-17 (extension of PT-06), statement. Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

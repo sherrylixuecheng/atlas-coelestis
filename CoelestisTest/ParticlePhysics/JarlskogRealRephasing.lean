@@ -17,7 +17,7 @@ namespace Coelestis.ParticlePhysics.JarlskogTest
 open Coelestis.ParticlePhysics Complex ComplexConjugate CKMMatrix
 
 /-- The identity CKM matrix (no mixing). -/
-noncomputable def V₁ : CKMMatrix := (1 : Matrix.unitaryGroup (Fin 3) ℂ)
+private noncomputable def V₁ : CKMMatrix := (1 : Matrix.unitaryGroup (Fin 3) ℂ)
 
 /-- Non-vacuity (equivalence-class form): the identity CKM matrix. -/
 example : (Invariant.jarlskogℂCKM V₁).im = 0 :=
@@ -35,7 +35,7 @@ example : (Invariant.jarlskogℂCKM V₁).im = 0 :=
     by_cases h : i = j <;> simp [Matrix.one_apply, h])
 
 /-- A real matrix with `O_us = 2`, `O_cb = 3`, `O_ub = 5`, `O_cs = 7`. -/
-def O : Matrix (Fin 3) (Fin 3) ℝ := !![1, 2, 5; 1, 7, 3; 1, 1, 1]
+private def O : Matrix (Fin 3) (Fin 3) ℝ := !![1, 2, 5; 1, 7, 3; 1, 1, 1]
 
 /-- Known answer: after rephasing with arbitrary phases the quartet is still `2·3·5·7 = 210`. -/
 example : jarlskogQuartet (rephase ![1, 2, 3] ![4, 5, 6] (O.map ((↑) : ℝ → ℂ))) = 210 := by
@@ -44,7 +44,7 @@ example : jarlskogQuartet (rephase ![1, 2, 3] ![4, 5, 6] (O.map ((↑) : ℝ →
   norm_num
 
 /-- A matrix with a genuine phase: `V_ub = i`. -/
-def Vcp : Matrix (Fin 3) (Fin 3) ℂ := !![1, 1, I; 0, 1, 1; 0, 0, 1]
+private def Vcp : Matrix (Fin 3) (Fin 3) ℂ := !![1, 1, I; 0, 1, 1; 0, 0, 1]
 
 /-- Known answer: its quartet is `−i`, with imaginary part `−1 ≠ 0`. -/
 example : jarlskogQuartet Vcp = -I ∧ (jarlskogQuartet Vcp).im ≠ 0 := by

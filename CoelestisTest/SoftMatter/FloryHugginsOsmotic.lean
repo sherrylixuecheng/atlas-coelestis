@@ -1,6 +1,6 @@
 import Coelestis.SoftMatter.FloryHugginsOsmotic
 
-/-! Tests for PS-108: hypotheses are jointly satisfiable, and known values of the
+/-! Tests for PS-37: hypotheses are jointly satisfiable, and known values of the
 definitions. -/
 
 open Coelestis.SoftMatter Filter Asymptotics

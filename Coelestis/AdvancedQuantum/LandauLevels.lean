@@ -1,4 +1,4 @@
-import Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.TISE
+import CoelestisShared.Physlib.Mechanics
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Function.L2Space

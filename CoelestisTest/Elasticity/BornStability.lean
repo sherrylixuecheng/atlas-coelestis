@@ -18,16 +18,16 @@ namespace Coelestis.Elasticity.Test
 open Coelestis.Elasticity Matrix
 
 /-- Test 1: copper-like constants satisfy the Born criteria. -/
-theorem copper_posDef : (cubicVoigt 168 121 75).PosDef :=
+private theorem copper_posDef : (cubicVoigt 168 121 75).PosDef :=
   (cubicVoigt_posDef_iff 168 121 75).mpr ⟨by norm_num, by norm_num, by norm_num⟩
 
 /-- Test 1: the tensor form is stable for copper-like constants. -/
-theorem copper_tensor_posDef :
+private theorem copper_tensor_posDef :
     OMAI.PhyslibBridge.Elasticity.PosDef (OMAI.PhyslibBridge.Elasticity.cubic 168 121 75) :=
   (cubic_posDef_iff 168 121 75).mpr ⟨by norm_num, by norm_num, by norm_num⟩
 
 /-- Test 1: the bulk modulus of the copper-like crystal is `410/3`. -/
-theorem copper_bulk :
+private theorem copper_bulk :
     OMAI.PhyslibBridge.Elasticity.voigtBulk (OMAI.PhyslibBridge.Elasticity.cubic 168 121 75) =
       410 / 3 ∧ (0 : ℝ) < 410 / 3 := by
   have h := bulkModulus_pos_of_posDef copper_posDef
@@ -35,12 +35,12 @@ theorem copper_bulk :
   exact h
 
 /-- Test 2: with `C12 > C11` the matrix is not positive definite. -/
-theorem unstable_not_posDef : ¬ (cubicVoigt 100 150 50).PosDef := by
+private theorem unstable_not_posDef : ¬ (cubicVoigt 100 150 50).PosDef := by
   rw [cubicVoigt_posDef_iff]
   norm_num
 
 /-- Test 2: the tetragonal strain has energy `−50`. -/
-theorem unstable_tetragonal_energy :
+private theorem unstable_tetragonal_energy :
     voigtEnergy (cubicVoigt 100 150 50) ![1, -1, 0, 0, 0, 0] = -50 := by
   simp [voigtEnergy, cubicVoigt, dotProduct, mulVec, Fin.sum_univ_succ]
   norm_num
@@ -50,7 +50,7 @@ example : voigtEnergy (cubicVoigt 100 150 50) ![1, -1, 0, 0, 0, 0] ≤ 0 :=
   (voigtEnergy_tetragonal_nonpos 50 (by norm_num)).2
 
 /-- Test 3: energy of the uniform dilation for copper-like constants. -/
-theorem copper_dilation_energy :
+private theorem copper_dilation_energy :
     voigtEnergy (cubicVoigt 168 121 75) ![1, 1, 1, 0, 0, 0] = 615 := by
   simp [voigtEnergy, cubicVoigt, dotProduct, mulVec, Fin.sum_univ_succ]
   norm_num

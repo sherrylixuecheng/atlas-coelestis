@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 set_option autoImplicit false
 
 /-!
-# Exchange of stabilities for a free-free Boussinesq mode (FL-46)
+# Exchange of stabilities for a free-free Boussinesq mode (FL-45)
 
 For a positive squared total wavenumber q, positive squared horizontal
 wavenumber a, and positive Prandtl number Pr, supply the characteristic equation

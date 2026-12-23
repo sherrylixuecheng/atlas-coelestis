@@ -269,20 +269,14 @@ theorem isCompactSystem_closedCompactCylinders : IsCompactSystem (closedCompactC
   by_cases hα : ∀ i, Nonempty (α i)
   swap
   · have : IsEmpty (Π i, α i) := isEmpty_pi.mpr (by simpa using hα)
-    refine fun s hs h ↦ ⟨0, ?_⟩
-    simp only [dissipate_zero_nat]
-    refine Set.eq_empty_of_isEmpty _
+    exact fun _ _ _ ↦ ⟨0, Set.eq_empty_of_isEmpty _⟩
   refine IsCompactSystem.of_nonempty_iInter fun s hs h_nonempty ↦ ?_
   have h' n : (dissipate (projCylinder hs) n).Nonempty := by
     simp_rw [dissipate, ← preimage_projCylinder hs, ← preimage_iInter] at h_nonempty
     exact nonempty_of_nonempty_preimage (h_nonempty n)
   have h_non := nonempty_iInter_projCylinder hs (fun n ↦ ?_) h'
   swap
-  · specialize h' n
-    contrapose! h'
-    refine Set.eq_empty_of_subset_empty ((dissipate_subset le_rfl).trans_eq ?_)
-    contrapose! h'
-    rwa [nonempty_projCylinder_iff] at h'
+  · exact (nonempty_projCylinder_iff hs n).1 ((h' n).mono (dissipate_subset le_rfl))
   simp_rw [← preimage_projCylinder hs, ← preimage_iInter]
   rwa [(surjective_proj_allProj hs).nonempty_preimage]
 

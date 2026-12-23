@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 /-!
-# BS-19 · Dirac points of the nearest-neighbour honeycomb tight-binding model (statement)
+# BS-18 · Dirac points of the nearest-neighbour honeycomb tight-binding model (statement)
 
 **Theory.** Wallace's nearest-neighbour tight-binding model of a graphite (graphene) sheet. The
 honeycomb lattice has two carbon sites A and B per cell; each A site has three B neighbours at
@@ -47,7 +47,7 @@ graphite, the derivation of the Bloch block from the lattice Hamiltonian
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SolidElectronic/GrapheneDiracPoints.lean` under the same names.
-Catalogue id BS-19.
+Catalogue id BS-18.
 -/
 
 namespace Coelestis.SolidElectronic

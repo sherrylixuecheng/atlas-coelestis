@@ -4,8 +4,6 @@ import TetraStereo.OneCenter.LocalizedRealizedTreeCutEquivalence
 import TetraStereo.OneCenter.AcyclicCutBranchAutomorphism
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -370,7 +368,9 @@ theorem shape_subtreeAt?_eq
     (hshape : shape tL = shape tR) (addr : List Nat) :
     (subtreeAt? tL addr).map shape = (subtreeAt? tR addr).map shape := by
   induction addr generalizing tL tR with
-  | nil => simpa only [subtreeAt?_nil] using! congrArg some hshape
+  | nil => have simplified := congrArg some hshape
+           simp only [subtreeAt?_nil] at simplified ⊢
+           exact simplified
   | cons slot rest inductionHypothesis =>
       rw [subtreeAt?_cons, subtreeAt?_cons]
       have matched : RealizedTreeMatch tL tR := realizedTreeMatch_of_shape_eq hshape

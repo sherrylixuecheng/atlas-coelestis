@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# BS-20 · Hydrostatic virial stress for a pulled-back periodic form
+# BS-19 · Hydrostatic virial stress for a pulled-back periodic form
 
 A common scaling of all cell periods by (1+t) sends every reciprocal
 mode to its old value divided by (1+t). The quadratic kinetic form

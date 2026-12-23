@@ -44,12 +44,14 @@ def eshelbyShearDisplacement (E : Fin 3 → Fin 3 → ℝ) (F G : ℝ → ℝ)
   F (eshelbyShearRadiusSq x) * eshelbyShearLinear E x i +
     G (eshelbyShearRadiusSq x) * (eshelbyShearQuadratic E x * x i)
 
-private theorem eshelbyCoordinateLine_zero (x : Fin 3 → ℝ) (j : Fin 3) :
+/-- The coordinate path starts at `x`. -/
+theorem eshelbyCoordinateLine_zero (x : Fin 3 → ℝ) (j : Fin 3) :
     eshelbyShearCoordinateLine x j 0 = x := by
   funext k
   simp [eshelbyShearCoordinateLine]
 
-private theorem hasDerivAt_eshelbyCoordinateLine (x : Fin 3 → ℝ) (j k : Fin 3) :
+/-- Derivative of the `k`th coordinate along the `j`th coordinate path. -/
+theorem hasDerivAt_eshelbyCoordinateLine (x : Fin 3 → ℝ) (j k : Fin 3) :
     HasDerivAt (fun t => eshelbyShearCoordinateLine x j t k) (if k = j then 1 else 0) 0 := by
   by_cases hk : k = j
   · simpa only [eshelbyShearCoordinateLine, hk, ite_true] using
@@ -57,7 +59,8 @@ private theorem hasDerivAt_eshelbyCoordinateLine (x : Fin 3 → ℝ) (j k : Fin 
   · simpa only [eshelbyShearCoordinateLine, hk, ite_false, add_zero] using
       hasDerivAt_const (0 : ℝ) (x k)
 
-private theorem hasDerivAt_eshelbyRadiusSq (x : Fin 3 → ℝ) (j : Fin 3) :
+/-- Derivative of `|x + t e_j|²` at `t = 0` is `2 x_j`. -/
+theorem hasDerivAt_eshelbyRadiusSq (x : Fin 3 → ℝ) (j : Fin 3) :
     HasDerivAt (fun t => eshelbyShearRadiusSq (eshelbyShearCoordinateLine x j t))
       (2 * x j) 0 := by
   have hTerm (k : Fin 3) :
@@ -71,7 +74,8 @@ private theorem hasDerivAt_eshelbyRadiusSq (x : Fin 3 → ℝ) (j : Fin 3) :
     simp [mul_ite, Finset.sum_ite_eq']
   exact hSum.congr_deriv hValue
 
-private theorem hasDerivAt_eshelbyLinear (E : Fin 3 → Fin 3 → ℝ) (x : Fin 3 → ℝ)
+/-- Derivative of the linear field `E x` along the `j`th coordinate path. -/
+theorem hasDerivAt_eshelbyLinear (E : Fin 3 → Fin 3 → ℝ) (x : Fin 3 → ℝ)
     (i j : Fin 3) :
     HasDerivAt (fun t => eshelbyShearLinear E (eshelbyShearCoordinateLine x j t) i) (E i j) 0 := by
   have hSum := HasDerivAt.fun_sum (u := Finset.univ)

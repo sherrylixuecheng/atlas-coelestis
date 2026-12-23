@@ -38,14 +38,14 @@ private lemma normalized_integrable :
   constructor
   · exact hc.continuousOn.integrableOn_Icc.mono_set Ioc_subset_Icc_self
   · exact (integrableOn_congr_fun
-      (fun E hE => normalized_tail E (le_of_lt (by simpa only [mem_Ioi] using hE)))
+      (fun E (hE : E ∈ Ioi (1 : ℝ)) => normalized_tail E (mem_Ioi.mp hE).le)
       measurableSet_Ioi).mpr integrableOn_zero
 
 private lemma normalized_integral :
     (∫ E in Ioi (0 : ℝ), (max (1 - E ^ ((3 : ℝ) / 4)) 0) ^ 2) = (9 / 35 : ℝ) := by
   rw [← Ioc_union_Ioi_eq_Ioi (show (0 : ℝ) ≤ 1 by norm_num),
     integral_union_eq_left_of_forall measurableSet_Ioi
-      (fun E hE => normalized_tail E (le_of_lt (by simpa only [mem_Ioi] using hE))),
+      (fun E (hE : E ∈ Ioi (1 : ℝ)) => normalized_tail E (mem_Ioi.mp hE).le),
     ← intervalIntegral.integral_of_le (show (0 : ℝ) ≤ 1 by norm_num)]
   have heq : (∫ E in (0 : ℝ)..1, (max (1 - E ^ ((3 : ℝ) / 4)) 0) ^ 2) =
       ∫ E in (0 : ℝ)..1, (1 - 2 * E ^ ((3 : ℝ) / 4) + E ^ ((3 : ℝ) / 2)) := by

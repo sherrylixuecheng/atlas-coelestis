@@ -1,6 +1,6 @@
 import Coelestis.Electromagnetism.CherenkovGreenFarField
 
-/-! EL-45 · On-axis distance and its exact residual phase in the far field. -/
+/-! EL-44 · On-axis distance and its exact residual phase in the far field. -/
 
 set_option autoImplicit false
 

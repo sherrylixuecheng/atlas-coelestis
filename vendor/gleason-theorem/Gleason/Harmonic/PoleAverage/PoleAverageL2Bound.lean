@@ -243,12 +243,15 @@ theorem invariant_continuousLinearMap_eq_zero_of_mem_sector_ne_zero
         e.symm (sectorCompL2Rotation ρ n u) =
           ⟨Rotation.compContinuous ρ.symm (e.symm u : sector n).1,
             compContinuous_mem_sector ρ.symm n (e.symm u : sector n).2⟩ := by
-      apply e.injective
-      -- PORT (rc2): `simp` no longer fires the `ofBijective` cancellation lemmas here
-      -- (instance mismatch on the subtypes); do the cancellation by hand.
-      rw [LinearEquiv.apply_symm_apply]
-      conv_lhs => rw [← e.apply_symm_apply u]
-      exact Subtype.ext (continuousToLp_compContinuous_symm ρ (e.symm u : sector n).1)
+      -- PORT (rc2): `simp` no longer fires the `ofBijective` cancellation lemmas here; move `e.symm`
+      -- across and compare the underlying `L²` classes, using `e (e.symm u) = u`.
+      rw [e.symm_apply_eq]
+      apply Subtype.ext
+      have hu := congrArg Subtype.val (e.apply_symm_apply u)
+      change Rotation.compL2Rotation ρ u.1 =
+        Rotation.compL2Rotation ρ (continuousToLp (e.symm u : sector n).1)
+      rw [← hu]
+      rfl
     apply Subtype.ext
     simp [B, Bₗ, hpre, hℓrot, hone0_fixed]
   have hBzero : B = 0 := by
@@ -259,9 +262,11 @@ theorem invariant_continuousLinearMap_eq_zero_of_mem_sector_ne_zero
     rw [hBzero]
     simp
   have hsmul : ℓ f • one0 = 0 := by
-    -- PORT (rc2): as above, cancel `e.symm (e x)` by hand.
-    have h1 : e.symm (sectorToSectorL2 n ⟨f, hf⟩) = ⟨f, hf⟩ := e.symm_apply_apply ⟨f, hf⟩
-    simpa [B, Bₗ, h1] using hBu
+    -- PORT (rc2): as above, `simp` does not cancel `e.symm (e x)`; replace `f` by that preimage.
+    have hval : ((e.symm (sectorToSectorL2 n ⟨f, hf⟩) : sector n) : C(S2, ℝ)) = f :=
+      congrArg Subtype.val (e.symm_apply_apply ⟨f, hf⟩)
+    rw [← hval]
+    exact hBu
   rcases smul_eq_zero.mp hsmul with hzero | hzero
   · exact hzero
   · exact False.elim (hone0 hzero)

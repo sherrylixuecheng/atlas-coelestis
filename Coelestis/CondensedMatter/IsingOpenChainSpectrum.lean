@@ -2,7 +2,7 @@ import Coelestis.CondensedMatter.IsingMajoranaFactorization
 import ToMathlib.Analysis.InnerProductSpace.SingularValues
 
 /-!
-# CD-24 · Open-chain Ising energies from a real singular value decomposition
+# CD-23 · Open-chain Ising energies from a real singular value decomposition
 
 AxQMLib's singular vectors provide the right basis and the left orthonormal
 frame on the support of the singular values. Mathlib extends the left

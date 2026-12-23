@@ -1,4 +1,4 @@
-import Physlib.Relativity.Fermions.Dirac.GammaMatrices
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # Tree-level Ward–Takahashi identity and a finite weighted loop contraction
@@ -10,7 +10,7 @@ cancellation then holds for any finite common set of weighted loop terms. The
 weights and outer factors may encode the photon numerator and vertices, with
 common routing for the contracted vertex and the self-energy difference.
 
-QF-138 covers the tree identity and regulated finite-sum algebra. The continuum
+QF-86 covers the tree identity and regulated finite-sum algebra. The continuum
 loop integration, regulator removal, gauge-invariance argument for interacting
 QED, and renormalization constants are outside this result.
 -/

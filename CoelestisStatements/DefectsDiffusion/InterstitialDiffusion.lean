@@ -43,7 +43,7 @@ site `(a/2, a/2, 0)` the jumps go to `(0, a/2, 0)`, `(a, a/2, 0)` (type `y`) and
 the octahedral sublattice (here the per-site formula of DD-05 and the equal-occupation weights
 are inputs, not consequences of a stationary-distribution argument); tetrahedral-site or
 mixed-site diffusion; fcc hosts; correlated jumps; solute–solute interaction and trapping; stress
-(Snoek) effects; the derivation of `ν` and `Q` (Zener's entropy term, Vineyard DD-14); quantum
+(Snoek) effects; the derivation of `ν` and `Q` (Zener's entropy term, Vineyard DD-13); quantum
 tunnelling of light interstitials.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.

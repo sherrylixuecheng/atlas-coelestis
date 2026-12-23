@@ -47,7 +47,7 @@ For the explicit one-orbital plane-wave family, `wannier_planeWave` gives the si
 
 **Not covered.** Localization of a general band. Exponential localization in the continuum needs a
 smooth periodic gauge in the continuum Brillouin zone (Kohn 1959, BS-10; Brouder et al. 2007,
-BS-16); maximally localized Wannier functions and the spread functional (BS-15); composite
+BS-15); maximally localized Wannier functions and the spread functional (BS-14); composite
 bands with multiband (matrix-valued) gauge freedom; Wannier centres; the continuum limit
 `N → ∞`.
 

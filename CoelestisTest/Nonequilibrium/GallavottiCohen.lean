@@ -15,6 +15,8 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
    of a driven chain.
 -/
 
+set_option autoImplicit false
+
 namespace Coelestis.Nonequilibrium.Test
 
 open Ripple.CTMC Matrix Polynomial
@@ -25,6 +27,12 @@ open scoped Matrix
 example (a b s : ℝ) (ha : 0 < a) (hb : 0 < b) :
     tiltedGenerator (twoState a b ha.le hb.le) s 0 1 = a * Real.exp (-s * Real.log (a / b)) :=
   tiltedGenerator_apply_of_pos _ s (by decide) ha hb
+
+/-- Test 1, concrete: rates `w(0,1) = 4`, `w(1,0) = 1` at `λ = 1` give the entry `4 · e^{−log 4} = 1`,
+which is the reversed rate `w(1,0)`. -/
+example : tiltedGenerator (twoState 4 1 (by norm_num) (by norm_num)) 1 0 1 = 1 := by
+  rw [tiltedGenerator_apply_of_pos _ 1 (by decide) (by simp [twoState]) (by simp [twoState])]
+  norm_num [twoState, Real.exp_neg, Real.exp_log]
 
 /-- Test 2a: the explicit symmetry `L_λᵀ = L_{1−λ}` for two states. -/
 example (a b s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -48,7 +56,7 @@ example (a b s : ℝ) (ha : 0 < a) (hb : 0 < b) :
   ring
 
 /-- Three-state ring: rate `4` from `i` to `i+1`, rate `1` from `i` to `i−1`. -/
-def ring3 : QMatrix (Fin 3) where
+private def ring3 : QMatrix (Fin 3) where
   rate := ![![-5, 4, 1], ![1, -5, 4], ![4, 1, -5]]
   rate_nonneg := by
     intro s t hst; fin_cases s <;> fin_cases t <;> simp_all
@@ -56,10 +64,10 @@ def ring3 : QMatrix (Fin 3) where
     intro s; fin_cases s <;> simp [Finset.sum_filter, Fin.sum_univ_three] <;> norm_num
 
 /-- The eigenvalue of `L_λ` on the constant vector for `ring3`. -/
-noncomputable def ring3Eig (s : ℝ) : ℝ := (4 : ℝ) ^ (1 - s) + (4 : ℝ) ^ s - 5
+private noncomputable def ring3Eig (s : ℝ) : ℝ := (4 : ℝ) ^ (1 - s) + (4 : ℝ) ^ s - 5
 
 /-- Test 3a: the constant vector is an eigenvector of `L_λ` with eigenvalue `ring3Eig λ`. -/
-theorem ring3_eigen (s : ℝ) :
+private theorem ring3_eigen (s : ℝ) :
     tiltedGenerator ring3 s *ᵥ (fun _ => 1) = ring3Eig s • (fun _ => (1 : ℝ)) := by
   ext i
   fin_cases i <;>

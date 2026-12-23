@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic
 
 /-!
-# EL-45 · Finite-track Cherenkov phase matching
+# EL-44 · Finite-track Cherenkov phase matching
 
 A straight track of duration `2T` contributes a coherent superposition of
 unit phasors at mismatch `k`. The exact Fourier amplitude of a uniformly

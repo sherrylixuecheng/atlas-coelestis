@@ -36,7 +36,6 @@ theorem kubo_relaxation_line_shape
       (∫ ω, (↑(‖∫ t in Icc 0 ((n : ℝ) + 1),
         demodulatedDipole (kuboPhaseDipole X ω₀) ν ω t‖ ^ 2) : ℂ) ∂P))
       atTop (𝓝 (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν)) := by
-  exact kubo_wiener_khinchin_limit P X ω₀ ν (kuboCovarianceKernel ω₀ Δ τ)
-    hC hJoint hStationary
+  sorry
 
 end Coelestis.Spectroscopy

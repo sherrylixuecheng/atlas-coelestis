@@ -21,7 +21,7 @@ namespace Coelestis.Spectroscopy.Test
 open Coelestis.Spectroscopy MeasureTheory
 
 /-- `∫₀^∞ ν³ e^{−ν} dν = Γ(4) = 6`. -/
-theorem integral_cube_mul_exp_neg : ∫ ν in Set.Ioi (0 : ℝ), ν ^ 3 * Real.exp (-ν) = 6 := by
+private theorem integral_cube_mul_exp_neg : ∫ ν in Set.Ioi (0 : ℝ), ν ^ 3 * Real.exp (-ν) = 6 := by
   have hΓ := Real.Gamma_eq_integral (s := 4) (by norm_num)
   have h4 : Real.Gamma 4 = 6 := by
     rw [show (4 : ℝ) = (3 : ℕ) + 1 by norm_num, Real.Gamma_nat_eq_factorial]; norm_num [Nat.factorial]
@@ -43,7 +43,7 @@ example : invCubeMeanInv (fun ν => ν ^ 3 * Real.exp (-ν)) = 6 := by
   rw [e, integral_exp_neg_Ioi_zero]; norm_num
 
 /-- Test 1: every hypothesis of `strickler_berg` holds for the witness spectra. -/
-theorem witness :
+private theorem witness :
     ∫ ν in Set.Ioi (0 : ℝ), (fun ν : ℝ => 8 * Real.pi * ν ^ 3 * Real.exp (-ν)) ν =
       stricklerBergConstant 1 1 1 * 1 ^ 2 * (1 / 1) *
         invCubeMeanInv (fun ν : ℝ => 8 * Real.pi * ν ^ 3 * Real.exp (-ν)) *

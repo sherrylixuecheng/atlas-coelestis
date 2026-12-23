@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
-# NE-43 · Interior Bernoulli Cramér transform
+# NE-47 · Interior Bernoulli Cramér transform
 
 For Bernoulli parameter p and target mean q both strictly between zero and one,
 the tilted log-MGF objective attains its maximum at the log odds ratio. A

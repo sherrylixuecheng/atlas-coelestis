@@ -1,7 +1,7 @@
 import Coelestis.Microstructure.CahnHilliardProjectedFlux
 import Coelestis.Microstructure.KohnOttoAveragedCoarsening
 
-/-! Scope-closed assembly for the prescribed projected-flux MK-15 bound. -/
+/-! MK-51 · Scope-closed assembly for the prescribed projected-flux MK-15 bound. -/
 set_option autoImplicit false
 namespace Coelestis.Microstructure
 open MeasureTheory Set
@@ -23,6 +23,7 @@ theorem cahnHilliard_scope_closed_lower_bound {D T : ℝ} (hD : 0 ≤ D)
   refine kohnOtto_time_integral_sq hT E L e l hEc hE hinterp ?_ hEd hLd hlong
   intro t ht
   rw [hproj t ht, hdiss t ht]
-  exact flux_projection_sq_le hD (j t) (g t) (hj t ht) (hg t ht) (hn t ht)
+  simpa only [neg_neg] using
+    flux_projection_sq_le hD (j t) (g t) (hj t ht) (hg t ht) (hn t ht)
 
 end Coelestis.Microstructure

@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import CoelestisShared.PeriodicDerivative
 
 /-!
 # PT-12 · Cahn–Hilliard equation: mass conservation and free-energy decrease (proof)
@@ -51,16 +52,6 @@ noncomputable def cahnHilliardPotential (f : ℝ → ℝ) (κ : ℝ) (c : ℝ �
 
 /-! ### Auxiliary lemmas -/
 
-/-- A derivative of an `L`-periodic function is `L`-periodic. -/
-private lemma periodic_of_hasDerivAt {L : ℝ} {g g' : ℝ → ℝ} (hPer : ∀ x, g (x + L) = g x)
-    (hD : ∀ x, HasDerivAt g (g' x) x) (x : ℝ) : g' (x + L) = g' x := by
-  have h1 : HasDerivAt (g ∘ fun y => y + L) (g' (x + L) * 1) x :=
-    (hD (x + L)).comp x ((hasDerivAt_id' x).add_const L)
-  rw [mul_one] at h1
-  have h2 : (g ∘ fun y => y + L) = g := funext hPer
-  rw [h2] at h1
-  exact h1.unique (hD x)
-
 /-- The time derivative of a field that is `L`-periodic in `x` at all times is `L`-periodic. -/
 private lemma periodic_dt {L : ℝ} {c ct : ℝ → ℝ → ℝ} (hPer : ∀ t x, c t (x + L) = c t x)
     (hDt : ∀ t x, HasDerivAt (fun s => c s x) (ct t x) t) (t x : ℝ) :
@@ -96,10 +87,11 @@ private lemma periodic_mu {κ L : ℝ} {df : ℝ → ℝ} {c cx cxx μ μx : ℝ
     (hDμ : ∀ t x, HasDerivAt (μ t) (μx t x) x)
     (hμ : ∀ t x, μ t x = df (c t x) - κ * cxx t x) (t : ℝ) :
     (∀ x, μ t (x + L) = μ t x) ∧ ∀ x, μx t (x + L) = μx t x := by
-  have hPx : ∀ x, cx t (x + L) = cx t x := periodic_of_hasDerivAt (hPer t) (hDx t)
-  have hPxx : ∀ x, cxx t (x + L) = cxx t x := periodic_of_hasDerivAt hPx (hDxx t)
-  have hPμ : ∀ x, μ t (x + L) = μ t x := fun x => by rw [hμ, hμ, hPer, hPxx]
-  exact ⟨hPμ, periodic_of_hasDerivAt hPμ (hDμ t)⟩
+  have hPx : ∀ x, cx t (x + L) = cx t x := CoelestisShared.periodic_of_hasDerivAt (hPer t) (hDx t)
+  have hPxx : ∀ x, cxx t (x + L) = cxx t x := CoelestisShared.periodic_of_hasDerivAt hPx (hDxx t)
+  have hPμ : ∀ x, μ t (x + L) = μ t x := fun x => by
+    rw [hμ, hμ, hPer, hPxx]
+  exact ⟨hPμ, CoelestisShared.periodic_of_hasDerivAt hPμ (hDμ t)⟩
 
 /-! ### Explicit-hypotheses version -/
 
@@ -206,7 +198,7 @@ theorem hasDerivAt_cahnHilliardEnergy {M κ L : ℝ} {f df : ℝ → ℝ}
     continuous_iff_continuousAt.2 fun x => (hDμ t₀ x).continuousAt
   -- periodic boundary values
   have hPx : cx t₀ L = cx t₀ 0 := by
-    simpa using periodic_of_hasDerivAt (hPer t₀) (hDx t₀) 0
+    simpa using CoelestisShared.periodic_of_hasDerivAt (hPer t₀) (hDx t₀) 0
   have hPt : ct t₀ L = ct t₀ 0 := by simpa using periodic_dt hPer hDt t₀ 0
   obtain ⟨hPμ, hPμx⟩ := periodic_mu hPer hDx hDxx hDμ hμ t₀
   have hPμL : μ t₀ L = μ t₀ 0 := by simpa using hPμ 0

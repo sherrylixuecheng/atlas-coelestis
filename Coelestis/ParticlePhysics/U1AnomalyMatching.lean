@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import Mathlib.Tactic
 
 /-!
-# PP-27 · The spectator argument for the cubic U(1) anomaly
+# PP-25 · The spectator argument for the cubic U(1) anomaly
 
 Consider an unbroken global U(1) in four dimensions, with integer charges in a
 fixed normalization. Each list entry is one left-handed Weyl fermion, with
@@ -44,7 +44,7 @@ private theorem u1CubicAnomaly_conjugate (charges : List ℤ) :
       rw [ih]
       ring
 
-/-- PP-27.1. A common spectator list cancels both cubic coefficients exactly
+/-- PP-25.1. A common spectator list cancels both cubic coefficients exactly
 when the UV and IR coefficients match. -/
 theorem u1_cubic_anomaly_matching_iff_common_spectators (uv ir : List ℤ) :
     u1CubicAnomaly uv = u1CubicAnomaly ir ↔
@@ -60,7 +60,7 @@ theorem u1_cubic_anomaly_matching_iff_common_spectators (uv ir : List ℤ) :
     rw [u1CubicAnomaly_append] at hUV hIR
     exact add_right_cancel (hUV.trans hIR.symm)
 
-/-- PP-27.2. A nonzero UV cubic anomaly rules out an IR list consisting of
+/-- PP-25.2. A nonzero UV cubic anomaly rules out an IR list consisting of
 opposite-charge pairs and neutral fermions in the common spectator model. -/
 theorem u1_cubic_anomaly_rules_out_vectorlike_ir
     (uv ir spectators pairs : List ℤ) (neutral : ℕ)

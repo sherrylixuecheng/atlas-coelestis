@@ -31,14 +31,7 @@ include hDegree hLeibniz in
 /-- Squaring the signed Leibniz rule yields the ordinary Leibniz rule. -/
 theorem brst_square_mul (p : Bool) {x : R} (hx : x ∈ graded p) (y : R) :
     s (s (x * y)) = s (s x) * y + x * s (s y) := by
-  have hs := hDegree p hx
-  cases p
-  · simp only [hLeibniz false hx, Bool.false_eq_true, if_false, map_add,
-      hLeibniz true hs, if_true]
-    abel
-  · simp only [hLeibniz true hx, if_true, map_sub, hLeibniz false hs,
-      Bool.false_eq_true, if_false]
-    abel
+  sorry
 
 include hLeibniz in
 /-- The ghost, its first derivative, and the gauge potential each have zero BRST square. -/
@@ -48,22 +41,7 @@ theorem brst_gauge_generators_square (a b c : R)
     (hB : s b = -(b * c + c * b))
     (hC : s c = -(c * c)) :
     s (s a) = 0 ∧ s (s b) = 0 ∧ s (s c) = 0 := by
-  have hC₂ : s (s c) = 0 := by
-    conv_lhs => rw [hC]
-    simp only [map_neg, hLeibniz true hc, if_true]
-    rw [hC]
-    noncomm_ring
-  have hB₂ : s (s b) = 0 := by
-    conv_lhs => rw [hB]
-    simp only [map_neg, map_add, hLeibniz true hb, hLeibniz true hc, if_true]
-    simp only [hB, hC]
-    noncomm_ring
-  refine ⟨?_, hB₂, hC₂⟩
-  conv_lhs => rw [hA]
-  simp only [map_neg, map_sub, hLeibniz true hc, hLeibniz false ha, if_true,
-    Bool.false_eq_true, if_false]
-  simp only [hA, hB, hC]
-  noncomm_ring
+  sorry
 
 include hDegree hLeibniz in
 /-- The square is zero on words of all lengths in the gauge and ghost generators.
@@ -75,19 +53,7 @@ theorem brst_gauge_word_square (a b c : R)
     (hC : s c = -(c * c)) (hUnit : s 1 = 0)
     (word : List R) (hWord : ∀ x ∈ word, x = a ∨ x = b ∨ x = c) :
     s (s word.prod) = 0 := by
-  obtain ⟨hA₂, hB₂, hC₂⟩ := brst_gauge_generators_square s graded hLeibniz
-    a b c ha hb hc hA hB hC
-  induction word with
-  | nil => simp [hUnit]
-  | cons x rest ih =>
-    have hRest := ih (fun y hy => hWord y (List.mem_cons_of_mem _ hy))
-    rcases hWord x (List.mem_cons_self) with rfl | rfl | rfl
-    · rw [List.prod_cons, brst_square_mul s graded hDegree hLeibniz false ha]
-      simp [hA₂, hRest]
-    · rw [List.prod_cons, brst_square_mul s graded hDegree hLeibniz true hb]
-      simp [hB₂, hRest]
-    · rw [List.prod_cons, brst_square_mul s graded hDegree hLeibniz true hc]
-      simp [hC₂, hRest]
+  sorry
 
 include hDegree hLeibniz in
 /-- Integer linear combinations of words give the whole generated polynomial sector. -/
@@ -99,11 +65,7 @@ theorem brst_gauge_polynomial_square {ι : Type*} (terms : Finset ι)
     (hC : s c = -(c * c)) (hUnit : s 1 = 0)
     (hWords : ∀ i ∈ terms, ∀ x ∈ words i, x = a ∨ x = b ∨ x = c) :
     s (s (∑ i ∈ terms, coeff i • (words i).prod)) = 0 := by
-  simp only [map_sum, map_zsmul]
-  apply Finset.sum_eq_zero
-  intro i hi
-  rw [brst_gauge_word_square s graded hDegree hLeibniz a b c ha hb hc hA hB hC
-    hUnit (words i) (hWords i hi), smul_zero]
+  sorry
 
 end
 

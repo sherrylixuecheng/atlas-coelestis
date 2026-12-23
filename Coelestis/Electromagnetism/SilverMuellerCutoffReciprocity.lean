@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
-# EL-46 · Lorentz reciprocity under a Silver–Müller condition, by a smooth radial cutoff (proof)
+# EL-64 · Lorentz reciprocity under a Silver–Müller condition, by a smooth radial cutoff (part of EL-45)
 
 Statements, setting, assumptions and what is not covered:
 `CoelestisStatements/Electromagnetism/SilverMuellerCutoffReciprocity.lean`.
@@ -28,7 +28,7 @@ the flux, whose divergence `E₂ · J₁ − E₁ · J₂` has compact support. 
 the `L²` one because the shell lies in the ball of radius `2R`, of volume `(2R)³` times that of the
 unit ball.
 
-Catalogue id EL-46.
+Catalogue id EL-64 (part of EL-45).
 -/
 
 set_option autoImplicit false
@@ -365,7 +365,7 @@ private lemma shell_integral_nonneg (R : ℝ) (g : R3 → ℝ) (hg : ∀ x, 0 �
     0 ≤ R⁻¹ * ∫ x in radialShell R, g x :=
   mul_nonneg (inv_nonneg.2 hR) (setIntegral_nonneg (measurableSet_radialShell R) fun x _ => hg x)
 
-/-- EL-46 · Lorentz reciprocity under the shell-averaged Silver–Müller condition. If the local
+/-- EL-45 · Lorentz reciprocity under the shell-averaged Silver–Müller condition. If the local
 reciprocity identity `∇ · (E₁ × H₂ − E₂ × H₁) = E₂ · J₁ − E₁ · J₂` holds everywhere (EL-22.2), the
 fields are `C¹`, the sources have compact support, both residuals `rᵢ = a Eᵢ − b (Hᵢ × x̂)` (with
 `b ≠ 0`) satisfy `R⁻¹ ∫_{shell R} ‖rᵢ‖² → 0`, and the electric fields obey the shell energy bound
@@ -522,7 +522,7 @@ theorem shell_sq_tendsto_zero_of_pointwise (r : R3 → Fin 3 → ℂ) (δ : ℝ 
           exact le_trans hint (mul_le_mul_of_nonneg_left hvol (by positivity))
       _ = 8 * V * δ R ^ 2 := by field_simp; ring
 
-/-- EL-46 · Lorentz reciprocity under the pointwise Silver–Müller condition
+/-- EL-45 · Lorentz reciprocity under the pointwise Silver–Müller condition
 `‖rᵢ(x)‖ ≤ δ(R)/R` on the shell of radius `R`, `δ(R) → 0`, together with the shell energy bound. -/
 theorem lorentz_reciprocity_silver_mueller_pointwise (a b : ℂ) (hb : b ≠ 0)
     (E₁ H₁ J₁ E₂ H₂ J₂ : R3 → Fin 3 → ℂ)

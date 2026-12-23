@@ -1,7 +1,7 @@
 import CoelestisStatements.Electromagnetism.ReciprocityBoxFlux
 
 /-!
-# EL-46 · Outgoing Lorentz reciprocity via Cartesian boxes
+# EL-45 · Outgoing Lorentz reciprocity via Cartesian boxes
 
 On a cube face the radial and face normals differ. The full vector flux
 still has cancellation for transverse outgoing leading fields: write

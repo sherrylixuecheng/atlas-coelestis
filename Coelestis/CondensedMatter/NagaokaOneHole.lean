@@ -58,7 +58,7 @@ and norm identities are reindexing of finite sums using injectivity of the
 occupation map. The headline is `oneHole_connected_sector_saturated_spin`
 rewritten through these identities.
 
-Catalogue: CD-11 (crosslisted CD-49.1). Drafts used: OneHoleCARProjection,
+Catalogue: CD-11 (crosslisted CD-48.1). Drafts used: OneHoleCARProjection,
 OneHoleSaturatedSpinSector, OneHoleSectorGroundRay and their imports.
 
 Not covered: complex amplitudes (uniqueness is stated among real amplitudes in

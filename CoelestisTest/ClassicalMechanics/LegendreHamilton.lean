@@ -28,7 +28,7 @@ private theorem M23_inv : M23⁻¹ = diagonal ![1 / 2, 1 / 3] := by
   fin_cases i <;> fin_cases j <;> norm_num [diagonal]
 
 /-- Test 1: a free particle with `V = 0` satisfies the Euler–Lagrange side ... -/
-theorem free_particle_eulerLagrange (c : Fin 2 → ℝ) :
+private theorem free_particle_eulerLagrange (c : Fin 2 → ℝ) :
     ∀ t, HasDerivAt (fun s : ℝ => s • c) c t ∧
       HasDerivAt (fun s => partialSnd (naturalLagrangian M23 (fun _ => 0)) (s • c) c)
         (partialFst (naturalLagrangian M23 (fun _ => 0)) (t • c) c) t := by

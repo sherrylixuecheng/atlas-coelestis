@@ -14,13 +14,13 @@ example : cohesiveEnergyDensity 10 2 = 5 := by
   norm_num
 
 /-- Known answer: `δ = √4 = 2`. -/
-theorem solubilityParameter_four : solubilityParameter 4 = 2 := by
+private theorem solubilityParameter_four : solubilityParameter 4 = 2 := by
   unfold solubilityParameter
   rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
   exact Real.sqrt_sq (by norm_num)
 
 /-- Known answer: `δ = √1 = 1`. -/
-theorem solubilityParameter_one : solubilityParameter 1 = 1 := by
+private theorem solubilityParameter_one : solubilityParameter 1 = 1 := by
   unfold solubilityParameter
   exact Real.sqrt_one
 

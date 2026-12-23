@@ -1,0 +1,12 @@
+import Physlib.ClassicalMechanics.DampedHarmonicOscillator.Solution
+import Physlib.ClassicalMechanics.HamiltonianMechanics.PoissonBracket
+import Physlib.ClassicalMechanics.HarmonicOscillator.Solution.Basic
+import Physlib.QuantumMechanics.HarmonicOscillator.Eigenstates
+import Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Completeness
+import Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Eigenfunction
+import Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.TISE
+import PhyslibAlpha.ClassicalMechanics.LiouvilleIntegrable.Basic
+
+/-! Atlas-facing shared mechanics foundation imports. -/
+namespace CoelestisShared.Physlib
+end CoelestisShared.Physlib

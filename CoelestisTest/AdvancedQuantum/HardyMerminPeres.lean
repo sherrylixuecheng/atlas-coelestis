@@ -40,15 +40,15 @@ example : ¬ ∃ v : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ → ℝ,
   fun ⟨v, _, hv⟩ => merminPeres_no_value_assignment ⟨v, hv⟩
 
 /-- The state `(3/5)|00⟩ + (4/5)|11⟩`. -/
-noncomputable def testState : Matrix (Fin 2) (Fin 2) ℂ := !![3 / 5, 0; 0, 4 / 5]
+private noncomputable def testState : Matrix (Fin 2) (Fin 2) ℂ := !![3 / 5, 0; 0, 4 / 5]
 
 /-- Test 2: normalized. -/
-lemma testState_normalized : IsNormalizedTwoQubit testState := by
+private lemma testState_normalized : IsNormalizedTwoQubit testState := by
   simp [IsNormalizedTwoQubit, testState, Fin.sum_univ_two, normSq_apply]
   norm_num
 
 /-- Test 2: entangled. -/
-lemma testState_entangled : ¬ IsProductTwoQubit testState := by
+private lemma testState_entangled : ¬ IsProductTwoQubit testState := by
   rintro ⟨a, b, h⟩
   have h00 := h 0 0; have h01 := h 0 1; have h10 := h 1 0; have h11 := h 1 1
   simp [testState] at h00 h01 h10 h11
@@ -57,7 +57,7 @@ lemma testState_entangled : ¬ IsProductTwoQubit testState := by
   · rw [h, mul_zero] at h11; norm_num at h11
 
 /-- Test 2: not maximally entangled (the reduced state is `diag(9/25, 16/25)`). -/
-lemma testState_not_max : ¬ IsMaximallyEntangledTwoQubit testState := by
+private lemma testState_not_max : ¬ IsMaximallyEntangledTwoQubit testState := by
   intro h
   have h00 := congrFun (congrFun h 0) 0
   simp [testState, Matrix.mul_apply, Fin.sum_univ_two, map_ofNat] at h00

@@ -31,9 +31,9 @@ This file states the **finite-basis, exact (implicit) version**, which is Löwdi
    term is `Σ_n V_0n V_n0 / (E − E_n⁽⁰⁾)` (`= Σ_n |V_n0|² / (E − E_n⁽⁰⁾)` for Hermitian `V`); an exact
    eigenpair satisfies the second-order BW equation up to the explicit remainder
    `⟨0|V R₀(E) V_QQ (E − QHQ)⁻¹ V|0⟩`, and if `QVQ = 0` second-order BW is exact.
-5. (CR-06.11) Replacing `E` by `E₀` in the second-order BW expression gives a formal algebraic
+5. Replacing `E` by `E₀` in the second-order BW expression gives a formal algebraic
    identity; its standard RS interpretation requires nonzero energy denominators.
-6. (CR-06.12) Two-level system `H = [[a, b], [b̄, d]]`, `E ≠ d`: `E` is an eigenvalue iff
+6. (CR-06.11) Two-level system `H = [[a, b], [b̄, d]]`, `E ≠ d`: `E` is an eigenvalue iff
    `E = a + |b|² / (E − d)`, so second-order BW is the exact secular equation.
 
 **Setting.** Matrices over `ℂ` on the index type `Unit ⊕ Q`, `Q` an arbitrary finite type: the
@@ -225,7 +225,7 @@ theorem bwSecondOrder_hermitian {Q : Type*} [Fintype Q] (E₀ : ℂ) (e : Q → 
 
 /-! ### 4. Relation to Rayleigh–Schrödinger -/
 
-/-- **CR-06.11 (relation to Rayleigh–Schrödinger).** Replacing the exact energy `E` in the
+/-- **Relation to Rayleigh–Schrödinger.** Replacing the exact energy `E` in the
 second-order Brillouin–Wigner denominators by `E₀` gives the Rayleigh–Schrödinger energy through
 second order, `E₀ + V₀₀ + Σ_n V_0n V_n0 / (E₀ − E_n⁽⁰⁾)` (a definitional identity). -/
 theorem bwSecondOrder_at_E₀ {Q : Type*} [Fintype Q] (E₀ : ℂ) (e : Q → ℂ)
@@ -235,7 +235,7 @@ theorem bwSecondOrder_at_E₀ {Q : Type*} [Fintype Q] (E₀ : ℂ) (e : Q → �
 
 /-! ### 5. The two-level system -/
 
-/-- **CR-06.12 (two-level system).** For `H = [[a, b], [b̄, d]]` and `E ≠ d`, `E` is an
+/-- **CR-06.11 (two-level system).** For `H = [[a, b], [b̄, d]]` and `E ≠ d`, `E` is an
 eigenvalue of `H` iff `E = a + |b|² / (E − d)`: second-order Brillouin–Wigner is exact. -/
 theorem bw_two_level (a b d E : ℂ) (hEd : E ≠ d) :
     (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ !![a, b; star b, d] *ᵥ v = E • v) ↔

@@ -8,26 +8,26 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 
 /-!
-# PP-22 · Landau–Yang theorem: a massive spin-1 particle cannot decay into two photons (proof)
+# PP-20 · Landau–Yang theorem: a massive spin-1 particle cannot decay into two photons (proof)
 
 Proofs of the statements in `CoelestisStatements/ParticlePhysics/LandauYang.lean`, under the
 same names and with the same definitions.
 
 Proof sketch:
-1. (PP-22.1) For `k = e_z`, expand the trilinear amplitude in the standard basis: with transverse
+1. (PP-20.1) For `k = e_z`, expand the trilinear amplitude in the standard basis: with transverse
    photon polarizations only the twelve components `T a b c = M e_z (e a) (e b) (e c)` with
    `b, c ∈ {x, y}` contribute. The quarter turn about `z` sends `e_x ↦ e_y`, `e_y ↦ -e_x`,
    `e_z ↦ e_z`; applied twice it multiplies every component with three transverse indices by
    `(-1)³`, so `T a b c = 0` for `a ∈ {x, y}`. The half turn about `x` sends `e_z ↦ -e_z` and,
    combined with Bose symmetry, gives `T z b c = -T z b c` for `b = c` and `T z x y = T z y x`,
    while the quarter turn gives `T z x y = -T z y x`. Hence all twelve components vanish.
-2. (PP-22.2) For a unit `k` choose a unit `u ⊥ k` and take the rotation with rows
+2. (PP-20.2) For a unit `k` choose a unit `u ⊥ k` and take the rotation with rows
    `u, k × u, k`; its rows are orthonormal, its determinant is `|u|²|k|² - (u·k)² = 1`, and it
    sends `k` to `e_z`.
-3. (PP-22.3) Rotation covariance carries the amplitude at `k` to the amplitude at `e_z`, real
+3. (PP-20.3) Rotation covariance carries the amplitude at `k` to the amplitude at `e_z`, real
    rotations preserve transversality, and step 1 applies.
 
-Catalogue propositions PP-22.1 to PP-22.3.
+Catalogue propositions PP-20.1 to PP-20.3.
 -/
 
 namespace Coelestis.ParticlePhysics
@@ -121,7 +121,7 @@ theorem lyTransverse_rotate {R : Matrix (Fin 3) (Fin 3) ℝ} (hOrth : Rᵀ * R =
   unfold LyTransverse lyRotate
   rw [hCast, dotProduct_mulVec, ← vecMul_transpose, vecMul_vecMul, hOrthC, vecMul_one]
 
-/-! ### PP-22.1: the amplitude vanishes for photons along the `z` axis -/
+/-! ### PP-20.1: the amplitude vanishes for photons along the `z` axis -/
 
 /-- Standard basis vector of `ℂ³`, in the form used by `LinearMap.pi_apply_eq_sum_univ`. -/
 private def lyE (a : Fin 3) : Fin 3 → ℂ := fun j => if a = j then 1 else 0
@@ -174,7 +174,7 @@ private lemma tri_expand (N : (Fin 3 → ℂ) →ₗ[ℂ] (Fin 3 → ℂ) →ₗ
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [← mul_assoc, ← mul_assoc]; rfl
 
-/-- **PP-22.1.** For photons along `±e_z`, invariance under the quarter turn about `z`, covariance
+/-- **PP-20.1.** For photons along `±e_z`, invariance under the quarter turn about `z`, covariance
 under the half turn about `x` (which reverses `e_z`) and Bose symmetry force the amplitude to
 vanish on transverse photon polarizations. -/
 theorem landauYang_zAxis (M : LyAmplitude)
@@ -235,9 +235,9 @@ theorem landauYang_zAxis (M : LyAmplitude)
     z200, z211, z210, z201]
   ring
 
-/-! ### PP-22.2: every unit direction can be rotated to the `z` axis -/
+/-! ### PP-20.2: every unit direction can be rotated to the `z` axis -/
 
-/-- **PP-22.2.** For every unit vector `k ∈ ℝ³` there is a proper rotation sending `k` to `e_z`. -/
+/-- **PP-20.2.** For every unit vector `k ∈ ℝ³` there is a proper rotation sending `k` to `e_z`. -/
 theorem exists_rotation_to_ez (k : Fin 3 → ℝ) (hUnit : k ⬝ᵥ k = 1) :
     ∃ R ∈ specialOrthogonalGroup (Fin 3) ℝ, R *ᵥ k = lyEz := by
   obtain ⟨u, hu, huk⟩ : ∃ u : Fin 3 → ℝ, u ⬝ᵥ u = 1 ∧ u ⬝ᵥ k = 0 := by
@@ -283,9 +283,9 @@ theorem exists_rotation_to_ez (k : Fin 3 → ℝ) (hUnit : k ⬝ᵥ k = 1) :
     · simp [Matrix.mulVec, lyEz, dotProduct, Fin.sum_univ_three, cross_apply]; ring
     · simpa [Matrix.mulVec, lyEz] using hUnit
 
-/-! ### PP-22.3: the Landau–Yang theorem -/
+/-! ### PP-20.3: the Landau–Yang theorem -/
 
-/-- **PP-22.3 (Landau–Yang).** A rotation-covariant, Bose-symmetric two-photon amplitude of a
+/-- **PP-20.3 (Landau–Yang).** A rotation-covariant, Bose-symmetric two-photon amplitude of a
 spin-1 particle at rest vanishes for every unit photon direction `k`, every spin-1 polarization
 `ε` and all transverse photon polarizations `ε₁, ε₂ ⊥ k`. -/
 theorem landauYang (M : LyAmplitude) (hCov : LyRotationCovariant M)

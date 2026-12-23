@@ -3,10 +3,10 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
 /-!
-# PP-26 · Known-answer and non-vacuity tests
+# PP-24 · Known-answer and non-vacuity tests
 
 The Georgi–Glashow charge `Q = diagonal (-1/3, -1/3, -1/3, 1, 0)` on the `5` satisfies every
-hypothesis of the charge theorems (including the commutation hypothesis of PP-26.1) and gives
+hypothesis of the charge theorems (including the commutation hypothesis of PP-24.1) and gives
 the physical charges `Q(e) = -1`, `Q(d) = -1/3`, `Q(u) = 2/3`, `Q(u^c) = -2/3`, `Q(e^c) = 1`,
 `Q(p) = 1`, `Q(n) = 0`. The hypercharge `Y = diagonal (-1/3, -1/3, -1/3, 1/2, 1/2)` gives the
 cubic anomaly coefficients `A(5) = A(10) = 5/36` and `A(5̄) = -5/36`, computed directly from the
@@ -32,7 +32,7 @@ private lemma ggCharge_colourBlind :
 private lemma ggCharge_neutral : gutChargeNeutrino ggCharge = 0 := by
   norm_num [gutChargeNeutrino, gutFiveBarCharge, ggCharge]
 
-/-- Non-vacuity of PP-26.1: the Georgi–Glashow charge commutes with every symmetric traceless
+/-- Non-vacuity of PP-24.1: the Georgi–Glashow charge commutes with every symmetric traceless
 matrix supported on the colour block. -/
 example : ∀ A : Matrix (Fin 5) (Fin 5) ℝ,
     (∀ i j, A i j ≠ 0 → i.val < 3 ∧ j.val < 3) → Aᵀ = A → A.trace = 0 →

@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.LocalizedOddCumulenePerceptionCompleteness
 import TetraStereo.OneCenter.LocalizedEvenCumuleneAxialAssignmentCompleteness
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -366,12 +364,14 @@ theorem exists_localizedRule3OddCumuleneEZ_of_evidence_at_atomCount
       rightPartnerPresent rightPrevious
   have leftResolvedCanonical :=
     input.exists_productionEndpointResolved_axialRootInitialLeft
-      target view axialRoot leftFirst leftSecond (by simpa [initial] using! leftCandidates)
+      target view axialRoot leftFirst leftSecond (by have simplified := leftCandidates; simp [initial] at simplified ⊢; exact simplified)
       dependencies
   have leftResolved : input.LocalizedCumulatedProductionEndpointResolved
       target view topology.initial.left topology.initial.right
         topology.initial.leftCursor := by
-    simpa [initial] using! leftResolvedCanonical
+    have simplified := leftResolvedCanonical
+    simp [initial] at simplified ⊢
+    exact simplified
   rcases topologyDerived with ⟨physical, leftTerminal, walk, reversed,
     rightPartnerCurrent, rightCurrent, lengthLower, oddLength⟩
   have rightResolved := embedding.exists_productionEndpointResolved input

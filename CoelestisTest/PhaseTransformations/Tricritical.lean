@@ -65,7 +65,7 @@ example : IsMinOn (sexticLandauFreeEnergy 0 2 (-2) 1) univ 0 :=
   (sexticLandauFreeEnergy_isMinOn_iff_of_gt one_pos (by norm_num)).mpr rfl
 
 /-- Test 3: `η₀² = 1` for `e = 1`, `c = 1`, `b = −5`. -/
-theorem orderParameterSq_test : sexticOrderParameterSq (-5) 1 1 = 1 := by
+private theorem orderParameterSq_test : sexticOrderParameterSq (-5) 1 1 = 1 := by
   unfold sexticOrderParameterSq
   norm_num [sqrt_sixteen]
 

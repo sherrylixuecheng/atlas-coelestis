@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.LocalizedRealizedTreeCutEmbedding
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -63,7 +61,9 @@ theorem exists_position_of_actualChildReachable
       have nodeSource : node.source = b := by
         simpa [node, positionSource] using hp
       have cursorMemExec : c ∈ input.executableLocalizedRerootChildren node.source := by
-        simpa [nodeSource] using! step
+        have simplified := step
+        simp [nodeSource] at simplified ⊢
+        exact simplified
       have cursorMemMap : c ∈ node.children.map (fun child => child.source) :=
         perm.mem_iff.mpr cursorMemExec
       obtain ⟨child, childMem, childSource⟩ := List.mem_map.mp cursorMemMap

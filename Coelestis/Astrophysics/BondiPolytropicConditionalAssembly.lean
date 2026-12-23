@@ -1,4 +1,30 @@
-import CoelestisStatements.Astrophysics.BondiPolytropicConditionalAssembly
+import Coelestis.Astrophysics.BondiPolytropic
+import Coelestis.Astrophysics.BondiTransonicProfiles
+
+/-!
+# AC-41 · Conditional polytropic Bondi assembly from a supplied Mach profile
+
+For `1 < γ < 5/3`, sound speed at infinity `c > 0` and density at infinity
+`ρinf > 0`, a supplied normalized Mach function `Mach` is combined with
+physical profiles `ρ` and `v`. The hypotheses include: `Mach` satisfies the
+polytropic profile relation at every `x > 0` (`hProfile`) and at `x = 1`
+(`hNormBernoulli`), and has a prescribed derivative at `1` (`hSmooth`); the
+continuity certificate `4π x² ρ v = Mdot` and the Bernoulli certificate hold
+for all `x > 0`; and at a radius `r > 0` with `ρ r > 0`, `v r > 0` and
+differentiable `ρ`, `v`, the flow is sonic, `v r ² = bondiSoundSq γ c ρinf (ρ r)`.
+The conclusion is `Mach 1 = 1`, the sonic radius and density normalization,
+and the mass-flux identity for `Mdot`.
+
+Proof sketch: `Mach 1 = 1` is read off `hNormBernoulli`; the Bernoulli
+certificate is simplified (the `x ^ 0` factors) and passed with the continuity
+and sonic data to `bondi_polytropic_sonic`. The hypotheses `hProfile` and
+`hSmooth` are part of the statement but are not used by the proof, and the
+supplied Mach function is not linked to `ρ` or `v` by any hypothesis.
+
+This is a conditional local assembly. It does not construct a global physical
+field, prove far-field matching or uniqueness, or include the endpoint
+`γ = 5/3`. Catalogue: AC-41 (proposition AC-41.1), scope-closed child of AC-16.
+-/
 
 set_option autoImplicit false
 
@@ -28,6 +54,6 @@ theorem bondi_polytropic_conditional_assembly
     intro x hx
     simpa using hBern x hx
   have hLocal := bondi_polytropic_sonic hγ hγmax hc hi hCont hBern' hr hp hvpos hρ hv hSonic
-  simpa [hMachOne] using And.intro hMachOne hLocal
+  exact ⟨hMachOne, ⟨⟨hLocal.1, hLocal.2.1⟩, hLocal.2.2⟩⟩
 
 end Coelestis.Astrophysics

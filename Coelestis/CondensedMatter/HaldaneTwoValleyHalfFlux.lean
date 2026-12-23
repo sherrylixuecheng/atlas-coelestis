@@ -28,6 +28,9 @@ theorem dirac_two_valley_opposite_mass_half_flux (m₁ m₂ : ℝ)
     (h₁ : 0 < m₁) (h₂ : m₂ < 0) :
     m₁ / (2 * |m₁|) - m₂ / (2 * |m₂|) = 1 := by
   rw [abs_of_pos h₁, abs_of_neg h₂]
-  field_simp
+  have hm₁ : m₁ ≠ 0 := ne_of_gt h₁
+  have hm₂ : m₂ ≠ 0 := ne_of_lt h₂
+  field_simp [hm₁, hm₂]
+  ring
 
 end Coelestis.CondensedMatter

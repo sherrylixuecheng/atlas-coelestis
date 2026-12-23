@@ -1,7 +1,7 @@
 import CoelestisStatements.CondensedMatter.IsingOccupationSpectrum
 
 /-!
-# CD-24 · Occupation multiplicities, including zero modes
+# CD-23 · Occupation multiplicities, including zero modes
 
 In the 2^n dimensional Fock representation each sign word contributes
 one independent vector. Distinguish words by a single occupation operator,

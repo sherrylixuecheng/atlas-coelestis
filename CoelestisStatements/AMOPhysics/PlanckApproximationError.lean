@@ -1,8 +1,8 @@
-import PhyslibAlpha.QuantumMechanics.Blackbody.RayleighJeans
+import CoelestisShared.Physlib.QuantumMechanics
 import Mathlib.Tactic
 
 /-!
-# Relative errors of the blackbody approximations (AM-36)
+# Relative errors of the blackbody approximations (AM-35)
 
 Set the dimensionless frequency to `x = hν/(k_B T)`, with strictly positive frequency and
 temperature. The relative Rayleigh–Jeans excess, measured against Rayleigh–Jeans radiance,

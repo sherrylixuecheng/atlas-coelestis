@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PL-11 · Local chart of a regular axisymmetric flux curve
+# PL-64 · Local chart of a regular axisymmetric flux curve (part of PL-11)
 
 In the meridional plane, if the smooth poloidal flux has nonzero
 partial derivative along the second coordinate, its level set near

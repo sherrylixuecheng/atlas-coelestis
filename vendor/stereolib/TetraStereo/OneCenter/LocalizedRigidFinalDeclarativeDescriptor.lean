@@ -7,8 +7,6 @@ import TetraStereo.OneCenter.LocalizedActualRigidFrameCompleteness
 import TetraStereo.OneCenter.LocalizedIndependentAuxiliaryRS
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
@@ -274,7 +272,9 @@ private theorem finalRootProblemHigher_iff_frameKeyGt
         ((frame.compoundKeyAt input.certified target view derived leftSlot).prior.rule4aKey.constitutional)
         ((frame.compoundKeyAt input.certified target view derived rightSlot).prior.rule4aKey.constitutional) =
         Ordering.eq := by
-      simpa only [leftKey, rightKey, leftArm, rightArm] using! same
+      have simplified := same
+      simp only [leftKey, rightKey, leftArm, rightArm] at simplified ⊢
+      exact simplified
     exact frameKeyNe frameTie
   constructor
   · intro higher
@@ -527,8 +527,9 @@ theorem orderedTop_finalTetrahedralAssignment_of_physicalCalibratedCenter
     funext i
     have atomEq : input.certified.detectedMultiCenterMolecule.ligandAtomAt center (beta.symm i) =
         input.certified.canonicalLigandAtom tc i := by
-      simpa [beta, tc] using!
-        input.certified.canonicalLigandReindex_spec center (beta.symm i)
+      have simplified := input.certified.canonicalLigandReindex_spec center (beta.symm i)
+      simp [beta, tc] at simplified ⊢
+      exact simplified
     have physicalAtCanonical : input.certified.spatialPointAt?
         (input.certified.canonicalLigandAtom tc i) = some (physicalPoints (beta.symm i)) := by
       rw [← atomEq]
@@ -543,7 +544,9 @@ theorem orderedTop_finalTetrahedralAssignment_of_physicalCalibratedCenter
       canonicalOrderPerm nonzeroCanonical
   have rationalOrdered : RationalTetrahedralDescriptor
       (order.map fun i => pointsAt (alpha i)) rs := by
-    simpa [canonicalOrder, List.map_map] using! rationalCanonical
+    have simplified := rationalCanonical
+    simp [canonicalOrder, List.map_map] at simplified ⊢
+    exact simplified
   have stateEq := (iffGeometry rs).2 rationalOrdered
   have orientation : input.certified.geometricOrientation unit ranking (rsDescriptor rs) := by
     refine ⟨pointsAt, rs, ?_, ?_, rfl⟩
@@ -597,7 +600,9 @@ theorem orderedTop_finalTetrahedralAssignment_of_physicalCalibratedCenter
         ((frame.compoundKeyAt input.certified target view derived leftSlot).prior.rule4aKey.constitutional)
         ((frame.compoundKeyAt input.certified target view derived rightSlot).prior.rule4aKey.constitutional) =
         Ordering.eq := by
-      simpa only [leftKey, rightKey, leftArm, rightArm] using! compared
+      have simplified := compared
+      simp only [leftKey, rightKey, leftArm, rightArm] at simplified ⊢
+      exact simplified
     exact frameKeyNe frameTie
   have countZero : finalRule5PairCount problem descriptorMap unit = 0 :=
     finalRule5PairCount_eq_zero_of_noEarlierTie problem descriptorMap unit noEarlierTie

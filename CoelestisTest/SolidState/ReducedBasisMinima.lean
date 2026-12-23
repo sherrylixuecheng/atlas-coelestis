@@ -10,10 +10,10 @@ namespace CoelestisTest.SolidState
 open Coelestis.SolidState
 open scoped RealInnerProductSpace
 
-lemma gaussian_order : ‖(1 : ℂ)‖ ≤ ‖Complex.I‖ := by
+private lemma gaussian_order : ‖(1 : ℂ)‖ ≤ ‖Complex.I‖ := by
   simp
 
-lemma gaussian_reduced : 2 * |⟪(1 : ℂ), Complex.I⟫| ≤ ‖(1 : ℂ)‖ ^ 2 := by
+private lemma gaussian_reduced : 2 * |⟪(1 : ℂ), Complex.I⟫| ≤ ‖(1 : ℂ)‖ ^ 2 := by
   simp [Complex.inner]
 
 example : (1 : ℝ) ≤ ‖((2 : ℤ) : ℝ) • (1 : ℂ) + ((-3 : ℤ) : ℝ) • Complex.I‖ := by

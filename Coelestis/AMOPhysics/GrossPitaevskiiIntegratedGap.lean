@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-28 · Integrated density strictness of the repulsive Gross–Pitaevskii energy
+# AM-27 · Integrated density strictness of the repulsive Gross–Pitaevskii energy
 
 A local density-mixing gap controls the energy loss by the integral of
 the squared density difference. On an admissible mixture closed class,

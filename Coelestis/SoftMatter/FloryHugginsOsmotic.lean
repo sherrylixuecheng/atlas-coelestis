@@ -1,7 +1,7 @@
 import Stoodfast.Chemistry.Colligative
 
 /-!
-# PS-108 · Flory–Huggins osmotic pressure: van 't Hoff limit, second virial coefficient, theta condition
+# PS-37 · Flory–Huggins osmotic pressure: van 't Hoff limit, second virial coefficient, theta condition
 
 A binary Flory–Huggins lattice solution of chains of length `N ≥ 1` (lattice sites per chain)
 in a monomeric solvent, with lattice site volume `v > 0`, Boltzmann constant `k > 0`,
@@ -47,7 +47,7 @@ Uniqueness: two `o(c²)` remainders differ by `(B − A₂) c²`, whose quotient
 constant `B − A₂` on the punctured neighbourhood and tends to `0`. The van 't Hoff limit
 follows because `Π/(k T) − c = o(c)`.
 
-Catalogue id: PS-108 (direction 53).
+Catalogue id: PS-37 (direction 53).
 -/
 
 set_option autoImplicit false

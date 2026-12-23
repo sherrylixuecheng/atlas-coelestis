@@ -19,7 +19,7 @@ namespace Coelestis.Bonding.Test
 open TensorProduct Module
 
 /-- The standard basis of the two-orbital space `ℝ²`. -/
-noncomputable abbrev e₂ : Basis (Fin 2) ℝ (Fin 2 → ℝ) := Pi.basisFun ℝ (Fin 2)
+private noncomputable abbrev e₂ : Basis (Fin 2) ℝ (Fin 2 → ℝ) := Pi.basisFun ℝ (Fin 2)
 
 /-- Test 1: the hypotheses hold together for `S = 1/2` and the standard basis. -/
 example : |(1 / 2 : ℝ)| < 1 ∧ LinearIndependent ℝ e₂ := by

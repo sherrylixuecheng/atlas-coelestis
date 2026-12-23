@@ -41,6 +41,9 @@ At least one **non-vacuity witness** (an `example` or theorem showing all hypoth
 hold together, e.g. a concrete small system) and one **known-answer check** of a definition
 (e.g. a value at a special point). Import the proof module and exercise its actual definitions.
 Avoid restating the theorem as its own test. No `sorry`.
+Assembly, scope-closed and parent modules (file names containing `Assembly`, `ScopeClosed` or `Parent`)
+need no test file of their own, and a definitions-only module passes when statement and proof match and a
+test exists. Never add a placebo test such as `example : True` or `(0 : ℝ) = 0`.
 
 ---
 
@@ -60,4 +63,4 @@ Avoid restating the theorem as its own test. No `sorry`.
 
 ### 测试
 
-`CoelestisTest/<Dir>/<File>.lean` 导入证明模块，直接使用其中的定义。至少提供一个能同时满足主命题全部假设的具体例子或定理，再用一个独立的已知答案检验定义，例如计算特殊点的值。避免把待测定理重述成测试。测试中不得使用 `sorry`。
+`CoelestisTest/<Dir>/<File>.lean` 导入证明模块，直接使用其中的定义。至少提供一个能同时满足主命题全部假设的具体例子或定理，再用一个独立的已知答案检验定义，例如计算特殊点的值。避免把待测定理重述成测试。测试中不得使用 `sorry`。汇总类模块（文件名含 `Assembly`、`ScopeClosed` 或 `Parent`）不必单独写测试，只含定义的模块在陈述与证明一致且有测试时通过。不得添加 `example : True` 或 `(0 : ℝ) = 0` 这类空洞测试。

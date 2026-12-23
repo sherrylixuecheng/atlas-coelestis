@@ -1,7 +1,7 @@
 import Coelestis.DefectsDiffusion.WagnerParabolicOxidation
 
 /-!
-# Tests for Wagner parabolic oxidation (DD-15 extension)
+# Tests for Wagner parabolic oxidation (DD-14 extension)
 
 1. **Known answer**: for `σ_eff ≡ 1` on `[μ₁, μ₂] = [0, 1]` the Wagner integral is `W = 1`, and
    with `Ω = 1` the parabolic rate constant is `k_p = 1`.
@@ -16,7 +16,7 @@ namespace Coelestis.DefectsDiffusion.Test
 open Coelestis.DefectsDiffusion Set
 
 /-- Test 1: the Wagner integral of a unit coefficient over `[0, 1]`. -/
-theorem wagnerIntegral_one : wagnerIntegral (fun _ => (1 : ℝ)) 0 1 = 1 := by
+private theorem wagnerIntegral_one : wagnerIntegral (fun _ => (1 : ℝ)) 0 1 = 1 := by
   unfold wagnerIntegral
   rw [intervalIntegral.integral_const]
   norm_num
@@ -27,20 +27,20 @@ example : parabolicRateConstant 1 (fun _ => (1 : ℝ)) 0 1 = 1 := by
   rw [wagnerIntegral_one, one_mul]
 
 /-- The parabolic test history `X(t) = √(1 + 2t)`. -/
-noncomputable def testThickness (t : ℝ) : ℝ := Real.sqrt (1 + 2 * t)
+private noncomputable def testThickness (t : ℝ) : ℝ := Real.sqrt (1 + 2 * t)
 
-theorem testThickness_cont : ContinuousOn testThickness (Ici 0) := by
+private theorem testThickness_cont : ContinuousOn testThickness (Ici 0) := by
   show ContinuousOn (fun t : ℝ => Real.sqrt (1 + 2 * t)) (Ici 0)
   exact Continuous.continuousOn (by fun_prop)
 
-theorem testThickness_pos : ∀ t : ℝ, 0 < t → 0 < testThickness t := by
+private theorem testThickness_pos : ∀ t : ℝ, 0 < t → 0 < testThickness t := by
   intro t ht
   unfold testThickness
   exact Real.sqrt_pos.mpr (by linarith)
 
 /-- Test 2: the test history obeys the Wagner growth law with `Ω = 1`, `σ_eff ≡ 1`,
 `[μ₁, μ₂] = [0, 1]`. -/
-theorem testThickness_growth : ∀ t : ℝ, 0 < t →
+private theorem testThickness_growth : ∀ t : ℝ, 0 < t →
     HasDerivAt testThickness
       (1 * wagnerFlux (wagnerIntegral (fun _ => (1 : ℝ)) 0 1) (testThickness t)) t := by
   intro t ht

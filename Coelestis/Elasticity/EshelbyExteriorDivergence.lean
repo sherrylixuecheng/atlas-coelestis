@@ -21,42 +21,15 @@ open scoped BigOperators
 noncomputable def eshelbyShearDivergenceFactor (F G : ℝ → ℝ) (s : ℝ) : ℝ :=
   2 * deriv F s + 2 * s * deriv G s + 5 * G s
 
-private theorem eshelby_exterior_coordinate_jet (x : Fin 3 → ℝ) (j i : Fin 3) :
-    HasDerivAt (fun t => eshelbyShearCoordinateLine x j t i) (if i = j then 1 else 0) 0 := by
-  by_cases h : i = j
-  · simpa [eshelbyShearCoordinateLine, h] using ((hasDerivAt_id' (0 : ℝ)).const_add (x i))
-  · simpa [eshelbyShearCoordinateLine, h] using hasDerivAt_const (0 : ℝ) (x i)
-
-private theorem eshelby_exterior_coordinate_zero (x : Fin 3 → ℝ) (j : Fin 3) :
-    eshelbyShearCoordinateLine x j 0 = x := by
-  funext i
-  simp [eshelbyShearCoordinateLine]
-
-private theorem eshelby_exterior_radius_jet (x : Fin 3 → ℝ) (j : Fin 3) :
-    HasDerivAt (fun t => eshelbyShearRadiusSq (eshelbyShearCoordinateLine x j t))
-      (2 * x j) 0 := by
-  unfold eshelbyShearRadiusSq
-  have h := HasDerivAt.fun_sum (u := Finset.univ)
-    (fun i _ => (eshelby_exterior_coordinate_jet x j i).pow 2)
-  simpa [eshelby_exterior_coordinate_zero, mul_ite, Finset.sum_ite_eq'] using h
-
-private theorem eshelby_exterior_linear_jet (E : Fin 3 → Fin 3 → ℝ)
-    (x : Fin 3 → ℝ) (i j : Fin 3) :
-    HasDerivAt (fun t => eshelbyShearLinear E (eshelbyShearCoordinateLine x j t) i)
-      (E i j) 0 := by
-  unfold eshelbyShearLinear
-  have h := HasDerivAt.fun_sum (u := Finset.univ)
-    (fun k _ => (eshelby_exterior_coordinate_jet x j k).const_mul (E i k))
-  simpa [mul_ite, Finset.sum_ite_eq'] using h
-
-private theorem eshelby_exterior_quadratic_jet (E : Fin 3 → Fin 3 → ℝ)
+/-- Derivative of the quadratic form `xᵀ E x` along the `j`th coordinate path for symmetric `E`. -/
+theorem hasDerivAt_eshelbyQuadratic (E : Fin 3 → Fin 3 → ℝ)
     (hSym : ∀ i j, E i j = E j i) (x : Fin 3 → ℝ) (j : Fin 3) :
     HasDerivAt (fun t => eshelbyShearQuadratic E (eshelbyShearCoordinateLine x j t))
       (2 * eshelbyShearLinear E x j) 0 := by
   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
-    (eshelby_exterior_coordinate_jet x j i).mul (eshelby_exterior_linear_jet E x i j))
+    (hasDerivAt_eshelbyCoordinateLine x j i).mul (hasDerivAt_eshelbyLinear E x i j))
   apply h.congr_deriv
-  simp only [eshelby_exterior_coordinate_zero, Finset.sum_add_distrib, ite_mul, one_mul,
+  simp only [eshelbyCoordinateLine_zero, Finset.sum_add_distrib, ite_mul, one_mul,
     zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   have he : (∑ i, x i * E i j) = eshelbyShearLinear E x j := by
     unfold eshelbyShearLinear
@@ -82,20 +55,20 @@ theorem eshelby_exterior_shear_divergence (E : Fin 3 → Fin 3 → ℝ)
       (eshelbyShearCoordinateLine x j t) j)
       (F s * E j j + 2 * deriv F s * (x j * Y j) + (2 * deriv G s * q) * x j ^ 2 +
         2 * G s * (x j * Y j) + G s * q) 0 := by
-    have hs := eshelby_exterior_radius_jet x j
+    have hs := hasDerivAt_eshelbyRadiusSq x j
     have hs0 : eshelbyShearRadiusSq (eshelbyShearCoordinateLine x j 0) = s := by
-      simp [s, eshelby_exterior_coordinate_zero]
+      simp [s, eshelbyCoordinateLine_zero]
     have hFd : HasDerivAt F (deriv F s) (eshelbyShearRadiusSq (eshelbyShearCoordinateLine x j 0)) := by
       rw [hs0]
       exact hF.hasDerivAt
     have hGd : HasDerivAt G (deriv G s) (eshelbyShearRadiusSq (eshelbyShearCoordinateLine x j 0)) := by
       rw [hs0]
       exact hG.hasDerivAt
-    have h := ((hFd.comp 0 hs).mul (eshelby_exterior_linear_jet E x j j)).add
+    have h := ((hFd.comp 0 hs).mul (hasDerivAt_eshelbyLinear E x j j)).add
       ((hGd.comp 0 hs).mul
-        ((eshelby_exterior_quadratic_jet E hSym x j).mul (eshelby_exterior_coordinate_jet x j j)))
+        ((hasDerivAt_eshelbyQuadratic E hSym x j).mul (hasDerivAt_eshelbyCoordinateLine x j j)))
     apply h.congr_deriv
-    simp only [Function.comp_def, Pi.mul_apply, eshelby_exterior_coordinate_zero, ite_true,
+    simp only [Function.comp_def, Pi.mul_apply, eshelbyCoordinateLine_zero, ite_true,
       s, q, Y]
     ring
   simp_rw [(hj _).deriv, Finset.sum_add_distrib, ← Finset.mul_sum, hTr, mul_zero, zero_add]
@@ -117,9 +90,9 @@ theorem eshelby_exterior_shear_gradient_divergence
         (eshelbyShearCoordinateLine (eshelbyShearCoordinateLine x j t) i z) i) 0)
       (2 * eshelbyShearDivergenceFactor F G (eshelbyShearRadiusSq x) * eshelbyShearLinear E x j +
         2 * x j * h' * eshelbyShearQuadratic E x) 0 := by
-  have hs := eshelby_exterior_radius_jet x j
+  have hs := hasDerivAt_eshelbyRadiusSq x j
   have hs0 : eshelbyShearRadiusSq (eshelbyShearCoordinateLine x j 0) = eshelbyShearRadiusSq x := by
-    simp [eshelby_exterior_coordinate_zero]
+    simp [eshelbyCoordinateLine_zero]
   have hH' := hH
   rw [← hs0] at hH'
   have h : HasDerivAt
@@ -128,8 +101,8 @@ theorem eshelby_exterior_shear_gradient_divergence
           eshelbyShearQuadratic E (eshelbyShearCoordinateLine x j t))
       (2 * eshelbyShearDivergenceFactor F G (eshelbyShearRadiusSq x) * eshelbyShearLinear E x j +
         2 * x j * h' * eshelbyShearQuadratic E x) 0 := by
-    apply ((hH'.comp 0 hs).mul (eshelby_exterior_quadratic_jet E hSym x j)).congr_deriv
-    simp only [Function.comp_def, hs0, eshelby_exterior_coordinate_zero]
+    apply ((hH'.comp 0 hs).mul (hasDerivAt_eshelbyQuadratic E hSym x j)).congr_deriv
+    simp only [Function.comp_def, hs0, eshelbyCoordinateLine_zero]
     ring
   apply h.congr_of_eventuallyEq
   exact Filter.Eventually.of_forall fun t => eshelby_exterior_shear_divergence E hSym hTr F G

@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Linarith
 
 /-!
-# Additive quadratic charges in elastic scattering (QF-129)
+# Additive quadratic charges in elastic scattering (QF-78)
 
 For an equal-mass pair in its center-of-momentum frame, the two spatial momenta
 are opposite. Normalize their nonzero magnitude to one using homogeneity of

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import CoelestisShared.RealElementary
 
 /-!
 # DD-03 · Equilibrium vacancy concentration (statement)

@@ -1,5 +1,4 @@
-import Physlib.SpaceAndTime.Space.Derivatives.Curl
-import Physlib.SpaceAndTime.Space.Derivatives.Div
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # RS-11 · Gauge-origin dependence of magnetic properties and gauge-including atomic orbitals (statement)

@@ -1,7 +1,7 @@
 import CoelestisStatements.AMOPhysics.FanoOpticalAbsorption
 
 /-!
-# AM-29 · Non-affine bands and the optical Fano profile
+# AM-52 · Non-affine bands and the optical Fano profile (part of AM-28)
 
 Subtract the on-shell density in the channel integral. A bounded secant
 slope at the observation point dominates the remaining integrand even as

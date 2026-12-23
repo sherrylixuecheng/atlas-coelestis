@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# NE-16 · Finite-state Markov jump generators: stationary law, Poisson equation,
+# NE-38 · Finite-state Markov jump generators: stationary law, Poisson equation,
 semigroup and the variance rate of additive functionals
 
 Infrastructure for the thermodynamic uncertainty relation (NE-16). The network

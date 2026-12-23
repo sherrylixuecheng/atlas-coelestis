@@ -64,7 +64,11 @@ jobs:
   catalogue:
     runs-on: ubuntu-latest
     steps:
+      # Editions are derived from first-parent catalogue history, so the
+      # lightweight freshness check needs the complete history.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -76,6 +80,10 @@ jobs:
       - run: bash scripts/check.sh
       - name: Check generated files are current
         run: git diff --exit-code -- site/sky.json site/collections.json site/concepts.json site/formalchem.gz site/explain.json census/sources.json docs/generated/census.md docs/generated/libraries.md README.md README.zh-CN.md docs/assets/progress-en.svg docs/assets/progress-zh.svg docs/assets/libraries-en.svg docs/assets/libraries-zh.svg
+      - name: Check catalogue history snapshot is current
+        run: |
+          python3 scripts/export_editions.py
+          git diff --exit-code -- site/editions.json
       - name: Check frontend JavaScript syntax
         run: for file in site/js/*.js; do node --check "$file"; done
       # Run every Python test, including the proof snapshot consistency checks.
@@ -85,6 +93,15 @@ jobs:
       - name: Test front end
         if: ${{ !cancelled() }}
         run: node --test tests/frontend/*.cjs tests/test-*.js
+
+  # Uses a runner-provided browser when available. The test skips explicitly on
+  # minimal runners, so CI does not download or cache a second browser stack.
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run browser cold-load smoke test
+        run: node tests/frontend/test_browser_smoke.cjs
 
   # The skill's runners are zsh scripts; the tests use fake lake and python3.11.
   skill:
@@ -101,6 +118,8 @@ jobs:
           python3 -B skills/atlas-lean/tests/test_import_audit.py
 
   comparator:
+    # This is the Linux sandbox admission gate. Ordinary push and pull-request
+    # CI does not run it unless explicitly requested through workflow_dispatch.
     if: github.event_name == 'workflow_dispatch' && inputs.comparator
     runs-on: ubuntu-latest
     steps:
@@ -118,6 +137,8 @@ jobs:
 
   # Full clean build is explicitly requested only.
   build:
+    # Full Lean and snapshot checks are opt-in and run in a disposable CI
+    # workspace. They do not replace the sandbox comparator or human review.
     if: github.event_name == 'workflow_dispatch' && inputs.full_build
     runs-on: ubuntu-latest
     timeout-minutes: 360

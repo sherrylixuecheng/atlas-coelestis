@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
 /-!
-# Rachford–Rice equation for an isothermal flash
+# CE-22 · Rachford–Rice equation for an isothermal flash
 
 **Theory.** In an isothermal two-phase flash, a feed of overall mole fractions `zᵢ` splits into a
 vapour fraction `V` with compositions `yᵢ = Kᵢ xᵢ`, where the equilibrium ratios `Kᵢ > 0` are

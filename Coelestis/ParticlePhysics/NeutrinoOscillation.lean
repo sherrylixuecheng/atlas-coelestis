@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import CoelestisShared.RealElementary
 
 /-!
 # PP-05 · Two-flavour neutrino oscillation probability (proof)
@@ -44,14 +45,6 @@ noncomputable def flavourEvolution (θ E₁ E₂ t : ℝ) : Matrix (Fin 2) (Fin 
 /-- The transition probability `P(α → β; t) = |⟨ν_β| U(t) |ν_α⟩|² = |U(t)_{βα}|²`. -/
 noncomputable def transitionProb (θ E₁ E₂ t : ℝ) (α β : Fin 2) : ℝ :=
   Complex.normSq (flavourEvolution θ E₁ E₂ t β α)
-
-private lemma phase_re (x : ℝ) : (cexp (-(x : ℂ) * I)).re = Real.cos x := by
-  rw [show -(x : ℂ) * I = ((-x : ℝ) : ℂ) * I by push_cast; ring, exp_ofReal_mul_I_re,
-    Real.cos_neg]
-
-private lemma phase_im (x : ℝ) : (cexp (-(x : ℂ) * I)).im = -Real.sin x := by
-  rw [show -(x : ℂ) * I = ((-x : ℝ) : ℂ) * I by push_cast; ring, exp_ofReal_mul_I_im,
-    Real.sin_neg]
 
 private lemma conj_apply (θ : ℝ) (a b : ℂ) (i j : Fin 2) :
     (mixing θ * diagonal ![a, b] * (mixing θ)ᵀ) i j =
@@ -117,7 +110,8 @@ theorem transitionProb_e_mu (θ E₁ E₂ t : ℝ) :
     rw [show 2 * ((E₂ - E₁) * t / 2) = (E₂ - E₁) * t by ring] at h2
     linarith
   rw [transitionProb, evo_10, Complex.normSq_apply, hhalf, hcos, Real.sin_two_mul]
-  simp only [mul_re, mul_im, sub_re, sub_im, phase_re, phase_im, ofReal_re, ofReal_im]
+  simp only [mul_re, mul_im, sub_re, sub_im, CoelestisShared.RealElementary.phase_re,
+    CoelestisShared.RealElementary.phase_im, ofReal_re, ofReal_im]
   simp
   have h1 := Real.cos_sq_add_sin_sq (E₁ * t)
   have h2 := Real.cos_sq_add_sin_sq (E₂ * t)
@@ -126,8 +120,9 @@ theorem transitionProb_e_mu (θ E₁ E₂ t : ℝ) :
 theorem survival_add_transition (θ E₁ E₂ t : ℝ) :
     transitionProb θ E₁ E₂ t 0 0 + transitionProb θ E₁ E₂ t 0 1 = 1 := by
   rw [transitionProb, transitionProb, evo_00, evo_10, Complex.normSq_apply, Complex.normSq_apply]
-  simp only [add_re, add_im, mul_re, mul_im, sub_re, sub_im, phase_re, phase_im, ofReal_re,
-    ofReal_im, pow_two]
+  simp only [add_re, add_im, mul_re, mul_im, sub_re, sub_im,
+    CoelestisShared.RealElementary.phase_re, CoelestisShared.RealElementary.phase_im,
+    ofReal_re, ofReal_im, pow_two]
   simp
   have h1 := Real.cos_sq_add_sin_sq (E₁ * t)
   have h2 := Real.cos_sq_add_sin_sq (E₂ * t)

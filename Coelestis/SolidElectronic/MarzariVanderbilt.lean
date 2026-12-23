@@ -1,7 +1,7 @@
 import Coelestis.SolidElectronic.WannierFunctions
 
 /-!
-# BS-15 · Marzari–Vanderbilt spread: `Ω = Ω_I + Ω̃` with gauge-invariant `Ω_I` 
+# BS-14 · Marzari–Vanderbilt spread: `Ω = Ω_I + Ω̃` with gauge-invariant `Ω_I`
 
 **Theory.** Marzari and Vanderbilt (1997) measure how localized a set of `J` Wannier functions
 is by the total quadratic spread `Ω = Σ_n [⟨r²⟩_n − |⟨r⟩_n|²]`. On a discrete k-grid all the
@@ -64,7 +64,7 @@ weights satisfying `hComplete` for a given lattice, and the consistency of `bVec
 character `bChar b` (taken as independent data here); gauge dependence of `Ω̃` and its
 minimization (maximally localized Wannier functions, the gradient of `Ω̃` in `U`);
 the alternative "Im ln" with a branch chosen continuously along the grid; disentanglement
-of entangled bands (Souza–Marzari–Vanderbilt 2001); exponential localization (BS-10, BS-16).
+of entangled bands (Souza–Marzari–Vanderbilt 2001); exponential localization (BS-10, BS-15).
 
 **Proof sketch.** (1) Expanding the square in `Ω_D` gives `Σ (Im ln M_nn)²` plus a cross term
 and a `(b·⟨r⟩_n)²` term; by the definition of `⟨r⟩_n` the cross term is `−2|⟨r⟩_n|²`, and by
@@ -74,7 +74,7 @@ is Mathlib's Bessel inequality `Orthonormal.sum_inner_products_le`. (3) Linearit
 product gives `M ↦ U(k)ᴴ M U(k+b)`, and `Σ_{mn}|A_{mn}|² = tr(A Aᴴ)` is unchanged by unitary
 factors (cyclicity of the trace).
 
-Catalogue id: BS-15.
+Catalogue id: BS-14.
 -/
 
 namespace Coelestis.SolidElectronic

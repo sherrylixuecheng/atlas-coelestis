@@ -5,10 +5,10 @@ import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Complex.RealDeriv
 
 /-!
-# BS-18 · Wannier–Stark ladder and Bloch oscillations of a tight-binding chain (proof)
+# BS-24 · Wannier–Stark ladder and Bloch oscillations of a tight-binding chain (proof)
 
 Proofs of the statements in `CoelestisStatements/SolidElectronic/WannierStark.lean`, under the
-same names. Catalogue id BS-18.
+same names. Catalogue id BS-24 (scoped result for BS-17).
 
 **Theory.** A single tight-binding band on a chain with lattice constant `a`, nearest-neighbour
 hopping `t` and site energy `E₀`, in a uniform field `F` acting on a charge `e`, has the

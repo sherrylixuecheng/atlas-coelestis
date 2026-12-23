@@ -1,7 +1,7 @@
 import Coelestis.Electromagnetism.D4hDerivedHessian
 
 /-!
-# Tests for the derived Hessian of the D4h RF potential (EL-43 extension)
+# Tests for the derived Hessian of the D4h RF potential (EL-42 extension)
 
 1. **Non-vacuity.** The site hypotheses of the benchmarks hold: `x = y = √(8/95)` for Cross-5
    and `s = 2/5`, `z = √(1/5)` for Octa-7.

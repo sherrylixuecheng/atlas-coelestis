@@ -1,6 +1,6 @@
 import Coelestis.AMOPhysics.GPHarmonicLinearGround
 
-/-! # AM-28 · Normalized harmonic-trap witness and exact energy -/
+/-! # AM-27 · Normalized harmonic-trap witness and exact energy -/
 
 set_option autoImplicit false
 open Coelestis.AMOPhysics MeasureTheory

@@ -1,4 +1,5 @@
 import Coelestis.CriticalPhenomena.LeeYangAsano
+import Coelestis.CriticalPhenomena.LeeYangCoefficientContraction
 
 open Coelestis.CriticalPhenomena
 
@@ -12,3 +13,14 @@ example (z : ℂ) (hz : ‖z‖ < 1) : 1 + z ≠ 0 := by
     convert mul_ne_zero (hlin u hu) (hlin v hv) using 1
     ring) z hz
   simpa using h
+
+namespace LYTest
+open Coelestis.CriticalPhenomena
+
+-- Asano contraction of the ferromagnetic edge 1 + a z + (a + z) w with a = 1/2.
+example (z : ℂ) (hz : ‖z‖ < 1) : (1 : ℂ) + 1 * z ≠ 0 :=
+  leeYang_asano_contract 1 ((1 / 2 : ℝ) : ℂ) ((1 / 2 : ℝ) : ℂ) 1 (fun x y hx hy => by
+    rw [one_mul]
+    exact leeYang_ferromagnetic_edge_stable (1 / 2) (by norm_num) (by norm_num) x y hx hy) z hz
+
+end LYTest

@@ -28,11 +28,11 @@ example : peclet 1 1 1 = 1 ∧ damkohler 2 1 1 = 2 ∧ danckwertsQ 1 1 2 1 = 3 :
   exact Real.sqrt_sq (by norm_num)
 
 /-- Test 2: without reaction, `q = 1`. -/
-theorem dispersionQ_zero (Pe : ℝ) : dispersionQ Pe 0 = 1 := by
+private theorem dispersionQ_zero (Pe : ℝ) : dispersionQ Pe 0 = 1 := by
   simp [dispersionQ]
 
 /-- Test 2b: without reaction the outlet ratio is `1` (nothing is consumed). -/
-theorem danckwertsRatio_zero (Pe : ℝ) : danckwertsRatio Pe 0 = 1 := by
+private theorem danckwertsRatio_zero (Pe : ℝ) : danckwertsRatio Pe 0 = 1 := by
   unfold danckwertsRatio
   rw [dispersionQ_zero]
   have := Real.exp_pos (Pe / 2)
@@ -45,7 +45,7 @@ example : Filter.Tendsto (fun Pe => danckwertsRatio Pe 0) Filter.atTop (nhds 1) 
 
 /-- Test 3: with `k = 0` the profile equals the feed concentration on the whole reactor,
 obtained from uniqueness applied to the constant solution. -/
-theorem danckwertsProfile_noReaction {D u L cin : ℝ} (hD : 0 < D) (hu : 0 < u) (hL : 0 < L) :
+private theorem danckwertsProfile_noReaction {D u L cin : ℝ} (hD : 0 < D) (hu : 0 < u) (hL : 0 < L) :
     ∀ x ∈ Icc 0 L, danckwertsProfile D u 0 L cin x = cin := by
   intro x hx
   have h := danckwerts_unique (c := fun _ => cin) (cin := cin) hD hu hL le_rfl

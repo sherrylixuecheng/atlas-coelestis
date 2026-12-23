@@ -1,7 +1,7 @@
 import Coelestis.CondensedMatter.OneHoleSpinLift
 
 /-!
-# CD-11 · Symmetric hopping on the one-hole configuration graph
+# CD-77 · Symmetric hopping on the one-hole configuration graph (part of CD-11)
 
 Lift a scalar site hopping matrix to configurations containing one
 hole and a spin at each occupied site. The inverse hop restores

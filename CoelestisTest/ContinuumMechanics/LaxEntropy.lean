@@ -35,3 +35,16 @@ example : ¬ ((1 : ℝ) < (0 + 1) / 2 ∧ (0 + 1) / 2 < (0 : ℝ)) := by
   norm_num
 
 end Coelestis.ContinuumMechanics.LaxTest
+
+namespace LaxTest
+open Coelestis.ContinuumMechanics
+
+-- Lax: Burgers step 5 → -1 at speed 2 is admissible; -1 → 5 is not.
+example : (-1 : ℝ) < (5 + -1) / 2 ∧ (5 + -1) / 2 < (5 : ℝ) :=
+  (burgers_lax_iff 5 (-1) (by norm_num)).2 (by norm_num)
+
+example : ¬ ((5 : ℝ) < (-1 + 5) / 2 ∧ (-1 + 5) / 2 < (-1 : ℝ)) := by
+  rw [burgers_lax_iff (-1) 5 (by norm_num)]
+  norm_num
+
+end LaxTest

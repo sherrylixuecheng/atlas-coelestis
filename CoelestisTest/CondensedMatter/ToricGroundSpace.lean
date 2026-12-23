@@ -1,6 +1,6 @@
 import Coelestis.CondensedMatter.ToricGroundSpace
 
-/-! # Small torus ground-space tests (CD-26) -/
+/-! # Small torus ground-space tests (CD-25) -/
 
 open Quantum Quantum.StabilizerGroup Quantum.StabilizerGroup.ToricCodeN
 

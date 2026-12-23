@@ -23,22 +23,22 @@ namespace Coelestis.SolidElectronic.Test
 open Coelestis.SolidElectronic
 
 /-- Two spin-degenerate bands `ε_n(k) = 2n + k` on the grid `k ∈ Fin 2`. -/
-def εTwo : Fin 2 → Fin 2 → Fin 2 → ℝ := fun n k _ => 2 * (n : ℝ) + (k : ℝ)
+private def εTwo : Fin 2 → Fin 2 → Fin 2 → ℝ := fun n k _ => 2 * (n : ℝ) + (k : ℝ)
 
-theorem εTwo_spin : ∀ n k, εTwo n k 0 = εTwo n k 1 := fun _ _ => rfl
+private theorem εTwo_spin : ∀ n k, εTwo n k 0 = εTwo n k 1 := fun _ _ => rfl
 
-theorem εTwo_sorted : ∀ k σ, Monotone fun n => εTwo n k σ := by
+private theorem εTwo_sorted : ∀ k σ, Monotone fun n => εTwo n k σ := by
   intro k σ n n' hle
   have : (n : ℝ) ≤ n' := by exact_mod_cast Fin.le_iff_val_le_val.mp hle
   simp only [εTwo]
   linarith
 
-theorem εTwo_below : ∀ n : Fin 2, n.val + 1 = 1 → ∀ k σ, εTwo n k σ < 3 / 2 := by
+private theorem εTwo_below : ∀ n : Fin 2, n.val + 1 = 1 → ∀ k σ, εTwo n k σ < 3 / 2 := by
   intro n hn k σ
   fin_cases n <;> fin_cases k <;> simp_all [εTwo]
   norm_num
 
-theorem εTwo_above : ∀ n : Fin 2, n.val = 1 → ∀ k σ, 3 / 2 < εTwo n k σ := by
+private theorem εTwo_above : ∀ n : Fin 2, n.val = 1 → ∀ k σ, 3 / 2 < εTwo n k σ := by
   intro n hn k σ
   fin_cases n <;> fin_cases k <;> simp_all [εTwo] <;> norm_num
 
@@ -49,7 +49,7 @@ example : (∀ n k, εTwo n k 0 = εTwo n k 1) ∧ (∀ k σ, Monotone fun n => 
   ⟨εTwo_spin, εTwo_sorted, by norm_num, εTwo_below, εTwo_above, by simp⟩
 
 /-- Test 2: the count below `3/2`, straight from the definition, is `4`. -/
-theorem εTwo_count : countBelow εTwo (3 / 2) = 4 := by
+private theorem εTwo_count : countBelow εTwo (3 / 2) = 4 := by
   rw [countBelow, Finset.card_filter]
   simp only [Fintype.sum_prod_type, Fin.sum_univ_two, εTwo]
   norm_num
@@ -69,7 +69,7 @@ example : IsBandInsulator εTwo (2 * Fintype.card (Fin 2)) :=
     · exact Or.inr fun k => εTwo_above 1 rfl k σ, by rw [εTwo_count]; simp⟩
 
 /-- One spin-degenerate band `ε(k) = k` on two cells. -/
-def εHalf : Fin 1 → Fin 2 → Fin 2 → ℝ := fun _ k _ => (k : ℝ)
+private def εHalf : Fin 1 → Fin 2 → Fin 2 → ℝ := fun _ k _ => (k : ℝ)
 
 /-- Test 3: no state at `1/2` and an even electron count `2 = 1 · 2`... -/
 example : NoStateAt εHalf (1 / 2) ∧ countBelow εHalf (1 / 2) = 1 * Fintype.card (Fin 2) := by
@@ -84,7 +84,7 @@ example : ¬ IsBandInsulator εHalf (1 * Fintype.card (Fin 2)) :=
   not_isBandInsulator_of_odd εHalf 1 (fun _ _ => rfl) (by simp) odd_one
 
 /-- A Zeeman-split band `ε(k, σ) = σ` on one cell: not spin-degenerate. -/
-def εZeeman : Fin 1 → Fin 1 → Fin 2 → ℝ := fun _ _ σ => (σ : ℝ)
+private def εZeeman : Fin 1 → Fin 1 → Fin 2 → ℝ := fun _ _ σ => (σ : ℝ)
 
 /-- Test 4: without spin degeneracy a whole-band gap is possible at `ν = 1`. -/
 example : IsBandInsulator εZeeman (1 * Fintype.card (Fin 1)) ∧ ¬ (∀ n k, εZeeman n k 0 = εZeeman n k 1) := by

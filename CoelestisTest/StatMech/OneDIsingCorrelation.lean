@@ -1,6 +1,6 @@
 import Coelestis.StatMech.OneDIsingCorrelation
 
-/-! Non-vacuity and an interior-pair known answer for SM-100. -/
+/-! Non-vacuity and an interior-pair known answer for SM-38. -/
 
 namespace CoelestisTest.StatMech
 

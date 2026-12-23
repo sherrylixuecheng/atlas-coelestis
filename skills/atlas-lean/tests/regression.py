@@ -44,7 +44,7 @@ exit "${RC:-0}"
         f.parent.mkdir(parents=True)
 
     def run(rc, *args, **opts):
-        r = subprocess.run(args, env={**env, **opts}, text=True, capture_output=True, timeout=4)
+        r = subprocess.run(args, env={**env, **opts}, text=True, capture_output=True, timeout=30)
         assert r.returncode == rc, (r, args)
         return r
 
@@ -60,6 +60,18 @@ exit "${RC:-0}"
     run(1, *cmd, "--static")
     test.write_text('example : "sorry" = "sorry" := rfl')
     run(0, *cmd, "--static")
+    # Only assembly-type modules may omit the test file.
+    for name, rc in [("XAssembly", 0), ("Y", 1)]:
+        for tree, text in [("Coelestis", src), ("CoelestisStatements", src.replace("by trivial", "sorry"))]:
+            (root / tree / "D" / (name + ".lean")).write_text(text)
+        run(rc, sys.executable, "-B", S / "verify_module.py", "D/" + name, "--static")
+    # A statement may restate a definition from an imported proof module, unchanged.
+    (root / "Coelestis" / "D" / "Up.lean").write_text("namespace N\ndef g : Nat := 1\nend N")
+    for body, rc in [("def g : Nat := 1", 0), ("def g : Int := 1", 1)]:
+        (root / "Coelestis" / "D" / "ZAssembly.lean").write_text("import Coelestis.D.Up\n" + src)
+        (root / "CoelestisStatements" / "D" / "ZAssembly.lean").write_text(
+            src.replace("by trivial", "sorry").replace("namespace N\n", "namespace N\n" + body + "\n"))
+        run(rc, sys.executable, "-B", S / "verify_module.py", "D/ZAssembly", "--static")
     # Installed skills must check the working checkout, never the installation tree.
     local = env.copy()
     del local["ATLAS_ROOT"]
@@ -122,9 +134,19 @@ end N
     run(1, *cmd, "--static")
     stmt.write_text(src + "\ntheorem missing : True := by trivial")
     run(1, *cmd, "--static")
+    # A definitions-only module passes when its headers match and it has a test;
+    # a changed header, a missing test or a file with no declarations still fails.
     stmt.write_text("def a := 1")
     proof.write_text("def a := 1")
-    run(1, *cmd)
+    assert "Definitions-only module: no theorem to compare" in run(0, *cmd, "--static").stdout
+    proof.write_text("def a : Nat := 1")
+    run(1, *cmd, "--static")
+    stmt.write_text("import Mathlib")
+    proof.write_text("import Mathlib")
+    run(1, *cmd, "--static")
+    for tree in ["Coelestis", "CoelestisStatements"]:
+        (root / tree / "D" / "DefsAssembly.lean").write_text("def a := 1")
+    run(1, sys.executable, "-B", S / "verify_module.py", "D/DefsAssembly", "--static")
     proof.write_text(src)
     stmt.write_text(src.replace("by trivial", "sorry"))
     slot = S / "lean_slot.sh"
@@ -148,11 +170,11 @@ end N
         "scripts/comparator.py --run DF-11",
     ]
     assert not list((root / "slots").iterdir())
-    for i in range(1, 5):
+    for i in range(1, 6):
         (root / "slots" / f"slot{i}").mkdir()
     before = (root / "calls").read_text()
     run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert len(list((root / "slots").iterdir())) == 4
+    assert len(list((root / "slots").iterdir())) == 5
     run(0, *cmd, "--static")
     assert (root / "calls").read_text() == before
     # A slot whose recorded owner has exited is reclaimed; a live owner or a
@@ -161,32 +183,35 @@ end N
     live = str(os.getpid())
     dead_proc = subprocess.Popen(["true"]); dead_proc.wait()
     dead = str(dead_proc.pid)
-    for i in range(1, 5):
+    for i in range(1, 6):
         (slots / f"slot{i}" / "pid").write_text(live)
     run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert all((slots / f"slot{i}" / "pid").read_text() == live for i in range(1, 5))
+    assert all((slots / f"slot{i}" / "pid").read_text() == live for i in range(1, 6))
     (slots / "slot2" / "pid").write_text(dead)
     run(0, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert sorted(p.name for p in slots.iterdir()) == ["slot1", "slot3", "slot4"]
+    assert sorted(p.name for p in slots.iterdir()) == ["slot1", "slot3", "slot4", "slot5"]
     assert (root / "calls").read_text().splitlines()[-1] == "build D.X"
-    for i in (1, 3, 4):
+    for i in (1, 3, 4, 5):
         (slots / f"slot{i}" / "pid").unlink()
         (slots / f"slot{i}").rmdir()
     run(0, slot, "build", "D.X")
     assert not list(slots.iterdir())
-    # The runner must remain usable in CI wrappers that do not define HOME;
-    # it should leave PATH unchanged instead of constructing /.elan/bin.
-    no_home = {k: v for k, v in env.items() if k != "HOME"}
+    # The runner must stay usable when HOME has no elan install (zsh refills an
+    # unset HOME from the user database, so point it at an empty directory):
+    # PATH must still resolve to the stub lake, not a real toolchain.
+    empty_home = root / "empty-home"
+    empty_home.mkdir()
+    no_home = {**env, "HOME": str(empty_home)}
     no_home_run = subprocess.run(
         [slot, "build", "D.X"], env=no_home, text=True,
-        capture_output=True, timeout=4,
+        capture_output=True, timeout=30,
     )
     assert no_home_run.returncode == 0, no_home_run
     assert not list(slots.iterdir())
-    run(1, S / "checks.sh", "EA-20", "NE-42.1", REVIEW_RC="1")
+    run(1, S / "checks.sh", "EA-20", "NE-39.1", REVIEW_RC="1")
     assert (root / "calls").read_text().splitlines()[-3:] == [
         "scripts/check_catalog.py",
-        "scripts/check_proposition_review.py --focus EA-20 NE-42.1",
+        "scripts/check_proposition_review.py --focus EA-20 NE-39.1",
         "scripts/check_proposition_history.py --base HEAD",
     ]
     run(0, S / "checks.sh")

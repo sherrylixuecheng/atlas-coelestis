@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Tactic
 
 /-!
-# Mean-field Stoner curvature criterion (CD-25)
+# Mean-field Stoner curvature criterion (CD-24)
 
 Use a zero-temperature band energy per spin as a differentiable function of
 occupation. The derivative of the chemical potential at the unpolarized

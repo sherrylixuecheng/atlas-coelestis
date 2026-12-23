@@ -13,7 +13,7 @@ Selected module and dependency closure
 - `code/lean/CertifiedGaps/Heisenberg/Hamiltonian.lean` as `CertifiedGaps.Heisenberg.Hamiltonian`
 - `code/lean/CertifiedGaps/Heisenberg/Gap.lean` as `CertifiedGaps.Heisenberg.Gap`
 
-Each path below qualifies `mul_apply` and `one_apply` as `Matrix.mul_apply` and `Matrix.one_apply` so proof tactics select the matrix entry lemmas under Atlas's Lean/Mathlib v4.37.0-rc2. Both changes are confined to proof scripts. Fixer provenance is unknown.
+Each path below qualifies `mul_apply` and `one_apply` as `Matrix.mul_apply` and `Matrix.one_apply` so proof tactics select the matrix entry lemmas under Atlas's Lean/Mathlib v4.37.0-rc2. Both changes are confined to proof scripts. Fixer: Claude Opus 5.5 medium (unrecorded; credited at the owner's direction, 2026-12-23).
 
 - `CertifiedGaps/Ring/Hamiltonian.lean` from `code/lean/CertifiedGaps/Ring/Hamiltonian.lean`
 - `CertifiedGaps/Transfer/PiTensor.lean` from `code/lean/CertifiedGaps/Transfer/PiTensor.lean`

@@ -25,34 +25,34 @@ namespace Coelestis.Relativistic.DKHTest
 open Matrix
 
 /-- `β = diag(1, −1)`. -/
-abbrev β₂ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![1, -1]
+private abbrev β₂ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![1, -1]
 /-- `O₁ = [[0, 1], [1, 0]]`. -/
-abbrev O₂ : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0]
+private abbrev O₂ : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0]
 /-- `E = diag(1, 1)`. -/
-abbrev E₂ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![1, 1]
+private abbrev E₂ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![1, 1]
 /-- The first-order generator `W₁ = (β O₁)_{ij} / (e_i + e_j)`. -/
-noncomputable abbrev W₂ : Matrix (Fin 2) (Fin 2) ℝ := dkhGenerator ![1, 1] (β₂ * O₂)
+private noncomputable abbrev W₂ : Matrix (Fin 2) (Fin 2) ℝ := dkhGenerator ![1, 1] (β₂ * O₂)
 
-theorem s_pm : ∀ i, (![1, -1] : Fin 2 → ℝ) i = 1 ∨ (![1, -1] : Fin 2 → ℝ) i = -1 := by
+private theorem s_pm : ∀ i, (![1, -1] : Fin 2 → ℝ) i = 1 ∨ (![1, -1] : Fin 2 → ℝ) i = -1 := by
   intro i; fin_cases i <;> simp
 
-theorem e_pos : ∀ i, 0 < (![1, 1] : Fin 2 → ℝ) i := by
+private theorem e_pos : ∀ i, 0 < (![1, 1] : Fin 2 → ℝ) i := by
   intro i; fin_cases i <;> simp
 
-theorem O₂_odd : IsBetaOdd β₂ O₂ := by
+private theorem O₂_odd : IsBetaOdd β₂ O₂ := by
   unfold IsBetaOdd
   ext i j
   simp only [Matrix.neg_apply]
   fin_cases i <;> fin_cases j <;> simp
 
-theorem O₂_herm : O₂.IsHermitian := by
+private theorem O₂_herm : O₂.IsHermitian := by
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
 /-- Known answer: `W₁ = [[0, ½], [−½, 0]]`. -/
-theorem W₂_eq : W₂ = !![0, 1 / 2; -1 / 2, 0] := by
+private theorem W₂_eq : W₂ = !![0, 1 / 2; -1 / 2, 0] := by
   ext i j; fin_cases i <;> fin_cases j <;> norm_num [W₂, dkhGenerator, β₂, O₂]
 
-theorem W₂_spec :
+private theorem W₂_spec :
     IsBetaOdd β₂ W₂ ∧ star W₂ = -W₂ ∧ W₂ * (β₂ * E₂) - (β₂ * E₂) * W₂ = -O₂ := by
   have h := dkhGenerator_spec (𝕜 := ℝ) ![1, -1] ![1, 1] s_pm e_pos O₂
   have hβ : (diagonal fun i => ((![1, -1] : Fin 2 → ℝ) i : ℝ)) = β₂ := rfl
@@ -60,11 +60,11 @@ theorem W₂_spec :
   simp only [hβ, hE, RCLike.ofReal_real_eq_id, id] at h
   exact h O₂_odd O₂_herm
 
-theorem E₂_even : IsBetaEven β₂ E₂ := by
+private theorem E₂_even : IsBetaEven β₂ E₂ := by
   unfold IsBetaEven; simp [E₂, β₂, diagonal_mul_diagonal, mul_comm]
 
 /-- Test 1: all hypotheses of `dkh2_decoupling` hold for the `2 × 2` model. -/
-theorem dkh2_model :
+private theorem dkh2_model :
     PowerSeries.coeff 0 ((1 : PowerSeries (Matrix (Fin 2) (Fin 2) ℝ)) *
           (dkhExp W₂ * dkhStartHamiltonian β₂ E₂ 0 O₂ * psAdjoint (dkhExp W₂)) * psAdjoint 1) =
         β₂ * E₂ ∧
@@ -86,7 +86,7 @@ theorem dkh2_model :
   · rw [PowerSeries.coeff_one]; simp
 
 /-- Test 2: known answer `H_DKH2 = diag(3/2, −3/2)` for the model (exact: `±√2`). -/
-theorem dkh2_model_value : dkh2Hamiltonian β₂ E₂ 0 O₂ W₂ = !![3 / 2, 0; 0, -3 / 2] := by
+private theorem dkh2_model_value : dkh2Hamiltonian β₂ E₂ 0 O₂ W₂ = !![3 / 2, 0; 0, -3 / 2] := by
   rw [dkh2Hamiltonian, W₂_eq]
   ext i j; fin_cases i <;> fin_cases j <;> norm_num [β₂, E₂, O₂]
 
@@ -117,10 +117,10 @@ example : PowerSeries.coeff 0 (1 : PowerSeries (Matrix (Fin 2) (Fin 2) ℝ)) = 1
   split_ifs <;> simp only [star_one, star_zero]
 
 /-- `1 × 1` matrix `1`, as in the RQ-10 tests. -/
-abbrev one₁ : Matrix (Fin 1) (Fin 1) ℝ := 1
+private abbrev one₁ : Matrix (Fin 1) (Fin 1) ℝ := 1
 
 /-- Test 4: the X2C unitary itself satisfies the hypothesis of the X2C link. -/
-theorem x2c_column : (x2cUnitary one₁)ᴴᴴ * fromRows 1 (0 : Matrix (Fin 1) (Fin 1) ℝ) =
+private theorem x2c_column : (x2cUnitary one₁)ᴴᴴ * fromRows 1 (0 : Matrix (Fin 1) (Fin 1) ℝ) =
     fromRows 1 one₁ * x2cRenorm one₁ := by
   rw [conjTranspose_conjTranspose, x2cUnitary, fromBlocks_mul_fromRows]
   simp [fromRows_mul]

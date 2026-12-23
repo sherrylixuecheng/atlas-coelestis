@@ -1,4 +1,4 @@
-import Physlib.Relativity.Causality.CausallyFollows
+import CoelestisShared.Physlib.Relativity
 import Coelestis.SpecialRelativity.EnergyMomentum
 
 /-!
@@ -188,7 +188,8 @@ theorem twoBody_momentum {M m₁ m₂ c : ℝ} (hc : 0 < c) (hM : 0 < M) {p₁ p
   ring
 
 /-- The explicit four-vector `(a; q, 0, 0)`. -/
-private def axisVector (a q : ℝ) : Lorentz.Vector 3 := fun μ => Sum.elim (fun _ => a) ![q, 0, 0] μ
+private def axisVector (a q : ℝ) : Lorentz.Vector 3 where
+  val := Sum.elim (fun _ => a) ![q, 0, 0]
 
 private lemma axisVector_add_inl (a b q r : ℝ) :
     (axisVector a q + axisVector b r) (Sum.inl 0) = a + b := rfl
@@ -234,7 +235,7 @@ theorem exists_twoBody_iff {M m₁ m₂ c : ℝ} (hc : 0 < c) (hM : 0 < M) (hm�
     · show 0 ≤ (M ^ 2 - m₁ ^ 2 + m₂ ^ 2) * c / (2 * M)
       apply div_nonneg (mul_nonneg ?_ hc.le) (by positivity)
       nlinarith
-    · funext μ
+    · refine Lorentz.Vector.ext_of_apply fun μ => ?_
       rcases μ with i | i
       · obtain rfl : i = 0 := Subsingleton.elim i 0
         show (fourMomentum M c 0).timeComponent = _

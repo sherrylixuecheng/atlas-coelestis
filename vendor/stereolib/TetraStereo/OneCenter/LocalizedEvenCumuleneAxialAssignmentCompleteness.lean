@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.LocalizedEvenCumuleneAxialPerceptionCompleteness
 import TetraStereo.OneCenter.LocalizedRerootDescriptorBearingRule3FuelCompleteness
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -435,7 +433,9 @@ theorem exists_localizedEvenCumuleneAxialAssignment?_of_dependencyEvidence_at_at
       (input.localizedEvenAxialRootOccurrence
         input.certified.input.molecule.atomCount axis)
       view topology.initial.left topology.initial.right topology.initial.leftCursor := by
-    simpa [initial] using! leftResolvedCanonical
+    have simplified := leftResolvedCanonical
+    simp [initial] at simplified ⊢
+    exact simplified
   have rightResolved := embedding.exists_productionEndpointResolved input
     (input.localizedEvenAxialRootOccurrence
       input.certified.input.molecule.atomCount axis)

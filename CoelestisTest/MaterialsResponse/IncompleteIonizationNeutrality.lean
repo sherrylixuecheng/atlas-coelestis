@@ -30,7 +30,7 @@ example : ∃! E : ℝ,
 
 /-! Intrinsic check: equal band densities and no dopants put the level at midgap. -/
 
-theorem intrinsic_midgap_neutral (Ec Ev : ℝ) :
+private theorem intrinsic_midgap_neutral (Ec Ev : ℝ) :
     electronDensity 1 Ec ((Ec + Ev) / 2) 1 + ionizedAcceptorDensity 0 1 0 1 ((Ec + Ev) / 2) =
       holeDensity 1 Ev ((Ec + Ev) / 2) 1 + ionizedDonorDensity 0 1 0 1 ((Ec + Ev) / 2) := by
   simp only [electronDensity, holeDensity, ionizedAcceptorDensity, ionizedDonorDensity,

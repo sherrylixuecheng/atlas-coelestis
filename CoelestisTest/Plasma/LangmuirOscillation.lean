@@ -25,25 +25,25 @@ example : plasmaFreqSq 2 3 1 1 = 18 := by norm_num [plasmaFreqSq]
 example : plasmaFreq 1 1 1 1 = 1 := by norm_num [plasmaFreq, plasmaFreqSq]
 
 /-- The witness fields. -/
-noncomputable def δn₀ (_x t : ℝ) : ℝ := Real.cos t
-noncomputable def u₀ (x t : ℝ) : ℝ := x * Real.sin t
-noncomputable def E₀ (x t : ℝ) : ℝ := -(x * Real.cos t)
+private noncomputable def δn₀ (_x t : ℝ) : ℝ := Real.cos t
+private noncomputable def u₀ (x t : ℝ) : ℝ := x * Real.sin t
+private noncomputable def E₀ (x t : ℝ) : ℝ := -(x * Real.cos t)
 
-theorem witness_cont : ∀ x t, deriv (fun t => δn₀ x t) t + 1 * deriv (fun x => u₀ x t) x = 0 := by
+private theorem witness_cont : ∀ x t, deriv (fun t => δn₀ x t) t + 1 * deriv (fun x => u₀ x t) x = 0 := by
   intro x t; simp [δn₀, u₀]
 
-theorem witness_mom : ∀ x t, 1 * deriv (fun t => u₀ x t) t = -1 * E₀ x t := by
+private theorem witness_mom : ∀ x t, 1 * deriv (fun t => u₀ x t) t = -1 * E₀ x t := by
   intro x t; simp [u₀, E₀]
 
-theorem witness_gauss : ∀ x t, deriv (fun x => E₀ x t) x = -1 * δn₀ x t / 1 := by
+private theorem witness_gauss : ∀ x t, deriv (fun x => E₀ x t) x = -1 * δn₀ x t / 1 := by
   intro x t; simp [E₀, δn₀]
 
-theorem witness_swap : ∀ x t, deriv (fun t => deriv (fun x => u₀ x t) x) t =
+private theorem witness_swap : ∀ x t, deriv (fun t => deriv (fun x => u₀ x t) x) t =
     deriv (fun x => deriv (fun t => u₀ x t) t) x := by
   intro x t; simp [u₀]
 
 /-- Test 2: all hypotheses of `langmuir_oscillation` hold together. -/
-theorem witness_langmuir : ∀ x t, δn₀ x t = δn₀ x 0 * Real.cos (plasmaFreq 1 1 1 1 * t) +
+private theorem witness_langmuir : ∀ x t, δn₀ x t = δn₀ x 0 * Real.cos (plasmaFreq 1 1 1 1 * t) +
     deriv (fun t => δn₀ x t) 0 / plasmaFreq 1 1 1 1 * Real.sin (plasmaFreq 1 1 1 1 * t) :=
   langmuir_oscillation 1 1 1 1 δn₀ u₀ E₀ one_pos one_pos one_pos one_pos
     witness_cont witness_mom witness_gauss witness_swap

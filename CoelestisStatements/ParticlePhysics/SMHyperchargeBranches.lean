@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# PP-35 · Hypercharge branches from local anomalies without Yukawa hypotheses
+# PP-33 · Hypercharge branches from local anomalies without Yukawa hypotheses
 
 For one Standard Model generation without a right-handed neutrino, q,u,d,l,e
 are left-handed hypercharges, so u,d,e are charges of conjugate singlets.

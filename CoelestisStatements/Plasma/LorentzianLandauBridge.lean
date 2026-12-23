@@ -11,7 +11,6 @@ theorem landau_damping_bound_of_lorentzian_volterra
       C - ω ^ 2 * (∫ s in 0..t, ∫ r in 0..s, Real.exp (a * r) * E r))
     {t : ℝ} (ht : 0 ≤ t) :
     |E t| ≤ Real.exp (-a * t) * |C| := by
-  have h := (lorentzian_response_eq_and_bound E a ω C hE hEq t).2
-  exact h
+  sorry
 
 end Coelestis.Plasma

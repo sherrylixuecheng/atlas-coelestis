@@ -17,13 +17,13 @@ namespace Coelestis.SpecialRelativity.Test
 open Coelestis.SpecialRelativity
 
 /-- Test 1: the Galilean family on all velocities satisfies the hypotheses. -/
-theorem galilean_family :
+private theorem galilean_family :
     IgnatowskyFamily {v : ℝ | 0 * v ^ 2 < 1}
       (fun v => ignatowskyMatrix 0 (1 / Real.sqrt (1 - 0 * v ^ 2)) v) :=
   ignatowskyFamily_of_nonneg le_rfl
 
 /-- Test 1: the Lorentz family (`c = 1`) satisfies the hypotheses. -/
-theorem lorentz_family :
+private theorem lorentz_family :
     IgnatowskyFamily {v : ℝ | 1 * v ^ 2 < 1}
       (fun v => ignatowskyMatrix 1 (1 / Real.sqrt (1 - 1 * v ^ 2)) v) :=
   ignatowskyFamily_of_nonneg zero_le_one
@@ -35,7 +35,7 @@ example : ∃ K : ℝ, ∀ v ∈ {v : ℝ | 1 * v ^ 2 < 1}, 0 < 1 - K * v ^ 2 �
   ignatowsky_theorem lorentz_family
 
 /-- Known answer: `√(16/25) = 4/5`, so `γ(3/5) = 5/4` for `c = 1`. -/
-theorem sqrt_sixteen_25 : Real.sqrt (1 - 1 * (3 / 5 : ℝ) ^ 2) = 4 / 5 := by
+private theorem sqrt_sixteen_25 : Real.sqrt (1 - 1 * (3 / 5 : ℝ) ^ 2) = 4 / 5 := by
   rw [show (1 - 1 * (3 / 5 : ℝ) ^ 2) = (4 / 5) ^ 2 by norm_num]
   exact Real.sqrt_sq (by norm_num)
 

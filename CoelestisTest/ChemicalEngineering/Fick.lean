@@ -19,7 +19,7 @@ namespace Coelestis.ChemicalEngineering.FickTest
 
 open Coelestis.ChemicalEngineering Coelestis.DefectsDiffusion Coelestis.Nonequilibrium Set
 
-lemma deriv_affine (a b : ℝ) : deriv (fun y : ℝ => a + b * y) = fun _ => b := by
+private lemma deriv_affine (a b : ℝ) : deriv (fun y : ℝ => a + b * y) = fun _ => b := by
   funext y
   exact ((hasDerivAt_id y).const_mul b |>.const_add a).deriv.trans (by simp)
 
@@ -28,10 +28,10 @@ example (x : ℝ) : intrinsicFlux (fun _ => 5) (fun y => 3 + (-2) * y) x = 10 :=
   rw [intrinsicFlux, deriv_affine]; norm_num
 
 /-- Test 2: the profile `c(t, x) = 2Dt + x²`. -/
-def quad (D : ℝ) (s y : ℝ) : ℝ := 2 * D * s + y ^ 2
+private def quad (D : ℝ) (s y : ℝ) : ℝ := 2 * D * s + y ^ 2
 
 /-- Test 2: `quad D` satisfies continuity with Fick's flux and constant `D`. -/
-lemma quadratic_continuity (D t x : ℝ) :
+private lemma quadratic_continuity (D t x : ℝ) :
     HasDerivAt (fun s => quad D s x)
       (-deriv (intrinsicFlux (fun _ => D) (quad D t)) x) t := by
   have hJ : intrinsicFlux (fun _ => D) (quad D t) = fun y => -D * (2 * y) := by

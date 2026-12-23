@@ -18,9 +18,9 @@ namespace Coelestis.CondensedMatter.Test
 open Coelestis.CondensedMatter
 
 /-- The dimer edge set `{(0, 1)}`. -/
-def dimer : Finset (Fin 2 × Fin 2) := {(0, 1)}
+private def dimer : Finset (Fin 2 × Fin 2) := {(0, 1)}
 
-theorem dimer_noLoop : ∀ e ∈ dimer, e.1 ≠ e.2 := by decide
+private theorem dimer_noLoop : ∀ e ∈ dimer, e.1 ≠ e.2 := by decide
 
 /-- Test 1: the hypotheses of `heisenberg_expect_ge` hold together. -/
 example : (∀ e ∈ dimer, e.1 ≠ e.2) ∧ (0 : ℝ) ≤ 1 := ⟨dimer_noLoop, zero_le_one⟩

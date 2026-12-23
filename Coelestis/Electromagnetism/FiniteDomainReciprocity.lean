@@ -1,5 +1,25 @@
-import CoelestisStatements.Electromagnetism.FiniteDomainReciprocity
 import Coelestis.Electromagnetism.ReciprocityBoxFlux
+
+/-!
+# EL-76 · Finite-domain Lorentz reciprocity with supplied face traces
+
+On a finite Cartesian box `Icc a b` in three dimensions, two time-harmonic
+phasor solutions at the same frequency `ω` are compared. The constitutive
+matrices `ε` and `μ` are complex symmetric at every point, the fields
+`E₁ H₁ E₂ H₂` are differentiable, the four curl equations with sources
+`J₁ J₂` are explicit hypotheses, and the source pairing
+`E₂ ⬝ᵥ J₁ - E₁ ⬝ᵥ J₂` is integrable on the box. `boundaryTrace` is a supplied
+complex number assumed equal to the six signed face integrals of
+`reciprocityFlux`. The conclusion is that the source-pairing integral over the
+box equals `boundaryTrace`.
+
+Proof sketch: rewrite with the trace hypothesis and apply the box-flux
+identity `lorentz_reciprocity_box_flux` (EL-45 component).
+
+No radiation condition, Silver–Müller limit, spherical surface trace,
+Kirchhoff representation or regularity beyond the stated differentiability is
+included. Catalogue: EL-76 (proposition EL-76.1), scope-closed child of EL-45.
+-/
 
 set_option autoImplicit false
 

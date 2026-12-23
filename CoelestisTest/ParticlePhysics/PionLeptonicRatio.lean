@@ -1,7 +1,7 @@
 import Coelestis.ParticlePhysics.PionLeptonicRatio
 import Mathlib.Tactic.NormNum
 
-/-! # PP-38, supporting PP-18 · A rest-frame witness with an exact width ratio -/
+/-! # PP-36, supporting PP-16 · A rest-frame witness with an exact width ratio -/
 
 namespace Coelestis.ParticlePhysics
 

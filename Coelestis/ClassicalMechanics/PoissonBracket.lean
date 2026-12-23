@@ -1,4 +1,4 @@
-import Physlib.ClassicalMechanics.HamiltonianMechanics.PoissonBracket
+import CoelestisShared.Physlib.Mechanics
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!

@@ -43,7 +43,7 @@ from Maxwell's equations beyond EL-04's single interface, and resolving power.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Electromagnetism/FabryPerot.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements. Catalogue id EL-23 (propositions
-EL-23.1 – EL-23.17).
+EL-23.1 – EL-23.16).
 -/
 
 namespace Coelestis.Electromagnetism

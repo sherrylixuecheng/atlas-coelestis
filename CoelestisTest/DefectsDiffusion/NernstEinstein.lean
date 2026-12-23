@@ -18,7 +18,7 @@ namespace Coelestis.DefectsDiffusion.Test
 open Coelestis.DefectsDiffusion
 
 /-- Test 1: zero flux everywhere for compatible data. -/
-theorem zeroFlux_example :
+private theorem zeroFlux_example :
     ∀ x, particleFlux 2 2 1 (boltzmannProfile 1 1 1 1 (uniformFieldPotential 1))
       (uniformFieldPotential 1) x = 0 :=
   (zeroFlux_iff_einstein one_pos one_pos one_pos one_ne_zero one_ne_zero).mpr (by norm_num)

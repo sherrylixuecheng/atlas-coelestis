@@ -92,3 +92,73 @@ example : metabolicControlCoefficient (fun e => metabolicRates turnover e (stead
 end
 
 end Coelestis.Biochemistry.Test
+
+/-! Capacities (2, 3): the steady concentration 2/3 has control coefficients 1 and -1
+(hand-computed from x = e₀/e₁), and the theorem's zero sum is recovered. -/
+namespace MetabolicTest
+open Coelestis.Biochemistry Filter
+open scoped BigOperators Topology
+
+private noncomputable def stoichiometry : Matrix (Fin 1) (Fin 2) ℝ :=
+  fun _ i => if i = 0 then 1 else -1
+
+private noncomputable def turnover (x : Fin 1 → ℝ) (i : Fin 2) : ℝ :=
+  if i = 0 then 1 else x 0
+
+private noncomputable def steady (e : Fin 2 → ℝ) : Fin 1 → ℝ :=
+  fun _ => e 0 / e 1
+
+private def reference₂ : Fin 2 → ℝ := ![2, 3]
+
+private theorem branch₂ :
+    IsMetabolicSteadyBranch stoichiometry turnover Set.univ steady reference₂ := by
+  have hCapacity : ∀ᶠ e in 𝓝 reference₂, e (1 : Fin 2) ≠ 0 :=
+    (continuous_apply (1 : Fin 2)).continuousAt.eventually_ne
+      (show reference₂ 1 ≠ 0 by norm_num [reference₂])
+  refine hCapacity.mono fun e he => ⟨Set.mem_univ _, fun x _ => ?_⟩
+  have hBalance : ∀ k, stoichiometry.mulVec (metabolicRates turnover e x) k =
+      e 0 - e 1 * x 0 := by
+    intro k
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, stoichiometry, turnover,
+      metabolicRates, sub_eq_add_neg]
+  constructor
+  · intro h
+    have hz : e 0 - e 1 * x 0 = 0 := by simpa only [hBalance, Pi.zero_apply] using congrFun h 0
+    funext k
+    have hk : k = 0 := Subsingleton.elim _ _
+    rw [hk]
+    exact (eq_div_iff he).mpr (by linarith)
+  · rintro rfl
+    funext k
+    rw [hBalance]
+    change e 0 - e 1 * (e 0 / e 1) = 0
+    rw [mul_comm (e 1), div_mul_cancel₀ _ he, sub_self]
+
+private theorem steady_fun :
+    (fun e => steady e 0) =
+      (fun f : Fin 2 → ℝ => f 0) * ((fun x : ℝ => x⁻¹) ∘ fun f : Fin 2 → ℝ => f 1) := by
+  funext e
+  simp [steady, div_eq_mul_inv]
+
+private theorem steady_hasFDerivAt :
+    HasFDerivAt (𝕜 := ℝ)
+      ((fun f : Fin 2 → ℝ => f 0) * ((fun x : ℝ => x⁻¹) ∘ fun f : Fin 2 → ℝ => f 1))
+      (reference₂ 0 • ((ContinuousLinearMap.toSpanSingleton ℝ (-(reference₂ 1 ^ 2)⁻¹)).comp
+          (ContinuousLinearMap.proj 1)) +
+        (reference₂ 1)⁻¹ • ContinuousLinearMap.proj 0) reference₂ :=
+  HasFDerivAt.mul (hasFDerivAt_apply 0 reference₂)
+    ((hasFDerivAt_inv (by norm_num [reference₂])).comp reference₂ (hasFDerivAt_apply 1 reference₂))
+
+-- At capacities (2, 3) the concentration is 2/3; its control coefficients are 1 and -1.
+example : metabolicControlCoefficient (fun e => steady e 0) reference₂ 0 = 1 ∧
+    metabolicControlCoefficient (fun e => steady e 0) reference₂ 1 = -1 := by
+  unfold metabolicControlCoefficient
+  rw [steady_fun, steady_hasFDerivAt.fderiv]
+  norm_num [reference₂]
+
+example : (∑ i, metabolicControlCoefficient (fun e => steady e 0) reference₂ i) = 0 :=
+  metabolic_concentration_control_sum _ _ _ _ _ _ branch₂
+    (by rw [steady_fun]; exact steady_hasFDerivAt.differentiableAt)
+    (by norm_num [steady, reference₂])
+
+end MetabolicTest

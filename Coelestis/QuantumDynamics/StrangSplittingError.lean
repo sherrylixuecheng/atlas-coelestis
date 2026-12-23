@@ -242,7 +242,6 @@ private lemma expCubicRemainder_le {s : ℝ} (hs : 0 ≤ s) :
 omit [NormedAlgebra ℝ R] [CompleteSpace R] in
 private lemma norm_pow_sub_pow_le (X Y : R) {M : ℝ} (hX : ‖X‖ ≤ M) (hY : ‖Y‖ ≤ M) (n : ℕ) :
     ‖X ^ (n + 1) - Y ^ (n + 1)‖ ≤ (n + 1) * M ^ n * ‖X - Y‖ := by
-  have hM : 0 ≤ M := (norm_nonneg X).trans hX
   induction n with
   | zero => simp
   | succ k ih =>

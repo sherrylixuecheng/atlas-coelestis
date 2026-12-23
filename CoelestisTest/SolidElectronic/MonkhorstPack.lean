@@ -1,7 +1,7 @@
 import Coelestis.SolidElectronic.MonkhorstPack
 
 /-!
-# Tests for BS-13 · Fourier averages on Monkhorst–Pack grids
+# Tests for BS-12 · Fourier averages on Monkhorst–Pack grids
 
 Enumerate the two-point grid directly to check the first mode and the first alias.
 Also instantiate the low-mode theorem on a non-square product grid with a negative coordinate.

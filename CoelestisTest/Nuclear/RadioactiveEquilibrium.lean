@@ -18,19 +18,25 @@ open ChemPaperLib.NuclearAndRadiochemistry.DecayChains
 /-- Non-vacuity: transient/secular regime `0 < λ₁ < λ₂`, `N₁(0) > 0`. -/
 example : (0 : ℝ) < 1 ∧ (1 : ℝ) < 2 ∧ (0 : ℝ) < 1 := by norm_num
 
-/-- Non-vacuity: no-equilibrium regime `0 < λ₂ < λ₁`. -/
+/-- Numeric check of the no-equilibrium ordering `0 < λ₂ < λ₁` for `λ₂ = 1`, `λ₁ = 2`
+(the same inequality pair as above, read with the roles of `λ₁` and `λ₂` exchanged). -/
 example : (0 : ℝ) < 1 ∧ (1 : ℝ) < 2 := by norm_num
 
+/-- No equilibrium, applied: for `λ₁ = 2`, `λ₂ = 1`, `N₁(0) = 1` the parent-to-daughter ratio
+`e^{−2t} / (2(e^{−t} − e^{−2t}))` tends to zero. -/
+example : Tendsto (fun t => batemanN1 2 1 t / batemanN2 2 1 1 0 t) atTop (𝓝 0) :=
+  tendsto_parent_div_daughter_of_gt (l1 := 2) (l2 := 1) (N10 := 1) one_pos one_lt_two one_pos
+
 /-- Explicit daughter population for `λ₁ = 1`, `λ₂ = 2`, `N₁(0) = 1`. -/
-theorem daughter_one_two (t : ℝ) :
+private theorem daughter_one_two (t : ℝ) :
     batemanN2 1 2 1 0 t = Real.exp (-t) - Real.exp (-2 * t) := by
   simp [batemanN2]; norm_num
 
 /-- `t_max = ln 2` for `λ₁ = 1`, `λ₂ = 2`. -/
-theorem tmax_one_two : Real.log (2 / 1) / (2 - 1) = Real.log 2 := by norm_num
+private theorem tmax_one_two : Real.log (2 / 1) / (2 - 1) = Real.log 2 := by norm_num
 
 /-- Known answer: the daughter population at `t_max = ln 2` is `1/4`. -/
-theorem daughter_at_peak_one_two : batemanN2 1 2 1 0 (Real.log 2) = 1 / 4 := by
+private theorem daughter_at_peak_one_two : batemanN2 1 2 1 0 (Real.log 2) = 1 / 4 := by
   rw [daughter_one_two]
   have h1 : Real.exp (-Real.log 2) = 1 / 2 := by
     rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num

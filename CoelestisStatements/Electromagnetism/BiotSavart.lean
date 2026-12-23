@@ -1,10 +1,9 @@
-import Physlib.SpaceAndTime.Space.Derivatives.Curl
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Physlib.SpaceAndTime.Space.Integrals.Basic
 
 /-!
 # EL-17 · Continuum magnetostatics

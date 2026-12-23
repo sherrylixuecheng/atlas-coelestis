@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# EL-46 · Outgoing Green representation and magnetic radiation bounds
+# EL-45 · Outgoing Green representation and magnetic radiation bounds
 
 For compactly supported integrable source components, the outgoing Helmholtz
 Green representation gives uniform O(1/r) electric-field bounds. The

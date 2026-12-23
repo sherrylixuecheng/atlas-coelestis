@@ -22,7 +22,7 @@ open Filter Set ChemPaperLib.Thermodynamics.GibbsDuhem ChemPaperLib.SurfaceAndCa
 open scoped Topology
 
 /-- Linear surface excess energy `T₀ S + γ₀ A + μa n₀ + μb n₁`. -/
-noncomputable def linU (T₀ γ₀ μa μb : ℝ) : State (Fin 2) →L[ℝ] ℝ :=
+private noncomputable def linU (T₀ γ₀ μa μb : ℝ) : State (Fin 2) →L[ℝ] ℝ :=
   T₀ • ContinuousLinearMap.fst ℝ ℝ _ +
     γ₀ • ((ContinuousLinearMap.fst ℝ ℝ _).comp (ContinuousLinearMap.snd ℝ ℝ _)) +
     μa • ((ContinuousLinearMap.proj 0).comp
@@ -30,12 +30,12 @@ noncomputable def linU (T₀ γ₀ μa μb : ℝ) : State (Fin 2) →L[ℝ] ℝ 
     μb • ((ContinuousLinearMap.proj 1).comp
       ((ContinuousLinearMap.snd ℝ ℝ _).comp (ContinuousLinearMap.snd ℝ ℝ _)))
 
-theorem linU_extensive (T₀ γ₀ μa μb : ℝ) : ExtensiveOn (linU T₀ γ₀ μa μb) univ where
+private theorem linU_extensive (T₀ γ₀ μa μb : ℝ) : ExtensiveOn (linU T₀ γ₀ μa μb) univ where
   isOpen := isOpen_univ
   smul_mem := fun _ _ _ _ => mem_univ _
   map_smul := fun y _ a _ => by rw [map_smul, smul_eq_mul]
 
-theorem linU_intensive (T₀ γ₀ μa μb : ℝ) (y : State (Fin 2)) :
+private theorem linU_intensive (T₀ γ₀ μa μb : ℝ) (y : State (Fin 2)) :
     intensiveVariables (linU T₀ γ₀ μa μb) y = (T₀, -γ₀, fun i => ![μa, μb] i) := by
   unfold intensiveVariables
   rw [ContinuousLinearMap.fderiv]
@@ -60,7 +60,7 @@ example (T₀ γ₀ μa μb c : ℝ) :
     (Eventually.of_forall fun _ => linU_intensive T₀ γ₀ μa μb _)
 
 /-- Derivative of the unit Szyszkowski curve at `c = 1`. -/
-theorem szyszkowski_unit_hasDerivAt :
+private theorem szyszkowski_unit_hasDerivAt :
     HasDerivAt (szyszkowski 1 1 1 1 1) (-(0 * 0) - 1 / 2 * (1 * 1 * 1⁻¹)) 1 := by
   have h1 : HasDerivAt (fun c' : ℝ => 1 + 1 * c') 1 1 := by
     simpa using ((hasDerivAt_id (1 : ℝ)).const_mul 1).const_add 1
@@ -75,7 +75,7 @@ example : (1 / 2 : ℝ) = gibbsExcess 1 1 (szyszkowski 1 1 1 1 1) 1 :=
     (Eventually.of_forall fun _ => rfl) szyszkowski_unit_hasDerivAt rfl).1
 
 /-- The Szyszkowski curve is continuous from the right at zero. -/
-theorem szyszkowski_continuousWithinAt (γ₀ R T Γmax K : ℝ) :
+private theorem szyszkowski_continuousWithinAt (γ₀ R T Γmax K : ℝ) :
     ContinuousWithinAt (szyszkowski γ₀ R T Γmax K) (Ici 0) 0 := by
   apply ContinuousAt.continuousWithinAt
   have h1 : ContinuousAt (fun c' : ℝ => 1 + K * c') 0 := by fun_prop

@@ -3,14 +3,14 @@ commit = "f2a5c8696de6d20167e190b46fe94c6e45011427"
 notices = ["NOTICE"]
 modules = ["FermionicLean.Gaussian.Defs", "FermionicLean.Gaussian.Admissible", "FermionicLean.Gaussian.Congruence", "FermionicLean.Gaussian.Examples", "FermionicLean.Fock.Defs", "FermionicLean.Fock.Pauli", "FermionicLean.Fock.Majorana", "FermionicLean.Fock.Covariance", "FermionicLean.Fock.Occupation", "FermionicLean.Gaussian.BlockForm", "FermionicLean.Gaussian.NormalForm", "FermionicLean.Gaussian.Rotation", "FermionicLean.Fock.Gate", "FermionicLean.Fock.Spin", "FermionicLean.Fock.Hamiltonian", "FermionicLean.Fock.GroundState", "FermionicLean.Fock.Mixture", "FermionicLean.Fock.Realization", "FermionicLean.Fock.Thermal", "FermionicLean.Fock.Wick", "FermionicLean.Fock.Parity", "FermionicLean.Fock.PartialTrace", "FermionicLean.Gaussian.BlockRotation", "FermionicLean.Fock.Evolution", "FermionicLean.Fock.Monomial", "FermionicLean.Fock.Gaussian", "FermionicLean.Fock.Relation", "FermionicLean.Contraction.Admissible", "FermionicLean.Contraction.Defs", "FermionicLean.Contraction.RowSolve", "FermionicLean.Contraction.BlockDet", "FermionicLean.Fock.GaussianMap", "FermionicLean.Contraction.Basic", "FermionicLean.Contraction.Bond", "FermionicLean.Chain.Periodic", "FermionicLean.Chain.Fourier", "FermionicLean.Chain.Product", "FermionicLean.Chain.State", "FermionicLean.Fock.Pure", "FermionicLean.Fock.PureGround", "FermionicLean.Fock.Gap", "FermionicLean.Chain.Pure", "FermionicLean.Chain.Kitaev", "FermionicLean.Chain.KitaevState", "FermionicLean.Chain.KitaevGap"]
 direction = 43
-id = "CD-28"
+id = "CD-27"
 name = "Periodic Kitaev chain at the solvable point: orthogonal-state energy bound and gap attainment"
 status = "imported"
 setting = "finite-dim"
 note = "Finite periodic chain of N nonzero sites, one fermionic mode per site, with cyclic finRotate coupling and H = quadHam (-kitaevCov N) = (i/2) sum_i c_{x_{i+1}} c_{y_i}. Ground-state energy -N/2 and orthogonal-density energy at least -N/2+1, attained. Unlike CD-16 this is a periodic many-body unit-gap result, not open-chain endpoint Majorana zero modes. Human scientific review pending."
 
 [[proposition]]
-id = "CD-28.1"
+id = "CD-27.1"
 module = "FermionicLean.Chain.KitaevGap"
 lean = "Fermionic.energy_kitaevHam_ge_of_trace_mul_eq_zero"
 name = "Energy lower bound for density matrices orthogonal to the periodic Kitaev state"
@@ -21,7 +21,7 @@ role = "result"
 title = "accurate"
 
 [[proposition]]
-id = "CD-28.2"
+id = "CD-27.2"
 module = "FermionicLean.Chain.KitaevGap"
 lean = "Fermionic.exists_trace_mul_kitaevState_eq_zero_and_energy_eq"
 name = "Attainment of the orthogonal-state energy bound for the periodic Kitaev chain"

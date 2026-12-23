@@ -25,37 +25,37 @@ open scoped ComplexOrder
 /-! ### The tight-binding dimer -/
 
 /-- The bonding-orbital projector `½ [[1, 1], [1, 1]]`. -/
-noncomputable def Pd : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ := Matrix.of fun _ _ => 1 / 2
+private noncomputable def Pd : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ := Matrix.of fun _ _ => 1 / 2
 
 /-- The hopping Hamiltonian `[[0, −1], [−1, 0]]`. -/
-def hd : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ :=
+private def hd : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ :=
   Matrix.of fun x y => if x = y then 0 else -1
 
-theorem Pd_isHermitian : Pd.IsHermitian := by
+private theorem Pd_isHermitian : Pd.IsHermitian := by
   ext i j; simp [Pd, conjTranspose_apply]
 
-theorem Pd_idem : Pd * Pd = Pd := by
+private theorem Pd_idem : Pd * Pd = Pd := by
   ext i j
   rw [Matrix.mul_apply, Fintype.sum_sum_type]
   simp [Pd]
   norm_num
 
-theorem hd_isHermitian : hd.IsHermitian := by
+private theorem hd_isHermitian : hd.IsHermitian := by
   ext i j
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;> simp [hd]
 
 /-- `h P = −P = P h`. -/
-theorem hd_mul_Pd : hd * Pd = -Pd := by
+private theorem hd_mul_Pd : hd * Pd = -Pd := by
   ext i j
   rw [Matrix.mul_apply, Fintype.sum_sum_type]
   rcases i with i | i <;> fin_cases i <;> simp [hd, Pd]
 
-theorem Pd_mul_hd : Pd * hd = -Pd := by
+private theorem Pd_mul_hd : Pd * hd = -Pd := by
   ext i j
   rw [Matrix.mul_apply, Fintype.sum_sum_type]
   rcases j with j | j <;> fin_cases j <;> simp [hd, Pd]
 
-theorem hd_comm : hd * Pd = Pd * hd := by rw [hd_mul_Pd, Pd_mul_hd]
+private theorem hd_comm : hd * Pd = Pd * hd := by rw [hd_mul_Pd, Pd_mul_hd]
 
 private lemma Pd_mulVec (v : Fin 1 ⊕ Fin 1 → ℝ) (x : Fin 1 ⊕ Fin 1) :
     (Pd *ᵥ v) x = (v (Sum.inl 0) + v (Sum.inr 0)) / 2 := by
@@ -73,7 +73,7 @@ private lemma dot_self (v : Fin 1 ⊕ Fin 1 → ℝ) :
   ring
 
 /-- Occupied orbitals (`P v = v`) have energy `≤ 0`. -/
-theorem hd_occ : ∀ v, Pd *ᵥ v = v →
+private theorem hd_occ : ∀ v, Pd *ᵥ v = v →
     RCLike.re (star v ⬝ᵥ (hd *ᵥ v)) ≤ (0 : ℝ) * RCLike.re (star v ⬝ᵥ v) := by
   intro v hv
   have h1 := congrFun hv (Sum.inl 0)
@@ -84,7 +84,7 @@ theorem hd_occ : ∀ v, Pd *ᵥ v = v →
   nlinarith [sq_nonneg (v (Sum.inr 0))]
 
 /-- Nonzero empty orbitals (`P w = 0`) have energy `> 0`. -/
-theorem hd_vir : ∀ w, Pd *ᵥ w = 0 → w ≠ 0 →
+private theorem hd_vir : ∀ w, Pd *ᵥ w = 0 → w ≠ 0 →
     (0 : ℝ) * RCLike.re (star w ⬝ᵥ w) < RCLike.re (star w ⬝ᵥ (hd *ᵥ w)) := by
   intro w hw hne
   have h1 := congrFun hw (Sum.inl 0)
@@ -123,7 +123,7 @@ example : (hd * Pd).trace = -1 ∧ ∀ R : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ F
   simpa [htr] using h
 
 /-- The single eigenvalue of `P_EE = [½]` is `½`: no core orbital. -/
-theorem Pd_eigenvalue (i : Fin 1) : (Pd_isHermitian.submatrix Sum.inr).eigenvalues i = 1 / 2 := by
+private theorem Pd_eigenvalue (i : Fin 1) : (Pd_isHermitian.submatrix Sum.inr).eigenvalues i = 1 / 2 := by
   have h := (Pd_isHermitian.submatrix Sum.inr).eigenvalues_mem_spectrum_real i
   have hEE : Pd.submatrix Sum.inr Sum.inr =
       algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℝ) (1 / 2) := by
@@ -157,12 +157,12 @@ example :
 /-! ### Fock-space witness -/
 
 /-- The configuration `|{0, 1}⟩`: both spin orbitals filled. -/
-noncomputable def conf₀₁ : Fock 2 := EuclideanSpace.single ({0, 1} : Finset (Fin 2)) 1
+private noncomputable def conf₀₁ : Fock 2 := EuclideanSpace.single ({0, 1} : Finset (Fin 2)) 1
 
 /-- Mode `0` is the fragment orbital, mode `1` the environment orbital. -/
-def eAE : Fin 1 ⊕ Fin 1 ≃ Fin 2 := finSumFinEquiv
+private def eAE : Fin 1 ⊕ Fin 1 ≃ Fin 2 := finSumFinEquiv
 
-theorem rdm1_conf₀₁ : rdm1 conf₀₁ = 1 := by
+private theorem rdm1_conf₀₁ : rdm1 conf₀₁ = 1 := by
   rw [conf₀₁, rdm1_single, ← diagonal_one]
   congr 1
   funext i

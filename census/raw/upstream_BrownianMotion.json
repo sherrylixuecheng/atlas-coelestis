@@ -1,0 +1,33 @@
+{
+  "area": "BrownianMotion",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "brownian-motion",
+      "url": "https://github.com/RemyDegenne/brownian-motion",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0-rc2",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected closure; 10 upstream library modules contain sorry",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Existence of a real Brownian motion with continuous paths (Gaussian projective limit and Kolmogorov–Chentsov modification)",
+            "Kolmogorov–Chentsov continuity theorem with Hölder modifications",
+            "Gaussian processes, Choquet capacity and measurability of debuts, càdlàg and predictable processes, simple-process stochastic integrals"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/RemyDegenne/brownian-motion/blob/8fd8dc52830cdd07cf9cc8eadd533e284425fa6f/BrownianMotion/Gaussian/BrownianMotion.lean",
+        "https://github.com/RemyDegenne/brownian-motion/blob/8fd8dc52830cdd07cf9cc8eadd533e284425fa6f/BrownianMotion/Continuity/KolmogorovChentsov.lean"
+      ],
+      "notes": "Foundation library. Sorry-free 69-module selection at commit 8fd8dc52830cdd07cf9cc8eadd533e284425fa6f; modules with sorry (Doob L^p, Doob–Meyer, Komlós, local martingales, optional sampling, uniform integrability, square-integrable martingales, quadratic variation, law of the iterated logarithm) and their dependents are excluded (vendor/BrownianMotion/PORTING.md). Builds on Mathlib's IsBrownianReal. No catalogue entry uses it yet."
+    }
+  ],
+  "gaps": []
+}

@@ -4,7 +4,7 @@ import Mathlib.Analysis.Complex.SqrtDeriv
 import Mathlib
 
 /-!
-# BS-16 · Normalization of a varying analytic Bloch section
+# BS-15 · Normalization of a varying analytic Bloch section
 
 For a periodic vector holomorphic near the real momentum circle and
 nonzero there, complex conjugation at reflected momentum gives a

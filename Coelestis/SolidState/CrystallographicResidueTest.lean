@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# SS-03 · Integer congruence test for affine lift closure
+# SS-32 · Integer congruence test for affine lift closure
 
 Fix the integral matrices of a crystallographic point group. Given
 candidate shift numerators and a common positive denominator, an affine

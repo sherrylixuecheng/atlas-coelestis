@@ -29,16 +29,9 @@ lemma equatorPoint_mem_coordSphereImage (u v p : H) (θ : ℝ) :
 lemma continuous_equatorPoint (u v p : H) :
     Continuous (equatorPoint u v p) := by
   unfold equatorPoint realFramePoint
-  have hcosC : Continuous fun t : ℝ => ((Real.cos t : ℝ) : ℂ) :=
-    Complex.continuous_ofReal.comp Real.continuous_cos
-  have hsinC : Continuous fun t : ℝ => ((Real.sin t : ℝ) : ℂ) :=
-    Complex.continuous_ofReal.comp Real.continuous_sin
-  have hzeroC : Continuous fun _ : ℝ => (0 : ℂ) := continuous_const
-  have hu : Continuous fun _ : ℝ => u := continuous_const
-  have hv : Continuous fun _ : ℝ => v := continuous_const
-  have hp : Continuous fun _ : ℝ => p := continuous_const
-  simpa [add_assoc] using
-    (hcosC.fun_smul hu).fun_add ((hsinC.fun_smul hv).fun_add (hzeroC.fun_smul hp))
+  -- PORT (rc2): `Continuous.smul/.add` now produce the Pi-valued form, so the upstream term proof
+  -- no longer matches the pointwise goal; `fun_prop` proves the pointwise form directly.
+  fun_prop
 
 lemma continuous_greatCircleRestriction_of_zero_at_p
     (hdim : 3 ≤ Module.finrank ℂ H) (μ : FrameFunction H)

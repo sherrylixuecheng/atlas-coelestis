@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# BS-16 · Projecting a uniform approximation to a Bloch section
+# BS-15 · Projecting a uniform approximation to a Bloch section
 
 An approximation within one of a unit section stays nonzero after
 applying the band projector, provided that projector is contractive

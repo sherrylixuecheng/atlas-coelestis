@@ -1,10 +1,10 @@
-import PhyslibAlpha.ClassicalFieldTheory.WaveEquation.Kirchhoff.Propagator
+import CoelestisShared.Physlib.QuantumFieldTheory
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic
 
 /-!
-# Initial velocity of the Kirchhoff propagator (EL-52)
+# Initial velocity of the Kirchhoff propagator (EL-51)
 
 For continuous initial velocity, the spherical average is continuous at
 radius zero and equals the initial velocity there. The real time derivative

@@ -15,7 +15,7 @@ namespace Coelestis.DefectsDiffusion.Test
 open Coelestis.DefectsDiffusion
 
 /-- One-species example data. -/
-noncomputable def vac : DefectData Unit where
+private noncomputable def vac : DefectData Unit where
   Edef q := if q = 0 then 9 else 7
   Ecorr q := if q = 0 then 0 else 1 / 2
   Ebulk := 10

@@ -4,7 +4,8 @@ import CoelestisStatements.Astrophysics.BondiPolytropicSonicSlope
 /-!
 # AC-39 · Local polytropic Bondi sonic relations
 
-Scope-closed local results for `1 < γ < 5/3`. A positive differentiable
+This file is the scope-closed AC-39 contract, not a formalization of the
+full Bondi accretion theorem. It gives local results for `1 < γ < 5/3`. A positive differentiable
 steady spherical solution is assumed to satisfy continuity and Bernoulli, and
 to reach the positive sonic speed. The conclusions are the sonic radius,
 density and mass flux, together with the slope of a supplied normalized

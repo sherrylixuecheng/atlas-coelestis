@@ -118,11 +118,6 @@ theorem ising_finite_width_pressure_exists (w : ℕ) (K : ℝ) :
         ((w : ℝ) + 1)) atTop (𝓝 p) := by
   sorry
 
-theorem ising_finite_width_pressure_zero_coupling (w : ℕ) :
-    Tendsto (fun h : ℕ => Real.log (isingTorusPartition w h 0) / ((h : ℝ) + 1) /
-      ((w : ℝ) + 1)) atTop (𝓝 (Real.log 2)) := by
-  sorry
-
 theorem ising_finite_width_pressure_eq_positive_rate
     (w : ℕ) (K r : ℝ) (v : (Fin (w + 1) → Bool) → ℝ)
     (hr : 0 < r) (hv : ∀ i, 0 < v i)

@@ -3,7 +3,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Module
 
 /-!
-# QF-121: Parameter-symmetric part of the one-loop QED vertex numerator
+# QF-71: Parameter-symmetric part of the one-loop QED vertex numerator
 
 The four-dimensional Clifford contraction of the loop-momentum-independent
 numerator gives `-2 B G A + (4m (Aμ + Bμ)) • 1 - (2m²) • G`, where

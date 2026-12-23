@@ -170,12 +170,9 @@ theorem scalarMatrix_quadratic_eq_block {β : Type*} [Fintype β]
         inner Complex (M i j (∑ q : β, star (c (j, q)) • b q))
           (∑ p : β, star (c (i, p)) • b p) := by
       simp only [F, map_sum, map_smul, sum_inner, inner_sum, inner_smul_left,
-        inner_smul_right, Complex.star_def, Complex.conj_conj]
+        inner_smul_right, Complex.star_def, Complex.conj_conj, Finset.mul_sum]
       refine Finset.sum_congr rfl fun _i _ => Finset.sum_congr rfl fun _j _ =>
-        Finset.sum_congr rfl fun _p _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun _q _ => ?_
-      ring
+        Finset.sum_congr rfl fun _p _ => Finset.sum_congr rfl fun _q _ => by ring
 
 /--
 Positive block operator matrices scalarize to ordinary finite positive

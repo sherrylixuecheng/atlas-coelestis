@@ -20,7 +20,7 @@ levels `E_v, E_A, E_D, E_c` and no relation between the parameters is assumed.
 
 Version: Boltzmann (nondegenerate) band carriers with explicit `N_c, N_v`, single donor and single
 acceptor level with incomplete ionization. This removes the fully ionized, `N_c = N_v`
-restriction of MR-26.
+restriction of MR-25.
 
 Proof sketch: `n` and `N_A⁻` increase and `p` and `N_D⁺` decrease, with `n` strictly increasing.
 Explicit levels far above and below the band edges give a positive and a negative imbalance, using

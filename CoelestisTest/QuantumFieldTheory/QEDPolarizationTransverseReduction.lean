@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace Coelestis.QuantumFieldTheory
 
 private def testMomentum : Lorentz.Vector :=
-  Sum.elim (fun _ => 0) (fun _ => 1)
+  ⟨Sum.elim (fun _ => 0) (fun _ => 1)⟩
 
 example :
     (0 : Fin 3) ≠ 1 ∧

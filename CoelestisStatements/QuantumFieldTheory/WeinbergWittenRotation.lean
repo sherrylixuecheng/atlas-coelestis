@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Normed.Module.Basic
 
 /-!
-# Weinberg–Witten axial rotation and forward limit (QF-130, supporting QF-22)
+# Weinberg–Witten axial rotation and forward limit (QF-79, supporting QF-22)
 
 In the back-to-back frame, the complex four-vector has axial rotation weights
 `(0, 0, 1, -1)`. A rank-`r` tensor component has the sum of its slot weights.

@@ -1,3 +1,4 @@
+import CoelestisShared.RealElementary
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Artanh
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -8,7 +9,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic
 
 /-!
-# Bound states of the integer-depth Pöschl–Teller well
+# VR-22 · Bound states of the integer-depth Pöschl–Teller well
 
 Theory: the one-dimensional stationary Schrödinger equation with the reflectionless
 Pöschl–Teller potential `V(x) = -ħ²κ²N(N+1) / (2m cosh²(κx))`, integer `N`, has the
@@ -291,30 +292,12 @@ theorem poschl_teller_bound_state_bound (κ : ℝ) {N n : ℕ} (hn : n ≤ N) :
   rw [Real.norm_eq_abs] at hb
   exact mul_le_mul_of_nonneg_left hb hs.le
 
-private lemma tendsto_sech {κ : ℝ} (hκ : 0 < κ) :
-    Tendsto (fun t : ℝ => (Real.cosh (κ * t))⁻¹) atTop (𝓝 0) ∧
-      Tendsto (fun t : ℝ => (Real.cosh (κ * t))⁻¹) atBot (𝓝 0) := by
-  have hPos : Tendsto (fun t : ℝ => Real.exp (κ * t)) atTop atTop :=
-    Real.tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop hκ)
-  have hNeg : Tendsto (fun t : ℝ => Real.exp (-(κ * t))) atBot atTop := by
-    apply Real.tendsto_exp_atTop.comp
-    simpa [neg_mul] using tendsto_id.const_mul_atBot_of_neg (neg_lt_zero.mpr hκ)
-  have hCoshTop : Tendsto (fun t : ℝ => Real.cosh (κ * t)) atTop atTop := by
-    apply tendsto_atTop_mono (fun t => ?_) (hPos.atTop_div_const (by norm_num : 0 < (2 : ℝ)))
-    rw [Real.cosh_eq]
-    linarith [Real.exp_pos (-(κ * t))]
-  have hCoshBot : Tendsto (fun t : ℝ => Real.cosh (κ * t)) atBot atTop := by
-    apply tendsto_atTop_mono (fun t => ?_) (hNeg.atTop_div_const (by norm_num : 0 < (2 : ℝ)))
-    rw [Real.cosh_eq]
-    linarith [Real.exp_pos (κ * t)]
-  exact ⟨tendsto_inv_atTop_zero.comp hCoshTop, tendsto_inv_atTop_zero.comp hCoshBot⟩
-
 /-- For `κ > 0`, each level `n < N` decays at both spatial infinities. -/
 theorem poschl_teller_bound_state_decay {κ : ℝ} (hκ : 0 < κ) {N n : ℕ} (hn : n < N) :
     Tendsto (ptBoundState κ N n) atTop (𝓝 0) ∧ Tendsto (ptBoundState κ N n) atBot (𝓝 0) := by
   obtain ⟨C, hC⟩ := poschl_teller_bound_state_bound κ hn.le
   have hm : N - n ≠ 0 := by omega
-  obtain ⟨hTop, hBot⟩ := tendsto_sech hκ
+  obtain ⟨hTop, hBot⟩ := CoelestisShared.RealElementary.tendsto_sech hκ
   have key : ∀ l : Filter ℝ, Tendsto (fun t : ℝ => (Real.cosh (κ * t))⁻¹) l (𝓝 0) →
       Tendsto (ptBoundState κ N n) l (𝓝 0) := by
     intro l hl

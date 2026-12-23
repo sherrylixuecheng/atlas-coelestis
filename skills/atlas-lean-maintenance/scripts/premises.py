@@ -13,8 +13,8 @@ PACKAGES = {
     'C³ eigenbranch and normalization': 'RS-10.5 RS-10.6 RS-10.7 RS-10.8 RS-10.9',
     'Smooth constrained energy at the chosen particle number': 'CB-06.1 CB-17.4 CB-17.5',
     'Crystal-field gap and level order': 'IC-06.2 IC-06.3 IC-06.4',
-    'Moment bounds and finite seeds': 'CD-34.1 CD-34.2',
-    'Spectral isolation and dilation derivatives': 'BS-26.9 BS-26.11 BS-26.12 BS-26.13',
+    'Moment bounds and finite seeds': 'CD-33.1 CD-33.2',
+    'Spectral isolation and dilation derivatives': 'BS-25.9 BS-25.11 BS-25.12 BS-25.13',
     'LJ8 exclusion, attainment and local certificates': 'MD-10.1 MD-10.2 MD-10.4 MD-10.5',
     'Contact displacement and two-body reduction': 'EA-42.1 EA-42.2',
     'Second-order potential and coefficient matching': 'DF-19.1 DF-19.2',
@@ -76,7 +76,7 @@ def main():
         if row['前提判断'][0] in 'GB':
             grouped[packages.get(k, k)].append(row)
     replacements = {
-        'square_saw_scaling_of_log_ratio_summable': 'PS-128.2 中 hrem 直接给出部分和收敛',
+        'square_saw_scaling_of_log_ratio_summable': 'PS-57.2 中 hrem 直接给出部分和收敛',
         'oneHole_spin_hop_uniform': 'oneHoleSpinHop 与常函数复合，按定义化简',
         'schumacher_coding_achievability': '见 schumacher_coding_achievable_limit，需从收敛推出阈值结论',
     }

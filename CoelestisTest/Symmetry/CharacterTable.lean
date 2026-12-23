@@ -17,7 +17,7 @@ open Module Representation
 
 /-- For the trivial group every irreducible representation is isomorphic to the trivial one on
 `ℂ` (completeness hypothesis of SY-22). -/
-theorem unit_complete : ∀ (U : Type) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
+private theorem unit_complete : ∀ (U : Type) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     (τ : Representation ℂ Unit U), τ.IsIrreducible →
       ∃ _i : Unit, Nonempty (τ.Equiv (Representation.trivial ℂ Unit ℂ)) := by
   intro U _ _ _ τ _

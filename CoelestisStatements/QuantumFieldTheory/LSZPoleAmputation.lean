@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 
 /-!
-# Scalar external-pole amputation (QF-122)
+# Scalar external-pole amputation (QF-72)
 
 A reduced scalar momentum-space correlator has finitely many terms, each with simple
 poles in a specified subset of the external shell offsets. Each coefficient has a

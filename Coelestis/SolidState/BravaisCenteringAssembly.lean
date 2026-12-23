@@ -1,7 +1,7 @@
 import Coelestis.SolidState.SymmetricCentering
 import Coelestis.SolidState.HexagonalTrigonalCentering
 
-/-! SS-11 · Scope-closed centering assembly for cubic, tetragonal, and hexagonal settings. -/
+/-! SS-11 · Scope-closed centering assembly for cubic, tetragonal, and hexagonal settings (proposition SS-11.3). -/
 
 set_option autoImplicit false
 namespace Coelestis.SolidState

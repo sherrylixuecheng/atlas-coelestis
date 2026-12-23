@@ -1,6 +1,6 @@
 import Coelestis.ParticlePhysics.FroissartChebyshevProjection
 
-/-! # PP-23 · Chebyshev mode one and the degree-two Legendre projection -/
+/-! # PP-21 · Chebyshev mode one and the degree-two Legendre projection -/
 
 set_option autoImplicit false
 open Polynomial Polynomial.Chebyshev Set

@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.LocalizedRerootRuleMajorKey
 import TetraStereo.OneCenter.LocalizedRerootChildrenExecutable
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -997,8 +995,10 @@ theorem physicalErasure_full
         intro i j same
         apply Fin.ext
         apply child_atom_injective singleBonded acyclic treeRealizes
-          (by simpa using! i.2) (by simpa using! j.2)
-        simpa [List.getElem_map] using! same
+          (by have simplified := i.2; simp at simplified ⊢; exact simplified) (by have simplified := j.2; simp at simplified ⊢; exact simplified)
+        have simplified := same
+        simp [List.getElem_map] at simplified ⊢
+        exact simplified
       · intro w
         rw [physicalErasureChildren_eq_map, List.map_map]
         change w ∈ sortedChildren.map (fun child => (physicalErasure singleBonded acyclic child).root) ↔
@@ -1515,7 +1515,9 @@ theorem physicalLiftList_sources
           child
           (physicalLiftChildFull enough singleBonded acyclic cursor valid previous previousEq tree
             full child (hchildren child (by simp)))]
-      · simpa using! ih (fun c hc => hchildren c (by simp [hc]))
+      · have simplified := ih (fun c hc => hchildren c (by simp [hc]))
+        simp at simplified ⊢
+        exact simplified
 
 /-- **The lifted sorted children permute the actual executable child frame.**  The lifted child
 sources are duplicate-free (distinct physical child roots pick distinct executable cursors, and
@@ -2420,9 +2422,9 @@ private theorem assembled_observable_eq_liftTables
     have h1a := congrArg (List.map (fun o : LocalizedConstitutionalObservable => o.rule1a))
       mapEq
     apply congrArg mergeObserved
-    simpa only [List.map_map, Function.comp_def,
-      CertifiedLocalizedCIPInput.constitutionalObservable, constitutionalTablesKey]
-      using! h1a.symm
+    have simplified := h1a.symm
+    simp only [List.map_map, Function.comp_def, CertifiedLocalizedCIPInput.constitutionalObservable, constitutionalTablesKey] at simplified ⊢
+    exact simplified
   · rw [LocalizedCumulativeDecoratedTree.table_eq_root_merge
       (fun node => node.rule1bDistance) (localizedRootTree input cursor label children)]
     congr 1
@@ -2430,18 +2432,18 @@ private theorem assembled_observable_eq_liftTables
     have h1b := congrArg (List.map (fun o : LocalizedConstitutionalObservable => o.rule1b))
       mapEq
     apply congrArg mergeObserved
-    simpa only [List.map_map, Function.comp_def,
-      CertifiedLocalizedCIPInput.constitutionalObservable, constitutionalTablesKey]
-      using! h1b.symm
+    have simplified := h1b.symm
+    simp only [List.map_map, Function.comp_def, CertifiedLocalizedCIPInput.constitutionalObservable, constitutionalTablesKey] at simplified ⊢
+    exact simplified
   · rw [LocalizedCumulativeDecoratedTree.table_eq_root_merge
       (fun node => node.isotopeMass) (localizedRootTree input cursor label children)]
     congr 1
     rw [mergeChildren_eq_observed, mergeLocalizedTreeChildTables_eq_observed]
     have h2 := congrArg (List.map (fun o : LocalizedConstitutionalObservable => o.rule2)) mapEq
     apply congrArg mergeObserved
-    simpa only [List.map_map, Function.comp_def,
-      CertifiedLocalizedCIPInput.constitutionalObservable, constitutionalTablesKey]
-      using! h2.symm
+    have simplified := h2.symm
+    simp only [List.map_map, Function.comp_def, CertifiedLocalizedCIPInput.constitutionalObservable, constitutionalTablesKey] at simplified ⊢
+    exact simplified
 
 /-- Declarative key lists transport along a permutation of the cursor frame, keeping the key
 order: the transported derivation is at the new frame and the key list permutes accordingly. -/

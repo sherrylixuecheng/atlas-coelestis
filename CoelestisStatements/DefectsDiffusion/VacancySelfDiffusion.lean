@@ -29,7 +29,7 @@ appears only as a divisor; it is not required to be positive.
 **Not covered.** The derivation of `D = (1/6) f a² Γ` from a lattice random walk (DD-05) or
 of the value of `f` (DD-10); the derivation of `c_v` (DD-03, here only its Arrhenius
 form, with `g_f = H_f − T S_f` and the dilute approximation `c_v ≈ e^{−g_f/kT}`); the derivation of
-`ν e^{S_m/k}` from harmonic transition-state theory (DD-14); divacancies, curvature of Arrhenius
+`ν e^{S_m/k}` from harmonic transition-state theory (DD-13); divacancies, curvature of Arrhenius
 plots, temperature-dependent enthalpies, non-cubic lattices and alloys.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.

@@ -26,32 +26,32 @@ open scoped InnerProductSpace
 open Matrix QM.ManyBody Set
 
 /-- One orbital: the first basis vector of `ℂ²`. -/
-def φ₀ : Fin 1 → Fin 2 → ℂ := fun _ => Pi.single 0 1
+private def φ₀ : Fin 1 → Fin 2 → ℂ := fun _ => Pi.single 0 1
 
-theorem φ₀_orth : ∀ a b, star (φ₀ a) ⬝ᵥ φ₀ b = if a = b then 1 else 0 := by
+private theorem φ₀_orth : ∀ a b, star (φ₀ a) ⬝ᵥ φ₀ b = if a = b then 1 else 0 := by
   intro a b
   fin_cases a; fin_cases b
   simp [φ₀, dotProduct, Fin.sum_univ_two]
 
 /-- The one-electron determinant `c†(e₀)|vac⟩`. -/
-noncomputable def Ψ₀ : Fock 2 := WithLp.toLp 2 (strV φ₀)
+private noncomputable def Ψ₀ : Fock 2 := WithLp.toLp 2 (strV φ₀)
 
 /-- Test 1a: a one-electron determinant. -/
-theorem isSlaterDet_Ψ₀ (c : ℂ) (hc : ‖c‖ = 1) : IsSlaterDet 1 (c • Ψ₀) :=
+private theorem isSlaterDet_Ψ₀ (c : ℂ) (hc : ‖c‖ = 1) : IsSlaterDet 1 (c • Ψ₀) :=
   ⟨φ₀, φ₀_orth, c, hc, rfl⟩
 
 /-! ### A moving Dirac–Frenkel solution on the Slater manifold -/
 
-theorem numTot_eq_oneBody_one : (numTot : FockOp 2) = oneBody 1 := by
+private theorem numTot_eq_oneBody_one : (numTot : FockOp 2) = oneBody 1 := by
   simp [numTot, num, oneBody, Matrix.one_apply, ite_smul, Finset.sum_ite_eq]
 
 /-- `ham (ε · 1) 0 = ε N̂`. -/
-theorem ham_eps (ε : ℝ) : ham ((ε : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 = (ε : ℂ) • numTot := by
+private theorem ham_eps (ε : ℝ) : ham ((ε : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 = (ε : ℂ) • numTot := by
   have h0 : twoBody (0 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) = 0 := by simp [twoBody]
   rw [ham, h0, add_zero, numTot_eq_oneBody_one]
   simp [oneBody]
 
-theorem ham_eps_hermitian (ε : ℝ) :
+private theorem ham_eps_hermitian (ε : ℝ) :
     (ham ((ε : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0).IsHermitian := by
   rw [ham_eps]
   change ((ε : ℂ) • numTot)ᴴ = (ε : ℂ) • numTot
@@ -59,7 +59,7 @@ theorem ham_eps_hermitian (ε : ℝ) :
   simp
 
 /-- `H Ψ₀ = ε Ψ₀` for `H = ε N̂` and the one-electron determinant. -/
-theorem ham_Ψ₀ (ε : ℝ) (c : ℂ) :
+private theorem ham_Ψ₀ (ε : ℝ) (c : ℂ) :
     hamLin ((ε : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 (c • Ψ₀) = (ε : ℂ) • (c • Ψ₀) := by
   rw [hamLin, ContinuousLinearMap.coe_coe, ham_eps, map_smul, map_smul]
   change c • (ε : ℂ) • toFockCLM numTot (WithLp.toLp 2 (strV φ₀)) = _
@@ -67,7 +67,7 @@ theorem ham_Ψ₀ (ε : ℝ) (c : ℂ) :
   simp
 
 /-- A state with `N̂ Ψ = Ψ` lies in its own tangent space: `Ψ = Σ_i c_i† c_i Ψ`. -/
-theorem self_mem_slaterTangent {Ψ : Fock 2} (hN : (numTotOp : Fock 2 →L[ℂ] Fock 2) Ψ = Ψ) :
+private theorem self_mem_slaterTangent {Ψ : Fock 2} (hN : (numTotOp : Fock 2 →L[ℂ] Fock 2) Ψ = Ψ) :
     Ψ ∈ slaterTangent Ψ := by
   have h : ∑ i, creOp i (annOp i Ψ) = Ψ := by
     rw [numTotOp_eq_sum, _root_.sum_apply] at hN
@@ -77,13 +77,13 @@ theorem self_mem_slaterTangent {Ψ : Fock 2} (hN : (numTotOp : Fock 2 →L[ℂ] 
   rwa [h] at hs
 
 /-- The phase `e^{−i ε t}`. -/
-noncomputable def ph (ε t : ℝ) : ℂ := Complex.exp (-(Complex.I * ε * t))
+private noncomputable def ph (ε t : ℝ) : ℂ := Complex.exp (-(Complex.I * ε * t))
 
-theorem norm_ph (ε t : ℝ) : ‖ph ε t‖ = 1 := by
+private theorem norm_ph (ε t : ℝ) : ‖ph ε t‖ = 1 := by
   rw [ph, Complex.norm_exp]
   simp
 
-theorem hasDerivAt_ph (ε t : ℝ) : HasDerivAt (ph ε) (-(Complex.I * ε) * ph ε t) t := by
+private theorem hasDerivAt_ph (ε t : ℝ) : HasDerivAt (ph ε) (-(Complex.I * ε) * ph ε t) t := by
   have h := (((hasDerivAt_id t).ofReal_comp).const_mul (Complex.I * ε)).neg.cexp
   unfold ph
   convert h using 1
@@ -91,7 +91,7 @@ theorem hasDerivAt_ph (ε t : ℝ) : HasDerivAt (ph ε) (-(Complex.I * ε) * ph 
   · simp; ring
 
 /-- Test 1b: `Ψ(t) = e^{−i ε t} Ψ₀` is a Dirac–Frenkel solution on the Slater manifold. -/
-theorem moving_solution (ε a b : ℝ) :
+private theorem moving_solution (ε a b : ℝ) :
     IsDiracFrenkelSolution slaterTangent (hamLin ((ε : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0) a b
       (fun t => ph ε t • Ψ₀) (fun t => (-(Complex.I * ε) * ph ε t) • Ψ₀) := by
   intro t _
@@ -117,7 +117,7 @@ theorem moving_solution (ε a b : ℝ) :
     rw [hres, inner_zero_right]
 
 /-- Test 1b': the moving solution stays a determinant. -/
-theorem moving_det (ε : ℝ) (t : ℝ) : IsSlaterDet 1 (ph ε t • Ψ₀) := isSlaterDet_Ψ₀ _ (norm_ph ε t)
+private theorem moving_det (ε : ℝ) (t : ℝ) : IsSlaterDet 1 (ph ε t • Ψ₀) := isSlaterDet_Ψ₀ _ (norm_ph ε t)
 
 /-- Test 1b'': QD-06.5 and QD-06.6 apply to the moving solution. -/
 example (ε a b : ℝ) :
@@ -166,7 +166,7 @@ example (H : Fock 2 →ₗ[ℂ] Fock 2) :
 /-! ### Known answers for the TDHF matrix equation -/
 
 /-- Test 2a: with no interaction the Fock matrix is the one-body matrix. -/
-theorem fockMat_V0 (h γ : Matrix (Fin 2) (Fin 2) ℂ) : fockMat h 0 γ = h := by
+private theorem fockMat_V0 (h γ : Matrix (Fin 2) (Fin 2) ℂ) : fockMat h 0 γ = h := by
   ext a b
   simp [fockMat]
 

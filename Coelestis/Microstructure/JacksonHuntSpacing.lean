@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Jackson–Hunt eutectic spacing: minimum-undercooling selection
+# MK-45 · Jackson–Hunt eutectic spacing: minimum-undercooling selection
 
 In directional solidification of a binary eutectic with lamellar spacing `λ` at growth velocity
 `V`, the Jackson–Hunt analysis gives the interface undercooling as the sum of a solutal term,

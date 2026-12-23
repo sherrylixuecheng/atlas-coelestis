@@ -32,4 +32,16 @@ example : ∀ t : ℝ, 0 ≤ t →
   · intro t _
     simpa using hasDerivAt_const t (1 : ℝ)
 
+/-- A non-constant exact solution in the decoupled case `β = δ = 0`, `α = γ = 1`: `x = eᵗ` grows,
+`y = e⁻ᵗ` decays, and the theorem conserves `V = −ln x − ln y` (here `0`) along it. -/
+example : ∀ t : ℝ, 0 ≤ t →
+    lotkaVolterraV 1 0 1 0 (Real.exp t) (Real.exp (-t)) =
+      lotkaVolterraV 1 0 1 0 (Real.exp 0) (Real.exp (-0)) := by
+  refine lotkaVolterraV_conserved (x := Real.exp) (y := fun t => Real.exp (-t))
+    (fun t _ => Real.exp_pos t) (fun t _ => Real.exp_pos _) ?_ ?_
+  · intro t _
+    simpa using Real.hasDerivAt_exp t
+  · intro t _
+    simpa using (hasDerivAt_neg t).exp
+
 end Coelestis.Kinetics.Test

@@ -2,7 +2,7 @@ import Coelestis.ExcitedStates.BerryLatitudeHolonomy
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# CD-43 · Continuum Zak holonomy in the SSH intercell dimer limit
+# CD-42 · Continuum Zak holonomy in the SSH intercell dimer limit
 
 Set the intracell hopping v to zero and the intercell hopping w to one.
 The continuum Bloch Hamiltonian has lower-left entry exp(ik) and

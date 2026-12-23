@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.DeclarativeCIPConstitutionalOrderLaws
 import TetraStereo.OneCenter.OfficialSparseCanonicalVectorComparison
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -161,8 +159,8 @@ theorem mem_hierarchyAddresses_of_occurrence {V : Type*}
 recursive source tree assigns every declarative node exactly its stored sibling path. -/
 theorem declarativeAddressing_address {V : Type} [DecidableEq V]
     (tree : OfficialCIPSourceTree V) (node : tree.HierarchyNode) :
-    tree.declarativeAddressing.address node = node.1 := by
-  simp [OfficialCIPSourceTree.declarativeAddressing]
+    tree.declarativeAddressing.address node = node.1 :=
+  rfl
 
 /-- **Density of the ranked-sibling addressing.**  For every official source tree, the declarative
 addressing is dense: below a hierarchy node with address `parent`, the occupied child addresses are
@@ -465,7 +463,9 @@ theorem arm_root_nodeObservation_eq
       DeclarativeCIP.priorityValue rule
         (armObservation rule (localizedRootTree input cursor label children)) := by
   have nodeEq : cursor.occurrence.1.node = OfficialCIPNode.rootFromEdge center ligand := by
-    simpa [toOfficialSourceTree_localizedRootTree] using! root
+    have simplified := root
+    simp [toOfficialSourceTree_localizedRootTree] at simplified ⊢
+    exact simplified
   have rootLabel : ((toOfficialSourceTree (localizedRootTree input cursor label children)).toDeclarativeDigraph.label
       (toOfficialSourceTree (localizedRootTree input cursor label children)).toDeclarativeDigraph.root) =
       cursor.occurrence.1.node.toDeclarativeLabel := by
@@ -1779,15 +1779,23 @@ theorem arm_node_bridge
           rw [List.pairwise_iff_getElem]
           intro i j hi hj hij
           have iLtCount : i < sortedTrees.length := by
-            simpa [DeclarativeCIP.slotList] using! hi
+            have simplified := hi
+            simp [DeclarativeCIP.slotList] at simplified ⊢
+            exact simplified
           have jLtCount : j < sortedTrees.length := by
-            simpa [DeclarativeCIP.slotList] using! hj
+            have simplified := hj
+            simp [DeclarativeCIP.slotList] at simplified ⊢
+            exact simplified
           have iLtSlot : i < (DeclarativeCIP.slotList (toOfficialSourceTree arm.tree).declarativeAddressing node
               (localizedRootTree input cursor (read cursor) sortedTrees).children.length).length := by
-            simpa [DeclarativeCIP.slotList] using! iLtCount
+            have simplified := iLtCount
+            simp [DeclarativeCIP.slotList] at simplified ⊢
+            exact simplified
           have jLtSlot : j < (DeclarativeCIP.slotList (toOfficialSourceTree arm.tree).declarativeAddressing node
               (localizedRootTree input cursor (read cursor) sortedTrees).children.length).length := by
-            simpa [DeclarativeCIP.slotList] using! jLtCount
+            have simplified := jLtCount
+            simp [DeclarativeCIP.slotList] at simplified ⊢
+            exact simplified
           obtain ⟨childI, slotI, addrI⟩ := DeclarativeCIP.slotList_getD_of_lt
             (addressing := (toOfficialSourceTree arm.tree).declarativeAddressing) (parent := node)
             (count := (localizedRootTree input cursor (read cursor) sortedTrees).children.length)
@@ -1904,7 +1912,9 @@ theorem arm_node_bridge
               · have digitLtSlot : digit < (DeclarativeCIP.slotList
                     (toOfficialSourceTree arm.tree).declarativeAddressing node
                     (localizedRootTree input cursor (read cursor) sortedTrees).children.length).length := by
-                  simpa [DeclarativeCIP.slotList] using! hdigit
+                  have simplified := hdigit
+                  simp [DeclarativeCIP.slotList] at simplified ⊢
+                  exact simplified
                 obtain ⟨child, slotSome, childAddr⟩ := DeclarativeCIP.slotList_getD_of_lt
                   (addressing := (toOfficialSourceTree arm.tree).declarativeAddressing) (parent := node)
                   (count := (localizedRootTree input cursor (read cursor) sortedTrees).children.length)
@@ -1952,7 +1962,9 @@ theorem arm_node_bridge
                         (count := (localizedRootTree input cursor (read cursor)
                           sortedTrees).children.length) hdense
                       have countLeWidth' : sortedTrees.length ≤ (armGraph arm).width := by
-                        simpa using! countLeWidth
+                        have simplified := countLeWidth
+                        simp at simplified ⊢
+                        exact simplified
                       omega
                     have hpathNotLt : ¬ path.length < D := by
                       intro hlt

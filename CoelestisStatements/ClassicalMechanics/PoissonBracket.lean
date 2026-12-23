@@ -1,4 +1,4 @@
-import Physlib.ClassicalMechanics.HamiltonianMechanics.PoissonBracket
+import CoelestisShared.Physlib.Mechanics
 
 /-!
 # Jacobi identity and Poisson's theorem (CM-05)

@@ -2,7 +2,7 @@ import CoelestisStatements.AMOPhysics.SisyphusPhaseAverage
 import Mathlib
 
 /-!
-# AM-24 · Population lag and mean force in the reduced rate model
+# AM-23 · Population lag and mean force in the reduced rate model
 
 The prescribed optical pumping rates are Γs(1 ± cos θ)/9.
 Their sum is the inverse of the pumping time, and their difference

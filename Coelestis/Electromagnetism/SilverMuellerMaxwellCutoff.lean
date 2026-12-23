@@ -2,7 +2,7 @@ import Coelestis.Electromagnetism.Reciprocity
 import Coelestis.Electromagnetism.SilverMuellerCutoffReciprocity
 
 /-!
-# EL-46 · Maxwell reciprocity with a Silver–Müller residual and electric far-field bound
+# EL-72 (scoped result for EL-45) · Maxwell reciprocity with a Silver–Müller residual and electric far-field bound
 
 Two time-harmonic Maxwell solutions have the same symmetric complex permittivity and
 permeability tensors, continuously differentiable fields, and compactly supported sources.

@@ -32,8 +32,7 @@ private lemma gram_range (A : Matrix (Fin M) ι ℂ) :
   apply Submodule.eq_of_le_of_finrank_eq
   · rw [mulVecLin_mul]
     exact LinearMap.range_comp_le_range _ _
-  · exact (Matrix.finrank_range_mulVecLin _).trans
-      (A.rank_self_mul_conjTranspose.trans (Matrix.finrank_range_mulVecLin _).symm)
+  · simpa only [Matrix.finrank_range_mulVecLin] using A.rank_self_mul_conjTranspose
 
 /-- Adding outer products supported in the same column space leaves its range unchanged. -/
 lemma edgeRange (U : Matrix (Fin M) (Fin n) ℂ) (A : Matrix (Fin M) ι ℂ)

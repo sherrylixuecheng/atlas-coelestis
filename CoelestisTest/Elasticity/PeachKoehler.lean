@@ -22,17 +22,17 @@ namespace Coelestis.Elasticity.Test
 open Coelestis.Elasticity Matrix
 
 /-- Slip direction `s = e₁`. -/
-def pkS : Fin 3 → ℝ := ![1, 0, 0]
+private def pkS : Fin 3 → ℝ := ![1, 0, 0]
 
 /-- Slip-plane normal `n = e₂`. -/
-def pkN : Fin 3 → ℝ := ![0, 1, 0]
+private def pkN : Fin 3 → ℝ := ![0, 1, 0]
 
 /-- Line direction `ξ = e₃`. -/
-def pkXi : Fin 3 → ℝ := ![0, 0, 1]
+private def pkXi : Fin 3 → ℝ := ![0, 0, 1]
 
 /-- Test 1: the slip direction, plane normal and line direction are orthonormal and the pure
 shear is a symmetric stress, so all hypotheses hold together. -/
-theorem pk_hypotheses_consistent (τ : ℝ) :
+private theorem pk_hypotheses_consistent (τ : ℝ) :
     pkS ⬝ᵥ pkS = 1 ∧ pkN ⬝ᵥ pkN = 1 ∧ pkXi ⬝ᵥ pkXi = 1 ∧ pkS ⬝ᵥ pkN = 0 ∧
       pkN ⬝ᵥ pkXi = 0 ∧ (pureShear τ pkS pkN)ᵀ = pureShear τ pkS pkN := by
   refine ⟨by simp [pkS, dotProduct, Fin.sum_univ_three],
@@ -46,7 +46,7 @@ theorem pk_hypotheses_consistent (τ : ℝ) :
 
 /-- Test 2: edge dislocation `b = (b, 0, 0)`, `ξ = e₃` in a general (symmetric) stress:
 `F = (σ_xy b, −σ_xx b, 0)`. -/
-theorem pk_edge (σ : Matrix (Fin 3) (Fin 3) ℝ) (b : ℝ) (hSymm : σᵀ = σ) :
+private theorem pk_edge (σ : Matrix (Fin 3) (Fin 3) ℝ) (b : ℝ) (hSymm : σᵀ = σ) :
     peachKoehlerForce σ ![b, 0, 0] pkXi = ![σ 0 1 * b, -(σ 0 0 * b), 0] := by
   have h10 : σ 1 0 = σ 0 1 := by
     have := congrFun (congrFun hSymm 0) 1
@@ -57,7 +57,7 @@ theorem pk_edge (σ : Matrix (Fin 3) (Fin 3) ℝ) (b : ℝ) (hSymm : σᵀ = σ)
 
 /-- Test 3: `τ = 2`, `b = 3 e₁` on the slip system `(s, n) = (e₁, e₂)` with `ξ = e₃`:
 `F = (6, 0, 0)`. -/
-theorem pk_pureShear_value :
+private theorem pk_pureShear_value :
     peachKoehlerForce (pureShear 2 pkS pkN) ((3 : ℝ) • pkS) pkXi = ![6, 0, 0] := by
   rw [peachKoehlerForce_pureShear 2 3 pkS pkN pkXi
     (by simp [pkS, dotProduct, Fin.sum_univ_three])
@@ -66,7 +66,7 @@ theorem pk_pureShear_value :
   fin_cases i <;> simp [cross_apply, pkN, pkXi]; norm_num
 
 /-- Test 3: the magnitude squared of that force is `(τ b)² = 36`. -/
-theorem pk_pureShear_sq_value :
+private theorem pk_pureShear_sq_value :
     peachKoehlerForce (pureShear 2 pkS pkN) ((3 : ℝ) • pkS) pkXi ⬝ᵥ
       peachKoehlerForce (pureShear 2 pkS pkN) ((3 : ℝ) • pkS) pkXi = 36 := by
   rw [pk_pureShear_value]
@@ -74,7 +74,7 @@ theorem pk_pureShear_sq_value :
 
 /-- Test 3 against the general glide formula: the glide component is the resolved shear stress
 `b · (σ n) = 6`. -/
-theorem pk_glide_value :
+private theorem pk_glide_value :
     peachKoehlerForce (pureShear 2 pkS pkN) ((3 : ℝ) • pkS) pkXi ⬝ᵥ (pkN ⨯₃ pkXi) =
       resolvedShearStress (pureShear 2 pkS pkN) ((3 : ℝ) • pkS) pkN := by
   obtain ⟨-, -, hξ, -, hnξ, hSymm⟩ := pk_hypotheses_consistent 2
@@ -82,7 +82,7 @@ theorem pk_glide_value :
 
 /-- Test 4: screw dislocation `b = b e₃ ∥ ξ` under the shear `σ_yz = σ_zy = τ`:
 `F = (τ b, 0, 0)` (Hirth–Lothe `F_x = σ_yz b`). -/
-theorem pk_screw (τ b : ℝ) :
+private theorem pk_screw (τ b : ℝ) :
     peachKoehlerForce (pureShear τ pkN pkXi) ![0, 0, b] pkXi = ![τ * b, 0, 0] := by
   ext i
   fin_cases i <;>
@@ -92,14 +92,14 @@ theorem pk_screw (τ b : ℝ) :
 
 /-- Test 5: hydrostatic pressure `p` on the edge dislocation `b = (b, 0, 0)`, `ξ = e₃`:
 climb force `(0, p b, 0)`. -/
-theorem pk_hydrostatic_edge (p b : ℝ) :
+private theorem pk_hydrostatic_edge (p b : ℝ) :
     peachKoehlerForce ((-p) • (1 : Matrix (Fin 3) (Fin 3) ℝ)) ![b, 0, 0] pkXi = ![0, p * b, 0] := by
   rw [peachKoehlerForce_hydrostatic]
   ext i
   fin_cases i <;> simp [cross_apply, pkXi]
 
 /-- Test 5: no hydrostatic force on the screw dislocation `b = 2 e₃`. -/
-theorem pk_hydrostatic_screw_value (p : ℝ) :
+private theorem pk_hydrostatic_screw_value (p : ℝ) :
     peachKoehlerForce ((-p) • (1 : Matrix (Fin 3) (Fin 3) ℝ)) ((2 : ℝ) • pkXi) pkXi = 0 :=
   peachKoehlerForce_hydrostatic_screw p 2 pkXi
 

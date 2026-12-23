@@ -18,14 +18,14 @@ example (c : ℝ) : torusIntegral (fun _ => c) = c := by
   simp [torusIntegral, Measure.real, Real.volume_Icc_pi]
 
 /-- Coordinate derivatives of coordinate functions. -/
-lemma torusPartial_coord (i j : Fin 3) (x : Fin 3 → ℝ) :
+private lemma torusPartial_coord (i j : Fin 3) (x : Fin 3 → ℝ) :
     torusPartial i (fun y => y j) x = (Pi.single i 1 : Fin 3 → ℝ) j := by
   unfold torusPartial
   rw [(hasFDerivAt_apply j x).fderiv]
   rfl
 
 /-- Coordinate derivatives of negated coordinate functions. -/
-lemma torusPartial_neg_coord (i j : Fin 3) (x : Fin 3 → ℝ) :
+private lemma torusPartial_neg_coord (i j : Fin 3) (x : Fin 3 → ℝ) :
     torusPartial i (fun y => -(y j)) x = -(Pi.single i 1 : Fin 3 → ℝ) j := by
   unfold torusPartial
   have h : HasFDerivAt (fun y : Fin 3 → ℝ => -(y j))

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Entropic spring: the one-dimensional freely jointed chain under tension
+# PS-64 · Entropic spring: the one-dimensional freely jointed chain under tension
 
 **Theory.** A chain of N links of length b, each pointing forward or backward along a line, has
 end-to-end extension x = b Σ_k σ_k with σ_k = ±1. The number of conformations with m forward

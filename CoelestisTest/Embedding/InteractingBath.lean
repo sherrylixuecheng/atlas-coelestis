@@ -25,36 +25,36 @@ open Matrix QM.ManyBody
 /-! ### Known answer: two orbitals with a direct Coulomb repulsion -/
 
 /-- Orbital energies `ε₀ = −1`, `ε₁ = −2`. -/
-def h2 : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![-1, -2]
+private def h2 : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![-1, -2]
 
 /-- Direct Coulomb integrals `⟨01|01⟩ = ⟨10|10⟩ = 5`, all others zero. -/
-def V2 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ := fun p q =>
+private def V2 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ := fun p q =>
   if (p = (0, 1) ∧ q = (0, 1)) ∨ (p = (1, 0) ∧ q = (1, 0)) then 5 else 0
 
 /-- The one-electron state `|{0}⟩`. -/
-noncomputable def Φ2 : Fock 2 := EuclideanSpace.single {0} 1
+private noncomputable def Φ2 : Fock 2 := EuclideanSpace.single {0} 1
 
 /-- The frozen core: orbital `1`. -/
-def ξ2 : Fin 1 → Fin 2 → ℂ := fun _ => Pi.single 1 1
+private def ξ2 : Fin 1 → Fin 2 → ℂ := fun _ => Pi.single 1 1
 
-theorem ξ2_orthonormal : ∀ a b, star (ξ2 a) ⬝ᵥ ξ2 b = if a = b then 1 else 0 := by
+private theorem ξ2_orthonormal : ∀ a b, star (ξ2 a) ⬝ᵥ ξ2 b = if a = b then 1 else 0 := by
   intro a b
   fin_cases a; fin_cases b
   simp [ξ2, dotProduct, Fin.sum_univ_two]
 
-theorem Φ2_norm : ‖Φ2‖ = 1 := by simp [Φ2]
+private theorem Φ2_norm : ‖Φ2‖ = 1 := by simp [Φ2]
 
-theorem Φ2_no_core : ∀ a, toFockCLM (annV (ξ2 a)) Φ2 = 0 := by
+private theorem Φ2_no_core : ∀ a, toFockCLM (annV (ξ2 a)) Φ2 = 0 := by
   intro a
   rw [ξ2, ← ann_eq_annV, Φ2, EuclideanSpace.single, PiLp.single, toEuclideanCLM_toLp,
     ann_mulVec_single]
   simp
 
-theorem Φ2_isNState : IsNState 1 Φ2 := by
+private theorem Φ2_isNState : IsNState 1 Φ2 := by
   unfold Φ2
   simpa using isNState_single ({0} : Finset (Fin 2))
 
-theorem rdm2_Φ2 : rdm2 Φ2 = 0 := by
+private theorem rdm2_Φ2 : rdm2 Φ2 = 0 := by
   ext p q
   rw [rdm2_eq_inner]
   have h1 : ∀ s : Finset (Fin 2), s.card ≠ 0 → annOp q.1 Φ2 s = 0 := fun s hs =>
@@ -67,7 +67,7 @@ theorem rdm2_Φ2 : rdm2 Φ2 = 0 := by
 
 /-- **Known answer.** The two-electron determinant `c₁† |{0}⟩` has energy `ε₀ + ε₁ + U = 2`,
 obtained from EM-04.1 as `E_core + ⟨Φ, H_emb Φ⟩ = −2 + 4`. -/
-theorem known_answer :
+private theorem known_answer :
     inner ℂ (toFockCLM (List.ofFn fun a => creV (ξ2 a)).prod Φ2)
       (toFockCLM (ham h2 V2) (toFockCLM (List.ofFn fun a => creV (ξ2 a)).prod Φ2)) = 2 ∧
     (∑ i, ∑ j, h2 i j * (∑ a, vecMulVec (star (ξ2 a)) (ξ2 a)) i j +
@@ -89,7 +89,7 @@ theorem known_answer :
   norm_num
 
 /-- The constructed product is the occupied two-orbital configuration up to sign. -/
-theorem product_is_det : toFockCLM (List.ofFn fun a => creV (ξ2 a)).prod Φ2 =
+private theorem product_is_det : toFockCLM (List.ofFn fun a => creV (ξ2 a)).prod Φ2 =
     -QM.ManyBody.det ({0, 1} : Finset (Fin 2)) := by
   simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]
   have hv : creV (ξ2 0) = cre (1 : Fin 2) := by simp [ξ2, creV]
@@ -102,7 +102,7 @@ theorem product_is_det : toFockCLM (List.ofFn fun a => creV (ξ2 a)).prod Φ2 =
   rfl
 
 /-- Direct Slater–Condon evaluation, independent of EM-04.1. -/
-theorem direct_energy : inner ℂ (QM.ManyBody.det ({0, 1} : Finset (Fin 2)))
+private theorem direct_energy : inner ℂ (QM.ManyBody.det ({0, 1} : Finset (Fin 2)))
     (toFockCLM (ham h2 V2) (QM.ManyBody.det ({0, 1} : Finset (Fin 2)))) = 2 := by
   rw [QM.ManyBody.slaterCondon_diag]
   norm_num [h2, V2]
@@ -116,32 +116,32 @@ example : inner ℂ (toFockCLM (List.ofFn fun a => creV (ξ2 a)).prod Φ2)
 /-! ### Non-vacuity of EM-04.3: a nonempty core and a nonzero integral matrix -/
 
 /-- `P = diag(0, 1)`: the fragment orbital is empty, the environment orbital occupied. -/
-def Pw : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℂ := diagonal (Sum.elim (fun _ => 0) (fun _ => 1))
+private def Pw : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℂ := diagonal (Sum.elim (fun _ => 0) (fun _ => 1))
 
-theorem Pw_isHermitian : Pw.IsHermitian := by
+private theorem Pw_isHermitian : Pw.IsHermitian := by
   ext i j
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [Pw, conjTranspose_apply]
 
-theorem Pw_idem : Pw * Pw = Pw := by
+private theorem Pw_idem : Pw * Pw = Pw := by
   rw [Pw, diagonal_mul_diagonal]
   congr 1
   funext x
   rcases x with x | x <;> simp
 
 /-- All two-electron integrals equal to `1`. -/
-def Vw : Matrix ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ℂ :=
+private def Vw : Matrix ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ℂ :=
   Matrix.of fun _ _ => 1
 
-theorem Vw_symm : ∀ p q r s, Vw (p, q) (r, s) = Vw (q, p) (s, r) := fun _ _ _ _ => rfl
+private theorem Vw_symm : ∀ p q r s, Vw (p, q) (r, s) = Vw (q, p) (s, r) := fun _ _ _ _ => rfl
 
-theorem Vw_ne_zero : Vw ≠ 0 := by
+private theorem Vw_ne_zero : Vw ≠ 0 := by
   intro h
   have := congrFun (congrFun h (Sum.inl 0, Sum.inl 0)) (Sum.inl 0, Sum.inl 0)
   simp [Vw] at this
 
 /-- The environment block of `P` has the single eigenvalue `1`: exactly one core orbital. -/
-theorem card_core :
+private theorem card_core :
     Fintype.card {i : Fin 1 // (Pw_isHermitian.submatrix Sum.inr).eigenvalues i = 1} = 1 := by
   have ht := (Pw_isHermitian.submatrix Sum.inr).trace_eq_sum_eigenvalues
   have h0 : (Pw_isHermitian.submatrix Sum.inr).eigenvalues 0 = 1 := by
@@ -151,11 +151,11 @@ theorem card_core :
   exact ⟨⟨0, h0⟩, fun ⟨i, _⟩ => Subtype.ext (Subsingleton.elim (α := Fin 1) _ _)⟩
 
 /-- The vacuum: a normalized state with zero density matrix (trivially supported on `S`). -/
-noncomputable def vac2 : Fock (1 + 1) := EuclideanSpace.single ∅ 1
+private noncomputable def vac2 : Fock (1 + 1) := EuclideanSpace.single ∅ 1
 
-theorem vac2_norm : ‖vac2‖ = 1 := by simp [vac2]
+private theorem vac2_norm : ‖vac2‖ = 1 := by simp [vac2]
 
-theorem rdm1_vac2 : rdm1 vac2 = 0 := by
+private theorem rdm1_vac2 : rdm1 vac2 = 0 := by
   rw [vac2, rdm1_single]
   ext i j
   simp
@@ -163,7 +163,7 @@ theorem rdm1_vac2 : rdm1 vac2 = 0 := by
 /-- **Non-vacuity of EM-04.3.** For `P = diag(0, 1)` and all-ones integrals (nonzero), there is
 exactly one core orbital, and the vacuum of the embedding space with the unique ordering of the
 core satisfies every hypothesis of EM-04.3 (for any one-body `h`, see the example below). -/
-theorem interacting_bath_nonvacuous :
+private theorem interacting_bath_nonvacuous :
     Vw ≠ 0 ∧
     Fintype.card {i : Fin 1 // (Pw_isHermitian.submatrix Sum.inr).eigenvalues i = 1} = 1 ∧
     ∃ (_σ : Fin (Fintype.card {i : Fin 1 // (Pw_isHermitian.submatrix Sum.inr).eigenvalues i = 1})
@@ -177,7 +177,7 @@ example (h : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℂ) :=
     (Fintype.equivFin _).symm vac2 vac2_norm (by simp [rdm1_vac2])
 
 /-- The occupied fragment state is supported in the embedding space. -/
-theorem Φ2_supported :
+private theorem Φ2_supported :
     (∑ s : (Fin 1 ⊕ {i : Fin 1 // (Pw_isHermitian.submatrix Sum.inr).eigenvalues i ≠ 0 ∧
           (Pw_isHermitian.submatrix Sum.inr).eigenvalues i ≠ 1}),
        vecMulVec ((Sum.elim (fun a : Fin 1 => Pi.single (Sum.inl a) (1 : ℂ))
@@ -203,10 +203,10 @@ theorem Φ2_supported :
     simp [Matrix.mul_apply, Fintype.sum_sum_type, vecMulVec_apply, finSumFinEquiv, Sum.elim]
 
 /-- The direct Coulomb integral transported to the fragment/environment labelling. -/
-def Vphysical : Matrix ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ℂ :=
+private def Vphysical : Matrix ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ((Fin 1 ⊕ Fin 1) × (Fin 1 ⊕ Fin 1)) ℂ :=
   V2.submatrix (Prod.map finSumFinEquiv finSumFinEquiv) (Prod.map finSumFinEquiv finSumFinEquiv)
 
-theorem Vphysical_symm : ∀ p q r s, Vphysical (p, q) (r, s) = Vphysical (q, p) (s, r) := by
+private theorem Vphysical_symm : ∀ p q r s, Vphysical (p, q) (r, s) = Vphysical (q, p) (s, r) := by
   intro p q r s
   rcases p with p | p <;> rcases q with q | q <;> rcases r with r | r <;> rcases s with s | s <;>
     fin_cases p <;> fin_cases q <;> fin_cases r <;> fin_cases s <;> norm_num [Vphysical, V2, finSumFinEquiv]

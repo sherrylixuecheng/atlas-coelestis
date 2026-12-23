@@ -11,8 +11,6 @@ import TetraStereo.OneCenter.LocalizedPhysicalReferenceCovariance
 import TetraStereo.OneCenter.LocalizedGeneralRigidPhysicalKeyTransport
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -686,21 +684,16 @@ theorem actualFrameMirrorSelectorCorrelation_of_physicalForward
       ((localizedPhysicalCompoundFrameKeyOfComputed input
         input.certified.detectedMultiCenterMolecule domain.graphEq c frame' frameComputed'
         (alpha'.symm j)).prior.references) true := by
-    simpa [localizedPhysicalCompoundFrameKeyOfComputed,
-      LocalizedActualPhysicalKeySeparation.frameSlotKey,
-      localizedPhysicalCompoundFrameView,
-      LocalizedActualPhysicalKeySeparation.actualPhysicalView,
-      hOcc, frameEq, alphaEq] using! shape
+    have simplified := shape
+    simp [localizedPhysicalCompoundFrameKeyOfComputed, LocalizedActualPhysicalKeySeparation.frameSlotKey, localizedPhysicalCompoundFrameView, LocalizedActualPhysicalKeySeparation.actualPhysicalView, hOcc, frameEq, alphaEq] at simplified ⊢
+    exact simplified
   obtain ⟨_, _, _, _, priorTie, _⟩ := forward shape'
   refine ⟨?_, ?_⟩
   · intro same
     exact different (alpha.symm.injective same)
-  · simpa [compoundPriorTieRelation, priorKeyTie,
-      localizedPhysicalCompoundFrameKeyOfComputed,
-      LocalizedActualPhysicalKeySeparation.frameSlotKey,
-      localizedPhysicalCompoundFrameView,
-      LocalizedActualPhysicalKeySeparation.actualPhysicalView,
-      hOcc, frameEq, alphaEq] using! priorTie
+  · have simplified := priorTie
+    simp [compoundPriorTieRelation, priorKeyTie, localizedPhysicalCompoundFrameKeyOfComputed, LocalizedActualPhysicalKeySeparation.frameSlotKey, localizedPhysicalCompoundFrameView, LocalizedActualPhysicalKeySeparation.actualPhysicalView, hOcc, frameEq, alphaEq] at simplified ⊢
+    exact simplified
 
 
 
@@ -1842,21 +1835,16 @@ theorem actualFrameMirrorSelectorCorrelation_of_physicalForward_generalDomain
       ((localizedPhysicalCompoundFrameKeyOfComputed input
         input.certified.detectedMultiCenterMolecule domain.graphEq c frame' frameComputed'
         (alpha'.symm j)).prior.references) true := by
-    simpa [localizedPhysicalCompoundFrameKeyOfComputed,
-      LocalizedActualPhysicalKeySeparation.frameSlotKey,
-      localizedPhysicalCompoundFrameView,
-      LocalizedActualPhysicalKeySeparation.actualPhysicalView,
-      hOcc, frameEq, alphaEq] using! shape
+    have simplified := shape
+    simp [localizedPhysicalCompoundFrameKeyOfComputed, LocalizedActualPhysicalKeySeparation.frameSlotKey, localizedPhysicalCompoundFrameView, LocalizedActualPhysicalKeySeparation.actualPhysicalView, hOcc, frameEq, alphaEq] at simplified ⊢
+    exact simplified
   obtain ⟨_, _, _, _, priorTie, _⟩ := forward shape'
   refine ⟨?_, ?_⟩
   · intro same
     exact different (alpha.symm.injective same)
-  · simpa [compoundPriorTieRelation, priorKeyTie,
-      localizedPhysicalCompoundFrameKeyOfComputed,
-      LocalizedActualPhysicalKeySeparation.frameSlotKey,
-      localizedPhysicalCompoundFrameView,
-      LocalizedActualPhysicalKeySeparation.actualPhysicalView,
-      hOcc, frameEq, alphaEq] using! priorTie
+  · have simplified := priorTie
+    simp [compoundPriorTieRelation, priorKeyTie, localizedPhysicalCompoundFrameKeyOfComputed, LocalizedActualPhysicalKeySeparation.frameSlotKey, localizedPhysicalCompoundFrameView, LocalizedActualPhysicalKeySeparation.actualPhysicalView, hOcc, frameEq, alphaEq] at simplified ⊢
+    exact simplified
 
 
 

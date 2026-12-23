@@ -1,7 +1,7 @@
 import Stoodfast.Materials.Magnetism
 
 /-!
-# MR-25 · Easy-axis switching in the Stoner–Wohlfarth energy
+# MR-24 · Easy-axis switching in the Stoner–Wohlfarth energy
 
 For positive anisotropy K, permeability μ₀ and saturation magnetization Mₛ,
 a field applied along the easy axis favors the angle zero over its antiparallel

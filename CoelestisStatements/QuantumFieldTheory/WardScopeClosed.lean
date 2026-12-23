@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# QF-33 child · Scope-closed algebraic Ward identity
+# QF-158 · Scope-closed algebraic Ward identity (part of QF-33)
 
 For real momenta `p` and transfer `q`, the inverse propagator `SInv` and
 vertex `Γ` are supplied finite matrices.  The only Ward input is the exact

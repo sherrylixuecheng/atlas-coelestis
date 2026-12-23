@@ -15,7 +15,7 @@ namespace Coelestis.VibrationRotation.Test
 open Matrix Coelestis.VibrationRotation
 
 /-- Three atoms at `0`, `e_x` and `e_y`. -/
-noncomputable def triangle : Fin 3 → Fin 3 → ℝ := ![0, ![1, 0, 0], ![0, 1, 0]]
+private noncomputable def triangle : Fin 3 → Fin 3 → ℝ := ![0, ![1, 0, 0], ![0, 1, 0]]
 
 /-- Known answer: `e_z × e_x = e_y`. -/
 example : rigidMode triangle (0, ![0, 0, 1]) 1 = ![0, 1, 0] := by
@@ -26,7 +26,7 @@ example : rigidMode triangle (0, ![0, 0, 1]) 1 = ![0, 1, 0] := by
 example (c : Fin 3 → ℝ) : rigidMode triangle (c, 0) 2 = c := by
   simp [rigidMode]
 
-theorem triangle_not_collinear :
+private theorem triangle_not_collinear :
     ∃ a b d : Fin 3, (triangle b - triangle a) ⨯₃ (triangle d - triangle a) ≠ 0 := by
   refine ⟨0, 1, 2, ?_⟩
   intro h
@@ -34,9 +34,9 @@ theorem triangle_not_collinear :
   simp [triangle, cross_apply] at h2
 
 /-- The constant potential `V = 0`. -/
-noncomputable def zeroPotential : (Fin 3 → Fin 3 → ℝ) → ℝ := fun _ => 0
+private noncomputable def zeroPotential : (Fin 3 → Fin 3 → ℝ) → ℝ := fun _ => 0
 
-theorem zeroPotential_fderiv :
+private theorem zeroPotential_fderiv :
     fderiv ℝ zeroPotential = fun _ => (0 : (Fin 3 → Fin 3 → ℝ) →L[ℝ] ℝ) :=
   fderiv_fun_const 0
 

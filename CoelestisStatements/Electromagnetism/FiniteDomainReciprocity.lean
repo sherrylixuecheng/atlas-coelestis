@@ -1,6 +1,6 @@
 import CoelestisStatements.Electromagnetism.ReciprocityBoxFlux
 
-/-! # EL-46 · finite-domain Lorentz reciprocity with supplied face traces
+/-! # EL-76 · finite-domain Lorentz reciprocity with supplied face traces (part of EL-45)
 
 This statement isolates the finite Cartesian-box identity.  The constitutive
 matrices are complex symmetric, the phasor fields are differentiable, and the

@@ -28,10 +28,6 @@ theorem woltjer_honest_assembly
     (hInvariant : ∀ t, ⟪K (x t), x t⟫ = h) :
     ∃ xMin : H, K xMin = L • xMin ∧ ⟪K xMin, xMin⟫ = h ∧
       ‖xMin‖ ^ 2 = h / L ∧ ∀ t, ‖xMin‖ ^ 2 ≤ ‖x t‖ ^ 2 := by
-  obtain ⟨xMin, hEig, hHel, hNorm, hMin⟩ :=
-    woltjer_compact_minimizer K hc hs hp hub hsharp hh
-  refine ⟨xMin, hEig, hHel, hNorm, ?_⟩
-  intro t
-  exact hMin (x t) (hInvariant t)
+  sorry
 
 end Coelestis.Plasma

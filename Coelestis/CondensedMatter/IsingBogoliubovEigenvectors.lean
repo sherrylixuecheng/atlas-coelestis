@@ -1,7 +1,7 @@
 import Coelestis.CondensedMatter.IsingBogoliubovPolynomial
 
 /-!
-# CD-24 · Positive and negative Bogoliubov modes from Gram eigenvectors
+# CD-23 · Positive and negative Bogoliubov modes from Gram eigenvectors
 
 A nonzero eigenvector of the Gram matrix with positive squared
 singular value gives eigenvectors of the real Majorana block at both

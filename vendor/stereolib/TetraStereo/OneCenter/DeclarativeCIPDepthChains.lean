@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.DeclarativeCIPRankAddress
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -329,7 +327,9 @@ theorem ancestorChain_of_mem_depthChains {addressing : graph.Addressing} (hdense
       | cons a rest =>
           simp only [List.head?_cons, Option.some.injEq] at hhead
           subst hhead
-          simpa [List.getLastD_cons] using! ih
+          have simplified := ih
+          simp [List.getLastD_cons] at simplified ⊢
+          exact simplified
 
 end Enumeration
 

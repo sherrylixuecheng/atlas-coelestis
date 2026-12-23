@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import PhyslibAlpha.Mathematics.LeviCivita.Basic
 
+/- Narrow Physlib dependency: no existing CoelestisShared.Physlib wrapper exports PhyslibAlpha.Mathematics.LeviCivita.Basic. -/
 /-!
 # PP-07 · Colour-singlet states: SU(3) singlets in `q q̄` and `qqq` (proof)
 

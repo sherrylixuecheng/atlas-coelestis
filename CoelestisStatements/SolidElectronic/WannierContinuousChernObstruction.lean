@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# BS-16 · Vanishing continuum Berry flux for a global periodic section
+# BS-15 · Vanishing continuum Berry flux for a global periodic section
 
 For a twice continuously differentiable rank-one orbital section on
 a two-dimensional cell with opposite edges identified, take the

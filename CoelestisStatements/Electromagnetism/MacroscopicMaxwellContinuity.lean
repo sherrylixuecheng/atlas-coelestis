@@ -2,7 +2,7 @@ import ContinuumMechanics.Elastostatics.Variational
 import Mathlib.Tactic
 
 /-!
-# Charge continuity from macroscopic Maxwell equations (EL-51)
+# Charge continuity from macroscopic Maxwell equations (EL-50)
 
 For differentiable macroscopic electric displacement D, magnetic intensity H,
 and free current J, use the equations div D = ρ and curl H − ∂ₜ D = J.

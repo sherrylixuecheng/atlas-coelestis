@@ -151,14 +151,27 @@ def migrate(before, after, base, current):
     for record in log[len(history):]:
         if old_stage == "frozen" or stage != "curation":
             raise ValueError("numbering is frozen")
-        if (not isinstance(record, dict) or record.keys() - {"reason", "moves", "reuse"}
+        if (not isinstance(record, dict) or record.keys() - {"reason", "moves", "reuse", "drop"}
                 or not isinstance(record.get("reason"), str) or not record["reason"].strip()):
             raise ValueError("each migration needs a reason")
         moves, reuse = record.get("moves", {}), record.get("reuse", [])
-        if (not isinstance(moves, dict) or not isinstance(reuse, list) or not (moves or reuse)
-                or not all(isinstance(x, str) for x in [*moves.values(), *reuse])
-                or len(set(reuse)) != len(reuse)):
-            raise ValueError("invalid migration moves or reuse list")
+        drop = record.get("drop", [])
+        if (not isinstance(moves, dict) or not isinstance(reuse, list) or not isinstance(drop, list)
+                or not (moves or reuse or drop)
+                or not all(isinstance(x, str) for x in [*moves.values(), *reuse, *drop])
+                or len(set(reuse)) != len(reuse) or len(set(drop)) != len(drop)):
+            raise ValueError("invalid migration moves, reuse or drop list")
+        for key in drop:  # delete outright, tombstones included; the ID becomes free
+            if "." in key:
+                if key not in base:
+                    raise ValueError(f"{key}: drop requires an existing ID")
+                del base[key]
+            else:
+                if key not in previous:
+                    raise ValueError(f"{key}: drop requires an existing ID")
+                del previous[key]
+                for pid in [pid for pid, prop in base.items() if prop.parent == key]:
+                    del base[pid]
         released.update(reuse)
         for key in reuse:
             if key in base and base[key].retired:

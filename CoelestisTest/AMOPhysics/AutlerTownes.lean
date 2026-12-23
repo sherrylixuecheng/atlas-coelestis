@@ -2,7 +2,7 @@ import Coelestis.AMOPhysics.AutlerTownes
 import AxQM.Concrete.DetunedRabiAbsorption
 
 /-!
-# Tests for AM-19 · AC Stark shift and Autler–Townes splitting
+# Tests for AM-18 · AC Stark shift and Autler–Townes splitting
 
 1. **The hypotheses can hold together** (the statements are not vacuous): `Δ = 3`, `Ω = 4` satisfy
    `Δ² + Ω² > 0`, `Δ ≠ 0` and `Ω ≠ 0`, as needed by `drivenMixingAngle_cos_sin`,

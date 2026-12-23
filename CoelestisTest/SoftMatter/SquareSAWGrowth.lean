@@ -19,6 +19,16 @@ example : sawCount 1 = 4 := sawCount_one
 
 example : sawCount 2 = 12 := sawCount_two
 
+-- Submultiplicativity at `m = 1, n = 2`: `sawCount 3 ≤ 4 · 12 = 48`.
+example : sawCount 3 ≤ 48 := by
+  have h := square_saw_count_submultiplicative 1 2
+  rw [sawCount_one, sawCount_two] at h
+  simpa using h
+
+-- Directed-walk lower bound at `n = 2` is consistent with the exact count: `4 ≤ 12`.
+example : 2 ^ 2 ≤ sawCount 2 ∧ sawCount 2 = 12 :=
+  ⟨square_saw_count_two_pow_le 2, sawCount_two⟩
+
 -- The growth theorem bounds the squared connective constant by the exact two-step count.
 example : ∃ μ : ℝ, 2 ≤ μ ∧ μ ^ 2 ≤ 12 := by
   obtain ⟨μ, hlower, _, _, hpower⟩ := square_saw_connective_constant

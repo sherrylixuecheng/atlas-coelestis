@@ -55,18 +55,12 @@ theorem eq9_10_11 (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) (X Y S Paa Pab Pbb P
   have hXa : X ^ a ≠ 0 := pow_ne_zero _ hX
   have hYb : Y ^ b ≠ 0 := pow_ne_zero _ hY
   constructor
-  · field_simp at h4
-    have : X ^ a * Y ^ (b + 1) * (X * (1 - Paa' - Pab') - (1 - Paa - Pab)) = 0 := by
-      linear_combination Y ^ (b + 1) * h4
-    rcases mul_eq_zero.mp this with h | h
-    · exact absurd h (mul_ne_zero hXa (pow_ne_zero _ hY))
-    · linarith
-  · field_simp at h6
-    have : X ^ (a + 1) * Y ^ b * (Y * (1 - Pbb' - Pba') - (1 - Pbb - Pba)) = 0 := by
-      linear_combination X ^ (a + 1) * h6
-    rcases mul_eq_zero.mp this with h | h
-    · exact absurd h (mul_ne_zero (pow_ne_zero _ hX) hYb)
-    · linarith
+  · rw [mul_div_assoc', div_eq_iff hd1] at h4
+    refine mul_left_cancel₀ (mul_ne_zero hXa (pow_ne_zero (b + 1) hY)) ?_
+    linear_combination h4
+  · rw [mul_div_assoc', div_eq_iff hd2] at h6
+    refine mul_left_cancel₀ (mul_ne_zero (pow_ne_zero (a + 1) hX) hYb) ?_
+    linear_combination h6
 
 /-- (14)(15)(16) 式：由 (12)(13)(4)(6)(8) 得 S P′_ab = P_ab X^{2a−1}Y^{2b−1}、
 S P′_ba = P_ba X^{2a−1}Y^{2b−1}，从而 a P′_ab = b P′_ba。

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PL-10 · Scope-closed line-tied scalar energy criterion
+# PL-79 · Scope-closed line-tied scalar energy criterion (part of PL-10)
 
 This child assembles the scalar line-tied sector only.  The interval has
 positive length, the displacement is pinned at the left boundary, and the

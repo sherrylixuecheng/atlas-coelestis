@@ -1,6 +1,5 @@
-import Physlib.SpaceAndTime.Space.Derivatives.Curl
-import Physlib.SpaceAndTime.Space.Derivatives.Div
-import Physlib.Electromagnetism.ThreeDimension.MaxwellEquations
+import CoelestisShared.Physlib.Relativity
+import CoelestisShared.Physlib.QuantumFieldTheory
 
 /-!
 # EL-11 · Poynting theorem (electromagnetic energy conservation)

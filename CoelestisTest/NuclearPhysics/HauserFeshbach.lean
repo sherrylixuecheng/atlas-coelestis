@@ -20,7 +20,12 @@ private theorem transmission_nonneg (c : Fin 2) : 0 ≤ transmission c := by
 private theorem transmission_total : 0 < ∑ c, transmission c := by
   norm_num [Fin.sum_univ_two, transmission]
 
-example (formation : Unit → ℝ) (σ : Fin 2 → ℝ)
+/-- Known answer: the total transmission of the two exit channels is `3/4`. -/
+example : ∑ c, transmission c = 3 / 4 := by
+  norm_num [Fin.sum_univ_two, transmission]
+
+/-- NP-22.1 and NP-22.2 in one sector with `k = 1`, `g = 1`, entrance channel 0. -/
+private theorem sigma_one (formation : Unit → ℝ) (σ : Fin 2 → ℝ)
     (hFormation : ∀ s, formation s = Real.pi / 2)
     (hFactor : ∀ c, σ c = ∑ s, formation s * decay c) :
     σ 1 = Real.pi / 6 := by
@@ -39,11 +44,15 @@ example (formation : Unit → ℝ) (σ : Fin 2 → ℝ)
       norm_num [transmission, Fin.sum_univ_two]
       ring
 
--- This instance realizes the formation and factorization hypotheses of the example.
-example :
-    ∃ (formation : Unit → ℝ) (σ : Fin 2 → ℝ),
-      (∀ s, formation s = Real.pi / 2) ∧ (∀ c, σ c = ∑ s, formation s * decay c) := by
-  exact ⟨fun _ => Real.pi / 2, fun c => ∑ _s : Unit, (Real.pi / 2) * decay c,
-    fun _ => rfl, fun _ => rfl⟩
+/-- The cross section with concrete formation `π/2` and factorized partial cross sections:
+the exit-1 cross section is `π/6`. -/
+example : (fun c : Fin 2 => ∑ _s : Unit, (Real.pi / 2) * decay c) 1 = Real.pi / 6 :=
+  sigma_one (fun _ => Real.pi / 2) (fun c => ∑ _s : Unit, (Real.pi / 2) * decay c)
+    (fun _ => rfl) (fun _ => rfl)
+
+/-- NP-22.3 for the same sector: summing over exits recovers the formation cross section. -/
+example :=
+  hauserFeshbach_sum_exits (fun (_ : Unit) => transmission) (fun _ => 1) 0 1
+    (fun _ => transmission_total)
 
 end CoelestisTest.NuclearPhysics

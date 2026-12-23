@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# CD-40 · Local gap edge in the repulsive delta-comb model
+# CD-39 · Local gap edge in the repulsive delta-comb model
 
 For the dimensionless wave number x = ka and positive delta-barrier strength P,
 use the reduced Kronig–Penney discriminant cos x + P sin x / x. The band

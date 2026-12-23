@@ -370,8 +370,8 @@ theorem official_root_trace_outcome_lt_of_atomicNumber_lt
       CIPRuleEngine.priorityNatDecision CIPRuleFamily.isotopeMass
         ((input.certified.input.molecule.atoms.get left).rule2MassPico?.getD 0)
         ((input.certified.input.molecule.atoms.get right).rule2MassPico?.getD 0)] = Ordering.lt
-  simp only [cipTraceOutcome, CIPRuleEngine.priorityNatDecision_outcome]
-  simp only [CIPRuleEngine.comparePriorityNat_eq_lt_of_lt atomicNumberLower]
+  simp only [cipTraceOutcome, CIPRuleEngine.priorityNatDecision_outcome,
+    CIPRuleEngine.comparePriorityNat_eq_lt_of_lt atomicNumberLower]
   rfl
 
 /-- Exact atomic number likewise decides the reverse official real-root comparison. -/
@@ -394,8 +394,8 @@ theorem official_root_trace_outcome_gt_of_atomicNumber_gt
       CIPRuleEngine.priorityNatDecision CIPRuleFamily.isotopeMass
         ((input.certified.input.molecule.atoms.get left).rule2MassPico?.getD 0)
         ((input.certified.input.molecule.atoms.get right).rule2MassPico?.getD 0)] = Ordering.gt
-  simp only [cipTraceOutcome, CIPRuleEngine.priorityNatDecision_outcome]
-  simp only [CIPRuleEngine.comparePriorityNat_eq_gt_of_lt atomicNumberHigher]
+  simp only [cipTraceOutcome, CIPRuleEngine.priorityNatDecision_outcome,
+    CIPRuleEngine.comparePriorityNat_eq_gt_of_lt atomicNumberHigher]
   rfl
 
 /-- At equal atomic number, exact frozen Rule-2 mass decides the official real-root comparison. -/
@@ -431,8 +431,8 @@ theorem official_root_trace_outcome_lt_of_rule2_mass_lt
           (OfficialCIPNode.rootFromEdge parent left)
           (OfficialCIPNode.rootFromEdge parent right)).outcome = Ordering.eq := by
     rfl
-  simp only [cipTraceOutcome, CIPRuleEngine.priorityNatDecision_outcome]
-  simp only [atomicTie, rootTie, CIPRuleEngine.comparePriorityNat_eq_lt_of_lt massLower]
+  simp only [cipTraceOutcome, CIPRuleEngine.priorityNatDecision_outcome, atomicTie, rootTie,
+    CIPRuleEngine.comparePriorityNat_eq_lt_of_lt massLower]
   rfl
 
 /-- Every atom-bearing child in the official hierarchy is backed by a positive semantic localized

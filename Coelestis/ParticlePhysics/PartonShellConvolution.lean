@@ -2,7 +2,7 @@ import Coelestis.ParticlePhysics.PartonTensor
 import Coelestis.QuantumFieldTheory.ScalarPropagatorJump
 
 /-!
-# PP-24 · Affine shell normalization of the collinear parton convolution
+# PP-22 · Affine shell normalization of the collinear parton convolution
 
 For a null parent momentum, the outgoing virtuality is the affine shell
 2(P·q)(ξ−x). A weak propagator jump on that shell generates the Jacobian

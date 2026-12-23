@@ -4,7 +4,7 @@ import QM.Finite.Kramers
 import Mathlib.Tactic
 
 /-!
-# Time-reversal multiplicity at reciprocal Bloch characters (BS-21)
+# Time-reversal multiplicity at reciprocal Bloch characters (BS-20)
 
 Time reversal sends a Bloch fiber to the reciprocal momentum. A
 conjugate-linear intertwiner with square −1 transports eigenvectors

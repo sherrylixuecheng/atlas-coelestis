@@ -43,11 +43,11 @@ example : (-4 : ℝ) + 2 * 1 * ((-2 - -4) / (2 * (1 + 1))) =
 example : (-4 : ℝ) + 2 * 1 * ((-2 - -4) / (2 * (1 + 1))) = -3 := by norm_num
 
 /-- Test 3: the two-site linear functional `F(ρ) = 2(ρ₀ + ρ₁)`. -/
-noncomputable def linF : (Fin 2 → ℝ) →L[ℝ] ℝ :=
+private noncomputable def linF : (Fin 2 → ℝ) →L[ℝ] ℝ :=
   (2 : ℝ) • (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0 +
     ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 1)
 
-theorem linF_apply (v : Fin 2 → ℝ) : linF v = 2 * ∑ i, v i := by
+private theorem linF_apply (v : Fin 2 → ℝ) : linF v = 2 * ∑ i, v i := by
   simp [linF, Fin.sum_univ_two, mul_add]
 
 /-- Test 3: the hypotheses of `hasDerivAt_energy_of_lagrange` hold together. -/

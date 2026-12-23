@@ -1,7 +1,7 @@
-import StochasticCalculus.DoleansDade
+import StochasticCalculus.GeometricBrownianMotion
 
 /-!
-# NE-64 · Doléans-Dade exponential of Brownian motion is a martingale
+# NE-64 · Geometric Brownian motion as a strong solution of the linear SDE
 
-lean-stochastic-calculus (pin bde83968), deterministic-bracket case.
+lean-stochastic-calculus (pin bde83968): `geometricBrownianMotion_isStrongLinearSDESolution`.
 -/

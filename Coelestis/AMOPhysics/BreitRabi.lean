@@ -1,3 +1,4 @@
+import CoelestisShared.Matrix
 import Stoodfast.Fields.Quantum.Spectra
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
@@ -165,10 +166,6 @@ private theorem det_sub_eq (A I gJ μB gI μN B m E : ℝ) (hA : A ≠ 0) (hm : 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply]
 
-private theorem mulVec_eq_iff (M : Matrix (Fin 2) (Fin 2) ℝ) (E : ℝ) (v : Fin 2 → ℝ) :
-    (E • (1 : Matrix (Fin 2) (Fin 2) ℝ) - M) *ᵥ v = 0 ↔ M *ᵥ v = E • v := by
-  rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, sub_eq_zero, eq_comm]
-
 /-- **Breit–Rabi eigenstates.** In a two-state sector `|m| < I + 1/2`, each Breit–Rabi energy
 `E_s` (`s = ±1`) is an eigenvalue of the block: it has a nonzero eigenvector. -/
 theorem breitRabiBlock_hasEigenvector (A I gJ μB gI μN B m s : ℝ) (hA : A ≠ 0)
@@ -180,7 +177,7 @@ theorem breitRabiBlock_hasEigenvector (A I gJ μB gI μN B m s : ℝ) (hA : A �
     rw [det_sub_eq A I gJ μB gI μN B m _ hA hm]
     rcases hs with rfl | rfl <;> simp
   obtain ⟨v, hv, hker⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
-  exact ⟨v, hv, (mulVec_eq_iff _ _ _).mp hker⟩
+  exact ⟨v, hv, (CoelestisShared.Matrix.mulVec_eq_iff _ _ _).mp hker⟩
 
 /-- **Completeness of the Breit–Rabi spectrum.** In a two-state sector `|m| < I + 1/2`, every
 eigenvalue of the block is `E₊` or `E₋`. -/
@@ -189,7 +186,7 @@ theorem breitRabiBlock_eigenvalue_eq (A I gJ μB gI μN B m E : ℝ) (hA : A ≠
     (hEig : breitRabiBlock A I gJ μB gI μN B m *ᵥ v = E • v) :
     E = breitRabiEnergy A I gJ μB gI μN B m 1 ∨ E = breitRabiEnergy A I gJ μB gI μN B m (-1) := by
   have hdet : (E • (1 : Matrix (Fin 2) (Fin 2) ℝ) - breitRabiBlock A I gJ μB gI μN B m).det = 0 :=
-    Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv, (mulVec_eq_iff _ _ _).mpr hEig⟩
+    Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv, (CoelestisShared.Matrix.mulVec_eq_iff _ _ _).mpr hEig⟩
   rw [det_sub_eq A I gJ μB gI μN B m E hA hm] at hdet
   rcases mul_eq_zero.mp hdet with h | h
   · exact Or.inl (sub_eq_zero.mp h)

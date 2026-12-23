@@ -40,37 +40,37 @@ example (M f2 κ k : ℝ) :
   unfold spinodalGrowthRate; ring
 
 /-- The growing mode `c(t, x) = eᵗ cos x`. -/
-noncomputable def mode (t x : ℝ) : ℝ := exp t * cos x
+private noncomputable def mode (t x : ℝ) : ℝ := exp t * cos x
 
 /-- Concave bulk energy `f(u) = −u²`. -/
-def fq (u : ℝ) : ℝ := -u ^ 2
+private def fq (u : ℝ) : ℝ := -u ^ 2
 
-lemma hasDerivAt_fq (u : ℝ) : HasDerivAt fq (-2 * u) u := by
+private lemma hasDerivAt_fq (u : ℝ) : HasDerivAt fq (-2 * u) u := by
   have h : HasDerivAt (fun v : ℝ => -v ^ 2) (-((2 : ℕ) * u ^ (2 - 1))) u := (hasDerivAt_pow 2 u).neg
   exact h.congr_deriv (by push_cast; ring)
 
-lemma dCos (t x : ℝ) : HasDerivAt (fun y => exp t * cos y) (-(exp t * sin x)) x :=
+private lemma dCos (t x : ℝ) : HasDerivAt (fun y => exp t * cos y) (-(exp t * sin x)) x :=
   ((hasDerivAt_cos x).const_mul (exp t)).congr_deriv (by ring)
 
-lemma dMode (t x : ℝ) : HasDerivAt (mode t) (-(exp t * sin x)) x := dCos t x
+private lemma dMode (t x : ℝ) : HasDerivAt (mode t) (-(exp t * sin x)) x := dCos t x
 
-lemma dSin (t x : ℝ) : HasDerivAt (fun y => exp t * sin y) (exp t * cos x) x :=
+private lemma dSin (t x : ℝ) : HasDerivAt (fun y => exp t * sin y) (exp t * cos x) x :=
   (hasDerivAt_sin x).const_mul (exp t)
 
-lemma dNegSin (t x : ℝ) : HasDerivAt (fun y => -(exp t * sin y)) (-(exp t * cos x)) x :=
+private lemma dNegSin (t x : ℝ) : HasDerivAt (fun y => -(exp t * sin y)) (-(exp t * cos x)) x :=
   (dSin t x).neg
 
-lemma dNegCos (t x : ℝ) : HasDerivAt (fun y => -(exp t * cos y)) (exp t * sin x) x :=
+private lemma dNegCos (t x : ℝ) : HasDerivAt (fun y => -(exp t * cos y)) (exp t * sin x) x :=
   (dCos t x).neg.congr_deriv (by ring)
 
-lemma continuous_mode : Continuous (uncurry mode) := by
+private lemma continuous_mode : Continuous (uncurry mode) := by
   show Continuous fun p : ℝ × ℝ => exp p.1 * cos p.2
   fun_prop
 
-lemma mode_per (t x : ℝ) : mode t (x + 2 * π) = mode t x := by
+private lemma mode_per (t x : ℝ) : mode t (x + 2 * π) = mode t x := by
   simp only [mode, cos_add_two_pi]
 
-lemma mode_mu (t x : ℝ) :
+private lemma mode_mu (t x : ℝ) :
     -(exp t * cos x) = (fun u : ℝ => -2 * u) (mode t x) - 1 * -(exp t * cos x) := by
   simp only [mode]; ring
 
@@ -117,7 +117,7 @@ example (t₀ : ℝ) : HasDerivAt (cahnHilliardMass (2 * π) mode) 0 t₀ :=
 
 /-- The smooth-version hypotheses hold for the growing mode: `C⁴`, `C³` and the equation in
 `deriv` form. -/
-lemma mode_smooth_hyps :
+private lemma mode_smooth_hyps :
     ContDiff ℝ 4 (uncurry mode) ∧ ContDiff ℝ 3 fq ∧
       (∀ t x, mode t (x + 2 * π) = mode t x) ∧
       ∀ t x, deriv (fun s => mode s x) t =

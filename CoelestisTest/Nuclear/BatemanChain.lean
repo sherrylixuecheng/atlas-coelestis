@@ -18,7 +18,7 @@ namespace Coelestis.Nuclear.Test
 open ChemPaperLib.NuclearAndRadiochemistry.DecayChains
 
 /-- Distinct decay constants `λ_i = i + 1`. -/
-theorem injOn_succ_cast (n : ℕ) : Set.InjOn (fun i : ℕ => (i : ℝ) + 1) (Set.Iic n) := by
+private theorem injOn_succ_cast (n : ℕ) : Set.InjOn (fun i : ℕ => (i : ℝ) + 1) (Set.Iic n) := by
   intro a _ b _ hab
   simpa using hab
 
@@ -34,14 +34,14 @@ example :
     fun t => hasDerivAt_batemanChain_succ (k := 1) (injOn_succ_cast 2) 1 t⟩
 
 /-- Known answer: with `λ_0 = 1`, `λ_1 = 2`, `N₀ = 1`, `N_1(t) = e^{−t} − e^{−2t}`. -/
-theorem batemanChain_one_two (t : ℝ) :
+private theorem batemanChain_one_two (t : ℝ) :
     batemanChain (fun i : ℕ => (i : ℝ) + 1) 1 1 t = Real.exp (-t) - Real.exp (-(2 * t)) := by
   rw [batemanChain_one, batemanN2]
   norm_num
 
 /-- Known answer: the three-member chain with `λ = 1, 2, 3` and `N₀ = 1`,
 `N_2(t) = e^{−t} − 2e^{−2t} + e^{−3t}`, by direct expansion of the closed form. -/
-theorem batemanChain_two_three (t : ℝ) :
+private theorem batemanChain_two_three (t : ℝ) :
     batemanChain (fun i : ℕ => (i : ℝ) + 1) 1 2 t =
       Real.exp (-t) - 2 * Real.exp (-(2 * t)) + Real.exp (-(3 * t)) := by
   have h01 : (0 : ℕ) ≠ 1 := by norm_num

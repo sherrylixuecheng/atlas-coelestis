@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.LocalizedPhysicalDomainAdapters
 import TetraStereo.OneCenter.LocalizedTetrahedralPermutationExistence
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
@@ -171,11 +169,15 @@ theorem orderedReferenceState_eq_chiral_iff_independentPhysicalGeometry
       have hr : raw = raw' := by injection hChiral
       exact hr.symm
     cases hRaw
-    simpa [canonicalOrder, List.map_map] using! rational
+    have simplified := rational
+    simp [canonicalOrder, List.map_map] at simplified ⊢
+    exact simplified
   · intro rational'
     have rationalCanonical :
         RationalTetrahedralDescriptor (canonicalOrder.map pointsAt) raw' := by
-      simpa [canonicalOrder, List.map_map] using! rational'
+      have simplified := rational'
+      simp [canonicalOrder, List.map_map] at simplified ⊢
+      exact simplified
     have rawEq : raw = raw' := Option.some.inj
       (rawComputed.symm.trans
         ((descriptorOfPriorityOrderedPoints?_eq_some_iff (canonicalOrder.map pointsAt) raw').mpr

@@ -22,7 +22,7 @@ example : thomasFermiWavevectorSq 1 1 1 1 1 1 = 1 / Real.pi ^ 2 := by
 example : lindhardDeriv (1 / 2) = 1 - 5 / 4 * (Real.log (3 / 2) - Real.log (1 / 2)) := by
   norm_num [lindhardDeriv]
 
-/- Non-vacuity of the MR-18 gluing hypotheses: unit constants with `η = 1/2`
+/- Non-vacuity of the MR-17 gluing hypotheses: unit constants with `η = 1/2`
 (so `k T η = ħ² k_F²/(2m) = 1/2`). -/
 example : Stoodfast.Materials.ThomasFermi.specTF 1 1 1 1 1 1 1 (1 / 2) ^ 2 *
     thomasFermiWavevectorSq 1 1 1 1 1 1 = 1 :=

@@ -1,8 +1,9 @@
 import PhyslibAlpha.ProbabilisticTheory.StarAlgebra.GNS
 import Mathlib.LinearAlgebra.Isomorphisms
 
+/- Narrow Physlib dependency: no existing CoelestisShared.Physlib wrapper exports PhyslibAlpha.ProbabilisticTheory.StarAlgebra.GNS. -/
 /-!
-# Algebraic vacuum reconstruction (QF-126)
+# Algebraic vacuum reconstruction (QF-75)
 
 A normalized, Hermitian, positive complex linear functional on a unital star algebra
 determines a dense invariant domain in its GNS Hilbert space. Left multiplication acts on

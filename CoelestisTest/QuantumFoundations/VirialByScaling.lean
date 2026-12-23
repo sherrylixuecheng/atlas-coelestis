@@ -18,7 +18,7 @@ example : dilationEnergy 1 (-2) (-1) 2 = 0 := by
 
 /-- Non-vacuity: `T = 1`, `V = −2`, `k = −1` (a hydrogen-like virial pair) minimizes over all
 dilations, since `γ² − 2γ ≥ −1`. -/
-theorem coulomb_like_minimizer :
+private theorem coulomb_like_minimizer :
     ∀ γ : ℝ, 0 < γ → dilationEnergy 1 (-2) (-1) 1 ≤ dilationEnergy 1 (-2) (-1) γ := by
   intro γ _
   simp only [dilationEnergy, neg_neg, Real.rpow_one]
@@ -30,7 +30,7 @@ example : 2 * (1 : ℝ) = -1 * (-2) ∧ (1 : ℝ) + -2 = (1 + -1 / 2) * (-2) :=
 
 /-- Non-vacuity of the scaling-family hypotheses: the harmonic profile `γ² + γ⁻²` (`k = 2`)
 is minimal at `γ = 1` over `γ > 0`. -/
-theorem harmonic_family_minimizer :
+private theorem harmonic_family_minimizer :
     ∀ γ : ℝ, 0 < γ → (1 : ℝ) ^ 2 + (1 : ℝ) ^ (-(2 : ℝ)) ≤ γ ^ 2 + γ ^ (-(2 : ℝ)) := by
   intro γ hγ
   have hInv : γ ^ (-(2 : ℝ)) = (γ ^ 2)⁻¹ := by

@@ -30,7 +30,7 @@ example : suttonChenEnergy unitShell 1 1 4 4 2 1 = -6 := by
   norm_num [suttonChenEnergy, unitShell_sum]
 
 /-- All positivity and exponent hypotheses are witnessed, and dilation one is the strict minimum. -/
-example (s : ℝ) (hs : 0 < s) (hne : s ≠ 1) :
+private theorem unitShell_strict_min (s : ℝ) (hs : 0 < s) (hne : s ≠ 1) :
     suttonChenEnergy unitShell 1 1 4 4 2 1 < suttonChenEnergy unitShell 1 1 4 4 2 s := by
   obtain ⟨s₀, hs₀, hRoot, hMin⟩ :=
     (suttonChen_equilibrium_dilation (r := unitShell) (ε := 1) (a := 1) (c := 4)
@@ -44,5 +44,11 @@ example (s : ℝ) (hs : 0 < s) (hne : s ≠ 1) :
     simpa only [Real.one_rpow] using hPower
   subst s₀
   exact hMin s hs hne
+
+/-- At the concrete dilation `s = 2` the energy exceeds the equilibrium value `-6`. -/
+example : (-6 : ℝ) < suttonChenEnergy unitShell 1 1 4 4 2 2 := by
+  have h := unitShell_strict_min 2 (by norm_num) (by norm_num)
+  rwa [show suttonChenEnergy unitShell 1 1 4 4 2 1 = -6 by
+    norm_num [suttonChenEnergy, unitShell_sum]] at h
 
 end Coelestis.SolidState.Test

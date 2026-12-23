@@ -2,7 +2,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
 
 /-!
-# SS-03 · Primitive twofold screw as a nonsymmorphic obstruction
+# SS-17 · Primitive twofold screw as a nonsymmorphic obstruction
 
 Take a unit primitive translation lattice in Cartesian coordinates. The
 rotation part is a half-turn about the third axis, and the screw translates

@@ -1,9 +1,10 @@
-import Coelestis.Shared.CrossDerivative
 import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
 
 /-!
 # Vectors in `ℝ³` and their time derivatives
@@ -37,7 +38,16 @@ theorem hasDerivAt_dot (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) :
 
 /-- Product rule for the cross product. -/
 theorem hasDerivAt_cross (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) :
-    HasDerivAt (fun s => f s ⨯₃ g s) (f' ⨯₃ g t + f t ⨯₃ g') t := Coelestis.Shared.hasDerivAt_cross hf hg
+    HasDerivAt (fun s => f s ⨯₃ g s) (f' ⨯₃ g t + f t ⨯₃ g') t := by
+  rw [hasDerivAt_pi] at hf hg ⊢
+  intro i
+  fin_cases i
+  · refine (((hf 1).mul (hg 2)).sub ((hf 2).mul (hg 1))).congr_deriv ?_
+    simp [cross_apply]; ring
+  · refine (((hf 2).mul (hg 0)).sub ((hf 0).mul (hg 2))).congr_deriv ?_
+    simp [cross_apply]; ring
+  · refine (((hf 0).mul (hg 1)).sub ((hf 1).mul (hg 0))).congr_deriv ?_
+    simp [cross_apply]; ring
 
 /-- `|v|² = v · v`. -/
 def normSq (v : Vec) : ℝ := v ⬝ᵥ v

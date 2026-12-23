@@ -16,7 +16,7 @@ namespace CoelestisTest.VibrationRotation
 open Coelestis.VibrationRotation MeasureTheory
 
 /-- A concrete oscillator with unit mass and unit angular frequency. -/
-noncomputable def unitOscillator : QuantumMechanics.OneDimension.HarmonicOscillator :=
+private noncomputable def unitOscillator : QuantumMechanics.OneDimension.HarmonicOscillator :=
   ⟨1, 1, one_pos, one_pos⟩
 
 /-- Non-vacuity: the hypotheses of the infrared selection rule hold together. -/
@@ -25,7 +25,7 @@ example : ∃ (Q : QuantumMechanics.OneDimension.HarmonicOscillator) (_μ₀ μ�
   ⟨unitOscillator, 0, 1, 1, 0, one_pos, one_pos, one_ne_zero, one_ne_zero⟩
 
 /-- Known answer: the diagonal coordinate matrix element vanishes by parity. -/
-theorem positionMatrixElement_diag
+private theorem positionMatrixElement_diag
     (Q : QuantumMechanics.OneDimension.HarmonicOscillator) (n : ℕ) :
     positionMatrixElement Q n n = 0 := by
   have hPar : ∀ x : ℝ, Q.eigenfunction n (-x) = (-1) ^ n * Q.eigenfunction n x := fun x => by
@@ -50,5 +50,22 @@ theorem positionMatrixElement_diag
       ((x : ℂ) * Q.eigenfunction n x) = 0 := by
     linear_combination -hInt
   simpa using h2
+
+/-- The selection rule applied to the unit oscillator with `μ₀ = 0`, `μ₁ = 1`: the fundamental
+`0 → 1` is allowed. -/
+example : dipoleMatrixElement unitOscillator 0 1 1 0 ≠ 0 :=
+  (dipoleMatrixElement_ne_zero_iff unitOscillator 0 1 1 0 one_ne_zero one_ne_zero).mpr
+    (Or.inl rfl)
+
+/-- The overtone `0 → 3` is forbidden in the harmonic, linear-dipole model. -/
+example : dipoleMatrixElement unitOscillator 0 1 3 0 = 0 := by
+  by_contra h
+  rcases (dipoleMatrixElement_ne_zero_iff unitOscillator 0 1 3 0 one_ne_zero (by decide)).mp h
+    with h' | h' <;> omega
+
+/-- The closed form agrees with the parity argument on the diagonal (`n = 2`). -/
+example : positionMatrixElement unitOscillator 2 2 = 0 := by
+  rw [positionMatrixElement_eq]
+  norm_num
 
 end CoelestisTest.VibrationRotation

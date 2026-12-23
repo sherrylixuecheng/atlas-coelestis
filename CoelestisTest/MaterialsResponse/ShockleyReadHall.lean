@@ -2,7 +2,7 @@ import Coelestis.MaterialsResponse.ShockleyReadHall
 import Mathlib.Tactic.NormNum
 
 /-!
-# Tests for MR-24 · Shockley–Read–Hall recombination through a single trap level
+# Tests for MR-23 · Shockley–Read–Hall recombination through a single trap level
 
 1. **The hypotheses can hold together**: `c_n = c_p = N_t = 1`, `n₁ = p₁ = n_i = 1`, `n = 4`,
    `p = 1` satisfy every hypothesis of `srh_recombination_rate`, and the theorem applies.

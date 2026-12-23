@@ -29,7 +29,7 @@ example : electronDensity 2 1 1 1 = 2 := by
   simp [electronDensity]
 
 /-- Test 3: symmetric bands give the midgap intrinsic level. -/
-theorem intrinsicLevel_symmetric : intrinsicLevel 1 1 1 (-1) 1 = 0 := by
+private theorem intrinsicLevel_symmetric : intrinsicLevel 1 1 1 (-1) 1 = 0 := by
   simp [intrinsicLevel]
 
 example : intrinsicDensity 1 1 1 (-1) 1 = Real.exp (-1) := by

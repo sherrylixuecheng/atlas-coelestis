@@ -6,7 +6,7 @@ import Coelestis.CondensedMatter.BetheAnsatzEigenvector
 On a ring of at least three sites, two distinct quasi-momenta give a nonzero
 two-magnon product state. The two spin configurations with down spins at
 `(0, 1)` and `(0, 2)` cannot both have zero amplitudes. The multiplicative
-Bethe equations are separately required by CD-57 to turn this state into
+Bethe equations are separately required by CD-56 to turn this state into
 an eigenvector. This argument concerns the two-magnon sector.
 
 Written by GPT-6.2 Sol medium.

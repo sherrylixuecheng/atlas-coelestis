@@ -16,22 +16,22 @@ namespace Coelestis.QuantumInformation.EntanglementOfFormationTest
 open Coelestis.QuantumInformation
 
 /-- The product state `|00⟩`. -/
-def ket00 : Fin 2 × Fin 2 → ℂ := fun ab => if ab = (0, 0) then 1 else 0
+private def ket00 : Fin 2 × Fin 2 → ℂ := fun ab => if ab = (0, 0) then 1 else 0
 
 /-- Witness: `|00⟩` satisfies the normalization hypothesis. -/
-theorem ket00_norm : ∑ ab, ‖ket00 ab‖ ^ 2 = 1 := by
+private theorem ket00_norm : ∑ ab, ‖ket00 ab‖ ^ 2 = 1 := by
   simp [ket00, Fintype.sum_prod_type, Fin.sum_univ_two]
 
-theorem ket00_concurrence : pureConcurrence ket00 = 0 := by
+private theorem ket00_concurrence : pureConcurrence ket00 = 0 := by
   simp [pureConcurrence, ket00]
 
 /-- Known answer: a product state (`C = 0`) has `E = 0`. -/
-theorem pureEntanglementOfFormation_zero : pureEntanglementOfFormation 0 = 0 := by
+private theorem pureEntanglementOfFormation_zero : pureEntanglementOfFormation 0 = 0 := by
   rw [pureEntanglementOfFormation,
     show (1 + Real.sqrt (1 - (0 : ℝ) ^ 2)) / 2 = 1 by norm_num, Real.binEntropy_one]
 
 /-- Known answer: a maximally entangled state (`C = 1`) has `E = log 2`. -/
-theorem pureEntanglementOfFormation_one : pureEntanglementOfFormation 1 = Real.log 2 := by
+private theorem pureEntanglementOfFormation_one : pureEntanglementOfFormation 1 = Real.log 2 := by
   rw [pureEntanglementOfFormation,
     show (1 + Real.sqrt (1 - (1 : ℝ) ^ 2)) / 2 = 2⁻¹ by norm_num, Real.binEntropy_two_inv]
 

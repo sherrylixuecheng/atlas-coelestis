@@ -19,7 +19,7 @@ namespace Coelestis.Nonequilibrium.Test
 open Matrix MState QM.Finite
 
 /-- Test 1: the maximally mixed bit has entropy `ln 2`. -/
-theorem S_uniform_two : Sᵥₙ (MState.uniform : MState (Fin 2)) = Real.log 2 := by
+private theorem S_uniform_two : Sᵥₙ (MState.uniform : MState (Fin 2)) = Real.log 2 := by
   rw [Sᵥₙ_eq_trace_cfc_negMulLog]
   have h_diag : (MState.uniform : MState (Fin 2)).M = HermitianMat.diagonal ℂ
       (fun x => (ProbDistribution.uniform : ProbDistribution (Fin 2)) x) := rfl
@@ -32,12 +32,12 @@ example (kT : ℝ) :
   simp [neqFreeEnergy, S_uniform_two]
 
 /-- The trivial process does nothing. -/
-theorem uConj_one {d : Type*} [Fintype d] [DecidableEq d] (ρ : MState d) :
+private theorem uConj_one {d : Type*} [Fintype d] [DecidableEq d] (ρ : MState d) :
     (1 : 𝐔[d]) ◃ ρ = ρ := by
   ext1; simp [MState.uConj]
 
 /-- Test 3: the trivial process dissipates no heat. -/
-theorem heat_trivial {dS dR : Type*} [Fintype dS] [DecidableEq dS] [Fintype dR] [DecidableEq dR]
+private theorem heat_trivial {dS dR : Type*} [Fintype dS] [DecidableEq dS] [Fintype dR] [DecidableEq dR]
     (H : Matrix dR dR ℂ) (ρ : MState dS) (σ : MState dR) :
     heat H σ ((1 : 𝐔[dS × dR]) ◃ (ρ ⊗ᴹ σ)).traceLeft = 0 := by
   simp [heat, uConj_one]

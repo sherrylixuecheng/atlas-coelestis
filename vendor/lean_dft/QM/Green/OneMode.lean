@@ -101,7 +101,7 @@ theorem eq_oneBody_add_const_of_one_mode {H : FockOp 1} (hH : H.IsHermitian)
   rcases finset_fin_one s with rfl | rfl <;> rcases finset_fin_one t with rfl | rfl
   · simp [coe_re_of_isHermitian hH]
   · simp [apply_eq_zero_of_card_ne hc (show (∅ : Finset (Fin 1)).card ≠ ({0} : Finset (Fin 1)).card
-      by decide), Finset.empty_ne_singleton]
+      by decide), Finset.eq_singleton_iff_unique_mem]
   · simp [apply_eq_zero_of_card_ne hc (show ({0} : Finset (Fin 1)).card ≠ (∅ : Finset (Fin 1)).card
       by decide)]
   · simp [coe_re_of_isHermitian hH]

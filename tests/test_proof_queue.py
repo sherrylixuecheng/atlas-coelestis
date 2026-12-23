@@ -16,7 +16,7 @@ class ProofQueueCheckTests(unittest.TestCase):
             path.write_text(
                 "| ID | Draft module | Owner | Status | Last checked | Scope |\n"
                 "|---|---|---|---|---|---|\n"
-                "| QI-1 | Foo | | claimed | 2026-12-20 | finite |\n",
+                "| QI-01 | Foo | | claimed | 2026-12-20 | finite |\n",
                 encoding="utf-8",
             )
             errors = check(path)
@@ -28,7 +28,7 @@ class ProofQueueCheckTests(unittest.TestCase):
             path.write_text(
                 "| ID | Draft module | Draft author | Scope |\n"
                 "|---|---|---|---|\n"
-                "| QI-1 | Foo | agent | finite |\n",
+                "| QI-01 | Foo | agent | finite |\n",
                 encoding="utf-8",
             )
             self.assertEqual(check(path), [])

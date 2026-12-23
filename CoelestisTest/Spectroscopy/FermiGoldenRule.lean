@@ -42,7 +42,7 @@ example : ∫ ω : ℝ, Real.sin ω ^ 2 / ω ^ 2 = π := by
   simpa using h
 
 /-- A free system on `ℂ` with `H₀ = 0` and `ħ = 1`. -/
-noncomputable def trivialSystem : QuantumTheory.LinearResponse.BoundedFreeSystem ℂ where
+private noncomputable def trivialSystem : QuantumTheory.LinearResponse.BoundedFreeSystem ℂ where
   hamiltonian := ⟨0, IsSelfAdjoint.zero _⟩
   hbar := 1
   hbar_pos := one_pos

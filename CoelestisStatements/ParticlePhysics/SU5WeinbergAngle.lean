@@ -8,7 +8,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# The weak mixing angle `sin²θ_W = 3/8` at the SU(5) unification scale
+# PP-48 · The weak mixing angle `sin²θ_W = 3/8` at the SU(5) unification scale
 
 Theory: in Georgi–Glashow SU(5) the weak isospin `T₃` and the electric charge `Q` are both
 generators of SU(5). The weak mixing angle at the unification scale is fixed by group theory:
@@ -17,12 +17,12 @@ coupling language, the hypercharge `Y = Q − T₃` must be rescaled to `T_Y = �
 same trace normalization as `T₃`, so `g' = √(3/5) g₁`, and with `g₁ = g` (unification)
 `sin²θ_W = g'²/(g² + g'²) = 3/8` (Georgi, Quinn and Weinberg 1974).
 
-Setting and conventions (those of PP-26, `ParticlePhysics.SU5ChargeQuantization`): the `5` has
+Setting and conventions (those of PP-24, `ParticlePhysics.SU5ChargeQuantization`): the `5` has
 slots `Fin 5`, colour on `0, 1, 2` and the weak doublet on `3, 4`, with `5 = (d, d, d, e⁺, ν̄)`.
 Weak isospin acts on the `5` as `T₃ = diag(0, 0, 0, 1/2, −1/2)` (`su5IsospinT3`). The charge is
 a real diagonal `Q = diag q`. Its weights on the `5̄` are `−q i` and on the `10 = Λ²5` are
 `q i + q j` for `i < j`; a full generation is `5̄ ⊕ 10`.
-Hypotheses (as in PP-26): `Q` is colour blind (`hColourBlind`), traceless (`hTraceless`), the
+Hypotheses (as in PP-24): `Q` is colour blind (`hColourBlind`), traceless (`hTraceless`), the
 antineutrino is neutral (`hNeutral`), and the hypercharge `Q − T₃` is constant on the weak
 doublet (`hDoublet`), i.e. `Y` commutes with SU(2). These force `q = (−1/3, −1/3, −1/3, 1, 0)`.
 For the coupling version, `c` is the hypercharge normalization: `c² Tr_{5̄}(Y²) = Tr_{5̄}(T₃²)`

@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.Lie.OfAssociative
 
 /-!
-# BS-20 · Nielsen–Martin quantum stress theorem, finite-dimensional version (statement)
+# BS-19 · Nielsen–Martin quantum stress theorem, finite-dimensional version (statement)
 
 **Theory.** Nielsen and Martin (1985): for a crystal under a homogeneous strain `ε`, the
 macroscopic stress is the strain derivative of the ground-state energy per volume,
@@ -69,7 +69,7 @@ temperature.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SolidElectronic/QuantumStress.lean` under the same names; they reuse
 lean_dft's `QM.Finite.hellmann_feynman_of_gap` (QM-04) and `Coelestis.QuantumFoundations.virial_homogeneous`
-(QM-05). Catalogue id BS-20.
+(QM-05). Catalogue id BS-19.
 -/
 
 namespace Coelestis.SolidElectronic

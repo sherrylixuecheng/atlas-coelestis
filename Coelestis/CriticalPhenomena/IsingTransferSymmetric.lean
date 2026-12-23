@@ -19,7 +19,7 @@ namespace Coelestis.CriticalPhenomena
 open CondensedMatter (IsingModel)
 open scoped Matrix
 
-private def isingSymmetricNext {n : ℕ} (i : Fin (n + 1)) : Fin (n + 1) :=
+def isingSymmetricNext {n : ℕ} (i : Fin (n + 1)) : Fin (n + 1) :=
   Fin.lastCases 0 Fin.succ i
 
 /-- The intrarow half weight for the periodic row. -/

@@ -43,7 +43,7 @@ ratio, activity and concentration dependence of `D_i` (Kohlrausch, Debye–Hück
 electroneutrality constraints, transference numbers, non-uniform concentrations
 (diffusion potentials), AC response.
 
-Catalogue id: DD-25 (extension of DD-01). Written by Claude Opus 5.5 medium.
+Catalogue id: DD-24 (extension of DD-01). Written by Claude Opus 5.5 medium.
 -/
 
 namespace Coelestis.DefectsDiffusion

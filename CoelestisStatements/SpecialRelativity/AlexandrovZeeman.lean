@@ -1,4 +1,4 @@
-import PhyslibAlpha.Relativity.Poincare.Causality
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-12 · Alexandrov–Zeeman theorem: causal automorphisms of Minkowski space (statement)
@@ -160,45 +160,45 @@ def shiftAt (h : Lorentz.Vector d ≃ Lorentz.Vector d) (a : Lorentz.Vector d) :
     Lorentz.Vector d ≃ Lorentz.Vector d :=
   (Equiv.addLeft a).trans (h.trans (Equiv.subRight (h a)))
 
-/-- Proof auxiliary · SR-12.19. -/
+/-- Proof auxiliary. -/
 theorem shiftAt_apply (h : Lorentz.Vector d ≃ Lorentz.Vector d) (a x : Lorentz.Vector d) :
     shiftAt h a x = h (a + x) - h a := by
   sorry
 
-/-- Formalization result · SR-12.20. -/
+/-- Formalization result · SR-12.19. -/
 theorem IsNullAuto.exists_sub_eq_smul {h : Lorentz.Vector d ≃ Lorentz.Vector d}
     (hh : IsNullAuto h) {u v : Lorentz.Vector d} (hu : ⟪u, u⟫ₘ = 0) (hv : ⟪v, v⟫ₘ = 0)
     (huv : ⟪u, v⟫ₘ ≠ 0) : ∃ r : ℝ, h (u + v) - h u = r • h v := by
   sorry
 
-/-- Formalization result · SR-12.21. -/
+/-- Formalization result · SR-12.20. -/
 theorem IsNullAuto.map_add_of_inner_ne_zero {h : Lorentz.Vector d ≃ Lorentz.Vector d}
     (hh : IsNullAuto h) {u v : Lorentz.Vector d} (hu : ⟪u, u⟫ₘ = 0) (hv : ⟪v, v⟫ₘ = 0)
     (huv : ⟪u, v⟫ₘ ≠ 0) : h (u + v) = h u + h v := by
   sorry
 
-/-- Proof auxiliary · SR-12.22. -/
+/-- Proof auxiliary · SR-12.21. -/
 theorem minkowskiProduct_basis_basis (μ ν : Fin 1 ⊕ Fin d) :
     ⟪basis μ, basis ν⟫ₘ = minkowskiMatrix μ ν := by
   sorry
 
-/-- Proof auxiliary · SR-12.23. -/
+/-- Proof auxiliary · SR-12.22. -/
 theorem eq_zero_of_timeComponent_of_norm {v : Lorentz.Vector d} (ht : v.timeComponent = 0)
     (hs : ‖v.spatialPart‖ = 0) : v = 0 := by
   sorry
 
-/-- Formalization result · SR-12.24. -/
+/-- Formalization result · SR-12.23. -/
 theorem timeComponent_ne_zero_of_null {k : Lorentz.Vector d} (hk : ⟪k, k⟫ₘ = 0) (hk0 : k ≠ 0) :
     k.timeComponent ≠ 0 := by
   sorry
 
-/-- Formalization result · SR-12.25. -/
+/-- Formalization result · SR-12.24. -/
 theorem exists_spatial_orthogonal (hd : 2 ≤ d) (k : Lorentz.Vector d) :
     ∃ n : Lorentz.Vector d, n.timeComponent = 0 ∧ ⟪n, k⟫ₘ = 0 ∧
       ⟪n, n⟫ₘ = -k.timeComponent ^ 2 := by
   sorry
 
--- Formalization result · SR-12.26.
+-- Formalization result · SR-12.25.
 set_option linter.unusedSimpArgs false in
 /-- **Additivity along a null line.** For `d ≥ 2`, `h (s k + t k) = h (s k) + h (t k)` for null
 `k`. With `k = k⁰ e₀ + κ`, `k̃ = 2 k⁰ e₀ - k` and a spatial `n ⊥ κ` with `⟪n, n⟫ = -(k⁰)²`, the
@@ -210,18 +210,18 @@ theorem IsNullAuto.map_smul_add_smul (hd : 2 ≤ d) {h : Lorentz.Vector d ≃ Lo
     h (s • k + t • k) = h (s • k) + h (t • k) := by
   sorry
 
-/-- Formalization result · SR-12.27. -/
+/-- Formalization result · SR-12.26. -/
 theorem IsNullAuto.map_add_of_null (hd : 2 ≤ d) {h : Lorentz.Vector d ≃ Lorentz.Vector d}
     (hh : IsNullAuto h) {w u : Lorentz.Vector d} (hw : ⟪w, w⟫ₘ = 0) (hu : ⟪u, u⟫ₘ = 0) :
     h (w + u) = h w + h u := by
   sorry
 
-/-- Formalization result · SR-12.28. -/
+/-- Formalization result · SR-12.27. -/
 theorem mem_closure_null (hd : 1 ≤ d) (x : Lorentz.Vector d) :
     x ∈ AddSubmonoid.closure {v : Lorentz.Vector d | ⟪v, v⟫ₘ = 0} := by
   sorry
 
-/-- Formalization result · SR-12.29. -/
+/-- Formalization result · SR-12.28. -/
 theorem map_add_null_right (hd : 2 ≤ d) (x : Lorentz.Vector d) :
     ∀ h : Lorentz.Vector d ≃ Lorentz.Vector d, IsNullAuto h →
       ∀ u : Lorentz.Vector d, ⟪u, u⟫ₘ = 0 → h (x + u) = h x + h u := by
@@ -233,18 +233,18 @@ theorem IsNullAuto.map_add (hd : 2 ≤ d) {h : Lorentz.Vector d ≃ Lorentz.Vect
     (hh : IsNullAuto h) (x y : Lorentz.Vector d) : h (x + y) = h x + h y := by
   sorry
 
-/-- Formalization result · SR-12.30. -/
+/-- Formalization result · SR-12.29. -/
 theorem causallyFollows_zero_of_approx {z X : Lorentz.Vector d}
     (happrox : ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 ≤ δ ∧ δ ≤ ε ∧ causallyFollows 0 (z + δ • X)) :
     causallyFollows 0 z := by
   sorry
 
-/-- Formalization result · SR-12.31. -/
+/-- Formalization result · SR-12.30. -/
 theorem eq_zero_of_causallyFollows_zero_neg {y : Lorentz.Vector d} (hy : causallyFollows 0 y)
     (hny : causallyFollows 0 (-y)) : y = 0 := by
   sorry
 
-/-- Formalization result · SR-12.32. -/
+/-- Formalization result · SR-12.31. -/
 theorem map_smul_of_causal {h : Lorentz.Vector d ≃ Lorentz.Vector d}
     (hord : ∀ x y, causallyFollows x y ↔ causallyFollows (h x) (h y))
     (hadd : ∀ x y, h (x + y) = h x + h y) (c : ℝ) (x : Lorentz.Vector d) :

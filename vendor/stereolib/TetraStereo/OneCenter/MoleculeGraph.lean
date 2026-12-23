@@ -67,10 +67,7 @@ adjacency.
 /-- The underlying simple graph obtained by forgetting bond orders and retaining only adjacency. -/
 def underlyingSimpleGraph (m : MoleculeGraph V) : SimpleGraph V where
   Adj := m.Adj
-  symm := by
-    constructor
-    intro u v h
-    exact (m.adj_symm).1 h
+  symm := ⟨fun _ _ adjacent => (m.adj_symm).1 adjacent⟩
   loopless := by
     constructor
     intro v h

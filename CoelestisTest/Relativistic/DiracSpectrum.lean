@@ -1,5 +1,5 @@
 import Coelestis.Relativistic.DiracSpectrum
-import Physlib.Relativity.Fermions.Dirac.GammaMatrices
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # Tests for RQ-02 · Free Dirac Hamiltonian in momentum space
@@ -23,7 +23,7 @@ private theorem norm_sq_eq (p : EuclideanSpace ℝ (Fin 3)) :
   rw [EuclideanSpace.norm_sq_eq]; simp [Fin.sum_univ_three]
 
 /-- Known answer: at rest with `c = m = 1`, `E_p = 1`. -/
-theorem diracEnergy_rest : diracEnergy 1 1 0 = 1 := by
+private theorem diracEnergy_rest : diracEnergy 1 1 0 = 1 := by
   simp [diracEnergy]
 
 /-- Test 1: the hypothesis `E_p > 0` holds, and both eigenspaces are two-dimensional. -/
@@ -58,11 +58,11 @@ example : (1 : ℂ) • ![(1 : ℂ), 0, 0, 0] =
 open Fermion
 
 /-- Physlib's `γ^μ` as explicit `4 × 4` matrices in the chiral basis. -/
-noncomputable def γ (μ : Fin 1 ⊕ Fin 3) : Matrix (Fin 4) (Fin 4) ℂ :=
+private noncomputable def γ (μ : Fin 1 ⊕ Fin 3) : Matrix (Fin 4) (Fin 4) ℂ :=
   LinearMap.toMatrix Dirac.chiralBasis Dirac.chiralBasis (Dirac.gamma μ)
 
 /-- Change of basis from the Dirac to the chiral representation, up to the factor `1/√2`. -/
-def V : Matrix (Fin 4) (Fin 4) ℂ :=
+private def V : Matrix (Fin 4) (Fin 4) ℂ :=
   !![1, 0, -1, 0; 0, 1, 0, -1; 1, 0, 1, 0; 0, 1, 0, 1]
 
 /-- `V` is invertible: `V Vᵀ = 2 · 1`. -/

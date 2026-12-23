@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.RootedTetrahedralBranchSymmetry
 import TetraStereo.MultiCenter.RootedBranchTerminalTwinCompletion
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -204,7 +202,7 @@ theorem terminalTwinPair_centerPerm
       have himage : m.mol.Adj ((e : Equiv.Perm V) a) ((e : Equiv.Perm V) d.1) :=
         (MoleculeGraph.Aut.adj_iff m.mol eMol a d.1).2 hadj
       rw [hxval]
-      simpa using! himage
+      exact himage
   · ext x
     simp only [MoleculeGraph.mem_neighborFinset, Finset.mem_singleton]
     constructor
@@ -229,7 +227,7 @@ theorem terminalTwinPair_centerPerm
       have himage : m.mol.Adj ((e : Equiv.Perm V) b) ((e : Equiv.Perm V) d.1) :=
         (MoleculeGraph.Aut.adj_iff m.mol eMol b d.1).2 hadj
       rw [hxval]
-      simpa using! himage
+      exact himage
   · have ha : m.mol.atomZ ((e : Equiv.Perm V) a) = m.mol.atomZ a :=
       MoleculeGraph.Aut.atomZ_eq m.mol eMol a
     have hb : m.mol.atomZ ((e : Equiv.Perm V) b) = m.mol.atomZ b :=

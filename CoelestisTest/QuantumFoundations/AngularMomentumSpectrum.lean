@@ -15,42 +15,42 @@ namespace CoelestisTest.QuantumFoundations
 open Coelestis.QuantumFoundations
 
 /-- `S_x = σ_x / 2`. -/
-noncomputable def Sx : Module.End ℂ (Fin 2 → ℂ) := Matrix.toLin' !![0, 1 / 2; 1 / 2, 0]
+private noncomputable def Sx : Module.End ℂ (Fin 2 → ℂ) := Matrix.toLin' !![0, 1 / 2; 1 / 2, 0]
 
 /-- `S_y = σ_y / 2`. -/
-noncomputable def Sy : Module.End ℂ (Fin 2 → ℂ) :=
+private noncomputable def Sy : Module.End ℂ (Fin 2 → ℂ) :=
   Matrix.toLin' !![0, -Complex.I / 2; Complex.I / 2, 0]
 
 /-- `S_z = σ_z / 2`. -/
-noncomputable def Sz : Module.End ℂ (Fin 2 → ℂ) := Matrix.toLin' !![1 / 2, 0; 0, -1 / 2]
+private noncomputable def Sz : Module.End ℂ (Fin 2 → ℂ) := Matrix.toLin' !![1 / 2, 0; 0, -1 / 2]
 
 /-- Pointwise action of the three spin operators. -/
-lemma Sx_apply (v : Fin 2 → ℂ) : Sx v = ![v 1 / 2, v 0 / 2] := by
+private lemma Sx_apply (v : Fin 2 → ℂ) : Sx v = ![v 1 / 2, v 0 / 2] := by
   funext i
   fin_cases i <;> simp [Sx, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
-lemma Sy_apply (v : Fin 2 → ℂ) :
+private lemma Sy_apply (v : Fin 2 → ℂ) :
     Sy v = ![-Complex.I / 2 * v 1, Complex.I / 2 * v 0] := by
   funext i
   fin_cases i <;> simp [Sy, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> try ring
 
-lemma Sz_apply (v : Fin 2 → ℂ) : Sz v = ![v 0 / 2, -v 1 / 2] := by
+private lemma Sz_apply (v : Fin 2 → ℂ) : Sz v = ![v 0 / 2, -v 1 / 2] := by
   funext i
   fin_cases i <;> simp [Sz, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
-lemma spinHalf_xy : Sx * Sy - Sy * Sx = Complex.I • Sz := by
+private lemma spinHalf_xy : Sx * Sy - Sy * Sx = Complex.I • Sz := by
   refine LinearMap.ext fun v => funext fun i => ?_
   simp only [LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp, Sx_apply,
     Sy_apply, Sz_apply]
   fin_cases i <;> simp <;> (try ring_nf) <;> (try simp only [Complex.I_sq]) <;> (try ring)
 
-lemma spinHalf_yz : Sy * Sz - Sz * Sy = Complex.I • Sx := by
+private lemma spinHalf_yz : Sy * Sz - Sz * Sy = Complex.I • Sx := by
   refine LinearMap.ext fun v => funext fun i => ?_
   simp only [LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp, Sx_apply,
     Sy_apply, Sz_apply]
   fin_cases i <;> simp <;> (try ring_nf) <;> (try simp only [Complex.I_sq]) <;> (try ring)
 
-lemma spinHalf_zx : Sz * Sx - Sx * Sz = Complex.I • Sy := by
+private lemma spinHalf_zx : Sz * Sx - Sx * Sz = Complex.I • Sy := by
   refine LinearMap.ext fun v => funext fun i => ?_
   simp only [LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp, Sx_apply,
     Sy_apply, Sz_apply]
@@ -58,7 +58,7 @@ lemma spinHalf_zx : Sz * Sx - Sx * Sz = Complex.I • Sy := by
 
 /-- Spin ½ is irreducible: an invariant subspace containing a nonzero vector contains both
 basis vectors. -/
-lemma spinHalf_irreducible : ∀ W : Submodule ℂ (Fin 2 → ℂ), (∀ v ∈ W, Sx v ∈ W) →
+private lemma spinHalf_irreducible : ∀ W : Submodule ℂ (Fin 2 → ℂ), (∀ v ∈ W, Sx v ∈ W) →
     (∀ v ∈ W, Sy v ∈ W) → (∀ v ∈ W, Sz v ∈ W) → W = ⊥ ∨ W = ⊤ := by
   intro W hx _ hz
   by_cases hW : W = ⊥

@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
 /-!
-# Campbell's degree of rate control: sum rule and the serial catalytic cycle
+# SF-20 · Campbell's degree of rate control: sum rule and the serial catalytic cycle
 
 **Theory.** For a catalytic mechanism with steps `i` and forward rate constants `kᵢ`, Campbell's
 degree of rate control of step `i` is `X_i = (kᵢ / r) ∂r/∂kᵢ`, the derivative being taken with

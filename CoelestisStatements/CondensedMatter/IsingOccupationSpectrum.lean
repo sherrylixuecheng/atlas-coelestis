@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# CD-24 · Occupation spectrum of the diagonal Majorana Hamiltonian
+# CD-23 · Occupation spectrum of the diagonal Majorana Hamiltonian
 
 A canonical Majorana frame on a nonempty finite state space gives commuting
 involutions (i L_j R_j). Projection onto their signed eigenspaces preserves

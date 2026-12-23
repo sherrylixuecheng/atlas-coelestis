@@ -15,12 +15,12 @@ namespace Coelestis.Embedding.Test
 open Matrix
 
 /-- One fragment orbital and one environment orbital, the bonding orbital `(|A⟩ + |E⟩)/√2` filled. -/
-noncomputable def Phalf : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ := Matrix.of fun _ _ => 1 / 2
+private noncomputable def Phalf : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ := Matrix.of fun _ _ => 1 / 2
 
-theorem Phalf_isHermitian : Phalf.IsHermitian := by
+private theorem Phalf_isHermitian : Phalf.IsHermitian := by
   ext i j; simp [Phalf, conjTranspose_apply]
 
-theorem Phalf_idem : Phalf * Phalf = Phalf := by
+private theorem Phalf_idem : Phalf * Phalf = Phalf := by
   ext i j
   rw [Matrix.mul_apply, Fintype.sum_sum_type]
   simp [Phalf]
@@ -31,13 +31,13 @@ example : ∃ P : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ, P.IsHermitian 
   ⟨Phalf, Phalf_isHermitian, Phalf_idem⟩
 
 /-- Test 2a: the environment block of `Phalf` is the scalar `½`. -/
-theorem Phalf_EE : Phalf.submatrix Sum.inr Sum.inr = algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℝ) (1 / 2) := by
+private theorem Phalf_EE : Phalf.submatrix Sum.inr Sum.inr = algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℝ) (1 / 2) := by
   ext i j
   fin_cases i; fin_cases j
   simp [Phalf, algebraMap_matrix_apply]
 
 /-- Test 2b: its single eigenvalue is `½`. -/
-theorem Phalf_eigenvalue (i : Fin 1) : (Phalf_isHermitian.submatrix Sum.inr).eigenvalues i = 1 / 2 := by
+private theorem Phalf_eigenvalue (i : Fin 1) : (Phalf_isHermitian.submatrix Sum.inr).eigenvalues i = 1 / 2 := by
   have h := (Phalf_isHermitian.submatrix Sum.inr).eigenvalues_mem_spectrum_real i
   generalize (Phalf_isHermitian.submatrix Sum.inr).eigenvalues i = x at h ⊢
   rwa [Phalf_EE, spectrum.scalar_eq, Set.mem_singleton_iff] at h

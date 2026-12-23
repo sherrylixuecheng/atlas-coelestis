@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Artanh
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Physlib.Relativity.LorentzGroup.Boosts.Basic
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-02 · Relativistic velocity addition and additivity of rapidity (proof)

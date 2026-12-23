@@ -1,7 +1,7 @@
 import Coelestis.Plasma.IonAcoustic
 
 /-!
-# PL-40 · Ion-acoustic dispersion checks
+# PL-38 · Ion-acoustic dispersion checks
 
 With all physical constants equal to one, `c_s² = λ_D² = ω_pi² = 1`, so at `k = 1` the
 squared frequency is `1/2`. A direct witness checks the four amplitude equations at

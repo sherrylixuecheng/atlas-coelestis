@@ -11,6 +11,11 @@ has a strong asymptotic state. If such orbits occupy a set dense in the proposed
 scattering sector and the forward range is contained in that sector, the wave
 operator is complete there. The reverse propagation bound for specific
 Schrödinger potentials and identification of the scattering sector remain open.
+
+Convention: `H₀` and `V` are generators with the factor `-i` already absorbed, so
+`d/ds T s = T s ∘ H₀` and `d/ds U s y = -(H₀ + V) (U s y)`. For a unitary family `H₀` is
+skew-adjoint (`±i` times a Hermitian Hamiltonian, by time convention); do not substitute a
+Hermitian Hamiltonian directly.
 -/
 
 section

@@ -43,4 +43,19 @@ example (μ₀ : ℂ) :
     htAmplitude μ₀ (fun _ : Unit => 0) (fun _ => coordinate) excited ground = 0 := by
   simp [htAmplitude_eq, excited_ground]
 
+private theorem excited_excited : inner ℂ excited excited = 1 := by
+  rw [excited, basis_inner, ite_eq_left rfl]
+
+/-- Known answer with a nonzero Condon term `μ₀ = 2` and slope `3`: the Franck–Condon part
+vanishes by orthogonality and the Herzberg–Teller part gives amplitude `3`. -/
+example : htAmplitude (2 : ℂ) (fun _ : Unit => 3) (fun _ => coordinate) excited ground = 3 := by
+  simp only [htAmplitude_eq, excited_ground, mul_zero, zero_add, Fintype.sum_unique,
+    coordinate_ground, excited_excited, mul_one]
+
+/-- The intensity criterion with slope `3`: the Condon-forbidden line is allowed. -/
+example : 0 < ‖htAmplitude (0 : ℂ) (fun _ : Unit => 3) (fun _ => coordinate) excited ground‖ ^ 2 := by
+  rw [htIntensity_pos_iff _ _ _ _ _ rfl]
+  simp only [Fintype.sum_unique, coordinate_ground, excited_excited, mul_one]
+  norm_num
+
 end CoelestisTest.VibrationRotation

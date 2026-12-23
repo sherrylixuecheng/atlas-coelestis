@@ -156,17 +156,6 @@ private lemma lowestBandEnergy_eq [Nonempty ι] (e : ι → ℝ) (P : κ → Mat
     (fieldHamiltonian_isHermitian e _ (neg_isHermitian P hHerm) k)]
   rfl
 
-private lemma remainder_comp' {r : (κ → ℝ) → ℝ} (hr : r =O[𝓝 0] fun F => ‖F‖ ^ 3)
-    (X : κ → ℝ) : (fun h : ℝ => r (h • X)) =o[𝓝 0] fun h => h ^ 2 := by
-  have ht : Tendsto (fun h : ℝ => h • X) (𝓝 0) (𝓝 0) := by
-    rw [show (0 : κ → ℝ) = (0 : ℝ) • X from (zero_smul ℝ X).symm]
-    exact tendsto_id.smul_const X
-  have h1 := hr.comp_tendsto ht
-  have h2 : (fun h : ℝ => ‖h • X‖ ^ 3) =O[𝓝 0] fun h => h ^ 3 := by
-    refine IsBigO.of_bound (‖X‖ ^ 3) (Eventually.of_forall fun h => ?_)
-    simp [norm_smul, mul_pow, mul_comm]
-  exact (h1.trans h2).trans_isLittleO (isLittleO_pow_pow (by norm_num))
-
 /-! ### BS-08 -/
 
 /-- **BS-08.1 · Second-order k·p band energy as a sum over states.** For any matrices `P_a`,
@@ -304,8 +293,8 @@ theorem tendsto_secondDifference_lowestBand [DecidableEq κ] (e : ι → ℝ) (P
   have h0 : lowestBandEnergy e P 0 = e n := by
     rw [lowestBandEnergy_eq e P hHerm, fieldGroundEnergy_zero e _ n hGround]
     simp
-  have t1 := (remainder_comp' hO k).tendsto_div_nhds_zero.mono_left (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))
-  have t2 := (remainder_comp' hO (-k)).tendsto_div_nhds_zero.mono_left
+  have t1 := (Coelestis.Response.remainder_comp hO k).tendsto_div_nhds_zero.mono_left (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))
+  have t2 := (Coelestis.Response.remainder_comp hO (-k)).tendsto_div_nhds_zero.mono_left
     (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))
   have hlim := (tendsto_const_nhds (x := k ⬝ᵥ M *ᵥ k) (f := 𝓝[≠] (0:ℝ))).add (t1.add t2)
   rw [add_zero, add_zero] at hlim

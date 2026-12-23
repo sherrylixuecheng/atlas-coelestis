@@ -1,6 +1,6 @@
 import Coelestis.Astrophysics.BondiPolytropicGlobalBranch
 
-/-! AC-16 · The selected branch for γ = 4/3 meets Mach one at the sonic radius. -/
+/-! AC-32 · The selected branch for γ = 4/3 meets Mach one at the sonic radius (part of AC-16). -/
 
 set_option autoImplicit false
 

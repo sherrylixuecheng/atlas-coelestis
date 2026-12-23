@@ -2,7 +2,7 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 /-!
-# Vineyard's classical harmonic transition-state rate (DD-14)
+# Vineyard's classical harmonic transition-state rate (DD-13)
 
 Use mass-weighted normal coordinates with unit kinetic mass. The minimum contributes
 `n + 1` modes and the saddle's stable subspace contributes `n` modes. Both blocks are
@@ -48,12 +48,12 @@ noncomputable def harmonicTSTRate {n : ℕ} {Hmin : Matrix (Fin (n + 1)) (Fin (n
   (positiveCrossingWeight β * (∏ j, harmonicModeWeight β (hStable.eigenvalues j))) /
     (∏ i, harmonicModeWeight β (hMin.eigenvalues i)) * Real.exp (-(β * ΔE))
 
-/-- DD-14.1. The one-mode canonical phase weight is the inverse of `β` times the cyclic frequency. -/
+/-- DD-13.1. The one-mode canonical phase weight is the inverse of `β` times the cyclic frequency. -/
 theorem harmonicModeWeight_eq (β curvature : ℝ) (hβ : 0 < β) (hcurvature : 0 < curvature) :
     harmonicModeWeight β curvature = 1 / (β * (Real.sqrt curvature / (2 * Real.pi))) := by
   sorry
 
-/-- DD-14.2. The classical harmonic rate equals the cyclic-frequency ratio times the Boltzmann
+/-- DD-13.2. The classical harmonic rate equals the cyclic-frequency ratio times the Boltzmann
 factor for the potential-energy barrier. -/
 theorem vineyardRate_eq_frequencyRatio {n : ℕ}
     {Hmin : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {Hstable : Matrix (Fin n) (Fin n) ℝ}
@@ -63,7 +63,7 @@ theorem vineyardRate_eq_frequencyRatio {n : ℕ}
         (∏ j, cyclicFrequency hStable.isHermitian j)) * Real.exp (-(β * ΔE)) := by
   sorry
 
-/-- DD-14.3. The equivalent determinant expression uses only the stable saddle Hessian. -/
+/-- DD-13.3. The equivalent determinant expression uses only the stable saddle Hessian. -/
 theorem vineyardRate_eq_determinantRatio {n : ℕ}
     {Hmin : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {Hstable : Matrix (Fin n) (Fin n) ℝ}
     (hMin : Hmin.PosDef) (hStable : Hstable.PosDef) (β ΔE : ℝ) (hβ : 0 < β) :

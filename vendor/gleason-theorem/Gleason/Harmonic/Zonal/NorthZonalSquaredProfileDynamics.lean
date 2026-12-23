@@ -80,13 +80,9 @@ lemma norm_toContinuousMapOn_sub_linear_le_sqProfileTailAbsSum
     ‖p.toContinuousMapOn (Set.Icc (0 : ℝ) 1) - (C (p.coeff 1) * X).toContinuousMapOn (Set.Icc (0 : ℝ) 1)‖
       ≤ sqProfileTailAbsSum p := by
   haveI : Nonempty unitIcc := ⟨zeroUnitIcc⟩
-  -- PORT (rc2): state the lemma instance first, with explicit domain/codomain; elaborating it
-  -- against the goal inside `refine` times out.
-  have key := (ContinuousMap.norm_le_of_nonempty (α := Set.Icc (0 : ℝ) 1) (E := ℝ)
-    (f := p.toContinuousMapOn (Set.Icc (0 : ℝ) 1) -
-      (C (p.coeff 1) * X).toContinuousMapOn (Set.Icc (0 : ℝ) 1))
-    (M := sqProfileTailAbsSum p))
-  refine key.2 ?_
+  -- PORT (rc2): elaborating `norm_le_of_nonempty` against the goal inside `refine` times out;
+  -- rewrite with it instead.
+  rw [ContinuousMap.norm_le_of_nonempty]
   intro u
   rw [ContinuousMap.sub_apply, Real.norm_eq_abs]
   have huabs : |u.1| ≤ 1 := by

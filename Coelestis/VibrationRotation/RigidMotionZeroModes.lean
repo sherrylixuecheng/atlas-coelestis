@@ -43,7 +43,7 @@ Proof sketch.
 * Translations: `V (x + t • c) = V x`, so `fderiv V` is constant along the line `x₀ + t • c`;
   differentiating at `t = 0` gives `Hess (c)_a = 0`.
 * Rotations: the Rodrigues families `R(t) = 1 + sin t • K + (1 - cos t) • K²` for the three
-  axis generators `K` lie in `SO(3)`, start at `1` and have velocity `K`. QF-123's
+  axis generators `K` lie in `SO(3)`, start at `1` and have velocity `K`. QF-73's
   `goldstone_hessian_zero_mode` then gives `Hess (K x₀_a)_a = 0`, and `ω × v` is the combination
   `ω₀ K_x v + ω₁ K_y v + ω₂ K_z v`.
 * Independence: `c + ω × x₀_a = 0` for all `a` gives `ω × (x₀_b - x₀_a) = 0`. Two such vectors
@@ -58,7 +58,7 @@ Not covered: equality of the rank with `3N − 6` (a nondegenerate minimum), mas
 Eckart frame (VR-02), the Wilson GF correspondence of nonzero modes (VR-17), the classification
 of the stationary point, and anything beyond the Hessian at a single point.
 
-Related: QF-123 (`goldstone_hessian_zero_mode`), the generic symmetry zero-mode lemma used for the
+Related: QF-73 (`goldstone_hessian_zero_mode`), the generic symmetry zero-mode lemma used for the
 rotations; MD-03 (equivariance).
 
 Catalogue id: VR-24 (extension of VR-01). Written by Claude Opus 5.5 medium.
@@ -202,7 +202,7 @@ private theorem atomwise_apply {N : ℕ} (M : Matrix (Fin 3) (Fin 3) ℝ)
   simp [atomwise]
 
 /-- Rotations: along a one-parameter family `R(t) ∈ SO(3)` with `R 0 = 1` and velocity `K`, the
-Hessian annihilates `(K x₀_a)_a`. This is QF-123 applied to `S t = atomwise (R t)`. -/
+Hessian annihilates `(K x₀_a)_a`. This is QF-73 applied to `S t = atomwise (R t)`. -/
 private theorem hessian_rotation_eq_zero {N : ℕ} (V : (Fin N → Fin 3 → ℝ) → ℝ)
     (x₀ : Fin N → Fin 3 → ℝ)
     (hDiff : Differentiable ℝ V)

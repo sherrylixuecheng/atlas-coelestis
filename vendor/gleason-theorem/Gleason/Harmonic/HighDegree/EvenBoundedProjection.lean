@@ -33,57 +33,32 @@ def highProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule
     {N : ℕ} (hN : 1 ≤ N)
     (f : lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN) :
     lowProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN f = f := by
-  -- PORT (rc2): the lemma is now `simp`-normal to `True`; the goal is its unfolding.
-  exact
-    Submodule.linearProjOfIsCompl_apply_left
-      (p := lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN)
-      (q := highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule N)
-      (h :=
-        isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule
-          hN)
-      f
+  -- PORT (rc2): `simp` turns the deprecated `linearProjOfIsCompl_apply_left` into `True`;
+  -- the goal is `projectionOnto_apply_left` for the complement pair.
+  exact Submodule.projectionOnto_apply_left (isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN) f
 
 @[simp] theorem highProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule_apply_left
     {N : ℕ} (hN : 1 ≤ N)
     (f : highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule N) :
     highProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN f = f := by
-  -- PORT (rc2): the lemma is now `simp`-normal to `True`; the goal is its unfolding.
-  exact
-    Submodule.linearProjOfIsCompl_apply_left
-      (p := highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule N)
-      (q := lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN)
-      (h :=
-        (isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule
-          hN).symm)
-      f
+  -- PORT (rc2): as above, with the complement pair swapped.
+  exact Submodule.projectionOnto_apply_left (isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN).symm f
 
 theorem lowProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule_apply_eq_zero_iff
     {N : ℕ} (hN : 1 ≤ N)
     {f : evenBoundedHarmonicPolyHomogeneousImageSubmodule N} :
     lowProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN f = 0 ↔
       f ∈ highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule N := by
-  -- PORT (rc2): the lemma is now `simp`-normal to `True`; the goal is its unfolding.
-  exact
-    (Submodule.linearProjOfIsCompl_apply_eq_zero_iff
-      (p := lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN)
-      (q := highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule N)
-      (h :=
-        isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule
-          hN))
+  -- PORT (rc2): `simp` turns the deprecated lemma into `True`; use `projectionOnto_apply_eq_zero_iff`.
+  exact Submodule.projectionOnto_apply_eq_zero_iff (isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN)
 
 theorem highProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule_apply_eq_zero_iff
     {N : ℕ} (hN : 1 ≤ N)
     {f : evenBoundedHarmonicPolyHomogeneousImageSubmodule N} :
     highProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN f = 0 ↔
       f ∈ lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN := by
-  -- PORT (rc2): the lemma is now `simp`-normal to `True`; the goal is its unfolding.
-  exact
-    (Submodule.linearProjOfIsCompl_apply_eq_zero_iff
-      (p := highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule N)
-      (q := lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN)
-      (h :=
-        (isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule
-          hN).symm))
+  -- PORT (rc2): as above, with the complement pair swapped.
+  exact Submodule.projectionOnto_apply_eq_zero_iff (isCompl_lowInEvenBoundedHarmonicPolyHomogeneousImageSubmodule_highInEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN).symm
 
 theorem highProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule_eq_zero_of_mem_frame
     {N : ℕ} (hN : 1 ≤ N)
@@ -216,7 +191,7 @@ noncomputable instance evenBoundedHarmonicPolyHomogeneousImageSubmoduleCLM_hasOp
 theorem norm_ambientLowProjEvenBoundedHarmonicPolyHomogeneousImageSubmoduleCLM_nonneg
     {N : ℕ} (hN : 1 ≤ N) :
     0 ≤ ‖ambientLowProjEvenBoundedHarmonicPolyHomogeneousImageSubmoduleCLM hN‖ := by
-  simpa only using! ContinuousLinearMap.opNorm_nonneg (𝕜 := ℝ) (𝕜₂ := ℝ)
+  simpa only using ContinuousLinearMap.opNorm_nonneg (𝕜 := ℝ) (𝕜₂ := ℝ)
     (E := evenBoundedHarmonicPolyHomogeneousImageSubmodule N) (F := C(spherePoint3, ℝ))
     (ambientLowProjEvenBoundedHarmonicPolyHomogeneousImageSubmoduleCLM hN)
 
@@ -232,7 +207,7 @@ theorem norm_ambientLowProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule_le
     (f : evenBoundedHarmonicPolyHomogeneousImageSubmodule N) :
     ‖ambientLowProjEvenBoundedHarmonicPolyHomogeneousImageSubmodule hN f‖
       ≤ ‖ambientLowProjEvenBoundedHarmonicPolyHomogeneousImageSubmoduleCLM hN‖ * ‖(f : C(spherePoint3, ℝ))‖ := by
-  simpa using! ContinuousLinearMap.le_opNorm (𝕜 := ℝ) (𝕜₂ := ℝ)
+  simpa using ContinuousLinearMap.le_opNorm (𝕜 := ℝ) (𝕜₂ := ℝ)
     (E := evenBoundedHarmonicPolyHomogeneousImageSubmodule N) (F := C(spherePoint3, ℝ))
     (ambientLowProjEvenBoundedHarmonicPolyHomogeneousImageSubmoduleCLM hN) f
 

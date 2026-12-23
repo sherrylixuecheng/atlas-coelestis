@@ -45,17 +45,17 @@ example (x : Space 3) (hx : x ≠ 0) :
     rw [this, Space.deriv_const]
 
 /-- The model exciton as a physlib hydrogen atom. -/
-noncomputable abbrev Hx : HydrogenAtom 3 := exciton (1 / 10) 1 10 (by norm_num)
+private noncomputable abbrev Hx : HydrogenAtom 3 := exciton (1 / 10) 1 10 (by norm_num)
 
 /-- The inverse exciton Bohr radius. -/
-noncomputable abbrev cx : ℝ := (PhyslibAlpha.Hydrogen.bohrRadius Hx)⁻¹
+private noncomputable abbrev cx : ℝ := (PhyslibAlpha.Hydrogen.bohrRadius Hx)⁻¹
 
-theorem cx_pos : 0 < cx := by
+private theorem cx_pos : 0 < cx := by
   have : 0 < Hx.k := by change (0 : ℝ) < 1 ^ 2 / 10; norm_num
   exact inv_pos.mpr (PhyslibAlpha.Hydrogen.bohrRadius_pos Hx this)
 
 /-- physlib's `1s` reduced radial function in physical units is `(r/a_X) e^(-r/a_X)`. -/
-theorem radialFun_one_zero :
+private theorem radialFun_one_zero :
     PhyslibAlpha.Hydrogen.radialFun Hx 1 0 = fun r => cx * r * Real.exp (-(cx * r)) := by
   funext r
   simp [PhyslibAlpha.Hydrogen.radialFun, PhyslibAlpha.Hydrogen.radialU,

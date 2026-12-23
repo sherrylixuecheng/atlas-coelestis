@@ -1,0 +1,13 @@
+import Physlib.QuantumMechanics.Hydrogen.Rydberg
+import PhyslibAlpha.QuantumMechanics.AngularMomentum.ProjectionTheorem
+import PhyslibAlpha.QuantumMechanics.AngularMomentum.SelectionRules
+import PhyslibAlpha.QuantumMechanics.AngularMomentum.SpinOrbit
+import PhyslibAlpha.QuantumMechanics.AngularMomentum.Wigner3jRational
+import PhyslibAlpha.QuantumMechanics.AngularMomentum.WignerEckartIrreducible
+import PhyslibAlpha.QuantumMechanics.Blackbody.RayleighJeans
+import PhyslibAlpha.QuantumMechanics.Hydrogen.Eigenfunctions
+import PhyslibAlpha.QuantumMechanics.Hydrogen.RadialCompleteness
+
+/-! Atlas-facing shared quantum-mechanics foundation imports. -/
+namespace CoelestisShared.Physlib
+end CoelestisShared.Physlib

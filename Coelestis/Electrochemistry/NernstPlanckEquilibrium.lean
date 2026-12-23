@@ -2,7 +2,7 @@ import ComparatorChallenges.NernstPlanckEquilibrium
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# EC-06 · Single-species zero-flux Nernst–Planck equilibrium
+# EC-32 · Single-species zero-flux Nernst–Planck equilibrium (upstream EC-06 challenge)
 
 On a cell of positive length, assume the potential is differentiable and the
 concentration satisfies the reduced single-species zero-flux ODE. The model

@@ -2,7 +2,7 @@ import CoelestisShared.StarkSummability
 import CoelestisStatements.SolidElectronic.WannierStark
 
 /-!
-# BS-18 · Absolute and square summability of the actual Bessel ladder
+# BS-43 · Absolute and square summability of the actual Bessel ladder (part of BS-17)
 
 Use Mathlib's regularized hypergeometric series for Jₙ. Bounding
 (n+k)! below by n! leaves two convergent exponential series. The negative

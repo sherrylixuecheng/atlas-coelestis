@@ -1,8 +1,7 @@
-import StochasticCalculus.WeightedBracketRiemann
+import StochasticCalculus.Novikov
 
 /-!
-# NE-62 · Itô formula in characteristic form
+# NE-62 · Novikov criterion for the stochastic exponential
 
-lean-stochastic-calculus (pin bde83968): `exists_ito_formula_of_characteristics`; the stochastic
-term is a limit in probability of left-endpoint sums.
+lean-stochastic-calculus (pin bde83968): `NovikovCondition.martingale_stopAt_doleansDade`.
 -/

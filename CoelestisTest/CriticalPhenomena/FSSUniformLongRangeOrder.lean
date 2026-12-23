@@ -17,7 +17,7 @@ open MeasureTheory
 namespace Coelestis.CriticalPhenomena.Test
 
 /-- Known answer: `K(3) = 31/32`. -/
-theorem uniConstant_three : fssUniConstant 3 = 31 / 32 := by
+private theorem uniConstant_three : fssUniConstant 3 = 31 / 32 := by
   norm_num [fssUniConstant]
 
 /-- Hypotheses hold together: Dirac a priori measure, unit spin, `N = 1`, `d = 3`, `L = 4`,

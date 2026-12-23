@@ -9,9 +9,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Matthiessen's rule: the equality case (MR-40)
+# Matthiessen's rule: the equality case (MR-39)
 
-Setting (the finite relaxation-time model of the imported parent MR-40). Finitely many electron
+Setting (the finite relaxation-time model of the imported parent MR-39). Finitely many electron
 states `k` with weights `w k`, finitely many scattering mechanisms `i` with relaxation times
 `tau k i`, and a constant `c`. Scattering rates add in every state:
 `1/τ_k = Σ_i 1/τ_{k,i}` (`matthiessenCombinedTime`). The mobility is `μ = c Σ_k w_k τ_k`
@@ -38,7 +38,7 @@ nonnegative terms zero, so `a_k B = b_k A` for every `k`.
 Not covered: the converse for more than two mechanisms, the size of deviations from the rule,
 the derivation of the relaxation-time Boltzmann mobility, and temperature dependence.
 
-Catalogue id: extension of MR-40. Written by Claude Opus 5.5 medium.
+Catalogue id: extension of MR-39. Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

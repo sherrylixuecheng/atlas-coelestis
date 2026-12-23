@@ -2,7 +2,7 @@ import Coelestis.QuantumInformation.GottesmanKnill
 import Mathlib
 
 /-!
-# QI-25 · A linear-size Clifford reduction of a Pauli row
+# QI-136 · A linear-size Clifford reduction of a Pauli row (part of QI-25)
 
 Convert each nonidentity local Pauli to Z without changing the global
 phase. Then choose one supported pivot and use each remaining supported

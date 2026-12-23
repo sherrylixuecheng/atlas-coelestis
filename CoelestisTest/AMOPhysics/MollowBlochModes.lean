@@ -1,6 +1,6 @@
 import Coelestis.AMOPhysics.MollowBlochModes
 
-/-! Tests for AM-22: a nonzero resonant drive and an underdamped mode with exact frequency. -/
+/-! Tests for AM-21: a nonzero resonant drive and an underdamped mode with exact frequency. -/
 
 namespace Coelestis.AMOPhysics.Test
 

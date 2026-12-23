@@ -1,7 +1,7 @@
 import CoelestisStatements.MaterialsResponse.WeissMolecularField
 
 /-!
-# MR-31 · Néel two-sublattice mean-field antiferromagnet (statement)
+# MR-30 · Néel two-sublattice mean-field antiferromagnet (statement)
 
 **Theory.** Néel (1932, 1936): an antiferromagnet is two interpenetrating sublattices `A` and `B`
 whose moments feel a molecular field from the *other* sublattice, opposed to its magnetization.
@@ -43,7 +43,7 @@ functions `M_A, M_B : ℝ → ℝ` solving the equations at every field. In the 
 **Not covered.** Intra-sublattice coupling (general `θ / T_N ≠ 1`); spins `S > ½`; the parallel
 susceptibility below `T_N`; which solution is thermodynamically stable (free-energy comparison,
 spin flop, the saturation field `2 γ m₀`); the critical behaviour near `T_N`; anisotropy; the
-microscopic origin of `γ` (superexchange). Catalogue id MR-31.
+microscopic origin of `γ` (superexchange). Catalogue id MR-30.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 -/

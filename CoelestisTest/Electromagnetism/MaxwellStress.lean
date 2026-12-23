@@ -18,13 +18,15 @@ import Coelestis.Electromagnetism.MaxwellStress
    the force `J × B` comes out of the field momentum: `∂ₜ g = −j × b`.
 -/
 
+set_option autoImplicit false
+
 namespace Coelestis.Electromagnetism.MaxwellStressTest
 
 open Coelestis.Electromagnetism Space Time Matrix
 open scoped InnerProductSpace
 
 /-- The unit coordinate vectors of Euclidean 3-space. -/
-noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
 
 /-- Test 1a: uniform static fields `E = e₀`, `B = e₁`, `ρ = 0`, `J = 0` satisfy all hypotheses of
 `field_momentum_conservation` at every point with `ε₀ = μ₀ = 1`, and carry momentum `e₂ ≠ 0`. -/
@@ -46,7 +48,7 @@ example (t : Time) (x : Space) :
   all_goals simp [E, B, J, ρ, Time.deriv_eq, curl_const, Space.div_const]
 
 /-- The time derivative of the charging field `E(t) = −(t/ε₀) j`. -/
-lemma deriv_chargingField (ε₀ : ℝ) (j : EuclideanSpace ℝ (Fin 3)) (t : Time) :
+private lemma deriv_chargingField (ε₀ : ℝ) (j : EuclideanSpace ℝ (Fin 3)) (t : Time) :
     ∂ₜ (fun s : Time => -(s.val / ε₀) • j) t = -(1 / ε₀) • j := by
   rw [Time.deriv_eq, fderiv_fun_smul (by fun_prop) (by fun_prop)]
   simp only [div_eq_inv_mul]
@@ -92,7 +94,7 @@ example : lorentzForceDensity 1 (e 0) (e 0) (e 1) = e 0 + e 2 := by
 
 /-- Test 3: in the charging-current witness the stress is uniform, so the field momentum decreases
 at exactly the rate the magnetic force `J × B` pushes the current: `∂ₜ g = −j × b`. -/
-example {ε₀ μ₀ : ℝ} (hε₀ : ε₀ ≠ 0) (hμ₀ : μ₀ ≠ 0) (j b : EuclideanSpace ℝ (Fin 3)) (t : Time)
+private lemma charging_momentum_rate {ε₀ μ₀ : ℝ} (hε₀ : ε₀ ≠ 0) (hμ₀ : μ₀ ≠ 0) (j b : EuclideanSpace ℝ (Fin 3)) (t : Time)
     (x : Space) (i : Fin 3) :
     ∂ₜ (fun s => emMomentumDensity ε₀ (-(s.val / ε₀) • j) b) t i = -(j.ofLp ⨯₃ b.ofLp) i := by
   have H := field_momentum_conservation hε₀ hμ₀ (fun s _ => -(s.val / ε₀) • j) (fun _ _ => b)
@@ -106,5 +108,12 @@ example {ε₀ μ₀ : ℝ} (hε₀ : ε₀ ≠ 0) (hμ₀ : μ₀ ≠ 0) (j b :
   simp only at H
   rw [H]
   simp [Space.deriv, lorentzForceDensity]
+
+/-- Test 3, concrete: `ε₀ = μ₀ = 1`, `j = e₀`, `b = e₁`; the field momentum along `e₂` falls at
+unit rate, `∂ₜ g₂ = −(e₀ × e₁)₂ = −1`. -/
+example (t : Time) (x : Space) :
+    ∂ₜ (fun s => emMomentumDensity 1 (-(s.val / 1) • e 0) (e 1)) t 2 = -1 := by
+  rw [charging_momentum_rate one_ne_zero one_ne_zero (e 0) (e 1) t x 2]
+  simp [e, crossProduct]
 
 end Coelestis.Electromagnetism.MaxwellStressTest

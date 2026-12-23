@@ -38,16 +38,5 @@ theorem null_cut_area_le_with_new_generators
     (hLaterNew : Integrable (fun y => ρ (new y)) ν)
     (hNewNonnegative : ∀ y, 0 ≤ ρ (new y)) :
     (∫ x, J x 0 ∂μ) ≤ ∫ z, ρ z ∂(μ.map old + ν.map new) := by
-  have hOldIntegrable : Integrable ρ (μ.map old) := by
-    apply hOld.integrable_map_iff.mpr
-    rw [show ρ ∘ old = (fun x => J x (t x)) from funext hOldPullback]
-    exact hLaterOld
-  have hNewIntegrable : Integrable ρ (ν.map new) :=
-    hNew.integrable_map_iff.mpr hLaterNew
-  rw [integral_add_measure hOldIntegrable hNewIntegrable,
-    hOld.integral_map, hNew.integral_map]
-  simp_rw [hOldPullback]
-  have hOldLe := null_cut_area_le_of_future_regular μ J θ θ' t hm hLater hExpansion
-    hRaychaudhuri hDensity hNonnegative hTransport hFirst hLaterOld
-  exact hOldLe.trans (le_add_of_nonneg_right (integral_nonneg hNewNonnegative))
+  sorry
 end Coelestis.GeneralRelativity

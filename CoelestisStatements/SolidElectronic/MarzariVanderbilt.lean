@@ -1,7 +1,7 @@
 import CoelestisStatements.SolidElectronic.WannierFunctions
 
 /-!
-# BS-15 · Marzari–Vanderbilt spread: `Ω = Ω_I + Ω̃` with gauge-invariant `Ω_I` (statement)
+# BS-14 · Marzari–Vanderbilt spread: `Ω = Ω_I + Ω̃` with gauge-invariant `Ω_I` (statement)
 
 **Theory.** Marzari and Vanderbilt (1997) measure how localized a set of `J` Wannier functions
 is by the total quadratic spread `Ω = Σ_n [⟨r²⟩_n − |⟨r⟩_n|²]`. On a discrete k-grid all the
@@ -64,12 +64,12 @@ weights satisfying `hComplete` for a given lattice, and the consistency of `bVec
 character `bChar b` (taken as independent data here); gauge dependence of `Ω̃` and its
 minimization (maximally localized Wannier functions, the gradient of `Ω̃` in `U`);
 the alternative "Im ln" with a branch chosen continuously along the grid; disentanglement
-of entangled bands (Souza–Marzari–Vanderbilt 2001); exponential localization (BS-10, BS-16).
+of entangled bands (Souza–Marzari–Vanderbilt 2001); exponential localization (BS-10, BS-15).
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SolidElectronic/MarzariVanderbilt.lean` under the same names.
 
-Catalogue id: BS-15.
+Catalogue id: BS-14.
 -/
 
 namespace Coelestis.SolidElectronic

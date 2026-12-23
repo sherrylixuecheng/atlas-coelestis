@@ -47,4 +47,16 @@ theorem schwarzschild_first_order_profile_at_exit {ε : ℝ}
       ε * nullOrbitFirstCorrection (Real.arccos (firstOrderNullExitCos ε)) = 0 := by
   sorry
 
+def pointLensEquation (β θ θE : ℝ) : Prop := θ ^ 2 - β * θ - θE ^ 2 = 0
+noncomputable def pointLensImagePlus (β θE : ℝ) : ℝ := (β + Real.sqrt (β ^ 2 + 4 * θE ^ 2)) / 2
+noncomputable def pointLensImageMinus (β θE : ℝ) : ℝ := (β - Real.sqrt (β ^ 2 + 4 * θE ^ 2)) / 2
+theorem point_lens_equation_of_deflection_geometry {β θ θE α : ℝ}
+    (hDeflect : α * θ = θE ^ 2) (hGeom : β = θ - α) : pointLensEquation β θ θE := by sorry
+theorem point_lens_image_roots {β θE : ℝ} (hθE : 0 ≤ θE) :
+    pointLensEquation β (pointLensImagePlus β θE) θE ∧ pointLensEquation β (pointLensImageMinus β θE) θE := by sorry
+theorem point_lens_image_sum_product (β θE : ℝ) :
+    pointLensImagePlus β θE + pointLensImageMinus β θE = β ∧ pointLensImagePlus β θE * pointLensImageMinus β θE = -θE ^ 2 := by sorry
+theorem point_lens_einstein_ring_pair {θE : ℝ} (hθE : 0 ≤ θE) :
+    pointLensImagePlus 0 θE = θE ∧ pointLensImageMinus 0 θE = -θE := by sorry
+
 end Coelestis.GeneralRelativity

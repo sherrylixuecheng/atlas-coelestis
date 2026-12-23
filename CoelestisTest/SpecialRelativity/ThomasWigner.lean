@@ -16,12 +16,12 @@ namespace Coelestis.SpecialRelativity.Test
 
 open Coelestis.SpecialRelativity
 
-theorem threeFifths_lt : |(3 / 5 : ℝ)| < 1 := by norm_num [abs_of_pos]
+private theorem threeFifths_lt : |(3 / 5 : ℝ)| < 1 := by norm_num [abs_of_pos]
 
-theorem zeroSpeed_lt : |(0 : ℝ)| < 1 := by norm_num
+private theorem zeroSpeed_lt : |(0 : ℝ)| < 1 := by norm_num
 
 /-- Known answer: `γ(3/5) = 5/4` along either axis. -/
-theorem planeGamma_threeFifths : planeGamma (3 / 5) 0 = 5 / 4 ∧ planeGamma 0 (3 / 5) = 5 / 4 := by
+private theorem planeGamma_threeFifths : planeGamma (3 / 5) 0 = 5 / 4 ∧ planeGamma 0 (3 / 5) = 5 / 4 := by
   have hsq : Real.sqrt (16 / 25) = 4 / 5 := by
     rw [show (16 / 25 : ℝ) = (4 / 5) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   constructor <;> (unfold planeGamma; norm_num [hsq])

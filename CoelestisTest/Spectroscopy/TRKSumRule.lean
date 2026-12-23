@@ -17,23 +17,25 @@ matrix `x = √(ħ/2mω)(a + a†)` truncated to these levels (`m, ħ, ω > 0`).
    `[x,[H,x]] ≠ (ħ²/m)·1` as an operator (trace argument, SP-06.3).
 -/
 
+set_option autoImplicit false
+
 namespace Coelestis.Spectroscopy.Test
 open Matrix Coelestis.Response
 
 /-- Truncated harmonic oscillator, levels `ħω(k + ½)`, `k = 0, 1, 2`. -/
-noncomputable def hoEnergies (ħ ω : ℝ) : Fin 3 → ℝ := ![ħ * ω / 2, 3 * (ħ * ω) / 2, 5 * (ħ * ω) / 2]
+private noncomputable def hoEnergies (ħ ω : ℝ) : Fin 3 → ℝ := ![ħ * ω / 2, 3 * (ħ * ω) / 2, 5 * (ħ * ω) / 2]
 
 /-- Position matrix of the harmonic oscillator in its lowest three levels:
 `x = √(ħ/2mω) (a + a†)`, so `⟨1|x|0⟩ = √(ħ/2mω)` and `⟨2|x|1⟩ = √2 √(ħ/2mω)`. -/
-noncomputable def hoPosition (m ħ ω : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
+private noncomputable def hoPosition (m ħ ω : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
   ((Real.sqrt (ħ / (2 * m * ω)) : ℝ) : ℂ) •
     !![0, 1, 0; 1, 0, ((Real.sqrt 2 : ℝ) : ℂ); 0, ((Real.sqrt 2 : ℝ) : ℂ), 0]
 
-theorem hoPosition_hermitian (m ħ ω : ℝ) : (hoPosition m ħ ω).IsHermitian := by
+private theorem hoPosition_hermitian (m ħ ω : ℝ) : (hoPosition m ħ ω).IsHermitian := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [hoPosition, conjTranspose_apply]
 
-theorem ho_ground (ħ ω : ℝ) (hħ : 0 < ħ) (hω : 0 < ω) : IsSimpleGround (hoEnergies ħ ω) 0 := by
+private theorem ho_ground (ħ ω : ℝ) (hħ : 0 < ħ) (hω : 0 < ω) : IsSimpleGround (hoEnergies ħ ω) 0 := by
   have := mul_pos hħ hω
   intro n hn
   fin_cases n
@@ -45,7 +47,7 @@ private lemma sq_sqrt_ho (m ħ ω : ℝ) (hm : 0 < m) (hħ : 0 < ħ) (hω : 0 < 
     Real.sqrt (ħ / (2 * m * ω)) ^ 2 = ħ / (2 * m * ω) :=
   Real.sq_sqrt (by positivity)
 
-theorem ho_doubleCommutator (m ħ ω : ℝ) (hm : 0 < m) (hħ : 0 < ħ) (hω : 0 < ω) :
+private theorem ho_doubleCommutator (m ħ ω : ℝ) (hm : 0 < m) (hħ : 0 < ħ) (hω : 0 < ω) :
     ⁅hoPosition m ħ ω, ⁅diagonal (fun n => (hoEnergies ħ ω n : ℂ)), hoPosition m ħ ω⁆⁆ 0 0 =
       ((ħ ^ 2 / m : ℝ) : ℂ) := by
   rw [doubleCommutator_apply_self _ _ (hoPosition_hermitian m ħ ω)]
@@ -66,7 +68,7 @@ example : ∃ (e : Fin 3 → ℝ) (x : Matrix (Fin 3) (Fin 3) ℂ), x.IsHermitia
 
 /-- Test 2a: in the truncated oscillator the whole ground-state strength is in `0 → 1`:
 `f₁ = 1` and `f₂ = 0`. -/
-theorem ho_oscillatorStrength (m ħ ω : ℝ) (hm : 0 < m) (hħ : 0 < ħ) (hω : 0 < ω) :
+private theorem ho_oscillatorStrength (m ħ ω : ℝ) (hm : 0 < m) (hħ : 0 < ħ) (hω : 0 < ω) :
     oscillatorStrength m ħ (hoEnergies ħ ω) (hoPosition m ħ ω) 0 1 = 1 ∧
       oscillatorStrength m ħ (hoEnergies ħ ω) (hoPosition m ħ ω) 0 2 = 0 := by
   constructor
@@ -87,6 +89,13 @@ example (m ħ ω : ℝ) (hm : 0 < m) (hħ : 0 < ħ) (hω : 0 < ω) :
     (ho_doubleCommutator m ħ ω hm hħ hω), ?_⟩
   obtain ⟨h1, h2⟩ := ho_oscillatorStrength m ħ ω hm hħ hω
   rw [h1, h2]; norm_num
+
+/-- Test 2b, concrete (`m = ħ = ω = 1`): the TRK sum rule applied to the oscillator. -/
+example :
+    ∑ n ∈ (Finset.univ : Finset (Fin 3)).erase 0,
+      oscillatorStrength 1 1 (hoEnergies 1 1) (hoPosition 1 1 1) 0 n = 1 :=
+  trk_sum_rule 1 1 one_ne_zero one_ne_zero _ _ (hoPosition_hermitian 1 1 1) 0
+    (ho_doubleCommutator 1 1 1 one_pos one_pos one_pos)
 
 /-- Test 2c: each strength lies in `[0, 1]` (`oscillatorStrength_le_one`). -/
 example (m ħ ω : ℝ) (hm : 0 < m) (hħ : 0 < ħ) (hω : 0 < ω) (n : Fin 3) :

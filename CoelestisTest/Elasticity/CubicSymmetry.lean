@@ -3,6 +3,8 @@ import Coelestis.Elasticity.CubicSymmetry
 /-! EA-02 checks with a nonzero, independently constructed tensor that has cubic symmetry
 but is anisotropic, and with an isotropic tensor with nonzero shear. -/
 
+set_option autoImplicit false
+
 namespace CoelestisTest.Elasticity.CubicSymmetry
 
 open Coelestis.Elasticity OMAI.PhyslibBridge.Elasticity

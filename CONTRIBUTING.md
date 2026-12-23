@@ -29,7 +29,7 @@ verify them and explicitly apply an import. Scientific review remains separate. 
 1. **Name the exact version.** Spell out the mathematical setting, definitions, explicit physical hypotheses, conclusion, and what remains outside the scope. Every citation in `ref` must point to a verified record in `catalog/refs/` (checked via DOI, arXiv, or ISBN); never cite from memory.
 2. **Separate statement, test, and proof.**
    - Place the formal statement in `CoelestisStatements/`, where `sorry` is permitted solely as a placeholder awaiting proof.
-   - Add at least one non-vacuity witness (showing the hypotheses can hold simultaneously) and one known-answer check in `CoelestisTest/`.
+   - Add at least one non-vacuity witness (showing the hypotheses can hold simultaneously) and one known-answer check in `CoelestisTest/`. Assembly, scope-closed and parent modules (file names containing `Assembly`, `ScopeClosed` or `Parent`) need no test file of their own; never add a placebo test such as `example : True` or `(0 : ℝ) = 0`.
    - Place the complete proof in the matching `Coelestis/` module and wire imports through the root `.lean` files. No new `axiom` declarations are permitted anywhere.
 3. **Preserve provenance and track ID changes.** Record `by`, `contribution`, and external `from` references accurately. When AI tools assisted with a statement or proof, disclose the model honestly if known, and never guess one. During curation, [recorded migrations](docs/numbering.md) may renumber theories and propositions or fill retired gaps. IDs become permanent at the explicit freeze. Retire obsolete IDs with an explicit tombstone, and record a proposition-level `depends` link only when the proof genuinely relies on it.
 4. **Keep machine verification and human review distinct.** Lean’s kernel certifies that a proof establishes the written formal statement; whether that statement faithfully represents the physical theory requires independent human review against the literature, recorded separately in `reviewed`. Never infer scientific approval from `status = "proved"`, a passing local build, or an AI working note. State conditional or restricted scope explicitly.
@@ -39,6 +39,8 @@ Full admission rules—including provisional indexing notes—are described in t
 ## Verify what you changed
 
 Use Python 3.11+ and the pinned Lean toolchain described in [setup](docs/setup.md). Run the checks that match your change from the repository root, and report honestly both what passed locally and what still awaits CI or Linux sandboxing:
+
+`scripts/check.sh` regenerates tracked site, census, and progress files. Run it only when you can inspect and preserve the resulting diff, especially in a shared worktree. A local build or `--no-sandbox` comparator run does not establish Linux sandbox admission or human scientific review.
 
 ```bash
 python3 scripts/check_catalog.py

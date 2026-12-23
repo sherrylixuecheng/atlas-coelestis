@@ -17,18 +17,18 @@ namespace Coelestis.VibrationRotation.Test
 open Matrix
 
 /-- Two coupled coordinates with force constants `2` and coupling `-1`. -/
-def Kc : Matrix (Fin 2) (Fin 2) ℝ := !![2, -1; -1, 2]
+private def Kc : Matrix (Fin 2) (Fin 2) ℝ := !![2, -1; -1, 2]
 
-theorem Kc_hermitian : Kc.IsHermitian := by
+private theorem Kc_hermitian : Kc.IsHermitian := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [Kc]
 
-theorem Kc_det : Kc.det = 3 := by
+private theorem Kc_det : Kc.det = 3 := by
   rw [det_fin_two]; norm_num [Kc]
 
-theorem pos_41 : ∀ i, (0 : ℝ) < ![4, 1] i := by
+private theorem pos_41 : ∀ i, (0 : ℝ) < ![4, 1] i := by
   intro i; fin_cases i <;> norm_num
 
-theorem pos_81 : ∀ i, (0 : ℝ) < ![8, 1] i := by
+private theorem pos_81 : ∀ i, (0 : ℝ) < ![8, 1] i := by
   intro i; fin_cases i <;> norm_num
 
 /-- Test 1: the hypotheses of `tellerRedlich` hold together. -/

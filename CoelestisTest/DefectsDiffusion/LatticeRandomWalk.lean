@@ -25,14 +25,14 @@ open scoped NNReal
 /-! ### A nontrivial probability-space walk -/
 
 /-- A fair sign, used as the one-step direction choice. -/
-noncomputable def fairSign : Measure Bool :=
+private noncomputable def fairSign : Measure Bool :=
   (1 / 2 : ENNReal) • (Measure.dirac true + Measure.dirac false)
 
-instance : IsProbabilityMeasure fairSign := by
+private instance : IsProbabilityMeasure fairSign := by
   constructor
   simp [fairSign, ENNReal.inv_two_add_inv_two, one_div]
 
-lemma fairSign_map_not : fairSign.map not = fairSign := by
+private lemma fairSign_map_not : fairSign.map not = fairSign := by
   rw [fairSign, Measure.map_smul, Measure.map_add _ _ measurable_from_top,
     Measure.map_dirac' measurable_from_top, Measure.map_dirac' measurable_from_top]
   all_goals first
@@ -40,14 +40,14 @@ lemma fairSign_map_not : fairSign.map not = fairSign := by
     | simp [add_comm]
 
 /-- Product of two fair sign choices, giving a concrete two-step probability model. -/
-noncomputable def fairPair : Measure (Bool × Bool) := fairSign.prod fairSign
+private noncomputable def fairPair : Measure (Bool × Bool) := fairSign.prod fairSign
 
-instance : IsProbabilityMeasure fairPair := by
+private instance : IsProbabilityMeasure fairPair := by
   constructor
   simp [fairPair]
 
 /-- Two independent nearest-neighbour steps, one from each fair sign coordinate. -/
-noncomputable def twoFairJumps : Fin 2 → Bool × Bool → EuclideanSpace ℝ (Fin 1) :=
+private noncomputable def twoFairJumps : Fin 2 → Bool × Bool → EuclideanSpace ℝ (Fin 1) :=
   fun k ω => if k = 0 then nnJump 1 1 (0, ω.1) else nnJump 1 1 (0, ω.2)
 
 private lemma fairSign_map_jump_neg :

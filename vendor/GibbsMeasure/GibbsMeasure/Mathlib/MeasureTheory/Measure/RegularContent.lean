@@ -47,9 +47,9 @@ lemma tendsto_zero_of_regular_addContent (hR : IsSetRing R) (m : AddContent ℝ�
     exact (Finset.le_max' (Finset.Iic S) i (by simpa using hi)).trans hn
   refine ⟨N, fun n hn ↦ ?_⟩
   calc m (s n) = m (⋂ i ≤ n, s i) := by
-        congr
-        exact le_antisymm (le_iInf₂ fun i hi ↦ hs_anti hi)
-          (iInf₂_le (κ := fun i ↦ i ≤ n) (f := fun i _ ↦ s i) n le_rfl)
+        congr 1
+        refine Set.Subset.antisymm (fun x hx ↦ Set.mem_iInter₂.2 fun i hi ↦ hs_anti hi hx) ?_
+        exact fun x hx ↦ Set.mem_iInter₂.1 hx n le_rfl
     _ = m ((⋂ i ≤ n, s i) \ (⋂ i ≤ n, t i)) := by simp only [ht_empty' n hn, Set.sdiff_empty]
     _ ≤ m (⋃ i ≤ n, (s i \ t i)) := by
         refine addContent_mono hR.isSetSemiring ?_ ?_ ?_

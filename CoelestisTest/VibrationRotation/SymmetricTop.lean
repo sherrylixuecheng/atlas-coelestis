@@ -17,9 +17,9 @@ namespace Coelestis.VibrationRotation.Test
 open Coelestis.VibrationRotation
 
 /-- Test 1: the rotational constants of `I_A = 1/4`, `I_B = 1/2`. -/
-theorem rotConst_A : symTopRotConst (1 / 4) = 2 := by norm_num [symTopRotConst]
+private theorem rotConst_A : symTopRotConst (1 / 4) = 2 := by norm_num [symTopRotConst]
 
-theorem rotConst_B : symTopRotConst (1 / 2) = 1 := by norm_num [symTopRotConst]
+private theorem rotConst_B : symTopRotConst (1 / 2) = 1 := by norm_num [symTopRotConst]
 
 /-- Test 1: the hypotheses of `symTop_prolate_iff` hold together with `B < A`. -/
 example : 1 ≤ (1 : ℕ) ∧ symTopRotConst (1 / 2) < symTopRotConst (1 / 4) := by

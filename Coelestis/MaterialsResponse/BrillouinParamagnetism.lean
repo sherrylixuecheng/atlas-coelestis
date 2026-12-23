@@ -6,10 +6,10 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Algebra.Ring.GeomSum
 
 /-!
-# MR-22 · Brillouin-function paramagnetism (proof)
+# MR-21 · Brillouin-function paramagnetism (proof)
 
 Proofs of the statements in `CoelestisStatements/MaterialsResponse/BrillouinParamagnetism.lean`,
-under the same names. Catalogue id MR-22.
+under the same names. Catalogue id MR-21.
 
 **Proof sketch.** Put `y = g μ_B B / (k_B T)`. The Boltzmann factor of level `k` is
 `exp(y m_k) = e^{−y d/2} q^k` with `q = e^y`, so `⟨m⟩ = S₁/S₀ − d/2` with the geometric sums

@@ -2,7 +2,7 @@ import LeanSolid.Plane.Airy.Definitions
 import LeanSolid.Math.Calculus.Theorems
 
 /-!
-# Airy stress function: equilibrium and the biharmonic compatibility condition
+# EA-57 · Airy stress function: equilibrium and the biharmonic compatibility condition
 
 **Theory.** For a scalar function `φ` on the plane, the stresses `σ_xx = ∂²φ/∂y²`,
 `σ_yy = ∂²φ/∂x²`, `σ_xy = −∂²φ/∂x∂y` satisfy the two plane equilibrium equations without body

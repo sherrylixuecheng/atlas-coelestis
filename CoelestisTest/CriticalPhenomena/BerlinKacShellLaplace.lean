@@ -31,7 +31,7 @@ example : (fun _ : Fin 3 => (2 : ℝ)) ∉ berlinKacShell (Fin 3) 1 := by
   simp [berlinKacShell]
   norm_num
 
-lemma four_exp_neg_two_le_one : 4 * Real.exp (-2) ≤ 1 := by
+private lemma four_exp_neg_two_le_one : 4 * Real.exp (-2) ≤ 1 := by
   have h : (4 : ℝ) ≤ Real.exp 2 := by
     have he : (2 : ℝ) ≤ Real.exp 1 := by
       have := Real.add_one_le_exp (1 : ℝ); linarith

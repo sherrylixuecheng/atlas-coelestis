@@ -29,9 +29,9 @@ example : ((1 : ℝ) + 0) ^ 3 * Real.exp (1 + 0) / (3 * (2 : ℕ) ^ 2) = Real.ex
   norm_num
 
 /-- `E₁₂`. -/
-def A : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 0, 0]
+private def A : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 0, 0]
 /-- `E₂₁`. -/
-def B : Matrix (Fin 2) (Fin 2) ℝ := !![0, 0; 1, 0]
+private def B : Matrix (Fin 2) (Fin 2) ℝ := !![0, 0; 1, 0]
 
 /-- The generators do not commute. -/
 example : A * B ≠ B * A := by

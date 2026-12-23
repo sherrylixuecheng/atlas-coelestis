@@ -8,7 +8,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# A discrete Gross–Pitaevskii ground-state identity (AM-43)
+# A discrete Gross–Pitaevskii ground-state identity (AM-42)
 
 The real lattice amplitudes have fixed squared mass. The site potential is arbitrary, the
 hopping matrix is symmetric and nonnegative, and the on-site quartic interaction is repulsive.
@@ -17,7 +17,7 @@ from the energy to write the excess as a weighted square of amplitude-ratio diff
 a square of the density differences. For strictly positive hopping between every pair of distinct
 sites, the only real minimizers are the stationary state and its negative.
 
-This finite lattice model leaves the continuum harmonic-trap problem AM-28 open.
+This finite lattice model leaves the continuum harmonic-trap problem AM-27 open.
 -/
 
 set_option autoImplicit false

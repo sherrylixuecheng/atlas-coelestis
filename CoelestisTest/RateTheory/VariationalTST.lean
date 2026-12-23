@@ -15,19 +15,19 @@ namespace Coelestis.RateTheory.Test
 open Real Set
 
 /-- Symmetric model barrier on `[-1, 1]` with its top at `s = 0`. -/
-def barrier (s : ℝ) : ℝ := 1 - s ^ 2
+private def barrier (s : ℝ) : ℝ := 1 - s ^ 2
 
 example : tstRate 2 1 barrier 0 = 2 * exp (-1) := by norm_num [tstRate, barrier]
 
 example : tstRate 2 1 barrier 1 = 2 := by norm_num [tstRate, barrier]
 
-lemma barrier_isMaxOn : IsMaxOn barrier (Icc (-1) 1) 0 := by
+private lemma barrier_isMaxOn : IsMaxOn barrier (Icc (-1) 1) 0 := by
   intro s _
   simp only [mem_ofPred_eq, barrier]
   nlinarith [sq_nonneg s]
 
 /-- The model satisfies the TST upper-bound hypothesis with exact rate `k = 1/2`. -/
-lemma barrier_bound : ∀ s ∈ Icc (-1 : ℝ) 1, (1 / 2 : ℝ) ≤ tstRate 2 1 barrier s := by
+private lemma barrier_bound : ∀ s ∈ Icc (-1 : ℝ) 1, (1 / 2 : ℝ) ≤ tstRate 2 1 barrier s := by
   intro s _
   unfold tstRate barrier
   have h1 : (-1 : ℝ) ≤ -(1 * (1 - s ^ 2)) := by nlinarith [sq_nonneg s]

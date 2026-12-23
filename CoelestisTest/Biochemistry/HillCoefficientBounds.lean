@@ -10,9 +10,9 @@ namespace CoelestisTest.Biochemistry
 open Coelestis.Biochemistry Finset
 
 /-- All-or-none coefficients for two sites. -/
-noncomputable def allOrNone : ℕ → ℝ := fun k => if k = 1 then 0 else 1
+private noncomputable def allOrNone : ℕ → ℝ := fun k => if k = 1 then 0 else 1
 
-lemma allOrNone_nonneg : ∀ k ≤ 2, 0 ≤ allOrNone k := by
+private lemma allOrNone_nonneg : ∀ k ≤ 2, 0 ≤ allOrNone k := by
   intro k _
   unfold allOrNone
   split_ifs <;> norm_num

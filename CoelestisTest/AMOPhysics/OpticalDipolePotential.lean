@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.OpticalDipolePotential
 
 /-!
-# Tests for the AM-19 supplement · Optical dipole potential
+# Tests for the AM-18 supplement · Optical dipole potential
 
 1. **The hypotheses can hold together**: red detuning `Δ = −3` with the standing-wave profile
    `Ω(x) = 4 cos x`, whose intensity is maximal at `x = 0`, satisfies `redDetuned_trap`; blue
@@ -20,18 +20,18 @@ private lemma sqrt_25 : √((-3 : ℝ) ^ 2 + 4 ^ 2) = 5 := by
   rw [show (-3 : ℝ) ^ 2 + 4 ^ 2 = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
 /-- Known answer: red-detuned light shift `−1`. -/
-theorem red_value : lightShift (-3) 4 = -1 := by
+private theorem red_value : lightShift (-3) 4 = -1 := by
   have h : generalizedRabi (-3) 4 = 5 := by rw [generalizedRabi, sqrt_25]
   simp only [lightShift, dressedMinus, h]; norm_num
 
 /-- Known answer: no light, no shift. -/
-theorem red_dark : lightShift (-3) 0 = 0 := by
+private theorem red_dark : lightShift (-3) 0 = 0 := by
   have h : generalizedRabi (-3) 0 = 3 := by
     rw [generalizedRabi, show (-3 : ℝ) ^ 2 + 0 ^ 2 = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   simp only [lightShift, dressedMinus, h]; norm_num
 
 /-- Known answer: blue-detuned light shift `+1`. -/
-theorem blue_value : lightShift 3 4 = 1 := by
+private theorem blue_value : lightShift 3 4 = 1 := by
   have h : generalizedRabi 3 4 = 5 := by
     rw [generalizedRabi, show (3 : ℝ) ^ 2 + 4 ^ 2 = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   simp only [lightShift, dressedPlus, h]; norm_num

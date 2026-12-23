@@ -8,8 +8,12 @@ import Mathlib.Tactic.NormNum
 The input orbitals are the columns of the positive-definite real matrix
 `A = [[2, 1], [1, 2]]`. Their overlap is nonzero. Here the positive square
 root of the Gram matrix is `A` itself, so Löwdin orthogonalization returns
-the identity frame with squared error 4.
+the identity frame with squared error 4. The competitor frame `Q = -1` is
+orthonormal and different, so the closest-frame theorem applies; its squared
+error is `9 + 1 + 1 + 9 = 20 > 4`.
 -/
+
+set_option autoImplicit false
 
 open scoped MatrixOrder
 open Matrix
@@ -43,5 +47,23 @@ example : loewdinFrame A = 1 ∧ orbitalDistanceSq A (loewdinFrame A) = 4 := by
   change ((1 - A)ᴴ * (1 - A)).trace = 4
   norm_num [A, row, Matrix.trace, Matrix.mul_apply, Matrix.sub_apply, Matrix.add_apply,
     Matrix.one_apply, Fin.sum_univ_two]
+
+/-- The orthonormality theorem applied to `A`. -/
+example : (loewdinFrame A)ᴴ * loewdinFrame A = 1 := loewdinFrame_orthonormal A gram_posDef
+
+/-- Known answer: the reflected frame `-1` is at squared distance 20 from `A`. -/
+private theorem dist_neg_one : orbitalDistanceSq A (-1) = 20 := by
+  change ((-1 - A)ᴴ * (-1 - A)).trace = 20
+  norm_num [A, row, Matrix.trace, Matrix.mul_apply, Matrix.sub_apply, Matrix.add_apply,
+    Matrix.neg_apply, Matrix.conjTranspose_apply, Matrix.one_apply, Fin.sum_univ_two]
+
+/-- The closest-frame theorem applied to the competitor `Q = -1`: `4 < 20`. -/
+example : orbitalDistanceSq A (loewdinFrame A) < 20 := by
+  have h := loewdinFrame_closest A (-1) gram_posDef (by simp) (by
+    rw [frame_eq]
+    intro h
+    have h00 := congrFun (congrFun h 0) 0
+    norm_num at h00)
+  rwa [dist_neg_one] at h
 
 end Coelestis.Bonding.LoewdinOrthogonalizationTest

@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic
 
 /-!
-# Exponentially localized coefficients give a regular Bloch synthesis (BS-16)
+# Exponentially localized coefficients give a regular Bloch synthesis (BS-15)
 
 In any finite lattice dimension, exponentially decaying scalar Fourier
 coefficients yield a convergent Fourier synthesis on the complex tube, holomorphic

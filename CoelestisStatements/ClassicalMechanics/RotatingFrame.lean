@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.CrossProduct
 import Physlib.Mathematics.Modules.CrossProductMatrix
 
+/- Narrow Physlib dependency: no existing CoelestisShared.Physlib wrapper exports Physlib.Mathematics.Modules.CrossProductMatrix. -/
 /-!
 # CM-29 · Rotating frames: Coriolis, centrifugal and Euler forces (statement)
 

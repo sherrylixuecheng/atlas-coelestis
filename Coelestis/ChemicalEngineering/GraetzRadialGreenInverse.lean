@@ -27,13 +27,15 @@ noncomputable def graetzRadialAccumulation (f : ℝ → ℝ) (r : ℝ) : ℝ :=
 noncomputable def graetzRadialGreen (f : ℝ → ℝ) (r : ℝ) : ℝ :=
   ∫ s in r..(1 : ℝ), graetzRadialAccumulation f s / s
 
-private theorem graetz_accumulation_derivative (f : ℝ → ℝ) (hf : Continuous f) (r : ℝ) :
+/-- The accumulated weighted source has derivative `w(r) f(r)` for continuous `f`. -/
+theorem graetz_accumulation_derivative (f : ℝ → ℝ) (hf : Continuous f) (r : ℝ) :
     HasDerivAt (graetzRadialAccumulation f) (graetzRadialWeight r * f r) r := by
   have h : Continuous (fun s => graetzRadialWeight s * f s) := by
     unfold graetzRadialWeight
     fun_prop
   exact intervalIntegral.integral_hasDerivAt_right (h.intervalIntegrable _ _)
     h.aestronglyMeasurable.stronglyMeasurableAtFilter h.continuousAt
+
 /-- The normalized accumulated source extends continuously through the axis. -/
 theorem graetz_radial_source_quotient_continuous (f : ℝ → ℝ) (hf : Continuous f) :
     Continuous (fun s => graetzRadialAccumulation f s / s) := by

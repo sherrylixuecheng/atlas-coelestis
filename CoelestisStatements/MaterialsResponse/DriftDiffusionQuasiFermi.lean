@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# Electron drift–diffusion current as a quasi-Fermi-level gradient
+# MR-38 · Electron drift–diffusion current as a quasi-Fermi-level gradient
 
 **Theory.** In one dimension the electron current density of the drift–diffusion model is
 `J_n = q μ_n n E + q D_n n'`, with elementary charge `q > 0` (electron charge `−q`), mobility

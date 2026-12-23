@@ -53,4 +53,10 @@ example : Module.finrank ℂ (LinearMap.range
     (anti : ((Fin 1 → Fin 2) → ℂ) →ₗ[ℂ] ((Fin 1 → Fin 2) → ℂ))) = 2 := by
   simpa using Coelestis.QuantumFoundations.finrank_antisymmetrizer_range 2 1
 
+/-- Known answer beyond one particle: two fermions in four orbitals span `C(4,2) = 6`. -/
+example : Module.finrank ℂ (LinearMap.range
+    (anti : ((Fin 2 → Fin 4) → ℂ) →ₗ[ℂ] ((Fin 2 → Fin 4) → ℂ))) = 6 := by
+  rw [Coelestis.QuantumFoundations.finrank_antisymmetrizer_range 4 2]
+  decide
+
 end CoelestisTest.QuantumFoundations

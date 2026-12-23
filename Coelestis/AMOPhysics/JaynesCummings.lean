@@ -1,3 +1,4 @@
+import CoelestisShared.Matrix
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -67,10 +68,6 @@ private theorem det_sub_eq (ωc ωa g : ℝ) (n : ℕ) (E : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply]
 
-private theorem mulVec_eq_iff (A : Matrix (Fin 2) (Fin 2) ℝ) (E : ℝ) (v : Fin 2 → ℝ) :
-    (E • (1 : Matrix (Fin 2) (Fin 2) ℝ) - A) *ᵥ v = 0 ↔ A *ᵥ v = E • v := by
-  rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, sub_eq_zero, eq_comm]
-
 /-- **Dressed states.** For each sign `s = ±1` the dressed energy
 `E_s = (n + ½) ω_c + s · ½ √(Δ² + 4 g² (n + 1))` is an eigenvalue of the block: it has a nonzero
 eigenvector. -/
@@ -81,7 +78,7 @@ theorem jcBlock_hasEigenvector (ωc ωa g : ℝ) (n : ℕ) (s : ℝ) (hs : s = 1
     rw [det_sub_eq]
     rcases hs with rfl | rfl <;> simp
   obtain ⟨v, hv, hker⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
-  exact ⟨v, hv, (mulVec_eq_iff _ _ _).mp hker⟩
+  exact ⟨v, hv, (CoelestisShared.Matrix.mulVec_eq_iff _ _ _).mp hker⟩
 
 /-- **Completeness of the dressed spectrum.** Every eigenvalue of the block is one of the two
 dressed energies `E₊` or `E₋`. -/
@@ -89,7 +86,7 @@ theorem jcBlock_eigenvalue_eq (ωc ωa g : ℝ) (n : ℕ) (E : ℝ) (v : Fin 2 �
     (hEig : jcBlock ωc ωa g n *ᵥ v = E • v) :
     E = dressedEnergy ωc ωa g n 1 ∨ E = dressedEnergy ωc ωa g n (-1) := by
   have hdet : (E • (1 : Matrix (Fin 2) (Fin 2) ℝ) - jcBlock ωc ωa g n).det = 0 :=
-    Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv, (mulVec_eq_iff _ _ _).mpr hEig⟩
+    Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv, (CoelestisShared.Matrix.mulVec_eq_iff _ _ _).mpr hEig⟩
   rw [det_sub_eq] at hdet
   rcases mul_eq_zero.mp hdet with h | h
   · exact Or.inl (sub_eq_zero.mp h)

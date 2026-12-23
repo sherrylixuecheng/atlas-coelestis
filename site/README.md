@@ -55,9 +55,9 @@ Hover over the crescent, a room, a painted object or a tool to read its gloss. T
 
 **知识图谱 · Knowledge graph**　从星图右下角「图谱」、观象台或手稿页眉进入。输入编号、名称或已编目的 Lean 声明，点选星点可重新定心，悬停或键盘聚焦可突出相关边。拖动放大后的图面，按 ◎ 查看全图。网址保存视图与条目，可直接分享。
 
-* [全图 · Overview](graph.html?view=global)　默认显示全部理论及四类目录关系，保留孤点。星位由目录关系决定。选择星团放大，切换到学科索引可突出分散在不同星团的同方向理论。外围保留没有目录连线的条目。再次点击选中的星，进入局部关系。可勾选跨理论 Lean 引用作为独立图层。The full map retains isolates. It collapses the four catalogue relation types into a simple undirected graph for greedy modularity clustering. A two-level force layout places communities and their members, with inter-community attraction weighted by the square root of the number of bridging pairs. Each cluster takes its label from its highest-degree member. Distances are illustrative. Neither direction labels nor optional Lean links affect positions. Zoom with the mouse wheel, pinch or +/−, pan by dragging or using arrows, and press Home to fit. Select a star twice to open its neighbourhood. The optional Lean overlay collapses direct numbered references to ordered pairs of distinct, uniquely assigned parent theories. It omits truncated roots. Browser Back restores the previous camera and layers.
+* [全图 · Overview](graph.html?view=global)　默认显示全部理论及四类目录关系，保留孤点。星位由目录关系决定。选择星团放大，切换到学科索引可突出分散在不同星团的同方向理论。外围保留没有目录连线的条目。再次点击选中的星，进入局部关系。可勾选跨理论 Lean 引用作为独立图层。The full map retains isolates. It collapses the four catalogue relation types into a simple undirected graph for greedy modularity clustering. A two-level force layout places communities and their members, with inter-community attraction weighted by the square root of the number of bridging pairs. Each cluster takes its label from its highest-degree member. Distances are illustrative. Neither direction labels nor optional Lean links affect positions. Zoom with the mouse wheel, pinch or +/−, pan by dragging or using arrows, and press Home to fit. Select a star twice to open its neighbourhood. The optional Lean overlay collapses direct numbered references to ordered pairs of distinct, uniquely assigned parent theories. It omits truncated roots. Browser Back restores the previous camera and layers. Select a cluster to zoom in, and switch to the subject index to highlight theories of the same direction scattered across clusters. Entries without catalogue links stay on the periphery.
 * [科学关系 · Science](graph.html?view=science&star=MB-07.2)　展示两步内的理论。箭头从目录条目指向其依赖、所推广或所近似的理论。等价关系没有方向。The list includes neighbours omitted from the bounded drawing.
-* [科学前提 · Scientific premises](graph.html?view=science&star=PS-128.2)　局部图侧栏列出选定命题的前提来源、适用范围和待证条件。点击编号可查看依据。注解来自 `js/kg-premises.js`，待专家复核，不参与图谱布局和依赖计数。Selected propositions have bilingual source notes in the local sidebar. A linked construction may cover only one model. Notes are separate from compiled references and human review. Missing notes imply no assessment.
+* [科学前提 · Scientific premises](graph.html?view=science&star=PS-57.2)　局部图侧栏列出选定命题的前提来源、适用范围和待证条件。点击编号可查看依据。注解来自 `js/kg-premises.js`，待专家复核，不参与图谱布局和依赖计数。Selected propositions have bilingual source notes in the local sidebar. A linked construction may cover only one model. Notes are separate from compiled references and human review. Missing notes imply no assessment.
 * [Lean 证明 · Lean proofs](graph.html?view=lean&star=MB-07.2)　左侧引用中心，中心引用右侧。选中理论时从首个精确匹配的编号命题开始。下方或右侧可分批查看快照记录的全部直接邻居。Calls point from caller to referenced declaration. Missing and truncated evidence is labelled.
 * [双层对照 · Compare](graph.html?view=dual&star=CE-06.6)　上层是理论关系，下层是编号声明的直接引用。金色虚线仅表示归属。Counts cover the local neighbourhood before display limits. The comparison separates same-order, reverse-only and unlinked theory pairs, excluding ambiguous assignments from that projection.
 
@@ -411,3 +411,13 @@ receipts, job paths and private logs outside the website.
 手稿与 Lean 阅读器分别显示证明署名、机器核验和人工科学审核。`sky.json` 的可选 `theories[].sandbox` 标识冻结输入包、工具链、UTC 核验时间及精确声明。未匹配的条目不显示徽章；单条命题须与本地 Lean 完整名称精确匹配。作者姓名和机器核验通过都不表示已经完成人工科学审核。
 
 使用 `python3 scripts/sandbox_receipts.py <accepted-receipt.json> ...` 更新 `catalog/verification/linux.json`，再重新生成站点，详见[回执来源](../docs/provenance.md#linux-sandbox-receipts)。导出器在展示结果前核对直接陈述、证明、构建配置与声明清单。徽章明确标识历史输入包，因为不同版本的传递依赖可能变化。原始回执、任务路径与私人日志应保留在网站之外。
+
+### Browser smoke test
+
+The CI browser smoke test starts `scripts/serve_site.py`, opens the English star-map URL in a preinstalled Chromium-family browser, checks the cold DOM, and fails on browser-reported resource or JavaScript errors. It does not download a browser. To run it locally, set `BROWSER_BIN` when the executable is not on `PATH`:
+
+```bash
+BROWSER_BIN=/path/to/chromium node tests/frontend/test_browser_smoke.cjs
+```
+
+On runners without a Chromium-family executable the check prints an explicit skip message and exits successfully. A runner image that supplies Chromium can therefore enforce the smoke check without adding a project dependency.

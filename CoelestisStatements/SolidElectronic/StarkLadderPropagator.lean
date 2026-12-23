@@ -3,7 +3,7 @@ import CoelestisShared.StarkPhase
 import CoelestisShared.StarkBasis
 
 /-!
-# BS-18 · Hilbert-space Bloch propagator
+# BS-17 · Hilbert-space Bloch propagator
 
 The ladder basis identifies the site Hilbert space with square-summable
 ladder coefficients. Multiplying each coefficient by its unit dynamical

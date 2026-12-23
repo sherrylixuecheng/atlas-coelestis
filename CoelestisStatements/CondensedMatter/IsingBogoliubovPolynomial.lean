@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# CD-24 · Characteristic polynomial of the off-diagonal Bogoliubov block
+# CD-23 · Characteristic polynomial of the off-diagonal Bogoliubov block
 
 For a finite matrix A connecting the two Majorana sublattices, the
 real symmetric Bogoliubov block has off-diagonal entries A and Aᵀ.

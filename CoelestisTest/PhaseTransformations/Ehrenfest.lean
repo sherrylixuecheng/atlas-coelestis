@@ -17,17 +17,17 @@ namespace Coelestis.PhaseTransformations.Test
 open Coelestis.PhaseTransformations
 
 /-- Phase 1 entropy `S₁(T, P) = T − P`. -/
-def S₁ (T P : ℝ) : ℝ := T - P
+private def S₁ (T P : ℝ) : ℝ := T - P
 /-- Phase 1 volume `V₁(T, P) = 1 + T − P`. -/
-def V₁ (T P : ℝ) : ℝ := 1 + T - P
+private def V₁ (T P : ℝ) : ℝ := 1 + T - P
 /-- Phase 2 entropy `S₂ = 0`. -/
-def S₂ (_ _ : ℝ) : ℝ := 0
+private def S₂ (_ _ : ℝ) : ℝ := 0
 /-- Phase 2 volume `V₂ = 1`. -/
-def V₂ (_ _ : ℝ) : ℝ := 1
+private def V₂ (_ _ : ℝ) : ℝ := 1
 /-- Transition line `P(t) = t`. -/
-def P (t : ℝ) : ℝ := t
+private def P (t : ℝ) : ℝ := t
 
-theorem hasFDerivAt_S₁ (x : ℝ × ℝ) : HasFDerivAt (fun q : ℝ × ℝ => S₁ q.1 q.2)
+private theorem hasFDerivAt_S₁ (x : ℝ × ℝ) : HasFDerivAt (fun q : ℝ × ℝ => S₁ q.1 q.2)
     ((1 : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (-1 : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) x := by
   have h : HasFDerivAt (fun q : ℝ × ℝ => q.1 - q.2)
       (ContinuousLinearMap.fst ℝ ℝ ℝ - ContinuousLinearMap.snd ℝ ℝ ℝ) x :=
@@ -35,7 +35,7 @@ theorem hasFDerivAt_S₁ (x : ℝ × ℝ) : HasFDerivAt (fun q : ℝ × ℝ => S
   refine h.congr_fderiv ?_
   ext <;> simp
 
-theorem hasFDerivAt_V₁ (x : ℝ × ℝ) : HasFDerivAt (fun q : ℝ × ℝ => V₁ q.1 q.2)
+private theorem hasFDerivAt_V₁ (x : ℝ × ℝ) : HasFDerivAt (fun q : ℝ × ℝ => V₁ q.1 q.2)
     ((1 : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (-1 : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) x := by
   have h : HasFDerivAt (fun q : ℝ × ℝ => 1 + q.1 - q.2)
       (ContinuousLinearMap.fst ℝ ℝ ℝ - ContinuousLinearMap.snd ℝ ℝ ℝ) x :=
@@ -43,7 +43,7 @@ theorem hasFDerivAt_V₁ (x : ℝ × ℝ) : HasFDerivAt (fun q : ℝ × ℝ => V
   refine h.congr_fderiv ?_
   ext <;> simp
 
-theorem hasFDerivAt_const_zero_partials (c : ℝ) (x : ℝ × ℝ) :
+private theorem hasFDerivAt_const_zero_partials (c : ℝ) (x : ℝ × ℝ) :
     HasFDerivAt (fun _ : ℝ × ℝ => c)
       ((0 : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + (0 : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) x := by
   simpa using hasFDerivAt_const c x

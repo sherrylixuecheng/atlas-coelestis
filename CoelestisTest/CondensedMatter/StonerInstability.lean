@@ -1,6 +1,6 @@
 import Coelestis.CondensedMatter.StonerInstability
 
-/-! # Stoner criterion tests (CD-25)
+/-! # Stoner criterion tests (CD-24)
 
 A quadratic band energy gives a constant unit DOS. With exchange I = 2,
 the curvature equals −1/2 and the unpolarized energy is stationary.

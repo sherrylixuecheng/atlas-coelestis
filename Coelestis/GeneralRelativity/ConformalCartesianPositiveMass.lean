@@ -2,7 +2,7 @@ import Mathlib
 import Coelestis.GeneralRelativity.ConformalADMBoxFlux
 
 /-!
-# GR-16 · Removing the conformal boundary weight in the ADM mass limit
+# GR-58 · Removing the conformal boundary weight in the ADM mass limit (part of GR-16)
 
 For each coordinate boundary, use a finite collection of signed outward
 gradient densities, integrated against a shared face measure. Assume the
@@ -53,7 +53,7 @@ end Coelestis.GeneralRelativity
 end
 
 /-!
-# GR-16 · Nonnegative exact ADM cube-flux limit for a conformal metric
+# GR-58 · Nonnegative exact ADM cube-flux limit for a conformal metric (part of GR-16)
 
 For the Cartesian metric u⁴δ the exact ADM integrand is −8u³∂ᵢu.
 Here u is differentiable, its partial derivatives are differentiable,

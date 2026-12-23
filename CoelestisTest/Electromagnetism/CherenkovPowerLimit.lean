@@ -1,6 +1,6 @@
 import Coelestis.Electromagnetism.CherenkovPowerLimit
 
-/-! EL-45 · Tests for the sphere-power limit: the headline hypotheses hold together
+/-! EL-44 · Tests for the sphere-power limit: the headline hypotheses hold together
 (μ = ω = v = c = 1, n = 2, above threshold), the iterated limit then has the known
 value (3/4) q²/(4π), the flux closed form on a known field, and a vanishing sphere
 power for zero charge. -/
@@ -12,8 +12,9 @@ namespace CoelestisTest.Electromagnetism
 open Coelestis.Electromagnetism Filter Matrix
 open scoped Topology Matrix
 
-/-- Non-vacuity: the headline's hypotheses, including the threshold c < v n,
-hold together for μ = ω = v = c = 1 and n = 2. -/
+/-- Arithmetic check only (uses no project definition or theorem): the numeric side
+conditions, including the threshold c < v n, for μ = ω = v = c = 1 and n = 2. The next example
+is the real witness: it applies the headline theorem with these values. -/
 example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧
     (1 : ℝ) < 1 * 2 := by norm_num
 

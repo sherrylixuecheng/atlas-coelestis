@@ -53,7 +53,7 @@ top eigenvector), the equality case `λ_max = Δ` (regular components), the lowe
 `λ_min ≥ -Δ` with bipartite equality beyond the absolute-value bound, the sharper bound
 `λ_max ≥ √(Σ deg² / n)`, weighted (heteroatom) Hückel matrices.
 
-Catalogue id: CG-102 (extension of CG-14). Written by Claude Opus 5.5 medium.
+Catalogue id: CG-19 (extension of CG-14). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

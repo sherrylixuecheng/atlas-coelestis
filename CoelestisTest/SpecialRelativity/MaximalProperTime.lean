@@ -41,4 +41,41 @@ example : properTime (fun s : ℝ => s • (![5 / 4, 3 / 4] : Fin 2 → ℝ)) 0 
       (0 : ℝ) • (![5 / 4, 3 / 4] : Fin 2 → ℝ)) = 2
   rw [zero_smul, sub_zero, tau_smul (c := 2) (by norm_num), tau_vel, mul_one]
 
+/-! SR-20: a non-inertial clock. The worldline `t ↦ (t, t²/4)` on `[0, 1]` accelerates from rest
+to speed `1/2`; its velocity is not constant, so the equality criterion fails and its proper time
+is strictly below the inertial value `√(1 - 1/16)`. -/
+
+private lemma accel_deriv (t : ℝ) :
+    HasDerivAt (fun t : ℝ => ![t, t * t / 4]) ![1, (1 * t + t * 1) / 4] t :=
+  hasDerivAt_pi.2 fun i => by
+    fin_cases i
+    · exact hasDerivAt_id' t
+    · exact ((hasDerivAt_id' t).mul (hasDerivAt_id' t)).div_const 4
+
+private lemma accel_contDiff : ContDiff ℝ 1 (fun t : ℝ => ![t, t * t / 4]) :=
+  contDiff_pi.2 fun i => by fin_cases i <;> simp <;> fun_prop
+
+example : properTime (fun t : ℝ => ![t, t * t / 4]) 0 1 <
+    Real.sqrt ((1 - 0) ^ 2 - spatialSq ((fun t : ℝ => ![t, t * t / 4]) 1 -
+      (fun t : ℝ => ![t, t * t / 4]) 0)) := by
+  have hTime : ∀ t ∈ Icc (0 : ℝ) 1, deriv (fun t : ℝ => ![t, t * t / 4]) t 0 = 1 := by
+    intro t _
+    rw [(accel_deriv t).deriv]
+    simp
+  have hSub : ∀ t ∈ Icc (0 : ℝ) 1,
+      spatialSq (deriv (fun t : ℝ => ![t, t * t / 4]) t) < 1 := by
+    intro t ht
+    rw [(accel_deriv t).deriv]
+    obtain ⟨h0, h1⟩ := ht
+    simp [spatialSq]
+    rw [abs_lt]
+    constructor <;> linarith
+  have hle := properTime_le_coordinate _ (a := 0) (b := 1) (by norm_num) accel_contDiff hTime hSub
+  refine lt_of_le_of_ne hle fun hEq => ?_
+  have h := (properTime_eq_coordinate_iff _ (a := 0) (b := 1) (by norm_num) accel_contDiff
+    hTime hSub).mp hEq 0 ⟨le_refl _, zero_le_one⟩
+  rw [(accel_deriv 0).deriv] at h
+  have h1 := congrFun h 1
+  norm_num at h1
+
 end Coelestis.SpecialRelativity

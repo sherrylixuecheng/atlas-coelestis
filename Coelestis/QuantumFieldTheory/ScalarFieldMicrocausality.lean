@@ -1,4 +1,4 @@
-import PhyslibAlpha.ClassicalFieldTheory.KleinGordon.Solution
+import CoelestisShared.Physlib.QuantumFieldTheory
 import Mathlib.Algebra.Lie.OfAssociative
 
 /-!

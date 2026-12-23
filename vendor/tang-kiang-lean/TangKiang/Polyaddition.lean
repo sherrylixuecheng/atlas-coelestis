@@ -360,20 +360,16 @@ theorem eq48_50 (qA qB : ℝ) (h1 : 1 - qA ≠ 0) (h2 : 1 - qB ≠ 0)
     rw [div_eq_div_iff h2 hE]
     field_simp
     ring
+  have hDi : (1 - 2 * qA * qB + qA * qB ^ 2) * (1 - 2 * qA * qB + qA * qB ^ 2)⁻¹ = 1 :=
+    mul_inv_cancel₀ hD'
+  have hEi : (1 - qA * qB) * (1 - qA * qB)⁻¹ = 1 := mul_inv_cancel₀ hE
   refine ⟨?_, ?_, by rw [hw], by rw [hz]⟩
   · rw [hw, hz]
     simp only [pA]
-    rw [show (1 : ℝ) - 2 * qA * qB + qB ^ 2 * qA = 1 - 2 * qA * qB + qA * qB ^ 2 by ring]
-    generalize hDg : (1 : ℝ) - 2 * qA * qB + qA * qB ^ 2 = D at hD' ⊢
-    field_simp
-    rw [← hDg]
-    ring
+    linear_combination hDi - qA ^ 2 * qB ^ 2 * (1 - 2 * qA * qB + qA * qB ^ 2)⁻¹ *
+      ((1 - qA * qB) * (1 - qA * qB)⁻¹ + 1) * hEi
   · rw [hw, hz]
     simp only [pB]
-    rw [show (1 : ℝ) - 2 * qA * qB + qB ^ 2 * qA = 1 - 2 * qA * qB + qA * qB ^ 2 by ring]
-    generalize hDg : (1 : ℝ) - 2 * qA * qB + qA * qB ^ 2 = D at hD' ⊢
-    field_simp
-    rw [← hDg]
-    ring
+    linear_combination hEi - qA * qB ^ 2 * (1 - qA * qB)⁻¹ * hDi
 
 end Polyaddition

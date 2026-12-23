@@ -16,42 +16,6 @@ open scoped Topology
 
 namespace Coelestis.Elasticity
 
-private theorem exterior_coord (x : Fin 3 → ℝ) (i j : Fin 3) :
-    HasDerivAt (fun t => eshelbyShearCoordinateLine x j t i) (if i = j then 1 else 0) 0 := by
-  by_cases h : i = j
-  · simpa [eshelbyShearCoordinateLine, h] using ((hasDerivAt_id' (0 : ℝ)).const_add (x i))
-  · simpa [eshelbyShearCoordinateLine, h] using hasDerivAt_const (0 : ℝ) (x i)
-
-private theorem exterior_zero (x : Fin 3 → ℝ) (j : Fin 3) :
-    eshelbyShearCoordinateLine x j 0 = x := by
-  funext i
-  simp [eshelbyShearCoordinateLine]
-
-private theorem exterior_rad (x : Fin 3 → ℝ) (j : Fin 3) :
-    HasDerivAt (fun t => eshelbyShearRadiusSq (eshelbyShearCoordinateLine x j t)) (2 * x j) 0 := by
-  unfold eshelbyShearRadiusSq
-  have h := HasDerivAt.fun_sum (u := Finset.univ)
-    (fun i _ => (exterior_coord x i j).pow 2)
-  simpa [exterior_zero, mul_ite, Finset.sum_ite_eq'] using h
-
-private theorem exterior_linear (E : Fin 3 → Fin 3 → ℝ) (x : Fin 3 → ℝ) (i j : Fin 3) :
-    HasDerivAt (fun t => eshelbyShearLinear E (eshelbyShearCoordinateLine x j t) i) (E i j) 0 := by
-  unfold eshelbyShearLinear
-  have h := HasDerivAt.fun_sum (u := Finset.univ) (fun k _ => (exterior_coord x k j).const_mul (E i k))
-  simpa [mul_ite, Finset.sum_ite_eq'] using h
-
-private theorem exterior_quad (E : Fin 3 → Fin 3 → ℝ) (x : Fin 3 → ℝ) (j : Fin 3)
-    (hSym : ∀ i k, E i k = E k i) :
-    HasDerivAt (fun t => eshelbyShearQuadratic E (eshelbyShearCoordinateLine x j t))
-      (2 * eshelbyShearLinear E x j) 0 := by
-  have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
-    (exterior_coord x i j).mul (exterior_linear E x i j))
-  apply h.congr_deriv
-  simp only [exterior_zero, Finset.sum_add_distrib, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq']
-  have hsum : (∑ i, x i * E i j) = eshelbyShearLinear E x j :=
-    Finset.sum_congr rfl (fun i _ => by rw [hSym i j, mul_comm])
-  rw [hsum, two_mul, if_pos (Finset.mem_univ j)]
-
 private noncomputable def firstShear (E : Fin 3 → Fin 3 → ℝ) (F G : ℝ → ℝ)
     (x : Fin 3 → ℝ) (i j : Fin 3) : ℝ :=
   let s := eshelbyShearRadiusSq x
@@ -67,13 +31,14 @@ private theorem firstShear_deriv (E : Fin 3 → Fin 3 → ℝ) (F G : ℝ → �
     (hG : DifferentiableAt ℝ G (eshelbyShearRadiusSq x)) :
     HasDerivAt (fun t => eshelbyShearDisplacement E F G (eshelbyShearCoordinateLine x j t) i)
       (firstShear E F G x i j) 0 := by
-  have hs := exterior_rad x j
-  have hz := (congrArg eshelbyShearRadiusSq (exterior_zero x j)).symm
+  have hs := hasDerivAt_eshelbyRadiusSq x j
+  have hz := (congrArg eshelbyShearRadiusSq (eshelbyCoordinateLine_zero x j)).symm
   have hF' := HasDerivAt.comp_of_eq 0 hF.hasDerivAt hs hz
   have hG' := HasDerivAt.comp_of_eq 0 hG.hasDerivAt hs hz
-  apply ((hF'.mul (exterior_linear E x i j)).add
-    (hG'.mul ((exterior_quad E x j hSym).mul (exterior_coord x i j)))).congr_deriv
-  simp only [Function.comp_apply, Pi.mul_apply, exterior_zero, firstShear]
+  apply ((hF'.mul (hasDerivAt_eshelbyLinear E x i j)).add
+    (hG'.mul ((hasDerivAt_eshelbyQuadratic E hSym x j).mul
+      (hasDerivAt_eshelbyCoordinateLine x j i)))).congr_deriv
+  simp only [Function.comp_apply, Pi.mul_apply, eshelbyCoordinateLine_zero, firstShear]
   ring
 
 private theorem secondShear_deriv (E : Fin 3 → Fin 3 → ℝ) (F G : ℝ → ℝ)
@@ -94,17 +59,17 @@ private theorem secondShear_deriv (E : Fin 3 → Fin 3 → ℝ) (F G : ℝ → �
         G s * (2 * E j j * x i + 4 * d * Y j) := by
   let path := eshelbyShearCoordinateLine x j
   let sf := fun t => eshelbyShearRadiusSq (path t)
-  have hz : eshelbyShearRadiusSq x = sf 0 := by simp [sf, path, exterior_zero]
-  have hs : HasDerivAt sf (2 * x j) 0 := exterior_rad x j
+  have hz : eshelbyShearRadiusSq x = sf 0 := by simp [sf, path, eshelbyCoordinateLine_zero]
+  have hs : HasDerivAt sf (2 * x j) 0 := hasDerivAt_eshelbyRadiusSq x j
   have hF' := HasDerivAt.comp_of_eq 0 (hF _).hasDerivAt hs hz
   have hG' := HasDerivAt.comp_of_eq 0 (hG _).hasDerivAt hs hz
   have hFF' := HasDerivAt.comp_of_eq 0 hFF.hasDerivAt hs hz
   have hGG' := HasDerivAt.comp_of_eq 0 hGG.hasDerivAt hs hz
-  have hX := exterior_coord x i j
-  have hXj := (exterior_coord x j j).const_mul 2
-  have hY := exterior_linear E x i j
-  have hYj := (exterior_linear E x j j).const_mul 2
-  have hQ := exterior_quad E x j hSym
+  have hX := hasDerivAt_eshelbyCoordinateLine x j i
+  have hXj := (hasDerivAt_eshelbyCoordinateLine x j j).const_mul 2
+  have hY := hasDerivAt_eshelbyLinear E x i j
+  have hYj := (hasDerivAt_eshelbyLinear E x j j).const_mul 2
+  have hQ := hasDerivAt_eshelbyQuadratic E hSym x j
   have hTerm1 := ((hXj.mul hFF').mul hY).add (hF'.mul_const (E i j))
   have hTerm2 := (((hXj.mul hGG').mul hQ).mul hX)
   have hTerm3 := hG'.mul ((hYj.mul hX).add (hQ.mul_const (if i = j then 1 else 0)))
@@ -118,7 +83,7 @@ private theorem secondShear_deriv (E : Fin 3 → Fin 3 → ℝ) (F G : ℝ → �
     exact (firstShear_deriv E F G (path t) i j hSym (hF _) (hG _)).deriv]
   apply HasDerivAt.deriv
   apply h.congr_deriv
-  simp only [Function.comp_apply, Pi.mul_apply, Pi.add_apply, sf, path, exterior_zero,
+  simp only [Function.comp_apply, Pi.mul_apply, Pi.add_apply, sf, path, eshelbyCoordinateLine_zero,
     eq_self, ite_true]
   ring <;> simp only [ite_true] <;> ring
 

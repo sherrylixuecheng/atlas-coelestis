@@ -1,6 +1,0 @@
-import Coelestis.QuantumFieldTheory.RootedTreeBRSTParentAssembly
-import CoelestisStatements.QuantumFieldTheory.RootedTreeBRSTParentAssembly
-namespace Coelestis.QuantumFieldTheory
-example : True := by trivial
-#check rooted_tree_brst_parent_bridge
-end Coelestis.QuantumFieldTheory

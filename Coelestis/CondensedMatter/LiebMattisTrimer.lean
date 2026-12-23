@@ -2,7 +2,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
 
 /-!
-# CD-53 · Equal-exchange antiferromagnetic spin-half trimer
+# CD-52 · Equal-exchange antiferromagnetic spin-half trimer
 
 In units with ℏ = 1, take the open chain of three spin-half sites with
 equal, positive nearest-neighbor exchange. Use real amplitudes, ordered

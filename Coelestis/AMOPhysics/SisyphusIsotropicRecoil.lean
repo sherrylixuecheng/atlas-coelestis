@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-24 · Axial recoil diffusion for isotropic spontaneous emission
+# AM-23 · Axial recoil diffusion for isotropic spontaneous emission
 
 The direction cosine of an isotropic emission relative to an axis is
 uniform on [−1,1]. At fixed photon momentum p its axial recoil has

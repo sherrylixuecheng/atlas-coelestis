@@ -14,7 +14,7 @@ namespace Coelestis.CriticalPhenomena
 open MeasureTheory ProbabilityTheory SimpleGraph Combinatorics.Grid
 
 /-- The horizontal bond `(0,0)–(1,0)` of the square lattice. -/
-def originHorizontalBond : gridGraphZ2.edgeSet :=
+private def originHorizontalBond : gridGraphZ2.edgeSet :=
   ⟨s(((0 : ℤ), (0 : ℤ)), ((1 : ℤ), (0 : ℤ))),
     gridGraphZ2.mem_edgeSet.mpr (gridGraphZ2_adj_add_one_fst 0 0)⟩
 

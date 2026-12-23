@@ -1,5 +1,27 @@
 import Coelestis.QuantumFieldTheory.SchwingerProductLimit
 
+/-!
+# QF-156 · Finite regulated transverse-grid pair-production log identity
+
+For field strength `b > 0`, mass `m > 0` and a regulator `0 < ε < 1`, the
+regulated occupation of a transverse mode `(x, y)` is
+`ε * exp (-π (m² + x² + y²) / b)` (`schwingerRegulatedOccupation`). For a
+supplied finite set of grid bins with momenta `grid i` and natural-number
+multiplicities `count i`, minus the logarithm of the no-pair product
+`spinorVacuumProduct` equals the multiplicity-weighted sum of the individual
+terms `-log (1 - occupation)`.
+
+Proof sketch: each unregulated occupation is an exponential of a negative
+number, hence in `(0, 1)`; multiplying by `ε < 1` keeps every regulated
+occupation below `1`, and `spinorVacuumProduct_rate` (with unit rate
+denominator) gives the logarithmic identity.
+
+This excludes the Dirac scattering connection, continuum or infinite-grid
+limits, longitudinal mode counting, and identification with the one-loop
+vacuum-decay rate. Catalogue: QF-156 (proposition QF-156.1), scope-closed
+child of QF-25.
+-/
+
 open scoped BigOperators
 namespace Coelestis.QuantumFieldTheory
 set_option autoImplicit false
@@ -18,8 +40,9 @@ theorem schwinger_finite_grid_pair_integral
     intro x y
     unfold schwingerModeOccupation
     apply Real.exp_lt_one_iff.mpr
-    have : 0 < Real.pi * (m ^ 2 + x ^ 2 + y ^ 2) / b := by positivity
-    linarith
+    have hnum : 0 < Real.pi * (m ^ 2 + x ^ 2 + y ^ 2) := by positivity
+    have hneg := neg_lt_zero.mpr (div_pos hnum hb)
+    convert hneg using 1 <;> ring
   have hOcc : ∀ i ∈ bins,
       schwingerRegulatedOccupation b m ε (grid i).1 (grid i).2 < 1 := by
     intro i hi

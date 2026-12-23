@@ -1461,7 +1461,7 @@ lemma exists_small_ambient_companion_cap
     have hv : Continuous fun _ : ℝ => v := continuous_const
     have hp : Continuous fun _ : ℝ => p := continuous_const
     have hcont : Continuous northFun := by
-      simpa [northFun, realFramePoint, add_assoc] using!
+      simpa [northFun, realFramePoint, add_assoc] using
         (hsinC.fun_smul hu).fun_add ((hzeroC.fun_smul hv).fun_add (hcosC.fun_smul hp))
     exact hcont.continuousAt
   have hε2 : 0 < ε / 2 := by positivity

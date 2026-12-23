@@ -1,10 +1,10 @@
 import CoelestisStatements.Electromagnetism.CherenkovGreenFarField
 
 /-!
-# EL-45 · Cherenkov power through a large sphere (dominated convergence)
+# EL-44 · Cherenkov power through a large sphere (dominated convergence)
 
 Theory: Frank–Tamm spectrum of Cherenkov radiation, in the radiation-zone model
-of the EL-45 drafts (`FrankTammRadiationFlux`, `CherenkovGreenFarField`).
+of the EL-44 drafts (`FrankTammRadiationFlux`, `CherenkovGreenFarField`).
 
 Setting: a point charge q moves along the e₃ axis at speed v for the time
 interval [−T, T], in a homogeneous medium with permeability μ, at angular
@@ -57,7 +57,7 @@ of the flux of that model, not of the exact near-zone Poynting flux. Also not
 covered: the radiation condition, dispersion n(ω), losses, the joint limit
 (R, T) → ∞ (only the iterated limit R first, then T), and the Fourier
 normalization of the Poynting convention (an input of the drafts).
-Catalogue id: EL-45.
+Catalogue id: EL-44.
 -/
 
 set_option autoImplicit false

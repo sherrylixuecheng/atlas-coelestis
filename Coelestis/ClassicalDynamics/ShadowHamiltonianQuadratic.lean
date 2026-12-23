@@ -45,7 +45,7 @@ non-diagonal mass matrices, the staggered (half-step momentum) convention, other
 and the derivation of the stability constant `θ` from the spectrum of `M^{-1/2} K M^{-1/2}`
 (it is an explicit hypothesis here).
 
-Catalogue id: MD-04 extension (proposed; not registered). Written by Claude Opus 5.5 medium.
+Catalogue id: MD-28 (extension of MD-04). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false
@@ -88,15 +88,14 @@ theorem invMass_add_smul (m a b : ι → ℝ) (c : ℝ) :
   simp only [invMass, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-theorem dotProduct_invMass_symm (m x y : ι → ℝ) :
-    x ⬝ᵥ invMass m y = y ⬝ᵥ invMass m x := by
-  simp only [dotProduct, invMass]
-  exact Finset.sum_congr rfl fun i _ => by ring
-
 theorem dotProduct_invMass (m x y : ι → ℝ) :
     x ⬝ᵥ invMass m y = invMass m x ⬝ᵥ y := by
   simp only [dotProduct, invMass]
   exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem dotProduct_invMass_symm (m x y : ι → ℝ) :
+    x ⬝ᵥ invMass m y = y ⬝ᵥ invMass m x := by
+  rw [dotProduct_invMass m x y, dotProduct_comm]
 
 theorem dotProduct_invMass_self_nonneg (m : ι → ℝ) (hMass : ∀ i, 0 < m i) (v : ι → ℝ) :
     0 ≤ v ⬝ᵥ invMass m v := by

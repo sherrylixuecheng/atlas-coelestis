@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Physlib.Relativity.LorentzGroup.Basic
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-15 · Lorentz transformation of `E` and `B` and the field invariants (statement)

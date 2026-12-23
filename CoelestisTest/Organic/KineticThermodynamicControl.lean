@@ -19,30 +19,30 @@ namespace Coelestis.Organic.KineticThermodynamicControlTest
 open Coelestis.Organic Real
 
 /-- Reactant. -/
-noncomputable def A₁ (t : ℝ) : ℝ := exp (-3 * t)
+private noncomputable def A₁ (t : ℝ) : ℝ := exp (-3 * t)
 /-- Product `B`. -/
-noncomputable def B₁ (t : ℝ) : ℝ := 2 / 3 * (1 - exp (-3 * t))
+private noncomputable def B₁ (t : ℝ) : ℝ := 2 / 3 * (1 - exp (-3 * t))
 /-- Product `C`. -/
-noncomputable def C₁ (t : ℝ) : ℝ := 1 / 3 * (1 - exp (-3 * t))
+private noncomputable def C₁ (t : ℝ) : ℝ := 1 / 3 * (1 - exp (-3 * t))
 
-theorem hasDerivAt_decay (x : ℝ) :
+private theorem hasDerivAt_decay (x : ℝ) :
     HasDerivAt (fun s => exp (-3 * s)) (exp (-3 * x) * (-3)) x := by
   simpa using ((hasDerivAt_id x).const_mul (-3 : ℝ)).exp
 
-theorem hA : ∀ t, HasDerivAt A₁ (-(2 + 1) * A₁ t) t := by
+private theorem hA : ∀ t, HasDerivAt A₁ (-(2 + 1) * A₁ t) t := by
   intro t
   have e : -(2 + 1) * A₁ t = exp (-3 * t) * (-3) := by
     simp only [A₁]; ring
   rw [e]
   exact hasDerivAt_decay t
 
-theorem hB : ∀ t, HasDerivAt B₁ (2 * A₁ t) t := by
+private theorem hB : ∀ t, HasDerivAt B₁ (2 * A₁ t) t := by
   intro t
   have h : HasDerivAt B₁ _ t := ((hasDerivAt_decay t).const_sub 1).const_mul (2 / 3 : ℝ)
   convert h using 1
   simp only [A₁]; ring
 
-theorem hC : ∀ t, HasDerivAt C₁ (1 * A₁ t) t := by
+private theorem hC : ∀ t, HasDerivAt C₁ (1 * A₁ t) t := by
   intro t
   have h : HasDerivAt C₁ _ t := ((hasDerivAt_decay t).const_sub 1).const_mul (1 / 3 : ℝ)
   convert h using 1

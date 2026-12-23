@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# Isosteric heat of adsorption for the Langmuir isotherm
+# SF-21 · Isosteric heat of adsorption for the Langmuir isotherm
 
 **Theory.** The isosteric heat of adsorption is defined from an adsorption isotherm by the
 Clausius–Clapeyron-type relation `q_st = R T² (∂ ln P / ∂T)_θ`, the derivative being taken along

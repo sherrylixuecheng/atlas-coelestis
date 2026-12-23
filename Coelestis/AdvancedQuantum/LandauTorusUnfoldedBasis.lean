@@ -1,5 +1,5 @@
 import Coelestis.AdvancedQuantum.LandauLevels
-import Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Completeness
+import CoelestisShared.Physlib.Mechanics
 import Mathlib.Analysis.InnerProductSpace.l2Space
 
 /-!

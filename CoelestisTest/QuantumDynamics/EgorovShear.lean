@@ -8,6 +8,8 @@ shift has entry 1 from position 0 to 1. Its Heisenberg evolution has
 entry χ(2) there, which differs from 1.
 -/
 
+set_option autoImplicit false
+
 namespace Coelestis.QuantumDynamics.EgorovShearTest
 
 open scoped BigOperators Matrix
@@ -31,7 +33,7 @@ example : shearWeylQuantization firstShift 1 0 = 1 := by
   rw [firstShift_quantization]
   simp [shearWeylMode]
 
-example :
+private theorem firstShift_evolved :
     ((shearChirp (n := 3))ᴴ * shearWeylQuantization firstShift * shearChirp :
       Matrix (ZMod 3) (ZMod 3) ℂ) 1 0 =
       ZMod.stdAddChar (2 : ZMod 3) := by
@@ -50,5 +52,19 @@ example : ZMod.stdAddChar (2 : ZMod 3) ≠ 1 := by
   intro h
   have h' := ZMod.injective_stdAddChar (h.trans ZMod.stdAddChar.map_zero_eq_one.symm)
   exact (by decide : (2 : ZMod 3) ≠ 0) h'
+
+/-- Egorov covariance on the first Weyl shift: the quantization of the pulled-back
+classical symbol has the same entry `χ(2)` as the direct Heisenberg evolution. -/
+example :
+    shearWeylQuantization (shearFourierPullback firstShift) 1 0 =
+      ZMod.stdAddChar (2 : ZMod 3) := by
+  rw [← egorov_finite_shear]
+  exact firstShift_evolved
+
+/-- The classical side: shifting the momentum by `2q` evaluates the pulled-back symbol. -/
+example (q p : ZMod 3) :
+    shearFourierSymbol firstShift q (p + 2 * q) =
+      shearFourierSymbol (shearFourierPullback firstShift) q p :=
+  shearFourierSymbol_pullback firstShift q p
 
 end Coelestis.QuantumDynamics.EgorovShearTest

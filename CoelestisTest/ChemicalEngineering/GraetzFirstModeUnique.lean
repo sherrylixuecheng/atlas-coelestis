@@ -10,12 +10,25 @@ example : ∃ q : ℝ, ∃ R J : ℝ → ℝ, 0 < q ∧ q < 16 ∧ IsGraetzPosit
   obtain ⟨q, R, J, hq, hq16, hRc, hJc, hJ0, hR1, hpos, hd⟩ := graetz_positive_mode_exists
   exact ⟨q, R, J, hq, hq16, hRc, hJc, hJ0, hR1, hpos, hd⟩
 
-/-- Known answer: the Lagrange identity for one mode against itself gives zero derivative
-of `R J − R J`, matching `(q − q) · … = 0`. -/
-example (q r : ℝ) (R J : ℝ → ℝ) (hR : HasDerivAt R (J r / r) r)
-    (hJ : HasDerivAt J (-q * (r * (1 - r ^ 2)) * R r) r) :
-    HasDerivAt (fun x => R x * J x - R x * J x) 0 r := by
-  simpa using graetz_lagrange_identity q q r R J R J hR hJ hR hJ
+/-- Lagrange identity at `r = 1/2` between the constructed first mode `(q, R, J)` and the
+explicit `q = 0` solution `R ≡ 1`, `J ≡ 0`: every hypothesis is discharged, and the identity
+reduces to the flux equation `(−J)' = q r (1 − r²) R`. -/
+example : ∃ q : ℝ, ∃ R J : ℝ → ℝ, IsGraetzPositiveMode q R J ∧
+    HasDerivAt (fun x => R x * 0 - 1 * J x)
+      ((q - 0) * ((1 / 2) * (1 - (1 / 2) ^ 2) * R (1 / 2) * 1)) (1 / 2) := by
+  obtain ⟨q, R, J, -, -, hRc, hJc, hJ0, hR1, hpos, hd⟩ := graetz_positive_mode_exists
+  have hr : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
+  refine ⟨q, R, J, ⟨hRc, hJc, hJ0, hR1, hpos, hd⟩, ?_⟩
+  exact graetz_lagrange_identity q 0 (1 / 2) R J (fun _ => 1) (fun _ => 0)
+    (hd _ hr).1 (hd _ hr).2 (by simpa using hasDerivAt_const (1 / 2 : ℝ) (1 : ℝ))
+    (by simpa using hasDerivAt_const (1 / 2 : ℝ) (0 : ℝ))
+
+/-- `graetz_first_mode_unique` applied to two constructed positive modes. -/
+example : ∃ q₁ q₂ : ℝ, ∃ R₁ J₁ R₂ J₂ : ℝ → ℝ, IsGraetzPositiveMode q₁ R₁ J₁ ∧
+    IsGraetzPositiveMode q₂ R₂ J₂ ∧ q₁ = q₂ := by
+  obtain ⟨q, R, J, -, -, hRc, hJc, hJ0, hR1, hpos, hd⟩ := graetz_positive_mode_exists
+  have h : IsGraetzPositiveMode q R J := ⟨hRc, hJc, hJ0, hR1, hpos, hd⟩
+  exact ⟨q, q, R, J, R, J, h, h, graetz_first_mode_unique q q R J R J h h⟩
 
 /-- Known answer: the overlap weight `∫₀¹ r (1 − r²) dr = 1/4` (both profiles `≡ 1`). -/
 example : ∫ r in (0 : ℝ)..1, r * (1 - r ^ 2) * (fun _ => (1 : ℝ)) r * (fun _ => (1 : ℝ)) r

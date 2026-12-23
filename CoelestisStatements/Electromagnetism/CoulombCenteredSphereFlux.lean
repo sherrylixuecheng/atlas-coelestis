@@ -4,7 +4,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic
 
 /-!
-# Coulomb flux through a centered sphere (EL-48)
+# Coulomb flux through a centered sphere (EL-47)
 
 Pull the sphere of radius R back to the unit sphere, so its area element
 is R² times the canonical sphere measure. The radial inverse-square field

@@ -58,7 +58,7 @@ private lemma r_half : crtbpR₁ (1 / 2) 0 0 = 1 / 2 ∧ crtbpR₂ (1 / 2) 0 0 =
   · unfold crtbpR₂; rw [show ((0 : ℝ) - 1 + 1 / 2) ^ 2 + 0 ^ 2 = 1 / 4 by norm_num, h]
 
 /-- Equal masses: the midpoint is an axis equilibrium (`L₁`). -/
-lemma midpoint_equilibrium : crtbpPotentialX (1 / 2) 0 0 = 0 := by
+private lemma midpoint_equilibrium : crtbpPotentialX (1 / 2) 0 0 = 0 := by
   unfold crtbpPotentialX; rw [r_half.1, r_half.2]; norm_num
 
 /-- Known answer: at the equal-mass `L₁`, `Ω_xx = 17` and `Ω_yy = −7`. -/

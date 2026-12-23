@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Boundary impurity eigenstate of a half-line tight-binding chain (CD-46)
+# Boundary impurity eigenstate of a half-line tight-binding chain (CD-45)
 
 The lattice is `ℕ`, the hopping amplitude is one, and only the boundary site
 has potential (V). Decay ratio (r) is real with (0<|r|<1). Choosing

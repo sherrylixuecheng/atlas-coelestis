@@ -24,27 +24,27 @@ open Real Matrix Filter Topology
 
 /-! ### Known answers: matrices -/
 
-theorem rouseMatrix_two : rouseMatrix 2 = !![1, -1; -1, 1] := by
+private theorem rouseMatrix_two : rouseMatrix 2 = !![1, -1; -1, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rouseMatrix_apply]
 
-theorem rouseMatrix_three : rouseMatrix 3 = !![1, -1, 0; -1, 2, -1; 0, -1, 1] := by
+private theorem rouseMatrix_three : rouseMatrix 3 = !![1, -1, 0; -1, 2, -1; 0, -1, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [rouseMatrix_apply]
 
-theorem rouseMatrix_one : rouseMatrix 1 = 0 := by
+private theorem rouseMatrix_one : rouseMatrix 1 = 0 := by
   ext i j
   fin_cases i; fin_cases j; simp [rouseMatrix_apply]
 
 /-! ### Known answers: eigenvalues and spectra -/
 
-theorem eig_two : rouseEigenvalue 2 0 = 0 ∧ rouseEigenvalue 2 1 = 2 := by
+private theorem eig_two : rouseEigenvalue 2 0 = 0 ∧ rouseEigenvalue 2 1 = 2 := by
   refine ⟨(rouse_zeroMode 2).2, ?_⟩
   rw [rouseEigenvalue, show ((1 : ℕ) : ℝ) * π / (2 * (2 : ℕ)) = π / 4 by push_cast; ring,
     Real.sin_pi_div_four, div_pow, Real.sq_sqrt (by norm_num)]
   norm_num
 
-theorem eig_three :
+private theorem eig_three :
     rouseEigenvalue 3 0 = 0 ∧ rouseEigenvalue 3 1 = 1 ∧ rouseEigenvalue 3 2 = 3 := by
   refine ⟨(rouse_zeroMode 3).2, ?_, ?_⟩
   · rw [rouseEigenvalue, show ((1 : ℕ) : ℝ) * π / (2 * (3 : ℕ)) = π / 6 by push_cast; ring,
@@ -54,14 +54,14 @@ theorem eig_three :
       Real.sin_pi_div_three, div_pow, Real.sq_sqrt (by norm_num)]
     norm_num
 
-theorem spectrum_two : spectrum ℝ (rouseMatrix 2) = {0, 2} := by
+private theorem spectrum_two : spectrum ℝ (rouseMatrix 2) = {0, 2} := by
   rw [rouseMatrix_spectrum]
   ext μ
   simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff, Fin.exists_fin_two,
     Fin.val_zero, Fin.val_one, eig_two.1, eig_two.2]
   tauto
 
-theorem spectrum_three : spectrum ℝ (rouseMatrix 3) = {0, 1, 3} := by
+private theorem spectrum_three : spectrum ℝ (rouseMatrix 3) = {0, 1, 3} := by
   rw [rouseMatrix_spectrum]
   ext μ
   simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff, Fin.exists_fin_succ]
@@ -70,7 +70,7 @@ theorem spectrum_three : spectrum ℝ (rouseMatrix 3) = {0, 1, 3} := by
   norm_num [eig_three.1, eig_three.2.1, eig_three.2.2]
   tauto
 
-theorem mode_two_one : rouseMode 2 1 = ![√2 / 2, -(√2 / 2)] := by
+private theorem mode_two_one : rouseMode 2 1 = ![√2 / 2, -(√2 / 2)] := by
   funext n
   fin_cases n
   · show Real.cos (((1 : ℕ) : ℝ) * π * (((0 : ℕ) : ℝ) + 1 / 2) / ((2 : ℕ) : ℝ)) = √2 / 2
@@ -82,12 +82,12 @@ theorem mode_two_one : rouseMode 2 1 = ![√2 / 2, -(√2 / 2)] := by
 
 /-! ### Known answers: relaxation times (`ζ = k = 1`) -/
 
-theorem tau_two : rouseRelaxationTime 1 1 2 1 = 1 / 2 := by
+private theorem tau_two : rouseRelaxationTime 1 1 2 1 = 1 / 2 := by
   have h := eig_two.2
   rw [rouseEigenvalue] at h
   rw [rouseRelaxationTime, mul_one, h]
 
-theorem tau_three : rouseRelaxationTime 1 1 3 1 = 1 ∧ rouseRelaxationTime 1 1 3 2 = 1 / 3 := by
+private theorem tau_three : rouseRelaxationTime 1 1 3 1 = 1 ∧ rouseRelaxationTime 1 1 3 2 = 1 / 3 := by
   have h1 := eig_three.2.1
   have h2 := eig_three.2.2
   rw [rouseEigenvalue] at h1 h2
@@ -108,12 +108,12 @@ example (t : ℝ) : ∑ n, singleMode 3 0 1 1 t n = ∑ n, singleMode 3 0 1 1 0 
     (fun s => singleMode_hasDerivAt 3 0 1 1 s) (fun s => singleMode_solves 3 0 one_ne_zero 1 s) t
 
 /-- The uniform solution has a nonzero conserved bead-coordinate sum. -/
-theorem singleMode_zero_sum (t : ℝ) : ∑ n, singleMode 3 0 1 1 t n = 3 := by
+private theorem singleMode_zero_sum (t : ℝ) : ∑ n, singleMode 3 0 1 1 t n = 3 := by
   simp [singleMode, (rouse_zeroMode 3).1, (rouse_zeroMode 3).2]
 
 /-- The mode amplitude of the `N = 2` pure internal mode is nonzero, so the decay statement is
 not about a vanishing quantity. -/
-theorem singleMode_amplitude_two : rouseMode 2 1 ⬝ᵥ singleMode 2 1 1 1 0 = 1 := by
+private theorem singleMode_amplitude_two : rouseMode 2 1 ⬝ᵥ singleMode 2 1 1 1 0 = 1 := by
   simp only [singleMode, mul_zero, Real.exp_zero, one_smul, mode_two_one]
   simp [dotProduct, Fin.sum_univ_two]
   ring_nf

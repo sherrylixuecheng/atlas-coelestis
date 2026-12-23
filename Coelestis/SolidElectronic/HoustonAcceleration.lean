@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Semiclassical acceleration theorem `ħ k̇ = F` for a tight-binding chain (Houston states)
+# BS-46 · Semiclassical acceleration theorem `ħ k̇ = F` for a tight-binding chain (Houston states)
 
 **Theory.** A Bloch electron in a uniform external force `F` changes its crystal momentum at
 the rate `ħ dk/dt = F` (for an electron in an electric field `E`, `F = −eE`). In the
@@ -24,9 +24,9 @@ at every site `n` and every time `τ`. At each time `ψ(τ)` is a Bloch state of
 **Setting and conventions.** Sites are indexed by `ℤ` with lattice spacing `a`; states are
 arbitrary functions `ℤ → ℂ` and the Hamiltonian acts pointwise (no `ℓ²` normalisation is used;
 the Houston state has `|ψₙ| = 1` at every site). Hopping enters with the sign `−t`, so the band
-is `ε(θ) = −2t cos θ` (BS-30's chain example with `θ = k a`). The force `F` acts on the particle,
+is `ε(θ) = −2t cos θ` (BS-29's chain example with `θ = k a`). The force `F` acts on the particle,
 i.e. the potential energy at site `n` is `−F a n`; for an electron of charge `−e` in a field `E`
-put `F = −e E`. Compared with BS-18 (`(Hψ)ₘ = (E₀ + mΔ)ψₘ − t(ψₘ₊₁ + ψₘ₋₁)`), this is
+put `F = −e E`. Compared with BS-17 (`(Hψ)ₘ = (E₀ + mΔ)ψₘ − t(ψₘ₊₁ + ψₘ₋₁)`), this is
 `E₀ = 0`, `Δ = −F a`. Physical assumptions are explicit hypotheses: `ħ ≠ 0` for the
 Schrödinger equation and the acceleration theorem, `a ≠ 0` to convert to `k = θ / a`,
 `F a ≠ 0` (equivalently `F ≠ 0`, `a ≠ 0`) for the Bloch period and the oscillation amplitude.
@@ -45,7 +45,7 @@ hopping, uniform force, pointwise on `ℤ`). Not the general continuum or multib
   `T = 2πħ/(F a)` the crystal momentum has advanced by exactly one reciprocal-lattice vector
   (`θ ↦ θ + 2π`), so the Bloch factor `e^{iθ}` returns.
 * `semiclassicalPosition_hasDerivAt`: the semiclassical position
-  `x(τ) = x₀ + (ε(θ(τ)) − ε(θ₀)) / F` satisfies `ẋ = v(θ(τ))` with BS-30's chain band
+  `x(τ) = x₀ + (ε(θ(τ)) − ε(θ₀)) / F` satisfies `ẋ = v(θ(τ))` with BS-29's chain band
   velocity `v(θ) = ħ⁻¹ · 2 t a sin θ`; `semiclassicalPosition_add_blochPeriod`: `x` is
   `T`-periodic (Bloch oscillation); `semiclassicalPosition_dist_le` and
   `semiclassicalPosition_amplitude`: the peak-to-peak real-space amplitude is exactly `4|t|/|F|`.
@@ -58,10 +58,10 @@ differentiated by the fundamental theorem of calculus. Writing `ψₙ±₁ = e^{
 **Not covered.** The acceleration theorem for wavepackets or for general (continuum, multiband)
 Bloch Hamiltonians; that the semiclassical `x(τ)` is the position expectation of a quantum
 wavepacket; interband (Zener) tunnelling and Berry-curvature corrections; `ℓ²`-normalisable
-states (the Houston state is a plane wave). BS-30 gives the band velocity and BS-18 the
+states (the Houston state is a plane wave). BS-29 gives the band velocity and BS-17 the
 Wannier–Stark ladder and the quantum recurrence at the Bloch period.
 
-Written by Claude Opus 5.5 medium. Catalogue id: not yet assigned (proposed for direction 49).
+Written by Claude Opus 5.5 medium. Catalogue id: BS-46.
 -/
 
 set_option autoImplicit false
@@ -99,7 +99,7 @@ def houstonState (hbar t F a θ₀ τ : ℝ) (n : ℤ) : ℂ :=
 def houstonBlochPeriod (hbar F a : ℝ) : ℝ :=
   2 * Real.pi * hbar / (F * a)
 
-/-- BS-30's chain band velocity `v(θ) = ħ⁻¹ · 2 t a sin θ` at crystal momentum `θ = k a`. -/
+/-- BS-29's chain band velocity `v(θ) = ħ⁻¹ · 2 t a sin θ` at crystal momentum `θ = k a`. -/
 def houstonVelocity (hbar t a θ : ℝ) : ℝ :=
   hbar⁻¹ * (2 * t * a * Real.sin θ)
 
@@ -222,7 +222,7 @@ theorem exp_houstonPhase_add_blochPeriod (hbar F a θ₀ τ : ℝ) (hħ : hbar �
   have h : Complex.I * (2 * (Real.pi : ℂ)) = 2 * Real.pi * Complex.I := by ring
   rw [h, Complex.exp_two_pi_mul_I, mul_one]
 
-/-- **Semiclassical velocity equation.** For `F ≠ 0`, `ẋ(τ) = v(θ(τ))` with BS-30's band
+/-- **Semiclassical velocity equation.** For `F ≠ 0`, `ẋ(τ) = v(θ(τ))` with BS-29's band
 velocity `v(θ) = ħ⁻¹ · 2 t a sin θ`. -/
 theorem semiclassicalPosition_hasDerivAt (hbar t F a θ₀ x₀ τ : ℝ) (hF : F ≠ 0) :
     HasDerivAt (semiclassicalPosition hbar t F a θ₀ x₀)

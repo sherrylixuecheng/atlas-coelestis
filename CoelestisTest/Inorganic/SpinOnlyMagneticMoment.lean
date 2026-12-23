@@ -29,7 +29,8 @@ example :
 example :
     Tendsto (fun B : ℝ => meanMoment 1 2 1 B 1 / B) (𝓝[≠] 0)
       (𝓝 ((Real.sqrt 3 * 1) ^ 2 / 3)) := by
-  simpa using spin_only_curie_weak_field 1 1 (μB := 1) (kB := 1) (T := 1)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  convert spin_only_curie_weak_field 1 1 (μB := 1) (kB := 1) (T := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) using 1 <;>
+    norm_num [Real.sq_sqrt]
 
 end Coelestis.Inorganic.Test

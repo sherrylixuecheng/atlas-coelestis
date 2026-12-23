@@ -1,7 +1,7 @@
 import Coelestis.MaterialsResponse.LandauDevonshire
 
 /-!
-# Tests for MR-32 · Landau–Devonshire ferroelectric susceptibility
+# Tests for MR-31 · Landau–Devonshire ferroelectric susceptibility
 
 1. **The hypotheses can hold together**: for `a = 1`, `T₀ = 0`, `b = c = 0`, `T = 1` the free
    energy is `P²/2 − EP`, whose global minimizer is `P_eq(E) = E`; this branch is continuous, so the
@@ -20,21 +20,21 @@ open Real Set Filter Topology
 open Coelestis.MaterialsResponse
 
 /-- Test 1: `P_eq(E) = E` is a global minimizer of `P²/2 − EP` for every `E`. -/
-theorem linear_isMinOn (E : ℝ) :
+private theorem linear_isMinOn (E : ℝ) :
     IsMinOn (landauDevonshireFreeEnergy 1 0 0 0 E 1) univ E := by
   intro x _
   simp only [mem_ofPred_eq, landauDevonshireFreeEnergy]
   nlinarith [sq_nonneg (x - E)]
 
 /-- Test 1: the susceptibility theorem applies to this branch (non-vacuity) and gives `χ = 1`. -/
-theorem linear_susceptibility : HasDerivAt (fun E : ℝ => E) 1 0 := by
+private theorem linear_susceptibility : HasDerivAt (fun E : ℝ => E) 1 0 := by
   have h := hasDerivAt_equilibriumPolarization (a := 1) (T₀ := 0) (b := 0) (c := 0) (T := 1)
     (Peq := fun E => E) linear_isMinOn continuousAt_id
     (by norm_num [landauDevonshireInvSusceptibility])
   simpa [landauDevonshireInvSusceptibility] using h
 
 /-- Test 2: the spontaneous polarization at `T = 1` is `1`. -/
-theorem secondOrder_isMinOn_one : IsMinOn (landauDevonshireFreeEnergy 1 2 1 0 0 1) univ 1 :=
+private theorem secondOrder_isMinOn_one : IsMinOn (landauDevonshireFreeEnergy 1 2 1 0 0 1) univ 1 :=
   (landauDevonshire_isMinOn_iff_of_lt one_pos one_pos (by norm_num)).mpr (Or.inl (by norm_num))
 
 /-- Test 2: `χ⁻¹ = 2` below `T₀` and `1` above. -/
@@ -91,11 +91,11 @@ example : ∃ P : ℝ → ℝ, P 0 = 1 ∧
   exact hplus0
 
 /-- Test 3: `T_c = 1`. -/
-theorem tc_eq_one : landauDevonshireTc 1 0 (-4) 3 = 1 := by
+private theorem tc_eq_one : landauDevonshireTc 1 0 (-4) 3 = 1 := by
   norm_num [landauDevonshireTc]
 
 /-- Test 3: at `T_c = 1`, `P = 1` is a zero-field equilibrium. -/
-theorem firstOrder_isMinOn_one : IsMinOn (landauDevonshireFreeEnergy 1 0 (-4) 3 0 1) univ 1 := by
+private theorem firstOrder_isMinOn_one : IsMinOn (landauDevonshireFreeEnergy 1 0 (-4) 3 0 1) univ 1 := by
   have h := (landauDevonshire_firstOrder_isMinOn_iff_at_Tc (a := 1) (T₀ := 0) (b := -4) (c := 3)
     (P := 1) one_pos (by norm_num) (by norm_num)).mpr (Or.inr (Or.inl (by norm_num)))
   rwa [tc_eq_one] at h

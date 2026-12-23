@@ -2,13 +2,13 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Tactic
 
 /-!
-# Two-site transverse-field Ising spectrum (CD-51, a finite subcase of CD-24)
+# Two-site transverse-field Ising spectrum (CD-50, a finite subcase of CD-23)
 
 The open-chain two-site Hamiltonian is −J X₁X₂ − h(Z₁+Z₂), expressed in the
 even parity basis (00, 11) and odd parity basis (01, 10). The two parity blocks
 give the exact characteristic polynomial at arbitrary real coupling and field.
 The Jordan–Wigner/Bogoliubov solution for arbitrary chain length is a separate
-part of the full CD-24 target.
+part of the full CD-23 target.
 -/
 
 set_option autoImplicit false

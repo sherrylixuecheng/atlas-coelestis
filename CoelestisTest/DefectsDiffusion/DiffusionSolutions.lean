@@ -36,7 +36,7 @@ example (c₁ c₂ : ℝ) : Tendsto (diffusionCoupleProfile c₁ c₂ 1 1) atBot
     diffusionCouple_tendsto_initial_pos one_pos one_pos⟩
 
 /-- Test 2: `erf 0 = 0`. -/
-theorem erf_zero : erf 0 = 0 := by simp [erf]
+private theorem erf_zero : erf 0 = 0 := by simp [erf]
 
 /-- Test 2: the couple sits at the mean concentration at the interface. -/
 example (c₁ c₂ D t : ℝ) : diffusionCoupleProfile c₁ c₂ D t 0 = (c₁ + c₂) / 2 := by

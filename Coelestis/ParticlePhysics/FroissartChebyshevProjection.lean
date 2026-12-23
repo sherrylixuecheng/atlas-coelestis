@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
 import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
-# PP-23 · From Chebyshev coefficients to the scattering partial waves
+# PP-21 · From Chebyshev coefficients to the scattering partial waves
 
 Define absorptive partial waves by Legendre projection with the convention
 that the reconstructed amplitude has weights (2l+1). Orthogonality

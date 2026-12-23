@@ -1,6 +1,6 @@
 import Coelestis.SolidElectronic.PeriodicDilationVirial
 
-/-! BS-20 · One reciprocal mode and a fixed feasible ground-state branch. -/
+/-! BS-19 · One reciprocal mode and a fixed feasible ground-state branch. -/
 set_option autoImplicit false
 namespace Coelestis.SolidElectronic
 

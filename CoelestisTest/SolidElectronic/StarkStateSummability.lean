@@ -1,6 +1,6 @@
 import Coelestis.SolidElectronic.StarkStateSummability
 
-/-! BS-18 · Zero hopping gives a site state. Nonzero hopping still gives ℓ². -/
+/-! BS-43 · Zero hopping gives a site state (part of BS-17). Nonzero hopping still gives ℓ². -/
 set_option autoImplicit false
 namespace Coelestis.SolidElectronic
 

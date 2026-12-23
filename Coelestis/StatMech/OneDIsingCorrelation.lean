@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.BigOperators
 
 /-!
-# SM-100 (SM-09 statement) · Exact two-point correlation of an open Ising chain
+# SM-38 (SM-09 statement) · Exact two-point correlation of an open Ising chain
 
 The imported model has finite length, a constant nearest-neighbour coupling,
 free boundaries and zero external field. Summing out the leftmost spin gives

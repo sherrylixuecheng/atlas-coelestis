@@ -2,7 +2,7 @@ import CoelestisStatements.CriticalPhenomena.BerlinKacFiniteSaddle
 import Mathlib
 
 /-!
-# CP-19 · Condensed saddle action by two logarithmic tangents
+# CP-56 · Condensed saddle action by two logarithmic tangents (part of CP-19)
 
 Compare the positive finite saddle m + gₙ to a limiting gap g on
 equal-weight cells. A mesh error ε in the gaps costs at most β ε

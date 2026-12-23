@@ -26,9 +26,9 @@ namespace Coelestis.ContinuumMechanics.Test
 open ContinuumMechanics.Fluids Coelestis.ContinuumMechanics
 
 /-- Couette flow as a time-dependent field. -/
-noncomputable def couette (U h : ℝ) : ℝ → (Fin 3 → ℝ) → Fin 3 → ℝ := fun _ => couetteVel U h
+private noncomputable def couette (U h : ℝ) : ℝ → (Fin 3 → ℝ) → Fin 3 → ℝ := fun _ => couetteVel U h
 
-theorem couette_isNavierStokes (ρ μ U h p₀ : ℝ) :
+private theorem couette_isNavierStokes (ρ μ U h p₀ : ℝ) :
     IsNavierStokes ρ μ (couette U h) (fun _ _ => p₀) 0 :=
   (couette_isSteadyNavierStokes (ρ := ρ) (μ := μ) (U := U) (h := h) (p₀ := p₀)).isNavierStokes
 

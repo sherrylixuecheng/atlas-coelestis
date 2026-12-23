@@ -2,7 +2,7 @@ import CoelestisStatements.AMOPhysics.SisyphusCoolingBalance
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
-# AM-24 · Continuous phase averaging in reduced Sisyphus cooling
+# AM-23 · Continuous phase averaging in reduced Sisyphus cooling
 
 The continuous wavelength averages of the reduced local friction and
 retained force-fluctuation diffusion equal the four-phase averages. This

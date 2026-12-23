@@ -24,7 +24,7 @@ private theorem half_log_three_pos : (0 : ℝ) < Real.log 3 / 2 := by
   have := Real.log_pos (show (1 : ℝ) < 3 by norm_num); positivity
 
 /-- Test 2: the dual of `½ log 3` is `½ log 2`, computed from the definition. -/
-theorem dualCoupling_half_log_three : dualCoupling (Real.log 3 / 2) = Real.log 2 / 2 := by
+private theorem dualCoupling_half_log_three : dualCoupling (Real.log 3 / 2) = Real.log 2 / 2 := by
   have hExp : Real.exp (-2 * (Real.log 3 / 2)) = 1 / 3 := by
     rw [show -2 * (Real.log 3 / 2) = -Real.log 3 by ring, Real.exp_neg,
       Real.exp_log (by norm_num)]
@@ -45,7 +45,7 @@ example : Real.tanh (Real.log 2 / 2) = 1 / 3 := by
   norm_num
 
 /-- Test 3: `e^{−2K_c} = √2 − 1`. -/
-theorem exp_neg_two_criticalCoupling : Real.exp (-2 * criticalCoupling) = Real.sqrt 2 - 1 := by
+private theorem exp_neg_two_criticalCoupling : Real.exp (-2 * criticalCoupling) = Real.sqrt 2 - 1 := by
   have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have hs0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
   rw [show -2 * criticalCoupling = -Real.log (1 + Real.sqrt 2) by unfold criticalCoupling; ring,

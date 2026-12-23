@@ -4,8 +4,9 @@ set_option autoImplicit false
 
 namespace Coelestis.Electromagnetism
 
-/-- Non-vacuity witness: the unit cube [−1, 1]³ satisfies the hypothesis, and with
-ε₀ = 1 the SI hypotheses hold together too. -/
+/-- Arithmetic check only (uses no project definition or theorem): the positivity side
+conditions for half-width `1` and `ε₀ = 1`. The theorem witnesses are the next two examples,
+which apply `cubeFlux_eq` and `cubeFlux_SI` to the cube `[−1, 1]³`. -/
 example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 := ⟨one_pos, one_pos⟩
 
 example : cubeFlux 1 = 4 * Real.pi := cubeFlux_eq 1 one_pos

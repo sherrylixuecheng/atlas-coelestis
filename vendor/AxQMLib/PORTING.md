@@ -48,3 +48,21 @@ No theorem statement was changed. Deprecation and linter warnings are left.
   `ContinuousLinearMap.quantumRelativeEntropy_partialTraceRight_le_of_hasSupportLE`.
 - Not yet built with Lean v4.37.0-rc2 (owner's unified build pending). No changes against upstream so far;
   record any porting fix here.
+
+## Fannes' inequality (N&C Theorem 11.6)
+
+- Added verbatim from the pinned upstream commit `1bc3602`, 2026-12-21 (849 lines):
+  `AxQM.NC.Ch11.Theorem11_6`, `AxQM.Postulates.API.Fannes`, `AxQM.Postulates.API.TraceDistance`,
+  `ToMathlib.Analysis.InnerProductSpace.EigenvalueMonotone`,
+  `ToMathlib.Analysis.InnerProductSpace.MirskyInequality` and
+  `ToMathlib.Analysis.InnerProductSpace.PosNegPart`.
+  Registered the three `AxQM.*` modules in the `AxQM` library and the three `ToMathlib.*` modules in
+  `AxQMToMathlib`. The new directory `AxQM/NC/` is reached through the explicit glob.
+- Their other AxQMLib imports (`AxQM.Postulates.API.Entropy`, `AxQM.Postulates.StateSpace`,
+  `ToMathlib.Analysis.InnerProductSpace.{TraceNorm,Trace,Spectrum,Positive}`) were already vendored.
+- Upstream scan (comments stripped): 0 `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`
+  ("axiom" appears once, in a docstring of `TraceDistance`).
+- `lean_slot.sh build AxQM.NC.Ch11.Theorem11_6` builds all six with Lean v4.37.0-rc2, 0 errors.
+  No changes against upstream. `#print axioms` of `AxQM.State.abs_vonNeumannEntropy_sub_le_fannes` and
+  `AxQM.State.abs_vonNeumannEntropy_sub_le_fannes_weak`: `[propext, Classical.choice, Quot.sound]`.
+- Not yet catalogued (owner to choose a new imported entry or a QI-01 extension).

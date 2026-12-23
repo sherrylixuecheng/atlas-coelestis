@@ -291,7 +291,7 @@ lemma eq_oneState_two_mode {Ψ : Fock 2} (hN : IsNState 1 Ψ) :
   rw [oneState_two_mode_apply]
   rcases finset_fin_two s with rfl | rfl | rfl | rfl
   · simp [isNState_apply_eq_zero hN (show (∅ : Finset (Fin 2)).card ≠ 1 by decide),
-      Finset.empty_ne_singleton]
+      Finset.eq_singleton_iff_unique_mem]
   · simp
   · simp
   · simp (config := {decide := true})

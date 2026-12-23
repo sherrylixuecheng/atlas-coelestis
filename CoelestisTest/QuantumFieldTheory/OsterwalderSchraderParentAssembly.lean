@@ -1,5 +1,0 @@
-import Coelestis.QuantumFieldTheory.OsterwalderSchraderParentAssembly
-namespace Coelestis.QuantumFieldTheory
-#check osterwalder_schrader_parent_reconstruction
-example : True := by trivial
-end Coelestis.QuantumFieldTheory

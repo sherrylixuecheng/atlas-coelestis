@@ -2,7 +2,7 @@ import Coelestis.ParticlePhysics.MuonDecay
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 
-/-! # PP-19 · Known values for the massless Fermi width and electron spectrum -/
+/-! # PP-17 · Known values for the massless Fermi width and electron spectrum -/
 
 namespace Coelestis.ParticlePhysics
 

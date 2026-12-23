@@ -2,7 +2,7 @@ import CoelestisStatements.Astrophysics.BondiPolytropic
 import CoelestisStatements.Astrophysics.BondiTransonicProfiles
 
 /-!
-# AC-16 · Conditional polytropic Bondi assembly
+# AC-41 · Conditional polytropic Bondi assembly (part of AC-16)
 
 For `1 < γ < 5/3`, a supplied positive smooth normalized Mach profile is tied to
 the physical continuity and Bernoulli certificates at a differentiable sonic

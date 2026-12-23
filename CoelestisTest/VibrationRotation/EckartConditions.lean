@@ -21,12 +21,12 @@ namespace Coelestis.VibrationRotation.EckartTest
 open Matrix Coelestis.VibrationRotation
 
 /-- A centred reference has its centre of mass at the origin. -/
-theorem centreOfMass_eq_zero {N : ℕ} (m : Fin N → ℝ) (a : Fin N → Fin 3 → ℝ)
+private theorem centreOfMass_eq_zero {N : ℕ} (m : Fin N → ℝ) (a : Fin N → Fin 3 → ℝ)
     (ha : ∑ α, m α • a α = 0) : centreOfMass m a = 0 := by
   simp [centreOfMass, ha]
 
 /-- Test 1a: for `r = a` the identity frame satisfies the rotational Eckart condition. -/
-theorem rotationalEckart_one_self {N : ℕ} (m : Fin N → ℝ) (a : Fin N → Fin 3 → ℝ)
+private theorem rotationalEckart_one_self {N : ℕ} (m : Fin N → ℝ) (a : Fin N → Fin 3 → ℝ)
     (ha : ∑ α, m α • a α = 0) : RotationalEckart m a a 1 := by
   rw [rotationalEckart_iff_isSymm, transpose_one, Matrix.one_mul, eckartMatrix,
     centreOfMass_eq_zero m a ha]
@@ -35,7 +35,7 @@ theorem rotationalEckart_one_self {N : ℕ} (m : Fin N → ℝ) (a : Fin N → F
   simp [Matrix.sum_apply, vecMulVec_apply, mul_comm]
 
 /-- Test 1b: for `r = a` with nonnegative masses the identity frame minimises the deviation. -/
-theorem isMinOn_one_self {N : ℕ} (m : Fin N → ℝ) (a : Fin N → Fin 3 → ℝ)
+private theorem isMinOn_one_self {N : ℕ} (m : Fin N → ℝ) (a : Fin N → Fin 3 → ℝ)
     (hm : ∀ α, 0 ≤ m α) (ha : ∑ α, m α • a α = 0) :
     IsMinOn (eckartDeviation m a a) SO3 1 := by
   have h0 : eckartDeviation m a a 1 = 0 := by
@@ -49,28 +49,28 @@ theorem isMinOn_one_self {N : ℕ} (m : Fin N → ℝ) (a : Fin N → Fin 3 → 
 /-! ### Diatomic -/
 
 /-- Unit masses. -/
-def mDi : Fin 2 → ℝ := ![1, 1]
+private def mDi : Fin 2 → ℝ := ![1, 1]
 
 /-- Reference bond along `z`. -/
-def aDi : Fin 2 → Fin 3 → ℝ := ![![0, 0, 1], ![0, 0, -1]]
+private def aDi : Fin 2 → Fin 3 → ℝ := ![![0, 0, 1], ![0, 0, -1]]
 
 /-- Instantaneous bond along `x`, stretched to length `4`. -/
-def rDi : Fin 2 → Fin 3 → ℝ := ![![2, 0, 0], ![-2, 0, 0]]
+private def rDi : Fin 2 → Fin 3 → ℝ := ![![2, 0, 0], ![-2, 0, 0]]
 
 /-- Quarter turn about `y`: `C e_z = e_x`. -/
-def CDi : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 0, 1, 0; -1, 0, 0]
+private def CDi : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 0, 1, 0; -1, 0, 0]
 
-theorem centreOfMass_rDi : centreOfMass mDi rDi = 0 := by
+private theorem centreOfMass_rDi : centreOfMass mDi rDi = 0 := by
   funext k; fin_cases k <;> simp [centreOfMass, mDi, rDi, Fin.sum_univ_two]
 
 /-- Test 2a: the Eckart matrix of the diatomic is `4 e_x e_zᵀ`. -/
-theorem eckartMatrix_di : eckartMatrix mDi aDi rDi = !![0, 0, 4; 0, 0, 0; 0, 0, 0] := by
+private theorem eckartMatrix_di : eckartMatrix mDi aDi rDi = !![0, 0, 4; 0, 0, 0; 0, 0, 0] := by
   rw [eckartMatrix, centreOfMass_rDi]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.sum_apply, Fin.sum_univ_two, vecMulVec_apply, mDi, aDi, rDi]; norm_num
 
-theorem CDi_mem : CDi ∈ SO3 := by
+private theorem CDi_mem : CDi ∈ SO3 := by
   show CDi ∈ specialOrthogonalGroup (Fin 3) ℝ
   refine mem_specialOrthogonalGroup_iff.2 ⟨(mem_orthogonalGroup_iff (Fin 3) ℝ).2 ?_, ?_⟩
   · ext i j
@@ -79,14 +79,14 @@ theorem CDi_mem : CDi ∈ SO3 := by
   · simp [CDi, det_fin_three]
 
 /-- Test 2b: the identity frame violates the rotational Eckart condition for the diatomic. -/
-theorem not_rotationalEckart_one_di : ¬ RotationalEckart mDi aDi rDi 1 := by
+private theorem not_rotationalEckart_one_di : ¬ RotationalEckart mDi aDi rDi 1 := by
   rw [rotationalEckart_iff_isSymm, transpose_one, Matrix.one_mul, eckartMatrix_di]
   intro h
   have := h.apply 0 2
   simp at this
 
 /-- Test 2c: the quarter turn about `y` satisfies the rotational Eckart condition. -/
-theorem rotationalEckart_CDi : RotationalEckart mDi aDi rDi CDi := by
+private theorem rotationalEckart_CDi : RotationalEckart mDi aDi rDi CDi := by
   rw [rotationalEckart_iff_isSymm, eckartMatrix_di]
   refine Matrix.IsSymm.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;> simp [CDi, Matrix.mul_apply, Fin.sum_univ_three]
@@ -94,23 +94,23 @@ theorem rotationalEckart_CDi : RotationalEckart mDi aDi rDi CDi := by
 /-! ### Tetrahedral reference -/
 
 /-- Unit masses. -/
-def mT : Fin 4 → ℝ := ![1, 1, 1, 1]
+private def mT : Fin 4 → ℝ := ![1, 1, 1, 1]
 
 /-- Alternate cube corners: a centred, non-planar reference. -/
-def aT : Fin 4 → Fin 3 → ℝ := ![![1, 1, 1], ![1, -1, -1], ![-1, 1, -1], ![-1, -1, 1]]
+private def aT : Fin 4 → Fin 3 → ℝ := ![![1, 1, 1], ![1, -1, -1], ![-1, 1, -1], ![-1, -1, 1]]
 
-theorem sum_aT : ∑ α, mT α • aT α = 0 := by
+private theorem sum_aT : ∑ α, mT α • aT α = 0 := by
   funext k; fin_cases k <;> simp [mT, aT, Fin.sum_univ_four]
 
 /-- Test 3a: the Eckart matrix of the undistorted tetrahedron is `4 · 1`. -/
-theorem eckartMatrix_T : eckartMatrix mT aT aT = (4 : ℝ) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+private theorem eckartMatrix_T : eckartMatrix mT aT aT = (4 : ℝ) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   rw [eckartMatrix, centreOfMass_eq_zero mT aT sum_aT]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.sum_apply, Fin.sum_univ_four, vecMulVec_apply, mT, aT] <;> norm_num
 
 /-- Test 3b: the hypotheses of the uniqueness theorems hold together. -/
-theorem uniqueness_hyps_T :
+private theorem uniqueness_hyps_T :
     (1 : Matrix (Fin 3) (Fin 3) ℝ) ∈ SO3 ∧ 0 < (eckartMatrix mT aT aT).det ∧
       ((1 : Matrix (Fin 3) (Fin 3) ℝ)ᵀ * eckartMatrix mT aT aT).PosDef := by
   refine ⟨Submonoid.one_mem _, ?_, ?_⟩

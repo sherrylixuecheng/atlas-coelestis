@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-24 · Sisyphus balance with axial recoil
+# AM-23 · Sisyphus balance with axial recoil
 
 Add the axial second jump moment per unit time to the retained dipole
 term. For fixed scattering rate the resulting temperature has an exact

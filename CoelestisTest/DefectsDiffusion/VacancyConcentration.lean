@@ -17,7 +17,7 @@ namespace Coelestis.DefectsDiffusion.Test
 
 open Coelestis.DefectsDiffusion Set
 
-theorem boltzmann_half : Real.exp (-Real.log 2 / 1) = 1 / 2 := by
+private theorem boltzmann_half : Real.exp (-Real.log 2 / 1) = 1 / 2 := by
   rw [div_one, Real.exp_neg, Real.exp_log (by norm_num)]
   norm_num
 
@@ -29,7 +29,7 @@ example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ 0 < Real.log 2 ∧
     configFreeEnergy_isMinOn one_pos one_pos (Real.log_pos (by norm_num))⟩
 
 /-- Test 2: `n* = 1` for `N = 1`, `kT = 1`, `g_f = ln 2`. -/
-theorem equilibriumVacancies_example : equilibriumVacancies 1 1 (Real.log 2) = 1 := by
+private theorem equilibriumVacancies_example : equilibriumVacancies 1 1 (Real.log 2) = 1 := by
   rw [equilibriumVacancies, boltzmann_half]
   norm_num
 
@@ -37,7 +37,7 @@ example : (1 : ℝ) / (1 + 1) = Real.exp (-Real.log 2 / 1) := by
   rw [boltzmann_half]; norm_num
 
 /-- Test 3: `G(1) = −ln 2` and `G'(1) = 0`. -/
-theorem configFreeEnergy_one : configFreeEnergy 1 1 (Real.log 2) 1 = -Real.log 2 := by
+private theorem configFreeEnergy_one : configFreeEnergy 1 1 (Real.log 2) 1 = -Real.log 2 := by
   simp only [configFreeEnergy, Real.log_one]
   norm_num
   ring
@@ -48,7 +48,7 @@ example : deriv (configFreeEnergy 1 1 (Real.log 2)) 1 = 0 := by
   ring
 
 /-- Test 4: `G(2) = 4 ln 2 − 3 ln 3 > −ln 2 = G(1)`. -/
-theorem configFreeEnergy_two :
+private theorem configFreeEnergy_two :
     configFreeEnergy 1 1 (Real.log 2) 2 = 4 * Real.log 2 - 3 * Real.log 3 := by
   simp only [configFreeEnergy, Real.log_one]
   norm_num

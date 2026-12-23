@@ -3,7 +3,7 @@ import Coelestis.Electromagnetism.CherenkovLongTrack
 import Coelestis.Electromagnetism.Cherenkov
 
 /-!
-# EL-45 · Frank–Tamm flux from the radiation-zone track field
+# EL-44 · Frank–Tamm flux from the radiation-zone track field
 
 Use the transverse outgoing far electric amplitude of a straight
 current track, with scalar outgoing Green normalization 1/(4π).

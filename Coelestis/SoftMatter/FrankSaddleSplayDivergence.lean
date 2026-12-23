@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PS-15 · The saddle-splay term is a divergence
+# PS-61 · The saddle-splay term is a divergence (part of PS-15)
 
 Use Cartesian coordinates and let Aᵢⱼ = ∂ⱼnᵢ. The saddle-splay
 current has component nⱼ tr A − ∑ᵢ nᵢ Aⱼᵢ. Differentiate this

@@ -1,6 +1,6 @@
 import Coelestis.DefectsDiffusion.IsotopeEffect
 
-/-! Non-vacuity and known-answer tests for the Schoen–Mullen isotope effect (DD-16). -/
+/-! Non-vacuity and known-answer tests for the Schoen–Mullen isotope effect (DD-15). -/
 
 namespace Coelestis.DefectsDiffusion
 

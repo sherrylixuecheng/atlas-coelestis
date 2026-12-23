@@ -1,7 +1,7 @@
 import CoelestisStatements.Thermodynamics.CoolingBandwidth
 
 /-!
-# TH-23 · A work and volume constraint for finite Gibbs cooling
+# TH-36 · A work and volume constraint for finite Gibbs cooling
 
 For a bistochastic transition of the joint system and bath, a bound W
 on the energy lost by each populated input-output transition gives a

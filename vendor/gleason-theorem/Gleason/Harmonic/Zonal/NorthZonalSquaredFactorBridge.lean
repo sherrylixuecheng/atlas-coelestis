@@ -138,7 +138,7 @@ lemma ambientCenteredNorthProfile_div_sq_tendsto_nhdsGT_zero
       _ = ((2 : ℝ)⁻¹) * d2 x' := by ring
   have hx'δ : dist x' 0 < δ := by
     have hx'lt : x' < δ := lt_trans hx'.2 hzδ
-    simpa [Real.dist_eq, abs_of_nonneg hx'.1.le] using! hx'lt
+    simpa [Real.dist_eq, abs_of_nonneg hx'.1.le] using hx'lt
   have hd2x' : dist (d2 x') (d2 0) < 2 * ε := hδsub hx'δ
   have hd2x'' : |d2 x' - d2 0| < 2 * ε := by
     simpa [Real.dist_eq] using hd2x'

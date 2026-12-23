@@ -8,7 +8,9 @@ checks each of them against the vendored copy (vendor/<library>/, Mathlib under 
 FormalChem archive site/formalchem.gz and census/libraries.toml, so an upstream bump or a typo fails here
 instead of silently showing "No excerpt selected" on the page. A vendored file changed by a porting fix
 (listed in that library's PORTING.md) may have moved lines: there only the text is required, not the line.
-It also lists the imported entries that have no concordance selection yet. Exits non-zero on any error.
+It also reports the editorial concordance backlog for entries whose exact catalogue status is
+``imported``. Other imported statuses are separate catalogue categories and are not folded into
+that denominator. A missing selection is not a source-integrity error. Exits non-zero on any error.
 """
 import gzip
 import json
@@ -19,6 +21,16 @@ from check_catalog import ROOT, lake_packages
 
 SITE = ROOT / "site"
 IDENT = r"[\w'′]"  # notation.js matches whole identifiers only
+
+
+def concordance_coverage(theories, concordance):
+    """Return editorial coverage counts with the exact imported boundary explicit."""
+    exact = [tid for tid, theory in theories.items() if theory["status"] == "imported"]
+    family = [tid for tid, theory in theories.items() if theory["status"].startswith("imported")]
+    return {
+        "imported": (len(exact), sum(tid in concordance for tid in exact)),
+        "imported_family": (len(family), sum(tid in concordance for tid in family)),
+    }
 
 
 def js_object(path, start, end="\n};"):
@@ -131,7 +143,7 @@ def main():
     for tid, m in concordance.items():
         where = f"concordance {tid}"
         if tid not in theories:
-            errors.append(f"{where}: no such catalogue entry")
+            errors.append(f"{where}: not in site/sky.json; rerun scripts/export_sky.py")
             continue
         if m["lib"] not in pins:
             errors.append(f"{where}: library {m['lib']} has no pin")
@@ -182,7 +194,7 @@ def main():
         located(f"metamorphosis {module}", "lean_dft", path, int(line), text)
 
     # lexicon.js: links into a selected declaration and the identifiers it names.
-    for tid, line, name in re.findall(r"proof:\['([A-Z]{2}-\d\d)',(\d+),'(\w+)'\]", lexicon):
+    for tid, line, name in re.findall(r"proof:\['([A-Z]{2}-\d{2,3})',(\d+),'(\w+)'\]", lexicon):
         m = concordance.get(tid)
         if not m:
             errors.append(f"lexicon proof {tid}: {tid} has no concordance entry to link to")
@@ -195,8 +207,8 @@ def main():
             errors.append(f"lexicon proof {tid}: {m['path']}:{line} does not declare {name}")
     symbols = lexicon.split("const symbols=[", 1)[1].split("\n  ];", 1)[0]
     hypotheses = lexicon.split("const hypotheses=[", 1)[1].split("\n  ];", 1)[0]
-    spellings = [(tid, name, "symbol") for tid, _, name in re.findall(r"'([A-Z]{2}-\d\d)':\['([^']*)','([^']*)'\]", symbols)]
-    spellings += [(tid, name, "hypothesis") for tid, names in re.findall(r"'([A-Z]{2}-\d\d)':'([^']*)'", hypotheses)
+    spellings = [(tid, name, "symbol") for tid, _, name in re.findall(r"'([A-Z]{2}-\d{2,3})':\['([^']*)','([^']*)'\]", symbols)]
+    spellings += [(tid, name, "hypothesis") for tid, names in re.findall(r"'([A-Z]{2}-\d{2,3})':'([^']*)'", hypotheses)
                   for name in names.split(", ")]
     for tid, spelling, kind in spellings:
         if not spelling:
@@ -209,13 +221,16 @@ def main():
             if not has_ident(declarations[tid], name):
                 errors.append(f"lexicon {kind} {spelling!r} of {tid}: {name!r} is not in its declaration")
 
-    # Coverage, reported only: the README promises no selection per entry.
+    # Coverage is editorial only. Keep the exact ``imported`` denominator separate
+    # from the broader family of imported statuses.
     missing = sorted(tid for tid, t in theories.items() if t["status"] == "imported" and tid not in concordance)
-    imported = sum(t["status"] == "imported" for t in theories.values())
+    imported, selected = concordance_coverage(theories, concordance)["imported"]
+    imported_family, family_selected = concordance_coverage(theories, concordance)["imported_family"]
     print(f"site data: {len(concordance)} concordance entries, {len(excerpts)} excerpts, {len(spellings)} lexicon spellings checked")
-    # Coverage is deliberately informational.  A missing selection is an editorial
-    # backlog item and must not make this source-integrity check fail.
-    print(f"concordance coverage: selected={imported - len(missing)}/{imported} imported, missing={len(missing)}")
+    # A missing selection is an editorial backlog item and must not make this
+    # source-integrity check fail.
+    print(f"concordance coverage: selected={selected}/{imported} status=imported, missing={len(missing)}")
+    print(f"concordance coverage: selected={family_selected}/{imported_family} statuses=imported*, missing={imported_family - family_selected}")
     if missing:
         print(f"{len(missing)}/{imported} imported entries have no concordance selection: {' '.join(missing)}")
     for note in notes:

@@ -10,6 +10,8 @@ observable. The local terms shift the eigenvalue coefficients by −3 and −5.
 The known exchange and GL2 coefficients are −1 and −2, respectively.
 -/
 
+set_option autoImplicit false
+
 namespace Coelestis.DFT.Test
 
 open Matrix FQChem.StatePrep.PerturbationTheory

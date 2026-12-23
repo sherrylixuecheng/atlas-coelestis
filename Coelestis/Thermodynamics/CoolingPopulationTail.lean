@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# TH-23 · Cooling bound by the tail of the input populations
+# TH-35 · Cooling bound by the tail of the input populations
 
 The probability of reaching the accessible system-ground slots is
 weighted by capture fractions w. Each fraction lies in [0,1], and their

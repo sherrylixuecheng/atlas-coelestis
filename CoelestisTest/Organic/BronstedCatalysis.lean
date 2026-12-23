@@ -20,13 +20,13 @@ namespace Coelestis.Organic.Test.Bronsted
 open ChemPaperLib.Electrochemistry.Marcus
 
 /-- Dissociation free energies of a two-acid family: `true ↦ 1`, `false ↦ 0`. -/
-noncomputable def dG0 : Bool → ℝ := fun b => if b then 1 else 0
-noncomputable def dGa : Bool → ℝ := fun b => 1 / 2 * dG0 b + 1
-noncomputable def Ka : Bool → ℝ := fun b => Real.exp (-dG0 b / (1 * 1))
-noncomputable def k : Bool → ℝ := fun b => eyringRate 1 1 1 1 (dGa b)
+private noncomputable def dG0 : Bool → ℝ := fun b => if b then 1 else 0
+private noncomputable def dGa : Bool → ℝ := fun b => 1 / 2 * dG0 b + 1
+private noncomputable def Ka : Bool → ℝ := fun b => Real.exp (-dG0 b / (1 * 1))
+private noncomputable def k : Bool → ℝ := fun b => eyringRate 1 1 1 1 (dGa b)
 
 /-- The acid with `ΔG° = 0` is the stronger one. -/
-lemma Ka_le : Ka true ≤ Ka false := by
+private lemma Ka_le : Ka true ≤ Ka false := by
   simp only [Ka, dG0, ite_true, Bool.false_eq_true, ite_false]
   exact Real.exp_le_exp.mpr (by norm_num)
 

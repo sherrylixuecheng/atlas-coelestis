@@ -3,7 +3,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
-# Debye scattering function of the ideal Gaussian chain (statement)
+# PS-63 · Debye scattering function of the ideal Gaussian chain (statement)
 
 **Theory.** The single-chain form factor of a polymer with `N + 1` beads is
 `P(q) = (1/(N+1)²) ∑_{k,l} ⟨exp(i q · (R_k − R_l))⟩`. For the ideal Gaussian chain with
@@ -12,7 +12,7 @@ with `⟨|R_k − R_l|²⟩ = |k − l| b²`, so each pair contributes `exp(−y
 `y = q² b²/6`. This gives the discrete Gaussian-chain form factor
 `P_N(y) = (1/(N+1)²) ∑_{k,l=0}^{N} exp(−y |k − l|)`.
 Debye's function is its long-chain limit at fixed `x = N y = q² N b²/6`, the product of `q²`
-and the long-chain radius of gyration `R_g² = N b²/6` (PS-107):
+and the long-chain radius of gyration `R_g² = N b²/6` (PS-36):
 `g_D(x) = 2 (e^{−x} − 1 + x)/x²`, which equals the continuum double integral
 `∫₀¹ ∫₀¹ exp(−x |s − t|) dt ds`.
 
@@ -30,7 +30,7 @@ Statements:
   (discrete chain to Debye function at fixed `q² R_g²`).
 * `hasDerivAt_gaussianChainFormFactor_zero`: the exact discrete Guinier law
   `dP_N/dy (0) = −N (N + 2)/(3 (N + 1))`. With `y = q² b²/6` and
-  `⟨R_g²⟩ = b² N (N + 2)/(6 (N + 1))` (PS-107.3) this is `P_N ≈ 1 − q² ⟨R_g²⟩/3`.
+  `⟨R_g²⟩ = b² N (N + 2)/(6 (N + 1))` (PS-36.3) this is `P_N ≈ 1 − q² ⟨R_g²⟩/3`.
 * `debyeFunction_guinier`: `(1 − g_D(x))/x → 1/3` as `x → 0⁺`, the Guinier law
   `P ≈ 1 − q² R_g²/3`; in particular `g_D(x) → 1`.
 * `debyeFunction_mul_tendsto_two`: `x g_D(x) → 2` as `x → ∞`, the `2/(q² R_g²)` tail.
@@ -43,7 +43,7 @@ excluded volume, stiff chains, polydispersity, the Zimm plot and the RPA scatter
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs are intended for `Coelestis/SoftMatter/DebyeFormFactor.lean` under the same names.
-Related catalogue entry PS-107 (radius of gyration); no catalogue id is assigned yet.
+Related catalogue entry PS-36 (radius of gyration); no catalogue id is assigned yet.
 -/
 
 set_option autoImplicit false

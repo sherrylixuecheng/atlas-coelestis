@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# General solution of one-delayed-group point kinetics (NP-15)
+# General solution of one-delayed-group point kinetics (NP-30; extends NP-15)
 
 Setting: point reactor kinetics with a single delayed-neutron group and constant reactivity `ρ`,
 neutron generation time `Λ > 0`, delayed fraction `β > 0` and precursor decay constant
@@ -30,7 +30,7 @@ Proof sketch: for a root `ω`, the left-eigenvector combination `u = (ω + lam) 
 
 Not covered: several delayed groups, time-dependent reactivity or feedback, sources, the prompt
 jump approximation, and signs or asymptotic sizes of the two roots.
-Catalogue id: NP-15 (remaining gap). Written by Claude Opus 5.5 medium.
+Catalogue id: NP-30 (extension of parent NP-15, closing its remaining gap). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

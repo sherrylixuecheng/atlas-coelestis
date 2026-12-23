@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic
 
 /-!
-# Bound states of the integer-depth Pöschl–Teller well
+# VR-22 · Bound states of the integer-depth Pöschl–Teller well
 
 Theory: the one-dimensional stationary Schrödinger equation with the reflectionless
 Pöschl–Teller potential `V(x) = -ħ²κ²N(N+1) / (2m cosh²(κx))`, integer `N`, has the

@@ -2,7 +2,7 @@ import Coelestis.CondensedMatter.NagaokaOneHole
 import Coelestis.CondensedMatter.OneHoleCompleteGraph
 
 /-!
-# CD-11 · Complete-positive-graph specialization of the one-hole theorem
+# CD-93 · Complete-positive-graph specialization of the one-hole theorem (part of CD-11)
 
 This bridge discharges the configuration-connectivity premise of the Tasaki-form
 one-hole result when every distinct pair of sites has positive hopping. The

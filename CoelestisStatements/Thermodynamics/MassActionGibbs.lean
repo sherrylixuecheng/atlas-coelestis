@@ -37,7 +37,7 @@ every reaction, `Σ ν_i μ_i = 0`, which is the law of mass action
 **Not covered.** Non-ideal activities (activity coefficients), pressure dependence and gas/solution
 standard-state conversions (`μ_i°` is taken at the reference pressure), several phases, minimizers on
 the boundary of the orthant when no positive feasible point exists, the statistical-mechanical
-expression of `K` (SM-101), temperature dependence of `K` (TH-18), and kinetics (KN-01, KN-04).
+expression of `K` (SM-39), temperature dependence of `K` (TH-18), and kinetics (KN-01, KN-04).
 
 Catalogue: proposed TH-33 (direction 18); links TH-18 (definition of `K` from `Δ_rG°`) to the
 kinetic law of mass action and Wegscheider conditions (KN-01, KN-04).

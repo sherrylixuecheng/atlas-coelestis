@@ -16,28 +16,28 @@ namespace Coelestis.Elasticity.EulerBucklingTest
 
 open Coelestis.Elasticity Real
 
-theorem straight_column (E I L P : ℝ) : IsPinnedColumnDeflection E I L P (fun _ => 0) := by
+private theorem straight_column (E I L P : ℝ) : IsPinnedColumnDeflection E I L P (fun _ => 0) := by
   unfold IsPinnedColumnDeflection
   refine ⟨differentiable_const 0, ?_, ?_, rfl, rfl⟩
   · simp
   · intro x
     simp
 
-theorem first_mode_witness :
+private theorem first_mode_witness :
     IsPinnedColumnDeflection 1 1 1 (π ^ 2) (fun x => Real.sin (π * x)) := by
   have h := pinnedColumn_mode_isDeflection (E := 1) (I := 1) one_pos 1 1
   simpa using h
 
-theorem first_mode_ne_zero : (fun x => Real.sin (π * x)) ≠ 0 := by
+private theorem first_mode_ne_zero : (fun x => Real.sin (π * x)) ≠ 0 := by
   have h := pinnedColumn_mode_ne_zero one_pos le_rfl (one_ne_zero : (1 : ℝ) ≠ 0)
   simpa using h
 
-theorem second_load_buckles :
+private theorem second_load_buckles :
     ∃ w : ℝ → ℝ, IsPinnedColumnDeflection 1 1 1 (4 * π ^ 2) w ∧ w ≠ 0 :=
   (pinnedColumn_nontrivial_iff one_pos one_pos one_pos (by positivity)).2
     ⟨2, by norm_num, by norm_num⟩
 
-theorem half_critical_trivial :
+private theorem half_critical_trivial :
     ¬ ∃ w : ℝ → ℝ, IsPinnedColumnDeflection 1 1 1 (π ^ 2 / 2) w ∧ w ≠ 0 := by
   rw [pinnedColumn_nontrivial_iff one_pos one_pos one_pos (by positivity)]
   rintro ⟨n, hn, h⟩
@@ -47,7 +47,7 @@ theorem half_critical_trivial :
   have h' : π ^ 2 / 2 = (n : ℝ) ^ 2 * π ^ 2 := by rw [h]; ring
   nlinarith [mul_le_mul_of_nonneg_right hn2 hpi2.le]
 
-theorem critical_load_unit :
+private theorem critical_load_unit :
     IsLeast {P : ℝ | 0 < P ∧ ∃ w : ℝ → ℝ, IsPinnedColumnDeflection 1 1 1 P w ∧ w ≠ 0}
       (π ^ 2) := by
   have h := euler_critical_load (E := 1) (I := 1) (L := 1) one_pos one_pos one_pos

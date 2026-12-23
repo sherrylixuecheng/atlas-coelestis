@@ -2,14 +2,14 @@ import Mathlib
 import Coelestis.AMOPhysics.SisyphusMultilevelReduction
 
 /-!
-# AM-24 · Saturation error of the multilevel J_g = 1/2 → J_e = 3/2 elimination
+# AM-23 · Saturation error of the multilevel J_g = 1/2 → J_e = 3/2 elimination
 
-**Theory.** `SisyphusMultilevelReduction` (AM-44) eliminates the optical coherences
+**Theory.** `SisyphusMultilevelReduction` (AM-43) eliminates the optical coherences
 and excited populations of the J_g = 1/2 → J_e = 3/2 atom at lowest order in
 saturation: its coherence hypothesis drops the term `ρ_ee V` of the optical
 Bloch equation. Here that term is kept. With the exact stationary coherence and
 excited-state equations slaved to a ground density matrix `ρ`, the ground drift
-equals the AM-44 two-population rate equation plus an explicit remainder
+equals the AM-43 two-population rate equation plus an explicit remainder
 
   `R = Γκ Vᴴ ρ_ee V + Γ Σ_q C_qᴴ (ρ_ee − κ V ρ Vᴴ) C_q`,
 
@@ -18,7 +18,7 @@ and, in the Frobenius norm, `‖R‖ ≤ 5 Γ κ² ‖V‖⁴ ‖ρ‖`. For the
 `(80/9) Γ κ² (|a|² + |b|²)² ‖ρ‖`, that is `40 κ (|a|² + |b|²)` times the total
 pumping rate `(2/9) Γ κ (|a|² + |b|²)`, uniformly in the detuning.
 
-**Setting** (ħ = 1, rotating frame, conventions of AM-44). The exact stationary
+**Setting** (ħ = 1, rotating frame, conventions of AM-43). The exact stationary
 coherence equation is `(δ + iΓ/2) ρ_eg = (Ω/2)(V ρ − ρ_ee V)` and the exact stationary
 excited equation is `Γ ρ_ee = −i(Ω/2)(V ρ_egᴴ − ρ_eg Vᴴ)`; both follow from
 `H = −δ P_e + (Ω/2)(V + Vᴴ)` with radiative damping Γ.
@@ -27,7 +27,7 @@ excited equation is `Γ ρ_ee = −i(Ω/2)(V ρ_egᴴ − ρ_eg Vᴴ)`; both fol
 * the two stationary equations above (adiabatic slaving of the fast block to `ρ`;
   the time-dependent elimination error is not treated here);
 * `ρ` and `ρ_ee` are Hermitian (blocks of a density matrix);
-* for the main bound, `ρ` is diagonal (no ground Zeeman coherence), as in AM-44.
+* for the main bound, `ρ` is diagonal (no ground Zeeman coherence), as in AM-43.
 
 **Proof sketch.** The coherence is `ρ_eg = z (V ρ − ρ_ee V)` with
 `(Ω/2) z = κ(δ − iΓ/2)`. The extra term contributes `Γκ Vᴴ ρ_ee V` to the ground
@@ -42,7 +42,7 @@ with source `−(κ/2){B, κ V ρ Vᴴ}`, which is `O(κ²)`.
 **Not covered.** The time-dependent (Tikhonov-type) adiabatic-elimination error, the
 sharp constant, ground Zeeman coherences, atomic motion and momentum diffusion.
 
-Catalogue: AM-24.
+Catalogue: AM-23.
 -/
 
 set_option autoImplicit false
@@ -128,7 +128,7 @@ lemma sisyphus_saturated_coherence_solution (Γ δ Ω : ℝ) (hΓ : 0 < Γ) (V :
 lemma sisyphusKappa_nonneg (Γ δ Ω : ℝ) : 0 ≤ sisyphusKappa Γ δ Ω := by
   unfold sisyphusKappa; positivity
 
-/-- **Coherent ground drift with the saturation term kept.** Besides the AM-44 light
+/-- **Coherent ground drift with the saturation term kept.** Besides the AM-43 light
 shift and pumping depletion, the exact coherence contributes `Γκ Vᴴ ρ_ee V`. -/
 theorem sisyphus_saturated_coherent_drift (Γ δ Ω : ℝ) (hΓ : 0 < Γ) (V : Matrix e g ℂ)
     (ρ : Matrix g g ℂ) (hρ : ρᴴ = ρ) (ρeg : Matrix e g ℂ) (ρee : Matrix e e ℂ)
@@ -319,7 +319,7 @@ theorem sisyphus_population_norm_le_one (pUp pDn : ℝ) (hUp : 0 ≤ pUp) (hDn :
 
 /-- **Exact ground equation = rate equation + saturation remainder.** For diagonal
 ground populations, with the exact stationary coherence (keeping `ρ_ee V`) and the
-exact stationary excited equation, the ground drift is the AM-44 two-population rate
+exact stationary excited equation, the ground drift is the AM-43 two-population rate
 equation plus `sisyphusSaturationRemainder`. -/
 theorem sisyphus_saturated_ground_decomposition (Γ δ Ω : ℝ) (hΓ : 0 < Γ) (a b : ℂ)
     (pUp pDn : ℝ) (ρeg : Matrix (Fin 4) (Fin 2) ℂ) (ρee : Matrix (Fin 4) (Fin 4) ℂ)
@@ -356,7 +356,7 @@ theorem sisyphus_saturated_ground_decomposition (Γ δ Ω : ℝ) (hΓ : 0 < Γ) 
   abel
 
 /-- **Saturation error bound.** Under the exact stationary coherence and excited
-equations, the ground drift differs from the AM-44 rate equation by at most
+equations, the ground drift differs from the AM-43 rate equation by at most
 `(80/9) Γ κ² (|a|² + |b|²)² ‖ρ‖` in the Frobenius norm, for every detuning. -/
 theorem sisyphus_saturation_remainder_bound (Γ δ Ω : ℝ) (hΓ : 0 < Γ) (a b : ℂ)
     (pUp pDn : ℝ) (ρeg : Matrix (Fin 4) (Fin 2) ℂ) (ρee : Matrix (Fin 4) (Fin 4) ℂ)
@@ -406,7 +406,7 @@ theorem sisyphus_saturation_remainder_bound (Γ δ Ω : ℝ) (hΓ : 0 < Γ) (a b
     _ = _ := by rw [hVn]; ring
 
 /-- **Relative saturation error.** For normalized populations, the deviation of the
-exact ground drift from the AM-44 rate equation is at most `40 κ (|a|² + |b|²)` times
+exact ground drift from the AM-43 rate equation is at most `40 κ (|a|² + |b|²)` times
 the total pumping rate `(2/9) Γ κ (|a|² + |b|²)`. -/
 theorem sisyphus_saturation_relative_error (Γ δ Ω : ℝ) (hΓ : 0 < Γ) (a b : ℂ)
     (pUp pDn : ℝ) (hUp : 0 ≤ pUp) (hDn : 0 ≤ pDn) (hsum : pUp + pDn = 1)

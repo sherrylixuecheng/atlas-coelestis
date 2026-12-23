@@ -1,5 +1,4 @@
-import Physlib.Relativity.Tensors.RealTensor.Vector.MinkowskiProduct
-import Physlib.Relativity.LorentzGroup.Boosts.Basic
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-06 · Energy–momentum relation `E² = p²c² + m²c⁴` and mass–energy equivalence (proof)
@@ -41,10 +40,10 @@ noncomputable def momentum (m c : ℝ) (v : EuclideanSpace ℝ (Fin 3)) : Euclid
 /-- The four-momentum `p = (E/c, p⃗)` of a particle of rest mass `m` with velocity `v⃗`, as a Physlib
 Lorentz vector: time component `E / c`, space components those of `p⃗ = γ m v⃗`. -/
 noncomputable def fourMomentum (m c : ℝ) (v : EuclideanSpace ℝ (Fin 3)) : Lorentz.Vector 3 :=
-  fun μ => Sum.elim (fun _ => energy m c v / c) (fun i => momentum m c v i) μ
+  ⟨fun μ => Sum.elim (fun _ => energy m c v / c) (fun i => momentum m c v i) μ⟩
 
 /-- `γ² (1 - |v⃗|²/c²) = 1` for `|v⃗| < c`. -/
-private lemma lorentzFactor_sq_mul {c : ℝ} {v : EuclideanSpace ℝ (Fin 3)} (hc : 0 < c)
+lemma lorentzFactor_sq_mul {c : ℝ} {v : EuclideanSpace ℝ (Fin 3)} (hc : 0 < c)
     (hv : ‖v‖ < c) : lorentzFactor c v ^ 2 * (1 - ‖v‖ ^ 2 / c ^ 2) = 1 := by
   have hβ : |‖v‖ / c| < 1 := by
     rw [abs_of_nonneg (by positivity), div_lt_one hc]; exact hv
@@ -52,7 +51,7 @@ private lemma lorentzFactor_sq_mul {c : ℝ} {v : EuclideanSpace ℝ (Fin 3)} (h
     rw [← div_pow]; have := sq_lt_one_iff_abs_lt_one _ |>.2 hβ; linarith
   rw [lorentzFactor, LorentzGroup.γ_sq _ hβ, div_pow, one_div, inv_mul_cancel₀ hs.ne']
 
-private lemma lorentzFactor_pos {c : ℝ} {v : EuclideanSpace ℝ (Fin 3)} (hc : 0 < c)
+lemma lorentzFactor_pos {c : ℝ} {v : EuclideanSpace ℝ (Fin 3)} (hc : 0 < c)
     (hv : ‖v‖ < c) : 0 < lorentzFactor c v := by
   have hβ : ‖v‖ / c < 1 := by rw [div_lt_one hc]; exact hv
   have hs : 0 < 1 - (‖v‖ / c) ^ 2 := by

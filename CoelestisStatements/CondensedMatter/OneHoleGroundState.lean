@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 
 /-!
-# Positive-vector ground-state comparison for one-hole hopping (CD-49, related to CD-11)
+# Positive-vector ground-state comparison for one-hole hopping (CD-48, related to CD-11)
 
 The sign convention is H = -W with symmetric, entrywise nonnegative W.
 Assume a positive eigenvector p has been found. The shifted quadratic form

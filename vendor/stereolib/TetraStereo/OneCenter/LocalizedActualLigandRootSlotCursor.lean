@@ -3,8 +3,6 @@ import TetraStereo.OneCenter.LocalizedTetrahedralRootDoubleBondBound
 import TetraStereo.OneCenter.LocalizedOutwardDecoratedSourceFaithfulness
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -129,6 +127,7 @@ theorem exists_cursorAt_eq_localizedLigandRootCursor
     · exact Subtype.ext hget
     · show some target = ligand.previous?
       rw [hligand, localizedLigandRootCursor_previous, htarget, prevEq]
+      rfl
   show frame.cursors.get _ = ligand
   rw [List.get_eq_getElem]
   simp only [Fin.val_cast]

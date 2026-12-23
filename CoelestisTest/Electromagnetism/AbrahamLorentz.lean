@@ -21,10 +21,10 @@ open Real Coelestis.Electromagnetism
 open scoped InnerProductSpace
 
 /-- The unit coordinate vectors of Euclidean 3-space. -/
-noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
 
 /-- Uniform circular motion of unit radius and unit angular frequency. -/
-noncomputable def circular (t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+private noncomputable def circular (t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   Real.cos t • e 0 + Real.sin t • e 1
 
 example : ContDiff ℝ 3 circular := by
@@ -37,10 +37,12 @@ example : Function.Periodic (deriv circular) (2 * π) := by
   rw [← deriv_comp_add_const circular (2 * π) t, h]
 
 /-- The constant-jerk trajectory `x(t) = (t³/6) e₀`. -/
-noncomputable def constantJerk (t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+private noncomputable def constantJerk (t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   (t ^ 3 / 6) • e 0
 
--- Positive constants for the hypotheses.
+-- Arithmetic check only (uses no project definition or theorem): the positive constants used
+-- for the hypotheses below. The witnesses of the theorems are the circular-orbit, constant-jerk
+-- and runaway tests in this file.
 example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 := ⟨one_pos, one_pos, one_pos⟩
 
 -- A charge at rest satisfies the boundedness hypothesis with `M = 0`.

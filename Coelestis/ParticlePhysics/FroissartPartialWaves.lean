@@ -4,7 +4,7 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Ring
 
 /-!
-# Log-squared growth from partial-wave bounds (PP-39, toward PP-23)
+# Log-squared growth from partial-wave bounds (PP-37, toward PP-21)
 
 The absorptive partial waves have weights `2ℓ+1`, a unit unitarity cap and a geometric tail.
 Sum the low waves and the geometric tail separately. At dimensionless squared energy `s`,

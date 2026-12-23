@@ -11,8 +11,8 @@ import Coelestis.CriticalPhenomena.RushbrookeInequality
    point with `T_c = 1`, `C_H = 1/2`, `(∂M/∂T)_H = ½ t^{−1/2}` (from `M = t^{1/2}`) and
    `χ_T = t^{−1}`, i.e. exponents `α = 0`, `β = 1/2`, `γ = 1`, is thermodynamically stable for
    `0 < t < 1` and satisfies all power-law hypotheses.
-4. **Known answer**: the classical exponent sets satisfy the inequality, with equality for mean
-   field `(0, 1/2, 1)` and the exact 2D Ising values `(0, 1/8, 7/4)`.
+4. **Known answer** (CP-09.1): a non-degenerate stable Hessian at `T = 3` gives the strict
+   bound `3 ≤ C_H = 6`.
 -/
 
 namespace Coelestis.CriticalPhenomena.Test
@@ -24,17 +24,24 @@ example : ∃ T gTT gTH gHH : ℝ, 0 < T ∧
     (∀ u v : ℝ, gTT * u ^ 2 + 2 * gTH * u * v + gHH * v ^ 2 ≤ 0) ∧ 0 < -gHH :=
   ⟨1, -1, -(1 / 2), -1, one_pos, stable_of_det one_pos (by norm_num), by norm_num⟩
 
-/-- Test 2: equality `T (∂M/∂T)²/χ_T = C_H` for a degenerate stable Hessian. -/
-example : (2 : ℝ) * (-(-1)) ^ 2 / (-(-1)) = -2 * (-1) := by norm_num
+/-- Test 2: `stability_specificHeat_ge` at a degenerate stable Hessian, where the bound is
+attained: `T (∂M/∂T)²/χ_T = C_H = 2`. -/
+example : (2 : ℝ) * (-(-1)) ^ 2 / (-(-1)) ≤ -2 * (-1) ∧
+    (2 : ℝ) * (-(-1)) ^ 2 / (-(-1)) = -2 * (-1) := by
+  have hStab : ∀ u v : ℝ, (-1 : ℝ) * u ^ 2 + 2 * (-1) * u * v + (-1) * v ^ 2 ≤ 0 := by
+    intro u v
+    nlinarith [sq_nonneg (u + v)]
+  exact ⟨stability_specificHeat_ge (T := 2) (gTT := -1) (gTH := -1) (gHH := -1)
+    (by norm_num) hStab (by norm_num), by norm_num⟩
 
 /-- Mean-field Gibbs Hessian, `T_c = 1`, `T = 1 − t`: `g_TT = −C_H/T` with `C_H = 1/2`. -/
-noncomputable def mfTT (t : ℝ) : ℝ := -((1 / 2) / (1 - t))
+private noncomputable def mfTT (t : ℝ) : ℝ := -((1 / 2) / (1 - t))
 
 /-- Mean-field `g_TH = −(∂M/∂T)_H` with `(∂M/∂T)_H = ½ t^{β−1}`, `β = 1/2`. -/
-noncomputable def mfTH (t : ℝ) : ℝ := -(1 / 2 * t ^ ((1 / 2 : ℝ) - 1))
+private noncomputable def mfTH (t : ℝ) : ℝ := -(1 / 2 * t ^ ((1 / 2 : ℝ) - 1))
 
 /-- Mean-field `g_HH = −χ_T` with `χ_T = t^{−γ}`, `γ = 1`. -/
-noncomputable def mfHH (t : ℝ) : ℝ := -(t ^ (-(1 : ℝ)))
+private noncomputable def mfHH (t : ℝ) : ℝ := -(t ^ (-(1 : ℝ)))
 
 /-- Test 3: the hypotheses of `rushbrooke_inequality` hold together, at the mean-field exponents
 `α = 0`, `β = 1/2`, `γ = 1` with `T_c = 1`. -/
@@ -71,9 +78,13 @@ example :
   · simp only [mfHH, neg_neg]
     exact isTheta_refl _ _
 
-/-- Test 4: mean-field and exact 2D Ising exponents give equality `α + 2β + γ = 2`; the 3D Ising
-values `α ≈ 0.110`, `β ≈ 0.3265`, `γ ≈ 1.237` give `≈ 2.000` within rounding. -/
-example : (0 : ℝ) + 2 * (1 / 2) + 1 = 2 ∧ (0 : ℝ) + 2 * (1 / 8) + 7 / 4 = 2 := by
-  constructor <;> norm_num
+/-- Test 4: `stability_specificHeat_ge` at a non-degenerate stable Hessian `T = 3`, `g_TT = −2`,
+`g_TH = 1`, `g_HH = −1` (determinant `2 − 1 = 1 > 0`): `T (∂M/∂T)²/χ_T = 3 ≤ C_H = 6`. -/
+example : (3 : ℝ) * (-1) ^ 2 / (-(-1)) ≤ -3 * (-2) := by
+  have hStab : ∀ u v : ℝ, (-2 : ℝ) * u ^ 2 + 2 * 1 * u * v + (-1) * v ^ 2 ≤ 0 := by
+    intro u v
+    nlinarith [sq_nonneg (u - v), sq_nonneg u]
+  exact stability_specificHeat_ge (T := 3) (gTT := -2) (gTH := 1) (gHH := -1)
+    (by norm_num) hStab (by norm_num)
 
 end Coelestis.CriticalPhenomena.Test

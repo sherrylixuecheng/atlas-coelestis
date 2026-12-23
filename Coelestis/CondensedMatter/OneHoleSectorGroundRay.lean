@@ -3,7 +3,7 @@ import Coelestis.CondensedMatter.OneHoleConnectedGroundState
 import QM.ManyBody.Lattice.MarshallGround
 
 /-!
-# CD-11 · Ground ray of a connected one-hole spin sector
+# CD-83 · Ground ray of a connected one-hole spin sector (part of CD-11)
 
 The scalar site hopping has a strictly positive top eigenvector by real
 spectral minimization and connectedness. Its lift to each spin sector

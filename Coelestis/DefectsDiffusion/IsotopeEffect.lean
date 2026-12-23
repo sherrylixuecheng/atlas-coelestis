@@ -3,7 +3,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Isotope effect in tracer diffusion (DD-16)
+# Isotope effect in tracer diffusion (DD-15)
 
 Two isotopes `α` and `β` of one element diffuse as tracers by the same mechanism in the
 same host. Their masses are `mα, mβ > 0` with `mα ≠ mβ`, and their jump frequencies are
@@ -32,7 +32,7 @@ relation and cancel the nonzero mass factor. Replacing `fα` by `fβ` gives only
 approximation.
 
 Not covered: the derivation of `fᵢ = H / (H + wᵢ)` from a specific lattice and mechanism, the
-derivation of the `ΔK` relation from the Vineyard rate (DD-14), multi-atom (collective) jumps,
+derivation of the `ΔK` relation from the Vineyard rate (DD-13), multi-atom (collective) jumps,
 and quantum (zero-point) corrections.
 -/
 
@@ -40,7 +40,7 @@ namespace Coelestis.DefectsDiffusion
 
 set_option autoImplicit false
 
-/-- DD-16.1. With `Dᵢ = C fᵢ wᵢ` and `fᵢ = H / (H + wᵢ)`, the fractional diffusivity difference is
+/-- DD-15.1. With `Dᵢ = C fᵢ wᵢ` and `fᵢ = H / (H + wᵢ)`, the fractional diffusivity difference is
 the correlation factor of isotope `α` times the fractional jump-frequency difference. -/
 theorem isotopeDiffusivityRatio_sub_one_eq (C H wα wβ fα fβ Dα Dβ : ℝ)
     (hC : 0 < C) (hH : 0 < H) (hwα : 0 < wα) (hwβ : 0 < wβ)
@@ -57,7 +57,7 @@ theorem isotopeDiffusivityRatio_sub_one_eq (C H wα wβ fα fβ Dα Dβ : ℝ)
   field_simp
   ring
 
-/-- DD-16.2. Schoen–Mullen isotope effect: with the linearised kinetic-energy fraction `ΔK`, the
+/-- DD-15.2. Schoen–Mullen isotope effect: with the linearised kinetic-energy fraction `ΔK`, the
 isotope effect divided by `√(mβ / mα) - 1` equals `fα · ΔK`. -/
 theorem isotopeEffect_eq_correlationFactor_mul_kineticFraction
     (C H wα wβ fα fβ Dα Dβ mα mβ ΔK : ℝ)

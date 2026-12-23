@@ -1,7 +1,7 @@
 import CoelestisStatements.SolidElectronic.StarkLadderPropagator
 
 /-!
-# BS-18 · Exact spectrum of the closed Wannier–Stark ladder
+# BS-17 · Exact spectrum of the closed Wannier–Stark ladder
 
 In the proved Bessel basis, the natural domain consists of the ladder
 coefficients for which multiplication by the energy sequence remains in

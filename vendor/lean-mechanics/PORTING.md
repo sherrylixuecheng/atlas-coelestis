@@ -44,7 +44,7 @@ Regenerate the diff (upstream checkout at the commit above in `src/lean-mechanic
     for f in $(cd vendor/lean-mechanics && find . -name '*.lean'); do
       diff -u src/lean-mechanics/$f vendor/lean-mechanics/$f; done
 
-- `ClassicalMechanics/Vector.lean`: reuse the Atlas cross-product derivative lemma; the public statement is unchanged. Fixer: unknown.
+- `ClassicalMechanics/Vector.lean`: `hasDerivAt_cross` is proved in place, component by component with the scalar product rule; the public statement is unchanged. Earlier it reused the Atlas lemma `Coelestis.Shared.hasDerivAt_cross`; on 2026-12-22 that import was removed so the vendored library does not depend on the Atlas tree, and `Mathlib.Tactic.FinCases` and `Mathlib.Tactic.Ring` were imported for the proof. Fixer: Claude Opus 5.5 medium.
 
 ## CM-24 · Routh reduction
 

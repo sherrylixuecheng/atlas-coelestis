@@ -2,24 +2,24 @@ import Coelestis.QuantumFieldTheory.RindlerKMS
 import Coelestis.QuantumFieldTheory.BisognanoWichmannExact
 
 /-!
-# Right-wedge KMS temperature from the no-internal-flow form of Bisognano–Wichmann (QF-142)
+# Right-wedge KMS temperature from the no-internal-flow form of Bisognano–Wichmann (QF-90)
 
-Composition of QF-140 and QF-132. Setting: a Haag–Kastler net on 3+1-dimensional Minkowski
+Composition of QF-88 and QF-81. Setting: a Haag–Kastler net on 3+1-dimensional Minkowski
 spacetime with a covariant vacuum representation `(π, Ω, U)` (`IsCovariantVacuumRep`), a unit
 vacuum vector `Ω` cyclic and separating for the right-wedge algebra `R(W_R)`, and an involutive
 reference antiunitary `C` naming the modular objects. Assume right-wedge modular covariance and
 that every strongly continuous one-parameter group of internal symmetries commuting with all
-translations and wedge boosts is trivial. QF-140 then gives `Δ_{W_R}^{it} = U(b(-2πt))`; QF-132
+translations and wedge boosts is trivial. QF-88 then gives `Δ_{W_R}^{it} = U(b(-2πt))`; QF-81
 turns that exact identification into the KMS condition for the boost flow
 `x ↦ U(b(aτ)) x U(b(-aτ))` on `R(W_R)` at inverse temperature `2π/a` for `a > 0`, in natural
 units (the Unruh temperature `a/2π` of the uniformly accelerated observer).
 
 Conventions agree between the two inputs: both use Hilbert6 `modularUnitaryGroup` for `Δ^{it}`,
-the same `wedgeBoost` rapidity `-(2πt)`, and the same `regionVonNeumann π rightWedge`. QF-132
+the same `wedgeBoost` rapidity `-(2πt)`, and the same `regionVonNeumann π rightWedge`. QF-81
 takes `U` as a monoid homomorphism; here it is assembled from `IsCovariantVacuumRep.map_one` and
 `map_mul`.
 
-Not covered: the no-internal-flow and modular-covariance hypotheses are assumptions (see QF-140);
+Not covered: the no-internal-flow and modular-covariance hypotheses are assumptions (see QF-88);
 free-field mode thermality and detector response (QF-24) are not addressed.
 -/
 
@@ -31,7 +31,7 @@ open Hilbert6 Hilbert6.AQFT Hilbert6.AQFT.HaagKastler Hilbert6.GNS Hilbert6.Modu
 open Hilbert6.Spectral.Stone (IsOneParameterUnitaryGroup IsStronglyContinuous)
 
 set_option maxHeartbeats 800000 in
-/-- Right-wedge KMS at inverse proper-time temperature `2π/a` under the QF-140 hypotheses: for a
+/-- Right-wedge KMS at inverse proper-time temperature `2π/a` under the QF-88 hypotheses: for a
 covariant vacuum representation with right-wedge modular covariance and no nontrivial internal
 flow commuting with translations and wedge boosts, the unit vacuum state on `R(W_R)` is KMS for
 the boost flow `x ↦ U(b(aτ)) x U(b(-aτ))` at inverse temperature `2π/a`, `a > 0`. -/

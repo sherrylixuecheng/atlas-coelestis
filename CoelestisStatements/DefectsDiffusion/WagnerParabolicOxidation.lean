@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic.FunProp
 
 /-!
-# Wagner theory of parabolic oxidation: `X² − X₀² = 2 k_p t` (DD-15 extension)
+# Wagner theory of parabolic oxidation: `X² − X₀² = 2 k_p t` (DD-14 extension)
 
 A compact oxide (or tarnish) scale of thickness `X(t) > 0` grows on a metal by transport of ions
 and electrons across the scale. In Wagner's theory (1933) the local fluxes are driven by the
@@ -29,7 +29,7 @@ hence `X(t) = √(X(0)² + 2 k_p t)` (`wagner_thickness_eq_sqrt`), and `k_p ≥ 
 `Ω ≥ 0`, `μ₁ ≤ μ₂` and `σ_eff ≥ 0` on `[μ₁, μ₂]` (`parabolicRateConstant_nonneg`).
 For `k_p > 0` the law reads `X² = B (t + τ)` with `B = 2 k_p` and `τ = X(0)² / B`
 (`wagner_dealGrove_parabolic_form`): the parabolic, diffusion-limited form of the Deal–Grove law
-(DD-15, imported from `Stoodfast.Chemistry.DealGrove`) with zero interface-reaction term `A = 0`.
+(DD-14, imported from `Stoodfast.Chemistry.DealGrove`) with zero interface-reaction term `A = 0`.
 The Stoodfast module is not imported, since its hypotheses require `A > 0`.
 
 Assumptions (explicit hypotheses): the integrated flux expression `J = W / X` and the growth
@@ -46,7 +46,7 @@ chemistry giving `σ_eff(μ)` (oxygen-partial-pressure dependence of `k_p`), lin
 logarithmic thin-film regimes, interface reaction control, scale cracking, multilayer scales
 and the temperature dependence of `k_p`.
 
-Catalogue id: DD-26 (extension of DD-15). Written by Claude Opus 5.5 medium.
+Catalogue id: DD-25 (extension of DD-14). Written by Claude Opus 5.5 medium.
 -/
 
 namespace Coelestis.DefectsDiffusion

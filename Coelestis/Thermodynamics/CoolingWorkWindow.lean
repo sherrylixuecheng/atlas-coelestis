@@ -1,7 +1,7 @@
 import Coelestis.Thermodynamics.CoolingSupportCapacity
 
 /-!
-# TH-23 · A work-window bound on accessible cooling slots
+# TH-35 · A work-window bound on accessible cooling slots
 
 A transition between input and output system-bath energies is allowed only
 when its energy shift has magnitude at most W, as for exchange with a sharp

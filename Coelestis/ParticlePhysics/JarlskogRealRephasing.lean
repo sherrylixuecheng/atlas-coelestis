@@ -1,4 +1,4 @@
-import Physlib.Particles.FlavorPhysics.CKMMatrix.Invariants
+import CoelestisShared.Physlib.Particles
 import Mathlib.Tactic.LinearCombination
 
 /-!

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AC-16 · Global critical polytropic Bondi Mach branch
+# AC-32 · Global critical polytropic Bondi Mach branch (part of AC-16)
 
 For a polytropic exponent γ strictly between 1 and 5/3, the critical
 Bernoulli relation separates in x = r/r_s and the positive Mach number

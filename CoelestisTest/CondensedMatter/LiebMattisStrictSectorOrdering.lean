@@ -86,3 +86,67 @@ example : (1 : ℝ) < 3 := by
     refine ⟨u 1, ?_⟩
     ext i
     fin_cases i <;> simp [w, hx₀]
+
+/-!
+## Checks of the Lieb–Mattis ground spin (CD-22)
+
+Known answers on the antiferromagnetic spin-half dimer `Fin 2` with `A = {0}`:
+* the paired reference with the pair `0 ↦ 1` is the singlet `|↑↓⟩ - |↓↑⟩`, with
+  coordinate `-1` when site `0` is down and `+1` when site `1` is down;
+* on the fully polarized sector (no down spin) the Casimir is `S(S+1) = 2`, the
+  triplet value.
+
+Non-vacuity: the dimer with unit exchange satisfies every hypothesis of the headline
+theorem, which then gives a normalized ground vector of total spin zero in the
+`S^z = 0` sector, the singlet.
+-/
+
+set_option autoImplicit false
+open Matrix QM.ManyBody Coelestis.CondensedMatter
+
+private def downZero : SpinSector (Fin 2) 1 :=
+  ⟨{0}, show ({0} : Finset (Fin 2)).card = 1 by decide⟩
+
+private def downOne : SpinSector (Fin 2) 1 :=
+  ⟨{1}, show ({1} : Finset (Fin 2)).card = 1 by decide⟩
+
+-- The paired reference on the dimer is the singlet, with the Marshall sign of `A = {0}`.
+example :
+    liebMattisSectorReference ({0} : Finset (Fin 2)) {0} (fun _ => 1) 1 downZero = -1 ∧
+      liebMattisSectorReference ({0} : Finset (Fin 2)) {0} (fun _ => 1) 1 downOne = 1 := by
+  have hs0 : liebMattisPairedSupport ({0} : Finset (Fin 2)) (fun _ => 1) downZero := by
+    unfold liebMattisPairedSupport
+    decide
+  have hs1 : liebMattisPairedSupport ({0} : Finset (Fin 2)) (fun _ => 1) downOne := by
+    unfold liebMattisPairedSupport
+    decide
+  constructor
+  · unfold liebMattisSectorReference
+    rw [if_pos hs0]
+    show (-1 : ℝ) ^ (({0} ∩ {0} : Finset (Fin 2))).card = -1
+    rw [show (({0} ∩ {0} : Finset (Fin 2))).card = 1 by decide]
+    norm_num
+  · unfold liebMattisSectorReference
+    rw [if_pos hs1]
+    show (-1 : ℝ) ^ (({1} ∩ {0} : Finset (Fin 2))).card = 1
+    rw [show (({1} ∩ {0} : Finset (Fin 2))).card = 0 by decide]
+    norm_num
+
+-- Fully polarized dimer: `S = S^z = 1`, so the Casimir is `S(S+1) = 2`.
+example : liebMattisCasimir (Fin 2) 0 = (2 : ℝ) • 1 := by
+  simp only [liebMattisCasimir, liebMattisSz, Fintype.card_fin]
+  norm_num
+
+-- Non-vacuity: the dimer satisfies all hypotheses, and its `S^z = 0` ground vector
+-- has total spin zero.
+example : ∃ v : SpinSector (Fin 2)
+      (min ({0} : Finset (Fin 2)).card ({0}ᶜ : Finset (Fin 2)).card) → ℝ,
+    v ⬝ᵥ v = 1 ∧ liebMattisCasimir (Fin 2) _ *ᵥ v = 0 := by
+  have hAB : ∀ x y : Fin 2, (⊤ : SimpleGraph (Fin 2)).Adj x y →
+      (x ∈ ({0} : Finset (Fin 2)) ↔ y ∉ ({0} : Finset (Fin 2))) := by decide
+  obtain ⟨-, v, hv, -, -, hQ⟩ := lieb_mattis_ground_spin (⊤ : SimpleGraph (Fin 2))
+    SimpleGraph.connected_top {0} hAB (fun _ _ => (1 : ℝ)) (fun _ _ _ => one_pos)
+  refine ⟨v, hv, ?_⟩
+  rw [hQ]
+  have hc : ({0}ᶜ : Finset (Fin 2)).card = 1 := by decide
+  simp [hc]

@@ -2,7 +2,7 @@ import Coelestis.Plasma.LangmuirOscillation
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
-# PL-40 · Ion-acoustic wave dispersion
+# PL-38 · Ion-acoustic wave dispersion
 
 **Theory.** In a plasma of cold singly charged ions and isothermal Boltzmann electrons, small
 electrostatic perturbations propagate as ion-acoustic waves with
@@ -45,7 +45,7 @@ division-free amplitudes `N = k n₀ D`, `U = ω D`, `Φ = k_B Tₑ e k n₀`, `
 for `k ≠ 0`, continuous at `0`; for `k > 0`, `√(ω²)/k = √(c_s²/(1 + k² λ_D²))`. Short-wave
 limit: `ω² = c_s² / (k⁻² + λ_D²)` for `k ≠ 0`, tends to `c_s²/λ_D² = ω_pi²`.
 
-Catalogue id: PL-40.
+Catalogue id: PL-38.
 -/
 
 open Filter Topology

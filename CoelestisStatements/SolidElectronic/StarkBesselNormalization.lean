@@ -3,7 +3,7 @@ import CoelestisShared.StarkBasis
 import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-!
-# BS-18 · Exact norm of the Wannier–Stark Bessel states
+# BS-17 · Exact norm of the Wannier–Stark Bessel states
 
 The integer-order Bessel derivative recurrence makes the derivative of the
 squared-modulus sum telescope. Factorial majorants on each bounded interval

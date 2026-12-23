@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 
 /-!
-# Particle horizon of a power-law FLRW universe
+# AC-35 · Particle horizon of a power-law FLRW universe
 
 Theory: in a spatially flat FLRW universe with scale factor `a(t)`, light emitted at the big bang
 `t = 0` has travelled by time `t` the comoving distance `χ(t) = ∫₀ᵗ dτ / a(τ)` (units `c = 1`);

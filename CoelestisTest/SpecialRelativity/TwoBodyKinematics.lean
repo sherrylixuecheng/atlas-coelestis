@@ -23,43 +23,43 @@ namespace Coelestis.SpecialRelativity.Test
 open Lorentz.Vector
 
 /-- Projectile of mass `3`, energy `5`, momentum `4` along the first axis. -/
-def pa : Lorentz.Vector 3 := fun μ => Sum.elim (fun _ => 5) ![4, 0, 0] μ
+private def pa : Lorentz.Vector 3 := ⟨fun μ => Sum.elim (fun _ => 5) ![4, 0, 0] μ⟩
 
-theorem pa_shell : ⟪pa, pa⟫ₘ = 3 ^ 2 * 1 ^ 2 := by
+private theorem pa_shell : ⟪pa, pa⟫ₘ = 3 ^ 2 * 1 ^ 2 := by
   rw [minkowskiProduct_toCoord, Fin.sum_univ_three]; simp [pa]; norm_num
 
-theorem target_shell : ⟪fourMomentum 1 1 0, fourMomentum 1 1 0⟫ₘ = 1 ^ 2 * 1 ^ 2 := by
+private theorem target_shell : ⟪fourMomentum 1 1 0, fourMomentum 1 1 0⟫ₘ = 1 ^ 2 * 1 ^ 2 := by
   rw [minkowskiProduct_toCoord, Fin.sum_univ_three]
   simp [fourMomentum, energy_zero, momentum]
 
 /-- The elastic final state: the projectile and the target, unchanged. -/
-noncomputable def finalP : Fin 2 → Lorentz.Vector 3 := ![pa, fourMomentum 1 1 0]
+private noncomputable def finalP : Fin 2 → Lorentz.Vector 3 := ![pa, fourMomentum 1 1 0]
 /-- Final masses `3` and `1`. -/
-def finalM : Fin 2 → ℝ := ![3, 1]
+private def finalM : Fin 2 → ℝ := ![3, 1]
 
-theorem final_shell : ∀ i ∈ (Finset.univ : Finset (Fin 2)),
+private theorem final_shell : ∀ i ∈ (Finset.univ : Finset (Fin 2)),
     ⟪finalP i, finalP i⟫ₘ = finalM i ^ 2 * 1 ^ 2 := by
   intro i _; fin_cases i
   · exact pa_shell
   · exact target_shell
 
-theorem final_fut : ∀ i ∈ (Finset.univ : Finset (Fin 2)), 0 ≤ (finalP i).timeComponent := by
+private theorem final_fut : ∀ i ∈ (Finset.univ : Finset (Fin 2)), 0 ≤ (finalP i).timeComponent := by
   intro i _; fin_cases i
-  · simp [finalP, pa]
-  · simp [finalP, fourMomentum, energy_zero]
+  · simp [finalP, pa, Lorentz.Vector.timeComponent]
+  · simp [finalP, fourMomentum, energy_zero, Lorentz.Vector.timeComponent]
 
-theorem final_mass_nonneg : ∀ i ∈ (Finset.univ : Finset (Fin 2)), 0 ≤ finalM i := by
+private theorem final_mass_nonneg : ∀ i ∈ (Finset.univ : Finset (Fin 2)), 0 ≤ finalM i := by
   intro i _; fin_cases i <;> simp [finalM]
 
-theorem final_cons : pa + fourMomentum 1 1 0 = ∑ i, finalP i := by
+private theorem final_cons : pa + fourMomentum 1 1 0 = ∑ i, finalP i := by
   simp [Fin.sum_univ_two, finalP]
 
-theorem final_total : ∑ i, finalM i = 4 := by
+private theorem final_total : ∑ i, finalM i = 4 := by
   simp [Fin.sum_univ_two, finalM]; norm_num
 
 /-- Test 2: `s = 9 + 1 + 2 · 5 · 1 = 20` from the fixed-target formula. -/
 example : mandelstamS pa (fourMomentum 1 1 0) = 20 := by
-  rw [mandelstamS_fixedTarget one_pos pa_shell]; simp [pa]; norm_num
+  rw [mandelstamS_fixedTarget one_pos pa_shell]; simp [pa, Lorentz.Vector.timeComponent]; norm_num
 
 /-- Test 2: the same `s = 20` computed directly from `p_a + p_b = (6; 4, 0, 0)`. -/
 example : mandelstamS pa (fourMomentum 1 1 0) = 20 := by
@@ -80,16 +80,16 @@ example : ((4 : ℝ) ^ 2 - 3 ^ 2 - 1 ^ 2) * 1 ^ 2 / (2 * 1) ≤ 1 * pa.timeCompo
 example : ((4 : ℝ) ^ 2 - 1 ^ 2 - 1 ^ 2) * 1 ^ 2 / (2 * 1) = 7 := by norm_num
 
 /-- Decay products of a mass-`5` particle at rest: mass `3` and a massless particle. -/
-noncomputable def p₁ : Lorentz.Vector 3 := fun μ => Sum.elim (fun _ => 17 / 5) ![8 / 5, 0, 0] μ
-noncomputable def p₂ : Lorentz.Vector 3 := fun μ => Sum.elim (fun _ => 8 / 5) ![-(8 / 5), 0, 0] μ
+private noncomputable def p₁ : Lorentz.Vector 3 := ⟨fun μ => Sum.elim (fun _ => 17 / 5) ![8 / 5, 0, 0] μ⟩
+private noncomputable def p₂ : Lorentz.Vector 3 := ⟨fun μ => Sum.elim (fun _ => 8 / 5) ![-(8 / 5), 0, 0] μ⟩
 
-theorem p₁_shell : ⟪p₁, p₁⟫ₘ = 3 ^ 2 * 1 ^ 2 := by
+private theorem p₁_shell : ⟪p₁, p₁⟫ₘ = 3 ^ 2 * 1 ^ 2 := by
   rw [minkowskiProduct_toCoord, Fin.sum_univ_three]; simp [p₁]; norm_num
 
-theorem p₂_shell : ⟪p₂, p₂⟫ₘ = 0 ^ 2 * 1 ^ 2 := by
+private theorem p₂_shell : ⟪p₂, p₂⟫ₘ = 0 ^ 2 * 1 ^ 2 := by
   rw [minkowskiProduct_toCoord, Fin.sum_univ_three]; simp [p₂]
 
-theorem decay_cons : fourMomentum 5 1 0 = p₁ + p₂ := by
+private theorem decay_cons : fourMomentum 5 1 0 = p₁ + p₂ := by
   apply Lorentz.Vector.ext_of_apply
   intro μ
   rcases μ with i | i
@@ -98,7 +98,7 @@ theorem decay_cons : fourMomentum 5 1 0 = p₁ + p₂ := by
   · fin_cases i <;> simp [apply_add, p₁, p₂, fourMomentum, momentum]
 
 /-- Test 4: `twoBodyMomentum 5 3 0 = √256 / 10 = 8/5`. -/
-theorem twoBodyMomentum_5_3_0 : twoBodyMomentum 5 3 0 = 8 / 5 := by
+private theorem twoBodyMomentum_5_3_0 : twoBodyMomentum 5 3 0 = 8 / 5 := by
   rw [twoBodyMomentum, show ((5 : ℝ) ^ 2 - (3 + 0) ^ 2) * (5 ^ 2 - (3 - 0) ^ 2) = 16 ^ 2 by norm_num,
     Real.sqrt_sq (by norm_num)]
   norm_num
@@ -120,7 +120,8 @@ example : ‖p₁.spatialPart‖ = 8 / 5 := by
 /-- Test 3: the explicit decay is future-directed, so `exists_twoBody_iff` gives `3 + 0 ≤ 5`. -/
 example : (3 : ℝ) + 0 ≤ 5 :=
   (exists_twoBody_iff one_pos (by norm_num) (by norm_num) le_rfl).1
-    ⟨p₁, p₂, p₁_shell, p₂_shell, by simp [p₁]; norm_num, by simp [p₂]; norm_num, decay_cons⟩
+    ⟨p₁, p₂, p₁_shell, p₂_shell, by simp [p₁, Lorentz.Vector.timeComponent]; norm_num,
+      by simp [p₂, Lorentz.Vector.timeComponent]; norm_num, decay_cons⟩
 
 /-- Below threshold: masses `3` and `3` cannot share `(5, 0⃗)`. -/
 example : ¬ ∃ q₁ q₂ : Lorentz.Vector 3, ⟪q₁, q₁⟫ₘ = 3 ^ 2 * 1 ^ 2 ∧ ⟪q₂, q₂⟫ₘ = 3 ^ 2 * 1 ^ 2 ∧

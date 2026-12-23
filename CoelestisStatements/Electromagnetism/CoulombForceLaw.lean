@@ -22,7 +22,7 @@ Proof sketch: scalar-multiplication algebra, `‖r₂ - r₁‖ = ‖r₁ - r₂
 `⟪v, v⟫ = ‖v‖²`.
 
 Not covered: the integral Gauss flux theorem (the flux through a sphere centred on the charge is
-Atlas EL-48), off-centre or non-spherical surfaces, superposition of many charges, media with
+Atlas EL-47), off-centre or non-spherical surfaces, superposition of many charges, media with
 `ε ≠ ε₀`, and the experimental content of Coulomb's law.
 
 Catalogue parent: EL-02. Written by Claude Opus 5.5 medium.

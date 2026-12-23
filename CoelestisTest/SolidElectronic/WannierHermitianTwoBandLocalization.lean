@@ -23,4 +23,19 @@ example :
   have hs : Complex.sqrt 1 = 1 := by simp [Complex.sqrt]
   simpa [wannierHermitianReflection, hs] using hg x
 
+private theorem expNegI_periodic :
+    Function.Periodic (fun z : ℂ => Complex.exp (-Complex.I * z)) (2 * Real.pi : ℂ) := by
+  intro z
+  simp only
+  rw [mul_add, Complex.exp_add]
+  have h : -Complex.I * (2 * (Real.pi : ℂ)) = -(2 * Real.pi * Complex.I) := by ring
+  rw [h, Complex.exp_neg, Complex.exp_two_pi_mul_I, inv_one, mul_one]
+
+/-- The dispersing Hermitian model `a ≡ 1`, `b(z) = e^{−iz}` has a global normalized lower-band
+gauge with exponentially decaying Wannier coefficients. -/
+example := wannier_hermitian_two_band_exponential (fun _ => 1)
+  (fun z => Complex.exp (-Complex.I * z))
+  (differentiable_const _) (Complex.differentiable_exp.comp (differentiable_id.const_mul _))
+  (fun _ => rfl) expNegI_periodic (fun _ => by simp) (fun _ => Or.inl one_ne_zero)
+
 end CoelestisTest.SolidElectronic

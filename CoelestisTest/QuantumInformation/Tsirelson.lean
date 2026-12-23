@@ -6,8 +6,11 @@ import Coelestis.QuantumInformation.Tsirelson
 On a pair of one-dimensional systems, Alice always returns `true` and Bob
 always returns `false`. The deterministic POVMs realize a normalized quantum
 behavior with CHSH value −2. The PR-box check tests an anticorrelated outcome
-at the settings pair (1, 1).
+at the settings pair (1, 1). Known answers for Alice's axes: setting 0 is Pauli Z and
+setting 1 is Pauli X, checked entrywise, and both square to the identity.
 -/
+
+set_option autoImplicit false
 
 namespace Coelestis.QuantumInformation
 
@@ -66,5 +69,21 @@ example : ∃ p : CHSHBehavior, IsQuantum p ∧ ¬ IsLocal p := by
   have hroot : 1 < Real.sqrt 2 := by
     exact (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
   linarith
+
+section AliceAxes
+
+open Singlet.Witness
+
+/-- Known answer: `aliceAxis 0 = σ_z` has `⟨1|σ_z|1⟩ = -1`, and `aliceAxis 1 = σ_x` has
+`⟨0|σ_x|1⟩ = 1`. -/
+example : aliceAxis 0 true true = -1 ∧ aliceAxis 0 false true = 0 ∧
+    aliceAxis 1 false true = 1 ∧ aliceAxis 1 true true = 0 := by
+  simp [aliceAxis, QIT.TwoQubit.sigmaZ, QIT.TwoQubit.sigmaX]
+
+/-- Both of Alice's observables square to the identity. -/
+example : aliceAxis 0 * aliceAxis 0 = 1 ∧ aliceAxis 1 * aliceAxis 1 = 1 :=
+  ⟨aliceAxis_square 0, aliceAxis_square 1⟩
+
+end AliceAxes
 
 end Coelestis.QuantumInformation

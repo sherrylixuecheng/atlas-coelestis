@@ -2,8 +2,6 @@ import TetraStereo.OneCenter.LocalizedUniqueNearestRule5Direction
 import TetraStereo.OneCenter.LocalizedActualKeyTiePhysicalTransport
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -420,7 +418,7 @@ theorem exists_actualSlot_compoundReading_descriptor_ne_of_physicalAtom
       (ActualReaderPhysicalBranchInverse.topTarget_current input c)
   obtain ⟨index, ligandEq⟩ :=
     (input.certified.detectedOneCenterMolecule center).ligandAtom_surjective
-      oAtom (by simpa [center] using! adjacent)
+      oAtom (by have simplified := adjacent; simp [center] at simplified ⊢; exact simplified)
   have ligandEq' : input.certified.canonicalLigandAtom center index = oAtom := ligandEq
   let slot : Fin 4 := alpha.symm index
   have oObserved : (frame.cursorAt slot).occurrence.1.node.current? = some oAtom := by

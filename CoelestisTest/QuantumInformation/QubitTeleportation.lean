@@ -20,14 +20,14 @@ namespace Coelestis.QuantumInformation.Test
 open Coelestis.QuantumInformation Matrix
 
 /-- The computational basis state `|0⟩`. -/
-def ket0 : Fin 2 → ℂ := ![1, 0]
+private def ket0 : Fin 2 → ℂ := ![1, 0]
 
 /-- The state `|+⟩ = (|0⟩ + |1⟩)/√2`. -/
-noncomputable def ketPlus : Fin 2 → ℂ := ![1 / (Real.sqrt 2 : ℂ), 1 / (Real.sqrt 2 : ℂ)]
+private noncomputable def ketPlus : Fin 2 → ℂ := ![1 / (Real.sqrt 2 : ℂ), 1 / (Real.sqrt 2 : ℂ)]
 
-lemma ket0_norm : ∑ i, ‖ket0 i‖ ^ 2 = 1 := by simp [ket0, Fin.sum_univ_two]
+private lemma ket0_norm : ∑ i, ‖ket0 i‖ ^ 2 = 1 := by simp [ket0, Fin.sum_univ_two]
 
-lemma ketPlus_norm : ∑ i, ‖ketPlus i‖ ^ 2 = 1 := by
+private lemma ketPlus_norm : ∑ i, ‖ketPlus i‖ ^ 2 = 1 := by
   have h : ‖(1 / (Real.sqrt 2 : ℂ))‖ ^ 2 = 1 / 2 := by
     rw [norm_div, norm_one, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg (Real.sqrt_nonneg 2), div_pow, Real.sq_sqrt (by norm_num)]

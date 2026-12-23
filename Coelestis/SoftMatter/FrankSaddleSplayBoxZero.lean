@@ -1,6 +1,6 @@
 import Coelestis.SoftMatter.FrankFrameBoundary
 
-/-! PS-15 · Zero-gradient Cartesian-box saddle-splay flux. -/
+/-! PS-74 · Zero-gradient Cartesian-box saddle-splay flux (part of PS-15). -/
 
 set_option autoImplicit false
 open Matrix MeasureTheory Set

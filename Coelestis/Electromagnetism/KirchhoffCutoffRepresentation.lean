@@ -28,7 +28,7 @@ Setting and assumptions.
   products of the coordinate partial derivatives (no complex conjugation).
 * `G 0 = 0` by Lean's division convention; this point has measure zero.
 
-Proof sketch. Apply the fundamental-solution identity of EL-58
+Proof sketch. Apply the fundamental-solution identity of EL-57
 (`helmholtzGreen3_fundamental_solution`) to the test function `φ(y) = χ(x₀+y) u(x₀+y)`. The
 Laplacian commutes with translation, the product rule gives
 `Δ(χu) + k²χu = χ(Δu + k²u) + 2∇χ·∇u + uΔχ`, and the first term vanishes everywhere because

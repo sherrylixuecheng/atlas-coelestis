@@ -263,9 +263,9 @@ theorem isometric_spaceForm (k : ℝ) {E : Type*} [NormedAddCommGroup E] [Normed
     ball_subset_ball (min_le_right _ _) (mem_ball_snd hq)
   have hb₂ : ∀ q ∈ ball ((0 : Idx → ℝ), (0 : Fin 3 → ℝ)) (min A₂ (1 / (|k| + 1))), ψ k q.2 ≠ 0 := by
     intro q hq
-    have h1 := mem_ball_snd hq
-    have h2 : q.2 ∈ ball (0 : Fin 3 → ℝ) (1 / (|k| + 1)) := ball_subset_ball (min_le_right _ _) h1
-    exact psi_ne_zero_of_mem_ball k h2
+    have hq₂ := mem_ball_snd hq
+    dsimp only at hq₂
+    exact psi_ne_zero_of_mem_ball k (ball_subset_ball (min_le_right _ _) hq₂)
   set c := G p (Y (.inl 0) p) (Y (.inl 0) p)
   have hΓ : gramAt G Y p = c • gramAt (metric k) (SpaceForm.X k) 0 := by
     rw [spaceForm_gram_zero]

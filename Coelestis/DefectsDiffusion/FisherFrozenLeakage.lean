@@ -11,7 +11,7 @@ Gaussian profile in the transverse similarity coordinate is normalized by
 √π. Its wall gradient gives the one-face Fick flux; two equal faces enter
 the stationary slab balance. DD-06 supplies the heat equation, boundary
 conditions and far-field behaviour of the transverse profile. This derives
-the coefficient used by DD-17.
+the coefficient used by DD-16.
 The fully time-dependent coupled diffusion equation and an estimate of the
 freezing error remain unproved.
 

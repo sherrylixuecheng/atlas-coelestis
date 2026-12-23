@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
 
 /-!
-# EL-46 · Outgoing Lorentz reciprocity flux
+# EL-54 (scoped result for EL-45) · Outgoing Lorentz reciprocity flux
 
 For complex phasors on an enclosing sphere, the normal flux pairs each
 `n × E` with the other magnetic field. Subtract the common impedance times

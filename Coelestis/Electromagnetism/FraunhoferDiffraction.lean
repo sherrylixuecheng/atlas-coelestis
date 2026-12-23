@@ -2,7 +2,7 @@ import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
-# Scalar Fraunhofer diffraction from the paraxial Fresnel kernel (EL-44)
+# Scalar Fraunhofer diffraction from the paraxial Fresnel kernel (EL-43)
 
 The aperture is a complex field on the Euclidean plane, extended by zero outside the aperture.
 The scalar monochromatic model assumes the paraxial Fresnel kernel, with quadratic phase

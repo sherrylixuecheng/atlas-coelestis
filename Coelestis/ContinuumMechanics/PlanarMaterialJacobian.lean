@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
 /-!
-# Planar material Jacobian evolution (FL-47)
+# Planar material Jacobian evolution (FL-46)
 
 At a fixed material point, the planar deformation gradient F is differentiable
 entry by entry, with the linearized flow equation F′ = LF, where L is the spatial

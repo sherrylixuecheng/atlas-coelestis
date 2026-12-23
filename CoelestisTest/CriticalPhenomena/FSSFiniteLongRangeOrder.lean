@@ -36,7 +36,7 @@ example : fssLROAngle (1 : ZMod 2) = Real.pi := by
   ring
 
 /-- Known answer: `λ_1 = 2(1 - cos π) = 4` on `(ZMod 2)^1`. -/
-theorem lroEigenvalue_two : fssLROEigenvalue (fun _ : Fin 1 => (1 : ZMod 2)) = 4 := by
+private theorem lroEigenvalue_two : fssLROEigenvalue (fun _ : Fin 1 => (1 : ZMod 2)) = 4 := by
   classical
   unfold fssLROEigenvalue
   rw [← (Equiv.funUnique (Fin 1) (ZMod 2)).symm.sum_comp]

@@ -2,7 +2,7 @@ import FermionicLean.Fock.Majorana
 import Mathlib
 
 /-!
-# Arbitrary-length Jordan–Wigner reduction of the transverse-field Ising chain (CD-24)
+# Arbitrary-length Jordan–Wigner reduction of the transverse-field Ising chain (CD-23)
 
 Use the imported FermionicLean spin basis and Majorana matrices. At any
 site, the same-site Majorana product gives the transverse Pauli term.

@@ -25,35 +25,35 @@ namespace Coelestis.GeneralRelativity.Test
 /-! ## Flat plane -/
 
 /-- Straight lines through the origin, `x(t, s) = (t, t s)`. -/
-def fan (q : ℝ × ℝ) : Fin 2 → ℝ := ![q.1, q.1 * q.2]
+private def fan (q : ℝ × ℝ) : Fin 2 → ℝ := ![q.1, q.1 * q.2]
 
 /-- The constant Euclidean metric on `ℝ²`. -/
-def flatMetric : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ := fun _ => 1
+private def flatMetric : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ := fun _ => 1
 
-theorem flatMetric_isCoordMetric : IsCoordMetric flatMetric univ :=
+private theorem flatMetric_isCoordMetric : IsCoordMetric flatMetric univ :=
   isCoordMetric_const (G := 1) Matrix.transpose_one (by rw [Matrix.det_one]; exact isUnit_one)
 
-theorem christoffel_flat (k i j : Fin 2) : christoffel flatMetric k i j = fun _ => 0 :=
+private theorem christoffel_flat (k i j : Fin 2) : christoffel flatMetric k i j = fun _ => 0 :=
   christoffel_const 1 k i j
 
-theorem riemann_flat (ρ σ μ ν : Fin 2) (x : Fin 2 → ℝ) : riemann flatMetric ρ σ μ ν x = 0 :=
+private theorem riemann_flat (ρ σ μ ν : Fin 2) (x : Fin 2 → ℝ) : riemann flatMetric ρ σ μ ν x = 0 :=
   riemann_const 1 ρ σ μ ν x
 
-theorem tangentT_fan (q : ℝ × ℝ) : tangentT fan q = ![1, q.2] := by
+private theorem tangentT_fan (q : ℝ × ℝ) : tangentT fan q = ![1, q.2] := by
   ext k; fin_cases k <;> simp [tangentT, fan]
 
-theorem deviationJ_fan (q : ℝ × ℝ) : deviationJ fan q = ![0, q.1] := by
+private theorem deviationJ_fan (q : ℝ × ℝ) : deviationJ fan q = ![0, q.1] := by
   ext k; fin_cases k <;> simp [deviationJ, fan]
 
-theorem fan_contDiff : ContDiffOn ℝ 3 fan univ :=
+private theorem fan_contDiff : ContDiffOn ℝ 3 fan univ :=
   (contDiff_pi.2 fun k => by fin_cases k <;> simp [fan] <;> fun_prop).contDiffOn
 
-theorem fan_geodesic (q : ℝ × ℝ) : covDt flatMetric fan (tangentT fan) q = 0 := by
+private theorem fan_geodesic (q : ℝ × ℝ) : covDt flatMetric fan (tangentT fan) q = 0 := by
   ext k
   simp [covDt, christoffel_flat, tangentT_fan]
 
 /-- Flat known answer: the deviation of straight lines grows linearly, `D_t D_t J = 0`. -/
-theorem flat_jacobi (q : ℝ × ℝ) :
+private theorem flat_jacobi (q : ℝ × ℝ) :
     covDt flatMetric fan (covDt flatMetric fan (deviationJ fan)) q = 0 := by
   rw [jacobi_equation flatMetric_isCoordMetric isOpen_univ fan_contDiff (fun _ _ => mem_univ _)
     (fun q _ => fan_geodesic q) (mem_univ q)]
@@ -63,33 +63,33 @@ theorem flat_jacobi (q : ℝ × ℝ) :
 /-! ## Unit sphere -/
 
 /-- Diagonal entries `(1, sin² θ)` of the round metric in the chart `(θ, φ)`. -/
-def sphereD (y : Fin 2 → ℝ) : Fin 2 → ℝ := ![1, sin (y 0) ^ 2]
+private def sphereD (y : Fin 2 → ℝ) : Fin 2 → ℝ := ![1, sin (y 0) ^ 2]
 
 /-- The round metric `dθ² + sin² θ dφ²` of the unit sphere. -/
-def sphereMetric (y : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ := diagonal (sphereD y)
+private def sphereMetric (y : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ := diagonal (sphereD y)
 
 /-- The chart `0 < θ < π`. -/
-def sphereChart : Set (Fin 2 → ℝ) := {y | 0 < y 0 ∧ y 0 < π}
+private def sphereChart : Set (Fin 2 → ℝ) := {y | 0 < y 0 ∧ y 0 < π}
 
 /-- Meridians `φ = s`, parametrized by arc length `θ = t`. -/
-def meridians (q : ℝ × ℝ) : Fin 2 → ℝ := ![q.1, q.2]
+private def meridians (q : ℝ × ℝ) : Fin 2 → ℝ := ![q.1, q.2]
 
 /-- Parameters whose meridian point lies in the chart. -/
-def meridianDomain : Set (ℝ × ℝ) := {q | 0 < q.1 ∧ q.1 < π}
+private def meridianDomain : Set (ℝ × ℝ) := {q | 0 < q.1 ∧ q.1 < π}
 
-theorem sphereChart_isOpen : IsOpen sphereChart :=
+private theorem sphereChart_isOpen : IsOpen sphereChart :=
   isOpen_Ioo.preimage (continuous_apply 0)
 
-theorem meridianDomain_isOpen : IsOpen meridianDomain :=
+private theorem meridianDomain_isOpen : IsOpen meridianDomain :=
   isOpen_Ioo.preimage continuous_fst
 
-theorem sphereD_ne {y : Fin 2 → ℝ} (hy : y ∈ sphereChart) (i : Fin 2) : sphereD y i ≠ 0 := by
+private theorem sphereD_ne {y : Fin 2 → ℝ} (hy : y ∈ sphereChart) (i : Fin 2) : sphereD y i ≠ 0 := by
   have := sin_pos_of_pos_of_lt_pi hy.1 hy.2
   fin_cases i
   · simp [sphereD]
   · simpa [sphereD] using this.ne'
 
-theorem sphereMetric_isCoordMetric : IsCoordMetric sphereMetric sphereChart :=
+private theorem sphereMetric_isCoordMetric : IsCoordMetric sphereMetric sphereChart :=
   isCoordMetric_diagonal sphereD sphereChart_isOpen
     (fun i => by
       fin_cases i
@@ -98,7 +98,7 @@ theorem sphereMetric_isCoordMetric : IsCoordMetric sphereMetric sphereChart :=
           (by fun_prop : ContDiff ℝ ∞ fun y : Fin 2 → ℝ => sin (y 0) ^ 2).contDiffOn)
     (fun _ hy i => sphereD_ne hy i)
 
-theorem pd_sin_sq (y : Fin 2 → ℝ) (j : Fin 2) :
+private theorem pd_sin_sq (y : Fin 2 → ℝ) (j : Fin 2) :
     pd j (fun y : Fin 2 → ℝ => sin (y 0) ^ 2) y =
       if j = 0 then 2 * sin (y 0) * cos (y 0) else 0 := by
   have h : HasFDerivAt (fun y : Fin 2 → ℝ => sin (y 0) ^ 2) _ y :=
@@ -108,7 +108,7 @@ theorem pd_sin_sq (y : Fin 2 → ℝ) (j : Fin 2) :
 
 /-- Christoffel symbols of the round sphere: `Γ^θ_{φφ} = −sin θ cos θ`,
 `Γ^φ_{θφ} = Γ^φ_{φθ} = cot θ`, all others zero. -/
-theorem sphere_christoffel {y : Fin 2 → ℝ} (hy : y ∈ sphereChart) (k i j : Fin 2) :
+private theorem sphere_christoffel {y : Fin 2 → ℝ} (hy : y ∈ sphereChart) (k i j : Fin 2) :
     christoffel sphereMetric k i j y =
       if k = 0 ∧ i = 1 ∧ j = 1 then -(sin (y 0) * cos (y 0))
       else if k = 1 ∧ ((i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0)) then cos (y 0) / sin (y 0)
@@ -120,26 +120,26 @@ theorem sphere_christoffel {y : Fin 2 → ℝ} (hy : y ∈ sphereChart) (k i j :
   fin_cases k <;> fin_cases i <;> fin_cases j <;>
     simp [sphereD, pd_sin_sq, pd_const] <;> field_simp
 
-theorem tangentT_meridians (q : ℝ × ℝ) : tangentT meridians q = ![1, 0] := by
+private theorem tangentT_meridians (q : ℝ × ℝ) : tangentT meridians q = ![1, 0] := by
   ext k; fin_cases k <;> simp [tangentT, meridians]
 
-theorem deviationJ_meridians (q : ℝ × ℝ) : deviationJ meridians q = ![0, 1] := by
+private theorem deviationJ_meridians (q : ℝ × ℝ) : deviationJ meridians q = ![0, 1] := by
   ext k; fin_cases k <;> simp [deviationJ, meridians]
 
-theorem meridians_zero (q : ℝ × ℝ) : meridians q 0 = q.1 := rfl
+private theorem meridians_zero (q : ℝ × ℝ) : meridians q 0 = q.1 := rfl
 
-theorem meridians_mem {q : ℝ × ℝ} (hq : q ∈ meridianDomain) : meridians q ∈ sphereChart := by
+private theorem meridians_mem {q : ℝ × ℝ} (hq : q ∈ meridianDomain) : meridians q ∈ sphereChart := by
   simpa [sphereChart, meridians, meridianDomain] using hq
 
-theorem meridians_contDiff : ContDiffOn ℝ 3 meridians meridianDomain :=
+private theorem meridians_contDiff : ContDiffOn ℝ 3 meridians meridianDomain :=
   (contDiff_pi.2 fun k => by fin_cases k <;> simp [meridians] <;> fun_prop).contDiffOn
 
-theorem meridians_geodesic {q : ℝ × ℝ} (hq : q ∈ meridianDomain) :
+private theorem meridians_geodesic {q : ℝ × ℝ} (hq : q ∈ meridianDomain) :
     covDt sphereMetric meridians (tangentT meridians) q = 0 := by
   ext k
   simp [covDt, tangentT_meridians, Fin.sum_univ_two, sphere_christoffel (meridians_mem hq), meridians_zero]
 
-theorem covDt_deviationJ_meridians {q : ℝ × ℝ} (hq : q ∈ meridianDomain) :
+private theorem covDt_deviationJ_meridians {q : ℝ × ℝ} (hq : q ∈ meridianDomain) :
     covDt sphereMetric meridians (deviationJ meridians) q = ![0, cos q.1 / sin q.1] := by
   ext k
   fin_cases k <;>
@@ -148,7 +148,7 @@ theorem covDt_deviationJ_meridians {q : ℝ × ℝ} (hq : q ∈ meridianDomain) 
 
 /-- Sphere known answer: along the meridians the normal Jacobi field `J = ∂_φ` obeys
 `D_t D_t J = −K J` with `K = 1`. -/
-theorem sphere_jacobi_known {p : ℝ × ℝ} (hp : p ∈ meridianDomain) :
+private theorem sphere_jacobi_known {p : ℝ × ℝ} (hp : p ∈ meridianDomain) :
     covDt sphereMetric meridians (covDt sphereMetric meridians (deviationJ meridians)) p =
       -deviationJ meridians p := by
   have hs := sin_pos_of_pos_of_lt_pi hp.1 hp.2
@@ -169,7 +169,7 @@ theorem sphere_jacobi_known {p : ℝ × ℝ} (hp : p ∈ meridianDomain) :
 
 /-- The theorem applies to the meridians, and with the direct computation it gives
 `R(J, T) T = J`: sectional curvature one. -/
-theorem sphere_curvature_term {p : ℝ × ℝ} (hp : p ∈ meridianDomain) (ρ : Fin 2) :
+private theorem sphere_curvature_term {p : ℝ × ℝ} (hp : p ∈ meridianDomain) (ρ : Fin 2) :
     ∑ σ, ∑ μ, ∑ ν, riemann sphereMetric ρ σ μ ν (meridians p) * tangentT meridians p σ *
       deviationJ meridians p μ * tangentT meridians p ν = deviationJ meridians p ρ := by
   have h := jacobi_equation sphereMetric_isCoordMetric meridianDomain_isOpen meridians_contDiff

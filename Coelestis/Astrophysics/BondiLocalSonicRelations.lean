@@ -1,6 +1,16 @@
 import Coelestis.Astrophysics.BondiPolytropic
 import Coelestis.Astrophysics.BondiPolytropicSonicSlope
 
+/-!
+# AC-39 · Local polytropic Bondi sonic relations
+
+Scope-closed proof of the local Bondi contract for `1 < γ < 5/3`: the
+continuity and Bernoulli identities plus a positive differentiable sonic
+crossing determine the local sonic radius, density and mass flux, while a
+supplied normalized critical Mach branch has the stated sonic slope. This
+does not construct a global transonic flow or prove far-field matching.
+-/
+
 namespace Coelestis.Astrophysics
 
 theorem bondi_local_polytropic_sonic_relations {G M γ c ρinf Mdot : ℝ} {ρ v : ℝ → ℝ}

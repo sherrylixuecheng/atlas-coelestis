@@ -47,7 +47,7 @@ private theorem Uharm_strictMin : ∀ᶠ x in 𝓝[≠] (0 : EuclideanSpace ℝ 
   positivity
 
 /-- Test 1: the harmonic oscillation solves Newton's equation with `m = 1`, `U = ½|x|²`. -/
-theorem oscillation_isNewtonSolution :
+private theorem oscillation_isNewtonSolution :
     IsNewtonSolution 1 Uharm (fun t => Real.cos t • e₀) (fun t => (-Real.sin t) • e₀) := by
   intro t
   refine ⟨?_, ?_⟩

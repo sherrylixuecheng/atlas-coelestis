@@ -22,11 +22,6 @@ example (d : ℕ) (hZ : (0 : Matrix (Fin d) (Fin d) ℂ).IsHermitian) :
   have hEach : ∀ i, hZ.eigenvalues i = 0 := fun i => congrFun hZero i
   simp only [spectralVonNeumannEntropy, hEach, Real.negMulLog_zero, Finset.sum_const_zero]
 
-/-- The density-matrix hypotheses hold together for the `1 × 1` identity. -/
-example : (1 : Matrix (Fin 1) (Fin 1) ℂ).PosSemidef ∧
-    (1 : Matrix (Fin 1) (Fin 1) ℂ).trace = 1 :=
-  ⟨Matrix.PosSemidef.one, by simp [Matrix.trace_one]⟩
-
 /-- The one-dimensional state has zero entropy, by the two bounds. -/
 example : spectralVonNeumannEntropy
     (Matrix.isHermitian_one : (1 : Matrix (Fin 1) (Fin 1) ℂ).IsHermitian) = 0 := by
@@ -43,5 +38,28 @@ example (d : ℕ) (ρ : Matrix (Fin d) (Fin d) ℂ) (hρ : ρ.IsHermitian)
     (hConj : ((1 : Matrix (Fin d) (Fin d) ℂ) * ρ * star 1).IsHermitian) :
     spectralVonNeumannEntropy hConj = spectralVonNeumannEntropy hρ :=
   spectralVonNeumannEntropy_unitary_conj hρ (Submonoid.one_mem _) hConj
+
+/-- The qubit state `diag(1/3, 2/3)` is a density matrix. -/
+private theorem diag_psd : (Matrix.diagonal ![(1 / 3 : ℂ), 2 / 3]).PosSemidef :=
+  Matrix.PosSemidef.diagonal (fun i => by fin_cases i <;> simp [Complex.le_def] <;> norm_num)
+
+private theorem diag_trace : (Matrix.diagonal ![(1 / 3 : ℂ), 2 / 3]).trace = 1 := by
+  simp [Matrix.trace_diagonal, Fin.sum_univ_two]
+  norm_num
+
+/-- A mixed qubit state: both bounds apply, `0 ≤ S ≤ log 2`. -/
+example : 0 ≤ spectralVonNeumannEntropy diag_psd.isHermitian ∧
+    spectralVonNeumannEntropy diag_psd.isHermitian ≤ Real.log 2 := by
+  refine ⟨spectralVonNeumannEntropy_nonneg _ diag_psd diag_trace, ?_⟩
+  simpa using spectralVonNeumannEntropy_le_log_dim diag_psd.isHermitian diag_psd diag_trace
+
+/-- Unitary invariance with the non-identity Pauli `X`, which swaps the two populations. -/
+example (hConj : (!![0, 1; 1, 0] * Matrix.diagonal ![(1 / 3 : ℂ), 2 / 3] *
+      star !![(0 : ℂ), 1; 1, 0]).IsHermitian) :
+    spectralVonNeumannEntropy hConj = spectralVonNeumannEntropy diag_psd.isHermitian := by
+  apply spectralVonNeumannEntropy_unitary_conj
+  rw [Matrix.mem_unitaryGroup_iff]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose]
 
 end Coelestis.QuantumInformation.Test

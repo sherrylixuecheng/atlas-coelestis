@@ -3,7 +3,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
-# Radius-ratio rule: limiting cation/anion radius ratios from contact geometry
+# IC-13 · Radius-ratio rule: limiting cation/anion radius ratios from contact geometry
 
 **Theory.** In the hard-sphere picture of an ionic crystal (Pauling's first rule), a cation of
 radius `r⁺` is surrounded by anions of radius `r⁻` whose centres sit at the vertices of a

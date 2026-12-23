@@ -31,7 +31,6 @@ theorem kubo_finite_window_spectral_bridge
       demodulatedDipole (kuboPhaseDipole X ω₀) ν ω t‖ ^ 2) : ℂ) ∂P) =
       ∫ u : ℝ, (↑(max (T - |u|) 0) : ℂ) *
         (dipolePeriodogramPhase ν u * kuboCovarianceKernel ω₀ Δ τ u) := by
-  exact stationary_expected_periodogram_lag P (kuboPhaseDipole X ω₀)
-    (kuboCovarianceKernel ω₀ Δ τ) ν T hJoint hStationary
+  sorry
 
 end Coelestis.Spectroscopy

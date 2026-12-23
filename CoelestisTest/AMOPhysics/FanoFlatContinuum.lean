@@ -1,6 +1,6 @@
 import Coelestis.AMOPhysics.FanoFlatContinuum
 
-/-! AM-29 · A symmetric flat band has zero shift at its midpoint. -/
+/-! AM-28 · A symmetric flat band has zero shift at its midpoint. -/
 set_option autoImplicit false
 open Filter
 open scoped Topology

@@ -2,7 +2,7 @@ import Mathlib
 import Coelestis.AMOPhysics.StirapDetunedTransfer
 
 /-!
-# AM-20 · Resonant STIRAP for shaped pulses
+# AM-19 · Resonant STIRAP for shaped pulses
 
 On normalized time [0,1] let half the pump and Stokes Rabi frequencies
 be A Ω sin θ and A Ω cos θ. At zero detuning the amplitudes (x, −i c, y)
@@ -92,7 +92,7 @@ theorem stirap_shaped_limit {K : ℝ} (A : ℕ → ℝ) (ha : ∀ n, 0 < A n)
       (tendsto_const_nhds.div_atTop hlim) (fun n => (bound n).1) (fun n => (bound n).2)
   simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub h
 
-/-- Combining corollary (AM-20.3): with a regular one-photon detuning, the bare
+/-- Combining corollary (AM-19.3): with a regular one-photon detuning, the bare
 target-state population at the end of the pulse pair, written as
 |−sin θ(1) d(1) + cos θ(1) b(1)|² in the dark and bright amplitudes, tends to one
 as the common pulse scale A grows at fixed pulse shape and detuning profile. -/
@@ -121,9 +121,5 @@ theorem stirap_detuned_target_limit {K L : ℝ} (A : ℕ → ℝ) (hA : ∀ n, 0
   simp only [hθ1, Real.sin_pi_div_two, Real.cos_pi_div_two, neg_mul, one_mul,
     zero_mul, add_zero, even_two.neg_pow]
   exact h
-
-theorem stirap_shaped_transfer_error_nonneg {A K : ℝ} (hA : 0 < A) (hK : 0 ≤ K)
-    (y : ℝ) : 0 ≤ K / A + y ^ 2 := by
-  positivity
 
 end Coelestis.AMOPhysics

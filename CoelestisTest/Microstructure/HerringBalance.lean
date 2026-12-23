@@ -18,24 +18,24 @@ open InnerProductGeometry Real
 local notation "E²" => EuclideanSpace ℝ (Fin 2)
 
 /-- The 3-4-5 configuration. -/
-noncomputable def t₁ : E² := !₂[-3 / 5, -4 / 5]
-noncomputable def t₂ : E² := !₂[1, 0]
-noncomputable def t₃ : E² := !₂[0, 1]
+private noncomputable def t₁ : E² := !₂[-3 / 5, -4 / 5]
+private noncomputable def t₂ : E² := !₂[1, 0]
+private noncomputable def t₃ : E² := !₂[0, 1]
 
-theorem norm_t₁ : ‖t₁‖ = 1 := by
+private theorem norm_t₁ : ‖t₁‖ = 1 := by
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]; simp [t₁, Fin.sum_univ_two]; norm_num
 
-theorem norm_t₂ : ‖t₂‖ = 1 := by
+private theorem norm_t₂ : ‖t₂‖ = 1 := by
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]; simp [t₂, Fin.sum_univ_two]
 
-theorem norm_t₃ : ‖t₃‖ = 1 := by
+private theorem norm_t₃ : ‖t₃‖ = 1 := by
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]; simp [t₃, Fin.sum_univ_two]
 
-theorem balance_345 : (5 : ℝ) • t₁ + (3 : ℝ) • t₂ + (4 : ℝ) • t₃ = 0 := by
+private theorem balance_345 : (5 : ℝ) • t₁ + (3 : ℝ) • t₂ + (4 : ℝ) • t₃ = 0 := by
   ext i; fin_cases i <;> simp [t₁, t₂, t₃] <;> norm_num
 
 /-- Test 1a: the hypotheses of `herring_lami` hold for the 3-4-5 configuration. -/
-theorem nondeg_345 : 0 < sin (angle t₂ t₃) :=
+private theorem nondeg_345 : 0 < sin (angle t₂ t₃) :=
   (sin_dihedral_pos_iff 5 3 4 t₁ t₂ t₃ (by norm_num) (by norm_num) (by norm_num) norm_t₁ norm_t₂
     norm_t₃ balance_345).2 ⟨by norm_num, by norm_num, by norm_num⟩
 
@@ -48,7 +48,7 @@ example : ∃ t₁ t₂ t₃ : E², ‖t₁‖ = 1 ∧ ‖t₂‖ = 1 ∧ ‖t�
   exact ⟨a, b, c, ha, hb, hc, hbal⟩
 
 /-- Test 2a: the 3-4-5 case has a right angle opposite the tension 5. -/
-theorem right_angle_345 : angle t₂ t₃ = π / 2 := by
+private theorem right_angle_345 : angle t₂ t₃ = π / 2 := by
   have h := cos_dihedral_eq_of_balance 5 3 4 t₁ t₂ t₃ (by norm_num) (by norm_num) norm_t₁ norm_t₂
     norm_t₃ balance_345
   norm_num at h

@@ -692,8 +692,7 @@ private theorem liminf_viscousFormSq_lt_top_ae (𝔊 : R3GalerkinScheme) (F : R3
     fun n => viscousFormSq_curve_continuousOn 𝔊 F ν u₀ (κ (alPkg.φ n)) (galSeq (κ (alPkg.φ n)))
   have hgn_meas : ∀ n, AEMeasurable (fun t => ENNReal.ofReal (gn n t)) μ := by
     intro n; rw [hμ]
-    exact ((ContinuousOn.aemeasurable ((hgn_cont n).mono
-      (fun t (ht : t ∈ Set.Icc (0 : ℝ) T) => ht.1))
+    exact ((ContinuousOn.aemeasurable ((hgn_cont n).mono Set.Icc_subset_Ici_self)
       measurableSet_Icc)).ennreal_ofReal
   -- `reg_bound` gives `∫₀ᵀ gn n ≤ ν⁻¹·½‖u₀‖²` (rescale the `ν`-form).
   have hgn_int : ∀ n, ∫ s in (0 : ℝ)..T, gn n s ≤ ν⁻¹ * ((1 / 2 : ℝ) * ‖(u₀ : L2VF_R3)‖ ^ 2) := by

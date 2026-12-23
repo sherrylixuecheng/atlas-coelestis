@@ -1,16 +1,16 @@
-# Exact Apache-2.0 release closure; CD-27 reserved for this admission.
+# Exact Apache-2.0 release closure; CD-26 reserved for this admission.
 library = "HubbardMoments"
 commit = "68828a3248f465cd00a88ca6c12a0bf187cb0549"
 modules = ["HubbardMoments.Defs", "HubbardMoments.Torus", "HubbardMoments.FourthMoment.GraphCounts", "HubbardMoments.Combinatorics.Subsets", "HubbardMoments.SecondMoment", "HubbardMoments.FourthMoment.HardCoreBosons", "HubbardMoments.Fermions", "HubbardMoments.ProjectedHopping", "HubbardMoments.SchriefferWolff", "HubbardMoments.Hubbard", "HubbardMoments.FourthMoment.FermionSigns", "HubbardMoments.FourthMoment.FermionPaths", "HubbardMoments.FourthMoment.FermionValues", "HubbardMoments.FourthMoment.FermionDelta", "HubbardMoments.FourthMoment.SpinCounts", "HubbardMoments.FourthMoment.FermionMoment", "HubbardMoments.FourthMoment.TorusMoment"]
 direction = 43
-id = "CD-27"
+id = "CD-26"
 name = "Projected Hubbard hopping: exact fourth spectral moment on a finite square torus"
 status = "imported"
 setting = "finite-dim"
 note = "Spin-1/2 fermions with no double occupancy, fixed up/down populations, uniform real hopping t and zero Peierls phases. The fourth moment is the normalized finite configuration-block trace Tr(H_B^4)/|B|. Covers L=3 or L>=5 with total occupation <=L^2, plus a separate L=4 formula and seven exact table values. This is the projected infinite-U hopping model; no finite-U Hubbard spectrum, thermodynamic limit, or ground-state theorem is asserted. Human scientific review remains pending."
 
 [[proposition]]
-id = "CD-27.1"
+id = "CD-26.1"
 module = "HubbardMoments.FourthMoment.TorusMoment"
 lean = "HubbardMoments.fourthMoment_projectedHubbard_torus"
 name = "Exact fourth moment of projected spin-1/2 Hubbard hopping on an L by L square torus for L=3 or L>=5"
@@ -21,7 +21,7 @@ role = "result"
 title = "accurate"
 
 [[proposition]]
-id = "CD-27.2"
+id = "CD-26.2"
 module = "HubbardMoments.FourthMoment.TorusMoment"
 lean = "HubbardMoments.fourthMoment_torus_four"
 name = "Exact fourth moment on the 4 by 4 torus with its additional four-cycles"
@@ -32,7 +32,7 @@ role = "result"
 title = "accurate"
 
 [[proposition]]
-id = "CD-27.3"
+id = "CD-26.3"
 module = "HubbardMoments.FourthMoment.TorusMoment"
 lean = "HubbardMoments.fourthMoment_projectedHubbard_torus_four_table"
 name = "Seven exact fourth-moment values for two to four fermions on the 4 by 4 torus"

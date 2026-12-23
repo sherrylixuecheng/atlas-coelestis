@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Debye–Waller factor for Gaussian thermal displacements
+# SS-39 · Debye–Waller factor for Gaussian thermal displacements
 
 **Theory.** If an atom is displaced from its lattice site by a random vector u, the coherent
 (Bragg) scattering amplitude at scattering vector q is multiplied by ⟨exp(i q·u)⟩. For a

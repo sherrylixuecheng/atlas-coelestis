@@ -2,7 +2,7 @@ import CoelestisStatements.ClassicalMechanics.LiouvilleArnoldRadial
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 
 /-!
-# Fixed-frequency tori under separable action perturbations
+# CM-37 · Fixed-frequency tori under separable action perturbations
 
 This integrable special case of torus persistence concerns the perturbed radial
 Hamiltonian with summands `K i (Iᵢ) + ε * P i (Iᵢ)`, where `Iᵢ = (qᵢ² + pᵢ²) / 2`.

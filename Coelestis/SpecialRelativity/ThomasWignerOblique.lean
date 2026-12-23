@@ -43,7 +43,7 @@ oblique boosts (proved only for perpendicular boosts in SR-11); conjugation by a
 put the first boost on another axis; 3+1 dimensions; Thomas precession of an accelerated frame
 and its small-velocity limit.
 
-Catalogue id: SR-11 extension (proposed; not registered). Written by Claude Opus 5.5 medium.
+Catalogue id: SR-24 (extension of SR-11). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false
@@ -51,19 +51,6 @@ set_option autoImplicit false
 namespace Coelestis.SpecialRelativity
 
 open Matrix
-
-private theorem sq_lt_one_of_abs_lt' {v : ℝ} (hv : |v| < 1) : v ^ 2 < 1 := by
-  have := sq_lt_sq' (abs_lt.mp hv).1 (abs_lt.mp hv).2
-  simpa using this
-
-private theorem planeGamma_pos_rel {wx wy : ℝ} (hw : wx ^ 2 + wy ^ 2 < 1) :
-    0 < planeGamma wx wy ∧ planeGamma wx wy ^ 2 * (1 - (wx ^ 2 + wy ^ 2)) = 1 := by
-  have hpos : 0 < 1 - (wx ^ 2 + wy ^ 2) := by linarith
-  have hs := Real.sqrt_pos.mpr hpos
-  refine ⟨by unfold planeGamma; positivity, ?_⟩
-  unfold planeGamma
-  rw [div_pow, Real.sq_sqrt hpos.le]
-  field_simp
 
 private theorem one_add_dot_pos {v₁ v₂ c : ℝ} (hv₁ : |v₁| < 1) (hv₂ : |v₂| < 1) (hc : |c| ≤ 1) :
     0 < 1 + v₁ * v₂ * c := by
@@ -284,10 +271,10 @@ theorem thomasWigner_oblique_velocity {v₁ v₂ φ : ℝ} (hv₁ : |v₁| < 1) 
       planeGamma ((v₁ + v₂ * Real.cos φ) / (1 + v₁ * v₂ * Real.cos φ))
           (v₂ * Real.sin φ / (planeGamma v₁ 0 * (1 + v₁ * v₂ * Real.cos φ))) =
         planeGamma v₁ 0 * planeGamma v₂ 0 * (1 + v₁ * v₂ * Real.cos φ) := by
-  have h1 := sq_lt_one_of_abs_lt' hv₁
-  have h2 := sq_lt_one_of_abs_lt' hv₂
+  have h1 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₁
+  have h2 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₂
   have hcs := Real.cos_sq_add_sin_sq φ
-  obtain ⟨ha, hrela'⟩ := planeGamma_pos_rel (wx := v₁) (wy := 0) (by simpa using h1)
+  obtain ⟨ha, hrela'⟩ := thomasWigner_gamma_facts (wx := v₁) (wy := 0) (by simpa using h1)
   have hW := one_add_dot_pos hv₁ hv₂ (Real.abs_cos_le_one φ)
   set a := planeGamma v₁ 0 with ha_def
   have hrela : a ^ 2 * (1 - v₁ ^ 2) = 1 := by linear_combination hrela'
@@ -332,11 +319,11 @@ theorem thomasWigner_oblique_angle {v₁ v₂ φ : ℝ} (hv₁ : |v₁| < 1) (hv
             planeGamma v₁ 0 + planeGamma v₂ 0) /
         ((1 + planeGamma v₁ 0 * planeGamma v₂ 0 * (1 + v₁ * v₂ * Real.cos φ)) *
           (1 + planeGamma v₁ 0) * (1 + planeGamma v₂ 0)) := by
-  have h1 := sq_lt_one_of_abs_lt' hv₁
-  have h2 := sq_lt_one_of_abs_lt' hv₂
+  have h1 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₁
+  have h2 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₂
   have hcs := Real.cos_sq_add_sin_sq φ
-  obtain ⟨ha, hrela'⟩ := planeGamma_pos_rel (wx := v₁) (wy := 0) (by simpa using h1)
-  obtain ⟨hb, hrelb'⟩ := planeGamma_pos_rel (wx := v₂) (wy := 0) (by simpa using h2)
+  obtain ⟨ha, hrela'⟩ := thomasWigner_gamma_facts (wx := v₁) (wy := 0) (by simpa using h1)
+  obtain ⟨hb, hrelb'⟩ := thomasWigner_gamma_facts (wx := v₂) (wy := 0) (by simpa using h2)
   have hW := one_add_dot_pos hv₁ hv₂ (Real.abs_cos_le_one φ)
   set a := planeGamma v₁ 0 with ha_def
   set b := planeGamma v₂ 0 with hb_def
@@ -381,12 +368,12 @@ theorem thomasWigner_oblique_decomposition {v₁ v₂ φ : ℝ} (hv₁ : |v₁| 
           (v₂ * Real.sin φ / (planeGamma v₁ 0 * (1 + v₁ * v₂ * Real.cos φ))) := by
   obtain ⟨hwlt, hgw⟩ := thomasWigner_oblique_velocity (φ := φ) hv₁ hv₂
   obtain ⟨hcosθ, hsinθ⟩ := thomasWigner_oblique_angle (φ := φ) hv₁ hv₂
-  have h1 := sq_lt_one_of_abs_lt' hv₁
-  have h2 := sq_lt_one_of_abs_lt' hv₂
+  have h1 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₁
+  have h2 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₂
   have hcs := Real.cos_sq_add_sin_sq φ
-  obtain ⟨ha, hrela'⟩ := planeGamma_pos_rel (wx := v₁) (wy := 0) (by simpa using h1)
-  obtain ⟨hb, hrelb'⟩ := planeGamma_pos_rel (wx := v₂) (wy := 0) (by simpa using h2)
-  obtain ⟨hg, -⟩ := planeGamma_pos_rel hwlt
+  obtain ⟨ha, hrela'⟩ := thomasWigner_gamma_facts (wx := v₁) (wy := 0) (by simpa using h1)
+  obtain ⟨hb, hrelb'⟩ := thomasWigner_gamma_facts (wx := v₂) (wy := 0) (by simpa using h2)
+  obtain ⟨hg, -⟩ := thomasWigner_gamma_facts hwlt
   have hW := one_add_dot_pos hv₁ hv₂ (Real.abs_cos_le_one φ)
   have hbeq := planeGamma_polar v₂ φ
   set a := planeGamma v₁ 0 with ha_def

@@ -54,7 +54,7 @@ where both sides vanish. No `native_decide`.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Inorganic/RacahD3Quartets.lean` under the same names.
 
-Catalogue id: IC-02 extension (proposed; not registered). Written by Claude Opus 5.5 medium.
+Catalogue id: IC-14 (extension of IC-02). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

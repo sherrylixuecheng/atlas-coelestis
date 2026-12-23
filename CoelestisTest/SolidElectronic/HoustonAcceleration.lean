@@ -40,7 +40,7 @@ example (hbar t F a θ₀ τ : ℝ) (n : ℤ) : ‖houstonState hbar t F a θ₀
   rw [houstonState, Complex.norm_exp]
   simp
 
-/-- Known answer: BS-30's chain velocity at the band centre `θ = π/2` is `2ta/ħ`. -/
+/-- Known answer: BS-29's chain velocity at the band centre `θ = π/2` is `2ta/ħ`. -/
 example (hbar t a : ℝ) : houstonVelocity hbar t a (Real.pi / 2) = hbar⁻¹ * (2 * t * a) := by
   simp [houstonVelocity]
 

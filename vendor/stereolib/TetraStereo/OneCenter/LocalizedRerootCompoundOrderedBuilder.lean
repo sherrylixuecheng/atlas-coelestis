@@ -3,8 +3,6 @@ import TetraStereo.OneCenter.LocalizedOccurrenceRule45Descriptor
 import TetraStereo.OneCenter.LocalizedCompoundParentNoninterference
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

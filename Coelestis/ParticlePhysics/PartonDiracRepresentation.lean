@@ -1,8 +1,8 @@
 import Coelestis.ParticlePhysics.PartonCliffordTrace
-import Physlib.Relativity.Fermions.Dirac.GammaMatrices
+import CoelestisShared.Physlib.Relativity
 
 /-!
-# PP-24 · Parton current trace in the chiral Dirac representation
+# PP-22 · Parton current trace in the chiral Dirac representation
 
 Apply the Clifford trace identity to the actual Physlib slash matrices.
 The Minkowski scalar product carries signature (+,−,−,−).

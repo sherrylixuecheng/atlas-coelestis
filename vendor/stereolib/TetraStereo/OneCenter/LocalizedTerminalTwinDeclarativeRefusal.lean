@@ -9,8 +9,6 @@ import TetraStereo.OneCenter.DeclarativeCIPTerminalReading
 import TetraStereo.OneCenter.LocalizedTerminalEndpointObservationAbsorption
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -44,7 +42,9 @@ theorem localizedCumulativeTree_eq_root_of_executableChildren_empty
   | mk cursor children sortedChildren childrenComputed sourcePerm childrenRealizes =>
       have hchildren : input.localizedRerootChildren? cursor = some [] := by
         rw [input.localizedRerootChildren?_eq_some_executable]
-        simpa [executableLocalizedRerootChildren?_eq_some] using! terminal
+        have simplified := terminal
+        simp [executableLocalizedRerootChildren?_eq_some] at simplified ⊢
+        exact simplified
       have hchildrenEq : children = [] := by
         rw [hchildren] at childrenComputed
         exact Option.some.inj childrenComputed.symm
@@ -419,10 +419,14 @@ private theorem terminalArms_notHigher
   | rule3DoubleBondGeometry =>
       have leftAdmissible : problem.admissibleExpansion (input.certified.topUnit center) left
           (OriginalRootArm.armGraph armL) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armL.faithful
+        have simplified := armL.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have rightAdmissible : problem.admissibleExpansion (input.certified.topUnit center) right
           (OriginalRootArm.armGraph armR) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armR.faithful
+        have simplified := armR.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have judgment := (DeclarativeCIP.ruleOutcome_iff_judgment
         input.certified.moleculeGraph input.certified.localizedDetectedFrame
         input.certified.geometricOrientation descriptorMap .rule3DoubleBondGeometry (by decide) (by decide)
@@ -435,10 +439,14 @@ private theorem terminalArms_notHigher
   | rule4aStereogenicUnitKind =>
       have leftAdmissible : problem.admissibleExpansion (input.certified.topUnit center) left
           (OriginalRootArm.armGraph armL) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armL.faithful
+        have simplified := armL.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have rightAdmissible : problem.admissibleExpansion (input.certified.topUnit center) right
           (OriginalRootArm.armGraph armR) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armR.faithful
+        have simplified := armR.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have judgment := (DeclarativeCIP.ruleOutcome_iff_judgment input.certified.moleculeGraph
         input.certified.localizedDetectedFrame input.certified.geometricOrientation descriptorMap
         .rule4aStereogenicUnitKind (by decide) (by decide) (input.certified.topUnit center)
@@ -450,10 +458,14 @@ private theorem terminalArms_notHigher
   | rule4bLikeUnlikeDescriptorPairs =>
       have leftAdmissible : problem.admissibleExpansion (input.certified.topUnit center) left
           (OriginalRootArm.armGraph armL) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armL.faithful
+        have simplified := armL.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have rightAdmissible : problem.admissibleExpansion (input.certified.topUnit center) right
           (OriginalRootArm.armGraph armR) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armR.faithful
+        have simplified := armR.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have judgment := (DeclarativeCIP.ruleOutcome_iff_judgment input.certified.moleculeGraph
         input.certified.localizedDetectedFrame input.certified.geometricOrientation descriptorMap
         .rule4bLikeUnlikeDescriptorPairs (by decide) (by decide) (input.certified.topUnit center)
@@ -465,10 +477,14 @@ private theorem terminalArms_notHigher
   | rule4cPseudoasymmetricDescriptor =>
       have leftAdmissible : problem.admissibleExpansion (input.certified.topUnit center) left
           (OriginalRootArm.armGraph armL) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armL.faithful
+        have simplified := armL.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have rightAdmissible : problem.admissibleExpansion (input.certified.topUnit center) right
           (OriginalRootArm.armGraph armR) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armR.faithful
+        have simplified := armR.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have judgment := (DeclarativeCIP.ruleOutcome_iff_judgment input.certified.moleculeGraph
         input.certified.localizedDetectedFrame input.certified.geometricOrientation descriptorMap
         .rule4cPseudoasymmetricDescriptor (by decide) (by decide) (input.certified.topUnit center)
@@ -480,10 +496,14 @@ private theorem terminalArms_notHigher
   | rule5EnantiomorphicDescriptor =>
       have leftAdmissible : problem.admissibleExpansion (input.certified.topUnit center) left
           (OriginalRootArm.armGraph armL) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armL.faithful
+        have simplified := armL.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have rightAdmissible : problem.admissibleExpansion (input.certified.topUnit center) right
           (OriginalRootArm.armGraph armR) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armR.faithful
+        have simplified := armR.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have judgment := (DeclarativeCIP.ruleOutcome_iff_judgment input.certified.moleculeGraph
         input.certified.localizedDetectedFrame input.certified.geometricOrientation descriptorMap
         .rule5EnantiomorphicDescriptor (by decide) (by decide) (input.certified.topUnit center)
@@ -495,10 +515,14 @@ private theorem terminalArms_notHigher
   | rule6ReferencePromotion =>
       have leftAdmissible : problem.admissibleExpansion (input.certified.topUnit center) left
           (OriginalRootArm.armGraph armL) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armL.faithful
+        have simplified := armL.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have rightAdmissible : problem.admissibleExpansion (input.certified.topUnit center) right
           (OriginalRootArm.armGraph armR) := by
-        simpa [problem, input.certified.localizedDetectedFrame_ligand_topUnit] using! armR.faithful
+        have simplified := armR.faithful
+        simp [problem, input.certified.localizedDetectedFrame_ligand_topUnit] at simplified ⊢
+        exact simplified
       have judgment := decisive (OriginalRootArm.armGraph armL) (OriginalRootArm.armGraph armR)
         leftAdmissible rightAdmissible
       simp [multiReferenceProblem, Problem.OutcomeOnGraphs] at judgment

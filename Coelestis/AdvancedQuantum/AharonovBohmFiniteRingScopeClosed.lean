@@ -1,5 +1,22 @@
 import Coelestis.AdvancedQuantum.MagneticFluxResolvent
 
+/-!
+# QA-65 · Integer flux periodicity of the fixed-radius magnetic-ring spectrum
+
+For the fixed-radius magnetic ring, the Fourier-mode energies
+`abRingEnergy flux n = (n - flux)²` are indexed by integers `n`. Shifting the
+dimensionless flux by an integer `k` only relabels the modes, so the range of
+the diagonal spectrum is unchanged. There are no further hypotheses.
+
+Proof sketch: `abRingEnergy (flux + k) n = abRingEnergy flux (n - k)` by
+`push_cast` and `ring`; the two ranges then agree via the index maps
+`n ↦ n - k` and `n ↦ n + k`.
+
+This is a finite-ring spectral statement. It does not assert a continuum
+operator theorem, general scattering, or the full Aharonov–Bohm effect.
+Catalogue: QA-65 (proposition QA-65.1), derived from QA-11.
+-/
+
 set_option autoImplicit false
 
 namespace Coelestis.AdvancedQuantum

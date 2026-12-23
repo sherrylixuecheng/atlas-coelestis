@@ -1,10 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# DD-13 · Kröger–Vink defect equilibria and Brouwer power laws (proof)
+# DD-12 · Kröger–Vink defect equilibria and Brouwer power laws (proof)
 
 Proofs of the statements in `CoelestisStatements/DefectsDiffusion/BrouwerPowerLaws.lean`, under the
-same names. Catalogue id DD-13. The setting, the assumptions and what is not covered are as in the
+same names. Catalogue id DD-12. The setting, the assumptions and what is not covered are as in the
 statement file; in particular, which neutrality regime applies is a hypothesis about the dominant
 species, not something proved.
 

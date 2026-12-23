@@ -1,7 +1,7 @@
 import Coelestis.ParticlePhysics.FroissartEllipticKernel
 
 /-!
-# PP-23 · The elliptic Laplace kernel obeys the Legendre recurrence
+# PP-21 · The elliptic Laplace kernel obeys the Legendre recurrence
 
 The elliptic kernel used in the positive partial-wave tail bound satisfies
 the Legendre initial conditions and three-term recurrence on the real

@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Toomre criterion for a thin rotating gas disk
+# AC-37 · Toomre criterion for a thin rotating gas disk
 
 Theory: axisymmetric tightly wound (WKB) perturbations of a thin, rotating, self-gravitating gas
 disk obey the dispersion relation `ω² = κ² − 2πGΣ|k| + c_s²k²`, with epicyclic frequency `κ`,

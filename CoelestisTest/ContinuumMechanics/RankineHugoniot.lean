@@ -37,3 +37,16 @@ example : ¬ IsWeakSolution burgers (shockProfile 1 (const2 1) (const2 0)) := by
   norm_num
 
 end Coelestis.ContinuumMechanics.Test
+
+namespace RHTest
+open Coelestis.ContinuumMechanics
+
+-- RH: the step 5 → -1 is a weak solution exactly at speed 2.
+example : IsWeakSolution burgers (shockProfile 2 (const2 5) (const2 (-1))) :=
+  (burgers_shock_speed 5 (-1) 2 (by norm_num)).2 (by norm_num)
+
+example : ¬ IsWeakSolution burgers (shockProfile 3 (const2 5) (const2 (-1))) := by
+  rw [burgers_shock_speed 5 (-1) 3 (by norm_num)]
+  norm_num
+
+end RHTest

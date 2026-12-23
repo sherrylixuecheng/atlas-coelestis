@@ -27,13 +27,6 @@ theorem onsager_trial_free_energy_lt (c L D : ℝ)
     (hc : 32 < c * (Real.pi * L ^ 2 * D)) :
     (∫ x in (-1 : ℝ)..1, onsagerQuadrupoleTrial x * Real.log (onsagerQuadrupoleTrial x) / 2) +
       c / 2 * onsagerQuadrupolePairVolume L D < c / 2 * (Real.pi * L ^ 2 * D / 2) := by
-  have hGain : (1 / 5 : ℝ) < c * (Real.pi * L ^ 2 * D) / 160 := by linarith
-  obtain ⟨_, _, _, hEntropy⟩ := onsager_quadrupole_trial_beats_isotropy _ hGain
-  rw [onsagerQuadrupolePairVolume, onsager_trial_pair_excluded_volume]
-  have hDifference :
-      c / 2 * (Real.pi * L ^ 2 * D / 2 - Real.pi * L ^ 2 * D / 80) =
-        c / 2 * (Real.pi * L ^ 2 * D / 2) - c * (Real.pi * L ^ 2 * D) / 160 := by ring
-  rw [hDifference]
-  linarith only [hEntropy]
+  sorry
 
 end Coelestis.SoftMatter

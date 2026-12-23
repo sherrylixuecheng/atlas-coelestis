@@ -1,6 +1,6 @@
 import Coelestis.AMOPhysics.SisyphusMultilevelReduction
 
-/-! AM-24 · Checks of the J = 1/2 → 3/2 coupling table and of the multilevel reduction:
+/-! AM-23 · Checks of the J = 1/2 → 3/2 coupling table and of the multilevel reduction:
 branching and line-strength sum rules, a witness that the elimination hypotheses
 hold together, and known rates, shifts and the stationary lin ⊥ lin polarization. -/
 

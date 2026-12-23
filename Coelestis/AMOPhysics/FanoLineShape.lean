@@ -2,7 +2,7 @@ import Mathlib.Analysis.Complex.Norm
 import Mathlib.Tactic
 
 /-!
-# AM-29 · Fano profile of an effective single resonance
+# AM-28 · Fano profile of an effective single resonance
 
 The direct and resonant excitation pathways lead to the same final channel.
 After dividing by the nonzero constant direct amplitude and expressing detuning

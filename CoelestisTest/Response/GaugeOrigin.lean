@@ -18,7 +18,7 @@ namespace Coelestis.Response.GaugeOriginTest
 open Coelestis.Response Space Matrix MeasureTheory ComplexConjugate
 
 /-- The unit vector `ẑ`. -/
-noncomputable def zhat : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 ![0, 0, 1]
+private noncomputable def zhat : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 ![0, 0, 1]
 
 /-- Known answer: for `B = ẑ` and gauge origin `0`, `A(r) = ½ (−y, x, 0)`. -/
 example (r : Space) :
@@ -47,7 +47,7 @@ example (B : EuclideanSpace ℝ (Fin 3)) (O R : Space) (φ : Space → ℂ) (r :
   push_cast; ring
 
 /-- A smooth, nowhere-zero wavefunction (a Gaussian) satisfies the `C²` hypotheses. -/
-lemma gaussian_contDiff : ContDiff ℝ 2 (fun r : Space => ((Real.exp (-‖r‖ ^ 2) : ℝ) : ℂ)) := by
+private lemma gaussian_contDiff : ContDiff ℝ 2 (fun r : Space => ((Real.exp (-‖r‖ ^ 2) : ℝ) : ℂ)) := by
   have h : ContDiff ℝ 2 (fun r : Space => Real.exp (-‖r‖ ^ 2)) :=
     Real.contDiff_exp.comp (contDiff_norm_sq ℝ).neg
   exact Complex.ofRealCLM.contDiff.comp h
@@ -64,7 +64,7 @@ example (O O' : Space) :
 
 /-- The eigenvalue hypothesis of RS-11.8 can hold: with `B = 0` and `V = 0` the constant
 wavefunction is an eigenfunction with `E = 0`. -/
-lemma const_eigen (O : Space) :
+private lemma const_eigen (O : Space) :
     magneticHamiltonian 1 (-1) 1 (uniformFieldPotential 0 O) 0 (fun _ => 1) =
       fun r => (0 : ℂ) * (fun _ : Space => (1 : ℂ)) r := by
   have hA : uniformFieldPotential 0 O = 0 := by

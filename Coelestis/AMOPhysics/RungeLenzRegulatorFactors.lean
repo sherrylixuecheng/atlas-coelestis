@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# AM-38 · Vanishing scalar Runge–Lenz regulator factors away from the origin
+# AM-37 · Vanishing scalar Runge–Lenz regulator factors away from the origin
 
 The imported regularized commutator contains the scalar factors
 ε²/r(ε)³ and ε²/r(ε)⁵ with r(ε)=sqrt(r²+ε²). For every fixed positive

@@ -29,21 +29,21 @@ example : IsMcLachlanVelocity ((⊤ : Submodule ℂ ℂ).restrictScalars ℝ) Li
   rw [this, inner_zero_right]
 
 /-- The two-level space. -/
-abbrev C2 := EuclideanSpace ℂ (Fin 2)
+private abbrev C2 := EuclideanSpace ℂ (Fin 2)
 
 /-- The basis vectors `e₀`, `e₁`. -/
-noncomputable abbrev e (i : Fin 2) : C2 := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 2) : C2 := EuclideanSpace.single i 1
 
 /-- `H = [[1, 1], [1, 0]]`, a real symmetric two-level Hamiltonian. -/
-noncomputable def H2 : C2 →ₗ[ℂ] C2 := Matrix.toEuclideanLin !![1, 1; 1, 0]
+private noncomputable def H2 : C2 →ₗ[ℂ] C2 := Matrix.toEuclideanLin !![1, 1; 1, 0]
 
 /-- The one-dimensional complex tangent space `ℂ e₀`. -/
-noncomputable def T0 : Submodule ℂ C2 := Submodule.span ℂ {e 0}
+private noncomputable def T0 : Submodule ℂ C2 := Submodule.span ℂ {e 0}
 
-theorem H2_e0 : H2 (e 0) = e 0 + e 1 := by
+private theorem H2_e0 : H2 (e 0) = e 0 + e 1 := by
   ext i; fin_cases i <;> simp [H2, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct]
 
-theorem T0_diracFrenkel : DiracFrenkel (T0.restrictScalars ℝ) H2 (e 0) (-(Complex.I • e 0)) := by
+private theorem T0_diracFrenkel : DiracFrenkel (T0.restrictScalars ℝ) H2 (e 0) (-(Complex.I • e 0)) := by
   intro w hw
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 (show w ∈ T0 from hw)
   have : residual H2 (e 0) (-(Complex.I • e 0)) = -e 1 := by

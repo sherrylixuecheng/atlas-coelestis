@@ -20,22 +20,23 @@ namespace Coelestis.SpecialRelativity.Test
 open Lorentz.Vector InnerProductGeometry
 
 /-- Incoming photon, energy `1`, along the first axis. -/
-def kIn : Lorentz.Vector 3 := fun μ => Sum.elim (fun _ => 1) ![1, 0, 0] μ
+private def kIn : Lorentz.Vector 3 := ⟨fun μ => Sum.elim (fun _ => 1) ![1, 0, 0] μ⟩
 /-- Outgoing photon, energy `1/2`, along the second axis. -/
-noncomputable def kOut : Lorentz.Vector 3 := fun μ => Sum.elim (fun _ => 1 / 2) ![0, 1 / 2, 0] μ
+private noncomputable def kOut : Lorentz.Vector 3 := ⟨fun μ => Sum.elim (fun _ => 1 / 2) ![0, 1 / 2, 0] μ⟩
 /-- Recoil electron. -/
-noncomputable def pOut : Lorentz.Vector 3 := fun μ => Sum.elim (fun _ => 3 / 2) ![1, -(1 / 2), 0] μ
+private noncomputable def pOut : Lorentz.Vector 3 :=
+  ⟨fun μ => Sum.elim (fun _ => 3 / 2) ![1, -(1 / 2), 0] μ⟩
 
-theorem kIn_null : ⟪kIn, kIn⟫ₘ = 0 := by
+private theorem kIn_null : ⟪kIn, kIn⟫ₘ = 0 := by
   rw [minkowskiProduct_toCoord, Fin.sum_univ_three]; simp [kIn]
 
-theorem kOut_null : ⟪kOut, kOut⟫ₘ = 0 := by
+private theorem kOut_null : ⟪kOut, kOut⟫ₘ = 0 := by
   rw [minkowskiProduct_toCoord, Fin.sum_univ_three]; simp [kOut]
 
-theorem pOut_shell : ⟪pOut, pOut⟫ₘ = 1 ^ 2 * 1 ^ 2 := by
+private theorem pOut_shell : ⟪pOut, pOut⟫ₘ = 1 ^ 2 * 1 ^ 2 := by
   rw [minkowskiProduct_toCoord, Fin.sum_univ_three]; simp [pOut]; norm_num
 
-theorem conservation : kIn + fourMomentum 1 1 0 = kOut + pOut := by
+private theorem conservation : kIn + fourMomentum 1 1 0 = kOut + pOut := by
   apply Lorentz.Vector.ext_of_apply
   intro μ
   rcases μ with i | i
@@ -43,12 +44,14 @@ theorem conservation : kIn + fourMomentum 1 1 0 = kOut + pOut := by
     simp [apply_add, kIn, kOut, pOut, fourMomentum, energy_zero]; norm_num
   · fin_cases i <;> simp [apply_add, kIn, kOut, pOut, fourMomentum, momentum]
 
-theorem angle_kIn_kOut : angle kIn.spatialPart kOut.spatialPart = Real.pi / 2 := by
+private theorem angle_kIn_kOut : angle kIn.spatialPart kOut.spatialPart = Real.pi / 2 := by
   rw [← inner_eq_zero_iff_angle_eq_pi_div_two, PiLp.inner_apply, Fin.sum_univ_three]
   simp [kIn, kOut]
 
-theorem hE_in : (1 : ℝ) * kIn.timeComponent = 1 * 1 / 1 := by simp [kIn]
-theorem hE_out : (1 : ℝ) * kOut.timeComponent = 1 * 1 / 2 := by simp [kOut]
+private theorem hE_in : (1 : ℝ) * kIn.timeComponent = 1 * 1 / 1 := by
+  simp [kIn, Lorentz.Vector.timeComponent]
+private theorem hE_out : (1 : ℝ) * kOut.timeComponent = 1 * 1 / 2 := by
+  simp [kOut, Lorentz.Vector.timeComponent]
 
 /-- Test 1 + 2: all hypotheses of `compton_shift` hold, and it gives `λ' - λ = Δλ(π/2)`. -/
 example : (2 : ℝ) - 1 = comptonShift 1 1 1 (angle kIn.spatialPart kOut.spatialPart) :=
@@ -62,13 +65,14 @@ example : comptonShift 1 1 1 (angle kIn.spatialPart kOut.spatialPart) = 2 - 1 :=
 /-- Test 2: the energy form `E' = E/(1 + (E/(mc²))(1 - cos θ))` holds for this event. -/
 example : (1 : ℝ) * kOut.timeComponent = 1 * kIn.timeComponent /
     (1 + 1 * kIn.timeComponent / (1 * 1 ^ 2) * (1 - Real.cos (angle kIn.spatialPart kOut.spatialPart))) :=
-  compton_energy one_pos one_pos kIn_null kOut_null (by simp [kIn]) (by simp [kOut])
+  compton_energy one_pos one_pos kIn_null kOut_null (by simp [kIn, Lorentz.Vector.timeComponent])
+    (by simp [kOut, Lorentz.Vector.timeComponent])
     pOut_shell conservation
 
 example : (1 : ℝ) * kIn.timeComponent /
     (1 + 1 * kIn.timeComponent / (1 * 1 ^ 2) * (1 - Real.cos (angle kIn.spatialPart kOut.spatialPart)))
       = 1 / 2 := by
-  rw [angle_kIn_kOut, Real.cos_pi_div_two]; simp [kIn]; norm_num
+  rw [angle_kIn_kOut, Real.cos_pi_div_two]; simp [kIn, Lorentz.Vector.timeComponent]; norm_num
 
 /-- Test 3: `Δλ(0) = 0` and `Δλ(π) = 2h/(mc) = 2`. -/
 example : comptonShift 1 1 1 0 = 0 := comptonShift_zero 1 1 1

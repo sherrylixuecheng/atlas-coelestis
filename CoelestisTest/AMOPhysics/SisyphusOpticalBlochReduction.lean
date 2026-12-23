@@ -1,6 +1,6 @@
 import Coelestis.AMOPhysics.SisyphusOpticalBlochReduction
 
-/-! AM-24 · A driven resonant channel and its saturated transfer rate. -/
+/-! AM-23 · A driven resonant channel and its saturated transfer rate. -/
 set_option autoImplicit false
 namespace Coelestis.AMOPhysics
 

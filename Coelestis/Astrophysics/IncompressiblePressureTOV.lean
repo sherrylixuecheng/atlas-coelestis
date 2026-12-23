@@ -1,4 +1,4 @@
-import PhyslibAlpha.Relativity.General.Schwarzschild.IncompressibleSphere
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 

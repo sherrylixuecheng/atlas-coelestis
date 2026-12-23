@@ -78,8 +78,8 @@ theorem root_injOn (n : ℕ) : Set.InjOn (root n) (Set.Icc 1 n) := by
   have := injOn_cos (angle_mem n p (by have := hp.2; omega))
     (angle_mem n q (by have := hq.2; omega)) hc
   have h2 : (p : ℝ) = q := by
-    field_simp at this
-    linarith
+    rw [div_left_inj₀ hn.ne'] at this
+    exact mul_right_cancel₀ Real.pi_ne_zero this
   exact_mod_cast h2
 
 theorem g_monic (n : ℕ) : (g ℝ n).Monic := by

@@ -1,6 +1,30 @@
 import Coelestis.QuantumFieldTheory.GoldstoneSpectralAtom
 import Coelestis.QuantumFieldTheory.GoldstoneSoftExcitations
 
+/-!
+# QF-155 · Scope-closed Goldstone spectral atom and soft-excitation sum
+
+This module assembles two conditional consequences. (1) For a finite measure
+`μ` on nonnegative mass-square and a complex cross-spectral weight `w`, if
+`s * w s` is integrable, its integral over every measurable set vanishes
+(`hWard`), and the total pairing `∫ w` is nonzero (`hBroken`), then `μ` has a
+positive atom at zero and `w 0 ≠ 0`. (2) Independently, for finite state
+spaces `ι n` with positive excitation energies `E n i`, a pairing
+`‖∑ q n i * a n i‖` eventually bounded below by `b > 0`, eventually bounded
+order-parameter weight `∑ ‖a n i‖² ≤ M`, and energy-weighted charge sum
+`∑ E n i * ‖q n i‖²` tending to zero, eventually some excitation with
+`0 < E n i < δ` has nonzero joint weight, for every fixed `δ > 0`.
+
+Proof sketch: (1) is `goldstone_massless_atom_of_nonzero_pairing` and (2) is
+`goldstone_soft_excitations`.
+
+The hypotheses supply the state, charge, spectral measure and sum rule. This
+does not construct a QFT model or a conserved current, prove spontaneous
+symmetry breaking, identify a relativistic pole, or give the
+thermodynamic-limit Goldstone theorem. Catalogue: QF-155 (proposition
+QF-155.1), scope-closed child of QF-11.
+-/
+
 set_option autoImplicit false
 open Complex MeasureTheory Set
 open Filter Topology

@@ -426,16 +426,6 @@ private lemma dipoleCoupling_apply' (μ : κ → Matrix ι ι ℂ) (F : κ → �
   simp [dipoleCoupling, Matrix.sum_apply]
 
 omit [Fintype ι] [DecidableEq ι] in
-private lemma dipoleCoupling_isHermitian' (μ : κ → Matrix ι ι ℂ)
-    (hHerm : ∀ a, (μ a).IsHermitian) (F : κ → ℝ) : (dipoleCoupling μ F).IsHermitian := by
-  unfold dipoleCoupling
-  refine IsHermitian.neg ?_
-  unfold IsHermitian
-  rw [conjTranspose_sum]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [conjTranspose_smul, (hHerm a).eq, Complex.star_def, Complex.conj_ofReal]
-
-omit [Fintype ι] [DecidableEq ι] in
 private lemma dipoleCoupling_re (μ : κ → Matrix ι ι ℂ) (g : ι) (F : κ → ℝ) :
     (dipoleCoupling μ F g g).re = -(permanentDipole μ g ⬝ᵥ F) := by
   rw [dipoleCoupling_apply', Complex.neg_re, Complex.re_sum]
@@ -513,7 +503,7 @@ private lemma taylor_bound (e : ι → ℝ) (μ : κ → Matrix ι ι ℂ) (g : 
   have hqb : |quadraticShift e V g| ≤ C2 * ‖F‖ ^ 2 := by
     rw [hq, abs_mul, hC2, abs_neg, abs_of_pos (by norm_num : (0:ℝ) < 1 / 2), mul_assoc, sq]
     exact mul_le_mul_of_nonneg_left (abs_quad_le α F F) (by norm_num)
-  have hcore := abs_groundEnergy_sub_le e V (dipoleCoupling_isHermitian' μ hHerm F) g hΔ hgap hK4
+  have hcore := abs_groundEnergy_sub_le e V (dipoleCoupling_isHermitian μ hHerm F) g hΔ hgap hK4
   rw [dipoleCoupling_re, hq] at hcore
   have hE : fieldGroundEnergy e μ F = QM.Finite.groundEnergy (diagonal (fun n => (e n : ℂ)) + V) :=
     rfl
@@ -542,7 +532,8 @@ end aux
 section aux2
 variable {κ : Type*} [Fintype κ]
 
-private lemma remainder_comp {r : (κ → ℝ) → ℝ} (hr : r =O[𝓝 0] fun F => ‖F‖ ^ 3) (X : κ → ℝ) :
+/-- A remainder `O(‖F‖³)` restricted to the ray `h • X` is `o(h²)`. -/
+lemma remainder_comp {r : (κ → ℝ) → ℝ} (hr : r =O[𝓝 0] fun F => ‖F‖ ^ 3) (X : κ → ℝ) :
     (fun h : ℝ => r (h • X)) =o[𝓝 0] fun h => h ^ 2 := by
   have ht : Tendsto (fun h : ℝ => h • X) (𝓝 0) (𝓝 0) := by
     rw [show (0 : κ → ℝ) = (0 : ℝ) • X from (zero_smul ℝ X).symm]
@@ -608,7 +599,7 @@ end aux2
 lemma fieldHamiltonian_isHermitian {ι κ : Type*} [Fintype κ] [DecidableEq ι] (e : ι → ℝ)
     (μ : κ → Matrix ι ι ℂ) (hHerm : ∀ a, (μ a).IsHermitian) (F : κ → ℝ) :
     (fieldHamiltonian e μ F).IsHermitian := by
-  refine IsHermitian.add ?_ (dipoleCoupling_isHermitian' μ hHerm F)
+  refine IsHermitian.add ?_ (dipoleCoupling_isHermitian μ hHerm F)
   rw [IsHermitian, diagonal_conjTranspose]
   congr 1
 

@@ -1,6 +1,6 @@
 import Coelestis.MaterialsResponse.LandauMidpointEndpoint
 
-/-! MR-21 · Empty band, a full cell and a partially occupied endpoint. -/
+/-! MR-20 · Empty band, a full cell and a partially occupied endpoint. -/
 set_option autoImplicit false
 namespace Coelestis.MaterialsResponse
 

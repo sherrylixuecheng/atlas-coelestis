@@ -2,10 +2,13 @@ import Coelestis.SoftMatter.PercusYevickCoreMoment
 import Mathlib
 
 /-!
-# PS-21 · Hard-sphere core polynomial from the Baxter factor equations
+# PS-72 (scoped child of PS-21) · Hard-sphere core polynomial from the Baxter factor equations
 
 Use diameter one and write the compact Baxter factor as
-q(r)=a(r²−1)/2+b(r−1) on the unit core. The first and second
+q(r)=a(r²−1)/2+b(r−1), its form on the unit core 0 < r ≤ 1. The theorems
+assume only r > 0 and impose no cut-off r ≤ 1: for r > 1 they state the
+algebraic (polynomial) continuation of the core identity, not the physical
+Baxter factor or direct correlation, which vanish outside the core. The first and second
 moment consistency equations fix a and b uniquely at packing
 fraction below one. Substitution into the direct-correlation
 Baxter formula yields the Wertheim–Thiele core coefficients.

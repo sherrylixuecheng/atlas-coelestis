@@ -212,11 +212,10 @@ theorem prod_neg_one_pow_add_one (Λ : Finset V) (n : V → ℕ) :
   split_ifs with h
   · rw [Finset.prod_congr rfl fun x hx => by rw [(h x hx).neg_one_pow], Finset.prod_const]
     norm_num
-  · push Not at h
-    obtain ⟨x, hx, hodd⟩ := h
-    refine Finset.prod_eq_zero hx ?_
-    rw [hodd.neg_one_pow]
-    norm_num
+  · obtain ⟨x, hx, hodd⟩ : ∃ x ∈ Λ, Odd (n x) := by
+      by_contra hne
+      exact h fun x hx => Nat.not_odd_iff_even.1 fun ho => hne ⟨x, hx, ho⟩
+    exact Finset.prod_eq_zero hx (by rw [hodd.neg_one_pow]; norm_num)
 
 theorem forall_even_iff_bdry_eq {Λ A : Finset V} {F : Finset (Sym2 V)} (hA : A ⊆ Λ)
     (hF : F ⊆ edges Λ) :

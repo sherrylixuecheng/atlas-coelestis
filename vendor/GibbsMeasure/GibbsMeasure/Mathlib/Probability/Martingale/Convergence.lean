@@ -229,7 +229,7 @@ theorem ae_not_frequently_condExp_of_antitone (hℱ : Antitone ℱ) (hle : ∀ n
 theorem ae_exists_tendsto_condExp_of_antitone (hℱ : Antitone ℱ) (hle : ∀ n, ℱ n ≤ m0)
     (hg : Integrable g μ) :
     ∀ᵐ ω ∂μ, ∃ c, Tendsto (fun n => (μ[g | ℱ n]) ω) atTop (𝓝 c) := by
-  have hgNorm := (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).1 (memLp_one_iff_integrable.2 hg)
+  have hgNorm := (memLp_one_iff_integrable.2 hg).eLpNorm_lt_top
   have hbdd : (⨆ n, eLpNorm (μ[g | ℱ n]) 1 μ) < ∞ :=
     (iSup_le fun n => eLpNorm_condExp_le_eLpNorm g le_rfl).trans_lt hgNorm
   have hfreq : ∀ᵐ ω ∂μ, ∀ a b : ℚ, a < b →
@@ -268,7 +268,7 @@ theorem integrable_limUnder_condExp_of_antitone (hℱ : Antitone ℱ) (hle : ∀
     (ae_tendsto_limUnder_condExp_of_antitone hℱ hle hg)).trans_lt ?_
   refine (liminf_le_of_frequently_le (Frequently.of_forall fun n =>
     eLpNorm_condExp_le_eLpNorm g le_rfl)).trans_lt ?_
-  exact (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).1 (memLp_one_iff_integrable.2 hg)
+  exact (memLp_one_iff_integrable.2 hg).eLpNorm_lt_top
 
 /-- The reversed martingale `n ↦ μ[g | ℱ n]` converges in L¹ to its a.e. limit, by uniform
 integrability of conditional expectations and Vitali's convergence theorem. -/

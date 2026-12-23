@@ -2,7 +2,7 @@ import CoelestisStatements.CondensedMatter.IsingOccupationBasis
 import CoelestisStatements.CondensedMatter.TransverseIsingJordanWigner
 
 /-!
-# CD-24 · Spectrum transport under a Majorana coefficient factorization
+# CD-23 · Spectrum transport under a Majorana coefficient factorization
 
 Orthogonal changes of the two Majorana families preserve the Clifford
 relations. An entrywise factorization (A = U,\mathrm{diag}(\omega),V^T)

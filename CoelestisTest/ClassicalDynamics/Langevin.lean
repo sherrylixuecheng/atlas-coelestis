@@ -18,9 +18,9 @@ namespace Coelestis.ClassicalDynamics.LangevinTest
 open Coelestis.ClassicalDynamics
 
 /-- The harmonic potential `U(q) = q²/2`. -/
-noncomputable def harmonic (q : ℝ) : ℝ := q ^ 2 / 2
+private noncomputable def harmonic (q : ℝ) : ℝ := q ^ 2 / 2
 
-lemma harmonic_differentiable : Differentiable ℝ harmonic := by
+private lemma harmonic_differentiable : Differentiable ℝ harmonic := by
   unfold harmonic; fun_prop
 
 /-- Test 1a: one degree of freedom, harmonic well, `m = β = γ = 1`. -/

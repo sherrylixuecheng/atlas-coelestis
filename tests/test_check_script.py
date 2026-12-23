@@ -30,13 +30,13 @@ class CheckScriptTest(unittest.TestCase):
         queue_checker = Path(__file__).resolve().parents[1] / "scripts" / "check_proof_queue.py"
         shutil.copyfile(queue_checker, scripts / "check_proof_queue.py")
         for name in ("check_catalog", "check_proposition_review", "sandbox_receipts", "export_sky",
-                     "check_site_data", "readme_progress", "check_vendor_imports"):
+                     "check_site_data", "check_snapshots", "readme_progress", "check_vendor_imports"):
             (scripts / f"{name}.py").write_text("")
         (scripts / "comparator.py").write_text(
             "import json, pathlib, sys\n"
             "pathlib.Path('comparator_args.json').write_text(json.dumps(sys.argv[1:]))\n"
         )
-        for name in ("Coelestis", "CoelestisStatements", "CoelestisTest"):
+        for name in ("Coelestis", "CoelestisShared", "CoelestisStatements", "CoelestisTest"):
             (self.root / name).mkdir()
         bindir = self.root / "bin"
         bindir.mkdir()
@@ -96,7 +96,7 @@ class CheckScriptTest(unittest.TestCase):
         self.assertIn("lean: ok", result.stdout)
         self.assertIn("statements: ok", result.stdout)
         self.assertEqual((self.root / "lake_calls").read_text(),
-                         "build\nbuild CoelestisStatements\n")
+                         "build\nbuild CoelestisShared\nbuild CoelestisStatements\n")
         self.assertEqual(json.loads((self.root / "comparator_args.json").read_text()),
                          ["--run", "--no-sandbox"])
 
@@ -104,14 +104,29 @@ class CheckScriptTest(unittest.TestCase):
         result = self.run_check("--lean", BUILD_OUTPUT="warning: declaration uses 'sorry'")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("lean: sorry found", result.stdout)
-        self.assertEqual((self.root / "lake_calls").read_text(), "build\n")
+        self.assertEqual((self.root / "lake_calls").read_text(), "build\nbuild CoelestisShared\n")
 
     def test_axiom_declaration_still_blocks_main_build(self):
         (self.root / "Coelestis" / "Example.lean").write_text("axiom example : True\n")
         result = self.run_check("--lean")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("lean: axiom declared", result.stdout)
-        self.assertEqual((self.root / "lake_calls").read_text(), "build\n")
+        self.assertEqual((self.root / "lake_calls").read_text(), "build\nbuild CoelestisShared\n")
+
+    def test_axiom_with_modifiers_blocks_main_build(self):
+        (self.root / "CoelestisShared" / "Example.lean").write_text(
+            "@[simp] private noncomputable axiom example : True\n")
+        result = self.run_check("--lean")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("lean: axiom declared", result.stdout)
+
+    def test_missing_source_directory_fails_axiom_check(self):
+        (self.root / "CoelestisShared").rmdir()
+        result = self.run_check("--lean")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("lean: axiom check failed", result.stdout)
+        self.assertNotIn("lean: ok", result.stdout)
+        self.assertFalse((self.root / "comparator_args.json").exists())
 
     def test_stale_snapshot_blocks_check(self):
         result = self.run_check(STALE_SNAPSHOT="1")

@@ -216,7 +216,6 @@ private theorem baseWeight_detailedBalance {n : ℕ} {k : Fin n → Fin n → �
     pathForward_congr k hagree, pathBackward_congr k hagree] at hspec_j
   rw [hm] at hspec_i
   have hB := (path_pos hrev hk hc).2
-  have hji : 0 < k j i := (hk j i).lt_of_ne fun h0 => hij.ne' ((hrev i j).mpr h0.symm)
   -- `πᵢ B = F` and `πⱼ B kⱼᵢ = F kᵢⱼ`
   have : baseWeight k r i * k i j * pathBackward k c m =
       baseWeight k r j * k j i * pathBackward k c m := by

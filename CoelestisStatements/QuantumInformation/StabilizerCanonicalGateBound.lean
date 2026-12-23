@@ -9,10 +9,12 @@ abbrev ZBits (n : ℕ) := Fin n → Bool
 structure BinaryXZRow (n : ℕ) where
   x : XBits n
   z : ZBits n
+def xSupport {n : ℕ} (r : BinaryXZRow n) : Finset (Fin n) :=
+  Finset.univ.filter (fun j => r.x j)
 structure CanonicalRankPlan (n : ℕ) where
   stages : Fin (n + 1) → BinaryXZRow n
   rank : Fin (n + 1) → ℕ
-  rank_zero : rank 0 = (Finset.univ.filter (fun j => (stages 0).x j)).card
+  rank_zero : rank 0 = (xSupport (stages 0)).card
   rank_step : ∀ i : Fin n, rank i.succ = rank i.castSucc + 1
   rank_bound : ∀ i, rank i ≤ n
   gates : Fin n → List (GkGate n)

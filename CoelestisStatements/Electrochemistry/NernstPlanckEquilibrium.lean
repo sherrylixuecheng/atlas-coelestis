@@ -1,7 +1,7 @@
 import ComparatorChallenges.NernstPlanckEquilibrium
 
 /-!
-# EC-06 · Single-species Nernst–Planck zero-flux profile
+# EC-32 · Single-species Nernst–Planck zero-flux profile (upstream EC-06 challenge)
 
 The upstream proposition assumes a positive cell length L and mobility factor κ,
 an arbitrary charge z, a differentiable prescribed potential φ, and a
@@ -14,7 +14,7 @@ namespace Coelestis.Electrochemistry
 
 open ComparatorChallenges.NernstPlanckEquilibrium
 
-/-- The Boltzmann profile for the single-species zero-flux Nernst–Planck ODE (EC-06). -/
+/-- The Boltzmann profile for the single-species zero-flux Nernst–Planck ODE (EC-32; upstream EC-06 challenge). -/
 theorem nernst_planck_zero_flux_equilibrium : ZeroFluxEquilibrium := by
   sorry
 

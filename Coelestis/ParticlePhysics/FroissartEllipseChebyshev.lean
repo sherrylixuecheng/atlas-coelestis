@@ -2,7 +2,7 @@ import Mathlib
 import Coelestis.ParticlePhysics.FroissartChebyshevProjection
 
 /-!
-# PP-23 · Exponential tail from the circle contour in an ellipse coordinate
+# PP-21 · Exponential tail from the circle contour in an ellipse coordinate
 
 In the Joukowski coordinate, circular contours of radius R > 1 give
 ellipses in the angular plane. The nth nonnegative Laurent coefficient
@@ -38,7 +38,7 @@ end Coelestis.ParticlePhysics
 end
 
 /-!
-# PP-23 · Analytic ellipse bounds for the angular coefficients
+# PP-21 · Analytic ellipse bounds for the angular coefficients
 
 The Joukowski image of the closed annulus between radii 1 and R is the
 filled ellipse with foci ±1. The unit circle projects to the real

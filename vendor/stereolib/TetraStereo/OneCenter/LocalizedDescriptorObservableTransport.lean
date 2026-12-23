@@ -2,8 +2,6 @@ import TetraStereo.OneCenter.LocalizedOccurrenceRule3Through5Descriptor
 import TetraStereo.OneCenter.LocalizedExtendedFrameCompleteness
 import TetraStereo.OneCenter.LocalizedNoDoubleDescriptorExecutable
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 

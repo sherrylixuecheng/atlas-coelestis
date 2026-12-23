@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Kinetic work for periodic Vlasov transport with unbounded velocities (PL-05)
+# PL-63 · Kinetic work for periodic Vlasov transport with unbounded velocities (part of PL-05)
 
 The velocity integration by parts is taken over [-R,R] and then passed
 to the improper limit. Integrability of the differentiated moment and

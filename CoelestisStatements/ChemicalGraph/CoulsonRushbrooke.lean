@@ -1,7 +1,7 @@
 import ComparatorChallenges.CoulsonRushbrooke
 
 /-!
-# CG-100 (CG-04 statement) · Coulson–Rushbrooke pairing
+# CG-17 (CG-04 statement) · Coulson–Rushbrooke pairing
 
 For the finite real Hückel matrix of an alternant hydrocarbon, the two diagonal
 blocks vanish and the coupling blocks are transposes. The energy reference sets

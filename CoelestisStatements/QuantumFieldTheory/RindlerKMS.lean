@@ -3,7 +3,7 @@ import Hilbert6.AQFT.HaagKastler.Wedges
 import Hilbert6.Operators.Modular.TakesakiKMS
 
 /-!
-# Right-wedge KMS temperature from exact boost–modular identification (QF-132)
+# Right-wedge KMS temperature from exact boost–modular identification (QF-81)
 
 A positive rescaling of time rescales the KMS strip by the inverse factor.
 For a represented right-wedge algebra with a cyclic and separating unit

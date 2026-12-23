@@ -19,22 +19,22 @@ namespace Coelestis.Thermodynamics.AssemblyTest
 open Coelestis.Thermodynamics Filter Topology
 
 /-- Target energies: `false ↦ 0`, `true ↦ 1`. -/
-noncomputable def εT : Bool → ℝ := fun b => if b then 1 else 0
+private noncomputable def εT : Bool → ℝ := fun b => if b then 1 else 0
 
 /-- Bath energy `0` on one state. -/
-def EB : Unit → ℝ := fun _ => 0
+private def EB : Unit → ℝ := fun _ => 0
 
-theorem partition_val : thirdLawPartition 1 εT EB = 1 + Real.exp (-1) := by
+private theorem partition_val : thirdLawPartition 1 εT EB = 1 + Real.exp (-1) := by
   simp [thirdLawPartition, thirdLawWeight, εT, EB, Fintype.sum_prod_type, add_comm]
 
 /-- Test 2: known value of the floor. -/
-theorem floor_val :
+private theorem floor_val :
     thirdLawFloor 1 εT EB 1 0 = Real.exp (-1) / (1 + Real.exp (-1)) := by
   rw [thirdLawFloor, partition_val]
   simp
 
 /-- Test 2: with the identity unitary the excited population is the initial Gibbs value. -/
-theorem population_val :
+private theorem population_val :
     thirdLawTargetPopulation 1 εT EB 1 true = Real.exp (-1) / (1 + Real.exp (-1)) := by
   rw [thirdLawTargetPopulation, ← partition_val]
   simp [thirdLawGibbs, thirdLawWeight, εT, EB]

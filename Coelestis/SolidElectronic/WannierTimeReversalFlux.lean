@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# BS-16 · Spinless time reversal cancels the projector Berry flux
+# BS-15 · Spinless time reversal cancels the projector Berry flux
 
 Use the projector trace expression of Brouder et al. (2007), Eq. (4),
 with a continuous momentum domain and a fixed finite orbital basis.

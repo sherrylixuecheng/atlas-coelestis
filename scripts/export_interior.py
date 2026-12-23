@@ -82,11 +82,29 @@ def proposition_entries():
                     continue
                 if "source" in prop:
                     repo, entry = prop["source"].split(":", 1)
-                    path = catalog.proposition_source_file(sources, registry, repo, entry.split("#")[0], prop.get("file"))
+                    source_entry = entry.split("#")[0]
+                    path = catalog.proposition_source_file(sources, registry, repo, source_entry, prop.get("file"))
+                    # New catalogue records may use a fully qualified Lean module
+                    # (`Repo:Namespace.Module#declaration`) instead of the
+                    # survey's source-key format. Resolve that spelling only when
+                    # the corresponding vendored file exists.
+                    if path is None:
+                        roots = []
+                        if repo in sources:
+                            roots.extend(sources[repo])
+                        roots.append(ROOT / "vendor" / repo)
+                        for root in roots:
+                            candidate = root / (source_entry.replace(".", "/") + ".lean")
+                            if candidate.is_file():
+                                path = candidate
+                                break
                     if path is None:
                         raise ValueError(f"{prop['id']}: cannot resolve {prop['source']} to a Lean file")
-                    folders = [registry.folder] if repo == "FormalChem" else sources[repo]
-                    folder = next(folder for folder in folders if path.is_relative_to(folder))
+                    folders = ([registry.folder] if repo == "FormalChem" else
+                               (sources[repo] if repo in sources else [ROOT / "vendor" / repo]))
+                    folder = next((folder for folder in folders if path.is_relative_to(folder)), None)
+                    if folder is None:
+                        raise ValueError(f"{prop['id']}: {path} is outside the source folders of {repo}")
                     module = ".".join(path.relative_to(folder).with_suffix("").parts)
                 else:
                     module = f"Coelestis.{theory['module']}"
@@ -132,7 +150,7 @@ def main():
     # AxQMLib and LeanCondensedMatter declare distinct constants named POVM.
     # QICLean (also imported by TNLean) and QuantumInfo both define
     # Equiv.Perm.permMatrix_mem_unitaryGroup.
-    primary, axqm, qic, mvc, gibbs, alpha = [], [], [], [], [], []
+    primary, axqm, qic, mvc, gibbs, alpha, tauceti = [], [], [], [], [], [], []
     for entry in entries:
         if entry[1].startswith(("AxQM.", "ToMathlib.")):
             axqm.append(entry)
@@ -144,9 +162,11 @@ def main():
             gibbs.append(entry)
         elif entry[1] == "MVCClassification":  # EInt conflicts with Mathlib.Order.WithBotTop.
             mvc.append(entry)
+        elif entry[1].startswith("TauCeti."):  # Its Calculus.Gradient overlaps Physlib.
+            tauceti.append(entry)
         else:
             primary.append(entry)
-    for batch in (primary, axqm, qic, mvc, gibbs, alpha):
+    for batch in (primary, axqm, qic, mvc, gibbs, alpha, tauceti):
         if batch:
             inspect(batch, roots, nodes)
     for node in nodes.values():

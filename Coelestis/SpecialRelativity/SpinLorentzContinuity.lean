@@ -1,4 +1,4 @@
-import Physlib.Relativity.SL2C.Basic
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic
 

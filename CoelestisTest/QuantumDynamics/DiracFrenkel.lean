@@ -32,21 +32,21 @@ example : ∃ U : ℝ → ℂ →L[ℂ] ℂ, IsDiracFrenkelSolution (fun _ => �
   exact ⟨U, propagator_isDiracFrenkelSolution 1 hU 1⟩
 
 /-- The two-level space. -/
-abbrev C2 := EuclideanSpace ℂ (Fin 2)
+private abbrev C2 := EuclideanSpace ℂ (Fin 2)
 
 /-- The basis vectors `e₀`, `e₁`. -/
-noncomputable abbrev e (i : Fin 2) : C2 := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 2) : C2 := EuclideanSpace.single i 1
 
 /-- `H = [[1, 1], [1, 0]]`, a real symmetric two-level Hamiltonian. -/
-noncomputable def H2 : C2 →ₗ[ℂ] C2 := Matrix.toEuclideanLin !![1, 1; 1, 0]
+private noncomputable def H2 : C2 →ₗ[ℂ] C2 := Matrix.toEuclideanLin !![1, 1; 1, 0]
 
 /-- The one-dimensional complex variational space `ℂ e₀`. -/
-noncomputable def W0 : Submodule ℂ C2 := Submodule.span ℂ {e 0}
+private noncomputable def W0 : Submodule ℂ C2 := Submodule.span ℂ {e 0}
 
-theorem H2_e0 : H2 (e 0) = e 0 + e 1 := by
+private theorem H2_e0 : H2 (e 0) = e 0 + e 1 := by
   ext i; fin_cases i <;> simp [H2, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct]
 
-theorem e0_mem : e 0 ∈ W0 := Submodule.subset_span rfl
+private theorem e0_mem : e 0 ∈ W0 := Submodule.subset_span rfl
 
 /-- Test 2a (QD-04.1): the Dirac–Frenkel velocity at `e₀` is `−i e₀`, so `P_W (H e₀) = e₀`. -/
 example : W0.starProjection (H2 (e 0)) = e 0 := by
@@ -64,9 +64,9 @@ example : W0.starProjection (H2 (e 0)) = e 0 := by
   exact h'.symm
 
 /-- The phase `e^{−i t}`. -/
-noncomputable def phase (t : ℝ) : ℂ := Complex.exp (-(Complex.I * t))
+private noncomputable def phase (t : ℝ) : ℂ := Complex.exp (-(Complex.I * t))
 
-theorem hasDerivAt_phase (t : ℝ) : HasDerivAt phase (-(Complex.I * phase t)) t := by
+private theorem hasDerivAt_phase (t : ℝ) : HasDerivAt phase (-(Complex.I * phase t)) t := by
   have h1 : HasDerivAt (fun s : ℝ => -(Complex.I * (s : ℂ))) (-(Complex.I * 1)) t :=
     ((hasDerivAt_id t).ofReal_comp.const_mul Complex.I).neg
   have h2 := h1.cexp
@@ -75,14 +75,14 @@ theorem hasDerivAt_phase (t : ℝ) : HasDerivAt phase (-(Complex.I * phase t)) t
   · rfl
   · simp only [phase]; ring
 
-theorem norm_phase (t : ℝ) : ‖phase t‖ = 1 := by
+private theorem norm_phase (t : ℝ) : ‖phase t‖ = 1 := by
   rw [phase, Complex.norm_exp]; simp
 
 /-- The Galerkin trajectory `ψ(t) = e^{−i t} e₀` and its velocity `−i e^{−i t} e₀`. -/
-noncomputable def ψG (t : ℝ) : C2 := phase t • e 0
-noncomputable def ψG' (t : ℝ) : C2 := -(Complex.I * phase t) • e 0
+private noncomputable def ψG (t : ℝ) : C2 := phase t • e 0
+private noncomputable def ψG' (t : ℝ) : C2 := -(Complex.I * phase t) • e 0
 
-theorem ψG_solution :
+private theorem ψG_solution :
     IsDiracFrenkelSolution (fun _ => W0) (LinearMap.id : C2 →ₗ[ℂ] C2) 0 1 ψG ψG' := by
   intro t _
   refine ⟨((hasDerivAt_phase t).smul_const (e 0)).hasDerivWithinAt,

@@ -15,26 +15,26 @@ namespace Coelestis.StatMech.Test
 open Ripple.CTMC
 
 /-- Two states, unit rate in each direction. -/
-noncomputable def Q2 : QMatrix (Fin 2) where
+private noncomputable def Q2 : QMatrix (Fin 2) where
   rate i j := if i = j then -1 else 1
   rate_nonneg i j h := by simp [h]
   rate_diag i := by fin_cases i <;> simp [Finset.sum_filter, Fin.sum_univ_two]
 
 /-- The uniform distribution on two states. -/
-noncomputable def π2 : Distribution (Fin 2) where
+private noncomputable def π2 : Distribution (Fin 2) where
   prob _ := 1 / 2
   nonneg _ := by norm_num
   sum_one := by simp
 
-theorem π2_pos : ∀ i, 0 < π2.prob i := fun _ => by simp [π2]
+private theorem π2_pos : ∀ i, 0 < π2.prob i := fun _ => by simp [π2]
 
-theorem π2_stationary : Q2.IsStationary π2 := by
+private theorem π2_stationary : Q2.IsStationary π2 := by
   intro j; fin_cases j <;> simp [Q2, π2, Fin.sum_univ_two]
 
-theorem Q2_irreducible : Q2.Irreducible :=
+private theorem Q2_irreducible : Q2.Irreducible :=
   Q2.irreducible_of_all_rates_pos fun s u h => by simp [Q2, h]
 
-theorem Q2_detailedBalance : Q2.DetailedBalance π2 := by
+private theorem Q2_detailedBalance : Q2.DetailedBalance π2 := by
   intro s t h; simp [Q2, π2, h, Ne.symm h]
 
 /-- Test 1: the hypotheses of the SM-11 theorems are satisfiable together. -/
@@ -47,7 +47,7 @@ example : relEntropy π2.prob π2.prob = 0 := by
   simp [relEntropy, π2]
 
 /-- Test 2b: for `p = (⅔, ⅓)` the rate is `−⅓ log 2`. -/
-theorem rate_known : relEntropyRate Q2 π2.prob ![2 / 3, 1 / 3] = -(1 / 3) * Real.log 2 := by
+private theorem rate_known : relEntropyRate Q2 π2.prob ![2 / 3, 1 / 3] = -(1 / 3) * Real.log 2 := by
   simp only [relEntropyRate, Fin.sum_univ_two, Q2, π2]
   norm_num
   rw [one_div, Real.log_inv]

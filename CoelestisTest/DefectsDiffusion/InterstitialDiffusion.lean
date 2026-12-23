@@ -18,10 +18,10 @@ namespace Coelestis.DefectsDiffusion.Test
 open Coelestis.DefectsDiffusion
 
 /-- The face centre `(a/2, a/2, 0)`, in units of `a/2`. -/
-def faceZ : Fin 3 → ℤ := ![1, 1, 0]
+private def faceZ : Fin 3 → ℤ := ![1, 1, 0]
 
 /-- Test 1: the face centre is a type-`z` octahedral site. -/
-theorem faceZ_site : IsBccOctaSiteHalf 2 faceZ := by
+private theorem faceZ_site : IsBccOctaSiteHalf 2 faceZ := by
   intro i hi
   fin_cases i <;> simp_all [faceZ]
 

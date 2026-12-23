@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Sweet–Parker reconnection rate
+# PL-67 · Sweet–Parker reconnection rate
 
 Theory: in the Sweet–Parker model of steady resistive magnetic reconnection, plasma flows into a
 current sheet of length `L` and thickness `δ` with speed `v_in` and leaves along the sheet with

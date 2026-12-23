@@ -1,8 +1,8 @@
-import Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Eigenfunction
+import CoelestisShared.Physlib.Mechanics
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Harmonic vibrational selection rule Δv = ±1 (statements)
+# VR-20 · Harmonic vibrational selection rule Δv = ±1 (statements)
 
 One vibrational normal coordinate `x` is modelled by Physlib's one-dimensional quantum harmonic
 oscillator `Q` (mass `Q.m > 0`, angular frequency `Q.ω > 0`, Physlib's `ℏ`), with normalized

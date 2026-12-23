@@ -2,7 +2,7 @@ import Coelestis.ParticlePhysics.PionWeylTrace
 import Coelestis.ParticlePhysics.PionPhaseJacobian
 
 /-!
-# PP-18 · Normalized tree-level leptonic pion width
+# PP-16 · Normalized tree-level leptonic pion width
 
 Use the left-handed time-current Weyl spin density in the pion rest frame.
 The chiral-current normalization gives 2 G_F² f_π² times the Weyl trace

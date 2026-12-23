@@ -1,11 +1,11 @@
-import Physlib.Relativity.MinkowskiMatrix
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Massless collinear parton tensor (PP-40, part of PP-24)
+# Massless collinear parton tensor (PP-38, part of PP-22)
 
 Use the Minkowski metric of signature (+,−,−,−). In the leading massless
 collinear model the reference momentum P is null, the incoming parton

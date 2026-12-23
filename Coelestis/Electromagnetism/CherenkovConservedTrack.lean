@@ -2,7 +2,7 @@ import Mathlib
 import Coelestis.Electromagnetism.CherenkovFiniteTrack
 
 /-!
-# EL-45 · Charge conservation for a straight track with stationary endpoints
+# EL-44 · Charge conservation for a straight track with stationary endpoints
 
 For a C¹ spacetime test function restricted to the track axis, integration
 of its derivative along the uniform-motion segment gives the difference

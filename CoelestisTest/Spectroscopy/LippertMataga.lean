@@ -17,11 +17,11 @@ example (n : ℝ) : orientationPolarizability (n ^ 2) n = 0 := by
   simp [orientationPolarizability]
 
 /-- The slow reaction field of the hypotheses, at `ε₀ = 1/(4π)`, `ε = 37`, `n = √2`, `a = 1`. -/
-noncomputable def slowField (μ : ℝ) : ℝ :=
+private noncomputable def slowField (μ : ℝ) : ℝ :=
   onsagerReactionCoeff μ (1 / (4 * π)) 37 1 - onsagerReactionCoeff μ (1 / (4 * π)) (Real.sqrt 2 ^ 2) 1
 
 /-- The fast field `R_{n²}` (any choice would do for the shift). -/
-noncomputable def fastField (μ : ℝ) : ℝ :=
+private noncomputable def fastField (μ : ℝ) : ℝ :=
   onsagerReactionCoeff μ (1 / (4 * π)) (Real.sqrt 2 ^ 2) 1
 
 /-- Non-vacuity witness: all hypotheses of the Gaussian Lippert–Mataga theorem hold together

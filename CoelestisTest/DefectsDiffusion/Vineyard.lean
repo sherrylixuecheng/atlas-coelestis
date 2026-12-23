@@ -1,7 +1,7 @@
 import Coelestis.DefectsDiffusion.Vineyard
 import Mathlib.Algebra.Order.Star.Real
 
-/-! Non-vacuity and known-answer tests for the finite-dimensional Vineyard model (DD-14). -/
+/-! Non-vacuity and known-answer tests for the finite-dimensional Vineyard model (DD-13). -/
 
 namespace Coelestis.DefectsDiffusion
 

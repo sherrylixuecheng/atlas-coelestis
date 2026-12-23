@@ -1,4 +1,4 @@
-import PhyslibAlpha.Relativity.Poincare.Causality
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-12 · Alexandrov–Zeeman theorem: causal automorphisms of Minkowski space (proof)
@@ -302,7 +302,7 @@ theorem linear_causal_automorphism (hd : 1 ≤ d) (L : Lorentz.Vector d ≃ₗ[�
       rcases mul_eq_zero.mp hr with hr0 | hB
       · have hs0 : s = 0 := by
           have hsp : s.spatialPart = 0 := norm_eq_zero.mp hr0
-          funext μ
+          refine Lorentz.Vector.ext_of_apply fun μ => ?_
           rcases μ with i | i
           · rw [Fin.fin_one_eq_zero i]; exact hs_t
           · have := congrArg (fun w : EuclideanSpace ℝ (Fin d) => w i) hsp
@@ -345,7 +345,9 @@ theorem linear_causal_automorphism (hd : 1 ≤ d) (L : Lorentz.Vector d ≃ₗ[�
     ⟨LinearMap.toMatrix basis basis M, (isLorentz_iff_toMatrix_mem_lorentzGroup M).mp hMlor⟩
   have hΛ : ∀ v, Λ • v = M v := by
     intro v
-    rw [smul_eq_mulVec, map_apply_eq_basis_mulVec M v]
+    refine Lorentz.Vector.ext_of_apply fun μ => ?_
+    rw [Lorentz.Vector.smul_eq_sum, map_apply_eq_basis_mulVec M v]
+    rfl
   refine ⟨c, hcpos, Λ, ?_, fun x => ?_⟩
   · rw [LorentzGroup.isOrthochronous_iff_toVector_timeComponet_nonneg, LorentzGroup.toVector, hΛ,
       hMapply]
@@ -647,7 +649,7 @@ theorem minkowskiProduct_basis_basis (μ ν : Fin 1 ⊕ Fin d) :
 theorem eq_zero_of_timeComponent_of_norm {v : Lorentz.Vector d} (ht : v.timeComponent = 0)
     (hs : ‖v.spatialPart‖ = 0) : v = 0 := by
   have hsp : v.spatialPart = 0 := norm_eq_zero.mp hs
-  funext μ
+  refine Lorentz.Vector.ext_of_apply fun μ => ?_
   rcases μ with i | i
   · rw [Fin.fin_one_eq_zero i]; exact ht
   · have := congrArg (fun w : EuclideanSpace ℝ (Fin d) => w i) hsp
@@ -1045,10 +1047,11 @@ private def nu (p : Lorentz.Vector 1) : ℝ := p (Sum.inl 0) + p (Sum.inr 0)
 private def nv (p : Lorentz.Vector 1) : ℝ := p (Sum.inl 0) - p (Sum.inr 0)
 
 /-- The vector with null coordinates `(u, v)`. -/
-private noncomputable def ofNull (u v : ℝ) : Lorentz.Vector 1 := fun μ => Sum.elim (fun _ => (u + v) / 2) (fun _ => (u - v) / 2) μ
+private noncomputable def ofNull (u v : ℝ) : Lorentz.Vector 1 where
+  val := Sum.elim (fun _ => (u + v) / 2) (fun _ => (u - v) / 2)
 
 private theorem ofNull_nu_nv (p : Lorentz.Vector 1) : ofNull (nu p) (nv p) = p := by
-  funext μ
+  refine Lorentz.Vector.ext_of_apply fun μ => ?_
   rcases μ with i | i <;> rw [Subsingleton.elim i 0] <;> simp [ofNull, nu, nv]
 
 private theorem nu_ofNull (u v : ℝ) : nu (ofNull u v) = u := by simp [ofNull, nu]; ring
@@ -1098,9 +1101,11 @@ private theorem bend_not_affine : ¬ ∃ c : ℝ, 0 < c ∧ ∃ Λ : LorentzGrou
     rw [h1, h2]; norm_num [φ]
   have h0 : bend 0 = 0 := by
     change ofNull (φ (nu 0)) (nv 0) = 0
-    funext μ; rcases μ with i | i <;> simp [ofNull, nu, nv, φ]
+    refine Lorentz.Vector.ext_of_apply fun μ => ?_
+    rcases μ with i | i <;> simp [ofNull, nu, nv, φ]
   rw [he, hne, h0, _root_.smul_zero] at hsum
-  have := congrFun hsum (Sum.inl 0)
+  have : (ofNull 2 0 + ofNull (-1) 0) (Sum.inl 0) = (0 : Lorentz.Vector 1) (Sum.inl 0) := by
+    rw [hsum]
   norm_num [ofNull] at this
 
 /-- In `1 + 1` dimensions the conclusion of the Alexandrov–Zeeman theorem fails. -/

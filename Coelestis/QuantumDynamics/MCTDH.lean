@@ -349,15 +349,6 @@ theorem mctdh_gauge {H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] Euclide
     (∀ j k, ⟪φ j, dφ k⟫_ℂ = 0) ∧ (∀ l m, ⟪χ l, dχ m⟫_ℂ = 0) :=
   ⟨gauge_of_spfEq₁ h₁, gauge_of_spfEq₂ h₂⟩
 
-private lemma const_of_hasDerivWithinAt_zero' {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : ℝ → E} {a b : ℝ} (hf : ∀ t ∈ Icc a b, HasDerivWithinAt f 0 (Icc a b) t) :
-    ∀ t ∈ Icc a b, f t = f a := by
-  intro t ht
-  have h := norm_image_sub_le_of_norm_deriv_le_segment' (f' := fun _ => (0 : E)) (C := 0) hf
-    (fun _ _ => by simp) t ht
-  rw [zero_mul, norm_le_zero_iff, sub_eq_zero] at h
-  exact h
-
 /-- **QD-07.4. The gauge condition preserves orthonormality.** If single-particle functions
 `φ_j(t)` (in any complex inner product space) have derivatives `φ'_j(t)` within `[a, b]`, satisfy the
 gauge condition `⟨φ_j|φ'_k⟩ = 0` on `[a, b]` and are orthonormal at `a`, they are orthonormal at
@@ -371,7 +362,7 @@ theorem orthonormal_of_gauge {V : Type*} [NormedAddCommGroup V] [InnerProductSpa
   rw [orthonormal_iff_ite] at h0 ⊢
   intro j k
   have hc : ∀ s ∈ Icc a b, ⟪φ s j, φ s k⟫_ℂ = ⟪φ a j, φ a k⟫_ℂ := by
-    refine const_of_hasDerivWithinAt_zero' fun s hs => ?_
+    refine const_of_hasDerivWithinAt_zero fun s hs => ?_
     have h := (hφ s hs j).inner ℂ (hφ s hs k)
     have hz : ⟪φ s j, φ' s k⟫_ℂ + ⟪φ' s j, φ s k⟫_ℂ = 0 := by
       rw [hgauge s hs j k, ← inner_conj_symm, hgauge s hs k j]; simp
@@ -594,7 +585,7 @@ theorem mctdh_conservation (H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] 
       simp [hΨ, mctdhTangentVector, mctdhState, zero_hartree, hartree_zero]⟩
   -- norm
   have hnorm : ∀ t ∈ Icc a b, ⟪Ψ t, Ψ t⟫_ℂ = ⟪Ψ a, Ψ a⟫_ℂ := by
-    refine const_of_hasDerivWithinAt_zero' fun t ht => ?_
+    refine const_of_hasDerivWithinAt_zero fun t ht => ?_
     obtain ⟨hm, hDFt⟩ := hDF t ht
     have hstat := ((mcLachlan_tfae (mctdhTangentSpace (A t) (φ t) (χ t)) H hm).out 2 4).2 hDFt
     have hre := re_inner_eq_zero_of_mcLachlanStationary _ hH (hΨT t) hstat
@@ -605,7 +596,7 @@ theorem mctdh_conservation (H : EuclideanSpace ℂ (ι₁ × ι₂) →ₗ[ℂ] 
     simpa [h0] using (hd t ht).inner ℂ (hd t ht)
   -- energy
   have hen : ∀ t ∈ Icc a b, ⟪Ψ t, H (Ψ t)⟫_ℂ = ⟪Ψ a, H (Ψ a)⟫_ℂ := by
-    refine const_of_hasDerivWithinAt_zero' fun t ht => ?_
+    refine const_of_hasDerivWithinAt_zero fun t ht => ?_
     obtain ⟨hm, hDFt⟩ := hDF t ht
     have hact := ((mcLachlan_tfae (mctdhTangentSpace (A t) (φ t) (χ t)) H hm).out 3 4).2 hDFt
     have hre := re_inner_H_eq_zero_of_actionStationary _ H hm hact

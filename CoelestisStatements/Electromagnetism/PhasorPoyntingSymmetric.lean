@@ -1,7 +1,7 @@
 import CoelestisStatements.Electromagnetism.PhasorPoyntingBalance
 
 /-!
-# EL-46 · Real power balance in a symmetric tensor medium
+# EL-68 (scoped result for EL-45) · Real power balance in a symmetric tensor medium
 
 The imaginary parts of the two constitutive quadratic forms vanish for
 real symmetric permittivity and permeability tensors, including spatially

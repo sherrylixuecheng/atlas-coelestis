@@ -1,7 +1,7 @@
 import Coelestis.ParticlePhysics.Seesaw
 
 /-!
-# Tests for PP-21 · Type-I seesaw
+# Tests for PP-19 · Type-I seesaw
 
 1. **The hypotheses can hold together** (the statements are not vacuous): one generation with
    `m_D = 1`, `M = 4` satisfies `Mᵀ = M`, `det M ≠ 0` and `‖m_D‖_F ‖M⁻¹‖_F = 1/4 ≤ 1/4`, as needed by
@@ -10,7 +10,7 @@ import Coelestis.ParticlePhysics.Seesaw
 2. **Known answers**:
    * one generation: `m_ν = -m_D²/M`, e.g. `m_D = 2`, `M = 8` gives `m_ν = -1/2`;
    * two decoupled generations, `m_D = diag(1, 2)`, `M = diag(2, 4)`: `m_ν = diag(-1/2, -1)`;
-   * `det [[0, m], [m, M]] = -m²` (PP-21.2 with `det M · (-m²/M)`);
+   * `det [[0, m], [m, M]] = -m²` (PP-19.2 with `det M · (-m²/M)`);
    * the Frobenius norm of the row `(3, 4)` is `5`.
 -/
 
@@ -51,7 +51,7 @@ example : seesawLightMass (diagonal ![(1 : ℂ), 2]) (diagonal ![(2 : ℂ), 4]) 
     diagonal_neg]
   congr 1; ext i; fin_cases i <;> norm_num
 
-/-- Test 2: `det [[0, m], [m, M]] = -m²` for `M ≠ 0`, via PP-21.2. -/
+/-- Test 2: `det [[0, m], [m, M]] = -m²` for `M ≠ 0`, via PP-19.2. -/
 example (m Mh : ℂ) (hM : Mh ≠ 0) :
     (seesawMassMatrix (of fun _ _ => m : Matrix Unit Unit ℂ) (of fun _ _ => Mh)).det = -m ^ 2 := by
   have hInv : (of fun _ _ => Mh : Matrix Unit Unit ℂ)⁻¹ = of fun _ _ => Mh⁻¹ := by

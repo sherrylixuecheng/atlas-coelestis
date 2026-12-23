@@ -1,7 +1,5 @@
 import TetraStereo.OneCenter.LocalizedAxialOccurrenceTopology
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -197,8 +195,9 @@ theorem exists_canonicalRule3ReferenceCursor_axialRootInitialLeft
             input.localizedAxialRootFirstChildSlot axialRoot) ∈
           (input.executableOfficialCIPChildren
             (OfficialCIPNode.root axialRoot.1.terminal)).zipIdx := by
-      simpa [endpointCursor, localizedAxialRootInitialPhysicalEndpointCursorFrame,
-        slotIdentity] using! childAtSlot
+      have simplified := childAtSlot
+      simp [endpointCursor, localizedAxialRootInitialPhysicalEndpointCursorFrame, slotIdentity] at simplified ⊢
+      exact simplified
     have targetIndexed := List.mem_zipIdx childAtRoot
     have canonicalIndexed := List.mem_zipIdx
       (input.localizedAxialRootFirstChildSlot_mem axialRoot)
@@ -270,7 +269,7 @@ private theorem exists_localizedAxialOccurrenceCursorWalk
             intro cursor present
             simp only [List.mem_singleton] at present
             subst cursor
-            have positive : 0 < remaining := by simpa using! enough
+            have positive : 0 < remaining := by have simplified := enough; simp at simplified ⊢; exact simplified
             simpa [currentCursor, currentOccurrence, currentFrame] using positive
           incoming := List.isChain_singleton _
           incomingOfficialEdge := by

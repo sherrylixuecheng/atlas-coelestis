@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# CD-11 · One-hole spin configurations and scalar eigenvector lift
+# CD-76 · One-hole spin configurations and scalar eigenvector lift (part of CD-11)
 
 Fix a hole and assign spin bits only to occupied sites. Hopping exchanges
 the hole and the spin at the destination. This induces a bijection of

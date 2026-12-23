@@ -107,7 +107,7 @@ theorem lookup_certified [DecidableEq Occurrence]
       rcases fact with ⟨occurrence, outcome⟩
       by_cases equal : occurrence = target
       · subst occurrence
-        simpa only [lookup, if_pos rfl, ↓reduceIte] using certified (target, outcome) (by simp)
+        simpa [lookup] using certified (target, outcome) (by simp)
       · have in_rest : target ∈ rest.map Prod.fst := by
           simpa only [List.map_cons, List.mem_cons, Ne.symm equal, false_or] using present
         have rest_certified : Certified system dependencies rest := by

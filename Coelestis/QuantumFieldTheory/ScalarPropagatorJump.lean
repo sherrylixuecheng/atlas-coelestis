@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 /-!
-# Weak jump of a single scalar denominator (QF-139)
+# Weak jump of a single scalar denominator (QF-87)
 
 For the reciprocal scalar denominator, take the upper prescription minus the lower one,
 with the (+i\varepsilon) denominator first. At a fixed real pole the imaginary part of

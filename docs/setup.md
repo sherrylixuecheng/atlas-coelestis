@@ -13,14 +13,14 @@
 | Requirement | Version | Used for |
 |---|---|---|
 | [elan](https://github.com/leanprover/elan) (Lean version manager) | any recent | installs the Lean toolchain named in `lean-toolchain` |
-| Lean | `v4.37.0-rc2`, from `lean-toolchain`; elan picks it up | building `Coelestis`, its tests and the vendored FormalChem |
+| Lean | `v4.37.0-rc2`, from `lean-toolchain`; elan picks it up | building `Coelestis`, its tests and the vendored libraries they import |
 | Mathlib | `v4.37.0-rc2` (commit `0c200c9b`), pinned in `lakefile.toml` and `lake-manifest.json` | fetched by `lake`; never install it by hand |
 | git | any | `lake` fetches Mathlib and its dependencies with git |
 | Python | **3.11 or later**, standard library only | catalogue checker, knowledge graph, census, star-map export, comparator driver |
-| Disk | about 12 GB free | `.lake/`: the Mathlib cache plus the build of the vendored FormalChem |
-| bubblewrap (`bwrap`) | Linux only, optional | sandbox for `lake comparator` when admitting proofs; CI installs it |
+| Disk | about 12 GB free | `.lake/`: the Mathlib cache plus the build of the vendored libraries |
+| bubblewrap (`bwrap`) | Linux only | required for sandboxed `lake comparator` admission; CI installs it |
 
-依赖表说明：elan 可用近期版本，负责安装 `lean-toolchain` 指定的 Lean。Lean `v4.37.0-rc2` 构建 Coelestis、测试和第三方 FormalChem。Mathlib `v4.37.0-rc2`（提交 `0c200c9b`）锁定于 Lake 配置，由 `lake` 拉取，不要手动安装。git 用于拉取 Mathlib 及依赖。Python 3.11 及以上仅使用标准库，运行目录、知识图谱、普查、星图导出和比较器驱动。约需 12 GB 空闲空间用于 `.lake/` 的 Mathlib 缓存与 FormalChem 构建。Linux 可选安装 bubblewrap（`bwrap`）作为证明准入比较器沙箱，CI 会安装。
+依赖表说明：elan 可用近期版本，负责安装 `lean-toolchain` 指定的 Lean。Lean `v4.37.0-rc2` 构建 Coelestis、测试及其导入的第三方库。Mathlib `v4.37.0-rc2`（提交 `0c200c9b`）锁定于 Lake 配置，由 `lake` 拉取，不要手动安装。git 用于拉取 Mathlib 及依赖。Python 3.11 及以上仅使用标准库，运行目录、知识图谱、普查、星图导出和比较器驱动。约需 12 GB 空闲空间用于 `.lake/` 的 Mathlib 缓存与第三方库构建。Linux 证明准入需要 bubblewrap（`bwrap`）作为比较器沙箱，CI 会安装。
 
 The scripts use no third-party Python packages, so there is nothing to `pip install`.
 `requirements.txt` exists only to say so. Python 3.11 is the minimum because the scripts use `tomllib`.
@@ -41,14 +41,14 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh   # once per machine; see
 git clone <this repository> atlas-coelestis && cd atlas-coelestis
 scripts/doctor.sh
 lake exe cache get        # prebuilt Mathlib; skips hours of compiling
-lake build                # Coelestis, CoelestisTest and the 721 vendored FormalChem files
+lake build                # default targets Coelestis, CoelestisTest, CoelestisImports and the vendored modules they import
 scripts/check.sh          # catalogue, graph, census, sky.json: seconds
 ```
 
-The first `lake build` compiles FormalChem from source and can take hours on a laptop. Later builds
+The first `lake build` compiles the imported vendored libraries from source and can take hours on a laptop. Later builds
 are incremental. If Mathlib starts compiling from source, stop it and run `lake exe cache get` again.
 
-首次 `lake build` 从源码编译 FormalChem，在笔记本上可能耗时数小时；后续为增量构建。如果 Mathlib 开始从源码编译，应停止并再次运行 `lake exe cache get`。
+首次 `lake build` 从源码编译所导入的第三方库，在笔记本上可能耗时数小时；后续为增量构建。如果 Mathlib 开始从源码编译，应停止并再次运行 `lake exe cache get`。
 
 ## Checks and their requirements
 
@@ -58,9 +58,9 @@ are incremental. If Mathlib starts compiling from source, stop it and run `lake 
 |---|---|---|
 | `scripts/check.sh` | Python | the catalogue schema; theory links (no cycles, no unknown ids); regenerates `site/sky.json`, the census and the library list |
 | `scripts/check.sh --lean` | Python, Lean, Linux with `bwrap` | the above, plus a full build with no `sorry` or `axiom`, the statement library, and `lake comparator` on every proved entry |
-| `scripts/check.sh --lean --no-sandbox` | Python, Lean | the same on macOS; comparator runs without its sandbox, so its statement, axiom and kernel checks still apply |
+| `scripts/check.sh --lean --no-sandbox` | Python, Lean | local macOS diagnostics; the comparator runs without its sandbox, so this result is not Linux admission evidence even though statement, axiom and kernel checks run |
 
-检查表说明：`scripts/check.sh` 仅需 Python，检查目录模式与理论连线（无环、无未知编号），并重新生成星图、普查和库列表。`--lean` 还需 Lean、Linux 与 `bwrap`，增加无 `sorry`/`axiom` 的完整构建、声明库及每个已证明条目的比较器检查。macOS 使用 `--lean --no-sandbox`，需要 Python 与 Lean；比较器不在沙箱中运行，声明、公理和内核检查仍然有效。
+检查表说明：`scripts/check.sh` 仅需 Python，检查目录模式与理论连线（无环、无未知编号），并重新生成星图、普查和库列表，因此会改写受跟踪的生成文件，运行后应检查 `git diff`。`--lean` 还需 Lean、Linux 与 `bwrap`，增加无 `sorry`/`axiom` 的完整构建、声明库及每个已证明条目的沙箱比较器检查。macOS 使用 `--lean --no-sandbox`，需要 Python 与 Lean；比较器不在沙箱中运行，该结果只能用于本地诊断，不能作为 Linux 准入证据。
 
 CI (`.github/workflows/ci.yml`) runs lightweight checks on Ubuntu for pushes and pull requests, including `scripts/check.sh`. The full Lean build and sandboxed comparator are separate, opt-in `workflow_dispatch` inputs. A passing ordinary CI run does not mean either heavy check ran; inspect the workflow run for the checks actually performed.
 

@@ -1,7 +1,7 @@
-import Mathlib
+import CoelestisShared.GellMannLowFreeEvolution
 
 /-!
-# QF-31 · Incoming Gell-Mann–Low propagator from the switched dynamics
+# QF-91 · Incoming Gell-Mann–Low propagator from the switched dynamics
 
 Units with ħ = 1. Let `H₀` and `V` be bounded operators on a complex Hilbert space `E`,
 with `H₀` self-adjoint. Finite-dimensional spaces, where `E →L[ℂ] E` is the matrix algebra, are
@@ -25,7 +25,7 @@ with `‖A t‖ ≤ M exp (ε t)`:
 (`gellMannLow_incoming_identity`). The proof uses the shift `τ = log g / ε`. This shift turns coupling `g`
 at time `t` into coupling `1` at time `t + τ`. So `S_g = e^{-i H₀ τ} U₁(τ, -∞) e^{i H₀ τ}`, where `U₁`
 is the unit-coupling propagator of the ramp `exp (ε t)`. At `g = 1` this is the exact switching
-identity that the endpoint theorem QF-137 takes as an input.
+identity that the endpoint theorem QF-85 takes as an input.
 
 Not covered:
 - nondegeneracy of `Φ₀` and the limit `ε → 0` of the overlap-normalized state;
@@ -33,7 +33,7 @@ Not covered:
 - identification of the limit with the interacting ground state;
 - unbounded Hamiltonians and field-theoretic versions.
 
-Catalogue: QF-31.
+Catalogue: QF-91.
 -/
 
 set_option autoImplicit false
@@ -43,6 +43,8 @@ open Filter Set NormedSpace
 open scoped Topology NNReal
 
 namespace Coelestis.QuantumFieldTheory
+
+open CoelestisShared.GellMannLowFreeEvolution
 
 section Abstract
 
@@ -105,10 +107,6 @@ end Incoming
 section Concrete
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
-
-/-- Free evolution `exp (i t H₀)`. -/
-noncomputable def freeEvolution (H₀ : E →L[ℂ] E) (t : ℝ) : E →L[ℂ] E :=
-  NormedSpace.exp (t • (Complex.I • H₀))
 
 /-- Interaction picture `V_I(t) = exp (i t H₀) V exp (-i t H₀)`. -/
 noncomputable def interactionPicture (H₀ V : E →L[ℂ] E) (t : ℝ) : E →L[ℂ] E :=

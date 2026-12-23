@@ -1,4 +1,4 @@
-import Coelestis.Shared.CrossDerivative
+import CoelestisShared.CrossDerivative
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
@@ -119,8 +119,6 @@ theorem twoBody_hasDerivAt_centreOfMass {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) �
     ((h.hasDerivAt_pos₂ t).const_smul m₂)).const_smul (m₁ + m₂)⁻¹
 
 /-- **The centre of mass is not accelerated:** the centre-of-mass velocity has derivative `0`. -/
-
-/-- **The centre of mass is not accelerated:** the centre-of-mass velocity has derivative `0`. -/
 theorem twoBody_centreOfMass_accel_zero {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) → Fin 3 → ℝ}
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     HasDerivAt (fun s => twoBodyCentreOfMass m₁ m₂ (v₁ s) (v₂ s)) 0 t := by
@@ -129,16 +127,12 @@ theorem twoBody_centreOfMass_accel_zero {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) �
     (by rw [add_neg_cancel, smul_zero])
 
 /-- **Conservation of total momentum** `m₁ v₁ + m₂ v₂`. -/
-
-/-- **Conservation of total momentum** `m₁ v₁ + m₂ v₂`. -/
 theorem twoBody_totalMomentum_const {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) → Fin 3 → ℝ}
     {r₁ r₂ v₁ v₂ : ℝ → Fin 3 → ℝ} (h : IsTwoBodyMotion m₁ m₂ F r₁ r₂ v₁ v₂) (t : ℝ) :
     m₁ • v₁ t + m₂ • v₂ t = m₁ • v₁ 0 + m₂ • v₂ 0 := by
   have hd : ∀ s, HasDerivAt (fun y => m₁ • v₁ y + m₂ • v₂ y) 0 s := fun s =>
     ((h.hasDerivAt_mom₁ s).add (h.hasDerivAt_mom₂ s)).congr_deriv (add_neg_cancel _)
   exact is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
-
-/-- **The centre of mass moves uniformly:** `R(t) = R(0) + t V(0)`. -/
 
 /-- **The centre of mass moves uniformly:** `R(t) = R(0) + t V(0)`. -/
 theorem twoBody_centreOfMass_uniform {m₁ m₂ : ℝ} {F : (Fin 3 → ℝ) → Fin 3 → ℝ}
@@ -219,9 +213,6 @@ theorem twoBody_kineticEnergy_split {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (
 
 /-- **Angular momentum splits** into the centre-of-mass part and the relative part:
 `r₁ × m₁v₁ + r₂ × m₂v₂ = R × MV + (r₁ - r₂) × μ(v₁ - v₂)`. -/
-
-/-- **Angular momentum splits** into the centre-of-mass part and the relative part:
-`r₁ × m₁v₁ + r₂ × m₂v₂ = R × MV + (r₁ - r₂) × μ(v₁ - v₂)`. -/
 theorem twoBody_angularMomentum_split {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (x₁ x₂ v₁ v₂ : Fin 3 → ℝ) :
     twoBodyAngularMomentum m₁ x₁ v₁ + twoBodyAngularMomentum m₂ x₂ v₂ =
       twoBodyAngularMomentum (m₁ + m₂) (twoBodyCentreOfMass m₁ m₂ x₁ x₂)
@@ -254,16 +245,12 @@ theorem twoBody_reconstruct_pos₁ {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (x
   linear_combination (-(x₁ i)) * hc
 
 /-- **Reconstruction of the second body:** `r₂ = R - (m₁ / M) (r₁ - r₂)`. -/
-
-/-- **Reconstruction of the second body:** `r₂ = R - (m₁ / M) (r₁ - r₂)`. -/
 theorem twoBody_reconstruct_pos₂ {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (x₁ x₂ : Fin 3 → ℝ) :
     x₂ = twoBodyCentreOfMass m₁ m₂ x₁ x₂ - (m₁ / (m₁ + m₂)) • (x₁ - x₂) := by
   have hc : (m₁ + m₂)⁻¹ * (m₁ + m₂) = 1 := inv_mul_cancel₀ hM
   funext i
   simp only [twoBodyCentreOfMass, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   linear_combination (-(x₂ i)) * hc
-
-/-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have centre of mass `X`. -/
 
 /-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have centre of mass `X`. -/
 theorem twoBody_centreOfMass_of_reduced {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (X x : Fin 3 → ℝ) :
@@ -274,17 +261,11 @@ theorem twoBody_centreOfMass_of_reduced {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 
   linear_combination (X i) * hc
 
 /-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have separation `x`. -/
-
-/-- The bodies placed at `X + (m₂/M) x` and `X - (m₁/M) x` have separation `x`. -/
 theorem twoBody_relative_of_reduced {m₁ m₂ : ℝ} (hM : m₁ + m₂ ≠ 0) (X x : Fin 3 → ℝ) :
     (X + (m₂ / (m₁ + m₂)) • x) - (X - (m₁ / (m₁ + m₂)) • x) = x := by
   calc (X + (m₂ / (m₁ + m₂)) • x) - (X - (m₁ / (m₁ + m₂)) • x)
       = (m₂ / (m₁ + m₂) + m₁ / (m₁ + m₂)) • x := by rw [add_smul]; abel
     _ = x := by rw [twoBody_massFraction_add hM, one_smul]
-
-/-- **Converse:** a uniformly moving centre of mass `R` (`Ṙ = V`, `V̇ = 0`) and a solution `r` of
-the reduced equation `μ r̈ = F(r)` give a two-body motion `r₁ = R + (m₂/M) r`,
-`r₂ = R - (m₁/M) r`. -/
 
 /-- **Converse:** a uniformly moving centre of mass `R` (`Ṙ = V`, `V̇ = 0`) and a solution `r` of
 the reduced equation `μ r̈ = F(r)` give a two-body motion `r₁ = R + (m₂/M) r`,

@@ -1,4 +1,5 @@
 import Coelestis.PhaseTransformations.CahnHilliardInterface
+import CoelestisShared.PeriodicDerivative
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -87,16 +88,6 @@ theorem tendsto_allenCahnWave_atBot {ε : ℝ} (hε : 0 < ε) :
 
 /-! ### (ii) Energy dissipation -/
 
-/-- A derivative of an `L`-periodic function is `L`-periodic. -/
-private lemma periodic_of_hasDerivAt {L : ℝ} {f f' : ℝ → ℝ} (hPer : ∀ x, f (x + L) = f x)
-    (hD : ∀ x, HasDerivAt f (f' x) x) (x : ℝ) : f' (x + L) = f' x := by
-  have h1 : HasDerivAt (f ∘ fun y => y + L) (f' (x + L) * 1) x :=
-    (hD (x + L)).comp x ((hasDerivAt_id' x).add_const L)
-  rw [mul_one] at h1
-  have h2 : (f ∘ fun y => y + L) = f := funext hPer
-  rw [h2] at h1
-  exact h1.unique (hD x)
-
 /-- MK-13.4: energy identity `dE/dt = −∫₀^L (∂ₜφ)² dx` for an `L`-periodic solution of the
 Allen–Cahn equation `∂ₜφ = ε²∂ₓ²φ − (φ³ − φ)`, with the needed smoothness as explicit hypotheses. -/
 theorem hasDerivAt_allenCahnEnergy {ε L : ℝ} {φ φt φx φxx φxt : ℝ → ℝ → ℝ}
@@ -160,7 +151,7 @@ theorem hasDerivAt_allenCahnEnergy {ε L : ℝ} {φ φt φx φxx φxt : ℝ → 
     (fun x _ => hDxx t₀ x) (fun x _ => hMixed t₀ x)
     (hcxx.intervalIntegrable _ _) (hcxt.intervalIntegrable _ _)
   have hPx : φx t₀ L = φx t₀ 0 := by
-    simpa using periodic_of_hasDerivAt (hPer t₀) (hDx t₀) 0
+    simpa using CoelestisShared.periodic_of_hasDerivAt (hPer t₀) (hDx t₀) 0
   have hPt : φt t₀ L = φt t₀ 0 := by
     have hP : ∀ x, φt t₀ (x + L) = φt t₀ x := fun x => by
       have h1 : HasDerivAt (fun s => φ s (x + L)) (φt t₀ (x + L)) t₀ := hDt t₀ (x + L)

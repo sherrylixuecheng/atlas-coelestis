@@ -17,7 +17,7 @@ infinity, the unique solution is
   `c(r) = c∞ e^{−βU(r)} (1 − I(r)/I(R))`,  `I(r) = ∫_r^∞ e^{βU(s)}/s² ds`,
 
 and the inward flux through every sphere `r > R` is `k c∞` with the Debye rate constant
-`k = 4πD / ∫_R^∞ e^{βU(r)}/r² dr`. For `U = 0` the integral is `1/R` and `k = 4πDR` (RT-16).
+`k = 4πD / ∫_R^∞ e^{βU(r)}/r² dr`. For `U = 0` the integral is `1/R` and `k = 4πDR`, the Smoluchowski rate.
 
 Setting and assumptions (explicit hypotheses below):
 * `D > 0`, `R > 0`; `β` is any real number and `U : ℝ → ℝ` is the radial potential.
@@ -48,7 +48,7 @@ for a specific potential (for example the screened or bare Coulomb potential, wh
 boundaries; transient rates; hydrodynamic interactions; molar units. Source to be checked: the
 customary attribution is to Debye's paper on reaction rates in ionic solutions.
 
-Catalogue id: RT-17 (generalizes RT-16). Written by Claude Opus 5.5 medium.
+Catalogue id: RT-16 (generalizes the Smoluchowski rate). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false
@@ -166,17 +166,17 @@ theorem debyeTail_zero_potential (β : ℝ) {r : ℝ} (hr : 0 < r) :
     debyeTail β (fun _ => 0) r = 1 / r := by
   sorry
 
-/-- **Smoluchowski limit (rate).** For `U = 0` the Debye rate is `4πDR` (RT-16). -/
+/-- **Smoluchowski limit (rate).** For `U = 0` the Debye rate is `4πDR`. -/
 theorem debyeRate_zero_potential (D β : ℝ) {R : ℝ} (hR : 0 < R) :
     debyeRate D β (fun _ => 0) R = smoluchowskiRate D R := by
   sorry
 
-/-- **Smoluchowski limit (profile).** For `U = 0` the Debye profile is `c∞ (1 − R/r)` (RT-16). -/
+/-- **Smoluchowski limit (profile).** For `U = 0` the Debye profile is `c∞ (1 − R/r)`. -/
 theorem debyeProfile_zero_potential (cInf β : ℝ) {R r : ℝ} (hR : 0 < R) (hr : 0 < r) :
     debyeProfile cInf β (fun _ => 0) R r = smoluchowskiProfile cInf R r := by
   sorry
 
-/-- **Smoluchowski limit (flux).** For `U = 0` the flux is RT-16's `4π r² D c′(r)`. -/
+/-- **Smoluchowski limit (flux).** For `U = 0` the flux is `4π r² D c′(r)`. -/
 theorem debyeInwardFlux_zero_potential (D β : ℝ) (c : ℝ → ℝ) (r : ℝ) :
     debyeInwardFlux D β (fun _ => 0) c r = radialInwardFlux D c r := by
   sorry

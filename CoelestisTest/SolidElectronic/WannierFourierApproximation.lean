@@ -1,6 +1,6 @@
 import Coelestis.SolidElectronic.WannierFourierApproximation
 
-/-! # BS-16 · Angular Fourier lift of the constant mode -/
+/-! # BS-15 · Angular Fourier lift of the constant mode -/
 
 open Coelestis.SolidElectronic
 

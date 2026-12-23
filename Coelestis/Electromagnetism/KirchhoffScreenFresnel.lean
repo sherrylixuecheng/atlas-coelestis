@@ -19,7 +19,7 @@ Results, in the order of the argument.
    `kirchhoffGreenNormalDeriv` of EL-22 (`e^{iks}/s` and `(ik - 1/s)(e^{iks}/s)(-z/s)`,
    `s = √(|x-r|² + z²)`; the factor `-z/s` is the obliquity factor).
 2. *Screen form of the box integral* (`kirchhoff_box_screen_representation`). For `u` `C²` on
-   `ℝ³` solving `Δu + k²u = 0` on `B`, Kirchhoff's integral theorem on the box (EL-61) reads
+   `ℝ³` solving `Δu + k²u = 0` on `B`, Kirchhoff's integral theorem on the box (EL-60) reads
    `u(x₀) = kirchhoffField k z R U ∂₂U x + (five other faces)`, where `U`, `∂₂U` are the exact
    traces of `u` and `∂u/∂x₂` on the screen face and `kirchhoffField` is
    `(1/4π) ∫_R (U ∂G/∂n - G ∂U/∂n)`. The other faces are kept as the explicit quantity
@@ -38,7 +38,7 @@ Results, in the order of the argument.
    error `|k|S²/(8z³)` and the near-field term `1/z²` of the normal derivative that the Fresnel
    kernel drops; relative to the leading `|k|/z` it is small when `S ≪ z²`, `k S² ≪ z³` and
    `kz ≫ 1`. `kirchhoffFresnelField_eq_fresnelField` identifies the target with
-   `fresnelField` of EL-44 (`e^{ikz}` times the paraxial kernel with `a = k/(2z)`), so EL-44's
+   `fresnelField` of EL-43 (`e^{ikz}` times the paraxial kernel with `a = k/(2z)`), so EL-43's
    Fraunhofer step applies to it.
 5. *Chain* (`kirchhoff_box_fresnel_error`): `|u(x₀) - Fresnel field - remainder|` is at most the
    sum of the two error terms in 3 and 4.
@@ -361,7 +361,7 @@ noncomputable def kirchhoffFresnelBound (k z S : ℝ) : ℝ :=
       (3 * (S / (2 * z ^ 2)) + |k| * (S ^ 2 / (8 * z ^ 3))) / z) / z +
     |k| * ((S / (2 * z ^ 2) + |k| * (S ^ 2 / (8 * z ^ 3))) / z) + 1 / z ^ 2
 
-/-- The Fresnel field is `e^{ikz}/(iλz)` times EL-44's `fresnelField` of the aperture-masked
+/-- The Fresnel field is `e^{ikz}/(iλz)` times EL-43's `fresnelField` of the aperture-masked
 data with quadratic-phase coefficient `k/(2z)`. -/
 theorem kirchhoffFresnelField_eq_fresnelField (k z : ℝ) {A : Set ScreenPlane}
     (hA : MeasurableSet A) (U : ScreenPlane → ℂ) (x : ScreenPlane) (hz : 0 < z) :

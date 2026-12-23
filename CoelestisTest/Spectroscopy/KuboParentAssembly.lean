@@ -10,9 +10,6 @@ namespace Coelestis.Spectroscopy
 #check kubo_parent_gaussian_line_shape
 #check kubo_gaussian_covariance_at_zero
 
-example : True := by
-  trivial
-
 end Coelestis.Spectroscopy
 
 namespace Coelestis.Spectroscopy

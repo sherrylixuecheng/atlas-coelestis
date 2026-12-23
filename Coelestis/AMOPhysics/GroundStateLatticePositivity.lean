@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-28 · Strict positivity of nonnegative finite-lattice stationary states
+# AM-27 · Strict positivity of nonnegative finite-lattice stationary states
 
 If a nonnegative stationary amplitude vanishes at a site, the local
 Gross–Pitaevskii equation implies vanishing at each adjacent site

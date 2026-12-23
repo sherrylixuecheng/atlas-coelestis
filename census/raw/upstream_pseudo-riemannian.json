@@ -1,0 +1,37 @@
+{
+  "area": "pseudo-riemannian",
+  "searched": "Pinned upstream module inspection and proof audit",
+  "entries": [
+    {
+      "name": "pseudo-riemannian (or4nge19)",
+      "url": "https://github.com/or4nge19/pseudo-riemannian",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.36.0",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "Selected declarations audited",
+      "directions": [
+        {
+          "n": 35,
+          "items": [
+            "Hawking cosmological singularity theorem: a future Cauchy hypersurface with timelike convergence and negative expansion bound is not future timelike complete",
+            "Penrose singularity theorem: a trapped surface with the null energy condition and a noncompact Cauchy hypersurface gives future null incompleteness",
+            "Raychaudhuri identity for the divergence of a geodesic vector field",
+            "Null focusing: negative expansion bounds the affine duration of a null geodesic",
+            "Area-density transport of a Lie-transported null cut"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/or4nge19/pseudo-riemannian/blob/751b4067a720b412fc74e26d6fbdbc46fa408045/PseudoRiemannian/ToMathlib/Geometry/Manifold/PseudoRiemannian/Hawking.lean",
+        "https://github.com/or4nge19/pseudo-riemannian/blob/751b4067a720b412fc74e26d6fbdbc46fa408045/PseudoRiemannian/ToMathlib/Geometry/Manifold/PseudoRiemannian/Penrose.lean",
+        "https://github.com/or4nge19/pseudo-riemannian/blob/751b4067a720b412fc74e26d6fbdbc46fa408045/PseudoRiemannian/ToMathlib/Geometry/Manifold/PseudoRiemannian/NullFocusing.lean",
+        "https://github.com/or4nge19/pseudo-riemannian/blob/751b4067a720b412fc74e26d6fbdbc46fa408045/PseudoRiemannian/ToMathlib/Geometry/Manifold/PseudoRiemannian/NullCutArea.lean",
+        "https://github.com/or4nge19/pseudo-riemannian/blob/751b4067a720b412fc74e26d6fbdbc46fa408045/PseudoRiemannian/ToMathlib/Geometry/Manifold/VectorBundle/CovariantDerivative/Raychaudhuri.lean"
+      ],
+      "notes": "Selected for GR-14 and the GR-27 steps; kernel axioms of the selected theorems are propext, Classical.choice and Quot.sound. Not imported into any catalogue entry yet. Human scientific review pending."
+    }
+  ],
+  "gaps": []
+}

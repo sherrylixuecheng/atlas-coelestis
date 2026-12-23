@@ -5,7 +5,7 @@ import CoelestisStatements.SolidState.SellingReduction
 import CoelestisStatements.SolidState.OrthorhombicCentering
 import CoelestisStatements.SolidState.PrimitiveOrthorhombicHolohedry
 
-/-! SS-11 · Finite Bravais-cell assembly.
+/-! SS-41 · Finite Bravais-cell assembly (part of SS-11).
 
 This bundles the three proved finite-coordinate results currently available for
 the three-dimensional Bravais classification.  It does not assert exhaustion
@@ -26,9 +26,7 @@ theorem bravais_partial_assembly :
       (∀ x ∈ S, x.2.2 = 0 → x = 0) → (0, 0, 1) ∉ S →
       S = orthoP ∨ S = {0, (1, 0, 1)} ∨ S = {0, (0, 1, 1)} ∨
         S = {0, (1, 1, 1)}) := by
-  exact ⟨fun a c x y z => tetragonal_reindex_metric a c x y z,
-    fun x y z => rhombohedral_hex_range x y z,
-    fun S h0 hAdd hPlane hAxis => monoclinic_half_grid_centering S h0 hAdd hPlane hAxis⟩
+  sorry
 
 end Coelestis.SolidState
 
@@ -50,8 +48,6 @@ theorem bravais_partial_assembly_selling_centering_gram :
       (∀ i j, orthorhombicGram w (fun k => M k i) (fun k => M k j) =
         if i = j then w i else 0) ↔
       ((∀ i j, i ≠ j → M i j = 0) ∧ (∀ i, M i i = 1 ∨ M i i = -1))) := by
-  exact ⟨fun b => selling_reduction b,
-    fun S h0 hadd hx hy hz => orthorhombic_centering_cases S h0 hadd hx hy hz,
-    fun w hw0 hw01 hw12 M => primitive_orthorhombic_gram_stabilizer w hw0 hw01 hw12 M⟩
+  sorry
 
 end Coelestis.SolidState

@@ -22,10 +22,10 @@ example : (0 : ℝ) < 2 ∧
   ⟨by norm_num, fmo_stabilization_bounds 0 2 1 (by norm_num)⟩
 
 /-- Test 2: ethylene levels `α ∓ |β|` with `α = 0`, `β = −1`. -/
-theorem ethylene_lower : fmoLower 0 0 (-1) = -1 := by
+private theorem ethylene_lower : fmoLower 0 0 (-1) = -1 := by
   norm_num [fmoLower]
 
-theorem ethylene_upper : fmoUpper 0 0 (-1) = 1 := by
+private theorem ethylene_upper : fmoUpper 0 0 (-1) = 1 := by
   norm_num [fmoUpper]
 
 /-- The ethylene bonding level solves the secular determinant directly. -/
@@ -37,7 +37,7 @@ example : 2 * fmoLower 0 0 (-1) + 2 * fmoUpper 0 0 (-1) = 0 := by
   rw [ethylene_lower, ethylene_upper]; norm_num
 
 /-- Test 3: the nondegenerate pair `α₁ = 0`, `α₂ = 2`, `β = 1` has `E₋ = 1 − √2`. -/
-theorem pair_lower : fmoLower 0 2 1 = 1 - Real.sqrt 2 := by
+private theorem pair_lower : fmoLower 0 2 1 = 1 - Real.sqrt 2 := by
   norm_num [fmoLower]
 
 /-- Its stabilization `√2 − 1` lies strictly inside `[3/8, 1/2]`. -/

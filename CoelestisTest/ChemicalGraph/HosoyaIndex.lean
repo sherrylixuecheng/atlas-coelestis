@@ -27,7 +27,7 @@ example : ∀ w, (pathGraph 2).Adj 1 w → w = 0 := by
   omega
 
 /-- Test 1b: in the triangle every two edges meet. -/
-theorem top_fin3_edges_meet : ∀ e ∈ (⊤ : SimpleGraph (Fin 3)).edgeSet,
+private theorem top_fin3_edges_meet : ∀ e ∈ (⊤ : SimpleGraph (Fin 3)).edgeSet,
     ∀ f ∈ (⊤ : SimpleGraph (Fin 3)).edgeSet, ∃ x, x ∈ e ∧ x ∈ f := by
   intro e he f hf
   induction e using Sym2.ind with

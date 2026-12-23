@@ -79,7 +79,7 @@ private theorem fcc_nonzero : ∀ R ∈ fcc, R ≠ 0 := by
   linarith
 
 /-- Witness: the fcc shell is closed under the signed axis permutations. -/
-theorem fcc_cubicStar : CubicStar fcc := by
+private theorem fcc_cubicStar : CubicStar fcc := by
   intro p s hs R hR
   obtain ⟨v, hv, rfl⟩ := Finset.mem_map.1 hR
   have hsign : ∀ i, s i = 1 ∨ s i = -1 := fun i => sq_eq_one_iff.1 (hs i)
@@ -102,7 +102,7 @@ theorem fcc_cubicStar : CubicStar fcc := by
     simp [castVec_apply, hσs]
 
 /-- Witness: the fcc shell is centrosymmetric. -/
-theorem fcc_centrosymmetric : ∀ R ∈ fcc, -R ∈ fcc := by
+private theorem fcc_centrosymmetric : ∀ R ∈ fcc, -R ∈ fcc := by
   intro R hR
   have h := fcc_cubicStar 1 (fun _ => -1) (fun _ => by norm_num) R hR
   convert h using 1
@@ -110,7 +110,7 @@ theorem fcc_centrosymmetric : ∀ R ∈ fcc, -R ∈ fcc := by
   simp
 
 /-- Witness: the spring at its rest length leaves the fcc lattice stress-free. -/
-theorem fcc_zeroStress :
+private theorem fcc_zeroStress :
     ∀ j l, ∑ R ∈ fcc, φ₁ (bondLength R) * (R j * R l) / bondLength R = 0 := by
   intro j l
   refine Finset.sum_eq_zero fun R hR => ?_
@@ -130,7 +130,7 @@ private theorem fcc_stiffness (i j k l : Fin 3) :
   ring
 
 /-- Known answer: the fcc nearest-neighbour spring model has `C = cubic 1 (1/2) (1/2)`. -/
-theorem fcc_eq_cubic : pairStiffness fcc φ₁ φ₂ 2 = cubic 1 (1/2) (1/2) := by
+private theorem fcc_eq_cubic : pairStiffness fcc φ₁ φ₂ 2 = cubic 1 (1/2) (1/2) := by
   rw [pairStiffness_eq_cubic fcc φ₁ φ₂ 2 (by norm_num) fcc_cubicStar,
     fcc_stiffness, fcc_stiffness]
   have h0 : (∑ v ∈ fccInt, v 0 * v 0 * v 0 * v 0 : ℤ) = 8 := by decide

@@ -1,7 +1,7 @@
 import Coelestis.Electromagnetism.KirchhoffCutoffRepresentation
 
 /-!
-# EL-45 · Weak Helmholtz equation for the axial current Green integral
+# EL-44 · Weak Helmholtz equation for the axial current Green integral
 
 A straight track along the third coordinate axis has time parameter
 `s ∈ [-T,T]`, position `v s e₃`, and Fourier weight `exp(i ω s)`.
@@ -13,7 +13,7 @@ give the negative of its Fourier-weighted track restriction.
 The stationary endpoint charges, scalar potential, Lorenz gauge, Maxwell
 system and Poynting flux are separate.
 
-Catalogue parent EL-45. Written by GPT-6.2 Sol medium.
+Catalogue parent EL-44. Written by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false

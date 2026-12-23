@@ -2,7 +2,7 @@ import CoelestisStatements.Biochemistry.MetabolicControl
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 
 /-!
-# Metabolic control analysis connectivity theorems (statements)
+# BC-14 · Metabolic control analysis connectivity theorems (statements)
 
 Same rate law as BC-06 (`CoelestisStatements.Biochemistry.MetabolicControl`): finitely many
 reactions `ι` and metabolites `μ`, the rate of reaction `i` at capacities `e` and concentrations

@@ -1,4 +1,4 @@
-import PhyslibAlpha.Relativity.Fermions.Dirac.MinimalDimension
+import CoelestisShared.Physlib.Relativity
 
 /-! Regression checks for the imported Dirac matrices (RQ-01). -/
 

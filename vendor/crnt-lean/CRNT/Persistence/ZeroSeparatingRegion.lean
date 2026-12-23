@@ -417,11 +417,11 @@ theorem pathD_continuousOn : ∀ {d : ℕ} (t : BTree d) (P : List ℕ),
   | _, .node n β lo hi sub, i :: rest => by
     simp only [pathD]
     refine ContinuousOn.add ?_ (pathD_continuousOn (sub i) rest)
-    show ContinuousOn (fun s => -∑ i' ∈ range i, (β (i' + 1) - β i') * s ^ (hi i')) (Set.Ioi 0)
-    refine ContinuousOn.neg (f := fun s => ∑ i' ∈ range i, (β (i' + 1) - β i') * s ^ (hi i'))
-      (continuousOn_finsetSum _ fun i' _ => ?_)
-    exact continuousOn_const.mul
-      (ContinuousOn.rpow_const continuousOn_id fun x hx => Or.inl (ne_of_gt hx))
+    have hsum : ContinuousOn (fun s : ℝ => ∑ i' ∈ range i, (β (i' + 1) - β i') * s ^ (hi i'))
+        (Set.Ioi 0) :=
+      continuousOn_finsetSum _ fun i' _ => continuousOn_const.mul
+        (ContinuousOn.rpow_const continuousOn_id fun x hx => Or.inl (ne_of_gt hx))
+    exact hsum.neg
 
 theorem facetB_monotoneOn (H : Finset (Fin n → ℝ)) (m : ℕ) (P : List ℕ)
     (hP : IsPath (pk H m).t P) : MonotoneOn (fun ε => facetB H ε m P) (Set.Ioi 0) := by

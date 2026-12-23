@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.LinearAlgebra.Matrix.Notation
+import CoelestisShared.RealElementary
 
 /-!
 # SR-11 · Thomas–Wigner rotation from two perpendicular boosts (proof)
@@ -64,7 +65,7 @@ noncomputable def planeRotation (θ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
 /-- The Minkowski metric `diag(1, -1, -1)` in 1+2 dimensions. -/
 def minkowski3 : Matrix (Fin 3) (Fin 3) ℝ := Matrix.diagonal ![1, -1, -1]
 
-private theorem gamma_facts {wx wy : ℝ} (hw : wx ^ 2 + wy ^ 2 < 1) :
+lemma thomasWigner_gamma_facts {wx wy : ℝ} (hw : wx ^ 2 + wy ^ 2 < 1) :
     0 < planeGamma wx wy ∧ planeGamma wx wy ^ 2 * (1 - (wx ^ 2 + wy ^ 2)) = 1 := by
   have hpos : 0 < 1 - (wx ^ 2 + wy ^ 2) := by linarith
   have hs := Real.sqrt_pos.mpr hpos
@@ -73,15 +74,11 @@ private theorem gamma_facts {wx wy : ℝ} (hw : wx ^ 2 + wy ^ 2 < 1) :
   rw [div_pow, Real.sq_sqrt hpos.le]
   field_simp
 
-private theorem axis_lt {v : ℝ} (hv : |v| < 1) : v ^ 2 < 1 := by
-  have := sq_lt_sq' (abs_lt.mp hv).1 (abs_lt.mp hv).2
-  simpa using this
-
 /-- **SR-11 · The pure boost is a Lorentz transformation.** For `|w| < 1`,
 `B(w)ᵀ η B(w) = η`. -/
 theorem planeBoost_isLorentz {wx wy : ℝ} (hw : wx ^ 2 + wy ^ 2 < 1) :
     (planeBoost wx wy)ᵀ * minkowski3 * planeBoost wx wy = minkowski3 := by
-  obtain ⟨hg, hrel⟩ := gamma_facts hw
+  obtain ⟨hg, hrel⟩ := thomasWigner_gamma_facts hw
   set g := planeGamma wx wy with hgdef
   have hg1 : (1 + g) ≠ 0 := by positivity
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -101,9 +98,9 @@ theorem planeBoost_isLorentz {wx wy : ℝ} (hw : wx ^ 2 + wy ^ 2 < 1) :
 `planeBoostX v` and the one with velocity `v ŷ` is `planeBoostY v`. -/
 theorem planeBoost_axes {v : ℝ} (hv : |v| < 1) :
     planeBoost v 0 = planeBoostX v ∧ planeBoost 0 v = planeBoostY v := by
-  have hv2 := axis_lt hv
-  obtain ⟨ha, hrela⟩ := gamma_facts (wx := v) (wy := 0) (by simpa using hv2)
-  obtain ⟨hb, hrelb⟩ := gamma_facts (wx := 0) (wy := v) (by simpa using hv2)
+  have hv2 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv
+  obtain ⟨ha, hrela⟩ := thomasWigner_gamma_facts (wx := v) (wy := 0) (by simpa using hv2)
+  obtain ⟨hb, hrelb⟩ := thomasWigner_gamma_facts (wx := 0) (wy := v) (by simpa using hv2)
   set a := planeGamma v 0 with hadef
   set b := planeGamma 0 v with hbdef
   have ha1 : (1 + a) ≠ 0 := by positivity
@@ -118,7 +115,7 @@ theorem planeBoost_axes {v : ℝ} (hv : |v| < 1) :
 
 private theorem planeBoost_mul_neg {wx wy : ℝ} (hw : wx ^ 2 + wy ^ 2 < 1) :
     planeBoost wx wy * planeBoost (-wx) (-wy) = 1 := by
-  obtain ⟨hg, hrel⟩ := gamma_facts hw
+  obtain ⟨hg, hrel⟩ := thomasWigner_gamma_facts hw
   have hneg : planeGamma (-wx) (-wy) = planeGamma wx wy := by simp [planeGamma]
   set g := planeGamma wx wy with hgdef
   have hg1 : (1 + g) ≠ 0 := by positivity
@@ -152,9 +149,9 @@ pure-boost factor is below light speed, and its Lorentz factor is `γ₁ γ₂`.
 theorem thomasWigner_composite_velocity {v₁ v₂ : ℝ} (hv₁ : |v₁| < 1) (hv₂ : |v₂| < 1) :
     v₁ ^ 2 + (v₂ / planeGamma v₁ 0) ^ 2 < 1 ∧
       planeGamma v₁ (v₂ / planeGamma v₁ 0) = planeGamma v₁ 0 * planeGamma 0 v₂ := by
-  have h1 := axis_lt hv₁
-  have h2 := axis_lt hv₂
-  obtain ⟨ha, hrela⟩ := gamma_facts (wx := v₁) (wy := 0) (by simpa using h1)
+  have h1 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₁
+  have h2 := CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₂
+  obtain ⟨ha, hrela⟩ := thomasWigner_gamma_facts (wx := v₁) (wy := 0) (by simpa using h1)
   set a := planeGamma v₁ 0 with hadef
   have key : 1 - (v₁ ^ 2 + (v₂ / a) ^ 2) = (1 - (v₁ ^ 2 + 0 ^ 2)) * (1 - (0 ^ 2 + v₂ ^ 2)) := by
     field_simp
@@ -177,8 +174,8 @@ theorem thomasWigner_decomposition {v₁ v₂ : ℝ} (hv₁ : |v₁| < 1) (hv₂
         planeGamma v₁ 0 * planeGamma 0 v₂ * v₁ * v₂ / (1 + planeGamma v₁ 0 * planeGamma 0 v₂) ∧
       planeBoostY v₂ * planeBoostX v₁ = planeRotation θ * planeBoost v₁ (v₂ / planeGamma v₁ 0) := by
   have hcomp := (thomasWigner_composite_velocity hv₁ hv₂).2
-  obtain ⟨ha, hrela⟩ := gamma_facts (wx := v₁) (wy := 0) (by simpa using axis_lt hv₁)
-  obtain ⟨hb, hrelb⟩ := gamma_facts (wx := 0) (wy := v₂) (by simpa using axis_lt hv₂)
+  obtain ⟨ha, hrela⟩ := thomasWigner_gamma_facts (wx := v₁) (wy := 0) (by simpa using CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₁)
+  obtain ⟨hb, hrelb⟩ := thomasWigner_gamma_facts (wx := 0) (wy := v₂) (by simpa using CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₂)
   set a := planeGamma v₁ 0 with hadef
   set b := planeGamma 0 v₂ with hbdef
   simp only [zero_pow two_ne_zero, add_zero, zero_add] at hrela hrelb
@@ -212,14 +209,14 @@ theorem thomasWigner_unique {v₁ v₂ wx wy θ : ℝ} (hv₁ : |v₁| < 1) (hv�
       Real.sin θ =
         planeGamma v₁ 0 * planeGamma 0 v₂ * v₁ * v₂ / (1 + planeGamma v₁ 0 * planeGamma 0 v₂) := by
   obtain ⟨θ', hcos, hsin, hdecomp'⟩ := thomasWigner_decomposition hv₁ hv₂
-  obtain ⟨ha, -⟩ := gamma_facts (wx := v₁) (wy := 0) (by simpa using axis_lt hv₁)
-  obtain ⟨hg, -⟩ := gamma_facts hw
+  obtain ⟨ha, -⟩ := thomasWigner_gamma_facts (wx := v₁) (wy := 0) (by simpa using CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₁)
+  obtain ⟨hg, -⟩ := thomasWigner_gamma_facts hw
   have e00 := congrFun (congrFun hdecomp 0) 0
   have e01 := congrFun (congrFun hdecomp 0) 1
   have e02 := congrFun (congrFun hdecomp 0) 2
   simp [planeBoost, planeBoostX, planeBoostY, planeRotation, Matrix.mul_apply,
     Fin.sum_univ_three] at e00 e01 e02
-  obtain ⟨hb, -⟩ := gamma_facts (wx := 0) (wy := v₂) (by simpa using axis_lt hv₂)
+  obtain ⟨hb, -⟩ := thomasWigner_gamma_facts (wx := 0) (wy := v₂) (by simpa using CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₂)
   have hab := (mul_pos hb ha).ne'
   have hwx : wx = v₁ := by
     apply mul_left_cancel₀ hab
@@ -250,8 +247,8 @@ theorem thomasWigner_rotation_eq_one_iff {v₁ v₂ wx wy θ : ℝ} (hv₁ : |v�
     (hdecomp : planeBoostY v₂ * planeBoostX v₁ = planeRotation θ * planeBoost wx wy) :
     planeRotation θ = 1 ↔ v₁ * v₂ = 0 := by
   obtain ⟨-, -, hcos, hsin⟩ := thomasWigner_unique hv₁ hv₂ hw hdecomp
-  obtain ⟨ha, -⟩ := gamma_facts (wx := v₁) (wy := 0) (by simpa using axis_lt hv₁)
-  obtain ⟨hb, -⟩ := gamma_facts (wx := 0) (wy := v₂) (by simpa using axis_lt hv₂)
+  obtain ⟨ha, -⟩ := thomasWigner_gamma_facts (wx := v₁) (wy := 0) (by simpa using CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₁)
+  obtain ⟨hb, -⟩ := thomasWigner_gamma_facts (wx := 0) (wy := v₂) (by simpa using CoelestisShared.RealElementary.sq_lt_one_of_abs_lt hv₂)
   have hab : 0 < 1 + planeGamma v₁ 0 * planeGamma 0 v₂ := by positivity
   constructor
   · intro h1

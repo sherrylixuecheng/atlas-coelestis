@@ -1,13 +1,14 @@
+import CoelestisShared.RealElementary
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 /-!
-# BS-19 · Dirac points of the nearest-neighbour honeycomb tight-binding model (proof)
+# BS-18 · Dirac points of the nearest-neighbour honeycomb tight-binding model (proof)
 
 Proofs of the statements in `CoelestisStatements/SolidElectronic/GrapheneDiracPoints.lean`, under
-the same names. Catalogue id BS-19.
+the same names. Catalogue id BS-18.
 
 **Theory.** Wallace's nearest-neighbour tight-binding model of a graphite (graphene) sheet. The
 honeycomb lattice has two carbon sites A and B per cell; each A site has three B neighbours at
@@ -113,7 +114,6 @@ def honeycombReciprocalLattice (a : ℝ) : Set (ℝ × ℝ) :=
 /-- `ω = exp(2πi/3) = −1/2 + i√3/2`. -/
 private noncomputable def ω : ℂ := ⟨-1 / 2, Real.sqrt 3 / 2⟩
 
-private theorem sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
 private theorem sqrt3_ne : Real.sqrt 3 ≠ 0 := by positivity
 
 private theorem exp_two_pi_div_three : exp (I * ((2 * Real.pi / 3 : ℝ) : ℂ)) = ω := by
@@ -159,7 +159,7 @@ private theorem unit_triangle {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) 
     have := congrArg (· ^ 2) hz; simp only [Complex.sq_norm, normSq_apply] at this; nlinarith
   have hw2 : w.re ^ 2 + w.im ^ 2 = 1 := by
     have := congrArg (· ^ 2) hw; simp only [Complex.sq_norm, normSq_apply] at this; nlinarith
-  have h3 := sqrt3_sq
+  have h3 := CoelestisShared.RealElementary.sqrt_three_sq
   constructor
   · intro h
     have hre : 1 + z.re + w.re = 0 := by simpa using congrArg Complex.re h
@@ -222,7 +222,7 @@ private theorem sub_mem_reciprocal_iff {a : ℝ} (ha : a ≠ 0) (k P : ℝ × �
       exp (I * (phaseα a k : ℂ)) = exp (I * (phaseα a P : ℂ)) ∧
       exp (I * (phaseβ a k : ℂ)) = exp (I * (phaseβ a P : ℂ)) := by
   rw [exp_I_eq_exp_I_iff, exp_I_eq_exp_I_iff]
-  have h3 := sqrt3_sq
+  have h3 := CoelestisShared.RealElementary.sqrt_three_sq
   have hs := sqrt3_ne
   constructor
   · rintro ⟨m, n, hG⟩
@@ -376,7 +376,7 @@ private theorem structureFactor_diracK_add {a : ℝ} (ha : a ≠ 0) (q : ℝ × 
       ω * exp (I * ((q.1 * (a / 2) + q.2 * (Real.sqrt 3 * a / 2) : ℝ) : ℂ)) +
         exp (I * ((q.1 * (a / 2) + q.2 * -(Real.sqrt 3 * a / 2) : ℝ) : ℂ)) +
         star ω * exp (I * ((q.1 * -a + q.2 * 0 : ℝ) : ℂ)) := by
-  have h3 := sqrt3_sq
+  have h3 := CoelestisShared.RealElementary.sqrt_three_sq
   have hs := sqrt3_ne
   simp only [honeycombStructureFactor, Fin.sum_univ_three, honeycombBondVector,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
@@ -399,7 +399,7 @@ private theorem norm_linear_term {a : ℝ} (ha : 0 < a) (q : ℝ × ℝ) :
         ((q.1 * (a / 2) + q.2 * -(Real.sqrt 3 * a / 2) : ℝ) : ℂ) +
         star ω * ((q.1 * -a + q.2 * 0 : ℝ) : ℂ))‖ =
       3 * a / 2 * Real.sqrt (q.1 ^ 2 + q.2 ^ 2) := by
-  have h3 := sqrt3_sq
+  have h3 := CoelestisShared.RealElementary.sqrt_three_sq
   rw [← pow_left_inj₀ (norm_nonneg _) (by positivity) two_ne_zero, Complex.sq_norm,
     normSq_apply, mul_pow, Real.sq_sqrt (by positivity)]
   simp [ω]
@@ -414,7 +414,7 @@ private theorem bond_sq_sum (a : ℝ) (q : ℝ × ℝ) :
     (q.1 * (a / 2) + q.2 * (Real.sqrt 3 * a / 2)) ^ 2 +
         (q.1 * (a / 2) + q.2 * -(Real.sqrt 3 * a / 2)) ^ 2 + (q.1 * -a + q.2 * 0) ^ 2 =
       3 * a ^ 2 / 2 * (q.1 ^ 2 + q.2 ^ 2) := by
-  have h3 := sqrt3_sq
+  have h3 := CoelestisShared.RealElementary.sqrt_three_sq
   generalize Real.sqrt 3 = s at h3 ⊢
   linear_combination (a ^ 2 * q.2 ^ 2 / 2) * h3
 

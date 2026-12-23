@@ -18,16 +18,16 @@ open Complex QuantumMechanics.OneDimension Constants
 
 namespace Coelestis.AdvancedQuantum.Test
 
-theorem hypotheses_consistent : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 :=
+private theorem hypotheses_consistent : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 :=
   ⟨one_pos, one_pos, one_pos⟩
 
-theorem lowestLevelState_contDiff : ContDiff ℝ 2 (Function.uncurry (lowestLevelState 1 1 3)) :=
+private theorem lowestLevelState_contDiff : ContDiff ℝ 2 (Function.uncurry (lowestLevelState 1 1 3)) :=
   contDiff_lowestLevelState 1 1 3
 
-theorem cyclotronFrequency_example : cyclotronFrequency 2 1 1 = 1 / 2 := by
+private theorem cyclotronFrequency_example : cyclotronFrequency 2 1 1 = 1 / 2 := by
   norm_num [cyclotronFrequency]
 
-theorem landauLevel_zero_example : landauLevel 2 1 1 0 = (ℏ : ℝ) / 4 := by
+private theorem landauLevel_zero_example : landauLevel 2 1 1 0 = (ℏ : ℝ) / 4 := by
   norm_num [landauLevel, cyclotronFrequency]
   ring
 
@@ -37,30 +37,30 @@ example : landauLevel 2 1 1 1 - landauLevel 2 1 1 0 = (ℏ : ℝ) / 2 := by
       landauLevel_spacing 2 1 1 0
     _ = (ℏ : ℝ) / 2 := by rw [cyclotronFrequency_example]; ring
 
-theorem guidingCentre_zero (e B : ℝ) : guidingCentre e B 0 = 0 := by
+private theorem guidingCentre_zero (e B : ℝ) : guidingCentre e B 0 = 0 := by
   simp [guidingCentre]
 
-theorem landauState_zero_zero (x y : ℝ) :
+private theorem landauState_zero_zero (x y : ℝ) :
     landauState 1 1 1 one_pos one_pos one_pos 0 0 x y =
       (cyclotronOscillator 1 1 1 one_pos one_pos one_pos).eigenfunction 0 x := by
   simp [landauState, guidingCentre]
 
-theorem kineticY_one (e B x y : ℝ) :
+private theorem kineticY_one (e B x y : ℝ) :
     kineticY 0 e B (fun _ _ => 1) x y = -((e * B * x : ℝ) : ℂ) := by
   simp [kineticY, partialY]
 
-theorem lowestLevelState_zero (e B x y : ℝ) :
+private theorem lowestLevelState_zero (e B x y : ℝ) :
     lowestLevelState e B 0 x y = (Real.exp (-(e * B / (4 * (ℏ : ℝ))) * (x ^ 2 + y ^ 2)) : ℂ) := by
   simp [lowestLevelState]
 
-theorem lowestLevelState_origin (e B : ℝ) (j : ℕ) (hj : 1 ≤ j) :
+private theorem lowestLevelState_origin (e B : ℝ) (j : ℕ) (hj : 1 ≤ j) :
     lowestLevelState e B j 0 0 = 0 := by
   simp [lowestLevelState, zero_pow (by omega : j ≠ 0)]
 
-theorem ladderScale_sq_example : (ladderScale 1 1 : ℂ) ^ 2 * (2 * (ℏ : ℝ)) = 1 := by
+private theorem ladderScale_sq_example : (ladderScale 1 1 : ℂ) ^ 2 * (2 * (ℏ : ℝ)) = 1 := by
   simpa using ladderScale_sq 1 1 one_pos one_pos
 
-theorem landau_gauge_lowest_level (x y : ℝ) :
+private theorem landau_gauge_lowest_level (x y : ℝ) :
     magneticHamiltonian 0 1 1 1 (landauState 1 1 1 one_pos one_pos one_pos 0 0) x y =
       (ℏ : ℝ) / 2 * landauState 1 1 1 one_pos one_pos one_pos 0 0 x y := by
   rw [magneticHamiltonian_landauState]
@@ -68,13 +68,13 @@ theorem landau_gauge_lowest_level (x y : ℝ) :
   push_cast
   ring
 
-theorem commutator_on_lowest_level (x y : ℝ) :
+private theorem commutator_on_lowest_level (x y : ℝ) :
     kineticX (1 / 2) 1 1 (kineticY (1 / 2) 1 1 (lowestLevelState 1 1 2)) x y -
         kineticY (1 / 2) 1 1 (kineticX (1 / 2) 1 1 (lowestLevelState 1 1 2)) x y =
       I * (ℏ : ℝ) * 1 * 1 * lowestLevelState 1 1 2 x y :=
   kinetic_commutator (1 / 2) 1 1 (contDiff_lowestLevelState 1 1 2) x y
 
-theorem symmetric_gauge_lowest_level (j : ℕ) (x y : ℝ) :
+private theorem symmetric_gauge_lowest_level (j : ℕ) (x y : ℝ) :
     magneticHamiltonian (1 / 2) 1 1 1 (lowestLevelState 1 1 j) x y =
       (ℏ : ℝ) / 2 * lowestLevelState 1 1 j x y := by
   rw [magneticHamiltonian_lowestLevelState 1 1 1 one_pos one_pos]
@@ -82,16 +82,16 @@ theorem symmetric_gauge_lowest_level (j : ℕ) (x y : ℝ) :
   push_cast
   ring
 
-theorem lowest_level_in_L2 (j : ℕ) :
+private theorem lowest_level_in_L2 (j : ℕ) :
     MeasureTheory.MemLp (Function.uncurry (lowestLevelState 1 1 j)) 2
       (MeasureTheory.volume : MeasureTheory.Measure (ℝ × ℝ)) :=
   lowestLevelState_memLp 1 1 one_pos one_pos j
 
-theorem lowest_level_degenerate :
+private theorem lowest_level_degenerate :
     LinearIndependent ℂ (fun j : ℕ => lowestLevelState 1 1 j) :=
   lowestLevelState_linearIndependent 1 1
 
-theorem landau_gauge_degenerate :
+private theorem landau_gauge_degenerate :
     LinearIndependent ℂ (fun k : ℝ => landauState 1 1 1 one_pos one_pos one_pos 0 k) :=
   landauState_linearIndependent 1 1 1 one_pos one_pos one_pos 0
 

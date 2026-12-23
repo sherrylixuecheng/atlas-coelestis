@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# EG-09 · Köhler theory of cloud-droplet activation (proof)
+# EG-07 · Köhler theory of cloud-droplet activation (proof)
 
 Proofs of the statements in `CoelestisStatements/Environmental/KohlerActivation.lean`, under the
 same names.
@@ -20,7 +20,7 @@ Proof sketch:
 4. Activation: `S - S_eq(r) ≥ δ := S - S_c > 0` at every radius, so `d(r²)/dt ≥ 2 D₀ δ`; the
    monotonicity theorem gives `r(t)² ≥ r(0)² + 2 D₀ δ t`, hence `r(t) → ∞`.
 
-Catalogue id EG-09 (propositions EG-09.1–EG-09.10).
+Catalogue id EG-07 (propositions EG-07.1–EG-07.10).
 -/
 
 namespace Coelestis.Environmental

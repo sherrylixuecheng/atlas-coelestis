@@ -21,19 +21,19 @@ namespace Coelestis.Organic.Test
 open Real CoelestisTest.Organic.PreEquilibriumFixture
 
 /-- Product of `A`. -/
-noncomputable def PA₀ (t : ℝ) : ℝ := 3 / 7 * (1 - exp (-(7 / 3) * t))
+private noncomputable def PA₀ (t : ℝ) : ℝ := 3 / 7 * (1 - exp (-(7 / 3) * t))
 /-- Product of `B`. -/
-noncomputable def PB₀ (t : ℝ) : ℝ := 18 / 7 * (1 - exp (-(7 / 3) * t))
+private noncomputable def PB₀ (t : ℝ) : ℝ := 18 / 7 * (1 - exp (-(7 / 3) * t))
 
-theorem init : 0 < A₀ 0 + B₀ 0 := by norm_num [A₀, B₀]
+private theorem init : 0 < A₀ 0 + B₀ 0 := by norm_num [A₀, B₀]
 
-theorem prodA : ∀ t, HasDerivAt PA₀ (1 * A₀ t) t := by
+private theorem prodA : ∀ t, HasDerivAt PA₀ (1 * A₀ t) t := by
   intro t
   have h : HasDerivAt PA₀ _ t := ((hasDerivAt_decay t).const_sub 1).const_mul (3 / 7 : ℝ)
   convert h using 1
   simp only [A₀]; ring
 
-theorem prodB : ∀ t, HasDerivAt PB₀ (3 * B₀ t) t := by
+private theorem prodB : ∀ t, HasDerivAt PB₀ (3 * B₀ t) t := by
   intro t
   have h : HasDerivAt PB₀ _ t := ((hasDerivAt_decay t).const_sub 1).const_mul (18 / 7 : ℝ)
   convert h using 1

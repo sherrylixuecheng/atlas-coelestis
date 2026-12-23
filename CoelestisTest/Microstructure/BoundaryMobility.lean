@@ -40,4 +40,25 @@ example : rateMobility 2 3 0 4 1 2 = 12 := by
 /-- Test 4: zero pressure, zero velocity. -/
 example : netVelocity 2 3 5 4 1 2 0 = 0 := netVelocity_zero 2 3 5 4 1 2
 
+/-! Test 5: nonzero activation energy and driving force. With `δ = ν = Ω = kB = T = 1`,
+`Q = 1` and `P = 2`, the forward barrier `Q − PΩ/2` vanishes and the backward barrier is 2,
+so `v = 1 − e⁻²`, while `M = e⁻¹`; the linear law `M P = 2e⁻¹` is a strict lower bound. -/
+
+private theorem netVelocity_activated : netVelocity 1 1 1 1 1 1 2 = 1 - Real.exp (-2) := by
+  norm_num [netVelocity]
+
+private theorem rateMobility_activated : rateMobility 1 1 1 1 1 1 = Real.exp (-1) := by
+  norm_num [rateMobility]
+
+/-- Test 5: the Arrhenius factor enters both sides of the lower bound. -/
+example : Real.exp (-1) * 2 ≤ 1 - Real.exp (-2) := by
+  have h := rateMobility_mul_le_netVelocity 1 1 1 1 1 1 2 one_pos one_pos one_pos one_pos
+    one_pos (by norm_num)
+  rwa [netVelocity_activated, rateMobility_activated] at h
+
+/-- Test 5: the `sinh` form agrees, `2 e⁻¹ sinh 1 = 1 − e⁻²`. -/
+example : 2 * 1 * 1 * Real.exp (-1 / (1 * 1)) * Real.sinh (2 * 1 / (2 * (1 * 1))) =
+    1 - Real.exp (-2) := by
+  rw [← netVelocity_eq_sinh, netVelocity_activated]
+
 end Coelestis.Microstructure.Test

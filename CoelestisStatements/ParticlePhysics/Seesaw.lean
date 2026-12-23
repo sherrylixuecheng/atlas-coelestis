@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
-# PP-21 · Type-I seesaw: light neutrino masses `m_ν = -m_D M⁻¹ m_Dᵀ` (statement)
+# PP-19 · Type-I seesaw: light neutrino masses `m_ν = -m_D M⁻¹ m_Dᵀ` (statement)
 
 **Theory.** In the type-I seesaw (Minkowski; Mohapatra–Senjanović) `n` light (active)
 neutrinos with Dirac mass matrix `m_D` (`n × k`) mix with `k` heavy singlets with Majorana mass
@@ -20,11 +20,11 @@ Assumptions, as explicit hypotheses: `Mᵀ = M`, `det M` a unit, and for the uni
 block-diagonalization `ε ≤ 1/4`.
 
 **Results.**
-* PP-21.1 (exact, any `m_D`): the block `LDLᵀ` congruence
+* PP-19.1 (exact, any `m_D`): the block `LDLᵀ` congruence
   `𝓜 = Lᵀ diag(-m_D M⁻¹ m_Dᵀ, M) L` with unipotent `L = [[1, 0], [M⁻¹ m_Dᵀ, 1]]`, i.e. the light
   mass `-m_D M⁻¹ m_Dᵀ` is the Schur complement of `M` in `𝓜` (non-unitary `L`).
-* PP-21.2: `det 𝓜 = det M · det(-m_D M⁻¹ m_Dᵀ)`.
-* PP-21.3 (Takagi block diagonalization with explicit constants instead of `O(·)`): if
+* PP-19.2: `det 𝓜 = det M · det(-m_D M⁻¹ m_Dᵀ)`.
+* PP-19.3 (Takagi block diagonalization with explicit constants instead of `O(·)`): if
   `ε ≤ 1/4` there are a unitary `U` and blocks `m_light`, `m_heavy` with
   `Uᵀ 𝓜 U = diag(m_light, m_heavy)` exactly, and
   `‖m_light - (-m_D M⁻¹ m_Dᵀ)‖_F ≤ 35 ‖m_D‖_F⁴ ‖M⁻¹‖_F³`,
@@ -32,7 +32,7 @@ block-diagonalization `ε ≤ 1/4`.
   seesaw mixing: `‖U₁₁ - 1‖_F, ‖U₂₂ - 1‖_F ≤ 4ε²`, `‖U₁₂ - conj(m_D M⁻¹)‖_F ≤ 12ε³` and
   `‖U₂₁ + (m_D M⁻¹)ᵀ‖_F ≤ 12ε³`. For well-conditioned `M` (`κ = O(1)`) these are the textbook
   `O(|m_D|⁴/|M|³)` and `O(|m_D|²/|M|)` corrections.
-* PP-21.4: one generation, `m_D = m`, `M = M_R ∈ ℂ`, `|m| ≤ |M_R|/4`: `m_ν = -m²/M_R` up to
+* PP-19.4: one generation, `m_D = m`, `M = M_R ∈ ℂ`, `|m| ≤ |M_R|/4`: `m_ν = -m²/M_R` up to
   `35 |m|⁴/|M_R|³` and the heavy mass is `M_R` up to `16 |m|²/|M_R|`.
 
 **Not covered here.** The gauge-theory embedding (left-right symmetric models, `SO(10)`), the
@@ -44,8 +44,8 @@ not claimed to be diagonal or unique.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/ParticlePhysics/Seesaw.lean` under the same names, and
-`lake comparator` checks that they prove exactly these statements. Catalogue id PP-21
-(propositions PP-21.1–PP-21.4).
+`lake comparator` checks that they prove exactly these statements. Catalogue id PP-19
+(propositions PP-19.1–PP-19.4).
 -/
 
 namespace Coelestis.ParticlePhysics
@@ -68,7 +68,7 @@ noncomputable def seesawLightMass {n k : Type*} [Fintype k] [DecidableEq k]
 
 /-! ### Results -/
 
-/-- PP-21.1. Exact block `LDLᵀ` congruence: `𝓜 = Lᵀ diag(-m_D M⁻¹ m_Dᵀ, M) L` with the unipotent
+/-- PP-19.1. Exact block `LDLᵀ` congruence: `𝓜 = Lᵀ diag(-m_D M⁻¹ m_Dᵀ, M) L` with the unipotent
 `L = [[1, 0], [M⁻¹ m_Dᵀ, 1]]`; the light mass is the Schur complement of `M` in `𝓜`. -/
 theorem seesawMassMatrix_eq_congruence {n k : Type*} [Fintype n] [DecidableEq n] [Fintype k]
     [DecidableEq k] (mD : Matrix n k ℂ) (M : Matrix k k ℂ) (hSymm : Mᵀ = M) (hInv : IsUnit M.det) :
@@ -77,13 +77,13 @@ theorem seesawMassMatrix_eq_congruence {n k : Type*} [Fintype n] [DecidableEq n]
         fromBlocks 1 0 (M⁻¹ * mDᵀ) 1 := by
   sorry
 
-/-- PP-21.2. `det 𝓜 = det M · det(-m_D M⁻¹ m_Dᵀ)`. -/
+/-- PP-19.2. `det 𝓜 = det M · det(-m_D M⁻¹ m_Dᵀ)`. -/
 theorem seesawMassMatrix_det {n k : Type*} [Fintype n] [DecidableEq n] [Fintype k]
     [DecidableEq k] (mD : Matrix n k ℂ) (M : Matrix k k ℂ) (hInv : IsUnit M.det) :
     (seesawMassMatrix mD M).det = M.det * (seesawLightMass mD M).det := by
   sorry
 
-/-- PP-21.3. Type-I seesaw, unitary (Takagi) block diagonalization with explicit constants:
+/-- PP-19.3. Type-I seesaw, unitary (Takagi) block diagonalization with explicit constants:
 for `ε = ‖m_D‖_F ‖M⁻¹‖_F ≤ 1/4` there is a unitary `U` with `Uᵀ 𝓜 U = diag(m_light, m_heavy)`,
 `‖m_light - (-m_D M⁻¹ m_Dᵀ)‖_F ≤ 35 ‖m_D‖_F⁴ ‖M⁻¹‖_F³`,
 `‖m_heavy - M‖_F ≤ (7 + 9 ‖M‖_F ‖M⁻¹‖_F) ‖m_D‖_F² ‖M⁻¹‖_F`, and blocks of `U` within
@@ -107,7 +107,7 @@ theorem seesaw_takagi_block {n k : Type*} [Fintype n] [DecidableEq n] [Fintype k
 theorem frobNorm_unit (a : ℂ) : frobNorm (of fun _ _ => a : Matrix Unit Unit ℂ) = ‖a‖ := by
   sorry
 
-/-- PP-21.4. One generation: for `|m| ≤ |M_R|/4` the `2 × 2` matrix `[[0, m], [m, M_R]]` is
+/-- PP-19.4. One generation: for `|m| ≤ |M_R|/4` the `2 × 2` matrix `[[0, m], [m, M_R]]` is
 brought by a unitary congruence to `diag(m_ν, m_N)` with `|m_ν - (-m²/M_R)| ≤ 35 |m|⁴/|M_R|³` and
 `|m_N - M_R| ≤ 16 |m|²/|M_R|`. -/
 theorem seesaw_one_generation (m Mh : ℂ) (hM : Mh ≠ 0) (hSmall : ‖m‖ ≤ ‖Mh‖ / 4) :

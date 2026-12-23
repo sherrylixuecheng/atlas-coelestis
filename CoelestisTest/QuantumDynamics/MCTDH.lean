@@ -24,10 +24,10 @@ open scoped InnerProductSpace
 open Set
 
 /-- The two-point primitive grid of each mode. -/
-abbrev C2 := EuclideanSpace ℂ (Fin 2)
+private abbrev C2 := EuclideanSpace ℂ (Fin 2)
 
 /-- The primitive basis vectors `e₀`, `e₁`. -/
-noncomputable abbrev e (i : Fin 2) : C2 := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 2) : C2 := EuclideanSpace.single i 1
 
 /-- Known answer: the Hartree product of two primitive basis vectors is the basis vector of the
 product grid, `e₀ ⊗ e₁ = e_{(0,1)}`. -/
@@ -36,19 +36,19 @@ example : hartreeProduct (e 0) (e 1) = EuclideanSpace.single ((0 : Fin 2), (1 : 
   fin_cases i <;> fin_cases k <;> simp [hartreeProduct, PiLp.single_apply]
 
 /-- One SPF per mode, `φ₀ = χ₀ = e₀`. -/
-noncomputable def φe : Fin 1 → C2 := ![e 0]
+private noncomputable def φe : Fin 1 → C2 := ![e 0]
 
-theorem orthonormal_φe : Orthonormal ℂ φe := by
+private theorem orthonormal_φe : Orthonormal ℂ φe := by
   rw [orthonormal_iff_ite]
   intro i j
   fin_cases i; fin_cases j
   simp [φe]
 
 /-- The `1 × 1` coefficient matrix `[[a]]`. -/
-def A1 (a : ℂ) : Matrix (Fin 1) (Fin 1) ℂ := Matrix.of fun _ _ => a
+private def A1 (a : ℂ) : Matrix (Fin 1) (Fin 1) ℂ := Matrix.of fun _ _ => a
 
 /-- With one SPF per mode and `A = [[a]]`, `|a| = 1`, the density matrices are `[[1]]`. -/
-theorem density_one {a : ℂ} (ha : ‖a‖ = 1) :
+private theorem density_one {a : ℂ} (ha : ‖a‖ = 1) :
     (mctdhDensity₁ (A1 a) φe).det = 1 ∧
       (mctdhDensity₂ (A1 a) φe).det = 1 := by
   constructor <;>
@@ -78,12 +78,12 @@ example {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ 
     mctdhDensity₁, Matrix.of_apply, mul_comm]
 
 /-- The Hamiltonian `H = 1` on the `2 × 2` grid. -/
-noncomputable abbrev Hid : EuclideanSpace ℂ (Fin 2 × Fin 2) →ₗ[ℂ] EuclideanSpace ℂ (Fin 2 × Fin 2) :=
+private noncomputable abbrev Hid : EuclideanSpace ℂ (Fin 2 × Fin 2) →ₗ[ℂ] EuclideanSpace ℂ (Fin 2 × Fin 2) :=
   LinearMap.id
 
 /-- For `H = 1` the SPF forces lie in the span of the SPFs, so the SPF equations hold with
 `φ̇ = 0`, `χ̇ = 0`. -/
-theorem spfEq_id {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → C2)
+private theorem spfEq_id {n₁ n₂ : ℕ} (A : Matrix (Fin n₁) (Fin n₂) ℂ) (φ : Fin n₁ → C2)
     (χ : Fin n₂ → C2) :
     MCTDHSPFEq₁ Hid A φ χ 0 ∧ MCTDHSPFEq₂ Hid A φ χ 0 := by
   constructor

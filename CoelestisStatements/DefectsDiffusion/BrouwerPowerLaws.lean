@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# DD-13 · Kröger–Vink defect equilibria and Brouwer power laws (statement)
+# DD-12 · Kröger–Vink defect equilibria and Brouwer power laws (statement)
 
 **Theory.** In an oxide `MO` the defect concentrations are fixed by mass-action laws for the
 defect reactions, written in Kröger–Vink notation, together with charge neutrality. When one

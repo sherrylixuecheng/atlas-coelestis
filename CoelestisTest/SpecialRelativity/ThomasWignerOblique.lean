@@ -1,7 +1,7 @@
 import Coelestis.SpecialRelativity.ThomasWignerOblique
 
 /-!
-# Tests for the SR-11 extension · Thomas–Wigner rotation for oblique boosts
+# Tests for SR-24 (extension of SR-11) · Thomas–Wigner rotation for oblique boosts
 
 1. **The hypotheses can hold together** (the statements are not vacuous): `v₁ = 3/5`, `v₂ = 1/2`
    and `φ = 1` satisfy them, and the theorems then give a decomposition `R(θ) B(w)` with
@@ -18,9 +18,9 @@ namespace Coelestis.SpecialRelativity.ThomasWignerObliqueTest
 
 open Coelestis.SpecialRelativity
 
-theorem threeFifths_abs_lt : |(3 / 5 : ℝ)| < 1 := by norm_num [abs_of_pos]
+private theorem threeFifths_abs_lt : |(3 / 5 : ℝ)| < 1 := by norm_num [abs_of_pos]
 
-theorem half_abs_lt : |(1 / 2 : ℝ)| < 1 := by norm_num [abs_of_pos]
+private theorem half_abs_lt : |(1 / 2 : ℝ)| < 1 := by norm_num [abs_of_pos]
 
 /-- Test 1: the hypotheses hold together for `v₁ = 3/5`, `v₂ = 1/2`, `φ = 1`. -/
 example : ∃ θ wx wy : ℝ, wx ^ 2 + wy ^ 2 < 1 ∧
@@ -38,7 +38,7 @@ example {v₁ v₂ : ℝ} (hv₁ : |v₁| < 1) (hv₂ : |v₂| < 1) :
   simpa using h
 
 /-- Known answer: `γ(3/5) = 5/4`. -/
-theorem planeGamma_threeFifths' : planeGamma (3 / 5) 0 = 5 / 4 := by
+private theorem planeGamma_threeFifths' : planeGamma (3 / 5) 0 = 5 / 4 := by
   have hsq : Real.sqrt (16 / 25) = 4 / 5 := by
     rw [show (16 / 25 : ℝ) = (4 / 5) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   unfold planeGamma

@@ -22,11 +22,11 @@ open Real
 example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 / 3 ∧ (0 : ℝ) < 1 := by norm_num
 
 /-- Test 2: the critical size for `σ = 1`, `Δμ = 2/3` is `1`. -/
-theorem clusterCriticalSize_one_twoThirds : clusterCriticalSize 1 (2 / 3) = 1 := by
+private theorem clusterCriticalSize_one_twoThirds : clusterCriticalSize 1 (2 / 3) = 1 := by
   norm_num [clusterCriticalSize]
 
 /-- Test 2: the barrier for `σ = 1`, `Δμ = 2/3` is `1/3`. -/
-theorem clusterBarrier_one_twoThirds : clusterBarrier 1 (2 / 3) = 1 / 3 := by
+private theorem clusterBarrier_one_twoThirds : clusterBarrier 1 (2 / 3) = 1 / 3 := by
   norm_num [clusterBarrier]
 
 /-- Test 2: direct evaluation of `ΔG(1)` agrees with the barrier. -/
@@ -44,7 +44,7 @@ example : HasDerivAt (clusterFreeEnergy 1 (2 / 3)) 0 1 :=
     clusterCriticalSize_one_twoThirds.symm
 
 /-- Test 2: `ΔG″(1) = −2/9` for `σ = 1`, `Δμ = 2/3`. -/
-theorem deriv_deriv_clusterFreeEnergy_one_twoThirds :
+private theorem deriv_deriv_clusterFreeEnergy_one_twoThirds :
     deriv (deriv (clusterFreeEnergy 1 (2 / 3))) 1 = -(2 / 9) := by
   have h := hasDerivAt_deriv_clusterFreeEnergy_criticalSize (σ := 1) (Δμ := 2 / 3) one_pos
     (by norm_num)

@@ -1,6 +1,9 @@
 import Coelestis.SolidState.PointGroupPoles
 
-/-! SS-12 · A half-turn fixes both ends of its axis and moves a transverse vector. -/
+/-! SS-22 · A half-turn fixes both ends of its axis and moves a transverse vector. -/
+
+set_option autoImplicit false
+
 namespace Coelestis.SolidState
 open Matrix
 

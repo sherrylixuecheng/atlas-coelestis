@@ -37,10 +37,10 @@ example : thresholdEnergy 2 1 3 (-1 / 2) = 1 := by
   rw [thresholdEnergy_of_mass_conservation (mA := 2) (by norm_num) (by norm_num)]; norm_num
 
 /-- Projectile kinetic energy at `p_a = 2`, `m_a = 2`. -/
-theorem kineticEnergy_two : kineticEnergy 2 (2 : ℝ) = 1 := by norm_num [kineticEnergy]
+private theorem kineticEnergy_two : kineticEnergy 2 (2 : ℝ) = 1 := by norm_num [kineticEnergy]
 
 /-- Non-vacuity at threshold: an explicit solution with both products at velocity `1/2`. -/
-theorem threshold_solution : IsReactionSolution 2 1 3 (-1 / 2) (2 : ℝ) (1 / 2) (3 / 2) := by
+private theorem threshold_solution : IsReactionSolution 2 1 3 (-1 / 2) (2 : ℝ) (1 / 2) (3 / 2) := by
   refine ⟨by norm_num, ?_⟩
   norm_num [kineticEnergy, abs_of_pos]
 

@@ -37,4 +37,21 @@ example :
   rw [smul_apply, hCount, smul_eq_mul]
   exact ENNReal.inv_mul_cancel (by norm_num) (by norm_num)
 
+/-- A non-constant gauge-invariant observable: any measurable class of the loop
+holonomy `U₀⁻¹ X` is integrated on the identity-tree slice, where it becomes `φ (X ())`. -/
+example (ν : Measure G) [IsProbabilityMeasure ν] [ν.IsMulLeftInvariant] [ν.IsMulRightInvariant]
+    (φ : G → ℝ) (hφ : Measurable φ) :
+    let μT : Measure (Fin 1 → G) := Measure.pi fun _ => ν
+    let μX : Measure (Unit → G) := Measure.pi fun _ => ν
+    (∫ p, φ ((p.1 0)⁻¹ * p.2 ()) ∂(μT.prod μX)) = ∫ X, φ (X ()) ∂μX := by
+  have h := finite_tree_haar_slice ν (fun _ => 0) (fun _ => Nat.zero_le _)
+    (fun _ : Unit => (1 : Fin 2)) (fun _ => 0) (fun p => φ ((p.1 0)⁻¹ * p.2 ()))
+    (hφ.comp (((measurable_pi_apply 0).comp measurable_fst).inv.mul
+      ((measurable_pi_apply ()).comp measurable_snd)))
+    (fun U X g hg => by
+      simp only [Fin.val_zero, zero_add, Fin.val_one, hg, inv_one, mul_one]
+      congr 1
+      group)
+  simpa using h
+
 end Coelestis.QuantumFieldTheory

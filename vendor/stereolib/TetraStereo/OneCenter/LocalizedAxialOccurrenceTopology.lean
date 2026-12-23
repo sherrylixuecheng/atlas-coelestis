@@ -526,12 +526,14 @@ theorem localizedRule3AxisTopology?_axialRootInitialLeft_terminal
     have canonicalAtSlot := input.localizedAxialRootFirstChildSlot_mem axialRoot
     have officialIsCanonical : officialChild =
         input.localizedAxialRootFirstChildNode axialRoot := by
-      simpa [localizedAxialRootFirstChildNode] using! officialIdentity
+      have simplified := officialIdentity
+      simp [localizedAxialRootFirstChildNode] at simplified ⊢
+      exact simplified
     have slotIdentity : slot = input.localizedAxialRootFirstChildSlot axialRoot :=
       input.physical_executableOfficialCIPChild_slot_unique
         cursor.occurrence.1.node officialChild slot
         (input.localizedAxialRootFirstChildSlot axialRoot)
-        officialAtSlot (by simpa [officialIsCanonical] using! canonicalAtSlot)
+        officialAtSlot (by have simplified := canonicalAtSlot; simp [officialIsCanonical] at simplified ⊢; exact simplified)
         physicalProvenance
     apply childNePrevious
     rw [childAddress, slotIdentity]
@@ -658,12 +660,14 @@ theorem localizedRule3AxisTopology?_evenAxialInitialLeft_terminal
     have canonicalAtSlot := input.localizedEvenAxialFirstChildSlot_mem axis
     have officialIsCanonical : officialChild =
         input.localizedEvenAxialFirstChildNode axis.1 := by
-      simpa [localizedEvenAxialFirstChildNode] using! officialIdentity
+      have simplified := officialIdentity
+      simp [localizedEvenAxialFirstChildNode] at simplified ⊢
+      exact simplified
     have slotIdentity : slot = input.localizedEvenAxialFirstChildSlot axis :=
       input.physical_executableOfficialCIPChild_slot_unique
         cursor.occurrence.1.node officialChild slot
         (input.localizedEvenAxialFirstChildSlot axis)
-        officialAtSlot (by simpa [officialIsCanonical] using! canonicalAtSlot)
+        officialAtSlot (by have simplified := canonicalAtSlot; simp [officialIsCanonical] at simplified ⊢; exact simplified)
         physicalProvenance
     apply childNePrevious
     rw [childAddress, slotIdentity]

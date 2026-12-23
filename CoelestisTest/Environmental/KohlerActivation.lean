@@ -1,7 +1,7 @@
 import Coelestis.Environmental.KohlerActivation
 
 /-!
-# Tests for EG-09 · Köhler theory of cloud-droplet activation
+# Tests for EG-07 · Köhler theory of cloud-droplet activation
 
 1. **The hypotheses can hold together** (the statements are not vacuous):
    * the Kelvin–Raoult hypothesis of `log_kohlerSaturation_eq` defines `p`, so it holds for any

@@ -15,25 +15,28 @@ namespace Coelestis.ClassicalMechanics
 /-- For nonzero constant inertia the momentum equation determines a unique velocity. -/
 theorem cyclic_quadratic_velocity (m p v : ℝ) (hm : m ≠ 0) :
     m * v = p ↔ v = p / m := by
-  rw [eq_div_iff hm]
-  ring_nf
+  constructor
+  · rintro rfl
+    field_simp
+  · rintro rfl
+    field_simp
 
 /-- Integrating the constant cyclic velocity gives the unique differentiable
 coordinate with prescribed initial value on the real line. -/
 theorem cyclic_quadratic_reconstruction (m p y₀ : ℝ) (hm : m ≠ 0)
     (y : ℝ → ℝ) (hy : ∀ t, HasDerivAt y (p / m) t) (h₀ : y 0 = y₀) :
     ∀ t, y t = y₀ + (p / m) * t := by
-  have hd : Differentiable ℝ y := fun t => (hy t).differentiableAt
-  have hf : Differentiable ℝ (fun s => y s - (p / m) * s) :=
-    hd.sub (differentiable_id.const_mul _)
-  have hz : ∀ t, deriv (fun s => y s - (p / m) * s) t = 0 := by
-    intro t
-    rw [deriv_fun_sub (hd t) (by fun_prop), (hy t).deriv]
-    simp
-  have hc := is_const_of_deriv_eq_zero hf hz
   intro t
-  have h := hc t 0
-  simp only [mul_zero, sub_zero, h₀] at h
+  -- The deviation from the affine motion has zero derivative everywhere.
+  set g : ℝ → ℝ := fun s => y s - p / m * s with hg
+  have hgd : ∀ s, HasDerivAt g 0 s := fun s => by
+    have hlin : HasDerivAt (fun r : ℝ => p / m * r) (p / m) s := by
+      simpa using (hasDerivAt_id s).const_mul (p / m)
+    have hdiff : HasDerivAt g (p / m - p / m) s := (hy s).sub hlin
+    rwa [sub_self] at hdiff
+  have hconst : g t = g 0 :=
+    is_const_of_deriv_eq_zero (fun s => (hgd s).differentiableAt) (fun s => (hgd s).deriv) t 0
+  simp only [hg, mul_zero, sub_zero, h₀] at hconst
   linarith
 
 end Coelestis.ClassicalMechanics

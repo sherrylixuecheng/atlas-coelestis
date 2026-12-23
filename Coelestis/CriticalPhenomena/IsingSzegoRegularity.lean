@@ -2,7 +2,7 @@ import Coelestis.CriticalPhenomena.IsingDiagonalSymbol
 import Coelestis.CriticalPhenomena.YangMagnetization
 
 /-!
-# CP-06 · Strong Szegő regularity of the ordered Ising log symbol
+# CP-103 · Strong Szegő regularity of the ordered Ising log symbol
 
 The two opposite logarithmic Fourier coefficients at each nonzero
 frequency have equal magnitude. Their weighted squared magnitudes sum
@@ -15,7 +15,7 @@ the strong Szegő determinant limit.
 set_option autoImplicit false
 namespace Coelestis.CriticalPhenomena
 
-local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+local instance instFactZeroLtOneSzego : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 
 /-- Exact weighted Fourier energy over the two nonzero frequency directions. -/
 theorem ising_log_symbol_szego_energy {k : ℝ} (hk : |k| < 1) :

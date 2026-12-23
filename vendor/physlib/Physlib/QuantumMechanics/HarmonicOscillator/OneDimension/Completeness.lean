@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Tooby-Smith
 -/
 module
-import Mathlib.Topology.MetricSpace.CauSeqFilter
+
+public import Mathlib.Topology.MetricSpace.CauSeqFilter
 public import Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Eigenfunction
 public import Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Gaussians
 /-!

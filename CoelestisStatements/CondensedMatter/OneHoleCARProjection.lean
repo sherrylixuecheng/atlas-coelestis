@@ -2,7 +2,7 @@ import CoelestisStatements.CondensedMatter.OneHoleFockSign
 import QM.ManyBody.Wavefunction.SlaterCondon
 
 /-!
-# CD-11 · Compression of a single CAR hopping term to one-hole states
+# CD-78 · Compression of a single CAR hopping term to one-hole states (part of CD-11)
 
 Use the finite CAR matrices of lean_dft. A map from ordered spin orbitals
 to sites has all orbitals of an earlier site before those of a later site.

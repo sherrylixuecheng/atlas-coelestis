@@ -19,11 +19,11 @@ open Real
 example : (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 := ⟨one_pos, two_pos, one_pos⟩
 
 /-- Test 2: the critical radius for `γ = 1`, `Δg = 2` is `1`. -/
-theorem criticalRadius_one_two : criticalRadius 1 2 = 1 := by
+private theorem criticalRadius_one_two : criticalRadius 1 2 = 1 := by
   norm_num [criticalRadius]
 
 /-- Test 2: the barrier for `γ = 1`, `Δg = 2` is `4π/3`. -/
-theorem nucleationBarrier_one_two : nucleationBarrier 1 2 = 4 * π / 3 := by
+private theorem nucleationBarrier_one_two : nucleationBarrier 1 2 = 4 * π / 3 := by
   rw [nucleationBarrier]; ring
 
 /-- Test 2: direct evaluation of `ΔG(1)` agrees with the barrier. -/

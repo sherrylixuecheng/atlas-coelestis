@@ -3,7 +3,7 @@ import Coelestis.GeneralRelativity.NullCutNewGenerators
 import Coelestis.GeneralRelativity.NullCutChartJacobian
 import Coelestis.GeneralRelativity.NullCutClockCoordinates
 
-/-! GR-27 restricted assembly for prescribed null-cut densities.
+/-! GR-66 · GR-27 restricted assembly for prescribed null-cut densities.
 
 Human route: Hawking's area-theorem proof uses nonnegative expansion and an
 integrated null-cut comparison; see

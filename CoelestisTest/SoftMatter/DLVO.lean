@@ -21,13 +21,13 @@ private lemma exp2_mul_expneg2 : exp 2 * exp (-(1 * 2)) = 1 := by
   rw [← exp_add]; norm_num
 
 /-- Known answer: `Z_c = e²` for `A = 48π`, `κ = 1`. -/
-theorem criticalZ_example : dlvoCriticalZ (48 * π) 1 = exp 2 := by
+private theorem criticalZ_example : dlvoCriticalZ (48 * π) 1 = exp 2 := by
   unfold dlvoCriticalZ
   have : (π : ℝ) ≠ 0 := pi_ne_zero
   field_simp
 
 /-- Known answer: `V(2) = 0` at the critical prefactor, computed from the definition. -/
-theorem potential_critical_example : dlvoPotential (48 * π) (exp 2) 1 2 = 0 := by
+private theorem potential_critical_example : dlvoPotential (48 * π) (exp 2) 1 2 = 0 := by
   unfold dlvoPotential
   have : (π : ℝ) ≠ 0 := pi_ne_zero
   rw [exp2_mul_expneg2]
@@ -35,7 +35,7 @@ theorem potential_critical_example : dlvoPotential (48 * π) (exp 2) 1 2 = 0 := 
   ring
 
 /-- Known answer: `V(2) = 1` for `Z = 2e²`, computed from the definition. -/
-theorem potential_barrier_example : dlvoPotential (48 * π) (2 * exp 2) 1 2 = 1 := by
+private theorem potential_barrier_example : dlvoPotential (48 * π) (2 * exp 2) 1 2 = 1 := by
   unfold dlvoPotential
   have : (π : ℝ) ≠ 0 := pi_ne_zero
   rw [mul_assoc 2, exp2_mul_expneg2]
@@ -43,7 +43,7 @@ theorem potential_barrier_example : dlvoPotential (48 * π) (2 * exp 2) 1 2 = 1 
   ring
 
 /-- Known answer: the derivative formula gives `V'(2) = 0` at the critical prefactor. -/
-theorem deriv_critical_example : deriv (dlvoPotential (48 * π) (exp 2) 1) 2 = 0 := by
+private theorem deriv_critical_example : deriv (dlvoPotential (48 * π) (exp 2) 1) 2 = 0 := by
   rw [(dlvoPotential_hasDerivAt _ _ _ (by norm_num : (2 : ℝ) ≠ 0)).deriv]
   have : (π : ℝ) ≠ 0 := pi_ne_zero
   rw [one_mul, exp2_mul_expneg2]

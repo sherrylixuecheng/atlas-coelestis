@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-28 · Density mixing and the Gross–Pitaevskii kinetic term
+# AM-27 · Density mixing and the Gross–Pitaevskii kinetic term
 
 The equal-density mixture of two positive profiles is the square
 root of the arithmetic mean of their squared amplitudes. Its

@@ -468,41 +468,46 @@ private theorem eLpNorm_raw_sub_clampedAvg_le (𝔊 : R3GalerkinScheme) (F : R3N
       exact restrictToBall_dist_le R _ _
     exact le_trans hlip (clampedAvg_approx 𝔊 F ν u₀ n gs hδ hδT ht hmod)
   -- `eLpNorm` of an `ε`-bounded function: `≤ ofReal ε · μ(univ)^(1/p)`, `μ(univ) = ofReal T`.
-  -- strong measurability (now an explicit argument of `eLpNorm_le_of_ae_bound`): on `[0,T]` the
-  -- clamped average agrees with a piecewise-continuous function of `t`.
+  -- `eLpNorm_le_of_ae_bound` now also needs strong measurability.  Extend the curve continuously
+  -- to `ℝ` by `v s = u (max s 0)` and let `P` be its primitive; on `[0,T]` both Steklov windows
+  -- lie in `[0,∞)`, so the clamped average is a two-piece function of the continuous `P`.
   have hmeas : AEStronglyMeasurable (fun t => restrictToBall R (gs.u t : L2VF_R3)
       - restrictToBall R (clampedAvg 𝔊 F ν u₀ n gs δ T t))
       (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) T)) := by
     have hcont := galerkin_curve_continuous 𝔊 F ν u₀ n gs
-    set ũ : ℝ → L2VF_R3 := fun s => (gs.u (max s 0) : L2VF_R3) with hũ
-    have hũc : Continuous ũ :=
-      hcont.comp_continuous (continuous_id.max continuous_const) (fun s => le_max_right s 0)
-    have hGc : ∀ c : ℝ, Continuous fun t => δ⁻¹ • ∫ x in (0 : ℝ)..δ, ũ (t + c + x) := fun c =>
-      (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-        (f := fun t x => ũ (t + c + x))
-        (hũc.comp (by fun_prop : Continuous fun q : ℝ × ℝ => q.1 + c + q.2)) 0 δ).const_smul δ⁻¹
-    have hG : AEStronglyMeasurable (fun t => if t ≤ T - δ then
-        δ⁻¹ • ∫ x in (0 : ℝ)..δ, ũ (t + 0 + x) else δ⁻¹ • ∫ x in (0 : ℝ)..δ, ũ (t + -δ + x))
-        (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) T)) :=
-      (StronglyMeasurable.ite (measurableSet_le measurable_id measurable_const)
-        (hGc 0).stronglyMeasurable (hGc (-δ)).stronglyMeasurable).aestronglyMeasurable
+    let v : ℝ → L2VF_R3 := fun s => (gs.u (max s 0) : L2VF_R3)
+    have hv : Continuous v :=
+      hcont.comp_continuous (continuous_id.max continuous_const) fun s => le_max_right s 0
+    let P : ℝ → L2VF_R3 := fun b => ∫ s in (0 : ℝ)..b, v s
+    have hP : Continuous P :=
+      intervalIntegral.continuous_primitive (fun a b => hv.intervalIntegrable a b) 0
+    have hwin : ∀ a b : ℝ, 0 ≤ a → a ≤ b → ∫ s in a..b, (gs.u s : L2VF_R3) = P b - P a := by
+      intro a b ha hab
+      rw [show P b - P a = ∫ s in a..b, v s from
+        intervalIntegral.integral_interval_sub_left (hv.intervalIntegrable 0 b)
+          (hv.intervalIntegrable 0 a)]
+      refine intervalIntegral.integral_congr fun s hs => ?_
+      rw [Set.uIcc_of_le hab] at hs
+      simp only [v, max_eq_left (ha.trans hs.1)]
+    have hG : StronglyMeasurable fun t =>
+        if t ≤ T - δ then δ⁻¹ • (P (t + δ) - P t) else δ⁻¹ • (P t - P (t - δ)) :=
+      StronglyMeasurable.ite (measurableSet_le measurable_id measurable_const)
+        (((hP.comp (continuous_id.add continuous_const)).sub hP).const_smul δ⁻¹).stronglyMeasurable
+        ((hP.sub (hP.comp (continuous_id.sub continuous_const))).const_smul δ⁻¹).stronglyMeasurable
     have hcl : AEStronglyMeasurable (fun t => clampedAvg 𝔊 F ν u₀ n gs δ T t)
         (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) T)) := by
-      refine hG.congr ((ae_restrict_iff' measurableSet_Icc).mpr (ae_of_all _ fun t ht => ?_))
-      have hwin : ∀ c : ℝ, 0 ≤ t + c → ∫ x in (0 : ℝ)..δ, ũ (t + c + x)
-          = ∫ s in (t + c)..(t + c + δ), (gs.u s : L2VF_R3) := by
-        intro c hc
-        rw [intervalIntegral.integral_comp_add_left (f := ũ) (t + c), add_zero]
-        refine intervalIntegral.integral_congr (fun s hs => ?_)
-        rw [Set.uIcc_of_le (by linarith)] at hs
-        simp only [hũ, max_eq_left (hc.trans hs.1)]
+      refine hG.aestronglyMeasurable.congr ((ae_restrict_iff' measurableSet_Icc).mpr
+        (ae_of_all _ fun t ht => ?_))
       simp only [clampedAvg, steklovAvg, steklovAvgBack]
       split_ifs with h
-      · rw [hwin 0 (by simpa using ht.1), add_zero]
-      · rw [hwin (-δ) (by push_neg at h; linarith [ht.2]), ← sub_eq_add_neg, sub_add_cancel]
-    exact ((continuous_restrictToBall R).comp_aestronglyMeasurable
-      ((hcont.mono fun t (ht : t ∈ Set.Icc (0 : ℝ) T) => ht.1).aestronglyMeasurable
-        measurableSet_Icc)).sub ((continuous_restrictToBall R).comp_aestronglyMeasurable hcl)
+      · rw [hwin t (t + δ) ht.1 (by linarith)]
+      · rw [hwin (t - δ) t (by linarith [not_le.mp h]) (by linarith)]
+    have hraw : AEStronglyMeasurable (fun t => (gs.u t : L2VF_R3))
+        (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) T)) :=
+      hv.aestronglyMeasurable.congr ((ae_restrict_iff' measurableSet_Icc).mpr
+        (ae_of_all _ fun t ht => by simp only [v, max_eq_left ht.1]))
+    exact ((continuous_restrictToBall R).comp_aestronglyMeasurable hraw).sub
+      ((continuous_restrictToBall R).comp_aestronglyMeasurable hcl)
   refine le_trans (eLpNorm_le_of_ae_bound hmeas hbound) ?_
   rw [Measure.restrict_apply_univ, Real.volume_Icc, sub_zero]
 

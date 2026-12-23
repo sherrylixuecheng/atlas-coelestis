@@ -1,7 +1,7 @@
 import Coelestis.MaterialsResponse.NeelAntiferromagnet
 
 /-!
-# Tests for MR-31 · Néel two-sublattice mean-field antiferromagnet
+# Tests for MR-30 · Néel two-sublattice mean-field antiferromagnet
 
 1. **The hypotheses can hold together** (the statements are not vacuous): with
    `n = μ = k_B = 1` and `γ = 4`, `C = 1` and `T_N = γ C / 2 = 2`. At `T = 3 > T_N` paramagnetic

@@ -132,7 +132,8 @@ theorem fold_extends {α : Type} [DecidableEq α]
       | error error => simp [List.foldlM_cons, hstep, bind, Except.bind] at computed
       | ok middle =>
           have restComputed : rest.foldlM step middle = .ok finished := by
-            simpa [hstep, bind, Except.bind] using computed
+            rw [List.foldlM_cons, hstep] at computed
+            exact computed
           exact TableExtends.trans (stepExtends table first middle hstep) (ih middle restComputed)
 
 /-- Absence of a fixed cursor is preserved through a `foldlM`. -/
@@ -157,7 +158,8 @@ theorem fold_fresh {α : Type} [DecidableEq α]
       | error error => simp [List.foldlM_cons, hstep, bind, Except.bind] at computed
       | ok middle =>
           have restComputed : rest.foldlM step middle = .ok finished := by
-            simpa [hstep, bind, Except.bind] using computed
+            rw [List.foldlM_cons, hstep] at computed
+            exact computed
           exact ih middle restComputed (stepFresh table first middle hstep fresh)
 
 /-- `List.Nodup` of the key list is preserved through a `foldlM`. -/
@@ -182,7 +184,8 @@ theorem fold_nodup {α : Type} [DecidableEq α]
       | error error => simp [List.foldlM_cons, hstep, bind, Except.bind] at computed
       | ok middle =>
           have restComputed : rest.foldlM step middle = .ok finished := by
-            simpa [hstep, bind, Except.bind] using computed
+            rw [List.foldlM_cons, hstep] at computed
+            exact computed
           exact ih middle restComputed (stepNodup table first middle hstep nodup)
 
 /-! ## Structural facts about successful discovery -/
@@ -466,7 +469,8 @@ theorem fold_discover_height_bound {α : Type} [DecidableEq α] (g : Graph α)
       | ok middle =>
           have restComputed : rest.foldlM
               (fun known item => discover g budget active known item) middle = .ok finished := by
-            simpa [hstep, bind, Except.bind] using computed
+            rw [List.foldlM_cons, hstep] at computed
+            exact computed
           obtain ⟨tableLeMiddle, heightMiddle⟩ := stepHeight table first middle hstep
           have firstMem : first ∈ middle.map Prod.fst := stepMem table first middle hstep
           have extendsMiddle : TableExtends table middle := stepExtends table first middle hstep

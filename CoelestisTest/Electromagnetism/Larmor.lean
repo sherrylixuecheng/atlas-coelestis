@@ -22,9 +22,9 @@ open Coelestis.Electromagnetism Real
 open scoped InnerProductSpace
 
 /-- The unit coordinate vectors of Euclidean 3-space. -/
-noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
 
-lemma norm_e (i : Fin 3) : ‖e i‖ = 1 := by simp [e]
+private lemma norm_e (i : Fin 3) : ‖e i‖ = 1 := by simp [e]
 
 /-- Test 1: the hypotheses of `larmorFlux_eq` hold together. -/
 example : (0 : ℝ) < 1 ∧ ‖e 0‖ = 1 ∧ e 1 ≠ 0 ∧ ⟪e 0, e 1⟫_ℝ = 0 := by

@@ -3,7 +3,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
 /-!
-# Electromigration: Huntington–Grone drift flux and the Blech critical product
+# DD-23 · Electromigration: Huntington–Grone drift flux and the Blech critical product
 
 **Theory.** In a metal line carrying an electric current density `j`, the field is `E = ρ j`
 (resistivity `ρ`), and a diffusing atom feels the direct-plus-electron-wind force
@@ -40,7 +40,7 @@ median time to failure.
 **Proof sketch.** Substitution and clearing denominators; the Blech criterion takes
 `σc = Z* e ρ j L / Ω`, `σa = 0` for the converse.
 
-Catalogue id: unassigned (new). Written by Claude Opus 5.5 medium.
+Catalogue id: DD-23. Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

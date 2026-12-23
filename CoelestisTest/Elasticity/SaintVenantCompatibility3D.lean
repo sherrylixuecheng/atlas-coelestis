@@ -17,10 +17,10 @@ namespace Coelestis.Elasticity.Test
 open LeanSolid.Math LeanSolid.LinearElasticity Coelestis.Elasticity
 
 /-- Quadratic displacement `u_i(x) = x_i²`. -/
-noncomputable def quadDisp (x : LeanSolid.Math.Vector 3) : LeanSolid.Math.Vector 3 :=
+private noncomputable def quadDisp (x : LeanSolid.Math.Vector 3) : LeanSolid.Math.Vector 3 :=
   fun i => x i * x i
 
-theorem quadDisp_contDiff : ∀ i, ContDiff ℝ 3 (fun x => quadDisp x i) := by
+private theorem quadDisp_contDiff : ∀ i, ContDiff ℝ 3 (fun x => quadDisp x i) := by
   intro i
   unfold quadDisp
   fun_prop

@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.LocalizedActualRule4aNodeReadback
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -178,8 +176,6 @@ theorem arm_node_bridge4a (arm : input.OriginalRootArm center index .rule4a read
             (count := (localizedRootTree input cursor (read cursor) sortedTrees).children.length)
             hdense (by rw [countEq]; exact hi)
           have addrFlat : child.1 = node.1 ++ [i] := by
-            rw [(toOfficialSourceTree arm.tree).declarativeAddressing_address,
-              (toOfficialSourceTree arm.tree).declarativeAddressing_address] at addr
             exact addr
           refine ⟨child, slotSome, addrFlat, ?_⟩
           rw [addrFlat, decoratedSubtreeAt?_append arm.tree node.1 [i], lookup]
@@ -316,13 +312,9 @@ theorem arm_keySorted_rankEvidence (arm : input.OriginalRootArm center index .ru
     (count := dsub.children.length) hdense secondLt
   have firstEq : first = childI :=
     Subtype.ext (by
-      rw [(toOfficialSourceTree arm.tree).declarativeAddressing_address,
-        (toOfficialSourceTree arm.tree).declarativeAddressing_address] at addrFirst addrI
       exact addrFirst.trans addrI.symm)
   have secondEq : second = childJ :=
     Subtype.ext (by
-      rw [(toOfficialSourceTree arm.tree).declarativeAddressing_address,
-        (toOfficialSourceTree arm.tree).declarativeAddressing_address] at addrSecond addrJ
       exact addrSecond.trans addrJ.symm)
   have slotLength : (slotList (toOfficialSourceTree arm.tree).declarativeAddressing parent
       dsub.children.length).length = dsub.children.length := by simp [slotList]

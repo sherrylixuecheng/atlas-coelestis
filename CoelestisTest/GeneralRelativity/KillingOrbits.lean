@@ -24,12 +24,12 @@ open Coelestis.GeneralRelativity
 /-! ## Part I: straight lines in the flat plane -/
 
 /-- Known answer: the charge of `∂_0` for the Euclidean metric is the `0`-component of `w`. -/
-theorem flat_charge (x w : Fin 2 → ℝ) :
+private theorem flat_charge (x w : Fin 2 → ℝ) :
     killingCharge (fun _ ↦ (1 : Matrix (Fin 2) (Fin 2) ℝ)) (fun _ ↦ Pi.single 0 1) x w = w 0 := by
   simp [killingCharge, Matrix.one_apply, Fin.sum_univ_two, Pi.single_apply]
 
 /-- Witness: a straight line in the flat plane satisfies the hypotheses of GR-49.2. -/
-theorem flat_line_charge_const (x₀ w : Fin 2 → ℝ) (τ₀ τ₁ : ℝ) :
+private theorem flat_line_charge_const (x₀ w : Fin 2 → ℝ) (τ₀ τ₁ : ℝ) :
     ∀ τ ∈ Icc τ₀ τ₁,
       killingCharge (fun _ ↦ (1 : Matrix (Fin 2) (Fin 2) ℝ)) (fun _ ↦ Pi.single 0 1)
           (x₀ + τ • w) w =
@@ -62,11 +62,11 @@ theorem flat_line_charge_const (x₀ w : Fin 2 → ℝ) (τ₀ τ₁ : ℝ) :
 /-! ## Part II: Schwarzschild -/
 
 /-- The point `(0, 4M, π/2, 0)` lies in the exterior chart. -/
-theorem ext_point_mem {M : ℝ} (hM : 0 < M) : (![0, 4 * M, π / 2, 0] : Fin 4 → ℝ) ∈ schU M :=
+private theorem ext_point_mem {M : ℝ} (hM : 0 < M) : (![0, 4 * M, π / 2, 0] : Fin 4 → ℝ) ∈ schU M :=
   ⟨by simp; linarith, by simp [pi_pos], by simp; linarith [pi_pos]⟩
 
 /-- Witness: the hypotheses of GR-49.4 hold together (constant curve in the exterior). -/
-theorem schwarzschild_hypotheses_witness {M : ℝ} (hM : 0 < M) :
+private theorem schwarzschild_hypotheses_witness {M : ℝ} (hM : 0 < M) :
     ∀ τ ∈ Icc (0 : ℝ) 1,
       schwarzschildEnergy M ![0, 4 * M, π / 2, 0] 0 =
           schwarzschildEnergy M ![0, 4 * M, π / 2, 0] 0 ∧
@@ -81,13 +81,13 @@ theorem schwarzschild_hypotheses_witness {M : ℝ} (hM : 0 < M) :
       simp)
 
 /-- Known answer: `r = 6M` with `L² = 12M²` is a timelike circular orbit. -/
-theorem isco_circular {M L : ℝ} (hM : 0 < M) (hL : L ^ 2 = 12 * M ^ 2) :
+private theorem isco_circular {M L : ℝ} (hM : 0 < M) (hL : L ^ 2 = 12 * M ^ 2) :
     deriv (schwarzschildVeff M 1 L) (6 * M) = 0 := by
   rw [timelike_circular_iff (by positivity), hL]
   ring
 
 /-- Known answer: the ISCO energy `E² = V₁(6M) = 8/9`. -/
-theorem isco_energy {M L : ℝ} (hM : 0 < M) (hL : L ^ 2 = 12 * M ^ 2) :
+private theorem isco_energy {M L : ℝ} (hM : 0 < M) (hL : L ^ 2 = 12 * M ^ 2) :
     schwarzschildVeff M 1 L (6 * M) = 8 / 9 := by
   have hM' : M ≠ 0 := hM.ne'
   unfold schwarzschildVeff
@@ -96,12 +96,12 @@ theorem isco_energy {M L : ℝ} (hM : 0 < M) (hL : L ^ 2 = 12 * M ^ 2) :
   ring
 
 /-- Known answer: the ISCO is marginally stable, `V₁″(6M) = 0`. -/
-theorem isco_marginal {M L : ℝ} (hM : 0 < M) (hL : L ^ 2 = 12 * M ^ 2) :
+private theorem isco_marginal {M L : ℝ} (hM : 0 < M) (hL : L ^ 2 = 12 * M ^ 2) :
     deriv (deriv (schwarzschildVeff M 1 L)) (6 * M) = 0 :=
   (timelike_circular_stability hM (by linarith) (isco_circular hM hL)).2.mpr rfl
 
 /-- Known answer: for `M = 1`, `L = 1` the photon sphere is at `r = 3`. -/
-theorem photon_sphere_three : deriv (schwarzschildVeff 1 0 1) 3 = 0 :=
+private theorem photon_sphere_three : deriv (schwarzschildVeff 1 0 1) 3 = 0 :=
   (null_circular_iff one_ne_zero (by norm_num)).mpr (by norm_num)
 
 end Coelestis.GeneralRelativity.Test.KillingOrbits

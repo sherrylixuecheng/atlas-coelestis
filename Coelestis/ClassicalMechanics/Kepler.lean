@@ -1,4 +1,4 @@
-import Coelestis.Shared.CrossDerivative
+import CoelestisShared.CrossDerivative
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Prod

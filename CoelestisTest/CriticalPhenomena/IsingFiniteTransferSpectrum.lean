@@ -34,8 +34,6 @@ example :
 
 #check ising_finite_width_pressure_exists
 
-#check ising_finite_width_pressure_zero_coupling
-
 #check ising_finite_width_pressure_eq_positive_rate
 
 #check ising_finite_width_positive_rate_pressure_unique

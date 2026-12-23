@@ -7,16 +7,16 @@ set_option autoImplicit false
 open Coelestis.Nonequilibrium Matrix Filter Topology
 
 /-- The symmetric two-state generator with unit flip rates. -/
-noncomputable def flipQ : Matrix (Fin 2) (Fin 2) ℝ := !![-1, 1; 1, -1]
+private noncomputable def flipQ : Matrix (Fin 2) (Fin 2) ℝ := !![-1, 1; 1, -1]
 
-theorem flipQ_generator : IsMarkovGenerator flipQ := by
+private theorem flipQ_generator : IsMarkovGenerator flipQ := by
   refine ⟨?_, ?_⟩
   · intro x y hxy
     fin_cases x <;> fin_cases y <;> simp_all [flipQ]
   · intro x
     fin_cases x <;> simp [flipQ, Fin.sum_univ_two]
 
-theorem flipQ_irreducible : IsIrreducibleGenerator flipQ := by
+private theorem flipQ_irreducible : IsIrreducibleGenerator flipQ := by
   intro x y
   by_cases hxy : x = y
   · subst hxy; exact Relation.ReflTransGen.refl
@@ -24,7 +24,7 @@ theorem flipQ_irreducible : IsIrreducibleGenerator flipQ := by
     fin_cases x <;> fin_cases y <;> simp_all [flipQ]
 
 /-- Witness: the hypotheses hold together, and the uniform law is stationary. -/
-theorem flip_uniform_stationary : (fun _ : Fin 2 => (1 / 2 : ℝ)) ᵥ* flipQ = 0 := by
+private theorem flip_uniform_stationary : (fun _ : Fin 2 => (1 / 2 : ℝ)) ᵥ* flipQ = 0 := by
   funext y
   fin_cases y <;> simp [flipQ, vecMul, dotProduct, Fin.sum_univ_two]
 

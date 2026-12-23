@@ -27,17 +27,8 @@ noncomputable def jumpTestIncrement (A B C u v x y w z : ℝ) : ℝ :=
 theorem jump_test_affine (A B C u v x y w z : ℝ) :
     jumpTestIncrement A B C u v x y w z =
       A*w + B*z^2 + C*w*(y+z) + (v-u)*(y+z) := by
-  have hSquare : (y + z)^2 - y^2 - z * (2 * y) = z^2 := by
-    rw [add_sq]
-    ring
-  have hMixed : (x + w) * (y + z) - x * y - z * x = w * (y + z) := by
-    rw [add_mul, mul_add x]
-    ring
-  have hState : v * (y + z) - u * y - z * u = (v - u) * (y + z) := by
-    rw [sub_mul, mul_add u]
-    ring
   unfold jumpTestIncrement
-  linear_combination B * hSquare + C * hMixed + hState
+  ring
 
 /-- The two endpoint laws are stationary. j and m denote conditional
 means of X and Z. Only the conditional score needs time regularity. -/
@@ -64,53 +55,52 @@ theorem jump_uncertainty_of_generator {V E H : Type*} [Fintype V] [Fintype E]
     (T : ℝ) (hT : 0 < T) :
     2 * ⟪one,X T⟫_ℝ ^ 2 ≤ ‖X T - ⟪one,X T⟫_ℝ • one‖^2 *
       (T * ∑ e, (a e-b e) * Real.log (a e/b e)) := by
-  let z (e : E) := networkScore (a e) (b e)
-  let currentRate := ∑ e, w e * (a e - b e)
-  let bracketRate := ∑ e, z e ^ 2 * (a e + b e)
-  let mixedRate (t : ℝ) :=
-    ∑ e, w e * (a e * (m t (src e) + z e) - b e * (m t (dst e) - z e))
-  let stateRate (t : ℝ) (u : V → ℝ) :=
-    ∑ e, (a e * m t (src e) - b e * m t (dst e) + z e * (a e + b e)) *
-      (u (dst e) - u (src e))
-  -- Collect the coefficients for arbitrary tests before extracting the moment equations.
-  have coefficients (t : ℝ) (ht : 0 < t) (A B C : ℝ) (u : V → ℝ) :
-      HasDerivAt (fun s => A * ⟪one,X s⟫_ℝ + B * ‖Z s‖^2 + C * ⟪X s,Z s⟫_ℝ +
-        ∑ i, π i * m s i * u i)
-        (A * currentRate + B * bracketRate + C * mixedRate t + stateRate t u) t := by
-    apply (hgen t ht A B C u).congr_deriv
-    unfold currentRate bracketRate mixedRate stateRate
-    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro e _
-    rw [jump_test_affine, jump_test_affine]
-    dsimp only [z]
+  -- Specialize the generator identity to one test, naming the test function
+  -- and the rate after the affine cancellation.
+  have hTest : ∀ t, 0 < t → ∀ (A B C : ℝ) (u : V → ℝ) (f : ℝ → ℝ) (r : ℝ),
+      (fun s => A * ⟪one,X s⟫_ℝ + B * ‖Z s‖^2 + C * ⟪X s,Z s⟫_ℝ +
+        ∑ i, π i * m s i * u i) = f →
+      (∑ e, (a e * (A * w e + B * networkScore (a e) (b e) ^ 2 +
+          C * w e * (m t (src e) + networkScore (a e) (b e)) +
+          (u (dst e) - u (src e)) * (m t (src e) + networkScore (a e) (b e))) +
+        b e * (A * -w e + B * (-networkScore (a e) (b e)) ^ 2 +
+          C * -w e * (m t (dst e) + -networkScore (a e) (b e)) +
+          (u (src e) - u (dst e)) * (m t (dst e) + -networkScore (a e) (b e))))) = r →
+      HasDerivAt f r t := by
+    intro t ht A B C u f r hf hr
+    subst hf hr
+    have hGen := hgen t ht A B C u
+    simp only [jump_test_affine, ← Finset.sum_add_distrib] at hGen
+    exact hGen
+  have hForward : ∀ t, 0 < t → ∀ u : V → ℝ,
+      (∑ i, π i * dm t i * u i) = ∑ e,
+        (a e * m t (src e) - b e * m t (dst e) +
+          networkScore (a e) (b e) * (a e + b e)) * (u (dst e) - u (src e)) := by
+    intro t ht u
+    have hDirect : HasDerivAt (fun s => ∑ i, π i * m s i * u i)
+        (∑ i, π i * dm t i * u i) t :=
+      HasDerivAt.fun_sum fun i _ => ((hd t ht i).const_mul (π i)).mul_const (u i)
+    refine hDirect.unique (hTest t ht 0 0 0 u _ _ (by funext s; simp)
+      (Finset.sum_congr rfl fun e _ => ?_))
     ring
-  have hLaw : JumpMomentLaw src dst a b w z π one X Z m dm := {
-    unit := hunit
-    initial := hx
-    score_initial := hz
-    cond_initial := hm
-    cond_cont := hc
-    cond_deriv := hd
-    forward := by
-      intro t ht u
-      have hConditional : HasDerivAt (fun s => ∑ i, π i * m s i * u i)
-          (∑ i, π i * dm t i * u i) t :=
-        HasDerivAt.fun_sum fun i _ => ((hd t ht i).const_mul (π i)).mul_const (u i)
-      have hTest : HasDerivAt (fun s => ∑ i, π i * m s i * u i) (stateRate t u) t :=
-        by simpa using coefficients t ht 0 0 0 u
-      exact hConditional.unique hTest
-    total := htot
-    mean_cont := hX
-    mean := fun t ht => by
-      simpa [stateRate] using coefficients t ht 1 0 0 (fun _ => 0)
-    bracket_cont := hZ
-    bracket := fun t ht => by
-      simpa [stateRate] using coefficients t ht 0 1 0 (fun _ => 0)
-    mixed_cont := hXZ
-    mixed := fun t ht => by
-      simpa [stateRate] using coefficients t ht 0 0 1 (fun _ => 0)
-  }
+  have hLaw : JumpMomentLaw src dst a b w (fun e => networkScore (a e) (b e)) π one X Z m dm :=
+    { unit := hunit
+      initial := hx
+      score_initial := hz
+      cond_initial := hm
+      cond_cont := hc
+      cond_deriv := hd
+      forward := hForward
+      total := htot
+      mean_cont := hX
+      mean := fun t ht => hTest t ht 1 0 0 (fun _ => 0) _ _ (by funext s; simp)
+        (Finset.sum_congr rfl fun e _ => by ring)
+      bracket_cont := hZ
+      bracket := fun t ht => hTest t ht 0 1 0 (fun _ => 0) _ _ (by funext s; simp)
+        (Finset.sum_congr rfl fun e _ => by ring)
+      mixed_cont := hXZ
+      mixed := fun t ht => hTest t ht 0 0 1 (fun _ => 0) _ _ (by funext s; simp)
+        (Finset.sum_congr rfl fun e _ => by ring) }
   exact stationary_jump_uncertainty src dst a b w π one X Z m dm ha hb hp hstat hLaw T hT
 
 end Coelestis.Nonequilibrium

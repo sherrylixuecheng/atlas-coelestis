@@ -32,7 +32,7 @@ example : clProfile 16 8 1 = 1 := by
   norm_num
 
 /-- `4^{3/2} = 8`. -/
-theorem four_rpow : (4 : ℝ) ^ (3 / 2 : ℝ) = 8 := by
+private theorem four_rpow : (4 : ℝ) ^ (3 / 2 : ℝ) = 8 := by
   rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, ← Real.rpow_natCast,
     ← Real.rpow_mul (by norm_num)]
   norm_num
@@ -44,11 +44,11 @@ example (ε₀ e m V d : ℝ) (hV : 0 ≤ V) :
   norm_num
 
 /-- The witness current with all constants `1`. -/
-noncomputable def J₁ : ℝ := clCurrent 1 1 1 1 1
+private noncomputable def J₁ : ℝ := clCurrent 1 1 1 1 1
 
 /-- Test 3: the power law with unit constants satisfies all hypotheses of the uniqueness
 theorem. -/
-theorem witness :
+private theorem witness :
     ContinuousOn (clProfile 1 1) (Icc 0 1) ∧
     (∀ x ∈ Ioo (0 : ℝ) 1, DifferentiableAt ℝ (clProfile 1 1) x) ∧
     (∀ x ∈ Ioo (0 : ℝ) 1, DifferentiableAt ℝ (deriv (clProfile 1 1)) x) ∧

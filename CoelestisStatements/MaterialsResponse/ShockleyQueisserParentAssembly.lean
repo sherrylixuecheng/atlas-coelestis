@@ -16,7 +16,5 @@ theorem shockley_queisser_parent_assembly
       ∃ v : ℝ, 0 < v ∧ v < Real.log (1 + G / D) ∧
         (1 + v) * Real.exp v = 1 + G / D ∧ power v = D * Real.exp v * v^2 ∧
         ∀ x : ℝ, 0 ≤ x → x ≠ v → power x < power v) := by
-  exact ⟨radiative_spectral_window_optimum source cell cutoff gain emission incident lo hi vmax
-      hSource hCell hLo hGap hCutoff hV,
-    radiative_diode_optimum G D hG hD⟩
+  sorry
 end Coelestis.MaterialsResponse

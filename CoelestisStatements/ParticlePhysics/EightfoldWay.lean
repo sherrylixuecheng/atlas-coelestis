@@ -482,32 +482,32 @@ theorem flavourSymmetrizer_of_mem_anti12 {T : FlavourTensor3} (hT : T ∈ flavou
     flavourSymmetrizer T = 0 := by
   sorry
 
-/-- Proof auxiliary · PP-03.44. -/
+/-- Proof auxiliary. -/
 theorem flavourDecuplet_le_sym12 : flavourDecuplet ≤ flavourSym12 := by
   sorry
 
-/-- Proof auxiliary · PP-03.45. -/
+/-- Proof auxiliary. -/
 theorem flavourBaryonSinglet_le_anti12 : flavourBaryonSinglet ≤ flavourAnti12 := by
   sorry
 
-/-- Formalization result · PP-03.46. -/
+/-- Formalization result · PP-03.44. -/
 theorem flavourDecuplet_sup_mixedS : flavourDecuplet ⊔ flavourMixedS = flavourSym12 := by
   sorry
 
-/-- Formalization result · PP-03.47. -/
+/-- Formalization result · PP-03.45. -/
 theorem disjoint_flavourDecuplet_mixedS : Disjoint flavourDecuplet flavourMixedS := by
   sorry
 
-/-- Formalization result · PP-03.48. -/
+/-- Formalization result · PP-03.46. -/
 theorem flavourBaryonSinglet_sup_mixedA :
     flavourBaryonSinglet ⊔ flavourMixedA = flavourAnti12 := by
   sorry
 
-/-- Formalization result · PP-03.49. -/
+/-- Formalization result · PP-03.47. -/
 theorem disjoint_flavourBaryonSinglet_mixedA : Disjoint flavourBaryonSinglet flavourMixedA := by
   sorry
 
-/-- Formalization result · PP-03.50. -/
+/-- Formalization result · PP-03.48. -/
 theorem isCompl_flavourSym12_anti12 : IsCompl flavourSym12 flavourAnti12 := by
   sorry
 
@@ -518,19 +518,19 @@ def flavourSym12Emb : (Fin 6 → Fin 3 → ℂ) →ₗ[ℂ] FlavourTensor3 where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- Proof auxiliary · PP-03.51. -/
+/-- Proof auxiliary · PP-03.49. -/
 theorem flavourSym12Emb_injective : Function.Injective flavourSym12Emb := by
   sorry
 
-/-- Formalization result · PP-03.52. -/
+/-- Formalization result · PP-03.50. -/
 theorem range_flavourSym12Emb : LinearMap.range flavourSym12Emb = flavourSym12 := by
   sorry
 
-/-- Formalization result · PP-03.53. -/
+/-- Formalization result · PP-03.51. -/
 theorem finrank_flavourSym12 : finrank ℂ flavourSym12 = 18 := by
   sorry
 
-/-- Formalization result · PP-03.54. -/
+/-- Formalization result · PP-03.52. -/
 theorem finrank_flavourAnti12 : finrank ℂ flavourAnti12 = 9 := by
   sorry
 

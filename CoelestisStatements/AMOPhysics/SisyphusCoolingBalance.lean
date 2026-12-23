@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Finite phase balance for lin ⊥ lin Sisyphus cooling (AM-40, a subresult of AM-24)
+# Finite phase balance for lin ⊥ lin Sisyphus cooling (AM-39, a subresult of AM-23)
 
 Dalibard and Cohen-Tannoudji, JOSA B 6, 2023–2045 (1989), Sec. IV.
 Use the reduced two-ground-state model for the low-saturation, red-detuned

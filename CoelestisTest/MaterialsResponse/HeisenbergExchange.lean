@@ -16,15 +16,15 @@ namespace Coelestis.MaterialsResponse.Test
 open Coelestis.MaterialsResponse Matrix
 
 /-- `|↑↑⟩`. -/
-def upUp : TwoSpin → ℂ := fun p => if p = (0, 0) then 1 else 0
+private def upUp : TwoSpin → ℂ := fun p => if p = (0, 0) then 1 else 0
 
 /-- The (unnormalized) singlet `|↑↓⟩ − |↓↑⟩`. -/
-def singlet : TwoSpin → ℂ := fun p => if p = (0, 1) then 1 else if p = (1, 0) then -1 else 0
+private def singlet : TwoSpin → ℂ := fun p => if p = (0, 1) then 1 else if p = (1, 0) then -1 else 0
 
-theorem upUp_symm : swapOp *ᵥ upUp = upUp := by
+private theorem upUp_symm : swapOp *ᵥ upUp = upUp := by
   rw [swapOp_mulVec]; funext ⟨i, j⟩; fin_cases i <;> fin_cases j <;> simp [upUp]
 
-theorem singlet_antisymm : swapOp *ᵥ singlet = -singlet := by
+private theorem singlet_antisymm : swapOp *ᵥ singlet = -singlet := by
   rw [swapOp_mulVec]; funext ⟨i, j⟩; fin_cases i <;> fin_cases j <;> simp [singlet]
 
 /-- Test 1: a nonzero triplet vector and a nonzero singlet vector exist. -/

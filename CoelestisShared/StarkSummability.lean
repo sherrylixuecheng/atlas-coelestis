@@ -4,7 +4,7 @@ import Mathlib
 # Analytic certificates for the Wannier–Stark ℓ² states
 
 The proof and statement modules use the same square-summability certificate
-when constructing the lattice Hilbert-space state (BS-44). At any fixed
+when constructing the lattice Hilbert-space state (BS-43). At any fixed
 complex argument, the factorial bound on the defining Bessel series gives
 absolute summability. Reflection handles negative orders, and translation
 gives the integer-lattice form. The absolute sum bounds each magnitude.

@@ -7,6 +7,9 @@ A positive-probability early hit is compatible with eventual avoidance. Given th
 individual coupled systems in SequenceData, their product probability has the required
 hitting-event marginals. The numerical scales are checked independently.
 -/
+
+set_option autoImplicit false
+
 namespace CoelestisTest.StatMech
 
 open Coelestis.StatMech Filter MeasureTheory Set
@@ -52,6 +55,13 @@ example : (1 : ℕ) ≤ 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 
     (1 / 4 : ℝ) < min 1 (1 + 0) / (1 + 1) ∧
     (0 : ℝ) < 1 / 4 ∧ (1 / 4 : ℝ) < (min 1 (1 + 0) - (1 - 1) * (1 / 4)) / 2 := by
   norm_num
+
+-- `randomBatchError` is a distance, hence nonnegative for any coupled system.
+example (S : SequenceData.{u} 2 (fun x => (1 : ℝ) • integratedHeatGradient 1 0 x)
+      1 0 (1 / 4) 1 2) (k : ℕ) (w : S.Ω k) (t : ℝ) (i : Fin (S.N k)) :
+    0 ≤ randomBatchError S k w t i := by
+  unfold randomBatchError
+  exact norm_nonneg _
 
 example (S : SequenceData.{u} 2 (fun x => (1 : ℝ) • integratedHeatGradient 1 0 x)
       1 0 (1 / 4) 1 2)

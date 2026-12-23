@@ -208,11 +208,11 @@ private theorem eLpNorm_restrictToBall_stepCurve_diff_le
       funext fun t => rfl
     rw [hfun]; exact hg.comp_measurable hidx
   -- `MemLp` of the real dominating function `gg`
-  have haesmGG : AEStronglyMeasurable gg μT := by
-    have h1 : AEStronglyMeasurable (fun t => (gs.u t : L2VF_R3)) μT :=
-      ((galerkinCurve_continuousOn gs).mono (fun x (hx : x ∈ Set.Icc (0 : ℝ) T) => hx.1)).aestronglyMeasurable
-        measurableSet_Icc
-    exact (h1.sub hSC.aestronglyMeasurable).norm
+  have hcurve : AEStronglyMeasurable (fun t => (gs.u t : L2VF_R3)) μT :=
+    ((galerkinCurve_continuousOn gs).mono
+      (Set.Icc_subset_Ici_self : Set.Icc (0 : ℝ) T ⊆ Set.Ici 0)).aestronglyMeasurable
+      measurableSet_Icc
+  have haesmGG : AEStronglyMeasurable gg μT := (hcurve.sub hSC.aestronglyMeasurable).norm
   have hmemGG : MemLp gg 2 μT := by
     refine MemLp.of_bound haesmGG (2 * ‖(u₀ : L2VF_R3)‖) ?_
     filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
@@ -246,7 +246,7 @@ private theorem eLpNorm_restrictToBall_stepCurve_diff_le
   have hFic : ∀ i : Fin m,
       ContinuousOn (fun t => ‖(gs.u t : L2VF_R3) - (gs.u (τ i) : L2VF_R3)‖ ^ 2)
         (Set.Icc (0 : ℝ) T) :=
-    fun i => ((((galerkinCurve_continuousOn gs).mono (fun x (hx : x ∈ Set.Icc (0 : ℝ) T) => hx.1)).sub
+    fun i => ((((galerkinCurve_continuousOn gs).mono Set.Icc_subset_Ici_self).sub
       continuousOn_const).norm.pow 2)
   have hEqOn : ∀ i : Fin m,
       Set.EqOn (fun t => ‖(gs.u t : L2VF_R3) - (gs.u (τ i) : L2VF_R3)‖ ^ 2)
@@ -329,17 +329,11 @@ private theorem eLpNorm_restrictToBall_stepCurve_diff_le
           Real.rpow_le_rpow hI_nonneg hIle (by norm_num)
       _ = Real.sqrt B := by
           rw [Real.sqrt_eq_rpow, show ((2 : ENNReal).toReal)⁻¹ = 1 / (2 : ℝ) by norm_num]
-  have haesmD : AEStronglyMeasurable (fun t => w t - stepCurve T m y t) μT := by
-    have h1 : AEStronglyMeasurable (fun t => (gs.u t : L2VF_R3)) μT :=
-      ((galerkinCurve_continuousOn gs).mono
-        (fun x (hx : x ∈ Set.Icc (0 : ℝ) T) => hx.1)).aestronglyMeasurable measurableSet_Icc
-    have hD : (fun t => w t - stepCurve T m y t) = fun t =>
-        restrictToBall (k : ℝ) (gs.u t : L2VF_R3)
-          - restrictToBall (k : ℝ) (gs.u (τ (cellFin t)) : L2VF_R3) :=
-      funext fun t => by rw [hstep t, hweq t]
-    rw [hD]
-    exact ((continuous_restrictToBall' _).comp_aestronglyMeasurable h1).sub
-      ((continuous_restrictToBall' _).comp_aestronglyMeasurable hSC.aestronglyMeasurable)
+  -- `eLpNorm_mono_real` now asks for strong measurability of the smaller function.
+  have haesmD : AEStronglyMeasurable (fun t => w t - stepCurve T m y t) μT :=
+    (((continuous_restrictToBall' _).comp_aestronglyMeasurable hcurve).sub
+      ((continuous_restrictToBall' _).comp_aestronglyMeasurable hSC.aestronglyMeasurable)).congr
+      (Filter.Eventually.of_forall fun t => by simp only [Pi.sub_apply, hstep t, hweq t])
   calc (eLpNorm (fun t => w t - stepCurve T m y t) 2 μT).toReal
       ≤ (eLpNorm gg 2 μT).toReal :=
         ENNReal.toReal_mono hmemGG.eLpNorm_ne_top (eLpNorm_mono_real haesmD hpt)

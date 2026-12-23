@@ -20,13 +20,13 @@ namespace Coelestis.QuantumInformation.Test
 open Coelestis.QuantumInformation Matrix
 
 /-- The identity bit `f x = x₀` on one qubit. -/
-def djId1 : DJBits 1 → Fin 2 := fun x => x 0
+private def djId1 : DJBits 1 → Fin 2 := fun x => x 0
 
 /-- The parity `f x = x₀ + x₁` on two qubits. -/
-def djParity2 : DJBits 2 → Fin 2 := fun x => x 0 + x 1
+private def djParity2 : DJBits 2 → Fin 2 := fun x => x 0 + x 1
 
 /-- `AND` on two qubits: neither constant nor balanced. -/
-def djAnd2 : DJBits 2 → Fin 2 := fun x => x 0 * x 1
+private def djAnd2 : DJBits 2 → Fin 2 := fun x => x 0 * x 1
 
 /-- Non-vacuity: a constant function exists for `n = 1`. -/
 example : djConstant (fun _ : DJBits 1 => (0 : Fin 2)) := ⟨0, fun _ => rfl⟩

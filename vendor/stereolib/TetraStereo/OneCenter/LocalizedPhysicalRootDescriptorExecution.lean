@@ -3,8 +3,6 @@ import TetraStereo.OneCenter.LocalizedAcyclicFourLigandFrameCompleteness
 import TetraStereo.OneCenter.LocalizedTetrahedralPermutationExistence
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -187,7 +185,7 @@ theorem exists_actualTrackedOrder_of_actualCompound_data
         sortFourLocalizedLigandsTracked (compoundActualCompareAt input keys) from by
       simp [localizedOccurrenceRule45TrackedOrder?, callbackEq]]
     exact computed
-  exact ⟨result, trackedComputed, by simpa using! permutation, sorted, pseudo⟩
+  exact ⟨result, trackedComputed, permutation, sorted, pseudo⟩
 
 /-- **Actual safe sort.**  The derived all-pairs coherence makes the production safe order return
 the *same* tracked result as the actual tracked sort, with every earlier/later pair an actual

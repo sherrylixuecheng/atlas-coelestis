@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# PP-25 · MSW effect: matter-enhanced two-flavour mixing and the resonance condition (proof)
+# PP-23 · MSW effect: matter-enhanced two-flavour mixing and the resonance condition (proof)
 
 Proofs of the statements in `CoelestisStatements/ParticlePhysics/MSWEffect.lean`, under the same
 names and with the same definitions.
@@ -22,7 +22,7 @@ Proof sketch:
 4. At `A = 0`, `D = √(cos² 2θ + sin² 2θ) = 1` and `arg (cos 2θ + i sin 2θ) = 2θ` for
    `2θ ∈ (-π, π]` (`Complex.arg_cos_add_sin_mul_I`).
 
-Catalogue id PP-25 (propositions PP-25.1–PP-25.9).
+Catalogue id PP-23 (propositions PP-23.1–PP-23.9).
 -/
 
 namespace Coelestis.ParticlePhysics
@@ -77,7 +77,7 @@ private lemma conj_apply (φ a b : ℝ) (i j : Fin 2) :
 
 /-! ### Results -/
 
-/-- PP-25.9. The convention: the full flavour-basis Hamiltonian `R(θ) diag(m₁², m₂²)/(2E) R(θ)ᵀ +
+/-- PP-23.9. The convention: the full flavour-basis Hamiltonian `R(θ) diag(m₁², m₂²)/(2E) R(θ)ᵀ +
 diag(V, 0)` equals `mswHamiltonian` plus `(m₁² + m₂²)/(4E)` times the identity, with
 `Δm² = m₂² - m₁²`; the identity part only contributes a common phase. -/
 theorem mswHamiltonian_convention (θ m1sq m2sq E GF Ne : ℝ) :
@@ -103,7 +103,7 @@ theorem mswRotation_orthogonal (φ : ℝ) :
     simp [mswRotation, Matrix.mul_apply, Fin.sum_univ_two] <;>
     first | ring1 | linear_combination hpy
 
-/-- PP-25.1. The matter mixing angle: `cos 2θ_m = (cos 2θ - A/Δm²)/D` and
+/-- PP-23.1. The matter mixing angle: `cos 2θ_m = (cos 2θ - A/Δm²)/D` and
 `sin 2θ_m = sin 2θ / D`, whenever `D² > 0`. -/
 theorem mswAngle_cos_sin (θ Δm2 A : ℝ)
     (hDenom : 0 < (Real.cos (2 * θ) - A / Δm2) ^ 2 + Real.sin (2 * θ) ^ 2) :
@@ -121,7 +121,7 @@ theorem mswAngle_cos_sin (θ Δm2 A : ℝ)
   rw [h2, Complex.cos_arg hz, Complex.sin_arg, norm_z]
   exact ⟨rfl, rfl⟩
 
-/-- PP-25.2. Matter-enhanced mixing:
+/-- PP-23.2. Matter-enhanced mixing:
 `sin² 2θ_m = sin² 2θ / ((cos 2θ - A/Δm²)² + sin² 2θ)`. -/
 theorem msw_sin_sq_two_angle (θ Δm2 A : ℝ)
     (hDenom : 0 < (Real.cos (2 * θ) - A / Δm2) ^ 2 + Real.sin (2 * θ) ^ 2) :
@@ -129,7 +129,7 @@ theorem msw_sin_sq_two_angle (θ Δm2 A : ℝ)
       Real.sin (2 * θ) ^ 2 / ((Real.cos (2 * θ) - A / Δm2) ^ 2 + Real.sin (2 * θ) ^ 2) := by
   rw [(mswAngle_cos_sin θ Δm2 A hDenom).2, div_pow, factor_sq]
 
-/-- PP-25.3. Diagonalization: with `A = 2√2 G_F N_e E`, the matter Hamiltonian is
+/-- PP-23.3. Diagonalization: with `A = 2√2 G_F N_e E`, the matter Hamiltonian is
 `R(θ_m) diag(λ₁, λ₂) R(θ_m)ᵀ` with `λ₁,₂ = √2 G_F N_e / 2 ∓ Δm²_m / (4E)`. -/
 theorem mswHamiltonian_diagonalize (θ Δm2 E GF Ne : ℝ) (hE : E ≠ 0) (hΔm2 : Δm2 ≠ 0)
     (hDenom : 0 < (Real.cos (2 * θ) - mswA GF Ne E / Δm2) ^ 2 + Real.sin (2 * θ) ^ 2) :
@@ -159,7 +159,7 @@ theorem mswHamiltonian_diagonalize (θ Δm2 E GF Ne : ℝ) (hE : E ≠ 0) (hΔm2
       | ring1
       | linear_combination (-(Δm2 / (4 * E)) * (mswA GF Ne E / Δm2)) * hpy
 
-/-- PP-25.4. The eigenvectors: `ν₁ᵐ = (cos θ_m, -sin θ_m)` and `ν₂ᵐ = (sin θ_m, cos θ_m)` (flavour
+/-- PP-23.4. The eigenvectors: `ν₁ᵐ = (cos θ_m, -sin θ_m)` and `ν₂ᵐ = (sin θ_m, cos θ_m)` (flavour
 components) are eigenvectors of the matter Hamiltonian with eigenvalues
 `√2 G_F N_e / 2 ∓ Δm²_m / (4E)`. -/
 theorem mswHamiltonian_mulVec_eigen (θ Δm2 E GF Ne : ℝ) (hE : E ≠ 0) (hΔm2 : Δm2 ≠ 0)
@@ -185,7 +185,7 @@ theorem mswHamiltonian_mulVec_eigen (θ Δm2 E GF Ne : ℝ) (hE : E ≠ 0) (hΔm
   · linear_combination (l₂ * Real.sin φ) * hpy
   · linear_combination (l₂ * Real.cos φ) * hpy
 
-/-- PP-25.5. The effective splitting: `Δm²_m = Δm² √((cos 2θ - A/Δm²)² + sin² 2θ)` and
+/-- PP-23.5. The effective splitting: `Δm²_m = Δm² √((cos 2θ - A/Δm²)² + sin² 2θ)` and
 `(Δm²_m)² = (Δm² cos 2θ - A)² + (Δm² sin 2θ)²`. -/
 theorem mswSplitting_eq (θ Δm2 A : ℝ) (hΔm2 : Δm2 ≠ 0) :
     mswSplitting θ Δm2 A =
@@ -196,7 +196,7 @@ theorem mswSplitting_eq (θ Δm2 A : ℝ) (hΔm2 : Δm2 ≠ 0) :
   rw [mswSplitting, mul_pow, factor_sq]
   field_simp
 
-/-- PP-25.6. Characteristic polynomial: `det(λ·1 - H) = (λ - λ₁)(λ - λ₂)`, so `λ₁,₂` are the only
+/-- PP-23.6. Characteristic polynomial: `det(λ·1 - H) = (λ - λ₁)(λ - λ₂)`, so `λ₁,₂` are the only
 eigenvalues, and their gap is `λ₂ - λ₁ = Δm²_m / (2E)`. -/
 theorem mswHamiltonian_det_sub (θ Δm2 E GF Ne : ℝ) (hE : E ≠ 0) (hΔm2 : Δm2 ≠ 0) (l : ℝ) :
     Matrix.det (l • (1 : Matrix (Fin 2) (Fin 2) ℝ) - mswHamiltonian θ Δm2 E GF Ne) =
@@ -213,7 +213,7 @@ theorem mswHamiltonian_det_sub (θ Δm2 E GF Ne : ℝ) (hE : E ≠ 0) (hΔm2 : �
   simp [mswHamiltonian, hV]
   linear_combination (1 / (16 * E ^ 2)) * hsq
 
-/-- PP-25.7. Resonance: for `Δm² ≠ 0` and `sin 2θ ≠ 0`, mixing in matter is maximal,
+/-- PP-23.7. Resonance: for `Δm² ≠ 0` and `sin 2θ ≠ 0`, mixing in matter is maximal,
 `sin² 2θ_m = 1`, exactly when `A = Δm² cos 2θ`; at resonance `Δm²_m = Δm² |sin 2θ|`. -/
 theorem msw_resonance (θ Δm2 A : ℝ) (hΔm2 : Δm2 ≠ 0) (hSin : Real.sin (2 * θ) ≠ 0) :
     (Real.sin (2 * mswAngle θ Δm2 A) ^ 2 = 1 ↔ A = Δm2 * Real.cos (2 * θ)) ∧
@@ -233,7 +233,7 @@ theorem msw_resonance (θ Δm2 A : ℝ) (hΔm2 : Δm2 ≠ 0) (hSin : Real.sin (2
       show (0 : ℝ) ^ 2 + |Real.sin (2 * θ)| ^ 2 = |Real.sin (2 * θ)| ^ 2 by ring,
       Real.sqrt_sq (abs_nonneg _)]
 
-/-- PP-25.8. Vacuum limit `A = 0`: `D = 1`, `Δm²_m = Δm²`, `sin² 2θ_m = sin² 2θ`, and
+/-- PP-23.8. Vacuum limit `A = 0`: `D = 1`, `Δm²_m = Δm²`, `sin² 2θ_m = sin² 2θ`, and
 `θ_m = θ` for `θ ∈ (-π/2, π/2]`; the Hamiltonian with `N_e = 0` is
 `R(θ) diag(-Δm²/(4E), Δm²/(4E)) R(θ)ᵀ`. -/
 theorem msw_vacuum_limit (θ Δm2 E GF : ℝ) :

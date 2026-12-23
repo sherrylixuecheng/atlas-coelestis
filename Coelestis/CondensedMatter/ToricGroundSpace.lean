@@ -2,7 +2,7 @@ import QEC.Stabilizer.Codes.Toric.StabilizerCode
 import QEC.Stabilizer.Framework.Core.Stabilizer.CodespaceDimension
 
 /-!
-# Square-torus stabilizer ground space (CD-26)
+# Square-torus stabilizer ground space (CD-25)
 
 Reuse QECLean’s edge-indexed toric code at lattice side L ≥ 2. The positive
 quadratic penalty is a sum of squared Pauli-check residuals over all vertices

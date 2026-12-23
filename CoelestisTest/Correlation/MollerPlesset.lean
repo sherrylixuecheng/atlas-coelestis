@@ -20,7 +20,7 @@ open Matrix Coelestis.QuantumFoundations Coelestis.Correlation
 
 /-! ### 1. Two-level system -/
 
-theorem twoLevel_mp2 : mp2Energy ![0, 2] !![0, 1; 1, 0] 0 = -1 / 2 := by
+private theorem twoLevel_mp2 : mp2Energy ![0, 2] !![0, 1; 1, 0] 0 = -1 / 2 := by
   have h : Finset.univ.erase (0 : Fin 2) = {1} := by decide
   rw [mp2Energy, h]
   simp
@@ -34,33 +34,33 @@ example : mp2Energy ![0, 2] !![0, 1; 1, 0] 0 < 0 :=
 /-! ### 2. Minimal-basis H₂ -/
 
 /-- Orbital energies `ε_g = −1`, `ε_u = 1`. -/
-def ε₂ : Fin 4 → ℝ := ![-1, -1, 1, 1]
+private def ε₂ : Fin 4 → ℝ := ![-1, -1, 1, 1]
 
 /-- The HF determinant `σ_g↑ σ_g↓`. -/
-def g₀ : Determinant (Fin 4) 2 := ⟨{0, 1}, rfl⟩
+private def g₀ : Determinant (Fin 4) 2 := ⟨{0, 1}, rfl⟩
 
 /-- The double excitation `σ_u↑ σ_u↓`. -/
-def d₀ : Determinant (Fin 4) 2 := ⟨{2, 3}, rfl⟩
+private def d₀ : Determinant (Fin 4) 2 := ⟨{2, 3}, rfl⟩
 
 /-- Fluctuation potential coupling only `Φ₀` and the double excitation, with real amplitude `K`. -/
-noncomputable def W₂ (K : ℝ) : Matrix (Determinant (Fin 4) 2) (Determinant (Fin 4) 2) ℂ :=
+private noncomputable def W₂ (K : ℝ) : Matrix (Determinant (Fin 4) 2) (Determinant (Fin 4) 2) ℂ :=
   fun s t => if (s = d₀ ∧ t = g₀) ∨ (s = g₀ ∧ t = d₀) then (K : ℂ) else 0
 
 /-- Sign of the ordered pair `(p, q)` relative to `(x, y)`. -/
-def sgn (p q x y : Fin 4) : ℤ := if p = x ∧ q = y then 1 else if p = y ∧ q = x then -1 else 0
+private def sgn (p q x y : Fin 4) : ℤ := if p = x ∧ q = y then 1 else if p = y ∧ q = x then -1 else 0
 
 /-- Antisymmetrized integrals `⟨ij||ab⟩ = K · sgn(i, j; 0, 1) · sgn(a, b; 2, 3)`. -/
-noncomputable def A₂ (K : ℝ) (i j a b : Fin 4) : ℂ :=
+private noncomputable def A₂ (K : ℝ) (i j a b : Fin 4) : ℂ :=
   (K : ℂ) * (sgn i j 0 1 : ℂ) * (sgn a b 2 3 : ℂ)
 
-theorem g₀_ne_d₀ : g₀ ≠ d₀ := by decide
+private theorem g₀_ne_d₀ : g₀ ≠ d₀ := by decide
 
-theorem aufbau₂ : ∀ i ∈ g₀.val, ∀ a ∉ g₀.val, ε₂ i < ε₂ a := by
+private theorem aufbau₂ : ∀ i ∈ g₀.val, ∀ a ∉ g₀.val, ε₂ i < ε₂ a := by
   intro i hi a ha
   simp only [g₀, Finset.mem_insert, Finset.mem_singleton] at hi ha
   fin_cases i <;> fin_cases a <;> simp_all [ε₂]
 
-theorem W₂_hermitian (K : ℝ) : (W₂ K).IsHermitian := by
+private theorem W₂_hermitian (K : ℝ) : (W₂ K).IsHermitian := by
   ext s t
   simp only [conjTranspose_apply, W₂]
   by_cases h : (s = d₀ ∧ t = g₀) ∨ (s = g₀ ∧ t = d₀)
@@ -69,41 +69,41 @@ theorem W₂_hermitian (K : ℝ) : (W₂ K).IsHermitian := by
   · have h' : ¬((t = d₀ ∧ s = g₀) ∨ (t = g₀ ∧ s = d₀)) := by tauto
     simp only [h, h', ↓reduceIte, star_zero]
 
-theorem A₂_occ (K : ℝ) : ∀ i j a b, A₂ K j i a b = -A₂ K i j a b := by
+private theorem A₂_occ (K : ℝ) : ∀ i j a b, A₂ K j i a b = -A₂ K i j a b := by
   have h : ∀ p q : Fin 4, sgn q p 0 1 = -sgn p q 0 1 := by decide
   intro i j a b
   simp only [A₂, h i j]
   push_cast
   ring
 
-theorem A₂_virt (K : ℝ) : ∀ i j a b, A₂ K i j b a = -A₂ K i j a b := by
+private theorem A₂_virt (K : ℝ) : ∀ i j a b, A₂ K i j b a = -A₂ K i j a b := by
   have h : ∀ p q : Fin 4, sgn q p 2 3 = -sgn p q 2 3 := by decide
   intro i j a b
   simp only [A₂, h a b]
   push_cast
   ring
 
-theorem rank_d₀ : excitationRank g₀ d₀ = 2 := by decide
+private theorem rank_d₀ : excitationRank g₀ d₀ = 2 := by decide
 
-theorem off_W₂ (K : ℝ) (s : Determinant (Fin 4) 2) (hsg : s ≠ g₀) (hsd : s ≠ d₀) :
+private theorem off_W₂ (K : ℝ) (s : Determinant (Fin 4) 2) (hsg : s ≠ g₀) (hsd : s ≠ d₀) :
     mpHamiltonian (detEnergy ε₂) (W₂ K) s g₀ = 0 := by
   simp [mpHamiltonian, W₂, hsg, hsd]
 
-theorem brillouin₂ (K : ℝ) :
+private theorem brillouin₂ (K : ℝ) :
     ∀ s, excitationRank g₀ s = 1 → mpHamiltonian (detEnergy ε₂) (W₂ K) s g₀ = 0 := by
   intro s hs
   refine off_W₂ K s ?_ ?_
   · rintro rfl; simp [excitationRank] at hs
   · rintro rfl; rw [rank_d₀] at hs; omega
 
-theorem twoBody₂ (K : ℝ) :
+private theorem twoBody₂ (K : ℝ) :
     ∀ s, 2 < excitationRank g₀ s → mpHamiltonian (detEnergy ε₂) (W₂ K) s g₀ = 0 := by
   intro s hs
   refine off_W₂ K s ?_ ?_
   · rintro rfl; simp [excitationRank] at hs
   · rintro rfl; rw [rank_d₀] at hs; omega
 
-theorem doubles₂ (K : ℝ) : ∀ (s : Determinant (Fin 4) 2) (i j a b : Fin 4), i ≠ j → a ≠ b →
+private theorem doubles₂ (K : ℝ) : ∀ (s : Determinant (Fin 4) 2) (i j a b : Fin 4), i ≠ j → a ≠ b →
     g₀.val \ s.val = {i, j} → s.val \ g₀.val = {a, b} →
     Complex.normSq (W₂ K s g₀) = Complex.normSq (A₂ K i j a b) := by
   intro s i j a b hij hab h1 h2
@@ -130,11 +130,11 @@ theorem doubles₂ (K : ℝ) : ∀ (s : Determinant (Fin 4) 2) (i j a b : Fin 4)
     rcases ha with ⟨ha | ha, -⟩ <;> rcases hb with ⟨hb | hb, -⟩ <;>
     subst hi hj ha hb <;> simp_all [A₂, sgn]
 
-theorem hnd₂ : FQChem.StatePrep.PerturbationTheory.Nondegenerate (detEnergy ε₂) g₀ :=
+private theorem hnd₂ : FQChem.StatePrep.PerturbationTheory.Nondegenerate (detEnergy ε₂) g₀ :=
   fun i hi => ne_of_gt (detEnergy_lt_of_aufbau ε₂ g₀ aufbau₂ i hi)
 
 /-- The ¼-formula for the toy, evaluated by hand: four nonzero terms `K² / (−1 − 1 − 1 − 1)`. -/
-theorem h2_formula (K : ℝ) :
+private theorem h2_formula (K : ℝ) :
     (1 / 4) * ∑ i ∈ g₀.val, ∑ j ∈ g₀.val, ∑ a ∈ g₀.valᶜ, ∑ b ∈ g₀.valᶜ,
       Complex.normSq (A₂ K i j a b) / (ε₂ i + ε₂ j - ε₂ a - ε₂ b) = -K ^ 2 / 4 := by
   have hc : (g₀.val)ᶜ = {2, 3} := by decide
@@ -145,7 +145,7 @@ theorem h2_formula (K : ℝ) :
 /-- Test 2 (non-vacuity and known answer): the explicit Rayleigh–Schrödinger solution for the
 minimal-basis H₂ toy satisfies all hypotheses of `moller_plesset`, and its energies are
 `E⁽⁰⁾ = −2`, `E⁽⁰⁾ + E⁽¹⁾ = ⟨Φ₀|H|Φ₀⟩ = −2`, `E⁽²⁾ = −K²/4 ≤ 0`. -/
-theorem h2_moller_plesset (K : ℝ) :
+private theorem h2_moller_plesset (K : ℝ) :
     rsEnergy (detEnergy ε₂) (W₂ K) g₀ 0 = -2 ∧
       rsEnergy (detEnergy ε₂) (W₂ K) g₀ 0 + rsEnergy (detEnergy ε₂) (W₂ K) g₀ 1 = -2 ∧
       rsEnergy (detEnergy ε₂) (W₂ K) g₀ 2 = ((-K ^ 2 / 4 : ℝ) : ℂ) := by

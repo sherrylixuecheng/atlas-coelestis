@@ -39,12 +39,6 @@ theorem scalar_bubble_four_dimensional_parameter_on_shell_bridge
       Real.sqrt (r ^ 2 + m ^ 2) - E) k
     Tendsto A atTop
       (𝓝 ((((4 * Real.pi) ^ 2 * twoBodyCutAngularIntegral k e₁ e₂ g : ℝ) : ℂ) * I)) := by
-  dsimp only
-  have hCut := scalar_bubble_external_cut_eq_shell
-    m E k e₁ e₂ hm hE hShell ε hε hLim
-  have hA : A = (fun n => scalarBubbleAnalytic m ⟨E ^ 2, ε n⟩ -
-      scalarBubbleAnalytic m ⟨E ^ 2, -ε n⟩) := funext hReduction
-  rw [hA]
-  exact hCut
+  sorry
 
 end Coelestis.QuantumFieldTheory

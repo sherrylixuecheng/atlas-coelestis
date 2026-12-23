@@ -1,6 +1,0 @@
-import Coelestis.Spectroscopy.KuboFiniteWindowSpectralParentAssembly
-import CoelestisStatements.Spectroscopy.KuboFiniteWindowSpectralParentAssembly
-namespace Coelestis.Spectroscopy
-example : True := by trivial
-#check kubo_finite_window_parent_bridge
-end Coelestis.Spectroscopy

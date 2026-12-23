@@ -27,16 +27,16 @@ example : qsbUnit (0 : Fin 2) 1 0 1 = 1 := by simp [qsbUnit]
 example : qsbUnit (0 : Fin 2) 1 1 0 = 0 := by simp [qsbUnit]
 
 /-- Known answer: an operator supported on no qubit is `M(∅, ∅)` times the identity. -/
-theorem qsbLift_empty {n : ℕ}
+private theorem qsbLift_empty {n : ℕ}
     (M : Matrix ((∅ : Finset (Fin n)) → Fin 2) ((∅ : Finset (Fin n)) → Fin 2) ℂ)
     (i j : Fin n → Fin 2) :
     qsbLift ∅ M i j = if ∀ q, i q = j q then M (fun q => i q) (fun q => j q) else 0 := by
   simp [qsbLift]
 
 /-- A single codeword on zero qubits. -/
-def qsbTestWord : Fin 1 → (Fin 0 → Fin 2) → ℂ := fun _ _ => 1
+private def qsbTestWord : Fin 1 → (Fin 0 → Fin 2) → ℂ := fun _ _ => 1
 
-theorem qsbTestWord_orthonormal : qsbOrthonormal qsbTestWord := by
+private theorem qsbTestWord_orthonormal : qsbOrthonormal qsbTestWord := by
   intro r r'
   obtain rfl : r = 0 := Subsingleton.elim _ _
   obtain rfl : r' = 0 := Subsingleton.elim _ _
@@ -44,7 +44,7 @@ theorem qsbTestWord_orthonormal : qsbOrthonormal qsbTestWord := by
   simp [qsbTestWord, dotProduct]
 
 /-- A single codeword satisfies the Knill–Laflamme condition for every operator. -/
-theorem qsb_detects_of_single {n : ℕ} (v : Fin 1 → (Fin n → Fin 2) → ℂ) (S : Finset (Fin n)) :
+private theorem qsb_detects_of_single {n : ℕ} (v : Fin 1 → (Fin n → Fin 2) → ℂ) (S : Finset (Fin n)) :
     qsbDetects v S := by
   intro M
   refine ⟨star (v 0) ⬝ᵥ (qsbLift S M *ᵥ v 0), fun r r' => ?_⟩
@@ -52,7 +52,7 @@ theorem qsb_detects_of_single {n : ℕ} (v : Fin 1 → (Fin n → Fin 2) → ℂ
   obtain rfl : r' = 0 := Subsingleton.elim _ _
   rw [if_pos rfl]
 
-theorem qsbTestWord_distance (d : ℕ) : qsbHasDistance qsbTestWord d := by
+private theorem qsbTestWord_distance (d : ℕ) : qsbHasDistance qsbTestWord d := by
   unfold qsbHasDistance
   intro S _
   exact qsb_detects_of_single qsbTestWord S

@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.NumberTheory.ZetaValues
 
 /-!
-# Scalar Dirichlet parallel-plate Casimir energy (QF-133)
+# Scalar Dirichlet parallel-plate Casimir energy (QF-82)
 
 For a massless scalar at zero temperature, take the relative-determinant energy
 per area for two infinite Dirichlet plates at separation `a > 0` from

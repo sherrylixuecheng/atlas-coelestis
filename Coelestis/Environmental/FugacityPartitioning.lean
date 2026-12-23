@@ -1,7 +1,7 @@
 import ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels
 
 /-!
-# EG-08 · Air-water partitioning (Henry's law) and Mackay fugacity models (proof)
+# EG-06 · Air-water partitioning (Henry's law) and Mackay fugacity models (proof)
 
 Proofs of the statements in `CoelestisStatements/Environmental/FugacityPartitioning.lean`, under the
 same names and with the same definitions.
@@ -19,7 +19,7 @@ Proof sketch:
    `steadyState_nonneg` gives `f ≥ 0`. The mass balance is the sum of the compartment balances, in
    which the transfer terms cancel.
 
-Catalogue id EG-08 (propositions EG-08.1–EG-08.6).
+Catalogue id EG-06 (propositions EG-06.1–EG-06.6).
 -/
 
 namespace Coelestis.Environmental

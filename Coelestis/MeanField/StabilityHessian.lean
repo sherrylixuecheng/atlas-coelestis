@@ -54,7 +54,7 @@ restricted and spin-adapted (singlet and triplet) blocks; non-canonical orbitals
 the density functional `E(D)` with the many-electron expectation `⟨Φ|H|Φ⟩` (Slater–Condon rules);
 and any local-minimum statement about the exact determinant manifold.
 
-Catalogue id: MF-07 extension (proposed; not registered). Written by Claude Opus 5.5 medium.
+Catalogue id: MF-20 (extension of MF-07). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

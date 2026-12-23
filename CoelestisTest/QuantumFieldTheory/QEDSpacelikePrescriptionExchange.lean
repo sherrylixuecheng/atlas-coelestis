@@ -10,9 +10,9 @@ open scoped Lorentz.Vector
 namespace Coelestis.QuantumFieldTheory
 
 private def unitSpatialMomentum : Lorentz.Vector :=
-  fun a => match a with
+  ⟨fun a => match a with
   | Sum.inl _ => 0
-  | Sum.inr n => if n = 0 then 1 else 0
+  | Sum.inr n => if n = 0 then 1 else 0⟩
 
 example : Integrable (qedPVSpacelikeRegulatedEnergyFirst 0 1 unitSpatialMomentum 1 1) := by
   have hq : 0 < qedPVQSq unitSpatialMomentum := by

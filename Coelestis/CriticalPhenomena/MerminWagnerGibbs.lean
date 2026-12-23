@@ -6,7 +6,7 @@ import Coelestis.Nonequilibrium.ParallelWalkUncertainty
 
 Work in an energy eigenbasis, with arbitrary degeneracies. Positive weights
 obey Gibbs detailed balance; no normalization is needed by homogeneity.
-The one-channel entropy estimate from NE-41 bounds each transition, then
+The one-channel entropy estimate from NE-38 bounds each transition, then
 Cauchy–Schwarz controls the commutator. No spin dispersion estimate is assumed.
 -/
 

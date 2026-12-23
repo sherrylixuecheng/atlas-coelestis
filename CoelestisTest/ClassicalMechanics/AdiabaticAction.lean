@@ -37,7 +37,7 @@ private lemma correction_hasFDerivAt (x : ℝ × ℝ × ℝ) :
     (hasFDerivAt_fst (𝕜 := ℝ)).comp x hasFDerivAt_snd
   simpa [Function.comp_def] using (Real.hasDerivAt_sin x.2.1).comp_hasFDerivAt x hProjection
 
-example {ε T t : ℝ} (hε : 0 < ε) (ht : t ∈ Icc 0 (T / ε)) :
+private lemma trajectory_drift {ε T t : ℝ} (hε : 0 < ε) (ht : t ∈ Icc 0 (T / ε)) :
     |(trajectory ε t).1 - (trajectory ε 0).1| ≤ 2 * ε := by
   have := adiabatic_action_drift (trajectory ε) (fun x => Real.cos x.2.1) (fun _ => 0)
     (fun _ => 1) (fun x => Real.sin x.2.1) (fun x => Real.cos x.2.1 • angleProjection)
@@ -53,7 +53,18 @@ example {ε T t : ℝ} (hε : 0 < ε) (ht : t ∈ Icc 0 (T / ε)) :
     (fun _ _ => by simp [angleProjection])
   simpa [mul_comm] using this
 
+-- `adiabatic_action_drift` at `ε = 1/2`, `T = 1`, time `t = 1 ≤ T/ε = 2`.
+example : |(trajectory (1 / 2) 1).1 - (trajectory (1 / 2) 0).1| ≤ 1 := by
+  calc _ ≤ 2 * (1 / 2 : ℝ) :=
+        trajectory_drift (T := 1) (by norm_num) ⟨by norm_num, by norm_num⟩
+    _ = 1 := by norm_num
+
+-- Known answer: the action changes by exactly `ε` at angle `π/2`.
 example (ε : ℝ) : (trajectory ε (Real.pi / 2)).1 - (trajectory ε 0).1 = ε := by
   simp [trajectory]
+
+example : (trajectory (1 / 2) 1).1 - (trajectory (1 / 2) 0).1 = Real.sin 1 / 2 := by
+  simp only [trajectory, Real.sin_zero]
+  ring
 
 end Coelestis.ClassicalMechanics.AdiabaticActionTest

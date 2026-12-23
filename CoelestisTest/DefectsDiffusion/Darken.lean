@@ -1,4 +1,5 @@
 import Coelestis.DefectsDiffusion.Darken
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 # Tests for DD-07 · Darken equations
@@ -22,7 +23,7 @@ namespace Coelestis.DefectsDiffusion.Test
 
 open Coelestis.DefectsDiffusion
 
-lemma sum_linear : ∀ x : ℝ, (fun y : ℝ => y) x + (fun y : ℝ => 2 - y) x = 2 := by
+private lemma sum_linear : ∀ x : ℝ, (fun y : ℝ => y) x + (fun y : ℝ => 2 - y) x = 2 := by
   intro x; ring
 
 /-- Test 1: the marker velocity of the linear profiles with `D_A = 3`, `D_B = 1` is `1`. -/
@@ -74,5 +75,43 @@ example : ∀ t x : ℝ, deriv (fun s => (fun (_ _ : ℝ) => (1 : ℝ)) s x) t =
     (v := fun _ _ => 0) (by norm_num) (fun _ _ => by norm_num) (fun _ y => ?_) (fun _ _ => ?_)
   · simp [labFrameFlux, intrinsicFlux]
   · rw [hflux]; simpa using hasDerivAt_const _ (1 : ℝ)
+
+/-! ### DD-07.4 with a decaying sinusoidal couple -/
+
+/-- The profile `c_A(t, x) = 1 + e^{−t} sin x` (total concentration `2`, `D_A = D_B = 1`). -/
+private noncomputable def sinA (t x : ℝ) : ℝ := 1 + Real.exp (-t) * Real.sin x
+private noncomputable def sinB (t x : ℝ) : ℝ := 1 - Real.exp (-t) * Real.sin x
+
+private theorem deriv_sinA (t : ℝ) : deriv (sinA t) = fun y => Real.exp (-t) * Real.cos y := by
+  funext y
+  exact (((Real.hasDerivAt_sin y).const_mul (Real.exp (-t))).const_add 1).deriv
+
+private theorem deriv_sinB (t : ℝ) : deriv (sinB t) = fun y => -(Real.exp (-t) * Real.cos y) := by
+  funext y
+  exact (((Real.hasDerivAt_sin y).const_mul (Real.exp (-t))).const_sub 1).deriv
+
+private theorem flux_sinA (t : ℝ) :
+    labFrameFlux (fun _ => 1) (sinA t) (fun _ => 0) = fun y => -(Real.exp (-t) * Real.cos y) := by
+  funext y; simp [labFrameFlux, intrinsicFlux, deriv_sinA]
+
+/-- Test 7: a non-constant couple. With equal diffusivities the marker velocity is `0`, the two
+laboratory fluxes `∓ e^{−t} cos x` cancel, and `c_A = 1 + e^{−t} sin x` solves the continuity
+equation; the theorem then gives Fick's second law with Darken's `D̃`. -/
+example (t x : ℝ) : deriv (fun s => sinA s x) t =
+    deriv (fun y => darkenInterdiffusivity 1 1 (moleFraction (sinA t) 2 y)
+      (moleFraction (sinB t) 2 y) * deriv (sinA t) y) x :=
+  darken_fick_second_law (DA := fun _ _ => 1) (DB := fun _ _ => 1) (cA := sinA) (cB := sinB)
+    (v := fun _ _ => 0) (by norm_num) (fun _ _ => by simp [sinA, sinB]; ring)
+    (fun t y => by simp [labFrameFlux, intrinsicFlux, deriv_sinA, deriv_sinB])
+    (fun t y => by
+      rw [flux_sinA]
+      have hd : deriv (fun y => -(Real.exp (-t) * Real.cos y)) y = Real.exp (-t) * Real.sin y := by
+        have := ((Real.hasDerivAt_cos y).const_mul (Real.exp (-t))).neg.deriv
+        simpa using this
+      rw [hd]
+      have h := (((Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)).mul_const
+        (Real.sin y)).const_add 1
+      convert h using 1
+      all_goals first | (funext s; simp [sinA]) | ring | (simp; ring)) t x
 
 end Coelestis.DefectsDiffusion.Test

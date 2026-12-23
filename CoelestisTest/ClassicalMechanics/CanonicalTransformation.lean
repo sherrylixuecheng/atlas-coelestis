@@ -1,4 +1,6 @@
 import Coelestis.ClassicalMechanics.CanonicalTransformation
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # Tests for CM-48 (canonical transformations preserve Hamilton's equations)
@@ -25,7 +27,7 @@ example (g : (Fin 1 ⊕ Fin 1) → ℝ) : (-(J (Fin 1) ℝ *ᵥ g)) (Sum.inr 0) 
   simp [J, fromBlocks_mulVec]
 
 /-- Known answer: a constant Hamiltonian has zero phase gradient. -/
-theorem phaseGrad_const_test (c : (Fin 1 ⊕ Fin 1) → ℝ) :
+private theorem phaseGrad_const_test (c : (Fin 1 ⊕ Fin 1) → ℝ) :
     phaseGrad (fun _ : (Fin 1 ⊕ Fin 1) → ℝ => (0 : ℝ)) c = 0 := by
   funext i
   show fderiv ℝ (fun _ : (Fin 1 ⊕ Fin 1) → ℝ => (0 : ℝ)) c (Pi.single i 1) = 0
@@ -37,7 +39,7 @@ example (x : (Fin 1 ⊕ Fin 1) → ℝ) : phaseJacobian (id : ((Fin 1 ⊕ Fin 1)
   rw [phaseJacobian, fderiv_id, ContinuousLinearMap.coe_id, LinearMap.toMatrix'_id]
 
 /-- Witness: every point is a rest solution of the zero Hamiltonian. -/
-theorem solvesCanonicalHamilton_const_test (c : (Fin 1 ⊕ Fin 1) → ℝ) :
+private theorem solvesCanonicalHamilton_const_test (c : (Fin 1 ⊕ Fin 1) → ℝ) :
     SolvesCanonicalHamilton (fun _ : (Fin 1 ⊕ Fin 1) → ℝ => (0 : ℝ)) (fun _ => c) := by
   intro t
   show HasDerivAt (fun _ : ℝ => c)
@@ -69,3 +71,48 @@ example (c : (Fin 1 ⊕ Fin 1) → ℝ) :
   exact one_mem _
 
 end Coelestis.ClassicalMechanics
+
+/-! Linear Hamiltonian H(q, p) = 3q + 5p: the uniform drift q̇ = 5, ṗ = -3 solves Hamilton's
+equations (nonzero gradient), and the linear theorem carries it through J. -/
+namespace CTTest
+open Coelestis.ClassicalMechanics Matrix
+
+/-- Linear Hamiltonian H(q, p) = 3q + 5p. -/
+private noncomputable def linH : ((Fin 1 ⊕ Fin 1) → ℝ) → ℝ :=
+  fun z => 3 * z (Sum.inl 0) + 5 * z (Sum.inr 0)
+
+private theorem linH_hasFDerivAt (z : (Fin 1 ⊕ Fin 1) → ℝ) :
+    HasFDerivAt linH ((3 : ℝ) •
+        ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 1 ⊕ Fin 1 => ℝ) (Sum.inl 0) +
+      (5 : ℝ) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 1 ⊕ Fin 1 => ℝ)
+        (Sum.inr 0)) z :=
+  ((hasFDerivAt_apply (Sum.inl 0) z).const_smul (3 : ℝ)).add
+    ((hasFDerivAt_apply (Sum.inr 0) z).const_smul (5 : ℝ))
+
+private theorem linH_phaseGrad (z : (Fin 1 ⊕ Fin 1) → ℝ) :
+    phaseGrad linH z = Sum.elim (fun _ => 3) (fun _ => 5) := by
+  funext i
+  simp only [phaseGrad, (linH_hasFDerivAt z).fderiv]
+  rcases i with i | i <;> fin_cases i <;> simp
+
+/-- Hamilton's equations q̇ = ∂H/∂p = 5, ṗ = -∂H/∂q = -3: uniform drift. -/
+private theorem linH_solution (c : (Fin 1 ⊕ Fin 1) → ℝ) :
+    SolvesCanonicalHamilton linH (fun t => c + t • Sum.elim (fun _ => 5) (fun _ => -3)) := by
+  intro t
+  rw [linH_phaseGrad]
+  have hv : -(J (Fin 1) ℝ *ᵥ Sum.elim (fun _ => (3 : ℝ)) (fun _ => 5)) =
+      Sum.elim (fun _ => (5 : ℝ)) (fun _ => -3) := by
+    ext i
+    rcases i with i | i <;> fin_cases i <;> simp [J, fromBlocks_mulVec, Matrix.neg_mulVec]
+  have h := ((hasDerivAt_id t).smul_const
+    (Sum.elim (fun _ => (5 : ℝ)) (fun _ => -3) : (Fin 1 ⊕ Fin 1) → ℝ)).const_add c
+  rw [hv]
+  exact h.congr_deriv (one_smul ℝ _)
+
+example (c : (Fin 1 ⊕ Fin 1) → ℝ) :
+    SolvesCanonicalHamilton (fun w => linH ((J (Fin 1) ℝ)⁻¹ *ᵥ w))
+      (fun t => J (Fin 1) ℝ *ᵥ (c + t • Sum.elim (fun _ => 5) (fun _ => -3))) :=
+  solvesCanonicalHamilton_linear_image (SymplecticGroup.J_mem (Fin 1) ℝ) (linH_solution c)
+
+end CTTest
+

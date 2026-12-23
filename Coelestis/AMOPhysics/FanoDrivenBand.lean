@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.FanoBandBoundary
 
 /-!
-# AM-29 · Existence of the driven channel solution and its absorption limit
+# AM-28 · Existence of the driven channel solution and its absorption limit
 
 For a continuous real coupling on a finite band the upper-half-plane
 self-energy has nonpositive imaginary part. The Schur denominator is

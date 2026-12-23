@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Finite Lieb–Schultz–Mattis twist momentum shift (CD-47)
+# Finite Lieb–Schultz–Mattis twist momentum shift (CD-46)
 
 A spin-1/2 configuration on a periodic chain is represented by its down-spin
 occupation bits. The twist multiplies a configuration by (z^{∑_j j n_j}).
@@ -35,25 +35,6 @@ noncomputable def lsmTwistPhase {n : ℕ} (z : ℂ) (σ : Fin (n + 1) → Bool) 
 theorem lsmTwistPhase_shift_neg {n : ℕ} (σ : Fin (n + 1) → Bool) (z : ℂ)
     (hPeriodic : z ^ (n + 1) = 1) (hHalf : z ^ lsmOccupation σ = -1) :
     lsmTwistPhase z (lsmShift σ) = -lsmTwistPhase z σ := by
-  let w : Fin (n + 1) → ℕ := fun i => if σ i then 1 else 0
-  have hExponent :
-      (∑ i : Fin (n + 1), i.val * (if lsmShift σ i then 1 else 0)) +
-          lsmOccupation σ =
-        (∑ i : Fin (n + 1), i.val * w i) + (n + 1) * w 0 := by
-    rw [Fin.sum_univ_castSucc]
-    change ((∑ i : Fin n, i.castSucc.val * (if lsmShift σ i.castSucc then 1 else 0)) +
-        (Fin.last n).val * (if lsmShift σ (Fin.last n) then 1 else 0)) +
-        (∑ i, w i) = _
-    simp only [lsmShift, Fin.snoc_castSucc, Fin.snoc_last, Fin.val_castSucc, Fin.val_last]
-    change ((∑ i : Fin n, i.val * w i.succ) + n * w 0) + (∑ i, w i) =
-      (∑ i, i.val * w i) + (n + 1) * w 0
-    rw [Fin.sum_univ_succ (fun i => w i), Fin.sum_univ_succ (fun i => i.val * w i)]
-    simp only [Fin.val_zero, zero_mul, zero_add, Fin.val_succ, Nat.add_mul, one_mul,
-      Finset.sum_add_distrib]
-    ring
-  have hPhase := congrArg (fun exponent : ℕ => z ^ exponent) hExponent
-  rw [pow_add z _ _, pow_add z _ _, pow_mul, hPeriodic, one_pow, mul_one, hHalf] at hPhase
-  change lsmTwistPhase z (lsmShift σ) * (-1) = lsmTwistPhase z σ at hPhase
-  linear_combination -hPhase
+  sorry
 
 end Coelestis.CondensedMatter

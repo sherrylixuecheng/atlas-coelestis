@@ -6,12 +6,12 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# SM-101 · Equilibrium constant from molecular partition functions (proof)
+# SM-39 · Equilibrium constant from molecular partition functions (proof)
 
 Proofs of the statements in `CoelestisStatements/StatMech/MolecularEquilibriumConstant.lean`,
 under the same names. The model is the one described there: finitely many internal levels per
 species, `qᵢ = V τᵢ zᵢ` with a positive translational factor `τᵢ`, Maxwell–Boltzmann counting
-`Z = ∏ᵢ (qᵢ e^{−βE₀ᵢ})^{Nᵢ}/Nᵢ!`, and `μᵢ = E₀ᵢ − β⁻¹ log (qᵢ/Nᵢ)`. Catalogue id SM-101
+`Z = ∏ᵢ (qᵢ e^{−βE₀ᵢ})^{Nᵢ}/Nᵢ!`, and `μᵢ = E₀ᵢ − β⁻¹ log (qᵢ/Nᵢ)`. Catalogue id SM-39
 (proposed).
 
 **Proof sketch.** Since `(n+1)! = (n+1) n!`, the ratio `Z(n+1)/Z(n)` is `q e^{−βE₀}/(n+1)`.

@@ -17,10 +17,10 @@ namespace Coelestis.SpecialRelativity.Test
 
 open Coelestis.SpecialRelativity Real
 
-theorem contDiff_hyperbolicTime : ContDiff ℝ 2 (hyperbolicTime 1 1) := by
+private theorem contDiff_hyperbolicTime : ContDiff ℝ 2 (hyperbolicTime 1 1) := by
   unfold hyperbolicTime; fun_prop
 
-theorem contDiff_hyperbolicPos : ContDiff ℝ 2 (hyperbolicPos 1 1) := by
+private theorem contDiff_hyperbolicPos : ContDiff ℝ 2 (hyperbolicPos 1 1) := by
   unfold hyperbolicPos; fun_prop
 
 /-- Test 1: the hypotheses of SR-16.4/SR-16.5 hold together, for the explicit worldline. -/

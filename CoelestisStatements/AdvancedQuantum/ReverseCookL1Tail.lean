@@ -1,4 +1,5 @@
 import Mathlib
+import CoelestisStatements.AdvancedQuantum.WaveOperatorRange
 
 /-!
 # QA-15 · Reverse Cook completeness from integrable comparison velocities
@@ -27,11 +28,6 @@ theorem reverseCook_complete_of_integrable_velocity {E F : Type*}
       IntegrableOn velocity (Ioi 1) ∧
       ∀ t > 1, HasDerivAt (fun s => (A s).symm y) (velocity t) t) :
     Set.range W = S := by
-  apply waveOperator_range_eq_of_dense_reverse_cauchy A W hForward hRange hDense
-  intro y hy
-  obtain ⟨velocity, hInt, hDiff⟩ := hCook y hy
-  rw [cauchy_map_iff_exists_tendsto]
-  exact ⟨_, tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi (a := 1)
-    (fun t ht => hDiff t (mem_Ioi.mp ht)) hInt⟩
+  sorry
 
 end Coelestis.AdvancedQuantum

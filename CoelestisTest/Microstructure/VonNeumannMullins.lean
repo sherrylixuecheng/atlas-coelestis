@@ -19,25 +19,25 @@ open InnerProductGeometry Real
 
 local notation "E²" => EuclideanSpace ℝ (Fin 2)
 
-noncomputable def a : E² := !₂[1, 0]
-noncomputable def b : E² := !₂[-1 / 2, √3 / 2]
-noncomputable def c : E² := !₂[-1 / 2, -(√3 / 2)]
+private noncomputable def a : E² := !₂[1, 0]
+private noncomputable def b : E² := !₂[-1 / 2, √3 / 2]
+private noncomputable def c : E² := !₂[-1 / 2, -(√3 / 2)]
 
-theorem norm_a : ‖a‖ = 1 := by
+private theorem norm_a : ‖a‖ = 1 := by
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]; simp [a, Fin.sum_univ_two]
 
-theorem norm_b : ‖b‖ = 1 := by
+private theorem norm_b : ‖b‖ = 1 := by
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]
   simp [b, Fin.sum_univ_two, div_pow, Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]; norm_num
 
-theorem norm_c : ‖c‖ = 1 := by
+private theorem norm_c : ‖c‖ = 1 := by
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]
   simp [c, Fin.sum_univ_two, div_pow, Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]; norm_num
 
-theorem balance (γ : ℝ) : γ • a + γ • b + γ • c = 0 := by
+private theorem balance (γ : ℝ) : γ • a + γ • b + γ • c = 0 := by
   ext i; fin_cases i <;> simp [a, b, c]; ring
 
-theorem angle_ab : angle a b = 2 * π / 3 :=
+private theorem angle_ab : angle a b = 2 * π / 3 :=
   (isotropic_junction_angles 1 a b c one_pos norm_a norm_b norm_c (balance 1)).2.2
 
 /-- Test 1: the regular hexagonal grain satisfies all hypotheses; its area is stationary. -/

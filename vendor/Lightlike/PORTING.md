@@ -16,7 +16,7 @@
 
 | File | Cause | Change |
 |---|---|---|
-| `Lightlike/GR/Kerr.lean` | `isOpen_kerrU`: the set `kerrU M a` is no longer unfolded to the intersection that `refine (… ).inter …` expects | insert `show IsOpen ({y \| 0 < y 1} ∩ ({y \| kerrD M a y ≠ 0} ∩ ({y \| 0 < y 2} ∩ {y \| y 2 < π})))` before the unchanged `refine` |
+| `Lightlike/GR/Kerr.lean` | `isOpen_kerrU`: the set `kerrU M a` is no longer unfolded to the intersection that `refine (… ).inter …` expects | insert `rw [kerrU, Set.setOf_and, Set.setOf_and, Set.setOf_and]` before the unchanged `refine` |
 | `Lightlike/ODE/FlowDeriv.lean` | `Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le'` changed argument order; the set is no longer inferred | add `(s := s ∩ ball (γ t) δ)` to the call |
 | `Lightlike/Cosmology/BigBangSingularity.lean` | `Set.mem_Ioi` no longer unfolds definitionally at `isOpen_Ioi.mem_nhds ht` and at `deriv_onePlusSqrt hs` | `ht` → `Set.mem_Ioi.2 ht`; `hs` → `Set.mem_Ioi.1 hs` |
 | `Lightlike/Spacetime/LieDerivation.lean` | `fderiv_apply_lieBracket` now takes the differentiability hypotheses in the order `hV hW` | `… hYd hXd` → `… hXd hYd` |
@@ -27,7 +27,7 @@
 | `Lightlike/Spacetime/VariationExchange.lean` | same | same (1 place) |
 | `Lightlike/Spacetime/CurvatureSymmetries.lean` | same | same (5 places: lines 67, 72, 117, 121, 122) |
 | `Lightlike/Spacetime/SpaceFormKilling.lean` | `hasFDerivAt_metric`: elaborating `(hasDerivAt_inv …).comp_hasFDerivAt x (hψ.pow 2)` in one step hits the 200000-heartbeat `whnf` limit (unifying `?f x` with `ψ k x ^ 2`) | split into `have hp := hψ.pow 2`, `have hinv : HasDerivAt (fun y : ℝ => y⁻¹) (-((ψ k x ^ 2) ^ 2)⁻¹) (ψ k x ^ 2) := hasDerivAt_inv (pow_ne_zero 2 hx)`, `have h2 := HasDerivAt.comp_hasFDerivAt (h₂ := fun y : ℝ => y⁻¹) (f := fun y => ψ k y ^ 2) x hinv hp`; rest of the proof unchanged |
-| `Lightlike/Spacetime/KillingOrbitChart.lean` | `isometric_spaceForm`: the term proof of `hb₂` (`psi_ne_zero_of_mem_ball k (ball_subset_ball (min_le_right _ _) (mem_ball_snd hq))`) hits the `whnf` heartbeat limit when unifying the ball centre `((0, 0) : _ × _).2` with `0` | prove `hb₂` by tactics: `intro q hq; have h1 := mem_ball_snd hq; have h2 : q.2 ∈ ball (0 : Fin 3 → ℝ) (1 / (\|k\| + 1)) := ball_subset_ball (min_le_right _ _) h1; exact psi_ne_zero_of_mem_ball k h2` |
+| `Lightlike/Spacetime/KillingOrbitChart.lean` | `isometric_spaceForm`: the term proof of `hb₂` (`psi_ne_zero_of_mem_ball k (ball_subset_ball (min_le_right _ _) (mem_ball_snd hq))`) hits the `whnf` heartbeat limit when unifying the ball centre `((0, 0) : _ × _).2` with `0` | prove `hb₂` by tactics: `intro q hq; have hq₂ := mem_ball_snd hq; dsimp only at hq₂; exact psi_ne_zero_of_mem_ball k (ball_subset_ball (min_le_right _ _) hq₂)` (`dsimp` reduces the centre projection before unification) |
 | `Lightlike/Spacetime/KillingOrbitFLRW.lean` | same as `KillingOrbitChart.lean` (`flrw_of_killing_algebra`) | same |
 
 No theorem statement was changed.

@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import Physlib.QuantumMechanics.Hydrogen.Rydberg
+import CoelestisShared.Physlib.QuantumMechanics
 
 /-!
 # Moseley scaling for the Kα line (SP-19)

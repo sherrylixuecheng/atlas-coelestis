@@ -7,7 +7,7 @@ import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Algebra.BigOperators.Field
 
 /-!
-# Crystal-field splitting by branching SO(3) → O
+# SY-23 · Crystal-field splitting by branching SO(3) → O
 
 Bethe's crystal-field splitting is a branching rule: the `(2l + 1)`-dimensional representation
 of the rotation group restricted to the octahedral rotation group `O` (order 24) decomposes into

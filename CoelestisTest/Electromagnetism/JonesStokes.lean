@@ -20,7 +20,7 @@ open Coelestis.Electromagnetism Matrix Complex
 open scoped ComplexOrder
 
 /-- Test 1a: unpolarized light of unit intensity is a physical coherency matrix. -/
-theorem unpolarized_posSemidef :
+private theorem unpolarized_posSemidef :
     (((1 / 2 : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef :=
   PosSemidef.one.smul (Complex.zero_le_real.mpr (by norm_num))
 

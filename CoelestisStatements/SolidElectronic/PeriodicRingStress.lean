@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
 
 /-!
-# Strain derivative on a periodic tight-binding ring (BS-20)
+# Strain derivative on a periodic tight-binding ring (BS-19)
 
 A ring with n+1 sites has a strain-dependent band bottom V and nonnegative
 nearest-neighbour bond coefficient t. Its quadratic form sums the squared

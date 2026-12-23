@@ -2,7 +2,7 @@ import Mathlib
 import Coelestis.QuantumFieldTheory.HaarLocalGauge
 
 /-!
-# QF-29 · Local source removal for Haar-averaged observables
+# QF-139 · Local source removal for Haar-averaged observables (part of QF-29)
 
 Allow the configuration space and source to change with volume. The
 reference measure is invariant under the local site action. The logarithm

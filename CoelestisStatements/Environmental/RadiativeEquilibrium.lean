@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Planetary radiative equilibrium and the one-layer greenhouse model
+# EG-11 · Planetary radiative equilibrium and the one-layer greenhouse model
 
 A planet of radius `r` intercepts sunlight of flux `S` (the solar constant at its orbit) over its
 cross-section `π r²`, reflects the fraction `a` (Bond albedo) and re-emits thermal radiation as a
@@ -32,7 +32,7 @@ efficient heat redistribution), black-body thermal emission, no internal heat so
 **Not covered:** latitude-dependent or tidally locked energy balance, emissivity `ε < 1` and the
 grey-layer formula `T_s = [2/(2 − ε)]^{1/4} T_e`, the `n`-layer model `T_s = (n + 1)^{1/4} T_e`,
 shortwave absorption in the atmosphere, convection and lapse rates, time-dependent heat capacity,
-stability of the equilibrium, and the logarithmic CO₂ forcing law (EG-10).
+stability of the equilibrium, and the logarithmic CO₂ forcing law (EG-08).
 
 Proof sketch: for `T ≥ 0` and `y = S (1 − a)/(4σ) > 0`, `σ T⁴ = S (1 − a)/4 ⟺ T⁴ = y ⟺ T = y^{1/4}`
 by injectivity of `t ↦ t⁴` on `[0, ∞)`. Monotonicity: `a ↦ S (1 − a)/(4σ)` is strictly decreasing

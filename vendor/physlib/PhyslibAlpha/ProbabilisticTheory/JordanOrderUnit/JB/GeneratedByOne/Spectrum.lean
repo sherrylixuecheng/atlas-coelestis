@@ -422,7 +422,7 @@ lemma nnnorm_aeval_closedGenerator [Nontrivial E] (a : E) (p : Polynomial ℝ) :
   rw [← JBAlgebra.ClosedGeneratedByOne.jordanSpectralRadius_eq_norm a
     (Polynomial.aeval (closedGenerator a) p)]
   rw [spectralRadius_eq_of_unital, ← jordanSpectrum_aeval a p, iSup_image]
-  simp only [enorm_eq_nnnorm]
+  rfl
 
 /-- Norm form of the polynomial-evaluation isometry, expressed in `ℝ≥0∞` so that the spectral
 supremum is total. -/

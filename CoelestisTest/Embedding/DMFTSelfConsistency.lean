@@ -20,27 +20,27 @@ namespace Coelestis.Embedding.DMFTTest
 open Coelestis.Embedding
 
 /-- One bath level at energy `0`. -/
-def ε₁ : Unit → ℝ := fun _ => 0
+private def ε₁ : Unit → ℝ := fun _ => 0
 
 /-- Unit coupling of the impurity to that level. -/
-def V₁ : Unit → ℂ := fun _ => 1
+private def V₁ : Unit → ℂ := fun _ => 1
 
 /-- Two momenta with band energies `+1` and `−1`. -/
-def εk₂ : Fin 2 → ℝ := ![1, -1]
+private def εk₂ : Fin 2 → ℝ := ![1, -1]
 
 /-- Test 1: the hypotheses `0 < Im z` and `Nonempty K` can hold. -/
 example : 0 < Complex.I.im ∧ Nonempty (Fin 2) := ⟨by simp, ⟨0⟩⟩
 
 /-- Test 2a: `Δ(i) = −i` for the one-level bath. -/
-theorem hyb_I : hybridization ε₁ V₁ Complex.I = -Complex.I := by
+private theorem hyb_I : hybridization ε₁ V₁ Complex.I = -Complex.I := by
   simp [hybridization, ε₁, V₁]
 
 /-- Test 2b: `𝒢₀(i)⁻¹ = 2i`. -/
-theorem weissInv_I : weissInv 0 ε₁ V₁ Complex.I = 2 * Complex.I := by
+private theorem weissInv_I : weissInv 0 ε₁ V₁ Complex.I = 2 * Complex.I := by
   rw [weissInv, hyb_I]; push_cast; ring
 
 /-- Test 2c: the impurity entry of `(i − H)⁻¹` is `−i/2`. -/
-theorem resolvent_I :
+private theorem resolvent_I :
     (Complex.I • (1 : Matrix (Unit ⊕ Unit) (Unit ⊕ Unit) ℂ) - andersonMatrix 0 ε₁ V₁)⁻¹
       (Sum.inl ()) (Sum.inl ()) = -Complex.I / 2 := by
   rw [impurity_resolvent_entry 0 ε₁ V₁ (by simp), weissInv_I]
@@ -49,7 +49,7 @@ theorem resolvent_I :
 
 /-- Test 3: the one-level bath with the noninteracting solver is a DMFT fixed point for the
 two-momentum lattice with band energies `±1`, on all frequencies off the real axis. -/
-theorem twoSite_selfConsistent :
+private theorem twoSite_selfConsistent :
     IsDMFTSelfConsistent {z : ℂ | z.im ≠ 0} 0 ε₁ V₁ εk₂
       (fun z => (z • (1 : Matrix (Unit ⊕ Unit) (Unit ⊕ Unit) ℂ) - andersonMatrix 0 ε₁ V₁)⁻¹
         (Sum.inl ()) (Sum.inl ())) := by

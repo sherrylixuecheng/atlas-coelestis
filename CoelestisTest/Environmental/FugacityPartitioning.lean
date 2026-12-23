@@ -1,7 +1,7 @@
 import Coelestis.Environmental.FugacityPartitioning
 
 /-!
-# Tests for EG-08 · Henry's law and Mackay fugacity models
+# Tests for EG-06 · Henry's law and Mackay fugacity models
 
 1. **The hypotheses can hold together** (the statements are not vacuous): a two-compartment
    air-water level III model with transfers both ways (`T 0 1 = T 1 0 = 1`) and loss only from air
@@ -43,17 +43,17 @@ example (f : ℝ) (hf : ∑ i : Fin 2, ![(1 : ℝ), 3] i = ∑ i : Fin 2, ![(1 :
   rw [hf]; simp [Fin.sum_univ_two]; norm_num
 
 /-- Two-compartment air (0) / water (1) model: transfers both ways, loss only from air. -/
-def Tw : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0]
-def Lw : Fin 2 → ℝ := ![1, 0]
-def Ew : Fin 2 → ℝ := ![1, 1]
+private def Tw : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0]
+private def Lw : Fin 2 → ℝ := ![1, 0]
+private def Ew : Fin 2 → ℝ := ![1, 1]
 
-theorem Tw_nonneg : ∀ i j, 0 ≤ Tw i j := by
+private theorem Tw_nonneg : ∀ i j, 0 ≤ Tw i j := by
   intro i j; fin_cases i <;> fin_cases j <;> simp [Tw]
 
-theorem Lw_nonneg : ∀ i, 0 ≤ Lw i := by intro i; fin_cases i <;> simp [Lw]
+private theorem Lw_nonneg : ∀ i, 0 ≤ Lw i := by intro i; fin_cases i <;> simp [Lw]
 
 /-- Test 1 (level III): every compartment reaches the lossy air compartment. -/
-theorem Tw_out :
+private theorem Tw_out :
     ∀ i, ∃ r, Relation.ReflTransGen (fun a b => a ≠ b ∧ 0 < Tw a b) i r ∧ 0 < Lw r := by
   intro i
   refine ⟨0, ?_, by simp [Lw]⟩
@@ -62,7 +62,7 @@ theorem Tw_out :
   · exact Relation.ReflTransGen.single ⟨by decide, by simp [Tw]⟩
 
 /-- Test 2d (level III): `f = (2, 3)` solves the balance. -/
-theorem balance_23 : LevelIIIBalance Tw Lw Ew ![2, 3] := by
+private theorem balance_23 : LevelIIIBalance Tw Lw Ew ![2, 3] := by
   intro i; fin_cases i <;> simp [Tw, Lw, Ew, Fin.sum_univ_two] <;> norm_num
 
 /-- Test 2d: the unique steady state is `f = (2, 3)`. -/

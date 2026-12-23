@@ -18,33 +18,33 @@ namespace Coelestis.Elasticity.Test
 
 open Coelestis.Elasticity Real
 
-theorem hyp_witness : 0 < π ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 3 ∧ (1 / 2 : ℝ) ^ 2 < 1 :=
+private theorem hyp_witness : 0 < π ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 3 ∧ (1 / 2 : ℝ) ^ 2 < 1 :=
   ⟨pi_pos, one_pos, by norm_num, by norm_num⟩
 
-theorem criticalHalfLength_example : criticalHalfLength 1 π 1 = 2 := by
+private theorem criticalHalfLength_example : criticalHalfLength 1 π 1 = 2 := by
   unfold criticalHalfLength; field_simp
 
-theorem griffithEnergy_example (a : ℝ) : griffithEnergy 1 π 1 a = 4 * a - a ^ 2 := by
+private theorem griffithEnergy_example (a : ℝ) : griffithEnergy 1 π 1 a = 4 * a - a ^ 2 := by
   unfold griffithEnergy; field_simp
 
-theorem energy_barrier_example : griffithEnergy 1 π 1 2 = 4 := by
+private theorem energy_barrier_example : griffithEnergy 1 π 1 2 = 4 := by
   rw [griffithEnergy_example]; norm_num
 
-theorem energyReleaseRate_example : energyReleaseRate π 1 2 = 2 * 1 := by
+private theorem energyReleaseRate_example : energyReleaseRate π 1 2 = 2 * 1 := by
   unfold energyReleaseRate; field_simp
 
-theorem fractureStress_example : fractureStress 1 π 2 = 1 := by
+private theorem fractureStress_example : fractureStress 1 π 2 = 1 := by
   have h := fractureStress_criticalHalfLength (γ := 1) (E := π) (σ := 1) one_pos pi_pos one_pos
   rwa [criticalHalfLength_example] at h
 
-theorem deriv_example : deriv (griffithEnergy 1 π 1) 3 = -2 := by
+private theorem deriv_example : deriv (griffithEnergy 1 π 1) 3 = -2 := by
   rw [deriv_griffithEnergy]; unfold energyReleaseRate; field_simp; norm_num
 
-theorem fractureStress_three_lt_one : fractureStress 1 π 3 < 1 :=
+private theorem fractureStress_three_lt_one : fractureStress 1 π 3 < 1 :=
   ((griffith_criterion pi_pos one_pos (by norm_num : (0 : ℝ) < 3)).2.1).1
     (by rw [deriv_example]; norm_num)
 
-theorem planeStrainModulus_example : planeStrainModulus 1 (1 / 2) = 4 / 3 := by
+private theorem planeStrainModulus_example : planeStrainModulus 1 (1 / 2) = 4 / 3 := by
   unfold planeStrainModulus; norm_num
 
 end Coelestis.Elasticity.Test

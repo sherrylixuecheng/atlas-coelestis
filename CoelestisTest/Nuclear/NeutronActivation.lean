@@ -18,7 +18,7 @@ private theorem exp_neg_log_two : Real.exp (-1 * Real.log 2) = 1 / 2 := by
   rw [neg_one_mul, Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
 
 /-- Known answer: after one half-life of irradiation the activity is half of saturation. -/
-theorem activity_one_halfLife : activationActivity 1 2 3 1 (Real.log 2) = 3 := by
+private theorem activity_one_halfLife : activationActivity 1 2 3 1 (Real.log 2) = 3 := by
   rw [activationActivity_eq one_pos, exp_neg_log_two]; norm_num
 
 /-- Known answer: the saturation activity is `N σ φ = 6`. -/
@@ -50,7 +50,7 @@ example : ContinuousOn afterIrradiation (Set.Ici 0) ∧
     fun t _ => hasDerivAt_afterIrradiation t, by simp [afterIrradiation]⟩
 
 /-- Known answer: one half-life of irradiation then one half-life of decay gives `3/2`. -/
-theorem activity_after_decay :
+private theorem activity_after_decay :
     1 * afterIrradiation (Real.log 2) = 3 / 2 := by
   rw [decayedActivity_eq (N := 1) (σ := 2) (φ := 3) (ti := Real.log 2) one_pos
     (fun t _ => (hasDerivAt_afterIrradiation t).continuousAt.continuousWithinAt)

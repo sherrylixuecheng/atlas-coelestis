@@ -11,6 +11,12 @@ line length with quadrature weight `b`. Dividing its offset derivative by
 the Burgers magnitude gives the holding stress. For `q = exp(-2πw/b) ≤ 1/2`,
 the supremum of its magnitude lies between `π K q / 2` and `32π K q`.
 The lower bound uses the stress at a quarter of the lattice period.
+
+The elastic coefficient `K` multiplies `∫ (ρ(y) − ρ(x))/(x − y) dy` with no `1/(2π)`:
+it absorbs the textbook factor, so `K = K_std/(2π)` (for an edge dislocation
+`K = μ/(2π(1−ν))`, for a screw `K = μ/(2π)`). The width `w` is a free parameter, not
+tied to the interplanar spacing. Read with `K_std`, the bounds are
+`q K_std/4 ≤ σ_P ≤ 16 q K_std`.
 -/
 
 set_option autoImplicit false

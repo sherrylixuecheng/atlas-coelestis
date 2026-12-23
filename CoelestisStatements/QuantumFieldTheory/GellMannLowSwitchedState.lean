@@ -27,7 +27,7 @@ Results:
 - `incomingSwitchedState_unique`: it is unique.
 - `incomingSwitchedState_existsUnique`: both together.
 - `incomingSwitchedState_endpoint_eigenvector`: the incoming states, one for each `ε`, feed
-  the endpoint theorem QF-137. If the overlap with `Φ₀` at unit coupling (time `0`) is
+  the endpoint theorem QF-85. If the overlap with `Φ₀` at unit coupling (time `0`) is
   eventually nonzero, the overlap-normalized state converges as `ε → 0`, and `i ε` times its
   coupling derivative at unit coupling tends to zero, then the limit is an eigenvector of
   `H₀ + W`. The coupling `g` enters through the time `log g / ε` at which the ramp
@@ -50,7 +50,7 @@ Not covered:
 - identification of the limit with the interacting ground state, and of the state with the
   perturbation series.
 
-Catalogue: QF-31, using QF-137.
+Catalogue: QF-31, using QF-85.
 -/
 
 set_option autoImplicit false
@@ -59,6 +59,8 @@ open Filter Set
 open scoped Topology InnerProductSpace
 
 namespace Coelestis.QuantumFieldTheory
+
+open CoelestisShared.GellMannLowFreeEvolution
 
 section AbstractGlobal
 
@@ -117,7 +119,7 @@ theorem incomingSwitchedState_existsUnique [Nontrivial E] (H₀ W : E →L[ℂ] 
     (hε : 0 < ε) : ∃! ψ : ℝ → E, IsIncomingSwitchedState H₀ W E₀ Φ₀ ε ψ := by
   sorry
 
-/-- **Gell-Mann–Low endpoint from the incoming switched states (QF-137).** For each rate
+/-- **Gell-Mann–Low endpoint from the incoming switched states (QF-85).** For each rate
 `ε > 0` let `ψ ε` be the incoming switched state. Coupling `g` is reached at time `log g / ε`,
 so unit coupling is time `0`. If the overlap `⟨Φ₀, ψ ε 0⟩` is eventually nonzero, the
 overlap-normalized state converges to `χ` as `ε → 0⁺`, and `i ε` times its coupling derivative

@@ -84,7 +84,7 @@ def IsDiracFrenkelSolution (T : V → Submodule ℂ V) (H : V →ₗ[ℂ] V) (a 
     DiracFrenkel ((T (ψ t)).restrictScalars ℝ) H (ψ t) (ψ' t)
 
 /-- A function with zero derivative within `[a, b]` is constant on `[a, b]`. -/
-private lemma const_of_hasDerivWithinAt_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+lemma const_of_hasDerivWithinAt_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : ℝ → E} {a b : ℝ} (hf : ∀ t ∈ Icc a b, HasDerivWithinAt f 0 (Icc a b) t) :
     ∀ t ∈ Icc a b, f t = f a := by
   intro t ht

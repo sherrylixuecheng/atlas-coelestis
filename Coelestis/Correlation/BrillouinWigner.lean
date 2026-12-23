@@ -328,7 +328,7 @@ theorem bwSecondOrder_hermitian {Q : Type*} [Fintype Q] (E₀ : ℂ) (e : Q → 
 
 /-! ### 4. Relation to Rayleigh–Schrödinger -/
 
-/-- **CR-06.11 (relation to Rayleigh–Schrödinger).** Replacing the exact energy `E` in the
+/-- **Relation to Rayleigh–Schrödinger.** Replacing the exact energy `E` in the
 second-order Brillouin–Wigner denominators by `E₀` gives the Rayleigh–Schrödinger energy through
 second order, `E₀ + V₀₀ + Σ_n V_0n V_n0 / (E₀ − E_n⁽⁰⁾)` (a definitional identity). -/
 theorem bwSecondOrder_at_E₀ {Q : Type*} [Fintype Q] (E₀ : ℂ) (e : Q → ℂ)
@@ -337,7 +337,7 @@ theorem bwSecondOrder_at_E₀ {Q : Type*} [Fintype Q] (E₀ : ℂ) (e : Q → �
 
 /-! ### 5. The two-level system -/
 
-/-- **CR-06.12 (two-level system).** For `H = [[a, b], [b̄, d]]` and `E ≠ d`, `E` is an
+/-- **CR-06.11 (two-level system).** For `H = [[a, b], [b̄, d]]` and `E ≠ d`, `E` is an
 eigenvalue of `H` iff `E = a + |b|² / (E − d)`: second-order Brillouin–Wigner is exact. -/
 theorem bw_two_level (a b d E : ℂ) (hEd : E ≠ d) :
     (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ !![a, b; star b, d] *ᵥ v = E • v) ↔

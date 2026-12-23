@@ -1,7 +1,7 @@
 import CoelestisStatements.CriticalPhenomena.BerlinKacCondensedAction
 
 /-!
-# CP-19 · Uniform Fourier cells for the periodic hypercube
+# CP-57 · Uniform Fourier cells for the periodic hypercube (part of CP-19)
 
 Partition the unit cube by half-open cells with a left-endpoint Fourier
 label in each coordinate. Each carries exactly the reciprocal cardinality.

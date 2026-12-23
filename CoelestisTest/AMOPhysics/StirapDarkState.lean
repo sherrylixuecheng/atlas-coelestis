@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.StirapDarkState
 
 /-!
-# Tests for AM-39
+# Tests for AM-38
 
 A nonzero pair of simultaneous couplings gives the dark vector `(4/5, 0, −3/5)`
 even at nonzero one-photon detuning. At zero detuning the same couplings give

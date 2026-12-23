@@ -19,27 +19,27 @@ namespace Coelestis.Elasticity.Test
 open Coelestis.Elasticity LeanSolid.Elastostatics
 
 /-- Unit spring stiffness form `a(x, y) = x y`. -/
-noncomputable abbrev springForm : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.mul ℝ ℝ
+private noncomputable abbrev springForm : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.mul ℝ ℝ
 
 /-- Load `f(v) = 3 v`. -/
-noncomputable abbrev springLoad : ℝ →L[ℝ] ℝ := ContinuousLinearMap.mul ℝ ℝ 3
+private noncomputable abbrev springLoad : ℝ →L[ℝ] ℝ := ContinuousLinearMap.mul ℝ ℝ 3
 
-theorem springForm_symm : ∀ x y : ℝ, springForm x y = springForm y x := by
+private theorem springForm_symm : ∀ x y : ℝ, springForm x y = springForm y x := by
   intro x y
   simp only [springForm, ContinuousLinearMap.mul_apply']
   ring
 
-theorem springForm_posDef : ∀ w : ℝ, w ≠ 0 → 0 < springForm w w := by
+private theorem springForm_posDef : ∀ w : ℝ, w ≠ 0 → 0 < springForm w w := by
   intro w hw
   simp only [springForm, ContinuousLinearMap.mul_apply']
   exact mul_self_pos.mpr hw
 
-theorem springForm_coercive : ∀ w : ℝ, 1 * ‖w‖ ^ 2 ≤ springForm w w := by
+private theorem springForm_coercive : ∀ w : ℝ, 1 * ‖w‖ ^ 2 ≤ springForm w w := by
   intro w
   simp only [springForm, ContinuousLinearMap.mul_apply', Real.norm_eq_abs, sq_abs, one_mul]
   exact (sq w).le
 
-theorem spring_weakSolution : IsWeakSolution springForm springLoad 3 := by
+private theorem spring_weakSolution : IsWeakSolution springForm springLoad 3 := by
   intro v
   simp [springForm, springLoad]
 

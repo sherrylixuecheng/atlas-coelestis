@@ -22,7 +22,7 @@ Assumptions. On an interval `[a, c]` containing the reference scale `0`:
 * the coupling obeys `dg/dt = b g³` with `g 0 = g₀`;
 * `1 − 2 b g₀² t > 0` (the branch before the Landau pole);
 * the bare correlator `exp(n z(t)) G(t, g(t))` is constant near every scale,
-  with `z` and `G` differentiable there (as in QF-125).
+  with `z` and `G` differentiable there (as in QF-74).
 
 Results.
 * `oneLoopRunningCoupling_hasDerivAt`: `g₀ / √(1 − 2 b g₀² t)` solves the flow.
@@ -35,7 +35,7 @@ Results.
 Proof sketch. The explicit derivative is the chain rule on `1 / √φ` with `φ` affine.
 For uniqueness, both curves are continuous on the compact interval, hence bounded by some
 `R`, and `x ↦ b x³` is `3 |b| R²`-Lipschitz on `[−R, R]`; Mathlib's ODE uniqueness on
-`[0, c]` and `[a, 0]` closes it. The equation itself is QF-125
+`[0, c]` and `[a, 0]` closes it. The equation itself is QF-74
 (`massless_callan_symanzik_of_fixed_bare`).
 
 Not covered: deriving `b` from diagrams (the QED value `1/(12π²)` is a separate

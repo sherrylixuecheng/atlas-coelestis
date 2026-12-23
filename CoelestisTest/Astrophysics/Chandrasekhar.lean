@@ -36,12 +36,12 @@ example : deriv sinc π ≤ 0 :=
     (fun ξ hξ => sinc_surface.2.1 ξ hξ.1 hξ.2) sinc_surface.1
 
 /-- The scale hypothesis holds for `K = π`, `G = 1`, `ρ_c = 1`, `α = 1`. -/
-lemma scale_one : (1 : ℝ) ^ 2 = π * (1 : ℝ) ^ (-(2 / 3 : ℝ)) / (π * 1) := by
+private lemma scale_one : (1 : ℝ) ^ 2 = π * (1 : ℝ) ^ (-(2 / 3 : ℝ)) / (π * 1) := by
   rw [Real.one_rpow]
   field_simp
 
 /-- The scale hypothesis holds for `K = 4π`, `G = 1`, `ρ_c = 8`, `α = 1`. -/
-lemma scale_eight : (1 : ℝ) ^ 2 = 4 * π * (8 : ℝ) ^ (-(2 / 3 : ℝ)) / (π * 1) := by
+private lemma scale_eight : (1 : ℝ) ^ 2 = 4 * π * (8 : ℝ) ^ (-(2 / 3 : ℝ)) / (π * 1) := by
   have h8 : (8 : ℝ) ^ (-(2 / 3 : ℝ)) = 1 / 4 := by
     rw [show (8 : ℝ) = 2 ^ (3 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
     norm_num

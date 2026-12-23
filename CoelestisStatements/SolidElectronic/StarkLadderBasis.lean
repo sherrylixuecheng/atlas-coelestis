@@ -2,7 +2,7 @@ import CoelestisStatements.SolidElectronic.StarkLadderOrthogonal
 import Mathlib.Analysis.Analytic.Order
 
 /-!
-# BS-18 · Completeness of the translated Bessel ladder
+# BS-45 · Completeness of the translated Bessel ladder (part of BS-17)
 
 The common norm of the translated rungs is positive, since simultaneous
 vanishing of all integer-order Bessel functions at one point would force

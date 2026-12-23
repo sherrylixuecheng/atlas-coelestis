@@ -2,18 +2,18 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# ES-09 · Landau–Zener probability from the scattering amplitude
+# ES-09 · Landau–Zener survival probability from a supplied asymptotic amplitude
 
-For the two-state Hamiltonian with diabatic diagonal energies αt/2 and −αt/2
-and constant real coupling V, let a(t) be the amplitude in the incoming diabatic
-channel, with unit incoming occupation at t → −∞. For positive ℏ and nonzero
-slope α, assume that after removing its real phase φ(t) the outgoing amplitude
-tends to exp(−π V²/(ℏ|α|)) as t → +∞. This is the scattering input from
-matching the two asymptotic solutions. Taking the squared modulus gives the
-same-diabatic-state probability, corresponding to an adiabatic level change
-for nonzero V. The scattering input is an explicit hypothesis. Its derivation
-from the time-dependent Schrödinger equation, finite sweeps, and repeated
-passages are outside the statement.
+The theorem takes a complex function `amplitude` of time and a real phase,
+assumes that the phase-corrected amplitude tends to exp(−π V²/(ℏ|α|)) as
+t → +∞ for positive ℏ and nonzero slope α, and concludes that |amplitude|²
+tends to exp(−2π V²/(ℏ|α|)). No two-level Hamiltonian or Schrödinger equation
+is formalized: `amplitude` need not solve any equation, and the Landau–Zener
+value of its limit is a hypothesis. The physical reading is the two-state sweep
+with diabatic energies ±αt/2 and constant real coupling V, where this limit is
+the survival probability in the incoming diabatic channel for unit incoming
+occupation. The derivation of the amplitude limit from the time-dependent
+Schrödinger equation, finite sweeps, and repeated passages are outside the statement.
 -/
 
 open Filter

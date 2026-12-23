@@ -10,4 +10,9 @@ example : rotorResponseTruncation 2 0 2 2 0 < rotorResponseTruncation 2 0 2 2 1 
 
 example : rotorResponseTruncation 2 0 2 0 1 = 0 := by simp [rotorResponseTruncation]
 
+/-- Strict response away from the threshold data: `n = 3`, `l = 1`, `p = 3`, four terms, and
+arguments `1/2 < 2`. -/
+example : rotorResponseTruncation 3 1 3 4 (1 / 2) < rotorResponseTruncation 3 1 3 4 2 :=
+  rotor_response_strict (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
 end CoelestisTest.StatMech

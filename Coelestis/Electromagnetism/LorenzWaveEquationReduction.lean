@@ -2,7 +2,7 @@ import ContinuumMechanics.Elastostatics.Variational
 import Mathlib.Tactic
 
 /-!
-# The Lorenz-gauge wave reduction of Maxwell's equations (EL-53)
+# The Lorenz-gauge wave reduction of Maxwell's equations (EL-52)
 
 In flat Cartesian coordinates the field tensor is the antisymmetrized raised
 gradient. Its ordinary divergence equals the wave operator of the potential

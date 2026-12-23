@@ -10,7 +10,7 @@ Theory. A river reach downstream of a single discharge, with first-order BOD dec
 `Englib.River.deficit k r L D₀ t = k L/(r − k) (e^{−kt} − e^{−rt}) + D₀ e^{−rt}`, which satisfies
 `dD/dt = k L e^{−kt} − r D` (`Englib.River.hasDerivAt_deficit`, EG-05.1).
 
-Setting and assumptions. Constant rates, plug flow, `r ≠ k` (the equal-rate case is EG-11).
+Setting and assumptions. Constant rates, plug flow, `r ≠ k` (the equal-rate case is EG-09).
 The hypothesis that produces a sag with an interior maximum is `hInit : r * D₀ < k * L`: the
 initial deficit is below `k L / r`, equivalently the deficit is initially increasing
 (`D'(0) = k L − r D₀ > 0`). Under it the critical time

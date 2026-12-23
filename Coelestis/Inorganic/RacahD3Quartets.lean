@@ -51,7 +51,7 @@ rational numbers computed by `decide +kernel` (`(3,3)`: `3, −15/49, −72/441`
 `6, −15/49, −219/441`), which fix `E(⁴F)` and `E(⁴F) + E(⁴P)`. Conversely the Racah energies
 satisfy the rule in the nine blocks with `|M_L| ≤ 4` (kernel check) and trivially outside them,
 where both sides vanish. No `native_decide`.
-Catalogue id: IC-02 extension (proposed; not registered). Written by Claude Opus 5.5 medium.
+Catalogue id: IC-14 (extension of IC-02). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

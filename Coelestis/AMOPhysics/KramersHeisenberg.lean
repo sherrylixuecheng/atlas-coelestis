@@ -1,7 +1,7 @@
 import Coelestis.Response.Polarizability
 
 /-!
-# AM-23 · Kramers–Heisenberg dispersion formula (proof)
+# AM-22 · Kramers–Heisenberg dispersion formula (proof)
 
 Proofs of the statements in `CoelestisStatements/AMOPhysics/KramersHeisenberg.lean`, under the
 same names; definitions, setting and conventions (`ħ = 1`, eigenbasis of `H₀`, absorption vertex
@@ -11,18 +11,18 @@ same names; definitions, setting and conventions (`ħ = 1`, eigenbasis of `H₀`
 1. `z • 1 − diagonal e = diagonal (z − e n)`; off resonance every entry is nonzero, so
    `diagonal (z − e n)⁻¹` is a right inverse and hence (finite matrices) the inverse
    (`Matrix.inv_eq_right_inv`). Expanding `(A · diagonal d · B) f i = Σ_n A f n · d n · B n i` and
-   `1 / (E_n − E_i − ω) = −1 / ((E_i + ω) − E_n)` gives AM-23.2.
-2. Energy conservation rewrites the second denominator: `E_n − E_i + ω' = E_n − E_f + ω` (AM-23.3);
-   with `f = i` the amplitude is the dynamic polarizability (AM-23.4).
-3. The two `n = i` terms are `D'_ii D_ii / (−ω) + D_ii D'_ii / ω = 0` (AM-23.5).
-4. For `D' = D` swapping `ω ↦ −ω` exchanges the two terms (AM-23.6); Hermiticity gives
-   `D_in D_ni = |D_ni|²` and `1/(a − ω) + 1/(a + ω) = 2a/(a² − ω²)` (AM-23.7).
+   `1 / (E_n − E_i − ω) = −1 / ((E_i + ω) − E_n)` gives AM-22.2.
+2. Energy conservation rewrites the second denominator: `E_n − E_i + ω' = E_n − E_f + ω` (AM-22.3);
+   with `f = i` the amplitude is the dynamic polarizability (AM-22.4).
+3. The two `n = i` terms are `D'_ii D_ii / (−ω) + D_ii D'_ii / ω = 0` (AM-22.4).
+4. For `D' = D` swapping `ω ↦ −ω` exchanges the two terms (AM-22.5); Hermiticity gives
+   `D_in D_ni = |D_ni|²` and `1/(a − ω) + 1/(a + ω) = 2a/(a² − ω²)` (AM-22.6).
 5. At `ω = 0`, `D'_in D_ni + D_in D'_ni = w + conj w = 2 Re w` for Hermitian `D, D'`, which is the
-   RS-02 sum-over-states entry (AM-23.8, AM-23.9).
+   RS-02 sum-over-states entry (AM-22.7, AM-22.8).
 6. The reduced sum is a finite sum of `x / (a − ω) + y / (a + ω)` with nonzero denominators,
-   continuous in `ω` (AM-23.10), and at `ω = 0` its value is AM-23.8 (AM-23.11).
+   continuous in `ω` (AM-22.9), and at `ω = 0` its value is AM-22.7 (AM-22.10).
 
-Catalogue id AM-23 (propositions AM-23.1–AM-23.11).
+Catalogue id AM-22 (propositions AM-22.1–AM-22.10).
 -/
 
 namespace Coelestis.AMOPhysics
@@ -48,7 +48,7 @@ private theorem khShift_eq_diagonal (e : ι → ℝ) (z : ℂ) :
     z • (1 : Matrix ι ι ℂ) - diagonal (fun n => (e n : ℂ)) = diagonal fun n => z - e n := by
   ext a b; by_cases hab : a = b <;> simp [hab, diagonal]
 
-/-- **AM-23.1 · Spectral form of the resolvent off resonance.** If `z ≠ E_n` for every `n`, the
+/-- **AM-22.1 · Spectral form of the resolvent off resonance.** If `z ≠ E_n` for every `n`, the
 resolvent `(z − H₀)⁻¹` is diagonal in the eigenbasis with entries `(z − E_n)⁻¹`. -/
 theorem khResolvent_eq_diagonal (e : ι → ℝ) (z : ℂ) (hNonRes : ∀ n, z ≠ e n) :
     khResolvent e z = diagonal fun n => (z - e n)⁻¹ := by
@@ -58,7 +58,7 @@ theorem khResolvent_eq_diagonal (e : ι → ℝ) (z : ℂ) (hNonRes : ∀ n, z �
   congr 1; funext n
   exact mul_inv_cancel₀ (sub_ne_zero.mpr (hNonRes n))
 
-/-- **AM-23.2 · The amplitude as a second-order resolvent matrix element.** Off resonance,
+/-- **AM-22.2 · The amplitude as a second-order resolvent matrix element.** Off resonance,
 `M_fi(ω, ω') = −⟨f| D' G(E_i + ω) D + D G(E_i − ω') D' |i⟩` with `G(z) = (z − H₀)⁻¹`. -/
 theorem kramersHeisenberg_eq_resolvent (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (i f : ι) (ω ω' : ℝ)
     (hNonResAbs : ∀ n, e i + ω ≠ e n) (hNonResEm : ∀ n, e i - ω' ≠ e n) :
@@ -79,7 +79,7 @@ theorem kramersHeisenberg_eq_resolvent (e : ι → ℝ) (D D' : Matrix ι ι ℂ
     rw [this, div_neg, div_eq_mul_inv]; ring
 
 omit [DecidableEq ι] in
-/-- **AM-23.3 · On-shell (Raman) form under energy conservation.** If `ω' = ω + E_i − E_f`,
+/-- **AM-22.3 · On-shell (Raman) form under energy conservation.** If `ω' = ω + E_i − E_f`,
 `M_fi = Σ_n [D'_fn D_ni / (E_n − E_i − ω) + D_fn D'_ni / (E_n − E_f + ω)]`. -/
 theorem kramersHeisenberg_onShell (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (i f : ι) (ω ω' : ℝ)
     (hEnergy : ω' = ω + e i - e f) :
@@ -91,12 +91,12 @@ theorem kramersHeisenberg_onShell (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (i 
   congr 3; ring
 
 omit [DecidableEq ι] in
-/-- **AM-23.4 · Rayleigh scattering is the dynamic polarizability.** For `f = i` (so `ω' = ω`)
+/-- **AM-22.4 · Rayleigh scattering is the dynamic polarizability.** For `f = i` (so `ω' = ω`)
 the amplitude is `α_{D'D}(ω)`. -/
 theorem kramersHeisenberg_rayleigh (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (i : ι) (ω : ℝ) :
     kramersHeisenberg e D D' i i ω ω = khPolarizability e D D' i ω := rfl
 
-/-- **AM-23.5 · The permanent-dipole terms cancel.** The two `n = i` terms of `α_{D'D}(ω)` sum to
+/-- **AM-22.4 · The permanent-dipole terms cancel.** The two `n = i` terms of `α_{D'D}(ω)` sum to
 zero (exactly for `ω ≠ 0`; by Lean's `x / 0 = 0` at `ω = 0`), so `α` is a sum over `n ≠ i`. -/
 theorem khPolarizability_eq_sum_erase (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (i : ι) (ω : ℝ) :
     khPolarizability e D D' i ω = ∑ n ∈ Finset.univ.erase i,
@@ -109,13 +109,13 @@ theorem khPolarizability_eq_sum_erase (e : ι → ℝ) (D D' : Matrix ι ι ℂ)
   rw [this, zero_add]
 
 omit [DecidableEq ι] in
-/-- **AM-23.6 · The polarizability is even in the frequency.** For `D' = D`, `α(−ω) = α(ω)`. -/
+/-- **AM-22.5 · The polarizability is even in the frequency.** For `D' = D`, `α(−ω) = α(ω)`. -/
 theorem khPolarizability_neg (e : ι → ℝ) (D : Matrix ι ι ℂ) (i : ι) (ω : ℝ) :
     khPolarizability e D D i (-ω) = khPolarizability e D D i ω := by
   refine Finset.sum_congr rfl fun n _ => ?_
   rw [add_comm]; congr 3; ring
 
-/-- **AM-23.7 · Real two-pole form for a Hermitian dipole.** For Hermitian `D` and
+/-- **AM-22.6 · Real two-pole form for a Hermitian dipole.** For Hermitian `D` and
 `(E_n − E_i)² ≠ ω²` for `n ≠ i`, `α(ω) = Σ_n 2 (E_n − E_i) |⟨n|D|i⟩|² / ((E_n − E_i)² − ω²)`. -/
 theorem khPolarizability_eq_real (e : ι → ℝ) (D : Matrix ι ι ℂ) (i : ι) (ω : ℝ)
     (hHerm : D.IsHermitian) (hNonRes : ∀ n, n ≠ i → (e n - e i) ^ 2 ≠ ω ^ 2) :
@@ -137,7 +137,7 @@ theorem khPolarizability_eq_real (e : ι → ℝ) (D : Matrix ι ι ℂ) (i : ι
   rw [div_add_div _ _ h1 h2, Complex.ofReal_div, div_eq_div_iff (mul_ne_zero h1 h2) h3]
   push_cast; ring
 
-/-- **AM-23.8 · Static value: twice the sum over states.** For Hermitian `D`,
+/-- **AM-22.7 · Static value: twice the sum over states.** For Hermitian `D`,
 `α(0) = 2 Σ_{n≠i} |⟨n|D|i⟩|² / (E_n − E_i)`. -/
 theorem khPolarizability_zero_self (e : ι → ℝ) (D : Matrix ι ι ℂ) (i : ι)
     (hHerm : D.IsHermitian) :
@@ -151,7 +151,7 @@ theorem khPolarizability_zero_self (e : ι → ℝ) (D : Matrix ι ι ℂ) (i : 
     rw [← hHerm.apply i n, Complex.normSq_eq_conj_mul_self]; rfl
   rw [hns, sub_zero, add_zero]; ring
 
-/-- **AM-23.9 · Static tensor is RS-02's sum-over-states polarizability.** For Hermitian dipole
+/-- **AM-22.8 · Static tensor is RS-02's sum-over-states polarizability.** For Hermitian dipole
 components `μ_a`, `α_{μ_a μ_b}(0) = α^SOS_ab = 2 Σ_{n≠i} Re(⟨i|μ_a|n⟩⟨n|μ_b|i⟩) / (E_n − E_i)`. -/
 theorem khPolarizability_zero_eq_sosPolarizability {κ : Type*} (e : ι → ℝ)
     (μ : κ → Matrix ι ι ℂ) (i : ι) (hHerm : ∀ a, (μ a).IsHermitian) (a b : κ) :
@@ -179,7 +179,7 @@ private theorem khTerm_continuousAt (E ω₀ : ℝ) (hNonRes : E ^ 2 ≠ ω₀ ^
   exact (ContinuousAt.div₀ continuousAt_const hc1.continuousAt h1).add
     (ContinuousAt.div₀ continuousAt_const hc2.continuousAt h2)
 
-/-- **AM-23.10 · Continuity away from resonances.** `α_{D'D}` is continuous at every `ω₀` with
+/-- **AM-22.9 · Continuity away from resonances.** `α_{D'D}` is continuous at every `ω₀` with
 `(E_n − E_i)² ≠ ω₀²` for all `n ≠ i` (the `n = i` terms having cancelled). -/
 theorem khPolarizability_continuousAt (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (i : ι) (ω₀ : ℝ)
     (hNonRes : ∀ n, n ≠ i → (e n - e i) ^ 2 ≠ ω₀ ^ 2) :
@@ -191,7 +191,7 @@ theorem khPolarizability_continuousAt (e : ι → ℝ) (D D' : Matrix ι ι ℂ)
   exact tendsto_finsetSum _ fun n hn =>
     khTerm_continuousAt (e n - e i) ω₀ (hNonRes n (Finset.ne_of_mem_erase hn)) _ _
 
-/-- **AM-23.11 · Static limit.** For a non-degenerate level `i` and Hermitian `μ_a`,
+/-- **AM-22.10 · Static limit.** For a non-degenerate level `i` and Hermitian `μ_a`,
 `α_{μ_a μ_b}(ω) → α^SOS_ab` (RS-02) as `ω → 0`. -/
 theorem tendsto_khPolarizability_static {κ : Type*} (e : ι → ℝ) (μ : κ → Matrix ι ι ℂ) (i : ι)
     (hHerm : ∀ a, (μ a).IsHermitian) (hNondeg : ∀ n, n ≠ i → e n ≠ e i) (a b : κ) :

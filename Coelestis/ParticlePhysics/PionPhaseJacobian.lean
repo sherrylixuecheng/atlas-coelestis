@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PP-18 · Two-body radial shell Jacobian in the pion rest frame
+# PP-16 · Two-body radial shell Jacobian in the pion rest frame
 
 One outgoing particle has mass m and the other is massless.
 The radial energy constraint has derivative M/E at the physical root.

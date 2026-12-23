@@ -55,20 +55,20 @@ first (`rw [Function.comp_def] at h` for compositions).
 | `CRNT/Deficiency/KernelDimension.lean` | (A) | line 175: `rfl` → `exact Matrix.finrank_range_mulVecLin _`; line 346: `:= rfl` → `:= Matrix.finrank_range_mulVecLin _` |
 | `CRNT/Dynamics/FenichelPersistenceContracting.lean` | (F) | `contractOp_apply`: add `Pi.smul_apply` to the `simp only` list |
 | `CRNT/Dynamics/MassActionField.lean` | (C) | line 46: `contDiff_apply ℝ ℝ s'` → `contDiff_apply ℝ (fun _ => ℝ) s'` |
-| `CRNT/Equilibria/ComplexBalanceLinearStability.lean` | (E), (F) | `continuous_finset_sum` → `continuous_finsetSum` (lines 651, 660, 691); `continuous_stoichDissipation`: `refine Continuous.mul (g := fun h => (massActionJacobian κ x).mulVec h s) …` |
-| `CRNT/Equilibria/DetailedBalanceToric.lean` | (F) | after `apply Real.log_injOn_pos …`: `show Real.log (N.massActionRate κ r x) = Real.log (N.massActionRate κ (ρ.rev r) x)` |
+| `CRNT/Equilibria/ComplexBalanceLinearStability.lean` | (E), (F) | `continuous_finset_sum` → `continuous_finsetSum` (2 sites); `continuous_stoichDissipation`: each summand's continuity is proved first in a `have` from `Continuous.matrix_mulVec` and coordinate projections, then `exact continuous_finsetSum _ fun s _ => hterm s` |
+| `CRNT/Equilibria/DetailedBalanceToric.lean` | (F) | `apply Real.log_injOn_pos …` → `refine Real.log_injOn_pos … (?_ : Real.log (N.massActionRate κ r x) = Real.log (N.massActionRate κ (ρ.rev r) x))` |
 | `CRNT/Equilibria/TreeConstants.lean` | (B) | line 1137: `\| h n ih` → `\| ind n ih` |
-| `CRNT/Equilibria/Wegscheider.lean` | (F) | same `show` as in `DetailedBalanceToric` after `apply Real.log_injOn_pos …` |
+| `CRNT/Equilibria/Wegscheider.lean` | (F) | same typed `refine Real.log_injOn_pos …` as in `DetailedBalanceToric` |
 | `CRNT/Geometry/FanRefinement.lean` | (B), (D), (G) | line 750: `\| h n ih` → `\| ind n ih`; `noncomputable def` for `oneBitFanFaceTaskPatch`, `euclideanHyperplaneArrangementBaseTile`, `euclideanProperConeBaseTile`, `euclideanProperConeSmallTilePairBaseTile`, `euclideanProperConeMixedTileBaseTile`; `open scoped Pointwise in` before `negatedProperCone_hasDualFG` |
-| `CRNT/Geometry/LogProjectiveSmoothSection.lean` | (F) | `contDiff_sectionEquation` and `contDiffAt_positiveSectionPoint`: final `exact X.comp Y` → `have h := X.comp Y; rw [Function.comp_def] at h; exact h` (whnf timeout) |
-| `CRNT/Geometry/SmoothBarrierGluing.lean` | (F) | `smoothWallList_eq_of_perm`: `exact list_perm_sum_eq (hperm.map …)` → `have h := hperm.map …; exact list_perm_sum_eq h` (whnf timeout) |
+| `CRNT/Geometry/LogProjectiveSmoothSection.lean` | (F) | `contDiff_sectionEquation` and `contDiffAt_positiveSectionPoint`: final `exact X.comp Y` → `exact (X.comp Y :)`, elaborating the composite before matching the goal (whnf timeout) |
+| `CRNT/Geometry/SmoothBarrierGluing.lean` | (F) | `smoothWallList_eq_of_perm`: `exact list_perm_sum_eq (hperm.map …)` → `have hmap := hperm.map …; exact hmap.sum_eq` (whnf timeout) |
 | `CRNT/Geometry/ToricFan.lean` | (D) | `noncomputable def toricGenerators` |
 | `CRNT/Geometry/ZeroSeparatingCurve2D.lean` | (G) | `isClosed_polyRegion`: `isClosed_biInter (fun f _ => …)` → `isClosed_iInter fun f => isClosed_iInter fun _ => …` |
 | `CRNT/Geometry/ZeroSeparatingInduction.lean` | (G) | `projectionFiberSubdivisionTiles_intersection_eq_over_base_intersection`: `simp [tile, mem_inter_iff, and_assoc, and_left_comm, and_comm]` → `simp only [projectionFiberSubdivisionTile, Set.mem_inter_iff, Set.mem_setOf_eq]` then `tauto` |
 | `CRNT/LinearAlgebra/OrientedMatroid.lean` | (D) | `noncomputable def RealizableSignVector` |
-| `CRNT/Persistence/ZeroSeparatingRegion.lean` | (E), (F) | `pathD_continuousOn`: `simp only [colD]` → `show ContinuousOn (fun s => -∑ i' ∈ range i, (β (i' + 1) - β i') * s ^ (hi i')) (Set.Ioi 0)`; `refine ContinuousOn.neg (f := fun s => ∑ …) (continuousOn_finsetSum …)` |
-| `CRNT/Stochastic/MinimalSemigroup.lean` | (E), (F) | `continuous_finset_sum` → `continuous_finsetSum` (2×); `continuous_P`: `show Continuous fun t => Real.exp (-(J.q a * t)) * (if a = b then (1 : ℝ) else 0)` before `fun_prop` in the zero case, and `refine Continuous.add (f := that function) (by fun_prop) ?_` in the succ case |
-| `CRNT/Stoich/Transpose.lean` | (A) | line 64: `:= rfl` → `:= by rw [← Matrix.finrank_range_mulVecLin]; rfl`; line 66: `:= rfl` → `:= (Matrix.finrank_range_mulVecLin _).symm` |
+| `CRNT/Persistence/ZeroSeparatingRegion.lean` | (E), (F) | `pathD_continuousOn`: `simp only [colD]` and the `continuousOn_finset_sum` step → `have hsum : ContinuousOn (fun s => ∑ i' ∈ range i, (β (i' + 1) - β i') * s ^ (hi i')) (Set.Ioi 0) := continuousOn_finsetSum …` then `exact hsum.neg` |
+| `CRNT/Stochastic/MinimalSemigroup.lean` | (E), (F) | `continuous_finset_sum` → `continuous_finsetSum` (2×); `continuous_P`: the no-jump term `fun t => Real.exp (-(J.q a * t)) * (if a = b then (1 : ℝ) else 0)` is proved continuous by `fun_prop` in a `have hstay` before the induction, used by `exact` in the zero case and `refine (hstay a b).add ?_` in the succ case |
+| `CRNT/Stoich/Transpose.lean` | (A) | line 64: `:= rfl` → `:= Matrix.finrank_range_mulVecLin N.reactionStoichMatrixᵀ`; line 66: `:= rfl` → `:= (Matrix.finrank_range_mulVecLin _).symm` |
 | `CRNT/Theorems/DeficiencyZero/Existence.lean` | (A) | line 78: `show Module.finrank ℝ (LinearMap.range N.stoichMatrix.mulVecLin) = _` → `rw [← Matrix.finrank_range_mulVecLin]`; lines 81, 89: `:= rfl` → `:= Matrix.finrank_range_mulVecLin _` |
 
 Regenerate the diff (upstream checkout at the commit above in `src/crnt-lean`):

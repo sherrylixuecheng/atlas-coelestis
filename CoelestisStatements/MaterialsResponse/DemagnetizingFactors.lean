@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Demagnetizing factors of an ellipsoid: sum rule and the sphere value 1/3
+# MR-36 · Demagnetizing factors of an ellipsoid: sum rule and the sphere value 1/3
 
 **Theory.** A uniformly magnetized ellipsoid with semi-axes a, b, c along its principal axes has
 a uniform interior field H_in = −N M with a diagonal demagnetizing tensor. Its principal values

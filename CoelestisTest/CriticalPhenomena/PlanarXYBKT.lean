@@ -19,3 +19,18 @@ example : ∃ βc : ℝ, 0 < βc := by
 example : planarXYRadius (3, -4) (0, 0) = 4 := by decide
 
 end Coelestis.CriticalPhenomena
+
+namespace Coelestis.CriticalPhenomena
+
+/- The radius-zero box is exactly the singleton origin, giving a concrete
+   non-vacuity check for the finite-volume definitions used by CP-22. -/
+example : planarXYBox 0 = ({(0, 0)} : Finset (ℤ × ℤ)) := by
+  ext x
+  simp [planarXYBox]
+
+/- The correlation observable at coincident sites is the constant one before
+   integration, for every box size and every site. -/
+example (n : ℕ) (x : ℤ × ℤ) : planarXYDot n (fun _ => (0 : ℝ)) x x = 1 := by
+  simp [planarXYDot, planarXYAngle]
+
+end Coelestis.CriticalPhenomena

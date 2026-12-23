@@ -25,4 +25,5 @@ theorem anderson_forbidden_region_exp_decay (V u : ℕ → ℝ) (E r : ℝ)
     (hzero : Tendsto u atTop (𝓝 0)) (n : ℕ) :
     |u n| ≤ |u 0| * r ^ n := by
   sorry
+
 end Coelestis.CondensedMatter

@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Planar Darboux coordinates for a variable area form
+# CM-39 · Planar Darboux coordinates for a variable area form
 
 For a smooth density `ρ` on the real plane and a point where `ρ ≠ 0`, the form
 `ρ dy ∧ dx` has local canonical coordinates. Keep `q = x` and integrate `ρ`

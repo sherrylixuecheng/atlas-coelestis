@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Complex.RealDeriv
 
 /-!
-# EL-46 · Real phasor power and source work
+# EL-69 (scoped result for EL-45) · Real phasor power and source work
 
 For real scalar permittivity and permeability, the real divergence of
 the complex Poynting vector equals minus the real electric source work.

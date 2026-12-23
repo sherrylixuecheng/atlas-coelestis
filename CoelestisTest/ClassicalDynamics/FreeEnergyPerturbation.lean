@@ -20,10 +20,10 @@ open ChemPaperLib.StatisticalMechanics.BoltzmannGibbs
 open Coelestis.ClassicalDynamics
 
 /-- Reference energies of the two-state system. -/
-noncomputable def U0 : Fin 2 → ℝ := ![0, 0]
+private noncomputable def U0 : Fin 2 → ℝ := ![0, 0]
 
 /-- Target energies of the two-state system. -/
-noncomputable def U1 : Fin 2 → ℝ := ![0, Real.log 2]
+private noncomputable def U1 : Fin 2 → ℝ := ![0, Real.log 2]
 
 /-- Test 1: the hypotheses hold together on a two-state space. -/
 example : Nonempty (Fin 2) ∧ (1 : ℝ) ≠ 0 ∧ (0 : ℝ) < 1 := ⟨⟨0⟩, one_ne_zero, one_pos⟩
@@ -32,7 +32,7 @@ private theorem exp_neg_log2 : Real.exp (-Real.log 2) = 1 / 2 := by
   rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
 
 /-- Test 2a: `⟨exp(−ΔU)⟩₀ = 3/4` by direct computation. -/
-theorem avg_known : boltzAvg 1 U0 (fun x => Real.exp (-1 * (U1 x - U0 x))) = 3 / 4 := by
+private theorem avg_known : boltzAvg 1 U0 (fun x => Real.exp (-1 * (U1 x - U0 x))) = 3 / 4 := by
   simp [boltzAvg, boltz, Z, U0, U1, Fin.sum_univ_two, exp_neg_log2]
   norm_num
 

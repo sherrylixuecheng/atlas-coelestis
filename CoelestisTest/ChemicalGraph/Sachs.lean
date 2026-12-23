@@ -48,7 +48,7 @@ example : ¬ IsSachsSubgraph (⊤ : SimpleGraph (Fin 3)) {s(0, 1), s(1, 2)} := b
 example : 3 ≤ Fintype.card (Fin 3) := by simp
 
 /-- Test 2a: the characteristic polynomial of `K₃`, computed directly from the determinant. -/
-theorem charpoly_K3 :
+private theorem charpoly_K3 :
     ((⊤ : SimpleGraph (Fin 3)).adjMatrix ℤ).charpoly = X ^ 3 - 3 * X - 2 := by
   rw [Matrix.charpoly, Matrix.det_fin_three]
   simp

@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
-# CD-44 · Fixed-mean-number heat capacity from finite grand-canonical occupations
+# CD-43 · Fixed-mean-number heat capacity from finite grand-canonical occupations
 
 For finitely many one-particle levels εᵢ let pᵢ(T)=1/(1+exp((εᵢ−μ(T))/T))
 in units k_B=1. If the mean particle number is stationary at positive T,

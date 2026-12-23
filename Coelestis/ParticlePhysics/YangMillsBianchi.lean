@@ -2,7 +2,7 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.NoncommRing
 
 /-!
-# PP-34 · Yang–Mills Bianchi identity for second-order jets
+# PP-32 · Yang–Mills Bianchi identity for second-order jets
 
 For an associative algebra, regard A, D and S as connection values, first
 derivatives and second derivatives. Assume equality of the two mixed

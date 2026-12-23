@@ -51,9 +51,9 @@ theorem contDiff_sectionEquation (b : ι → ℝ) (a : ℝ) (i₀ : ι) :
         weightedExpLevel b q.1 q.2 - a * (∑ i, b i)) := by
     unfold weightedExpLevel
     fun_prop
-  have h := hlevel.comp hpre
-  rw [Function.comp_def] at h
-  exact h
+  -- Elaborate the composite before comparing it with the goal; unifying `?g ∘ ?f` against
+  -- `sectionEquation b a i₀` directly times out in `whnf`.
+  exact (hlevel.comp hpre :)
 
 omit [DecidableEq ι] in
 /-- Derivative of the weighted exponential level along its scale coordinate. -/
@@ -340,9 +340,7 @@ theorem contDiffAt_positiveSectionPoint (b : ι → ℝ) (a : ℝ) (i₀ : ι)
   change ContDiffAt ℝ ∞
     (fun w => sectionPoint (normalizedCoordinates i₀ w)
       (positiveSectionScale b a i₀ hb hbsum ha0 ha1 w)) z
-  have h := hsection.contDiffAt.comp z hpair
-  rw [Function.comp_def] at h
-  exact h
+  exact (hsection.contDiffAt.comp z hpair :)
 
 /-- The canonical smooth point lies on the requested positive affine section and recovers the
 normalized logarithmic projective coordinates. -/

@@ -2,7 +2,7 @@ import Coelestis.ParticlePhysics.FroissartEllipseChebyshev
 import Mathlib.Analysis.Fourier.AddCircle
 
 /-!
-# PP-23 · Chebyshev reconstruction from ellipse analyticity
+# PP-21 · Chebyshev reconstruction from ellipse analyticity
 
 A complex amplitude analytic near the Joukowski image of the closed annulus
 has a continuous cosine pullback on the circle. Its nonnegative Fourier

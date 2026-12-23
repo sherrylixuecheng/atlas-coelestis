@@ -1,0 +1,34 @@
+{
+  "area": "StochasticCalculus",
+  "searched": "Pinned upstream module inspection",
+  "entries": [
+    {
+      "name": "lean-stochastic-calculus",
+      "url": "https://github.com/savarin/lean-stochastic-calculus",
+      "kind": "library",
+      "license": "Apache-2.0",
+      "lean_version": "v4.35.0-rc3",
+      "last_push": "unknown",
+      "size": "unknown",
+      "sorry": "none in selected closure",
+      "directions": [
+        {
+          "n": 42,
+          "items": [
+            "Itô integral for predictable square-integrable integrands against Brownian motion, with the Itô isometry",
+            "Quadratic variation of Brownian motion and Itô processes; Itô formula",
+            "Doléans-Dade exponential, Novikov condition and the predictable Girsanov theorem",
+            "Geometric Brownian motion as strong solution of the linear SDE; Black–Scholes call price under the risk-neutral measure"
+          ]
+        }
+      ],
+      "paper": null,
+      "evidence": [
+        "https://github.com/savarin/lean-stochastic-calculus/blob/bde839683ba3cf1bf149355a40e9de9522babe92/StochasticCalculus/GirsanovTheorem.lean",
+        "https://github.com/savarin/lean-stochastic-calculus/blob/bde839683ba3cf1bf149355a40e9de9522babe92/StochasticCalculus/BlackScholes.lean"
+      ],
+      "notes": "Foundation library. All 66 library modules at commit bde839683ba3cf1bf149355a40e9de9522babe92; the Palomar challenge and solution files are not vendored (vendor/StochasticCalculus/PORTING.md). Builds on Mathlib's IsBrownianReal. No catalogue entry uses it yet."
+    }
+  ],
+  "gaps": []
+}

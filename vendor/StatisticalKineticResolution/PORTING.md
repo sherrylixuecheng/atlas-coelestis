@@ -8,8 +8,8 @@ The two-file closure was selected from `lean/` and placed under the local
 Lean compatibility from upstream Lean v4.19.0 to Atlas Lean v4.37.0-rc2:
 
 - `StatisticalKineticResolution/RateCoordinates.lean`. Remove the redundant
-  `ring` after `field_simp` now closes the goal. Explicitly rewrite the
-  predicate set to a singleton in the proof for measures with no mass at zero.
+  `ring` after `field_simp` now closes the goal. Bound the null set by the
+  singleton `{0}` with `measure_mono_null` in the proof for measures with no mass at zero.
 - `StatisticalKineticResolution/PhysicalMomentModel.lean`. Update the
   `RateCoordinates` import to the local module prefix, specify the real type
   in the limit lemma, and use the current Mathlib probability-measure

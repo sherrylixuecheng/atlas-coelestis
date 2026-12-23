@@ -1,7 +1,7 @@
 import Coelestis.SolidState.FiniteSpaceGroupSplitting
 
 /-!
-# SS-03 · Affine lift classes for a fixed rational point-group action
+# SS-36 · Affine lift classes for a fixed rational point-group action
 
 Fix a finite point group, its rational representation and a translation lattice.
 Each lattice-valued two-cocycle is the defect of rational affine shifts, obtained

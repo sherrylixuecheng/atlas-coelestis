@@ -2,8 +2,6 @@ import TetraStereo.OneCenter.LocalizedRerootCompoundOrderedBuilder
 import TetraStereo.OneCenter.LocalizedPhysicalRootDescriptorExecution
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -126,7 +124,7 @@ theorem exists_safeTrackedOrderOrdered_of_data
   obtain ⟨result, computed, permutation, sorted, pseudo⟩ :=
     sortFourLocalizedLigandsTracked_actualCompound_sourcePairFidelity input
       (orderedKeys input keys) separated maxTwo mirror
-  refine ⟨result, ?_, by simpa using! permutation, sorted, pseudo⟩
+  refine ⟨result, ?_, permutation, sorted, pseudo⟩
   have hsort : sortFourLocalizedLigandsTracked
       (input.compareLocalizedOccurrenceThroughRule5OrderedAt? target view frame) = some result := by
     rw [compareLocalizedOccurrenceThroughRule5OrderedAt?_eq_compoundActualCompareAt built]

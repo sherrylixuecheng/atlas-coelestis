@@ -32,15 +32,7 @@ noncomputable def mullinsSekerkaModeFactor (m : ℕ) : ℝ :=
 /-- The normalized exterior mode (R/r)^(m+2) has the expected boundary derivative. -/
 theorem mullinsSekerka_exterior_mode_deriv (m : ℕ) (R : ℝ) (hR : 0 < R) :
     HasDerivAt (fun r : ℝ => (R / r) ^ (m + 2)) (-((m : ℝ) + 2) / R) R := by
-  have hratio : HasDerivAt (fun r : ℝ => R / r) (-1 / R) R := by
-    have hi := ((hasDerivAt_id R).inv hR.ne').const_mul R
-    refine (show HasDerivAt (fun r : ℝ => R / r) (R * (-(1 : ℝ) / R ^ 2)) R by
-      simpa [div_eq_mul_inv, id] using hi).congr_deriv ?_
-    field_simp [hR.ne']
-    <;> ring
-  refine (hratio.pow (m + 2)).congr_deriv ?_
-  simp [hR.ne', Nat.cast_add]
-  <;> ring
+  sorry
 
 /-- Mode exponent from linearized interfacial flux, per unit normal displacement. -/
 noncomputable def mullinsSekerkaModeGrowth (m : ℕ) (Δ Γ R M : ℝ) : ℝ :=
@@ -52,58 +44,24 @@ noncomputable def mullinsSekerkaModeGrowth (m : ℕ) (Δ Γ R M : ℝ) : ℝ :=
 theorem mullinsSekerkaModeGrowth_factor (m : ℕ) (Δ Γ R M : ℝ) (hR : 0 < R) :
     mullinsSekerkaModeGrowth m Δ Γ R M =
       M * (m : ℝ) / R ^ 3 * (Δ * R - Γ * mullinsSekerkaModeFactor m) := by
-  unfold mullinsSekerkaModeGrowth mullinsSekerkaModeFactor mullinsSekerkaBaseGradient
-  field_simp [hR.ne']
-  <;> ring
+  sorry
 
 /-- For a shape mode with ℓ ≥ 2, the growth exponent is positive above its capillary threshold. -/
 theorem mullinsSekerkaModeGrowth_pos_iff (m : ℕ) (Δ Γ R M : ℝ)
     (hm : 0 < m) (hR : 0 < R) (hM : 0 < M) :
     0 < mullinsSekerkaModeGrowth m Δ Γ R M ↔ Γ * mullinsSekerkaModeFactor m < Δ * R := by
-  have hmR : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
-  rw [mullinsSekerkaModeGrowth_factor m Δ Γ R M hR]
-  have hscale : 0 < M * (m : ℝ) / R ^ 3 := by positivity
-  constructor
-  · intro h
-    by_contra! hn
-    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos hscale.le (sub_nonpos.mpr hn))) h
-  · intro h
-    exact mul_pos hscale (sub_pos.mpr h)
+  sorry
 
 /-- Every admissible shape mode has a capillary factor at least that of the
 quadrupole mode. -/
 theorem mullinsSekerkaModeFactor_ge_quadrupole (m : ℕ) (hm : 0 < m) :
     14 ≤ mullinsSekerkaModeFactor m := by
-  have hmR : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
-  unfold mullinsSekerkaModeFactor
-  have hprod : (12 : ℝ) ≤ ((m : ℝ) + 2) * ((m : ℝ) + 3) := by
-    calc
-      12 = 3 * 4 := by norm_num
-      _ ≤ ((m : ℝ) + 2) * ((m : ℝ) + 3) :=
-        mul_le_mul (by linarith) (by linarith) (by norm_num) (by linarith)
-  linarith
+  sorry
 
 /-- The quadrupole (ℓ = 2) is the first growing mode, at radius 14Γ/Δ. -/
 theorem mullinsSekerka_shape_instability (Δ Γ R M : ℝ)
     (hΔ : 0 < Δ) (hΓ : 0 ≤ Γ) (hR : 0 < R) (hM : 0 < M) :
     (∃ m : ℕ, 0 < m ∧ 0 < mullinsSekerkaModeGrowth m Δ Γ R M) ↔ 14 * Γ / Δ < R := by
-  rw [div_lt_iff₀ hΔ]
-  constructor
-  · rintro ⟨m, hm, hg⟩
-    have hcrit := (mullinsSekerkaModeGrowth_pos_iff m Δ Γ R M hm hR hM).mp hg
-    have hmR : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
-    have hprod : (12 : ℝ) ≤ ((m : ℝ) + 2) * ((m : ℝ) + 3) := by
-      calc
-        12 = 3 * 4 := by norm_num
-        _ ≤ ((m : ℝ) + 2) * ((m : ℝ) + 3) :=
-          mul_le_mul (by linarith) (by linarith) (by norm_num) (by linarith)
-    have hf : (14 : ℝ) ≤ mullinsSekerkaModeFactor m := by
-      unfold mullinsSekerkaModeFactor
-      linarith
-    nlinarith [mul_le_mul_of_nonneg_left hf hΓ]
-  · intro h
-    refine ⟨1, by norm_num, (mullinsSekerkaModeGrowth_pos_iff 1 Δ Γ R M (by norm_num) hR hM).mpr ?_⟩
-    norm_num [mullinsSekerkaModeFactor]
-    linarith
+  sorry
 
 end Coelestis.Microstructure

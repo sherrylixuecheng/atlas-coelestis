@@ -17,7 +17,7 @@ namespace Coelestis.SpecialRelativity.Test
 
 open Coelestis.SpecialRelativity LorentzGroup
 
-theorem half_lt : |(1 / 2 : ℝ)| < 1 := by norm_num [abs_of_pos]
+private theorem half_lt : |(1 / 2 : ℝ)| < 1 := by norm_num [abs_of_pos]
 
 /-- Test 1: speeds below `c` exist, so the hypotheses of SR-02.2, SR-02.3, SR-02.6 are satisfiable. -/
 example : ∃ β₁ β₂ : ℝ, |β₁| < 1 ∧ |β₂| < 1 ∧ β₁ ≠ 0 := ⟨1 / 2, 1 / 2, half_lt, half_lt, by norm_num⟩

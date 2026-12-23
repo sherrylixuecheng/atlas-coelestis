@@ -645,20 +645,17 @@ theorem stoichDissipation_smul (N : Network S) (κ : N.RateConstants)
 
 theorem continuous_stoichDissipation (N : Network S) (κ : N.RateConstants)
     (x : Concentration S) : Continuous (N.stoichDissipation κ x) := by
-  have hcoord : ∀ s : S, Continuous fun h : N.stoichSubspace => (h : Concentration S) s :=
-    fun s => (continuous_apply s).comp continuous_subtype_val
+  -- Both factors are coordinates of continuous vector-valued maps of `h`.
+  have hval : Continuous fun h : N.stoichSubspace => (h : Concentration S) :=
+    continuous_subtype_val
+  have hJ : Continuous fun h : N.stoichSubspace =>
+      (N.massActionJacobian κ x).mulVec (h : Concentration S) :=
+    continuous_const.matrix_mulVec hval
+  have hterm : ∀ s : S, Continuous fun h : N.stoichSubspace =>
+      (h : Concentration S) s / x s * (N.massActionJacobian κ x).mulVec (h : Concentration S) s :=
+    fun s => (((continuous_apply s).comp hval).div_const (x s)).mul ((continuous_apply s).comp hJ)
   unfold stoichDissipation entropyHessianPairing
-  refine continuous_finsetSum _ fun s _ => ?_
-  refine Continuous.mul (g := fun h : N.stoichSubspace =>
-      ((N.massActionJacobian κ x).mulVec (h : Concentration S)) s) ((hcoord s).div_const (x s)) ?_
-  have : (fun h : N.stoichSubspace =>
-      ((N.massActionJacobian κ x).mulVec (h : Concentration S)) s)
-      = fun h : N.stoichSubspace =>
-        ∑ j : S, N.massActionJacobian κ x s j * (h : Concentration S) j := by
-    funext h
-    simp only [Matrix.mulVec, dotProduct]
-  rw [this]
-  exact continuous_finsetSum _ fun j _ => continuous_const.mul (hcoord j)
+  exact continuous_finsetSum _ fun s _ => hterm s
 
 /-- **Uniform decay rate.**  Pointwise strict negativity of the entropy-metric dissipation on
 the stoichiometric subspace upgrades, by compactness of the unit sphere, to a uniform rate

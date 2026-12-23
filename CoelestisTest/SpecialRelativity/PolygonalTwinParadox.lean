@@ -15,7 +15,7 @@ example : minkowskiProperTime ((5 : ℝ), (0 : EuclideanSpace ℝ (Fin 1))) = 5 
   exact Real.sqrt_sq (by norm_num)
 
 /-- A displacement at rest is future timelike. -/
-theorem rest_isFutureTimelike (t : ℝ) (ht : 0 < t) :
+private theorem rest_isFutureTimelike (t : ℝ) (ht : 0 < t) :
     IsFutureTimelikeVec (t, (0 : EuclideanSpace ℝ (Fin 3))) := by
   show ‖(0 : EuclideanSpace ℝ (Fin 3))‖ < t
   rw [norm_zero]

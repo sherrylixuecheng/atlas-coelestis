@@ -34,7 +34,6 @@ theorem ising_finite_width_spectral_pressure_bridge
       Tendsto (fun n : ℕ => Real.log (isingTorusPartition w n K) /
         ((n : ℝ) + 1) / ((w : ℝ) + 1)) atTop
         (𝓝 (Real.log r / ((w : ℝ) + 1))) := by
-  exact ⟨ising_torus_partition_eq_kaufman_spectrum w h K eigen P Q hleft hright hdiag,
-    ising_finite_width_pressure_eq_positive_rate w K r v hr hv he⟩
+  sorry
 
 end Coelestis.CriticalPhenomena

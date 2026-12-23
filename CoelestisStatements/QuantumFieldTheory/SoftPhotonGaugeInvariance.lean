@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Gauge invariance of Weinberg's soft-photon factor and charge conservation
+# QF-147 · Gauge invariance of Weinberg's soft-photon factor and charge conservation
 
 Theory: when a photon of momentum `k → 0` and polarization `ε` is attached to the external
 lines of a process with momenta `p_i`, charges `e_i` and signs `η_i` (`+1` outgoing, `−1`

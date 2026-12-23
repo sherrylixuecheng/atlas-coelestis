@@ -35,14 +35,14 @@ example : hammingPauli 1 * hammingPauli 3 = -Complex.I • hammingPauli 2 := by
     simp [hammingPauli, Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- For `t = 0` the error set is the identity alone. -/
-theorem hammingPauliBall_zero (n : ℕ) : hammingPauliBall n 0 = {0} := by
+private theorem hammingPauliBall_zero (n : ℕ) : hammingPauliBall n 0 = {0} := by
   ext p
   simp only [hammingPauliBall, hammingPauliWeight, mem_filter, mem_univ, true_and,
     nonpos_iff_eq_zero, card_eq_zero, filter_eq_empty_iff, not_not, mem_singleton, funext_iff,
     Pi.zero_apply, forall_const]
 
 /-- Non-vacuity witness: for `t = 0` the full space satisfies the nondegeneracy hypothesis. -/
-theorem hamming_witness_top (n : ℕ) :
+private theorem hamming_witness_top (n : ℕ) :
     ∀ p ∈ hammingPauliBall n 0, ∀ q ∈ hammingPauliBall n 0, p ≠ q →
       ∀ x ∈ (⊤ : Submodule ℂ (EuclideanSpace ℂ (Fin n → Fin 2))), ∀ y ∈ (⊤ : Submodule ℂ _),
         inner ℂ (hammingPauliOp p x) (hammingPauliOp q y) = 0 := by
@@ -62,7 +62,7 @@ example (n : ℕ) :
   quantumHamming_bound ⊤ (hamming_witness_top n)
 
 /-- For `t = 1` the zero code satisfies the nondegeneracy hypothesis. -/
-theorem hamming_witness_bot (n : ℕ) :
+private theorem hamming_witness_bot (n : ℕ) :
     ∀ p ∈ hammingPauliBall n 1, ∀ q ∈ hammingPauliBall n 1, p ≠ q →
       ∀ x ∈ (⊥ : Submodule ℂ (EuclideanSpace ℂ (Fin n → Fin 2))), ∀ y ∈ (⊥ : Submodule ℂ _),
         inner ℂ (hammingPauliOp p x) (hammingPauliOp q y) = 0 := by

@@ -1,5 +1,5 @@
 import Mathlib
-import PhyslibAlpha.ClassicalMechanics.LiouvilleIntegrable.Basic
+import CoelestisShared.Physlib.Mechanics
 
 /-!
 # CM-26 · Toda lattice: Lax pair and Liouville integrability (finite nonperiodic chain) (statement)

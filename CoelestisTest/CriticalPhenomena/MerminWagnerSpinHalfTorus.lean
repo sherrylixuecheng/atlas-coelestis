@@ -68,3 +68,70 @@ private noncomputable def oneSiteTorus : MWSquareSpinHalf 1 1 0 (Fin 2) := by
 example : mwSquareMagnetization oneSiteTorus = 0 := by
   norm_num [mwSquareMagnetization, oneSiteTorus, mwAverage, oneSiteZ, Fintype.sum_unique,
     Fin.sum_univ_two, Matrix.smul_apply, pmPauliZ, Complex.real_smul, Complex.mul_re]
+
+/-- The headline zero-field theorem applies to the genuine spin-½ square-torus
+family as soon as its fixed-field thermodynamic limits are supplied. -/
+example (β : ℝ) (hβ : 0 < β) (M : ℝ → ℝ)
+    (hM : ∀ b > 0, Filter.Tendsto
+      (fun n => mwSquareMagnetization (square_spin_half_exists n β b).some)
+      Filter.atTop (nhds (M b))) :
+    Filter.Tendsto M (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=
+  mw_square_spin_half_zero_field β hβ (fun n => ZMod (n + 1) × ZMod (n + 1) → Fin 2)
+    (fun n b => (square_spin_half_exists n β b).some) M hM
+
+/-- The finite-volume bound applies to every genuine square torus (largest cut-off). -/
+example (n : ℕ) (β b : ℝ) (hβ : 0 < β) (hb : 0 < b) :
+    let q := 2 * Real.pi / ((n + 1 : ℕ) : ℝ)
+    (mwSquareMagnetization (square_spin_half_exists n β b).some)^2 *
+        (q^2 * merminWagnerSquareModes n q b) ≤ β * Real.pi^2 :=
+  mw_square_spin_half_finite _ hβ hb n (Nat.lt_succ_self n)
+
+/-! Tests for CP-91.4: the pinned Pauli site operators and the pinned instance. -/
+
+/-- Known answer: `σˣ σˣ = 1`, computed entrywise. -/
+theorem pauliX_mul_self_test : mwPauliX * mwPauliX = 1 := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [mwPauliX, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+
+/-- Known answer on two sites: `σˣ` on site 0 flips site 0, `⟨10|σˣ₀|00⟩ = 1`. -/
+example : mwPauliSite (0 : Fin 2) mwPauliX ![1, 0] ![0, 0] = 1 := by
+  simp [mwPauliSite, CertifiedGaps.piTensor_apply, Fin.prod_univ_two, mwPauliX,
+    Matrix.one_apply]
+
+/-- Known answer on two sites: `σˣ` on site 0 leaves site 1 alone, `⟨01|σˣ₀|00⟩ = 0`. -/
+example : mwPauliSite (0 : Fin 2) mwPauliX ![0, 1] ![0, 0] = 0 := by
+  simp [mwPauliSite, CertifiedGaps.piTensor_apply, Fin.prod_univ_two, mwPauliX,
+    Matrix.one_apply]
+
+/-- `X · X = 1` at one site of the side-2 torus. -/
+example (x : ZMod 2 × ZMod 2) : mwPauliSite x mwPauliX * mwPauliSite x mwPauliX = 1 :=
+  mw_pauli_site_sq x mwPauliX pauliX_mul_self_test
+
+/-- Pauli operators on two distinct sites of the side-2 torus commute. -/
+example : mwPauliSite ((0, 0) : ZMod 2 × ZMod 2) mwPauliX *
+      mwPauliSite ((1, 0) : ZMod 2 × ZMod 2) mwPauliY =
+    mwPauliSite ((1, 0) : ZMod 2 × ZMod 2) mwPauliY *
+      mwPauliSite ((0, 0) : ZMod 2 × ZMod 2) mwPauliX :=
+  mw_pauli_site_comm (by decide) mwPauliX mwPauliY
+
+local notation "M[" n "]" =>
+  Matrix (ZMod (n + 1) × ZMod (n + 1) → Fin 2) (ZMod (n + 1) × ZMod (n + 1) → Fin 2) ℂ
+
+/-- Non-vacuity witness: the pinned instance exists for every side, and its `X` squares to
+`1/4` at every site, an identity `MWSquareSpinHalf` itself does not impose. -/
+example (n : ℕ) (β b : ℝ) :
+    ∃ S : MWSquareSpinHalf (n + 1) β b (ZMod (n + 1) × ZMod (n + 1) → Fin 2),
+      ∀ x, S.X x * S.X x = (1/4 : ℝ) • (1 : M[n]) := by
+  obtain ⟨S, U, hPin, -⟩ := square_spin_half_pinned n β b
+  refine ⟨S, fun x => ?_⟩
+  have hU : (U : M[n]) * star (U : M[n]) = 1 := Unitary.mul_star_self_of_mem U.2
+  have hU' : star (U : M[n]) * (U : M[n]) = 1 := Unitary.star_mul_self_of_mem U.2
+  rw [(hPin x).1]
+  calc _ = star (U : M[n]) * mwPinnedSpinX x * ((U : M[n]) * star (U : M[n])) *
+          mwPinnedSpinX x * (U : M[n]) := by
+        simp only [mul_assoc]
+    _ = star (U : M[n]) * (mwPinnedSpinX x * mwPinnedSpinX x) * (U : M[n]) := by
+        rw [hU, mul_one, mul_assoc (star _) (mwPinnedSpinX x) (mwPinnedSpinX x)]
+    _ = _ := by
+        rw [(mw_pinned_spin_square x).1, mul_smul_comm, mul_one, smul_mul_assoc, hU']

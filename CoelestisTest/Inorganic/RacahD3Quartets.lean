@@ -1,7 +1,7 @@
 import Coelestis.Inorganic.RacahD3Quartets
 
 /-!
-# Tests for the IC-02 extension · quartet terms of `d³`
+# Tests for IC-14 (extension of IC-02) · quartet terms of `d³`
 
 1. **The hypotheses can hold** (the corollaries are not vacuous): the Racah quartet energies
    satisfy the diagonal-sum rule for every `F⁰, F², F⁴`, and with `F⁰ = 49`, `F² = 294`,
@@ -19,11 +19,11 @@ namespace Coelestis.Inorganic.RacahD3QuartetsTest
 open Coelestis.Inorganic
 
 /-- The Racah quartet energies of `d³` as a function of the term `(L, 2S)`. -/
-noncomputable def quartetEnergy (F0 F2 F4 : ℝ) : ℕ × ℕ → ℝ := fun t =>
+private noncomputable def quartetEnergy (F0 F2 F4 : ℝ) : ℕ × ℕ → ℝ := fun t =>
   if t = (3, 3) then 3 * racahA F0 F2 F4 - 15 * racahB F0 F2 F4 else 3 * racahA F0 F2 F4
 
 /-- Test 1: the Racah quartet energies satisfy the diagonal-sum rule. -/
-theorem quartetEnergy_rule (F0 F2 F4 : ℝ) (a : ℤ) :
+private theorem quartetEnergy_rule (F0 F2 F4 : ℝ) (a : ℤ) :
     d3BlockSum F0 F2 F4 a 3 =
       (d3QuartetTerms.map fun t =>
         ((termBox t).count (a, 3) : ℝ) * quartetEnergy F0 F2 F4 t).sum :=
@@ -45,13 +45,13 @@ example : ((microstates 2 3).filter (fun s => (totalML s, totalTwoMS s) = (1, 3)
   decide +kernel
 
 /-- Test 2: block sums at `F⁰ = 49`, `F² = 294`, `F⁴ = 441`. -/
-theorem block33 : d3BlockSum 49 294 441 3 3 = -15 := by
+private theorem block33 : d3BlockSum 49 294 441 3 3 = -15 := by
   rw [d3BlockSum_eq, show d3BlockQ 0 3 3 = 3 by decide +kernel,
     show d3BlockQ 2 3 3 = -15 / 49 by decide +kernel,
     show d3BlockQ 4 3 3 = -72 / 441 by decide +kernel]
   norm_num
 
-theorem block13 : d3BlockSum 49 294 441 1 3 = -15 := by
+private theorem block13 : d3BlockSum 49 294 441 1 3 = -15 := by
   rw [d3BlockSum_eq, show d3BlockQ 0 1 3 = 6 by decide +kernel,
     show d3BlockQ 2 1 3 = -15 / 49 by decide +kernel,
     show d3BlockQ 4 1 3 = -219 / 441 by decide +kernel]

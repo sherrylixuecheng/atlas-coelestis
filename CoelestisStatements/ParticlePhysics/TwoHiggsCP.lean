@@ -1,7 +1,7 @@
-import Physlib.Particles.BeyondTheStandardModel.TwoHDM.Potential
+import CoelestisShared.Physlib.Particles
 
 /-!
-# PP-33 · Conventional CP invariance of the real-coefficient 2HDM potential
+# PP-31 · Conventional CP invariance of the real-coefficient 2HDM potential
 
 Conventional CP complex-conjugates the two scalar doublets at the reflected
 coordinate. At the level of local invariants it preserves each norm and

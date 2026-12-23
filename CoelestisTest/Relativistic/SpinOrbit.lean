@@ -38,7 +38,7 @@ example : upperLevel (1 : ℚ) 2 = 1 / 2 ∧ lowerLevel (1 : ℚ) 2 = -1 ∧
   norm_num [upperLevel, lowerLevel]
 
 /-- The basis vector `e_{(i, s)}` of `V_1 ⊗ V_{1/2}`; `i = 0` is `m_l = 1`, `s = 0` is `↑`. -/
-def e (i : Fin 3) (s : Fin 2) : Fin 3 × Fin 2 → ℚ := Pi.single (i, s) 1
+private def e (i : Fin 3) (s : Fin 2) : Fin 3 × Fin 2 → ℚ := Pi.single (i, s) 1
 
 /-- Test 3: the stretched state `|1, ↑⟩` has `L·S = 1/2 = l/2`. -/
 example : spinOrbitLS (K := ℚ) 2 (e 0 0) = (1 / 2 : ℚ) • e 0 0 := by

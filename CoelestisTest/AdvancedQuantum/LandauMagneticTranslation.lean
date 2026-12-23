@@ -38,7 +38,7 @@ example (e B a b x y : ℝ) :
   ring
 
 /-- Explicit form of the translated Gaussian `T_{(a,b)} ψ₀` in the symmetric gauge. -/
-lemma magneticTranslation_gaussian (e B a b x y : ℝ) :
+private lemma magneticTranslation_gaussian (e B a b x y : ℝ) :
     magneticTranslation (1 / 2) e B a b (lowestLevelState e B 0) x y =
       exp (I * ((e * B / (2 * (ℏ : ℝ)) * (a * y - b * x) : ℝ) : ℂ)) *
         (Real.exp (-(e * B / (4 * (ℏ : ℝ))) * ((x - a) ^ 2 + (y - b) ^ 2)) : ℂ) := by

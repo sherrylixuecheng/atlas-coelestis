@@ -80,7 +80,7 @@ example (q : ℝ) :
   diatomic_branches_are_eigenvalues 1 2 1 q two_pos one_pos
 
 /-- Two-site spring matrix `[[1, -1], [-1, 1]]`. -/
-noncomputable def twoSiteSpring : Matrix (Fin 2) (Fin 2) ℝ := !![1, -1; -1, 1]
+private noncomputable def twoSiteSpring : Matrix (Fin 2) (Fin 2) ℝ := !![1, -1; -1, 1]
 
 /-- Known answer: the two-site spring matrix has zero row sums, so the uniform translation is a
 zero mode. -/

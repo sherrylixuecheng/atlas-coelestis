@@ -20,7 +20,7 @@ namespace Coelestis.AMOPhysics.Test
 open MeasureTheory
 
 /-- A point mass reproduces the coherent-state photon statistics. -/
-lemma pRepProb_dirac (α : ℂ) (n : ℕ) : pRepProb (Measure.dirac α) n = photonProb α n := by
+private lemma pRepProb_dirac (α : ℂ) (n : ℕ) : pRepProb (Measure.dirac α) n = photonProb α n := by
   simp [pRepProb]
 
 /-- Test 1: all hypotheses of `one_le_g2_pRepProb` hold for `P = δ_α`, `α ≠ 0`. -/
@@ -42,10 +42,10 @@ example : g2 (photonProb 1) = 1 ∧ g2 (pRepProb (Measure.dirac (1 : ℂ))) = 1 
   simp
 
 /-- The equal mixture of the vacuum and the coherent state `|1⟩`. -/
-noncomputable def halfMix : Measure ℂ :=
+private noncomputable def halfMix : Measure ℂ :=
   (1 / 2 : ENNReal) • Measure.dirac 0 + (1 / 2 : ENNReal) • Measure.dirac 1
 
-instance : IsProbabilityMeasure halfMix := by
+private instance : IsProbabilityMeasure halfMix := by
   constructor
   simp only [halfMix, FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply,
     measure_univ, smul_eq_mul, mul_one]

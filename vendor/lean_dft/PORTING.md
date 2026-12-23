@@ -41,15 +41,16 @@ The `lakefile.toml` row records the setting the trial workspace needed; in this 
 | `ForMathlib/Analysis/Sobolev/WeakRn.lean` | `SchwartzMap.memLp` takes `hp : p ≠ 0` | `g.memLp 2` → `g.memLp 2 two_ne_zero` |
 | `QM/ManyBody/Torus/Ring/Flux.lean` | `fourier`, `fourierLp`, `coeFn_fourierLp`, `fourierCoeff`, `fourierCoeff_congr_ae`, `fourierCoeff_fourier`, `orthonormal_fourier`, `fourierBasis`, `fourierBasis_repr`, `fourier_apply`, `hasDerivAt_fourier` moved to namespace `AddCircle` (root names are deprecated aliases); with `open AddCircle` every use is ambiguous (also the cause of the heartbeat timeout at line 65) | prefix these names with `AddCircle.` (16 lines) |
 | `DFT/Continuum/HEG/KineticResponse.lean` | same move; the file uses the root alias `fourier`, which `simp` lemmas about `AddCircle.fourier` no longer match | `fourier` → `AddCircle.fourier` (4), `fourier_coe_apply` → `AddCircle.fourier_coe_apply`; one `change` line rewrapped |
-| `QM/Green/GroundEdge/ResidueRange.lean` | `Matrix.rank` is now `A.cRank.toNat`, so `rank_self_mul_conjTranspose` no longer states a `finrank` of ranges | `exact A.rank_self_mul_conjTranspose` → `exact (Matrix.finrank_range_mulVecLin _).trans (A.rank_self_mul_conjTranspose.trans (Matrix.finrank_range_mulVecLin _).symm)` |
+| `QM/Green/GroundEdge/ResidueRange.lean` | `Matrix.rank` is now `A.cRank.toNat`, so `rank_self_mul_conjTranspose` no longer states a `finrank` of ranges | `exact A.rank_self_mul_conjTranspose` → `simpa only [Matrix.finrank_range_mulVecLin] using A.rank_self_mul_conjTranspose` |
 | `DFT/Lattice/KohnSham/ShamSchluter.lean` | `rw [shamSchluterCorrection]` now leaves the body's `let V := …` as a `have`, so `← hsplit` finds no `h + diagonal …` | `rw [shamSchluterCorrection, ← hsplit, …]` → `dsimp only [shamSchluterCorrection]` then `rw [← hsplit, …]` |
 | `QM/ManyBody/Klyachko/Criterion.lean` | `simp` no longer rewrites `(bind₁ fun k ↦ X k) (X 0)` (see `DividedDifferenceExpr.lean`) | add `bind₁_X_right` to the `simp` set |
-| `QM/Green/OneMode.lean` | `simp` no longer decides `∅ = {0}` for `Finset (Fin 1)` | add `Finset.empty_ne_singleton` to the `simp` set in the `inl.inr` case |
+| `QM/Green/OneMode.lean` | `simp` no longer decides `∅ = {0}` for `Finset (Fin 1)` | add `Finset.eq_singleton_iff_unique_mem` to the `simp` set in the `inl.inr` case (`Finset.empty_ne_singleton` is deprecated) |
 | `QM/ManyBody/Klyachko/ParticleHoleTests.lean` | `simp` no longer rewrites `(bind₁ _) (X i)` (see `DividedDifferenceExpr.lean`) | add `bind₁_X_right` to the `simp` set |
 | `QM/ManyBody/Torus/Ring/Thermal.lean` | Fourier names moved to `AddCircle` (see `Flux.lean`), ambiguous under `open AddCircle` | prefix with `AddCircle.` (1 line) |
 | `QM/ManyBody/Torus/Ring/OrbitalProducts.lean` | same | prefix with `AddCircle.` (8 lines) |
 | `QM/Schrodinger/Kinetic.lean` | `SchwartzMap.coeFn_toLp` takes `hp : p ≠ 0` | `coeFn_toLp g 2 volume` → `coeFn_toLp g two_ne_zero volume` |
-| `QM/Green/TwoMode/Spectrum.lean` | `simp` no longer decides `∅ = {0}` for `Finset (Fin 2)` | add `Finset.empty_ne_singleton` to the first `simp` set in `eq_oneState_two_mode` |
+| `QM/Schrodinger/HVZ/FormRellich.lean` | same `mem_unitaryConj_domain_iff` move | `(LinearPMap.mem_unitaryConj_domain_iff (fourierUnitary d).symm _).mpr` → `LinearIsometryEquiv.mem_unitaryConj_domain_iff.mpr` |
+| `QM/Green/TwoMode/Spectrum.lean` | `simp` no longer decides `∅ = {0}` for `Finset (Fin 2)` | add `Finset.eq_singleton_iff_unique_mem` to the first `simp` set in `eq_oneState_two_mode` |
 | `QM/ManyBody/Klyachko/FlagLimits.lean` | `Matrix.rank` is now `A.cRank.toNat`, not `finrank` of the range | `rw [← Module.finrank_eq_rank]` → `rw [← Module.finrank_eq_rank, Matrix.finrank_range_mulVecLin]` |
 | `QM/Schrodinger/CoulombForm.lean` | `MemLp` is now `inhmgELpNorm … < ∞`, so `Lp.eLpNorm_le_of_ae_tendsto` no longer applies directly | insert `rw [MeasureTheory.inhmgELpNorm_eq_eLpNorm one_le_two]` before the `apply` |
 | `QM/Schrodinger/Kato/GaugeGradient.lean` | `SchwartzMap.memLp` takes `hp : p ≠ 0` | `memLp 2` → `memLp 2 two_ne_zero` (4 sites) |
@@ -67,6 +68,17 @@ The `lakefile.toml` row records the setting the trial workspace needed; in this 
 | `QM/Schrodinger/HVZ/FermionicCompact.lean` | same | same |
 | `QM/Schrodinger/HVZ/FermionicFiber.lean` | same | same |
 | `QM/Finite/States.lean` | `Matrix.toLpLin_toLp` now rewrites directly to `toLp (M *ᵥ v)`, leaving no `toLin' M v` for `Matrix.toLin'_apply` | `rw [Matrix.toLpLin_toLp, Matrix.toLin'_apply, h]` → `rw [Matrix.toLpLin_toLp, h]` |
+
+## Physlib master adaptation · 2026-12-21
+
+lean_dft `407549a1` pins Physlib `7d983883`. Atlas now vendors Physlib master `b320f771` in
+`../physlib/` (see its `PORTING.md`), whose operator API moved. These edits adapt lean_dft to it;
+no statement changed. Fixer: Claude Opus 5.5 medium.
+
+| File | Cause | Change |
+|---|---|---|
+| `QM/AngularMomentum/Schwartz.lean` | Physlib moved `Operators/AngularMomentum/DimThree` under `Operators/SpaceD/` | import `Physlib.QuantumMechanics.Operators.SpaceD.AngularMomentum.DimThree` |
+| `QM/Schrodinger/Kinetic.lean` | Physlib replaced `LinearPMap.unitaryConj A u` by `LinearIsometryEquiv.unitaryConj u A` (`unitaryConj_apply` → `unitaryConj_map_apply`, `mem_unitaryConj_domain_iff` with implicit `u A`), and `unitaryConj_isSelfAdjoint` now takes `(hA) (u)` | `kineticSA := (fourierUnitary d).symm.unitaryConj (𝓜 volume Q.kineticSymbol)`; `LinearPMap.unitaryConj_isSelfAdjoint (mulOperator_isSelfAdjoint_ofReal …) _`; the four domain/apply call sites use `LinearIsometryEquiv.mem_unitaryConj_domain_iff` and `LinearIsometryEquiv.unitaryConj_map_apply` |
 
 ## Notes
 

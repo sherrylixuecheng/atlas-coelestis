@@ -18,9 +18,9 @@ namespace Coelestis.ParticlePhysics.Test
 open Matrix Module
 
 /-- `diag(i, i, -1)`, a non-trivial element of `SU(3)`. -/
-noncomputable def testU : FlavourMat := Matrix.diagonal ![Complex.I, Complex.I, -1]
+private noncomputable def testU : FlavourMat := Matrix.diagonal ![Complex.I, Complex.I, -1]
 
-theorem testU_mem : testU ∈ specialUnitaryGroup (Fin 3) ℂ := by
+private theorem testU_mem : testU ∈ specialUnitaryGroup (Fin 3) ℂ := by
   rw [mem_specialUnitaryGroup_iff, mem_unitaryGroup_iff]
   refine ⟨?_, ?_⟩
   · rw [testU, star_eq_conjTranspose, diagonal_conjTranspose, diagonal_mul_diagonal,
@@ -35,7 +35,7 @@ theorem testU_mem : testU ∈ specialUnitaryGroup (Fin 3) ℂ := by
 example : (1 : FlavourMat) ∈ specialUnitaryGroup (Fin 3) ℂ := Submonoid.one_mem _
 
 /-- `λ₃ = diag(1, -1, 0)` is in the octet. -/
-theorem lambda3_mem : (Matrix.diagonal ![1, -1, 0] : FlavourMat) ∈ flavourOctet := by
+private theorem lambda3_mem : (Matrix.diagonal ![1, -1, 0] : FlavourMat) ∈ flavourOctet := by
   simp [flavourOctet, Fin.sum_univ_three]
 
 example : flavourMesonAct testU (Matrix.diagonal ![1, -1, 0]) ∈ flavourOctet :=
@@ -62,10 +62,10 @@ example : flavourDiquarkAct testU (flavourEpsMat ![1, 0, 0]) 1 2 = -Complex.I :=
   simp [flavourDiquarkAct, flavourEpsMat, testU, Matrix.mul_apply, Fin.sum_univ_three]
 
 /-- The flavour tensor `uuu`. -/
-def tensorUUU : FlavourTensor3 := fun i j k => if i = 0 ∧ j = 0 ∧ k = 0 then 1 else 0
+private def tensorUUU : FlavourTensor3 := fun i j k => if i = 0 ∧ j = 0 ∧ k = 0 then 1 else 0
 
 /-- The mixed-antisymmetric tensor `(ud - du) u`. -/
-def tensorMA : FlavourTensor3 := fun i j k =>
+private def tensorMA : FlavourTensor3 := fun i j k =>
   if k = 0 then (if i = 0 ∧ j = 1 then 1 else 0) - (if i = 1 ∧ j = 0 then 1 else 0) else 0
 
 /-- Test 4: `uuu` is in the decuplet. -/

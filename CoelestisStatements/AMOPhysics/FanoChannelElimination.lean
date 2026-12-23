@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-29 · Discrete level coupled to diagonal channels
+# AM-28 · Discrete level coupled to diagonal channels
 
 The finite Friedrichs model has one discrete level coupled to diagonal
 channel energies. Solving the channel equations yields the exact projected

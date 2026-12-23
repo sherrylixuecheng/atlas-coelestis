@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Coelestis.Elasticity.FrankRead
 
 /-!
-# Orowan equation and Taylor hardening (proof)
+# EA-58 · Orowan equation and Taylor hardening (proof)
 
 **Theory.** Two textbook relations of crystal plasticity, both built on dislocation glide.
 

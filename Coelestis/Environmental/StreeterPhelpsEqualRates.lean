@@ -3,7 +3,7 @@ import Englib.Environmental.River
 import Mathlib.Tactic
 
 /-!
-# Streeter–Phelps initial-value solutions for coincident rates (EG-11)
+# Streeter–Phelps initial-value solutions for coincident rates (EG-09)
 
 The oxygen deficit has prescribed first-order loading and linear reaeration, with the load
 at time `t` proportional to `exp (-k * t)`. At equal rates the solution is a linear

@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
-# QF-128 · Reflection positivity and time shifts for finite exponential kernels
+# QF-77 · Reflection positivity and time shifts for finite exponential kernels
 
 Let a Euclidean two-point function be a finite sum of decaying exponentials with
 nonnegative weights and energies. Reflection of one time gives a kernel in the

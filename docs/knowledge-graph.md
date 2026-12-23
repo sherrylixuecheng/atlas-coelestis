@@ -39,14 +39,14 @@ python3.11 scripts/kg_explore.py --rev a0bcbda1 --target NE-02.8 --known NE-02.3
 python3.11 scripts/kg_explore.py --rev a0bcbda1 --target CG-02 --out build/kg-boundary
 ```
 
-* **学习路径** follows every explicit `depends` branch at the requested level, prerequisites first.
+* **Study path** follows every explicit `depends` branch at the requested level, prerequisites first.
   Use theory IDs with theories and numbered IDs with propositions. A known node stops traversal
   on its branch. Independent steps can appear consecutively. An empty list means no recorded
   prerequisite. Show the worksheet first, then consult the JSON evidence and draft notes.
-* **条件扰动** for CG-02 compares the six row sums with α + 2β before and after removing the
+* **Condition perturbation** for CG-02 compares the six row sums with α + 2β before and after removing the
   end coupling. The β = 0 control makes the two matrices identical. This calculation is
   specific to the example. Other targets receive questions for manual investigation.
-* **候选关系** are ranked across the whole dataset irrespective of the study target. For each
+* **Candidate relations** are ranked across the whole dataset irrespective of the study target. For each
   uniquely attributable declaration, keep directly referenced non-root theorems used by at
   most `--cutoff` of all distinct roots (default 0.01). Weight helper h by log(N / frequency(h)).
   Score each pair by the weight of the intersection divided by that of the union, including
@@ -56,13 +56,15 @@ python3.11 scripts/kg_explore.py --rev a0bcbda1 --target CG-02 --out build/kg-bo
   **before** removing known links. The separate candidate list excludes linked pairs.
   Check the witness declarations, physical assumptions and helper roles before proposing any
   relation. Unknown pairs are unlabeled. Catalogue overlap cannot measure discovery precision.
-* **待办顺序** prioritizes todo entries without outstanding direct prerequisites, then uses
+* **Todo order** prioritizes todo entries without outstanding direct prerequisites, then uses
   downstream todo reach. It ignores effort, available experts and unrecorded prerequisites.
   Neither the ranking nor a study route changes the catalogue.
 
-To read the analysis in Chinese, start with the denominators. 目录中 A 依赖 B 与证明中 A
-引用 B 分别统计。先按完整声明名去重，再把归属唯一的引用投影到理论对。比较时分别从目录和证明
-出发。由此可以看见哪些关系需要核查，也能保留仅有教学意义的前置关系。
+To read the analysis, start with the denominators. Catalogue edges where A depends on B and
+proof references where A cites B are counted separately. References are first deduplicated by
+full declaration name, then those with a unique attribution are projected onto theory pairs.
+The comparison starts from the catalogue and from the proofs separately. This shows which
+relations need checking and also keeps prerequisite relations that have only teaching value.
 
 ## Evidence export
 

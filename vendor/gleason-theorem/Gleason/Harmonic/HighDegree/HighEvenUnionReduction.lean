@@ -44,8 +44,8 @@ theorem continuousSphereFrameSubmodule_le_low_sup_topologicalClosure_highEvenUni
           ((((Submodule.comap H.mkQ
             (Submodule.map H.mkQ lowHarmonicPolyHomogeneousImageSubmodule)) :
               Submodule ℝ C(spherePoint3, ℝ)) : Set C(spherePoint3, ℝ))) := by
-      convert hclosedPreimage using 1
-      rfl -- PORT (rc2): `convert` no longer closes this `rfl` goal itself.
+      -- PORT (rc2): the comap carrier is the preimage by definition; `convert` no longer sees it.
+      exact hclosedPreimage
     simpa [H, Submodule.comap_map_mkQ, sup_comm] using hclosedComap
   exact Submodule.topologicalClosure_minimal
     evenUnionHarmonicPolyHomogeneousImageSubmodule

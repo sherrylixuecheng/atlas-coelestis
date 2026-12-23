@@ -62,14 +62,17 @@ theorem witness_orthogonal :
   simp [metricInner, schMetric, Matrix.diagonal_apply, Fin.sum_univ_four, geodeticSpin,
     worldlineVelocity, circularOrbit]
 
-/-- All hypotheses of the rotation and per-orbit theorems hold together. -/
-example : True := by
-  have hT := geodeticSpin_isFermiWalkerTransported (M := 1) (r := 4) one_pos (by norm_num) 1 0 0
-  have _ := geodetic_spin_rotation (M := 1) (r := 4) one_pos (by norm_num)
-    witness_differentiable hT witness_orthogonal 0
-  have _ := geodetic_precession_per_orbit (M := 1) (r := 4) one_pos (by norm_num)
-    witness_differentiable hT witness_orthogonal
-  trivial
+/-- All hypotheses of the rotation theorem hold together; it gives the rotated spin. -/
+example (τ : ℝ) := geodetic_spin_rotation (M := 1) (r := 4) one_pos (by norm_num)
+  witness_differentiable
+  (geodeticSpin_isFermiWalkerTransported (M := 1) (r := 4) one_pos (by norm_num) 1 0 0)
+  witness_orthogonal τ
+
+/-- The same witness satisfies the per-orbit theorem's hypotheses. -/
+example := geodetic_precession_per_orbit (M := 1) (r := 4) one_pos (by norm_num)
+  witness_differentiable
+  (geodeticSpin_isFermiWalkerTransported (M := 1) (r := 4) one_pos (by norm_num) 1 0 0)
+  witness_orthogonal
 
 /-- At `r = 4M` an initially radial spin (`spinRadial = s₀`, `spinAzimuthal = 0`) is reversed
 after one orbit. -/

@@ -13,7 +13,5 @@ theorem percusYevick_parent_core_and_compressibility
     c = percusYevickCore η r ∧
       HasDerivAt (fun x : ℝ => x * (1 + x + x ^ 2) / (1 - x) ^ 3)
         ((1 + 2 * η) ^ 2 / (1 - η) ^ 4) η := by
-  constructor
-  · exact percusYevick_baxter_core η a b r c hη hr ha hb hDirect
-  · exact percusYevick_reduced_pressure η hη
+  sorry
 end Coelestis.SoftMatter

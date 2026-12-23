@@ -1,7 +1,7 @@
-import CoelestisStatements.CondensedMatter.HaldaneTwoValleyHalfFlux
+import CoelestisStatements.CondensedMatter.HaldaneDiracConeFlux
 
 /-!
-# CD-92 · Finite-radius two-valley Dirac flux integer assembly
+# CD-95 · Finite-radius two-valley Dirac flux integer assembly
 
 This statement closes the continuum local calculation only.  For two massive
 Dirac cones with opposite signed masses, the difference of the radial Berry
@@ -21,11 +21,11 @@ namespace Coelestis.CondensedMatter
 /-- Opposite signed massive Dirac cones contribute one unit of oriented
 continuum flux in the infinite-radius limit. -/
 theorem haldane_finite_radius_dirac_integer
-    (m₊ m₋ : ℝ) (h₊ : 0 < m₊) (h₋ : m₋ < 0) :
+    (mPlus mMinus : ℝ) (hPlus : 0 < mPlus) (hMinus : mMinus < 0) :
     Tendsto
       (fun R : ℝ =>
-        (∫ r in (0 : ℝ)..R, diracConeRadialBerry m₊ r) -
-          (∫ r in (0 : ℝ)..R, diracConeRadialBerry m₋ r))
+        (∫ r in (0 : ℝ)..R, diracConeRadialBerry mPlus r) -
+          (∫ r in (0 : ℝ)..R, diracConeRadialBerry mMinus r))
       atTop (𝓝 (1 : ℝ)) := by
   sorry
 

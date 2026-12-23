@@ -1,6 +1,6 @@
 import Coelestis.QuantumFieldTheory.ScalarPropagatorJump
 
-/-! # Known answers and a test-function witness for QF-139 -/
+/-! # Known answers and a test-function witness for QF-87 -/
 
 open Filter MeasureTheory
 open scoped Topology BoundedContinuousFunction

@@ -2,7 +2,7 @@ import QM.Finite.Topology.LatticeChern
 import Mathlib.Tactic
 
 /-!
-# BS-16 · Finite-grid obstruction to an admissible global frame
+# BS-15 · Finite-grid obstruction to an admissible global frame
 
 Use the vendored Fukui–Hatsugai–Suzuki lattice Chern number. For a
 periodic grid of frames with nonzero neighboring overlap determinants,

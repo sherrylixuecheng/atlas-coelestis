@@ -20,34 +20,34 @@ open Coelestis.Biochemistry Filter
 open scoped Topology
 
 /-- Linear part of the turnover: only the consumption step depends on `S`. -/
-noncomputable def pathwaySlope : (Fin 1 → ℝ) →L[ℝ] (Fin 2 → ℝ) :=
+private noncomputable def pathwaySlope : (Fin 1 → ℝ) →L[ℝ] (Fin 2 → ℝ) :=
   ContinuousLinearMap.pi fun i => if i = 1 then ContinuousLinearMap.proj 0 else 0
 
 /-- Turnover `(1, S)`: zero-order supply, first-order consumption. -/
-noncomputable def pathwayTurnover (x : Fin 1 → ℝ) : Fin 2 → ℝ :=
+private noncomputable def pathwayTurnover (x : Fin 1 → ℝ) : Fin 2 → ℝ :=
   Pi.single 0 1 + pathwaySlope x
 
 /-- Stoichiometry `(1, −1)`: supply produces `S`, consumption removes it. -/
-def pathwayN : Matrix (Fin 1) (Fin 2) ℝ := Matrix.of fun _ j => if j = 0 then 1 else -1
+private def pathwayN : Matrix (Fin 1) (Fin 2) ℝ := Matrix.of fun _ j => if j = 0 then 1 else -1
 
 /-- Steady concentration `S = e₀ / e₁`. -/
-noncomputable def pathwaySteady (a : Fin 2 → ℝ) : Fin 1 → ℝ := fun _ => a 0 / a 1
+private noncomputable def pathwaySteady (a : Fin 2 → ℝ) : Fin 1 → ℝ := fun _ => a 0 / a 1
 
-lemma pathwaySlope_apply (w : Fin 1 → ℝ) (i : Fin 2) :
+private lemma pathwaySlope_apply (w : Fin 1 → ℝ) (i : Fin 2) :
     pathwaySlope w i = if i = 1 then w 0 else 0 := by
   by_cases h : i = 1 <;> simp [pathwaySlope, h]
 
-lemma pathwayTurnover_hasFDerivAt (x : Fin 1 → ℝ) :
+private lemma pathwayTurnover_hasFDerivAt (x : Fin 1 → ℝ) :
     HasFDerivAt pathwayTurnover pathwaySlope x :=
   pathwaySlope.hasFDerivAt.const_add _
 
-lemma pathwayTurnover_apply (x : Fin 1 → ℝ) :
+private lemma pathwayTurnover_apply (x : Fin 1 → ℝ) :
     pathwayTurnover x = ![1, x 0] := by
   ext i
   fin_cases i <;> simp [pathwayTurnover, pathwaySlope_apply]
 
 /-- Known answer: a first-order step has unit elasticity. -/
-theorem pathway_consumption_elasticity (e : Fin 2 → ℝ) (x : Fin 1 → ℝ)
+private theorem pathway_consumption_elasticity (e : Fin 2 → ℝ) (x : Fin 1 → ℝ)
     (he : e 1 ≠ 0) (hx : x 0 ≠ 0) :
     metabolicElasticity pathwayTurnover e x 1 0 = 1 := by
   have hD : HasFDerivAt (fun y => metabolicRates pathwayTurnover e y 1)
@@ -62,7 +62,7 @@ theorem pathway_consumption_elasticity (e : Fin 2 → ℝ) (x : Fin 1 → ℝ)
   field_simp
 
 /-- Non-vacuity: the pathway at unit capacities satisfies all connectivity hypotheses. -/
-theorem pathway_connectivity_hypotheses :
+private theorem pathway_connectivity_hypotheses :
     let e : Fin 2 → ℝ := fun _ => 1
     (∀ᶠ a in 𝓝 e, pathwayN.mulVec (metabolicRates pathwayTurnover a (pathwaySteady a)) = 0) ∧
     DifferentiableAt ℝ pathwaySteady e ∧
@@ -99,5 +99,19 @@ theorem pathway_connectivity_hypotheses :
     fin_cases r
     simpa using h0
   · simp [pathwaySteady, e]
+
+/-- Flux connectivity applied to the pathway: `∑ᵢ C^{J₀}_i ε^i_S = 0`. -/
+example : ∑ i, metabolicControlCoefficient
+      (fun a => metabolicRates pathwayTurnover a (pathwaySteady a) 0) (fun _ => 1) i *
+    metabolicElasticity pathwayTurnover (fun _ => 1) (pathwaySteady (fun _ => 1)) i 0 = 0 := by
+  obtain ⟨hB, hS, hT, hR, hJ, -⟩ := pathway_connectivity_hypotheses
+  exact metabolic_flux_connectivity pathwayN pathwayTurnover pathwaySteady _ 0 0 hB hS hT hR hJ
+
+/-- Concentration connectivity applied to the pathway: `∑ᵢ C^S_i ε^i_S = −1`. -/
+example : ∑ i, metabolicControlCoefficient (fun a => pathwaySteady a 0) (fun _ => 1) i *
+    metabolicElasticity pathwayTurnover (fun _ => 1) (pathwaySteady (fun _ => 1)) i 0 = -1 := by
+  obtain ⟨hB, hS, hT, hR, hJ, hC⟩ := pathway_connectivity_hypotheses
+  exact (metabolic_concentration_connectivity pathwayN pathwayTurnover pathwaySteady _ 0 0
+    hB hS hT hR hJ hC).trans (by simp)
 
 end CoelestisTest.Biochemistry

@@ -11,12 +11,12 @@ theorem sphereCoordPolyAntipode_mem_homogeneousSubmodule
     sphereCoordPolyAntipode p ∈ MvPolynomial.homogeneousSubmodule (Fin 3) ℝ n := by
   rw [MvPolynomial.mem_homogeneousSubmodule] at hp ⊢
   change ((MvPolynomial.bind₁ (fun i : Fin 3 => -MvPolynomial.X i) p)).IsHomogeneous n
-  convert
-    (MvPolynomial.IsHomogeneous.aeval (τ := Fin 3) (S := ℝ) hp
-      (fun i : Fin 3 => -MvPolynomial.X i) (fun i => by
-        simpa using (MvPolynomial.isHomogeneous_X (R := ℝ) i).neg)) using 1
-  · rfl -- PORT (rc2): `convert` no longer closes `bind₁ f p = aeval f p` by `rfl`
-  · simp
+  -- PORT (rc2): `convert` no longer identifies `bind₁ f p` with `aeval f p`; rewrite to `aeval`.
+  rw [← MvPolynomial.aeval_eq_bind₁]
+  have hdeg := MvPolynomial.IsHomogeneous.aeval (τ := Fin 3) (S := ℝ) hp
+    (fun i : Fin 3 => -MvPolynomial.X i) (fun i => by
+      simpa using (MvPolynomial.isHomogeneous_X (R := ℝ) i).neg)
+  rwa [one_mul] at hdeg
 
 theorem sphereCoordPolyAntipode_mem_restrictTotalDegree
     {N : ℕ} {p : MvPolynomial (Fin 3) ℝ}

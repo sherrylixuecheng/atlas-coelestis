@@ -2,7 +2,7 @@ import CoelestisStatements.Nonequilibrium.BiasedWalkUncertainty
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# NE-41 · Thermodynamic uncertainty for parallel biased walk channels
+# NE-56 · Thermodynamic uncertainty for parallel biased walk channels (part of NE-38)
 
 For positive forward and backward rates, use the supplied additive mean, variance and
 entropy production of independent homogeneous biased currents over positive time.

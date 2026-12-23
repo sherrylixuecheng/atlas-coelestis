@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
 /-!
-# Second Kelvin relation Π = T S from Onsager reciprocity
+# TH-43 · Second Kelvin relation Π = T S from Onsager reciprocity
 
 **Theory.** For one-dimensional coupled charge and heat transport at temperature `T`, linear
 irreversible thermodynamics writes the electric current `J` and heat current `J_q` in terms of the

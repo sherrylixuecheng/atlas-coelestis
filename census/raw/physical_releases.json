@@ -24,7 +24,7 @@
         "https://github.com/Englund-Garage/lean-physics-papers/releases/tag/v0.2.0",
         "https://github.com/Englund-Garage/lean-physics-papers/blob/v0.2.0/papers/arxiv/2206.03670/lean/Arxiv2206_03670/ZalmDetectorMultiphoton.lean"
       ],
-      "notes": "AM-32 only. Selected file compiled on the Atlas pin."
+      "notes": "AM-31 only. Selected file compiled on the Atlas pin."
     },
     {
       "name": "zero-one-crnt-3species",

@@ -20,31 +20,31 @@ namespace Coelestis.Embedding.ProjectionTest
 open Matrix Coelestis.Embedding
 
 /-- Fock matrix: environment orbital at `-2`, active orbital at `-1`. -/
-noncomputable def F₀ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![-2, -1]
+private noncomputable def F₀ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![-2, -1]
 
 /-- Projector onto the environment orbital `0`. -/
-noncomputable def P₀ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![1, 0]
+private noncomputable def P₀ : Matrix (Fin 2) (Fin 2) ℝ := diagonal ![1, 0]
 
 /-- The environment orbital `e₀` and the active orbital `e₁`. -/
-def e₀ : Fin 2 → ℝ := ![1, 0]
-def e₁ : Fin 2 → ℝ := ![0, 1]
+private def e₀ : Fin 2 → ℝ := ![1, 0]
+private def e₁ : Fin 2 → ℝ := ![0, 1]
 
-theorem F₀_isHermitian : F₀.IsHermitian := by
+private theorem F₀_isHermitian : F₀.IsHermitian := by
   simp [F₀, IsHermitian]
 
-theorem P₀_isHermitian : P₀.IsHermitian := by
+private theorem P₀_isHermitian : P₀.IsHermitian := by
   simp [P₀, IsHermitian]
 
-theorem P₀_idem : P₀ * P₀ = P₀ := by
+private theorem P₀_idem : P₀ * P₀ = P₀ := by
   rw [P₀, diagonal_mul_diagonal]; congr 1; ext i; fin_cases i <;> simp
 
-theorem F₀_P₀_comm : Commute F₀ P₀ := by
+private theorem F₀_P₀_comm : Commute F₀ P₀ := by
   show F₀ * P₀ = P₀ * F₀
   simp only [F₀, P₀, diagonal_mul_diagonal, mul_comm]
 
 /-- Every eigenvalue of `F₀` is at least `-2`: an eigenvector is nonzero in some component `j`,
 which forces the eigenvalue to equal the diagonal entry `![-2, -1] j`. -/
-theorem F₀_eigenvalue_ge (i : Fin 2) : -2 ≤ F₀_isHermitian.eigenvalues i := by
+private theorem F₀_eigenvalue_ge (i : Fin 2) : -2 ≤ F₀_isHermitian.eigenvalues i := by
   set u : Fin 2 → ℝ := ⇑(F₀_isHermitian.eigenvectorBasis i)
   have hu : F₀ *ᵥ u = F₀_isHermitian.eigenvalues i • u := F₀_isHermitian.mulVec_eigenvectorBasis i
   have hne : u ≠ 0 := by
@@ -59,7 +59,7 @@ theorem F₀_eigenvalue_ge (i : Fin 2) : -2 ≤ F₀_isHermitian.eigenvalues i :
   have hval : ![(-2 : ℝ), -1] j = F₀_isHermitian.eigenvalues i := mul_right_cancel₀ hj hcomp
   fin_cases j <;> simp at hval <;> linarith
 
-theorem F₀_bound : (-1 : ℝ) - ⨅ i, F₀_isHermitian.eigenvalues i < 2 := by
+private theorem F₀_bound : (-1 : ℝ) - ⨅ i, F₀_isHermitian.eigenvalues i < 2 := by
   have : (-2 : ℝ) ≤ ⨅ i, F₀_isHermitian.eigenvalues i := le_ciInf F₀_eigenvalue_ge
   linarith
 
@@ -69,20 +69,20 @@ example : ∃ (F P : Matrix (Fin 2) (Fin 2) ℝ) (hF : F.IsHermitian), P.IsHermi
   ⟨F₀, P₀, F₀_isHermitian, P₀_isHermitian, P₀_idem, F₀_P₀_comm, F₀_bound⟩
 
 /-- Test 2a: the level-shifted operator is `diag(0, -1)`. -/
-theorem shift_eq : projectionLevelShift F₀ P₀ 2 = diagonal ![0, -1] := by
+private theorem shift_eq : projectionLevelShift F₀ P₀ 2 = diagonal ![0, -1] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [projectionLevelShift, F₀, P₀]
 
-theorem e₀_env : P₀ *ᵥ e₀ = e₀ := by
+private theorem e₀_env : P₀ *ᵥ e₀ = e₀ := by
   ext i; fin_cases i <;> simp [P₀, e₀, mulVec_diagonal]
 
-theorem e₁_active : P₀ *ᵥ e₁ = 0 := by
+private theorem e₁_active : P₀ *ᵥ e₁ = 0 := by
   ext i; fin_cases i <;> simp [P₀, e₁, mulVec_diagonal]
 
-theorem F₀_e₀ : F₀ *ᵥ e₀ = ((-2 : ℝ) : ℝ) • e₀ := by
+private theorem F₀_e₀ : F₀ *ᵥ e₀ = ((-2 : ℝ) : ℝ) • e₀ := by
   ext i; fin_cases i <;> simp [F₀, e₀, mulVec_diagonal]
 
-theorem F₀_e₁ : F₀ *ᵥ e₁ = ((-1 : ℝ) : ℝ) • e₁ := by
+private theorem F₀_e₁ : F₀ *ᵥ e₁ = ((-1 : ℝ) : ℝ) • e₁ := by
   ext i; fin_cases i <;> simp [F₀, e₁, mulVec_diagonal]
 
 /-- Test 2b (EM-09.1): `F_2 e₀` stays in the environment space. -/
@@ -103,7 +103,7 @@ example : projectionLevelShift F₀ P₀ 2 =
   levelShift_block_decomposition F₀ P₀ P₀_idem F₀_P₀_comm 2
 
 /-- Test 2e (EM-09.4): the active orbital is an eigenvector of `(1 − P) F (1 − P)` at `-1`. -/
-theorem active_e₁ : ((1 - P₀) * F₀ * (1 - P₀)) *ᵥ e₁ = ((-1 : ℝ) : ℝ) • e₁ :=
+private theorem active_e₁ : ((1 - P₀) * F₀ * (1 - P₀)) *ᵥ e₁ = ((-1 : ℝ) : ℝ) • e₁ :=
   (levelShift_active_eigen F₀ P₀ F₀_P₀_comm 2 (-1) e₁ e₁_active).mp
     (by rw [shift_eq]; ext i; fin_cases i <;> simp [e₁, mulVec_diagonal])
 

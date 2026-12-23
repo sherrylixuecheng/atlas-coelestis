@@ -2,15 +2,9 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!
-# Three-constant Frank energy under transverse rotations (PS-15)
+# Frank distortion invariance under transverse proper rotations (PS-15)
 
-In a frame aligned with the unit director, rotate the transverse axes via
-an arbitrary two-dimensional proper rotation. Under simultaneous rotation of
-gradient components and coordinate axes the transverse block is conjugated
-and the bend vector is rotated. Splay, twist and squared bend remain
-invariant separately. This gives the pointwise invariance of arbitrary
-Frank constants in these aligned frames. Exhaustiveness and surface terms
-are separate assertions.
+This version fixes a director-aligned frame and a two-dimensional proper rotation of its transverse axes. Under the induced transformation of the six gradient components, the splay trace, twist difference, and squared bend magnitude are invariant. The theorem covers exactly this finite-dimensional pointwise invariance identity.
 -/
 
 set_option autoImplicit false

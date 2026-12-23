@@ -2,7 +2,7 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Planar Ginzburg–Landau square completion (CD-48)
+# Planar Ginzburg–Landau square completion (CD-47)
 
 In units where the gradient term has coefficient κ⁻², the thermodynamic
 critical field contributes the linear magnetic term −√2 A′. The Gibbs energy

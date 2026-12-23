@@ -1,4 +1,4 @@
-import PhyslibAlpha.QuantumMechanics.AngularMomentum.WignerEckartIrreducible
+import CoelestisShared.Physlib.QuantumMechanics
 
 /-!
 # QM-27 · Angular-momentum spectrum of a finite-dimensional irreducible su(2) representation

@@ -24,10 +24,10 @@ example : Filter.Tendsto (chainReferenceEnergy 1 1 1) Filter.atTop
   chain_reference_energy_tendsto 1 1 1 one_pos
 
 /-- The first shell `0 < |j| ≤ 1` is `{-1, 1}`. -/
-theorem shell_one : (Icc (-((1 : ℕ) : ℤ)) (1 : ℕ)).erase 0 = {-1, 1} := by decide
+private theorem shell_one : (Icc (-((1 : ℕ) : ℤ)) (1 : ℕ)).erase 0 = {-1, 1} := by decide
 
 /-- The first two shells `0 < |j| ≤ 2` are `{-2, -1, 1, 2}`. -/
-theorem shell_two : (Icc (-((2 : ℕ) : ℤ)) (2 : ℕ)).erase 0 = {-2, -1, 1, 2} := by decide
+private theorem shell_two : (Icc (-((2 : ℕ) : ℤ)) (2 : ℕ)).erase 0 = {-2, -1, 1, 2} := by decide
 
 /-- Test 2a: site terms of the nearest and next-nearest neighbours. -/
 example : chainMadelungTerm 1 = 1 ∧ chainMadelungTerm (-2) = -1 / 2 := by

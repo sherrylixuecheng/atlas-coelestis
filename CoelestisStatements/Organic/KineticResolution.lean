@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
-# OR-10 · Kinetic resolution: conversion, selectivity factor and enantiomeric excess (statement)
+# OR-09 · Kinetic resolution: conversion, selectivity factor and enantiomeric excess (statement)
 
 **Theory (Kagan–Fiaud).** In a kinetic resolution, a racemic substrate is treated with a chiral
 reagent or catalyst under which its two enantiomers react at different rates: the fast enantiomer
@@ -40,8 +40,8 @@ not stated). Selectivity is constant in time (no catalyst deactivation or changi
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Organic/KineticResolution.lean` under the same names, and
-`lake comparator` checks that they prove exactly these statements. Catalogue id OR-10
-(propositions OR-10.1 to OR-10.3; `firstOrder_solution` is a supporting lemma).
+`lake comparator` checks that they prove exactly these statements. Catalogue id OR-09
+(propositions OR-09.1 to OR-09.3; `firstOrder_solution` is a supporting lemma).
 -/
 
 namespace Coelestis.Organic

@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!
-# PS-107 · Radius of gyration of the ideal (freely jointed) chain (proof)
+# PS-36 · Radius of gyration of the ideal (freely jointed) chain (proof)
 
 Proofs of the statements in `CoelestisStatements/SoftMatter/IdealChainGyration.lean`, under the
 same names; see that file for the theory, the setting and what is not covered.
@@ -22,7 +22,7 @@ Proof sketch:
 4. Limits. For `N ≥ 1`, `⟨R_g²⟩/(N b²) = (1 + 1/(N+1))/6` and
    `⟨R²⟩/⟨R_g²⟩ = 6 − 6/(N + 2)`, using `⟨R²⟩ = N b²` from step 2 and `1/(N+1) → 0`.
 
-Catalogue id PS-107 (propositions PS-107.1–PS-107.5); extends PS-07.
+Catalogue id PS-36 (propositions PS-36.1–PS-36.5); extends PS-07.
 -/
 
 namespace Coelestis.SoftMatter

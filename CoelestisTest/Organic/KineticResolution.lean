@@ -1,7 +1,7 @@
 import Coelestis.Organic.KineticResolution
 
 /-!
-# Tests for OR-10 · Kinetic resolution (Kagan–Fiaud)
+# Tests for OR-09 · Kinetic resolution (Kagan–Fiaud)
 
 1. **The hypotheses can hold together** (the statements are not vacuous): with `k_F = 2`,
    `k_S = 1` (selectivity `s = 2`), the trajectories `x_F t = e^{−2t}`, `x_S t = e^{−t}` and the
@@ -20,13 +20,13 @@ namespace Coelestis.Organic.Test
 open Real
 
 /-- Fast enantiomer, `k_F = 2`. -/
-noncomputable def xF₀ (t : ℝ) : ℝ := exp (-(2 * t))
+private noncomputable def xF₀ (t : ℝ) : ℝ := exp (-(2 * t))
 /-- Slow enantiomer, `k_S = 1`. -/
-noncomputable def xS₀ (t : ℝ) : ℝ := exp (-(1 * t))
+private noncomputable def xS₀ (t : ℝ) : ℝ := exp (-(1 * t))
 /-- Product of the fast enantiomer. -/
-noncomputable def pF₀ (t : ℝ) : ℝ := 1 - exp (-(2 * t))
+private noncomputable def pF₀ (t : ℝ) : ℝ := 1 - exp (-(2 * t))
 /-- Product of the slow enantiomer. -/
-noncomputable def pS₀ (t : ℝ) : ℝ := 1 - exp (-(1 * t))
+private noncomputable def pS₀ (t : ℝ) : ℝ := 1 - exp (-(1 * t))
 
 private theorem hasDerivAt_decay (k x : ℝ) :
     HasDerivAt (fun s => exp (-(k * s))) (-(k * exp (-(k * x)))) x := by
@@ -37,13 +37,13 @@ private theorem hasDerivAt_decay (k x : ℝ) :
   convert h using 1
   simp; ring
 
-theorem hF₀ : ∀ t, HasDerivAt xF₀ (-(2 * xF₀ t)) t := fun t => hasDerivAt_decay 2 t
-theorem hS₀ : ∀ t, HasDerivAt xS₀ (-(1 * xS₀ t)) t := fun t => hasDerivAt_decay 1 t
-theorem hpF₀ : ∀ t, HasDerivAt pF₀ (2 * xF₀ t) t := fun t => by
+private theorem hF₀ : ∀ t, HasDerivAt xF₀ (-(2 * xF₀ t)) t := fun t => hasDerivAt_decay 2 t
+private theorem hS₀ : ∀ t, HasDerivAt xS₀ (-(1 * xS₀ t)) t := fun t => hasDerivAt_decay 1 t
+private theorem hpF₀ : ∀ t, HasDerivAt pF₀ (2 * xF₀ t) t := fun t => by
   have h := (hF₀ t).const_sub 1
   rw [neg_neg] at h
   exact h
-theorem hpS₀ : ∀ t, HasDerivAt pS₀ (1 * xS₀ t) t := fun t => by
+private theorem hpS₀ : ∀ t, HasDerivAt pS₀ (1 * xS₀ t) t := fun t => by
   have h := (hS₀ t).const_sub 1
   rw [neg_neg] at h
   exact h
@@ -55,12 +55,12 @@ example : (0 : ℝ) < 1 ∧ (1 : ℝ) < 2 ∧ (∀ t, HasDerivAt xF₀ (-(2 * xF
   ⟨by norm_num, by norm_num, hF₀, hS₀, hpF₀, hpS₀, by simp [pF₀], by simp [pS₀],
     by simp [xF₀, xS₀], by simp [xF₀]⟩
 
-theorem xF₀_log2 : xF₀ (log 2) = 1 / 4 := by
+private theorem xF₀_log2 : xF₀ (log 2) = 1 / 4 := by
   rw [xF₀, show -(2 * log 2) = log (1 / 4) by
     rw [show (1 / 4 : ℝ) = (2 ^ 2)⁻¹ by norm_num, log_inv, log_pow]; ring,
     exp_log (by norm_num)]
 
-theorem xS₀_log2 : xS₀ (log 2) = 1 / 2 := by
+private theorem xS₀_log2 : xS₀ (log 2) = 1 / 2 := by
   rw [xS₀, one_mul, ← log_inv, exp_log (by norm_num)]; norm_num
 
 /-- Test 2: conversion `5/8` and substrate `ee` `1/3` at `t = ln 2`. -/

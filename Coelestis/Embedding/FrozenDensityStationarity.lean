@@ -2,7 +2,7 @@ import FQChem.Multiscale.ChoosingLayers.QuantumEnvironments
 import Mathlib.Tactic
 
 /-!
-# EM-08 · Directional stationarity in frozen-density embedding
+# EM-14 · Directional stationarity in frozen-density embedding
 
 For a fixed environment, consider a differentiable real energy along an admissible
 active-density variation. The nonadditive term uses the upstream definition.
@@ -21,17 +21,11 @@ theorem frozen_directional_stationarity (total active external : ℝ → ℝ)
     (ha : HasDerivAt active va t) (he : HasDerivAt external ve t)
     (hmin : IsLocalMin (fun s => total s + external s) t) :
     va + (vt - va) + ve = 0 := by
-  have hna : HasDerivAt (nonadditive total active frozen) (vt - va) t :=
-    (ht.sub ha).sub_const frozen
-  have hz : vt + ve = 0 := hmin.hasDerivAt_eq_zero (ht.add he)
-  have hs : HasDerivAt (fun s => active s + nonadditive total active frozen s + frozen + external s)
-      (va + (vt - va) + ve) t := ((ha.add hna).add_const frozen).add he
-  have heq : (fun s => active s + nonadditive total active frozen s + frozen + external s) =
-      (fun s => total s + external s) := by
-    funext s
-    unfold nonadditive
-    ring
-  rw [heq] at hs
-  exact hmin.hasDerivAt_eq_zero hs
+  -- Fermat's rule for the local minimum of `total + external` at `t`.
+  have hcrit : deriv (fun s => total s + external s) t = 0 := hmin.deriv_eq_zero
+  have hsum : HasDerivAt (fun s => total s + external s) (vt + ve) t := ht.add he
+  rw [hsum.deriv] at hcrit
+  -- The active slope cancels; what remains is the total plus external slope.
+  linarith
 
 end Coelestis.Embedding

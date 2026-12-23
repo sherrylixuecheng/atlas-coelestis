@@ -7,7 +7,7 @@ id = "EA-25"
 name = "Betti-Maxwell reciprocal theorem: in a linear elastic body with major-symmetric stiffness, loads 1 do the same work on displacements 2 as loads 2 on displacements 1"
 status = "imported"
 setting = "continuum"
-note = "Bounded open C1 graph bodies in dimension m+1: constructs the geometric trace and derives the full weak equations from Cauchy states, then proves reciprocal total body and surface work with essentially bounded major-symmetric stiffness. Includes the supplied-trace weak precursor separately. No positive definiteness, displacement existence or uniqueness is asserted. Human scientific review pending."
+note = "Bounded open C1 graph bodies in dimension m+1: constructs the geometric trace and derives the full weak equations from Cauchy states, then proves reciprocal total body and surface work with essentially bounded major-symmetric stiffness. Includes the supplied-trace weak precursor separately. No positive definiteness, displacement existence or uniqueness is asserted. Human scientific review pending. The abstract Betti reciprocity on one admissible space is EA-60.3 and EA-60.4."
 
 [[proposition]]
 id = "EA-25.1"

@@ -2,7 +2,7 @@ import DFT.Lattice.TDDFT.Frozen
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# CD-42 · Two additional Hubbard dimer eigenmodes
+# CD-41 · Two additional Hubbard dimer eigenmodes
 
 In the imported half-filled S_z=0 basis, the antisymmetric double-occupancy
 mode has energy U. The upper eigenvalue of the symmetric double-occupancy

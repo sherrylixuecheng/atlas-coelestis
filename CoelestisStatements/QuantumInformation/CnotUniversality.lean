@@ -2,7 +2,7 @@ import CoelestisStatements.QuantumInformation.TwoLevelUniversality
 import CoelestisStatements.QuantumInformation.GottesmanKnill
 
 /-!
-# Exact universality of CNOT and single-qubit gates (statement)
+# QI-132 · Exact universality of CNOT and single-qubit gates (statement)
 
 **Theory.** Every unitary on `n ≥ 1` qubits is an exact finite product of CNOT gates and
 single-qubit unitaries (Barenco et al. 1995). This is the second half of the textbook proof

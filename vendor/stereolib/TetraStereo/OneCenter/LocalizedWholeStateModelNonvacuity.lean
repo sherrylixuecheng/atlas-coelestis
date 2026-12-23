@@ -4,8 +4,6 @@ import TetraStereo.OneCenter.LocalizedExtendedFuelMonotonicity
 import TetraStereo.OneCenter.LocalizedUniversalDescriptorEvaluation
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -270,7 +268,7 @@ theorem admission : LocalizedUniversalReference.admitSource? halomethaneSource =
 /-- The admitted input carries the no-double source-record restriction. -/
 theorem input_noDoubleRecords :
     input.certified.certified.input.molecule.NoLocalizedDoubleBondRecords := by
-  simpa using! halomethaneSource_noDoubleRecords
+  exact halomethaneSource_noDoubleRecords
 
 /-- The carrier fuel of the five-atom fixture is the atom count plus one. -/
 theorem carrierFuel_eq :

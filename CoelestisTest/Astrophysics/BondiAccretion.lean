@@ -17,7 +17,7 @@ Numerical fixtures in place of measured constants, with `G = M = c = ρ∞ = 1`.
 namespace Coelestis.Astrophysics.Test
 
 /-- Known answer: `r_s = GM/(2c²) = 1/2` for `G = M = c = 1`. -/
-theorem sonicRadius_one : sonicRadius 1 1 1 = 1 / 2 := by
+private theorem sonicRadius_one : sonicRadius 1 1 1 = 1 / 2 := by
   rw [sonicRadius]; norm_num
 
 /-- Known answer: `4π λ G² M² ρ∞ / c³ = π e^{3/2}` for `G = M = c = ρ∞ = 1`. -/
@@ -30,23 +30,23 @@ example : 2 * (1 : ℝ) ^ 2 * (1 / 2) - 1 * 1 = 0 :=
   (sonic_numerator_eq_zero_iff (G := 1) (M := 1) one_ne_zero).mpr sonicRadius_one.symm
 
 /-- Static isothermal atmosphere density `e^{1/r}` (`G = M = c = ρ∞ = 1`). -/
-noncomputable def hydroDensity (r : ℝ) : ℝ := Real.exp r⁻¹
+private noncomputable def hydroDensity (r : ℝ) : ℝ := Real.exp r⁻¹
 
 /-- Static atmosphere: zero inflow speed. -/
-noncomputable def hydroSpeed (_ : ℝ) : ℝ := 0
+private noncomputable def hydroSpeed (_ : ℝ) : ℝ := 0
 
-theorem hydro_cont :
+private theorem hydro_cont :
     ∀ r : ℝ, 0 < r → 4 * Real.pi * r ^ 2 * hydroDensity r * hydroSpeed r = 0 := by
   intro r _
   simp [hydroSpeed]
 
-theorem hydro_bern : ∀ r : ℝ, 0 < r →
+private theorem hydro_bern : ∀ r : ℝ, 0 < r →
     hydroSpeed r ^ 2 / 2 + (1 : ℝ) ^ 2 * Real.log (hydroDensity r) - 1 * 1 / r =
       (1 : ℝ) ^ 2 * Real.log 1 := by
   intro r _
   simp [hydroSpeed, hydroDensity]
 
-theorem hydro_density_deriv :
+private theorem hydro_density_deriv :
     HasDerivAt hydroDensity (Real.exp (1 : ℝ)⁻¹ * -((1 : ℝ) ^ 2)⁻¹) 1 :=
   (hasDerivAt_inv (one_ne_zero : (1 : ℝ) ≠ 0)).exp
 
@@ -58,19 +58,19 @@ example : (1 : ℝ) ^ 2 * (hydroSpeed 1 ^ 2 - 1 ^ 2) * 0 =
     hydro_density_deriv (hasDerivAt_const 1 (0 : ℝ))
 
 /-- Constant density `e^{3/2}` (the sonic-point value for `ρ∞ = 1`). -/
-noncomputable def sonicDensity (_ : ℝ) : ℝ := Real.exp (3 / 2)
+private noncomputable def sonicDensity (_ : ℝ) : ℝ := Real.exp (3 / 2)
 
 /-- Constant speed equal to the sound speed `c = 1`. -/
-noncomputable def sonicSpeed (_ : ℝ) : ℝ := 1
+private noncomputable def sonicSpeed (_ : ℝ) : ℝ := 1
 
-theorem sonic_bern :
+private theorem sonic_bern :
     sonicSpeed (sonicRadius 1 1 1) ^ 2 / 2 +
         (1 : ℝ) ^ 2 * Real.log (sonicDensity (sonicRadius 1 1 1)) -
       1 * 1 / sonicRadius 1 1 1 = (1 : ℝ) ^ 2 * Real.log 1 := by
   rw [sonicRadius_one]
   norm_num [sonicSpeed, sonicDensity]
 
-theorem sonic_cont :
+private theorem sonic_cont :
     4 * Real.pi * sonicRadius 1 1 1 ^ 2 * sonicDensity (sonicRadius 1 1 1) *
       sonicSpeed (sonicRadius 1 1 1) = Real.pi * Real.exp (3 / 2) := by
   rw [sonicRadius_one, sonicDensity, sonicSpeed]

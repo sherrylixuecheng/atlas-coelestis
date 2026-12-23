@@ -2,7 +2,7 @@ import CoelestisStatements.Plasma.LangmuirOscillation
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
-# PL-40 · Ion-acoustic wave dispersion
+# PL-38 · Ion-acoustic wave dispersion
 
 **Theory.** In a plasma of cold singly charged ions and isothermal Boltzmann electrons, small
 electrostatic perturbations propagate as ion-acoustic waves with
@@ -36,7 +36,7 @@ relation from the electron momentum equation; warm ions (`γᵢ k_B Tᵢ` correc
 waves (solitons). The limits are stated for `k → 0` (phase speed, from the right for the
 unsquared form) and `k → +∞` (the relation is even in `k`).
 
-Catalogue id: PL-40.
+Catalogue id: PL-38.
 -/
 
 open Filter Topology
@@ -63,17 +63,17 @@ def IonAcousticMode (n₀ e ε₀ M kB Te k ω : ℝ) (N U Φ Nₑ : ℂ) : Prop
   (ε₀ : ℂ) * (k : ℂ) ^ 2 * Φ = (e : ℂ) * (N - Nₑ) ∧
   (kB : ℂ) * (Te : ℂ) * Nₑ = (n₀ : ℂ) * (e : ℂ) * Φ
 
-/-- Proof auxiliary · PL-40.6. -/
+/-- Proof auxiliary · PL-38.6. -/
 theorem ionAcoustic_tendsto_long_aux (C L : ℝ) (hL : 0 ≤ L) :
     Tendsto (fun k : ℝ => C / (1 + k ^ 2 * L)) (𝓝 0) (𝓝 C) := by
   sorry
 
-/-- Formalization result · PL-40.7. -/
+/-- Formalization result · PL-38.7. -/
 theorem ionAcoustic_tendsto_short_aux (C L : ℝ) (hL : 0 < L) :
     Tendsto (fun k => ionAcousticFreqSq C L k) atTop (𝓝 (C / L)) := by
   sorry
 
-/-- Proof auxiliary · PL-40.8. -/
+/-- Proof auxiliary · PL-38.8. -/
 theorem electronDebyeLengthSq_pos (n₀ e ε₀ kB Te : ℝ)
     (hn₀ : 0 < n₀) (he : 0 < e) (hε₀ : 0 < ε₀) (hkB : 0 < kB) (hTe : 0 < Te) :
     0 < electronDebyeLengthSq n₀ e ε₀ kB Te := by

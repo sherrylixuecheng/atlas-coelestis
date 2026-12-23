@@ -23,7 +23,7 @@ private theorem mem_one (h : Matrix (Fin 4) (Fin 4) ℝ) (hS : hᵀ = h)
   ⟨hS, funext hG⟩
 
 /-- Test 1: `h₊` is a harmonic-gauge amplitude for `ω = 1`. -/
-theorem hPlus_mem : hPlus ∈ harmonicGauge 1 := by
+private theorem hPlus_mem : hPlus ∈ harmonicGauge 1 := by
   refine mem_one _ ?_ ?_
   · ext i j; fin_cases i <;> fin_cases j <;> simp [hPlus]
   · intro ν
@@ -31,7 +31,7 @@ theorem hPlus_mem : hPlus ∈ harmonicGauge 1 := by
       diagonal_mul, hPlus]
 
 /-- Test 1: `h×` is a harmonic-gauge amplitude for `ω = 1`. -/
-theorem hCross_mem : hCross ∈ harmonicGauge 1 := by
+private theorem hCross_mem : hCross ∈ harmonicGauge 1 := by
   refine mem_one _ ?_ ?_
   · ext i j; fin_cases i <;> fin_cases j <;> simp [hCross]
   · intro ν

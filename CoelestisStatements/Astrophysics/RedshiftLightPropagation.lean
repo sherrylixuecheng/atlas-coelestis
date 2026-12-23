@@ -1,4 +1,4 @@
-import Physlib.Cosmology.FLRW.Distances
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv

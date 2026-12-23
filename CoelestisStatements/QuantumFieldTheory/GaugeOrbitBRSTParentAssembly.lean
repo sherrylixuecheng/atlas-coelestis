@@ -44,9 +44,7 @@ theorem gauge_orbit_brst_parent_assembly {G X R : Type*} [MeasurableSpace G]
     (hWords : ∀ i ∈ terms, ∀ x ∈ words i, x = a ∨ x = b ∨ x = c) :
     (∫ x, f x * w₁ x ∂μ) = ∫ x, f x * w₂ x ∂μ ∧
       s (s (∑ i ∈ terms, coeff i • (words i).prod)) = 0 := by
-  exact ⟨gauge_slice_independent ν μ act f w₁ w₂ hp hi h₁ h₂ i₁ i₂,
-    brst_gauge_polynomial_square s graded hDegree hLeibniz terms words coeff a b c
-      ha hb hc hA hB hC hUnit hWords⟩
+  sorry
 
 theorem gauge_slice_independent_of_common_normalization
     {G X : Type*} [MeasurableSpace G] [MeasurableSpace X]
@@ -58,8 +56,7 @@ theorem gauge_slice_independent_of_common_normalization
     (i₁ : Integrable (fun p : X × G => f p.1 * w₁ (act p.2 p.1)) (μ.prod ν))
     (i₂ : Integrable (fun p : X × G => f p.1 * w₂ (act p.2 p.1)) (μ.prod ν)) :
     (∫ x, f x * w₁ x ∂μ) = ∫ x, f x * w₂ x ∂μ := by
-  exact (gauge_orbit_insertion ν μ act f w₁ c hp hi h₁ i₁).trans
-    (gauge_orbit_insertion ν μ act f w₂ c hp hi h₂ i₂).symm
+  sorry
 
 theorem gauge_orbit_brst_common_normalization_assembly {G X R : Type*} [MeasurableSpace G]
     [MeasurableSpace X] [Ring R] (ν : Measure G) [IsProbabilityMeasure ν]
@@ -82,9 +79,7 @@ theorem gauge_orbit_brst_common_normalization_assembly {G X R : Type*} [Measurab
     (hWords : ∀ i ∈ terms, ∀ x ∈ words i, x = a ∨ x = b ∨ x = c) :
     (∫ x, f x * w₁ x ∂μ) = ∫ x, f x * w₂ x ∂μ ∧
       s (s (∑ i ∈ terms, coeff i • (words i).prod)) = 0 := by
-  exact ⟨gauge_slice_independent_of_common_normalization ν μ act f w₁ w₂ cNorm hp hi h₁ h₂ i₁ i₂,
-    brst_gauge_polynomial_square s graded hDegree hLeibniz terms words coeff a b c
-      ha hb hc hA hB hC hUnit hWords⟩
+  sorry
 
 /-! A concrete finite-dimensional affine slice carries the determinant and
 orientation factors together with an exact BRST gauge-fixing term. -/
@@ -108,10 +103,7 @@ theorem gauge_orbit_brst_affine_parent_assembly
         if 0 < LinearMap.det L.toLinearMap then 1 else -1) ∧
       (s (∑ i, bar i * F i) = (∑ i, (B i * F i - bar i * s (F i))) ∧
         s (∑ i, (B i * F i - bar i * s (F i))) = 0) := by
-  exact ⟨affine_faddeevPopov_unique_slice L c,
-    affine_faddeevPopov_insertion MeasureTheory.volume L c w hw,
-    ghost_affine_insertion L c w hw,
-    brst_gauge_fixing_exact s graded degree rule bar B F hbar hB haux hF⟩
+  sorry
 
 /-! The affine Faddeev--Popov insertion also identifies the normalized
 slice integral itself with the inverse absolute Jacobian. -/
@@ -120,8 +112,7 @@ theorem gauge_orbit_affine_normalized_integral
     (c : Fin n → ℝ) (w : (Fin n → ℝ) → ℝ)
     (hw : (∫ y, w y) = 1) :
     (∫ g, w (L g + c)) = |LinearMap.det L.toLinearMap|⁻¹ := by
-  apply eq_inv_of_mul_eq_one_left
-  simpa [mul_comm] using affine_faddeevPopov_insertion MeasureTheory.volume L c w hw
+  sorry
 
 /-! Combining the normalized affine integral with the ghost insertion leaves
 only the orientation sign of the gauge slice. -/
@@ -133,8 +124,7 @@ theorem gauge_orbit_affine_ghost_orientation_normalized
       (fun i j => LinearMap.toMatrix' L.toLinearMap i j)) *
       |LinearMap.det L.toLinearMap|⁻¹ =
         if 0 < LinearMap.det L.toLinearMap then 1 else -1 := by
-  rw [← gauge_orbit_affine_normalized_integral L c w hw]
-  exact ghost_affine_insertion L c w hw
+  sorry
 
 /-- Finite-dimensional parent bridge: the normalized affine orbit integral and
     square-zero BRST polynomial sector hold together in one explicit contract. -/
@@ -156,9 +146,7 @@ theorem gauge_orbit_brst_affine_normalized_bridge
     (hWords : ∀ i ∈ terms, ∀ x ∈ words i, x = a ∨ x = b ∨ x = cGhost) :
     (∫ g, w (L g + c)) = |LinearMap.det L.toLinearMap|⁻¹ ∧
       s (s (∑ i ∈ terms, coeff i • (words i).prod)) = 0 := by
-  exact ⟨gauge_orbit_affine_normalized_integral L c w hw,
-    brst_gauge_polynomial_square s graded hDegree hLeibniz terms words coeff a b cGhost
-      ha hb hc hA hB hC hUnit hWords⟩
+  sorry
 
 end Coelestis.QuantumFieldTheory
 

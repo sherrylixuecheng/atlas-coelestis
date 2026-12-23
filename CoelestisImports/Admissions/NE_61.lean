@@ -1,8 +1,7 @@
-import StochasticCalculus.ItoConstruction
+import StochasticCalculus.DoleansDade
 
 /-!
-# NE-61 · Natural-filtration Itô integral
+# NE-61 · Doléans-Dade exponential of Brownian motion is a martingale
 
-lean-stochastic-calculus (pin bde83968) proves the isometry, inner-product preservation and zero
-mean of `naturalItoIntegral` on predictable L².
+lean-stochastic-calculus (pin bde83968), deterministic-bracket case.
 -/

@@ -24,38 +24,38 @@ namespace Coelestis.Nonequilibrium.Test
 open Finset
 
 /-- Reversible three-state chain. -/
-def kRev : Fin 3 → Fin 3 → ℝ := ![![0, 2, 3], ![1, 0, 3], ![1, 2, 0]]
+private def kRev : Fin 3 → Fin 3 → ℝ := ![![0, 2, 3], ![1, 0, 3], ![1, 2, 0]]
 
 /-- Cyclic three-state chain with drift `0 → 1 → 2 → 0`. -/
-def kCyc : Fin 3 → Fin 3 → ℝ := ![![0, 2, 1], ![1, 0, 2], ![2, 1, 0]]
+private def kCyc : Fin 3 → Fin 3 → ℝ := ![![0, 2, 1], ![1, 0, 2], ![2, 1, 0]]
 
 /-- The triangle `0 → 1 → 2 → 0` (only `c 0, …, c 3` are used). -/
-def triangle : ℕ → Fin 3 := fun t => if t = 1 then 1 else if t = 2 then 2 else 0
+private def triangle : ℕ → Fin 3 := fun t => if t = 1 then 1 else if t = 2 then 2 else 0
 
-theorem kRev_nonneg : ∀ i j, 0 ≤ kRev i j := by
+private theorem kRev_nonneg : ∀ i j, 0 ≤ kRev i j := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num [kRev]
 
-theorem kRev_rev : ∀ i j, kRev i j = 0 ↔ kRev j i = 0 := by
+private theorem kRev_rev : ∀ i j, kRev i j = 0 ↔ kRev j i = 0 := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num [kRev]
 
-theorem kRev_irr : ∀ i, Relation.ReflTransGen (fun a b => 0 < kRev a b) 0 i := by
+private theorem kRev_irr : ∀ i, Relation.ReflTransGen (fun a b => 0 < kRev a b) 0 i := by
   intro i; fin_cases i
   · exact Relation.ReflTransGen.refl
   · exact Relation.ReflTransGen.single (by norm_num [kRev])
   · exact Relation.ReflTransGen.single (by norm_num [kRev])
 
-theorem kCyc_nonneg : ∀ i j, 0 ≤ kCyc i j := by
+private theorem kCyc_nonneg : ∀ i j, 0 ≤ kCyc i j := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num [kCyc]
 
-theorem kCyc_rev : ∀ i j, kCyc i j = 0 ↔ kCyc j i = 0 := by
+private theorem kCyc_rev : ∀ i j, kCyc i j = 0 ↔ kCyc j i = 0 := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num [kCyc]
 
 /-- Test 1: `π = (1, 2, 3)` is in detailed balance for `kRev`. -/
-theorem kRev_detailedBalance : ∀ i j, ![(1 : ℝ), 2, 3] i * kRev i j = ![(1 : ℝ), 2, 3] j * kRev j i := by
+private theorem kRev_detailedBalance : ∀ i j, ![(1 : ℝ), 2, 3] i * kRev i j = ![(1 : ℝ), 2, 3] j * kRev j i := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num [kRev]
 
 /-- Test 1: hence `kRev` satisfies the Kolmogorov cycle condition. -/
-theorem kRev_cycle : KolmogorovCycleCondition kRev :=
+private theorem kRev_cycle : KolmogorovCycleCondition kRev :=
   (kolmogorov_criterion kRev kRev_nonneg kRev_rev).mp
     ⟨_, fun i => by fin_cases i <;> norm_num, kRev_detailedBalance⟩
 
@@ -81,7 +81,7 @@ example : ∃ π : Fin 3 → ℝ, (∀ i, 0 < π i) ∧ (∀ i j, π i * kRev i 
   · simp; linarith
 
 /-- Test 3: the triangle of the cyclic chain has forward product `8` and backward product `1`. -/
-theorem kCyc_triangle : pathForward kCyc triangle 3 = 8 ∧ pathBackward kCyc triangle 3 = 1 := by
+private theorem kCyc_triangle : pathForward kCyc triangle 3 = 8 ∧ pathBackward kCyc triangle 3 = 1 := by
   constructor <;> simp [pathForward, pathBackward, prod_range_succ, triangle, kCyc]
   norm_num
 

@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import CoelestisShared.RealElementary
 
 /-!
 # PT-07 · Landau theory of phase transitions (proof)
@@ -199,33 +200,6 @@ theorem landauMinFreeEnergy_eq {a b₀ Tc c : ℝ} (hc : 0 < c) (hb₀ : 0 < b�
   · rw [min_eq_left (by linarith)]; ring
   · rw [min_eq_right (by linarith)]; ring
 
-/-- Derivative of `x ↦ min(x, 0)²` is `2 min(x, 0)`, including at the kink `x = 0`. -/
-private theorem hasDerivAt_min_sq (x : ℝ) :
-    HasDerivAt (fun y : ℝ => (min y 0) ^ 2) (2 * min x 0) x := by
-  rcases lt_trichotomy x 0 with hx | hx | hx
-  · have h : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by simpa using hasDerivAt_pow 2 x
-    rw [min_eq_left hx.le]
-    apply h.congr_of_eventuallyEq
-    filter_upwards [Iio_mem_nhds hx] with y hy
-    rw [min_eq_left (le_of_lt hy)]
-  · subst hx
-    have h1 : HasDerivWithinAt (fun y : ℝ => (min y 0) ^ 2) 0 (Iic 0) 0 := by
-      have h : HasDerivAt (fun y : ℝ => y ^ 2) 0 0 := by simpa using hasDerivAt_pow 2 (0 : ℝ)
-      refine h.hasDerivWithinAt.congr (fun y hy => ?_) (by simp)
-      rw [min_eq_left (mem_Iic.mp hy)]
-    have h2 : HasDerivWithinAt (fun y : ℝ => (min y 0) ^ 2) 0 (Ici 0) 0 := by
-      refine (hasDerivAt_const (0 : ℝ) (0 : ℝ)).hasDerivWithinAt.congr (fun y hy => ?_) (by simp)
-      rw [min_eq_right (mem_Ici.mp hy)]; ring
-    have h3 := h1.union h2
-    rw [Iic_union_Ici, hasDerivWithinAt_univ] at h3
-    simpa using h3
-  · rw [min_eq_right hx.le]
-    have h : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 x := hasDerivAt_const x 0
-    rw [show (2 : ℝ) * 0 = 0 by ring]
-    apply h.congr_of_eventuallyEq
-    filter_upwards [Ioi_mem_nhds hx] with y hy
-    rw [min_eq_right (le_of_lt hy)]; ring
-
 /-- Derivative of `x ↦ min(x, 0)` away from `0`. -/
 private theorem hasDerivAt_min_zero {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun y : ℝ => min y 0) (if x < 0 then 1 else 0) x := by
@@ -248,7 +222,7 @@ private theorem hasDerivAt_landauMinFreeEnergy' {a b₀ Tc c : ℝ} (hc : 0 < c)
     funext (landauMinFreeEnergy_eq_min hc hb₀)
   rw [hfun]
   have hin : HasDerivAt (fun x : ℝ => x - Tc) 1 T := (hasDerivAt_id' T).sub_const Tc
-  have h' := (hasDerivAt_min_sq (T - Tc)).comp T hin
+  have h' := (CoelestisShared.RealElementary.hasDerivAt_min_sq (T - Tc)).comp T hin
   have h : HasDerivAt (fun T => (min (T - Tc) 0) ^ 2) (2 * min (T - Tc) 0 * 1) T := h'
   have h2 := (h.const_mul (b₀ ^ 2 / (4 * c))).const_sub a
   exact h2.congr_deriv (by field_simp; ring)

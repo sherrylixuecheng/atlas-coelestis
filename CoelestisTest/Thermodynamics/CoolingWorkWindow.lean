@@ -1,6 +1,6 @@
 import Coelestis.Thermodynamics.CoolingWorkWindow
 
-/-! # TH-23 · A ladder with exactly three accessible ground levels -/
+/-! # TH-35 · A ladder with exactly three accessible ground levels -/
 
 set_option autoImplicit false
 

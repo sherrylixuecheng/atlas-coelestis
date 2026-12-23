@@ -1,5 +1,4 @@
-import Physlib.ClassicalMechanics.DampedHarmonicOscillator.Solution
-import Physlib.ClassicalMechanics.HarmonicOscillator.Solution.Basic
+import CoelestisShared.Physlib.Mechanics
 
 /-!
 # Transient decay of the damped oscillator and its undamped limit (statement)

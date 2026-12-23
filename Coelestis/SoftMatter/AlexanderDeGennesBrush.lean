@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Alexander–de Gennes polymer brush height h* ∝ N σ^{1/3} a^{5/3}
+# PS-66 · Alexander–de Gennes polymer brush height h* ∝ N σ^{1/3} a^{5/3}
 
 **Theory.** Chains of `N` monomers of size `a` are end-grafted to a flat surface at grafting
 density `σ` (chains per unit area) in a good solvent. In the Alexander–de Gennes picture every

@@ -20,7 +20,7 @@ open scoped TensorProduct
 open Coelestis.AMOPhysics PhyslibAlpha.Sl2 PhyslibAlpha.Sl2.AngularMomentumRepresentation
 
 /-- A spin-0 angular momentum on `ℂ`: all three components are zero. -/
-def spinZero : AngularMomentumRepresentation ℂ where
+private def spinZero : AngularMomentumRepresentation ℂ where
   Jx := 0
   Jy := 0
   Jz := 0
@@ -28,10 +28,10 @@ def spinZero : AngularMomentumRepresentation ℂ where
   comm_yz := by simp
   comm_zx := by simp
 
-lemma spinZero_comp (i : Fin 3) : angComp spinZero i = 0 := by
+private lemma spinZero_comp (i : Fin 3) : angComp spinZero i = 0 := by
   fin_cases i <;> rfl
 
-lemma spinZero_Jsq : spinZero.Jsq = 0 := by simp [Jsq, spinZero]
+private lemma spinZero_Jsq : spinZero.Jsq = 0 := by simp [Jsq, spinZero]
 
 /-- Test 1: `²S_{1/2}` has `g_J = 2`. -/
 example : landeGFactor 1 2 (1 / 2) 0 (1 / 2) = 2 := by norm_num [landeGFactor]

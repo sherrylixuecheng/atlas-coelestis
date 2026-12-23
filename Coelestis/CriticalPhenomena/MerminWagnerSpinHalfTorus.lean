@@ -1,9 +1,10 @@
 import Coelestis.CriticalPhenomena.MerminWagnerTorusFourier
 import Coelestis.CriticalPhenomena.MerminWagnerOperatorModes
 import Coelestis.CriticalPhenomena.MerminWagnerSquareFixedField
+import CertifiedGaps.Transfer.PiTensor
 
 /-!
-# CP-11 · Spin-half square torus and the zero-field magnetization limit
+# CP-91 (part of CP-11) · Spin-half square torus and the zero-field magnetization limit
 
 In a common energy basis the local spin matrices obey the spin commutators
 and the spin-half square identities. Positivity of Hermitian squares
@@ -12,6 +13,15 @@ orthogonality supplies the transverse intensity of the same modes.
 The finite-volume estimate passes to any existing fixed-field
 thermodynamic magnetization limit and forces its zero-field limit to
 vanish. Existence of the fixed-field thermodynamic limit is an input.
+
+`square_spin_half_exists` shows the hypotheses are met by the genuine model:
+spin-½ matrices embedded on each site of `(ZMod L × ZMod L) → Fin 2`, the
+Hamiltonian diagonalized by its eigenvector unitary, and normalized Gibbs weights.
+So the headline theorem applies to the actual square-torus family (owner
+decision 2026-12-22, CP-91).
+
+CP-91.4 (`square_spin_half_pinned`): `X`, `Y`, `Z` are pinned to the Pauli embeddings `σ/2`
+up to one common unitary that diagonalizes the Hamiltonian.
 -/
 
 set_option autoImplicit false
@@ -326,5 +336,404 @@ theorem mw_square_spin_half_zero_field (β : ℝ) (hβ : 0 < β)
       (show 0 ≤ (n : ℝ) - 1 by linarith), Real.pi_gt_three]
   exact ⟨div_pos (by positivity) hden, hfine, hcut,
     mw_square_spin_half_finite (S n b) hβ hb n (Nat.lt_succ_self n)⟩
+
+open CertifiedGaps
+
+/-! The CP-91.4 Pauli embeddings are declared here, before any other `ℂ`-valued literal `2`,
+so that their elaborated values match the statement file declaration for declaration. -/
+
+/-- The Pauli matrix `σˣ`. -/
+noncomputable def mwPauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- The Pauli matrix `σʸ`. -/
+noncomputable def mwPauliY : Matrix (Fin 2) (Fin 2) ℂ := !![0, -Complex.I; Complex.I, 0]
+
+/-- The Pauli matrix `σᶻ`. -/
+noncomputable def mwPauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
+
+section PinnedSites
+
+variable {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+
+/-- The one-site matrix `A` acting on site `x` of `Λ → Fin 2`, the identity elsewhere. -/
+noncomputable def mwPauliSite (x : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  CertifiedGaps.piTensor fun i => if i = x then A else 1
+
+/-- The spin-½ operator `σˣ_x / 2` at site `x`. -/
+noncomputable def mwPinnedSpinX (x : Λ) : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  (1/2 : ℂ) • mwPauliSite x mwPauliX
+
+/-- The spin-½ operator `σʸ_x / 2` at site `x`. -/
+noncomputable def mwPinnedSpinY (x : Λ) : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  (1/2 : ℂ) • mwPauliSite x mwPauliY
+
+/-- The spin-½ operator `σᶻ_x / 2` at site `x`. -/
+noncomputable def mwPinnedSpinZ (x : Λ) : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  (1/2 : ℂ) • mwPauliSite x mwPauliZ
+
+end PinnedSites
+
+/-! ### The genuine spin-½ square torus
+
+Port of the ring construction in `MerminWagnerSpinHalfRing` to an arbitrary
+finite site set: spin-½ matrices are embedded on each site of the tensor-product
+space `Λ → Fin 2`, and the Hamiltonian is diagonalized by its eigenvector unitary. -/
+
+private noncomputable def sqSx : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1/2; 1/2, 0]
+private noncomputable def sqSy : Matrix (Fin 2) (Fin 2) ℂ := !![0, -Complex.I/2; Complex.I/2, 0]
+private noncomputable def sqSz : Matrix (Fin 2) (Fin 2) ℂ := !![1/2, 0; 0, -1/2]
+
+private theorem sqSx_herm : sqSxᴴ = sqSx := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sqSx, conjTranspose_apply]
+
+private theorem sqSy_herm : sqSyᴴ = sqSy := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sqSy, conjTranspose_apply, Complex.conj_I]
+
+private theorem sqSz_herm : sqSzᴴ = sqSz := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sqSz, conjTranspose_apply]
+
+private theorem sqSy_sq : sqSy * sqSy = ((1/4 : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sqSy, Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+
+private theorem sqSz_sq : sqSz * sqSz = ((1/4 : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sqSz, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+private theorem sqSxy : sqSx * sqSy - sqSy * sqSx = Complex.I • sqSz := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sqSx, sqSy, sqSz] <;> ring
+
+private theorem sqSxz : sqSx * sqSz - sqSz * sqSx = (-Complex.I) • sqSy := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sqSx, sqSy, sqSz] <;> ring_nf <;>
+      simp [Complex.I_sq] <;> ring
+
+section SquareSites
+
+variable {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+
+/-- The operator `A` on site `j`, the identity elsewhere. -/
+private noncomputable def sqSite (j : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  piTensor fun i => if i = j then A else 1
+
+private theorem sqSite_apply (j : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) (σ τ : Λ → Fin 2) :
+    sqSite j A σ τ =
+      A (σ j) (τ j) * ∏ i ∈ Finset.univ.erase j, (1 : Matrix (Fin 2) (Fin 2) ℂ) (σ i) (τ i) := by
+  rw [sqSite, piTensor_apply, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j),
+    ite_eq_left_of_eq_true _ _ (eq_self j)]
+  congr 1
+  exact Finset.prod_congr rfl fun i hi => by
+    rw [ite_eq_right_of_eq_false _ _ (eq_false (Finset.ne_of_mem_erase hi))]
+
+private theorem sqSite_sub (j : Λ) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    sqSite j (A - B) = sqSite j A - sqSite j B := by
+  ext σ τ
+  simp only [sqSite_apply, Matrix.sub_apply, sub_mul]
+
+private theorem sqSite_smul (j : Λ) (c : ℂ) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    sqSite j (c • A) = c • sqSite j A := by
+  ext σ τ
+  simp only [sqSite_apply, Matrix.smul_apply, smul_eq_mul, mul_assoc]
+
+private theorem sqSite_one (j : Λ) :
+    sqSite j (1 : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
+  rw [sqSite]
+  simp only [ite_self]
+  exact piTensor_one
+
+private theorem sqSite_mul_same (j : Λ) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    sqSite j A * sqSite j B = sqSite j (A * B) := by
+  rw [sqSite, sqSite, sqSite, piTensor_mul]
+  congr 1
+  funext i
+  split_ifs <;> simp
+
+private theorem sqSite_comm {i j : Λ} (hij : i ≠ j) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    sqSite i A * sqSite j B = sqSite j B * sqSite i A := by
+  rw [sqSite, sqSite, piTensor_mul, piTensor_mul]
+  congr 1
+  funext k
+  by_cases hk : k = i
+  · subst hk
+    simp [hij]
+  · by_cases hk' : k = j
+    · subst hk'
+      simp [hk]
+    · simp [hk, hk']
+
+private theorem sqSite_comm_self (A : Matrix (Fin 2) (Fin 2) ℂ) (i j : Λ) :
+    sqSite i A * sqSite j A = sqSite j A * sqSite i A := by
+  by_cases hij : i = j
+  · rw [hij]
+  · exact sqSite_comm hij A A
+
+private theorem sqSite_conjTranspose (j : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    (sqSite j A)ᴴ = sqSite j Aᴴ := by
+  ext σ τ
+  simp only [sqSite, piTensor_apply, conjTranspose_apply, star_prod]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  split_ifs
+  · rfl
+  · rw [← conjTranspose_apply, conjTranspose_one]
+
+private theorem sqSite_lie (i j : Λ) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    ⁅sqSite i A, sqSite j B⁆ = if i = j then sqSite j (A * B - B * A) else 0 := by
+  rw [Ring.lie_def]
+  split_ifs with hij
+  · rw [hij, sqSite_mul_same, sqSite_mul_same, sqSite_sub]
+  · rw [sqSite_comm hij, sub_self]
+
+private theorem sq_sites :
+    MWSpinSites (fun j : Λ => sqSite j sqSx) (fun j => sqSite j sqSy)
+      (fun j => sqSite j sqSz) where
+  herm i := by rw [sqSite_conjTranspose, sqSx_herm]
+  xx i j := by
+    rw [sqSite_lie]
+    split_ifs
+    · rw [sub_self, ← sub_self (sqSite j (0 : Matrix (Fin 2) (Fin 2) ℂ)), ← sqSite_sub,
+        sub_self]
+    · rfl
+  xy i := by rw [sqSite_lie, ite_eq_left_of_eq_true _ _ (eq_self i), sqSxy, sqSite_smul]
+  xz i := by rw [sqSite_lie, ite_eq_left_of_eq_true _ _ (eq_self i), sqSxz, sqSite_smul]
+  xy_off i j hij := by rw [sqSite_lie, ite_eq_right_of_eq_false _ _ (eq_false hij)]
+  xz_off i j hij := by rw [sqSite_lie, ite_eq_right_of_eq_false _ _ (eq_false hij)]
+
+private theorem sqSite_bond_herm (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : Aᴴ = A) (v w : Λ) :
+    (sqSite v A * sqSite w A)ᴴ = sqSite v A * sqSite w A := by
+  rw [conjTranspose_mul, sqSite_conjTranspose, sqSite_conjTranspose, hA, sqSite_comm_self]
+
+end SquareSites
+
+private theorem sq_hamiltonian_herm {L : ℕ} [NeZero L] (b : ℝ) :
+    (mwSquareSpinHamiltonian (fun j : V[L] => sqSite j sqSx) (fun j => sqSite j sqSy)
+      (fun j => sqSite j sqSz) b).IsHermitian := by
+  show (mwSquareSpinHamiltonian _ _ _ b)ᴴ = mwSquareSpinHamiltonian _ _ _ b
+  rw [mwSquareSpinHamiltonian, conjTranspose_add, conjTranspose_add, conjTranspose_sum,
+    conjTranspose_sum, conjTranspose_sum]
+  refine congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_
+  · refine Finset.sum_congr rfl fun v _ => ?_
+    rw [conjTranspose_neg, conjTranspose_add, conjTranspose_add]
+    simp only [sqSite_bond_herm sqSx sqSx_herm, sqSite_bond_herm sqSy sqSy_herm,
+      sqSite_bond_herm sqSz sqSz_herm]
+  · refine Finset.sum_congr rfl fun v _ => ?_
+    rw [conjTranspose_neg, conjTranspose_add, conjTranspose_add]
+    simp only [sqSite_bond_herm sqSx sqSx_herm, sqSite_bond_herm sqSy sqSy_herm,
+      sqSite_bond_herm sqSz sqSz_herm]
+  · refine Finset.sum_congr rfl fun v _ => ?_
+    rw [conjTranspose_smul, conjTranspose_neg, sqSite_conjTranspose, sqSz_herm,
+      Complex.star_def, Complex.conj_ofReal]
+
+/-- The genuine spin-½ Heisenberg square torus of side n + 1 in an eigenbasis of its
+Hamiltonian, with normalized Gibbs weights: non-vacuity of `MWSquareSpinHalf`. This
+supplies the family to which `mw_square_spin_half_zero_field` applies. -/
+theorem square_spin_half_exists (n : ℕ) (β b : ℝ) :
+    Nonempty (MWSquareSpinHalf (n + 1) β b (ZMod (n + 1) × ZMod (n + 1) → Fin 2)) := by
+  let ι' := ZMod (n + 1) × ZMod (n + 1) → Fin 2
+  let H := mwSquareSpinHamiltonian (fun j : V[n + 1] => sqSite j sqSx)
+    (fun j => sqSite j sqSy) (fun j => sqSite j sqSz) b
+  have hH : H.IsHermitian := sq_hamiltonian_herm b
+  let c := (Unitary.conjStarAlgAut ℂ (Matrix ι' ι' ℂ) hH.eigenvectorUnitary).symm
+  have hc (A : Matrix ι' ι' ℂ) (hA : Aᴴ = A) : (c A)ᴴ = c A := by
+    rw [← Matrix.star_eq_conjTranspose, ← map_star, Matrix.star_eq_conjTranspose, hA]
+  have hcLie (A B : Matrix ι' ι' ℂ) : ⁅c A, c B⁆ = c ⁅A, B⁆ := by
+    rw [Ring.lie_def, Ring.lie_def, map_sub, map_mul, map_mul]
+  have hsq (A : Matrix ι' ι' ℂ) (hA : A * A = (1/4 : ℝ) • (1 : Matrix ι' ι' ℂ)) :
+      c A * c A = (1/4 : ℝ) • (1 : Matrix ι' ι' ℂ) := by
+    rw [← map_mul, hA, ← Complex.coe_smul, map_smul, map_one, Complex.coe_smul]
+  have hSq (s : Matrix (Fin 2) (Fin 2) ℂ)
+      (hs : s * s = ((1/4 : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) (j : V[n + 1]) :
+      sqSite j s * sqSite j s = (1/4 : ℝ) • (1 : Matrix ι' ι' ℂ) := by
+    rw [sqSite_mul_same, hs, sqSite_smul, sqSite_one, Complex.coe_smul]
+  let s := sq_sites (Λ := V[n + 1])
+  let E := hH.eigenvalues
+  let Zs := ∑ j, Real.exp (-β * E j)
+  have hZs : 0 < Zs := Finset.sum_pos (fun j _ => Real.exp_pos _) Finset.univ_nonempty
+  have hEnergy : mwSquareSpinHamiltonian (fun j => c (sqSite j sqSx))
+      (fun j => c (sqSite j sqSy)) (fun j => c (sqSite j sqSz)) b =
+        diagonal (fun i => (E i : ℂ)) := by
+    have h1 : mwSquareSpinHamiltonian (fun j => c (sqSite j sqSx))
+        (fun j => c (sqSite j sqSy)) (fun j => c (sqSite j sqSz)) b = c H := by
+      simp only [H, mwSquareSpinHamiltonian, map_add, map_sum, map_neg, map_mul, map_smul]
+    rw [h1]
+    exact (congrArg c hH.spectral_theorem).trans (StarAlgEquiv.symm_apply_apply _ _)
+  refine ⟨⟨fun j => c (sqSite j sqSx), fun j => c (sqSite j sqSy),
+    fun j => c (sqSite j sqSz), ?_,
+    fun i => hc _ (by rw [sqSite_conjTranspose, sqSy_herm]),
+    fun i => hc _ (by rw [sqSite_conjTranspose, sqSz_herm]),
+    fun i => hsq _ (hSq sqSy sqSy_sq i), fun i => hsq _ (hSq sqSz sqSz_sq i),
+    E, fun i => Real.exp (-β * E i) / Zs, fun i => div_pos (Real.exp_pos _) hZs,
+    by rw [← Finset.sum_div, div_self hZs.ne'], fun i j => ?_, hEnergy⟩⟩
+  · exact
+      { herm := fun i => hc _ (s.herm i)
+        xx := fun i j => by rw [hcLie, s.xx, map_zero]
+        xy := fun i => by rw [hcLie, s.xy, map_smul]
+        xz := fun i => by rw [hcLie, s.xz, map_smul]
+        xy_off := fun i j hij => by rw [hcLie, s.xy_off i j hij, map_zero]
+        xz_off := fun i j hij => by rw [hcLie, s.xz_off i j hij, map_zero] }
+  · rw [div_div_div_cancel_right₀ hZs.ne', ← Real.exp_sub, Real.log_exp]
+    ring
+
+/-! ### CP-91.4: the spin operators pinned to Pauli embeddings
+
+`mwPauliSite x A` is the one-site matrix `A` on site `x` of `Λ → Fin 2`, the identity elsewhere;
+the pinned spin operators are `σ^a_x / 2`. `square_spin_half_pinned` gives an instance of
+`MWSquareSpinHalf` whose `X`, `Y`, `Z` are these operators conjugated by one unitary that
+diagonalizes the Hamiltonian. The change of basis is forced by the energy-basis field once
+`L ≥ 2`. Written by Claude Opus 5.5 medium. -/
+
+local notation "Cfg[" L "]" => ZMod L × ZMod L → Fin 2
+
+private theorem sqSx_sq : sqSx * sqSx = ((1/4 : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sqSx, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+private theorem half_pauli_x : (1/2 : ℂ) • mwPauliX = sqSx := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [mwPauliX, sqSx] <;> ring
+
+private theorem half_pauli_y : (1/2 : ℂ) • mwPauliY = sqSy := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [mwPauliY, sqSy] <;> ring
+
+private theorem half_pauli_z : (1/2 : ℂ) • mwPauliZ = sqSz := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [mwPauliZ, sqSz] <;> ring
+
+section PinnedSites
+
+variable {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+
+private theorem mw_site_eq (x : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    mwPauliSite x A = sqSite x A := rfl
+
+private theorem pinned_x (x : Λ) : mwPinnedSpinX x = sqSite x sqSx := by
+  rw [mwPinnedSpinX, mw_site_eq, ← sqSite_smul, half_pauli_x]
+
+private theorem pinned_y (x : Λ) : mwPinnedSpinY x = sqSite x sqSy := by
+  rw [mwPinnedSpinY, mw_site_eq, ← sqSite_smul, half_pauli_y]
+
+private theorem pinned_z (x : Λ) : mwPinnedSpinZ x = sqSite x sqSz := by
+  rw [mwPinnedSpinZ, mw_site_eq, ← sqSite_smul, half_pauli_z]
+
+private theorem pin_site_spin_sq (s : Matrix (Fin 2) (Fin 2) ℂ)
+    (hs : s * s = ((1/4 : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) (j : Λ) :
+    sqSite j s * sqSite j s = (1/4 : ℝ) • (1 : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ) := by
+  rw [sqSite_mul_same, hs, sqSite_smul, sqSite_one, Complex.coe_smul]
+
+/-- Operators on distinct sites commute. -/
+theorem mw_pauli_site_comm {i j : Λ} (hij : i ≠ j) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    mwPauliSite i A * mwPauliSite j B = mwPauliSite j B * mwPauliSite i A := by
+  simp only [mw_site_eq]
+  exact sqSite_comm hij A B
+
+/-- A one-site involution stays an involution at every site: `σ² = 1` gives `σ_x² = 1`. -/
+theorem mw_pauli_site_sq (j : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A * A = 1) :
+    mwPauliSite j A * mwPauliSite j A = 1 := by
+  simp only [mw_site_eq]
+  rw [sqSite_mul_same, hA, sqSite_one]
+
+/-- The pinned operators `σ^a_x / 2` satisfy the spin-½ relations used by Mermin–Wagner:
+Hermitian `X`, commuting `X`'s, the on-site commutators and off-site commutation. -/
+theorem mw_pinned_spin_sites :
+    MWSpinSites (mwPinnedSpinX (Λ := Λ)) mwPinnedSpinY mwPinnedSpinZ := by
+  have hX : (mwPinnedSpinX : Λ → _) = fun j => sqSite j sqSx := funext pinned_x
+  have hY : (mwPinnedSpinY : Λ → _) = fun j => sqSite j sqSy := funext pinned_y
+  have hZ : (mwPinnedSpinZ : Λ → _) = fun j => sqSite j sqSz := funext pinned_z
+  rw [hX, hY, hZ]
+  exact sq_sites
+
+/-- Each pinned spin component squares to `1/4` at every site. -/
+theorem mw_pinned_spin_square (x : Λ) :
+    mwPinnedSpinX x * mwPinnedSpinX x = (1/4 : ℝ) • (1 : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ) ∧
+    mwPinnedSpinY x * mwPinnedSpinY x = (1/4 : ℝ) • (1 : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ) ∧
+    mwPinnedSpinZ x * mwPinnedSpinZ x = (1/4 : ℝ) • (1 : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ) := by
+  rw [pinned_x, pinned_y, pinned_z]
+  exact ⟨pin_site_spin_sq sqSx sqSx_sq x, pin_site_spin_sq sqSy sqSy_sq x,
+    pin_site_spin_sq sqSz sqSz_sq x⟩
+
+end PinnedSites
+
+/-- **CP-91.4.** For every side `n + 1`, `β` and `b`, `MWSquareSpinHalf` has an instance whose
+`X`, `Y`, `Z` are the pinned spin-½ operators `σ^a_x / 2` on the tensor-product space, all
+conjugated by one unitary `U`; the same `U` diagonalizes the pinned Heisenberg Hamiltonian
+with the instance's energies on the diagonal. -/
+theorem square_spin_half_pinned (n : ℕ) (β b : ℝ) :
+    ∃ (S : MWSquareSpinHalf (n + 1) β b (Cfg[n + 1]))
+      (U : Matrix.unitaryGroup (Cfg[n + 1]) ℂ),
+      (∀ x : V[n + 1],
+        S.X x = star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) * mwPinnedSpinX x *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) ∧
+        S.Y x = star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) * mwPinnedSpinY x *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) ∧
+        S.Z x = star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) * mwPinnedSpinZ x *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ)) ∧
+      star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) *
+          mwSquareSpinHamiltonian (mwPinnedSpinX (Λ := V[n + 1]))
+            (mwPinnedSpinY (Λ := V[n + 1])) (mwPinnedSpinZ (Λ := V[n + 1])) b *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) =
+        diagonal (fun i => (S.E i : ℂ)) := by
+  let ι' := Cfg[n + 1]
+  let H := mwSquareSpinHamiltonian (fun j : V[n + 1] => sqSite j sqSx)
+    (fun j => sqSite j sqSy) (fun j => sqSite j sqSz) b
+  have hH : H.IsHermitian := sq_hamiltonian_herm b
+  let U := hH.eigenvectorUnitary
+  let c := (Unitary.conjStarAlgAut ℂ (Matrix ι' ι' ℂ) U).symm
+  have hcApply (A : Matrix ι' ι' ℂ) :
+      c A = star (U : Matrix ι' ι' ℂ) * A * (U : Matrix ι' ι' ℂ) := by
+    first
+      | rfl
+      | simp only [c, Unitary.conjStarAlgAut_symm_apply, Unitary.coe_star]
+  have hc (A : Matrix ι' ι' ℂ) (hA : Aᴴ = A) : (c A)ᴴ = c A := by
+    rw [← Matrix.star_eq_conjTranspose, ← map_star, Matrix.star_eq_conjTranspose, hA]
+  have hcLie (A B : Matrix ι' ι' ℂ) : ⁅c A, c B⁆ = c ⁅A, B⁆ := by
+    rw [Ring.lie_def, Ring.lie_def, map_sub, map_mul, map_mul]
+  have hsq (A : Matrix ι' ι' ℂ) (hA : A * A = (1/4 : ℝ) • (1 : Matrix ι' ι' ℂ)) :
+      c A * c A = (1/4 : ℝ) • (1 : Matrix ι' ι' ℂ) := by
+    rw [← map_mul, hA, ← Complex.coe_smul, map_smul, map_one, Complex.coe_smul]
+  let s := sq_sites (Λ := V[n + 1])
+  let E := hH.eigenvalues
+  let Zs := ∑ j, Real.exp (-β * E j)
+  have hZs : 0 < Zs := Finset.sum_pos (fun j _ => Real.exp_pos _) Finset.univ_nonempty
+  have hDiag : c H = diagonal (fun i => (E i : ℂ)) :=
+    (congrArg c hH.spectral_theorem).trans (StarAlgEquiv.symm_apply_apply _ _)
+  have hEnergy : mwSquareSpinHamiltonian (fun j => c (sqSite j sqSx))
+      (fun j => c (sqSite j sqSy)) (fun j => c (sqSite j sqSz)) b =
+        diagonal (fun i => (E i : ℂ)) := by
+    have h1 : mwSquareSpinHamiltonian (fun j => c (sqSite j sqSx))
+        (fun j => c (sqSite j sqSy)) (fun j => c (sqSite j sqSz)) b = c H := by
+      simp only [H, mwSquareSpinHamiltonian, map_add, map_sum, map_neg, map_mul, map_smul]
+    rw [h1]
+    exact hDiag
+  have hSites : MWSpinSites (fun j : V[n + 1] => c (sqSite j sqSx))
+      (fun j => c (sqSite j sqSy)) (fun j => c (sqSite j sqSz)) :=
+    { herm := fun i => hc _ (s.herm i)
+      xx := fun i j => by rw [hcLie, s.xx, map_zero]
+      xy := fun i => by rw [hcLie, s.xy, map_smul]
+      xz := fun i => by rw [hcLie, s.xz, map_smul]
+      xy_off := fun i j hij => by rw [hcLie, s.xy_off i j hij, map_zero]
+      xz_off := fun i j hij => by rw [hcLie, s.xz_off i j hij, map_zero] }
+  have hGibbs : ∀ i j, Real.log ((Real.exp (-β * E i) / Zs) / (Real.exp (-β * E j) / Zs)) =
+      β * (E j - E i) := by
+    intro i j
+    rw [div_div_div_cancel_right₀ hZs.ne', ← Real.exp_sub, Real.log_exp]
+    ring
+  have hfX : (mwPinnedSpinX : V[n + 1] → Matrix ι' ι' ℂ) = fun j => sqSite j sqSx :=
+    funext pinned_x
+  have hfY : (mwPinnedSpinY : V[n + 1] → Matrix ι' ι' ℂ) = fun j => sqSite j sqSy :=
+    funext pinned_y
+  have hfZ : (mwPinnedSpinZ : V[n + 1] → Matrix ι' ι' ℂ) = fun j => sqSite j sqSz :=
+    funext pinned_z
+  refine ⟨⟨fun j => c (sqSite j sqSx), fun j => c (sqSite j sqSy),
+    fun j => c (sqSite j sqSz), hSites,
+    fun i => hc _ (by rw [sqSite_conjTranspose, sqSy_herm]),
+    fun i => hc _ (by rw [sqSite_conjTranspose, sqSz_herm]),
+    fun i => hsq _ (pin_site_spin_sq sqSy sqSy_sq i), fun i => hsq _ (pin_site_spin_sq sqSz sqSz_sq i),
+    E, fun i => Real.exp (-β * E i) / Zs, fun i => div_pos (Real.exp_pos _) hZs,
+    by rw [← Finset.sum_div, div_self hZs.ne'], hGibbs, hEnergy⟩, U, fun x => ?_, ?_⟩
+  · exact ⟨(hcApply (sqSite x sqSx)).trans (by rw [pinned_x x]),
+      (hcApply (sqSite x sqSy)).trans (by rw [pinned_y x]),
+      (hcApply (sqSite x sqSz)).trans (by rw [pinned_z x])⟩
+  · rw [hfX, hfY, hfZ]
+    exact (hcApply H).symm.trans hDiag
 
 end Coelestis.CriticalPhenomena

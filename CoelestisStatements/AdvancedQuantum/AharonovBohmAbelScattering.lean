@@ -38,35 +38,7 @@ theorem ab_abel_partial_waves_sum {α r : ℝ} (hα : 0 ≤ α) (hα₁ : α ≤
       (Complex.exp (-(↑(Real.pi * α) : ℂ) * I) - 1) * (1 - (r : ℂ) * z⁻¹)⁻¹ +
       (Complex.exp ((↑(Real.pi * α) : ℂ) * I) - 1) *
         ((r : ℂ) * z) * (1 - (r : ℂ) * z)⁻¹ := by
-  have hm (n : ℕ) : abPlanarCharacter α (-(n : ℤ)) =
-      Complex.exp (-(↑(Real.pi * α) : ℂ) * I) := by
-    have hn : 0 ≤ (n : ℝ) := by positivity
-    unfold abPlanarCharacter
-    push_cast
-    rw [abs_of_nonpos (show -(n : ℝ) ≤ 0 by linarith),
-      abs_of_nonpos (show -(n : ℝ) - α ≤ 0 by linarith)]
-    congr 1
-    push_cast
-    ring
-  have hp (n : ℕ) : abPlanarCharacter α (n + 1 : ℤ) =
-      Complex.exp ((↑(Real.pi * α) : ℂ) * I) := by
-    have hn : 0 ≤ (n : ℝ) := by positivity
-    unfold abPlanarCharacter
-    push_cast
-    rw [abs_of_nonneg (show 0 ≤ (n : ℝ) + 1 by linarith),
-      abs_of_nonneg (show 0 ≤ (n : ℝ) + 1 - α by linarith)]
-    congr 1
-    push_cast
-    ring
-  have hzm : ‖(r : ℂ) * z⁻¹‖ < 1 := by
-    rwa [norm_mul, norm_inv, hz, inv_one, mul_one, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_nonneg hr]
-  have hzp : ‖(r : ℂ) * z‖ < 1 := by
-    rwa [norm_mul, hz, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hr]
-  unfold abAbelPartialWaves
-  simp_rw [hm, hp, pow_succ', ← mul_assoc]
-  rw [tsum_mul_left, tsum_mul_left,
-    tsum_geometric_of_norm_lt_one hzm, tsum_geometric_of_norm_lt_one hzp]
+  sorry
 
 /-- The normalized away-forward scattering amplitude is the Abel limit. -/
 theorem ab_abel_scattering_limit (α : ℝ) {z : ℂ} (hz : ‖z‖ = 1) (hz₁ : z ≠ 1)
@@ -74,59 +46,19 @@ theorem ab_abel_scattering_limit (α : ℝ) {z : ℂ} (hz : ‖z‖ = 1) (hz₁ 
     (hlim : Tendsto r atTop (𝓝 1)) :
     Tendsto (fun n => abAbelPartialWaves (Int.fract α) (r n) z) atTop
       (𝓝 (abAbelAmplitude α z)) := by
-  let a := Int.fract α
-  let cMinus := Complex.exp (-(↑(Real.pi * a) : ℂ) * I) - 1
-  let cPlus := Complex.exp ((↑(Real.pi * a) : ℂ) * I) - 1
-  let f (u : ℝ) : ℂ := cMinus * (1 - (u : ℂ) * z⁻¹)⁻¹ +
-    cPlus * ((u : ℂ) * z) * (1 - (u : ℂ) * z)⁻¹
-  have hnz : z ≠ 0 := by
-    intro h
-    simp [h] at hz
-  have hden : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm hz₁)
-  have hden' : 1 - z⁻¹ ≠ 0 := by
-    intro h
-    have he := (sub_eq_zero.mp h).symm
-    have h' := congrArg (fun v : ℂ => v * z) he
-    simp [hnz] at h'
-    exact hz₁ h'.symm
-  have hf : ContinuousAt f (1 : ℝ) := by
-    have h₁ : 1 - ((1 : ℝ) : ℂ) * z⁻¹ ≠ 0 := by simpa using hden'
-    have h₂ : 1 - ((1 : ℝ) : ℂ) * z ≠ 0 := by simpa using hden
-    dsimp [f]
-    fun_prop
-  have hEq (n : ℕ) : abAbelPartialWaves a (r n) z = f (r n) :=
-    ab_abel_partial_waves_sum (Int.fract_nonneg α) (Int.fract_lt_one α).le (hr n) (hr₁ n) hz
-  have hPhase : cPlus - cMinus = 2 * I * (Real.sin (Real.pi * a) : ℂ) := by
-    dsimp [cMinus, cPlus]
-    rw [← Complex.ofReal_neg, Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I,
-      Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]
-    ring
-  have hValue : f 1 = abAbelAmplitude α z := by
-    change f 1 = (2 * I * (Real.sin (Real.pi * a) : ℂ)) * z / (1 - z)
-    rw [← hPhase]
-    dsimp [f]
-    simp only [Complex.ofReal_one, one_mul]
-    have hinv : (1 - z⁻¹)⁻¹ = -z / (1 - z) := by
-      field_simp [hden', hden, hnz]
-      <;> ring
-    rw [hinv]
-    simp only [div_eq_mul_inv]
-    ring
-  simpa only [Function.comp_def, ← hEq, hValue] using hf.tendsto.comp hlim
+  sorry
 
 /-- The normalized differential cross section has the characteristic
 Aharonov–Bohm dependence away from the forward point. -/
 theorem ab_abel_amplitude_modulus (α : ℝ) {z : ℂ} (hz : ‖z‖ = 1) :
     ‖abAbelAmplitude α z‖ ^ 2 =
       4 * Real.sin (Real.pi * Int.fract α) ^ 2 / ‖1 - z‖ ^ 2 := by
-  simp only [abAbelAmplitude, norm_div, norm_mul, Complex.norm_I, RCLike.norm_two, mul_one,
-    Complex.norm_real, Real.norm_eq_abs, hz, div_pow, mul_pow, sq_abs]
-  norm_num
+  sorry
 
 /-- Integer flux shifts preserve the normalized scattering amplitude in the
 principal gauge. -/
 theorem ab_abel_amplitude_integer_shift (α : ℝ) (k : ℤ) (z : ℂ) :
     abAbelAmplitude (α + k) z = abAbelAmplitude α z := by
-  simp only [abAbelAmplitude, Int.fract_add_intCast]
+  sorry
 
 end Coelestis.AdvancedQuantum

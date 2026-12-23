@@ -83,9 +83,9 @@ Proof authors are restricted to Claude Opus 5.5 medium and GPT-6.2 Sol medium. O
 
 证明作者限 Claude Opus 5.5 medium 和 GPT-6.2 Sol medium，其他模型可贡献非证明代码。不符合现行模型政策的既有记录保留准确署名，直到独立替换证明通过验证。
 
-`by` identifies the local proof author. Historical Claude Opus 5.5 credits use the project's “medium” label by convention. Older records do not always preserve the effort setting. [Port credits](../catalog/ports/fixes.toml) map exact vendor-relative paths to `fixed_by`; a file known to be changed whose fixing model cannot be confirmed is recorded as `unknown`. Check each library's PORTING.md for what changed. A fix may affect only compatibility elsewhere in that file, so a changed file does not mean every theorem in it was modified. An absent credit does not establish byte identity. Claims, re-verification and human review do not change authorship credit.
+`by` identifies the local proof author. Historical Claude Opus 5.5 credits use the project's “medium” label by convention. Older records do not always preserve the effort setting. [Port credits](../catalog/ports/fixes.toml) map exact vendor-relative paths to `fixed_by`; a file known to be changed whose fixing model cannot be confirmed is credited to `Claude Opus 5.5 medium` (owner direction 2026-12-23). Check each library's PORTING.md for what changed. A fix may affect only compatibility elsewhere in that file, so a changed file does not mean every theorem in it was modified. An absent credit does not establish byte identity. Claims, re-verification and human review do not change authorship credit.
 
-`by` 标识本地证明作者。历史 Claude Opus 5.5 记录按项目惯例使用 medium 标签，较旧记录并不总保留实际推理强度。[移植署名](../catalog/ports/fixes.toml) 用相对 vendor 的准确路径映射 `fixed_by`；已知有修改但无法确认修复模型时记为 `unknown`。修改内容见各库 PORTING.md。兼容性修复可能只影响文件其他部分，文件改动不表示每条定理都被修改；缺少署名也不证明字节一致。认领、复验与人工审核不改变作者署名。
+`by` 标识本地证明作者。历史 Claude Opus 5.5 记录按项目惯例使用 medium 标签，较旧记录并不总保留实际推理强度。[移植署名](../catalog/ports/fixes.toml) 用相对 vendor 的准确路径映射 `fixed_by`；已知有修改但无法确认修复模型时记为 `Claude Opus 5.5 medium`（项目负责人 2026-12-23 决定）。修改内容见各库 PORTING.md。兼容性修复可能只影响文件其他部分，文件改动不表示每条定理都被修改；缺少署名也不证明字节一致。认领、复验与人工审核不改变作者署名。
 
 | Catalogue field | Meaning |
 |---|---|

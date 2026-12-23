@@ -479,4 +479,311 @@ theorem berlinKac_phaseTransition_iff (d : ℕ) :
 
 end Consequences
 
+/-!
+## CP-59.18–CP-59.28 · Non-analytic limiting free energy at `β_c` for `d ≥ 3`
+
+Merged from the former module `BerlinKacNonAnalyticity` (written by Claude Opus 5.5 medium).
+With `F_β(u) = β u - ∫ log (u + g)` (`berlinKacLimitAction`, CP-58) and `β_c = ∫ g⁻¹`, the
+**limiting variational free energy** is `ψ_d(β) = inf_{u ≥ 0} F_β(u)`
+(`berlinKacVariationalFreeEnergy`). For `d ≥ 3` we prove: `g > 0` a.e. on the cube, `g⁻¹` and
+`log g` are integrable and `∫ g⁻¹ = β_c`; (i) `ψ_d(β) = -∫ log g` for `β ≥ β_c`; the infimum is
+attained at the positive spherical root `m*` when it exists; (ii) `ψ_d(β) < -∫ log g` for
+`0 < β < β_c`; (iii) no analytic germ at `β_c` agrees with `a ψ_d + b` (`a, b` analytic,
+`a(β_c) ≠ 0`), in particular for the free energy per site `-(ψ_d/2 + log (2π/β)/2)/β`; and
+`ψ_d` is the limit of the per-site hard-constraint log-partition function (up to
+`log (2π/β)/2`) for `0 < β < β_c` and of the per-site torus saddle action for `β ≥ β_c`.
+
+**Proof sketch.** The integrated logarithmic tangent inequality (`berlinKac_integrated_tangent`,
+CP-56) at `b = g`, `b = m* + g` and `b = m*/2 + g`; the identity principle
+(`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) for (iii); `β_c < ∞` for `d ≥ 3` gives
+`g > 0` a.e. and `|log g| ≤ 2d + g⁻¹`.
+
+**Not covered.** The thermodynamic limit of the hard-constraint free energy in the condensed
+phase `β ≥ β_c`, so non-analyticity is proved for the limiting variational free energy and
+transfers to the physical free energy only through the uncondensed-phase identification; the
+order of the transition and critical exponents; analyticity of `ψ_d` for `d ≤ 2`; the
+real-space matrix form. `ψ_d` uses Lean's `Real.log 0 = 0` on the null set `{g = 0}`.
+-/
+
+/-- The limiting variational free energy `ψ_d(β) = inf_{u ≥ 0} (β u - ∫_{[0,1)^d} log (u + g))`. -/
+noncomputable def berlinKacVariationalFreeEnergy (d : ℕ) (β : ℝ) : ℝ :=
+  ⨅ u : Set.Ici (0 : ℝ), berlinKacLimitAction (volume.restrict (bkCube d)) bkCubeGap β u
+
+section Integrability
+
+variable (d : ℕ)
+
+/-- For `d ≥ 3` the symbol is positive almost everywhere on the cube. -/
+theorem berlinKac_cube_gap_pos_ae (hd : 3 ≤ d) :
+    ∀ᵐ x ∂volume.restrict (bkCube d), 0 < bkCubeGap x := by
+  have hfin : berlinKacCriticalBeta d ≠ ∞ :=
+    ((berlinKacCriticalBeta_lt_top_iff d).mpr (by omega)).ne
+  have hmeas : AEMeasurable (fun x : Fin d → ℝ => (ENNReal.ofReal (bkCubeGap x))⁻¹)
+      (volume.restrict (bkCube d)) :=
+    (measurable_bkCubeGap d).ennreal_ofReal.inv.aemeasurable
+  filter_upwards [ae_lt_top' hmeas hfin] with x hx
+  exact ENNReal.ofReal_pos.mp (ENNReal.inv_lt_top.mp hx)
+
+/-- For `d ≥ 3`, `∫⁻ ofReal (g⁻¹) = β_c`. -/
+private lemma bk_lintegral_inv_gap (hd : 3 ≤ d) :
+    ∫⁻ x in bkCube d, ENNReal.ofReal (bkCubeGap x)⁻¹ = berlinKacCriticalBeta d := by
+  unfold berlinKacCriticalBeta
+  refine lintegral_congr_ae ?_
+  filter_upwards [berlinKac_cube_gap_pos_ae d hd] with x hx
+  exact ENNReal.ofReal_inv_of_pos hx
+
+/-- For `d ≥ 3`, `g⁻¹` is integrable on the cube. -/
+theorem berlinKac_cube_integrable_inv_gap (hd : 3 ≤ d) :
+    IntegrableOn (fun x : Fin d → ℝ => (bkCubeGap x)⁻¹) (bkCube d) := by
+  refine ⟨(measurable_bkCubeGap d).inv.aestronglyMeasurable, ?_⟩
+  rw [hasFiniteIntegral_iff_ofReal
+    (Eventually.of_forall fun x => inv_nonneg.mpr (bkCubeGap_nonneg x)),
+    bk_lintegral_inv_gap d hd]
+  exact (berlinKacCriticalBeta_lt_top_iff d).mpr (by omega)
+
+/-- For `d ≥ 3`, `∫ g⁻¹ = β_c` as a real number. -/
+theorem berlinKac_cube_integral_inv_gap (hd : 3 ≤ d) :
+    ∫ x in bkCube d, (bkCubeGap x)⁻¹ = (berlinKacCriticalBeta d).toReal := by
+  rw [integral_eq_lintegral_of_nonneg_ae
+    (Eventually.of_forall fun x => inv_nonneg.mpr (bkCubeGap_nonneg x))
+    (measurable_bkCubeGap d).inv.aestronglyMeasurable, bk_lintegral_inv_gap d hd]
+
+/-- For `d ≥ 3`, `log g` is integrable on the cube (`|log g| ≤ 2d + g⁻¹`). -/
+theorem berlinKac_cube_integrable_log_gap (hd : 3 ≤ d) :
+    IntegrableOn (fun x : Fin d → ℝ => Real.log (bkCubeGap x)) (bkCube d) := by
+  refine Integrable.mono' ((berlinKac_cube_integrable_inv_gap d hd).add
+      (bk_integrableOn_cube (continuous_const (y := (2 * d : ℝ)))))
+    (measurable_bkCubeGap d).log.aestronglyMeasurable ?_
+  filter_upwards [berlinKac_cube_gap_pos_ae d hd] with x hx
+  rw [Real.norm_eq_abs, abs_le]
+  have hup : Real.log (bkCubeGap x) ≤ bkCubeGap x - 1 := Real.log_le_sub_one_of_pos hx
+  have hlow : Real.log (bkCubeGap x)⁻¹ ≤ (bkCubeGap x)⁻¹ - 1 :=
+    Real.log_le_sub_one_of_pos (inv_pos.mpr hx)
+  rw [Real.log_inv] at hlow
+  have hle := bkCubeGap_le x
+  have hinv : 0 < (bkCubeGap x)⁻¹ := inv_pos.mpr hx
+  simp only [Pi.add_apply]
+  constructor <;> linarith
+
+private lemma bk_integrable_log_shift (hd : 3 ≤ d) {u : ℝ} (hu : 0 ≤ u) :
+    IntegrableOn (fun x : Fin d → ℝ => Real.log (u + bkCubeGap x)) (bkCube d) := by
+  rcases hu.eq_or_lt with rfl | hu
+  · simpa only [zero_add] using berlinKac_cube_integrable_log_gap d hd
+  · exact bk_cube_integrable_log d hu
+
+end Integrability
+
+section Variational
+
+variable (d : ℕ)
+
+/-- Abbreviation for the limiting action on the unit cube. -/
+local notation "𝔉" => berlinKacLimitAction (volume.restrict (bkCube d)) bkCubeGap
+
+/-- If `u₀ ≥ 0` minimizes `F_β` on `[0, ∞)`, then `ψ_d(β) = F_β(u₀)`. -/
+private lemma bk_psi_eq_of_min {β u₀ : ℝ} (hu₀ : 0 ≤ u₀) (hmin : ∀ u, 0 ≤ u → 𝔉 β u₀ ≤ 𝔉 β u) :
+    berlinKacVariationalFreeEnergy d β = 𝔉 β u₀ := by
+  have : Nonempty (Set.Ici (0 : ℝ)) := ⟨⟨0, Set.mem_Ici.mpr le_rfl⟩⟩
+  have hbdd : BddBelow (Set.range fun u : Set.Ici (0 : ℝ) => 𝔉 β u) := by
+    refine ⟨𝔉 β u₀, ?_⟩
+    rintro _ ⟨⟨u, hu⟩, rfl⟩
+    exact hmin u hu
+  unfold berlinKacVariationalFreeEnergy
+  apply le_antisymm
+  · exact ciInf_le hbdd ⟨u₀, hu₀⟩
+  · exact le_ciInf fun u => hmin u.1 u.2
+
+/-- `F_β(0) = -∫ log g`. -/
+private lemma bk_action_zero (β : ℝ) : 𝔉 β 0 = -∫ x in bkCube d, Real.log (bkCubeGap x) := by
+  simp [berlinKacLimitAction]
+
+/-- **(i) Condensed side.** For `d ≥ 3` and `β ≥ β_c`, `ψ_d(β) = -∫ log g`. -/
+theorem berlinKac_variationalFreeEnergy_eq_of_criticalBeta_le (hd : 3 ≤ d) {β : ℝ}
+    (hβ : (berlinKacCriticalBeta d).toReal ≤ β) :
+    berlinKacVariationalFreeEnergy d β = -∫ x in bkCube d, Real.log (bkCubeGap x) := by
+  rw [← bk_action_zero d β]
+  refine bk_psi_eq_of_min d le_rfl fun u hu => ?_
+  have hpos := berlinKac_cube_gap_pos_ae d hd
+  have ht := berlinKac_integrated_tangent (μ := volume.restrict (bkCube d))
+    (fun x => u + bkCubeGap x) (fun x => bkCubeGap x) u
+    (by filter_upwards [hpos] with x hx; linarith)
+    hpos (Eventually.of_forall fun x => by simp)
+    (bk_integrable_log_shift d hd hu) (berlinKac_cube_integrable_log_gap d hd)
+    (berlinKac_cube_integrable_inv_gap d hd)
+  rw [berlinKac_cube_integral_inv_gap d hd] at ht
+  simp only [berlinKacLimitAction, zero_add, mul_zero, zero_sub] at ht ⊢
+  nlinarith [ht]
+
+/-- The positive root minimizes `F_β` on `[0, ∞)` (`d ≥ 3`). -/
+private lemma bk_root_min (hd : 3 ≤ d) {β ms : ℝ} (hms : 0 < ms)
+    (hI : ∫ x in bkCube d, (ms + bkCubeGap x)⁻¹ = β) (u : ℝ) (hu : 0 ≤ u) :
+    𝔉 β ms ≤ 𝔉 β u := by
+  have hpos := berlinKac_cube_gap_pos_ae d hd
+  have ht := berlinKac_integrated_tangent (μ := volume.restrict (bkCube d))
+    (fun x => u + bkCubeGap x) (fun x => ms + bkCubeGap x) (u - ms)
+    (by filter_upwards [hpos] with x hx; linarith)
+    (Eventually.of_forall fun x => by linarith [bkCubeGap_nonneg x])
+    (Eventually.of_forall fun x => by simp)
+    (bk_integrable_log_shift d hd hu) (bk_cube_integrable_log d hms)
+    (bk_cube_integrable_inv d hms)
+  rw [hI] at ht
+  simp only [berlinKacLimitAction] at ht ⊢
+  nlinarith [ht]
+
+/-- **The infimum is attained at the spherical root.** For `d ≥ 3`, if `m* > 0` solves
+`∫ (m* + g)⁻¹ = β`, then `ψ_d(β) = F_β(m*)`. -/
+theorem berlinKac_variationalFreeEnergy_eq_root (hd : 3 ≤ d) {β ms : ℝ} (hms : 0 < ms)
+    (hI : ∫ x in bkCube d, (ms + bkCubeGap x)⁻¹ = β) :
+    berlinKacVariationalFreeEnergy d β =
+      berlinKacLimitAction (volume.restrict (bkCube d)) bkCubeGap β ms :=
+  bk_psi_eq_of_min d hms.le (bk_root_min d hd hms hI)
+
+/-- **(ii) Uncondensed side.** For `d ≥ 3` and `0 < β < β_c`, `ψ_d(β) < -∫ log g`. -/
+theorem berlinKac_variationalFreeEnergy_lt (hd : 3 ≤ d) {β : ℝ} (hβ : 0 < β)
+    (hβc : β < (berlinKacCriticalBeta d).toReal) :
+    berlinKacVariationalFreeEnergy d β < -∫ x in bkCube d, Real.log (bkCubeGap x) := by
+  obtain ⟨ms, hms, hI⟩ := (berlinKac_cube_mass_exists_iff_highDim d hd hβ).mpr hβc
+  have hu₀ : 0 < ms / 2 := half_pos hms
+  have hlt : β < ∫ x in bkCube d, (ms / 2 + bkCubeGap x)⁻¹ := by
+    rw [← hI]
+    exact berlinKac_cube_resolvent_strictAntiOn d hu₀ hms (half_lt_self hms)
+  have hpos := berlinKac_cube_gap_pos_ae d hd
+  have ht := berlinKac_integrated_tangent (μ := volume.restrict (bkCube d))
+    (fun x => bkCubeGap x) (fun x => ms / 2 + bkCubeGap x) (-(ms / 2))
+    hpos (Eventually.of_forall fun x => by linarith [bkCubeGap_nonneg x])
+    (Eventually.of_forall fun x => by simp)
+    (berlinKac_cube_integrable_log_gap d hd) (bk_cube_integrable_log d hu₀)
+    (bk_cube_integrable_inv d hu₀)
+  have hF : 𝔉 β (ms / 2) < -∫ x in bkCube d, Real.log (bkCubeGap x) := by
+    simp only [berlinKacLimitAction] at ht ⊢
+    nlinarith [ht, mul_lt_mul_of_pos_left hlt hu₀]
+  rw [berlinKac_variationalFreeEnergy_eq_root d hd hms hI]
+  exact (bk_root_min d hd hms hI (ms / 2) hu₀.le).trans_lt hF
+
+end Variational
+
+section NonAnalytic
+
+variable (d : ℕ)
+
+/-- Core of (iii): no analytic germ at `β_c` agrees with `ψ_d`. -/
+private lemma bk_psi_not_analyticAt (hd : 3 ≤ d) :
+    ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (berlinKacCriticalBeta d).toReal ∧
+      f =ᶠ[𝓝 (berlinKacCriticalBeta d).toReal] berlinKacVariationalFreeEnergy d := by
+  rintro ⟨f, hf, hfeq⟩
+  have hβc : 0 < (berlinKacCriticalBeta d).toReal := berlinKacCriticalBeta_toReal_pos d hd
+  obtain ⟨r, hr, hfan⟩ := hf.exists_ball_analyticOnNhd
+  obtain ⟨ε, hε, hfε⟩ := Metric.eventually_nhds_iff_ball.mp hfeq
+  have hρ : 0 < min r ε := lt_min hr hε
+  have hfU : AnalyticOnNhd ℝ f (ball (berlinKacCriticalBeta d).toReal (min r ε)) :=
+    hfan.mono (ball_subset_ball (min_le_left _ _))
+  have hagree : ∀ y ∈ ball (berlinKacCriticalBeta d).toReal (min r ε),
+      f y = berlinKacVariationalFreeEnergy d y :=
+    fun y hy => hfε y (ball_subset_ball (min_le_right _ _) hy)
+  have hconst : AnalyticOnNhd ℝ (fun _ : ℝ => -∫ x in bkCube d, Real.log (bkCubeGap x))
+      (ball (berlinKacCriticalBeta d).toReal (min r ε)) := fun _ _ => analyticAt_const
+  have hz₀ : (berlinKacCriticalBeta d).toReal + min r ε / 2 ∈
+      ball (berlinKacCriticalBeta d).toReal (min r ε) := by
+    rw [mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith
+  have hev : f =ᶠ[𝓝 ((berlinKacCriticalBeta d).toReal + min r ε / 2)]
+      fun _ => -∫ x in bkCube d, Real.log (bkCubeGap x) := by
+    have hopen : IsOpen (ball (berlinKacCriticalBeta d).toReal (min r ε) ∩
+        Ioi (berlinKacCriticalBeta d).toReal) := isOpen_ball.inter isOpen_Ioi
+    refine Filter.eventually_of_mem (hopen.mem_nhds ⟨hz₀, ?_⟩) fun y hy => ?_
+    · show (berlinKacCriticalBeta d).toReal < (berlinKacCriticalBeta d).toReal + min r ε / 2
+      linarith
+    · rw [hagree y hy.1]
+      exact berlinKac_variationalFreeEnergy_eq_of_criticalBeta_le d hd (le_of_lt hy.2)
+  have heq := hfU.eqOn_of_preconnected_of_eventuallyEq hconst
+    (convex_ball _ _).isPreconnected hz₀ hev
+  have hm : 0 < min (min r ε) (berlinKacCriticalBeta d).toReal := lt_min hρ hβc
+  have hm1 := min_le_left (min r ε) (berlinKacCriticalBeta d).toReal
+  have hm2 := min_le_right (min r ε) (berlinKacCriticalBeta d).toReal
+  have hy : (berlinKacCriticalBeta d).toReal - min (min r ε) (berlinKacCriticalBeta d).toReal / 2 ∈
+      ball (berlinKacCriticalBeta d).toReal (min r ε) := by
+    rw [mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith
+  have hlt := berlinKac_variationalFreeEnergy_lt d hd
+    (β := (berlinKacCriticalBeta d).toReal - min (min r ε) (berlinKacCriticalBeta d).toReal / 2)
+    (by linarith) (by linarith)
+  rw [← hagree _ hy, heq hy] at hlt
+  exact lt_irrefl _ hlt
+
+/-- **(iii) Non-analyticity at `β_c`.** For `d ≥ 3`, for any functions `a, b` analytic at
+`β_c` with `a(β_c) ≠ 0`, no function analytic at `β_c` agrees with `a ψ_d + b` on a
+neighbourhood of `β_c`. With `a = 1`, `b = 0`: `ψ_d` is not real-analytic at `β_c`. -/
+theorem berlinKac_variationalFreeEnergy_not_analyticAt (hd : 3 ≤ d) (a b : ℝ → ℝ)
+    (ha : AnalyticAt ℝ a (berlinKacCriticalBeta d).toReal)
+    (hb : AnalyticAt ℝ b (berlinKacCriticalBeta d).toReal)
+    (ha0 : a (berlinKacCriticalBeta d).toReal ≠ 0) :
+    ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (berlinKacCriticalBeta d).toReal ∧
+      f =ᶠ[𝓝 (berlinKacCriticalBeta d).toReal]
+        fun β => a β * berlinKacVariationalFreeEnergy d β + b β := by
+  rintro ⟨f, hf, hfeq⟩
+  refine bk_psi_not_analyticAt d hd ⟨fun β => (f β - b β) / a β, (hf.sub hb).div ha ha0, ?_⟩
+  have hne : ∀ᶠ β in 𝓝 (berlinKacCriticalBeta d).toReal, a β ≠ 0 :=
+    ha.continuousAt.eventually_ne ha0
+  filter_upwards [hfeq, hne] with β h1 h2
+  rw [h1, add_sub_cancel_right, mul_div_cancel_left₀ _ h2]
+
+/-- **The free energy per site is not analytic at `β_c`.** For `d ≥ 3`,
+`f(β) = -(ψ_d(β)/2 + log (2π/β)/2)/β` admits no analytic germ at `β_c`. -/
+theorem berlinKac_freeEnergyDensity_not_analyticAt (hd : 3 ≤ d) :
+    ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (berlinKacCriticalBeta d).toReal ∧
+      f =ᶠ[𝓝 (berlinKacCriticalBeta d).toReal]
+        fun β => -(berlinKacVariationalFreeEnergy d β / 2 + Real.log (2 * π / β) / 2) / β := by
+  have hβc := berlinKacCriticalBeta_toReal_pos d hd
+  have h2β : AnalyticAt ℝ (fun β : ℝ => 2 * β) (berlinKacCriticalBeta d).toReal :=
+    analyticAt_const.mul analyticAt_id
+  have h2β0 : 2 * (berlinKacCriticalBeta d).toReal ≠ 0 := by positivity
+  have hq : AnalyticAt ℝ (fun β : ℝ => 2 * π / β) (berlinKacCriticalBeta d).toReal :=
+    analyticAt_const.div analyticAt_id hβc.ne'
+  have hlog : AnalyticAt ℝ (fun β : ℝ => Real.log (2 * π / β)) (berlinKacCriticalBeta d).toReal :=
+    (analyticAt_log (by positivity)).comp hq
+  rintro ⟨f, hf, hfeq⟩
+  refine berlinKac_variationalFreeEnergy_not_analyticAt d hd (fun β => -(1 / (2 * β)))
+    (fun β => -(Real.log (2 * π / β) / (2 * β))) (analyticAt_const.div h2β h2β0).neg
+    (hlog.div h2β h2β0).neg (neg_ne_zero.mpr (one_div_ne_zero h2β0)) ⟨f, hf, ?_⟩
+  filter_upwards [hfeq] with β h
+  rw [h]
+  ring
+
+end NonAnalytic
+
+section Thermodynamic
+
+variable (d : ℕ)
+
+/-- **Uncondensed phase: `ψ_d` is the hard-constraint free energy.** For `d ≥ 3` and
+`0 < β < β_c`, the per-site log-partition function of the hard spherical constraint on the
+periodic hypercube converges to `ψ_d(β)/2 + log (2π/β)/2`. -/
+theorem berlinKac_torus_freeEnergy_limit_variational (hd : 3 ≤ d) (β : ℝ) (hβ : 0 < β)
+    (hβc : β < (berlinKacCriticalBeta d).toReal) :
+    Tendsto (fun L : ℕ =>
+        (Real.log (berlinKacHardPartition
+            (fun k : Fin d → Fin (L + 1) => -(β * berlinKacTorusGap d L k))) +
+          (Fintype.card (Fin d → Fin (L + 1)) : ℝ) / 2 *
+            Real.log (Fintype.card (Fin d → Fin (L + 1)))) /
+          (Fintype.card (Fin d → Fin (L + 1)) : ℝ)) atTop
+      (𝓝 (berlinKacVariationalFreeEnergy d β / 2 + Real.log (2 * π / β) / 2)) := by
+  obtain ⟨ms, hms, hI, hlim⟩ := berlinKac_torus_freeEnergy_limit_highDim d hd β hβ hβc
+  rwa [berlinKac_variationalFreeEnergy_eq_root d hd hms hI]
+
+/-- **Condensed phase: `ψ_d` is the limit of the torus saddle action.** For `d ≥ 3` and
+`β ≥ β_c`, the per-site CP-44 saddle action converges to `ψ_d(β) = -∫ log g` (CP-57 with its
+positivity and integrability hypotheses discharged). -/
+theorem berlinKac_torus_condensed_limit_variational (hd : 3 ≤ d) (β : ℝ)
+    (hβc : (berlinKacCriticalBeta d).toReal ≤ β) :
+    ∃ m : ℕ → ℝ, (∀ L, 0 < m L ∧ berlinKacResolvent (berlinKacTorusGap d L) (m L) =
+        (Fintype.card (Fin d → Fin (L + 1)) : ℝ) * β) ∧
+      Tendsto (fun L => berlinKacSaddleAction (berlinKacTorusGap d L) β (m L) /
+        (Fintype.card (Fin d → Fin (L + 1)) : ℝ)) atTop
+        (𝓝 (berlinKacVariationalFreeEnergy d β)) := by
+  rw [berlinKac_variationalFreeEnergy_eq_of_criticalBeta_le d hd hβc]
+  exact berlinKac_torus_condensed_limit d β ((berlinKacCriticalBeta_toReal_pos d hd).trans_le hβc)
+    (berlinKac_cube_gap_pos_ae d hd) (berlinKac_cube_integrable_log_gap d hd)
+    (berlinKac_cube_integrable_inv_gap d hd)
+    (by rw [berlinKac_cube_integral_inv_gap d hd]; exact hβc)
+
+end Thermodynamic
+
 end Coelestis.CriticalPhenomena

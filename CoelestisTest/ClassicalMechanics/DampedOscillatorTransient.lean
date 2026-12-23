@@ -16,7 +16,7 @@ namespace Coelestis.ClassicalMechanics.Test
 open Filter Topology
 
 /-- `m = k = 1`, `γ = 2`: critically damped. -/
-noncomputable def critOsc : _root_.ClassicalMechanics.DampedHarmonicOscillator where
+private noncomputable def critOsc : _root_.ClassicalMechanics.DampedHarmonicOscillator where
   m := 1
   k := 1
   m_pos := one_pos
@@ -25,7 +25,7 @@ noncomputable def critOsc : _root_.ClassicalMechanics.DampedHarmonicOscillator w
   γ_nonneg := by norm_num
 
 /-- `m = k = 1`, `γ = 0`: undamped. -/
-noncomputable def freeOsc : _root_.ClassicalMechanics.DampedHarmonicOscillator where
+private noncomputable def freeOsc : _root_.ClassicalMechanics.DampedHarmonicOscillator where
   m := 1
   k := 1
   m_pos := one_pos
@@ -33,10 +33,10 @@ noncomputable def freeOsc : _root_.ClassicalMechanics.DampedHarmonicOscillator w
   γ := 0
   γ_nonneg := le_rfl
 
-lemma critOsc_gamma_pos : 0 < critOsc.γ := by
+private lemma critOsc_gamma_pos : 0 < critOsc.γ := by
   norm_num [critOsc]
 
-lemma freeOsc_undamped : freeOsc.IsUndamped := by
+private lemma freeOsc_undamped : freeOsc.IsUndamped := by
   simp [_root_.ClassicalMechanics.DampedHarmonicOscillator.IsUndamped, freeOsc]
 
 /-- Known answer: decay rate `γ/(2m) = 2/2 = 1`. -/
@@ -72,3 +72,32 @@ example (IC : _root_.ClassicalMechanics.DampedHarmonicOscillator.InitialConditio
   damped_trajectory_eq_undamped freeOsc freeOsc_undamped IC
 
 end Coelestis.ClassicalMechanics.Test
+
+namespace DOTest
+open Coelestis.ClassicalMechanics Filter Topology
+
+/-- `m = 2`, `k = 9`, `γ = 3`: underdamped (discriminant 9 - 72 = -63), decay rate 3/4. -/
+private noncomputable def underOsc : _root_.ClassicalMechanics.DampedHarmonicOscillator where
+  m := 2
+  k := 9
+  m_pos := by norm_num
+  k_pos := by norm_num
+  γ := 3
+  γ_nonneg := by norm_num
+
+example : underOsc.decayRate = 3 / 4 ∧ underOsc.discriminant = -63 ∧ underOsc.IsUnderdamped := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [_root_.ClassicalMechanics.DampedHarmonicOscillator.decayRate,
+      _root_.ClassicalMechanics.DampedHarmonicOscillator.discriminant,
+      _root_.ClassicalMechanics.DampedHarmonicOscillator.IsUnderdamped, underOsc]
+
+example (IC : _root_.ClassicalMechanics.DampedHarmonicOscillator.InitialConditions) :
+    Tendsto (fun τ : ℝ => underOsc.trajectory IC ⟨τ⟩) atTop (𝓝 0) :=
+  damped_trajectory_tendsto_zero underOsc (by norm_num [underOsc]) IC
+
+example (IC : _root_.ClassicalMechanics.DampedHarmonicOscillator.InitialConditions) :
+    Tendsto (fun τ : ℝ => Time.deriv (underOsc.trajectory IC) ⟨τ⟩) atTop (𝓝 0) :=
+  damped_oscillator_velocity_tendsto_zero underOsc (by norm_num [underOsc]) _
+    (underOsc.trajectory_contDiff IC) (underOsc.trajectory_equationOfMotion IC)
+
+end DOTest

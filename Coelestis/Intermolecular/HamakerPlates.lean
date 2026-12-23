@@ -22,7 +22,7 @@ definition here.
 **Version.** Nonretarded, pairwise-additive Hamaker summation for flat parallel half-spaces.
 
 **Not covered.** Retardation (Casimir–Polder), Lifshitz theory and many-body corrections,
-finite-thickness films, curved bodies (Derjaguin, PS-109), and the contact divergence at `D → 0`.
+finite-thickness films, curved bodies (Derjaguin, PS-38), and the contact divergence at `D → 0`.
 
 **Proof sketch.** Each layer integral is `∫₀^∞ (D + t)^{−(n+1)} dt = 1/(n Dⁿ)` by the improper
 fundamental theorem of calculus: `(π/2)/3 = π/6`, then `(π/6)/2 = π/12 = π²/(12π)`.

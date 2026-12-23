@@ -2,7 +2,7 @@ import CoelestisStatements.Microstructure.AllenCahnIntervalComparison
 import CoelestisStatements.Microstructure.AllenCahnSphericalBarrier
 
 /-!
-# MK-14 · Scope-closed one-dimensional and radial barrier comparison
+# MK-52 · Scope-closed one-dimensional and radial barrier comparison (part of MK-14)
 
 This child records only finite-interval parabolic comparison and the local
 spherical signed-distance barrier residual.  It assumes the stated classical

@@ -2,7 +2,7 @@ import Coelestis.Thermodynamics.CoolingJointResources
 import Mathlib
 
 /-!
-# TH-23 · An explicit integer work ladder
+# TH-40 · An explicit integer work ladder
 
 Lift a finite unitary to the two-sided integer work ladder. The energy
 sector label is conserved and every sector carries the same unitary.

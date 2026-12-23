@@ -24,7 +24,7 @@ example : lowestLevelState 1 1 0 ∈ landauLevelSpace (1 / 2) 1 1 1 0 :=
   lowestLevelState_mem_landauLevelSpace one_pos one_pos 0
 
 /-- `ψ₀(0, 0) = 1`, so `ψ₀ ≠ 0`. -/
-lemma lowestLevelState_zero_ne_zero : lowestLevelState 1 1 0 ≠ 0 := by
+private lemma lowestLevelState_zero_ne_zero : lowestLevelState 1 1 0 ≠ 0 := by
   intro h
   have := congrFun (congrFun h 0) 0
   simp [lowestLevelState] at this

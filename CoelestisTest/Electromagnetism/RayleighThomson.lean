@@ -23,18 +23,18 @@ open Coelestis.Electromagnetism Real
 open scoped InnerProductSpace
 
 /-- The unit coordinate vectors of Euclidean 3-space. -/
-noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
+private noncomputable abbrev e (i : Fin 3) : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1
 
-lemma norm_e (i : Fin 3) : ‖e i‖ = 1 := by simp [e]
+private lemma norm_e (i : Fin 3) : ‖e i‖ = 1 := by simp [e]
 
-lemma e_ne_zero (i : Fin 3) : e i ≠ 0 := by
+private lemma e_ne_zero (i : Fin 3) : e i ≠ 0 := by
   intro h
   have := norm_e i
   rw [h, norm_zero] at this
   exact zero_ne_one this
 
 /-- The coordinate frame is orthonormal. -/
-lemma frame_orthonormal : Orthonormal ℝ ![e 0, e 1, e 2] := by
+private lemma frame_orthonormal : Orthonormal ℝ ![e 0, e 1, e 2] := by
   have h : ![e 0, e 1, e 2] = fun i => EuclideanSpace.single i (1 : ℝ) := by
     funext i; fin_cases i <;> rfl
   rw [h]

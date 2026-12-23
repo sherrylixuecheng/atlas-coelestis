@@ -40,10 +40,10 @@ example : dressedEnergy 0 3 2 0 1 = 5 / 2 ∧ dressedEnergy 0 3 2 0 (-1) = -5 / 
   constructor <;> norm_num [dressedEnergy, h]
 
 /-- The explicit vacuum Rabi solution for `ω_c = ω_a = 0`, `g = 1`. -/
-noncomputable def ψ₀ (t : ℝ) : Fin 2 → ℂ := ![Complex.cos t, -I * Complex.sin t]
+private noncomputable def ψ₀ (t : ℝ) : Fin 2 → ℂ := ![Complex.cos t, -I * Complex.sin t]
 
 /-- Test 3: `ψ₀` solves the Schrödinger equation on the vacuum block. -/
-theorem ψ₀_schr (t : ℝ) :
+private theorem ψ₀_schr (t : ℝ) :
     HasDerivAt ψ₀ (-I • ((jcBlock 0 0 1 0).map Complex.ofReal *ᵥ ψ₀ t)) t := by
   rw [hasDerivAt_pi]
   intro i

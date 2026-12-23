@@ -2,7 +2,7 @@ import Coelestis.ChemicalEngineering.GraetzModeExistence
 
 open Coelestis.ChemicalEngineering Set
 
-/-! Tests for CE-10 `GraetzModeExistence`. -/
+/-! Tests for CE-16 `GraetzModeExistence`. -/
 
 /-- Known answer: the recurrence at `q = 16` gives `a₂ = 5`, `a₄ = 9/4`, `a₆ = 13/36`. -/
 example : graetzCoeff 16 2 = 5 ∧ graetzCoeff 16 4 = 9/4 ∧ graetzCoeff 16 6 = 13/36 := by

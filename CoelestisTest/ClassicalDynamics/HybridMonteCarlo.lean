@@ -19,18 +19,18 @@ open scoped ENNReal
 noncomputable section
 
 /-- Counting measure on two states. -/
-def twoPointMeasure : Measure Bool := Measure.dirac true + Measure.dirac false
+private def twoPointMeasure : Measure Bool := Measure.dirac true + Measure.dirac false
 
-theorem not_measurePreserving : MeasurePreserving not twoPointMeasure twoPointMeasure := by
+private theorem not_measurePreserving : MeasurePreserving not twoPointMeasure twoPointMeasure := by
   refine ⟨measurable_from_top, ?_⟩
   rw [twoPointMeasure, Measure.map_add _ _ measurable_from_top,
     Measure.map_dirac' measurable_from_top, Measure.map_dirac' measurable_from_top]
   simp [add_comm]
 
 /-- Energies `H(true) = 0`, `H(false) = log 2`, so `π(true) : π(false) = 2 : 1`. -/
-def twoPointEnergy : Bool → ℝ := fun b => if b then 0 else Real.log 2
+private def twoPointEnergy : Bool → ℝ := fun b => if b then 0 else Real.log 2
 
-theorem twoPointEnergy_measurable : Measurable twoPointEnergy := measurable_from_top
+private theorem twoPointEnergy_measurable : Measurable twoPointEnergy := measurable_from_top
 
 /-- Non-vacuity: the two-point swap satisfies every hypothesis of detailed balance. -/
 example : (metropolisKernel twoPointEnergy_measurable (measurable_from_top (f := not))).IsReversible
@@ -38,7 +38,7 @@ example : (metropolisKernel twoPointEnergy_measurable (measurable_from_top (f :=
   metropolisKernel_isReversible _ _ _ not_measurePreserving Bool.not_not
 
 /-- Known answer: the uphill move is accepted with probability `1/2`. -/
-theorem twoPoint_accept_true : hmcAccept twoPointEnergy not true = 1 / 2 := by
+private theorem twoPoint_accept_true : hmcAccept twoPointEnergy not true = 1 / 2 := by
   have h2 : Real.exp (-Real.log 2) = 1 / 2 := by
     rw [Real.exp_neg, Real.exp_log two_pos, one_div]
   simp only [hmcAccept, twoPointEnergy, Bool.not_true, ite_true, Bool.false_eq_true, ite_false,
@@ -46,7 +46,7 @@ theorem twoPoint_accept_true : hmcAccept twoPointEnergy not true = 1 / 2 := by
   norm_num
 
 /-- Known answer: the downhill move is always accepted. -/
-theorem twoPoint_accept_false : hmcAccept twoPointEnergy not false = 1 := by
+private theorem twoPoint_accept_false : hmcAccept twoPointEnergy not false = 1 := by
   simp only [hmcAccept, twoPointEnergy, Bool.not_false, ite_true, Bool.false_eq_true, ite_false,
     sub_zero, Real.exp_log two_pos]
   norm_num

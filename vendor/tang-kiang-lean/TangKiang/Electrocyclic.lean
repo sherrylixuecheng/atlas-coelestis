@@ -86,8 +86,7 @@ theorem charpoly_pendant (k : ℕ) (A : Matrix (Fin (k + 2)) (Fin (k + 2)) R) (h
       have hj : (j.castSucc : Fin (k + 2)) ≠ u := (Fin.castSucc_lt_last j).ne
       have hcb : cutBond A u v i.castSucc j.castSucc = A i.castSucc j.castSucc := by
         simp [cutBond, hi, hj]
-      have he : ∀ m : Fin (k + 1), ((eDropLast k m : {i : Fin (k + 2) // i ≠ Fin.last (k + 1)}) :
-          Fin (k + 2)) = m.castSucc := fun _ => rfl
+      have he (m : Fin (k + 1)) : (eDropLast k m).val = m.castSucc := rfl
       simp only [submatrix_apply, he, charmatrix_apply, diagonal_apply,
         Fin.castSucc_inj, hcb]
     haveI : Unique {i : Fin (k + 2) // ¬ i ≠ u} :=

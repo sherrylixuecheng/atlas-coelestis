@@ -9,7 +9,7 @@ namespace Coelestis.Electrochemistry.PlanarPBUniquenessTest
 open Coelestis.Electrochemistry
 
 /-- Known answer: the zero potential solves `ψ'' = κ² sinh ψ`, since `sinh 0 = 0`. -/
-theorem zero_solves (κ x : ℝ) :
+private theorem zero_solves (κ x : ℝ) :
     HasDerivAt (fun _ : ℝ => (0 : ℝ)) (κ ^ 2 * Real.sinh 0) x := by
   rw [Real.sinh_zero, mul_zero]
   exact hasDerivAt_const x (0 : ℝ)

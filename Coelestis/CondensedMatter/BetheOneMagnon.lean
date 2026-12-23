@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Periodic one-magnon Bethe wave (CD-45)
+# Periodic one-magnon Bethe wave (CD-44)
 
 Use the one-spin-flip coordinate Hamiltonian of the periodic spin-1/2 XXX
 chain, with the fully polarized energy subtracted and exchange coupling (J).

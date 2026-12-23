@@ -3,7 +3,7 @@ import CoelestisStatements.CriticalPhenomena.HarrisNonpercolation
 import PaperLib.Probability.Percolation.GraphPercolation
 
 /-!
-# Toward Burton–Keane uniqueness: the number of infinite clusters is `0`, `1` or `∞` (CP-17)
+# CP-48 · Toward Burton–Keane uniqueness: the number of infinite clusters is `0`, `1` or `∞` (part of CP-17)
 
 The Burton–Keane theorem says that for Bernoulli bond percolation on the square lattice `ℤ²` at
 any density `0 < p < 1`, there is almost surely at most one infinite open cluster. It is the

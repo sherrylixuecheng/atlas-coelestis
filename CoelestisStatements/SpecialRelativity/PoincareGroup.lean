@@ -1,4 +1,4 @@
-import PhyslibAlpha.Relativity.Poincare.Causality
+import CoelestisShared.Physlib.Relativity
 import Mathlib.GroupTheory.SemidirectProduct
 
 /-!

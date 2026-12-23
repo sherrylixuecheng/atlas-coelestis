@@ -32,20 +32,7 @@ theorem helfrich_revolution_weighted_gaussian (r z : ℝ → ℝ) (s : ℝ)
     (hz' : DifferentiableAt ℝ (deriv z) s)
     (hUnit : ∀ᶠ t in 𝓝 s, deriv r t ^ 2 + deriv z t ^ 2 = 1) :
     helfrichRevolutionGaussian r z s * r s = -deriv (deriv r) s := by
-  have hAt : deriv r s ^ 2 + deriv z s ^ 2 = 1 := hUnit.self_of_nhds
-  have hDeriv := (hr'.hasDerivAt.pow 2).add (hz'.hasDerivAt.pow 2)
-  have hConst : (fun _ : ℝ => (1 : ℝ)) =ᶠ[𝓝 s]
-      (fun t => deriv r t ^ 2 + deriv z t ^ 2) := by
-    filter_upwards [hUnit] with t ht using ht.symm
-  have hZero := (hDeriv.congr_of_eventuallyEq hConst).unique (hasDerivAt_const s (1 : ℝ))
-  norm_num at hZero
-  calc
-    _ = (deriv r s * deriv (deriv z) s - deriv z s * deriv (deriv r) s) * deriv z s := by
-      unfold helfrichRevolutionGaussian
-      field_simp [hr]
-    _ = -deriv (deriv r) s := by
-      nlinarith only [congrArg (fun x => x * deriv (deriv r) s) hAt,
-        congrArg (fun x => x * deriv r s) hZero]
+  sorry
 
 /-- The Gaussian term of the Helfrich functional is a radial-slope boundary term. -/
 theorem helfrich_revolution_gaussian_energy (r z : ℝ → ℝ) (a b κbar : ℝ)
@@ -55,20 +42,7 @@ theorem helfrich_revolution_gaussian_energy (r z : ℝ → ℝ) (a b κbar : ℝ
     (hUnit : ∀ s ∈ Ioo a b, deriv r s ^ 2 + deriv z s ^ 2 = 1) :
     (∫ s in a..b, (2 * Real.pi * κbar) * (helfrichRevolutionGaussian r z s * r s)) =
       (2 * Real.pi * κbar) * (deriv r a - deriv r b) := by
-  calc
-    _ = ∫ s in a..b, (2 * Real.pi * κbar) * (-deriv (deriv r) s) := by
-      apply intervalIntegral.integral_congr_ae_restrict
-      rw [uIoc_of_le hab.le, ← Measure.restrict_congr_set Ioo_ae_eq_Ioc]
-      filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioo] with s hs
-      have hUnitNear : ∀ᶠ t in 𝓝 s, deriv r t ^ 2 + deriv z t ^ 2 = 1 := by
-        have hNear : ∀ᶠ t in 𝓝 s, t ∈ Ioo a b := Ioo_mem_nhds hs.1 hs.2
-        filter_upwards [hNear] with t ht using hUnit t ht
-      rw [helfrich_revolution_weighted_gaussian r z s (hr s hs).ne'
-        (hr' s) (hz' s) hUnitNear]
-    _ = _ := by
-      rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_neg,
-        intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => (hr' s).hasDerivAt)
-          (hCont.intervalIntegrable a b), neg_sub]
+  sorry
 
 /-- At two regular poles, outward and inward radial slopes give Gaussian energy 4πκ̄. -/
 theorem helfrich_revolution_two_pole_energy (r z : ℝ → ℝ) (a b κbar : ℝ)
@@ -79,7 +53,6 @@ theorem helfrich_revolution_two_pole_energy (r z : ℝ → ℝ) (a b κbar : ℝ
     (hStart : deriv r a = 1) (hEnd : deriv r b = -1) :
     (∫ s in a..b, (2 * Real.pi * κbar) * (helfrichRevolutionGaussian r z s * r s)) =
       4 * Real.pi * κbar := by
-  rw [helfrich_revolution_gaussian_energy r z a b κbar hab hr hr' hz' hCont hUnit, hStart, hEnd]
-  ring
+  sorry
 
 end Coelestis.SoftMatter

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Stoner–Wohlfarth critical points: the astroid as the degeneracy locus (MR-17)
+# Stoner–Wohlfarth critical points: the astroid as the degeneracy locus (MR-16)
 
 Setting: a coherently rotating single-domain particle with uniaxial anisotropy `K > 0` and
 saturation magnetization `Mₛ` in a field `H` at angle `ψ` to the easy axis. The energy density
@@ -30,9 +30,9 @@ At the astroid field the exact energy difference is
 
 Not covered (remaining gap): the count of critical points on the circle, four strictly inside
 the astroid and two strictly outside, and the identification of the field at which a given
-branch disappears with `H_sw(ψ)` of MR-17.1 along a hysteresis path. Axis fields
-(`h_x h_y = 0`) on the astroid are excluded; MR-25 treats the easy axis.
-Catalogue id: MR-17 (remaining gap, partial). Written by Claude Opus 5.5 medium.
+branch disappears with `H_sw(ψ)` of MR-16.1 along a hysteresis path. Axis fields
+(`h_x h_y = 0`) on the astroid are excluded; MR-24 treats the easy axis.
+Catalogue id: MR-16 (remaining gap, partial). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

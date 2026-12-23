@@ -1,5 +1,4 @@
-import PhyslibAlpha.QuantumMechanics.AngularMomentum.SpinOrbit
-import PhyslibAlpha.QuantumMechanics.AngularMomentum.ProjectionTheorem
+import CoelestisShared.Physlib.QuantumMechanics
 import Coelestis.NuclearPhysics.SchmidtLines
 
 /-!

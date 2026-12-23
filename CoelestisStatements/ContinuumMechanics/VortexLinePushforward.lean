@@ -22,6 +22,6 @@ theorem vortex_line_pushforward
     (γ : ℝ → X) (ρ : ℝ → ℝ)
     (hγ : ∀ s, HasDerivAt γ (ρ s • ω₀ (γ s)) s) (s : ℝ) :
     HasDerivAt (Φ ∘ γ) (ρ s • ω (Φ (γ s))) s := by
-  simpa only [map_smul, hω] using (hΦ (γ s)).comp_hasDerivAt s (hγ s)
+  sorry
 
 end Coelestis.ContinuumMechanics

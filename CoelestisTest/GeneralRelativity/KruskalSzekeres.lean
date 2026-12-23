@@ -15,6 +15,8 @@ import Coelestis.GeneralRelativity.KruskalSzekeres
   is a limit of domain points, so the filter in `kretschmann_kruskal_tendsto_atTop` is nontrivial.
 -/
 
+set_option autoImplicit false
+
 open Lightlike Matrix Real Filter Topology Set
 
 noncomputable section
@@ -22,12 +24,12 @@ noncomputable section
 namespace Coelestis.GeneralRelativity.Test
 
 /-- The horizon `X² − T² = 0` sits at `r = 2M`. -/
-theorem kruskalR_zero {M : ℝ} (hM : 0 < M) : kruskalR M 0 = 2 * M := by
+private theorem kruskalR_zero {M : ℝ} (hM : 0 < M) : kruskalR M 0 = 2 * M := by
   have h := kruskalR_kruskalH hM (by positivity : (0 : ℝ) < 2 * M)
   rwa [kruskalH_two_M hM] at h
 
 /-- The bifurcation sphere point `T = X = 0`, `θ = π/2` lies in the Kruskal domain. -/
-theorem bifurcation_mem : (![0, 0, π / 2, 0] : Fin 4 → ℝ) ∈ kruskalDomain := by
+private theorem bifurcation_mem : (![0, 0, π / 2, 0] : Fin 4 → ℝ) ∈ kruskalDomain := by
   refine ⟨by simp, by simp [pi_pos], by simp; linarith [pi_pos]⟩
 
 /-- Known answer: the metric at the bifurcation sphere is `diag(−16M²/e, 16M²/e, 4M², 4M²)`. -/
@@ -62,11 +64,11 @@ example {M : ℝ} (hM : 0 < M) :
   ring
 
 /-- Witness: `(t, r, θ, φ) = (0, 4M, π/2, 0)` is in the Schwarzschild exterior. -/
-theorem ext_point_mem {M : ℝ} (hM : 0 < M) : (![0, 4 * M, π / 2, 0] : Fin 4 → ℝ) ∈ schU M :=
+private theorem ext_point_mem {M : ℝ} (hM : 0 < M) : (![0, 4 * M, π / 2, 0] : Fin 4 → ℝ) ∈ schU M :=
   ⟨by simp; linarith, by simp [pi_pos], by simp; linarith [pi_pos]⟩
 
 /-- Known answer: the exterior map sends `(0, 4M, π/2, 0)` to `(T, X, θ, φ) = (0, e, π/2, 0)`. -/
-theorem ext_point_image {M : ℝ} (hM : 0 < M) :
+private theorem ext_point_image {M : ℝ} (hM : 0 < M) :
     kruskalExt M ![0, 4 * M, π / 2, 0] = ![0, exp 1, π / 2, 0] := by
   have hM' := hM.ne'
   have h1 : 4 * M / (2 * M) - 1 = 1 := by field_simp; ring
@@ -95,5 +97,17 @@ example : (![1, 0, π / 2, 0] : Fin 4 → ℝ) 0 ^ 2 - (![1, 0, π / 2, 0] : Fin
   refine ⟨?_, by simp [c, pi_pos], by simp [c]; linarith [pi_pos]⟩
   simp only [c]
   simp [abs_of_pos ht.1, ht.2]
+
+/-- Concrete mass `M = 1`: the horizon radius is `2`. -/
+example : kruskalR 1 0 = 2 := by
+  simpa using kruskalR_zero (M := 1) one_pos
+
+/-- Concrete mass `M = 1`: the Kruskal metric solves the vacuum equations on its domain. -/
+example : IsVacuumSolution 0 (kruskalMetric 1) kruskalDomain :=
+  kruskal_isVacuumSolution one_pos
+
+/-- Concrete mass `M = 1`: the Kretschmann scalar diverges approaching `(T, X) = (1, 0)`. -/
+example : Tendsto (kretschmann (kruskalMetric 1)) (𝓝[kruskalDomain] ![1, 0, π / 2, 0]) atTop :=
+  kretschmann_kruskal_tendsto_atTop one_pos (by simp)
 
 end Coelestis.GeneralRelativity.Test

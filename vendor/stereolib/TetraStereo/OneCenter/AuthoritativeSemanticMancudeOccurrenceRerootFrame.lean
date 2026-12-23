@@ -1,7 +1,5 @@
 import TetraStereo.OneCenter.AuthoritativeSemanticMancudeOccurrenceFixedPoint
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -391,8 +389,9 @@ theorem mem_aromaticCanonicalCarrierOutwardChildFrames_final_iff
     have derivedAtCenter :
         source.DeclarativeAromaticCanonicalOccurrenceSubtree
           center.1 [] (fuel + 1) (OfficialCIPNode.root center.1) frame := by
-      simpa [DeclarativeAromaticCanonicalOccurrence,
-        DeclarativeAromaticCanonicalOccurrenceAtAtom, rootEq] using! derived
+      have simplified := derived
+      simp [DeclarativeAromaticCanonicalOccurrence, DeclarativeAromaticCanonicalOccurrenceAtAtom, rootEq] at simplified ⊢
+      exact simplified
     cases derivedAtCenter with
     | subtreeRoot => simp at addressLength
     | @subtreeDescendant _ _ _ child slot occurrence childAtSlot below =>

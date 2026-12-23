@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 /-!
-# BS-30 · Semiclassical band velocity `v = ħ⁻¹ ∇ₖ E`
+# BS-29 · Semiclassical band velocity `v = ħ⁻¹ ∇ₖ E`
 
 The group velocity of a Bloch band is the expectation of the velocity operator `ħ⁻¹ ∂h/∂k`.
 This file proves the finite-basis version. The Bloch Hamiltonian `h(k)` acts on a finite
@@ -31,10 +31,10 @@ A tight-binding example is the nearest-neighbour chain `E(k) = -2t cos(ka)`. Its
 
 Not covered: band crossings (degenerate points where no differentiable simple branch exists),
 anomalous (Berry-curvature) velocity under fields, wavepacket dynamics and the acceleration
-theorem `ħ k̇ = -eF` (see BS-18 for the tight-binding Bloch oscillation), continuum Bloch
+theorem `ħ k̇ = -eF` (see BS-17 for the tight-binding Bloch oscillation), continuum Bloch
 Hamiltonians, and the identification of `ħ⁻¹ ∂h/∂k` with `i[H, r]/ħ`.
 
-Catalogue id: BS-30 (proposed).
+Catalogue id: BS-29 (proposed).
 -/
 
 set_option autoImplicit false
@@ -51,7 +51,7 @@ partial derivative `∂h/∂kᵢ`. -/
 noncomputable def velocityOperator (hbar : ℝ) (dH : Matrix n n ℂ) : Matrix n n ℂ :=
   ((hbar⁻¹ : ℝ) : ℂ) • dH
 
-/-- **BS-30.1 · Hellmann–Feynman derivative along a one-parameter Hermitian matrix family.**
+/-- **BS-29.1 · Hellmann–Feynman derivative along a one-parameter Hermitian matrix family.**
 Entrywise differentiable `H t` and `ψ t` at `x`, `H x` Hermitian, `ψ x` normalized, and the
 eigenvalue equation near `x` give `E'(x) = Re ⟨ψ x, H'(x) ψ x⟩`. -/
 theorem hasDerivAt_eigenvalue_of_matrix_branch {H : ℝ → Matrix n n ℂ} {dH : Matrix n n ℂ}
@@ -64,7 +64,7 @@ theorem hasDerivAt_eigenvalue_of_matrix_branch {H : ℝ → Matrix n n ℂ} {dH 
     HasDerivAt E (star (ψ x) ⬝ᵥ (dH *ᵥ ψ x)).re x := by
   sorry
 
-/-- **BS-30.2 · Band gradient by Hellmann–Feynman (differentiable branch).** For a Bloch
+/-- **BS-29.2 · Band gradient by Hellmann–Feynman (differentiable branch).** For a Bloch
 Hamiltonian `H(k)` on a finite orbital space and a normalized eigenvector branch, the partial
 derivative of the band energy along `kᵢ` is `Re ⟨ψ(k), ∂ᵢH ψ(k)⟩`. -/
 theorem hasDerivAt_band_partial {ι : Type*} [DecidableEq ι]
@@ -80,7 +80,7 @@ theorem hasDerivAt_band_partial {ι : Type*} [DecidableEq ι]
       (star (ψ k) ⬝ᵥ (dH i *ᵥ ψ k)).re 0 := by
   sorry
 
-/-- **BS-30.3 · Semiclassical band velocity (differentiable branch).** The velocity component
+/-- **BS-29.3 · Semiclassical band velocity (differentiable branch).** The velocity component
 `ħ⁻¹ ∂E/∂kᵢ` is the expectation of the velocity operator `ħ⁻¹ ∂ᵢH` in the band state. -/
 theorem hasDerivAt_bandVelocity {ι : Type*} [DecidableEq ι]
     {H : (ι → ℝ) → Matrix n n ℂ} {dH : ι → Matrix n n ℂ} {ψ : (ι → ℝ) → n → ℂ}
@@ -100,7 +100,7 @@ section IsolatedBand
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [FiniteDimensional ℂ V]
 
-/-- **BS-30.4 · Band gradient at an isolated band (QM-04.1).** For a `C²` self-adjoint family
+/-- **BS-29.4 · Band gradient at an isolated band (QM-04.1).** For a `C²` self-adjoint family
 `H(k)` on a finite-dimensional complex Hilbert space with a continuous, uniformly gapped
 eigenvalue branch `Ev`, the partial derivative along `kᵢ` is `Re ⟨u, ∂ᵢH u⟩` for every unit
 eigenvector `u` at `k`. No eigenvector branch is assumed. -/
@@ -114,7 +114,7 @@ theorem hasDerivAt_band_partial_of_gap {ι : Type*} [Fintype ι] [DecidableEq ι
       (inner ℂ u (fderiv ℝ H k (Pi.single i (1 : ℝ)) u)).re 0 := by
   sorry
 
-/-- **BS-30.5 · Semiclassical band velocity at an isolated band.** `ħ⁻¹ ∂Ev/∂kᵢ` is the
+/-- **BS-29.5 · Semiclassical band velocity at an isolated band.** `ħ⁻¹ ∂Ev/∂kᵢ` is the
 expectation `Re ⟨u, ħ⁻¹ ∂ᵢH u⟩` of the velocity operator in any unit eigenvector at `k`. -/
 theorem hasDerivAt_bandVelocity_of_gap {ι : Type*} [Fintype ι] [DecidableEq ι]
     {H : (ι → ℝ) → V →L[ℂ] V} {Ev : (ι → ℝ) → ℝ} {g : ℝ} {k : ι → ℝ} {u : V} (hbar : ℝ)
@@ -128,7 +128,7 @@ theorem hasDerivAt_bandVelocity_of_gap {ι : Type*} [Fintype ι] [DecidableEq ι
 
 end IsolatedBand
 
-/-- **BS-30.6 · Velocity of the nearest-neighbour tight-binding chain.** For `E(k) = -2t cos(ka)`
+/-- **BS-29.6 · Velocity of the nearest-neighbour tight-binding chain.** For `E(k) = -2t cos(ka)`
 the semiclassical velocity `ħ⁻¹ dE/dk` is `ħ⁻¹ 2ta sin(ka)`. -/
 theorem hasDerivAt_chainBandVelocity (hbar t a k : ℝ) :
     HasDerivAt (fun q : ℝ => hbar⁻¹ * (-2 * t * Real.cos (q * a)))

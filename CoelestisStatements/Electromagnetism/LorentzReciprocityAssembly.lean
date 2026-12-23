@@ -1,6 +1,6 @@
 import CoelestisStatements.Electromagnetism.ReciprocityRadiatingBox
 
-/-! EL-46 assembly statement under explicit outgoing bounds. -/
+/-! EL-45 assembly statement under explicit outgoing bounds. -/
 set_option autoImplicit false
 namespace Coelestis.Electromagnetism
 open MeasureTheory

@@ -11,5 +11,5 @@ theorem moser_darboux_assembly {n : ℕ}
     (hMoser : ∀ t, Ωdot t + (A t)ᵀ * Ω t + Ω t * A t = 0)
     (hJ0 : J 0 = 1) (hΩ0 : Ω 0 = 1) (t : ℝ) :
     (J t)ᵀ * Ω t * J t = 1 := by
-  simpa [hJ0, hΩ0] using moser_pullback_transport J Ω A Ωdot hJ hJT hΩ hMoser t
+  sorry
 end Coelestis.ClassicalMechanics

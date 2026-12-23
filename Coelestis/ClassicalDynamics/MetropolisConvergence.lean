@@ -2,7 +2,7 @@ import FQChem.StatePrep.VariationalOptimization.VariationalMonteCarlo
 import CRNT.Stochastic.ErgodicConvergence
 
 /-!
-# Convergence of the finite Metropolis chain to its target law
+# MD-27 · Convergence of the finite Metropolis chain to its target law
 
 Setting: a finite nonempty state space `X`, a target weight `p : X → ℝ` with every
 `p x > 0` (for Boltzmann sampling `p x = exp (-β E x)`), and a proposal matrix `q`

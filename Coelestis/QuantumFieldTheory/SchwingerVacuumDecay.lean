@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
-# Constant-field spinor vacuum decay from the mode formula (QF-131)
+# Constant-field spinor vacuum decay from the mode formula (QF-80)
 
 In natural units, assume the constant-field mode occupation
 `exp (-π (m² + pₓ² + pᵧ²) / b)`, where `b = |qE| > 0` and `m > 0`.

@@ -15,12 +15,12 @@ namespace Coelestis.MaterialsResponse.Test
 open Coelestis.MaterialsResponse Set
 
 /-- Known answer: `n = N_c` where the Fermi level meets the band edge. -/
-theorem density_at_band_edge :
+private theorem density_at_band_edge :
     quasiFermiElectronDensity 5 1 (fun _ => 0) (fun _ => 0) 0 = 5 := by
   simp [quasiFermiElectronDensity]
 
 /-- Test 1: the current vanishes on `(0, 1)` for a flat Fermi level in a uniform field. -/
-theorem zero_current_witness :
+private theorem zero_current_witness :
     ∀ x ∈ Ioo (0 : ℝ) 1,
       driftDiffusionElectronCurrent 1 1 1 (quasiFermiElectronDensity 1 1 (fun y => y)
         (fun _ => 0)) (fun _ => 1) x = 0 := by
@@ -30,7 +30,7 @@ theorem zero_current_witness :
     ⟨0, fun _ _ => rfl⟩
 
 /-- Test 2: with `E_F(x) = x`, `E_c = 0`, `E = 0`, `μ = 2`, the current at `0` is `2`. -/
-theorem gradient_current_value :
+private theorem gradient_current_value :
     driftDiffusionElectronCurrent 1 2 2 (quasiFermiElectronDensity 1 1 (fun _ => 0)
       (fun y => y)) (fun _ => 0) 0 = 2 := by
   rw [driftDiffusion_eq_quasiFermi_gradient (EF' := 1) one_ne_zero one_pos (by norm_num)

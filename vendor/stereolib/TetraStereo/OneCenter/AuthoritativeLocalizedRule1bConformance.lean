@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.AuthoritativeLocalizedRuleMajorAnalysis
 import TetraStereo.OneCenter.DeclarativeCIPConstitutional
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -1289,8 +1287,8 @@ theorem generatedSourceTree_duplicateDistancesCorrect
                   simp [MoleculeGraph.Adj, input.moleculeGraph.bond_self] at adjacent
                 · rcases atAncestor with
                     ⟨ancestor, ancestorPath, ancestorAtom, ancestorDistance⟩
-                  exact Or.inr ⟨ancestor, ancestorPath, ancestorAtom, by
-                    simpa [OfficialCIPSourceTree.declarativeAddressing] using ancestorDistance⟩
+                  exact Or.inr ⟨ancestor, ancestorPath, ancestorAtom,
+                    ancestorDistance⟩
       | phantom distance => trivial
       | lonePair => trivial
       | auxiliary => trivial

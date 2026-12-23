@@ -19,49 +19,49 @@ namespace Coelestis.AdvancedQuantum.Test
 open Coelestis.AdvancedQuantum
 
 /-- Toy free resolvent `G₀ = ½ · id` on `ℂ`. -/
-noncomputable def G0 : ℂ →L[ℂ] ℂ := (1 / 2 : ℂ) • ContinuousLinearMap.id ℂ ℂ
+private noncomputable def G0 : ℂ →L[ℂ] ℂ := (1 / 2 : ℂ) • ContinuousLinearMap.id ℂ ℂ
 
 /-- Toy potential `V = id` on `ℂ`. -/
-noncomputable def V0 : ℂ →L[ℂ] ℂ := ContinuousLinearMap.id ℂ ℂ
+private noncomputable def V0 : ℂ →L[ℂ] ℂ := ContinuousLinearMap.id ℂ ℂ
 
-theorem G0_mul_V0_apply (z : ℂ) : (G0 * V0) z = z / 2 := by
+private theorem G0_mul_V0_apply (z : ℂ) : (G0 * V0) z = z / 2 := by
   simp [G0, V0, mul_apply_eq_comp]
   ring
 
-theorem norm_G0_mul_V0_le : ‖G0 * V0‖ ≤ 1 / 2 := by
+private theorem norm_G0_mul_V0_le : ‖G0 * V0‖ ≤ 1 / 2 := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) fun z => ?_
   rw [G0_mul_V0_apply, norm_div]
   simp only [Complex.norm_ofNat]
   exact le_of_eq (by ring)
 
 /-- Non-vacuity: the weak-potential hypothesis holds for this pair. -/
-theorem hWeak_G0_V0 : ‖G0 * V0‖ < 1 := norm_G0_mul_V0_le.trans_lt (by norm_num)
+private theorem hWeak_G0_V0 : ‖G0 * V0‖ < 1 := norm_G0_mul_V0_le.trans_lt (by norm_num)
 
 /-- The kernel `G₀ V` is not zero, so the example is not trivial. -/
-theorem G0_mul_V0_ne_zero : G0 * V0 ≠ 0 := by
+private theorem G0_mul_V0_ne_zero : G0 * V0 ≠ 0 := by
   intro h
   have := G0_mul_V0_apply 1
   rw [h] at this
   norm_num at this
 
 /-- Known answer: the zeroth Born approximation is the identity. -/
-theorem bornPartialSum_zero : bornPartialSum G0 V0 0 = 1 := by
+private theorem bornPartialSum_zero : bornPartialSum G0 V0 0 = 1 := by
   simp [bornPartialSum]
 
 /-- Known answer: the first Born approximation is `φ + φ/2 = (3/2) φ`. -/
-theorem bornPartialSum_one_apply (φ : ℂ) : bornPartialSum G0 V0 1 φ = 3 / 2 * φ := by
+private theorem bornPartialSum_one_apply (φ : ℂ) : bornPartialSum G0 V0 1 φ = 3 / 2 * φ := by
   simp only [bornPartialSum, Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty,
     zero_add, pow_zero, pow_one, add_apply, one_apply_eq_self, G0_mul_V0_apply]
   ring
 
 /-- `ψ = 2φ` solves the Lippmann–Schwinger equation `ψ = φ + G₀ V ψ`. -/
-theorem two_mul_solves (φ : ℂ) : 2 * φ = φ + G0 (V0 (2 * φ)) := by
+private theorem two_mul_solves (φ : ℂ) : 2 * φ = φ + G0 (V0 (2 * φ)) := by
   have h := G0_mul_V0_apply (2 * φ)
   rw [mul_apply_eq_comp] at h
   rw [h]; ring
 
 /-- Known answer: the Born series gives `∑ₙ 2⁻ⁿ φ = 2φ`. -/
-theorem bornSeries_apply (φ : ℂ) : bornSeries G0 V0 φ = 2 * φ :=
+private theorem bornSeries_apply (φ : ℂ) : bornSeries G0 V0 φ = 2 * φ :=
   (lippmannSchwinger_unique G0 V0 hWeak_G0_V0 φ (2 * φ) (two_mul_solves φ)).symm
 
 /-- The first-Born error bound applied: `‖2φ − (3/2)φ‖ ≤ ‖G₀V‖²/(1 − ‖G₀V‖)‖φ‖`. -/

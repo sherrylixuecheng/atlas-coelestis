@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
 
 /-!
-# AM-25 · Magnetic Feshbach resonance at the elastic s-wave threshold
+# AM-24 · Magnetic Feshbach resonance at the elastic s-wave threshold
 
 An isolated closed-channel bound state has bare detuning `μ * (B - Bc)` relative to the
 open-channel threshold. Here `μ` is the differential magnetic moment and `Bc` is the field

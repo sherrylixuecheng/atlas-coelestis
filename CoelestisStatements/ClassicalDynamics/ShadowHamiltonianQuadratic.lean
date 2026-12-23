@@ -45,7 +45,7 @@ non-diagonal mass matrices, the staggered (half-step momentum) convention, other
 and the derivation of the stability constant `θ` from the spectrum of `M^{-1/2} K M^{-1/2}`
 (it is an explicit hypothesis here).
 
-Catalogue id: MD-04 extension (proposed; not registered). Written by Claude Opus 5.5 medium.
+Catalogue id: MD-28 (extension of MD-04). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

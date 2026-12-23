@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Coelestis.DefectsDiffusion.Darken
 
 /-!
-# Darken's second relation: intrinsic diffusivity = tracer diffusivity × thermodynamic factor
+# DD-21 · Darken's second relation: intrinsic diffusivity = tracer diffusivity × thermodynamic factor
 
 Setting of DD-07 (`DefectsDiffusion/Darken`): a binary substitutional alloy `A`–`B` in one
 dimension `x`, constant total concentration `c > 0`, mole fraction profile `x_A(x)` and

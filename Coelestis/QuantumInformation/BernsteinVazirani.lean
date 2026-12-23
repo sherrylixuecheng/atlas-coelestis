@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Algebra.BigOperators.Fin
+import CoelestisShared.QuantumBits
 
 /-!
 # QI-21 · Bernstein–Vazirani algorithm (proof)
@@ -76,28 +77,16 @@ noncomputable def bvMinus : ZMod 2 → ℂ := fun b => bvSign b / (Real.sqrt 2 :
 /-- Product vector `ψ ⊗ φ`. -/
 def bvTensor {α β : Type*} (ψ : α → ℂ) (φ : β → ℂ) : α × β → ℂ := fun p => ψ p.1 * φ p.2
 
-private lemma zmod2_cases (a : ZMod 2) : a = 0 ∨ a = 1 := by
-  revert a; decide
-
 private lemma bvSign_add (a b : ZMod 2) : bvSign (a + b) = bvSign a * bvSign b := by
-  rcases zmod2_cases a with rfl | rfl <;> rcases zmod2_cases b with rfl | rfl <;>
+  rcases CoelestisShared.QuantumBits.zmod2_cases a with rfl | rfl <;> rcases CoelestisShared.QuantumBits.zmod2_cases b with rfl | rfl <;>
     simp [bvSign, show (1 : ZMod 2) + 1 = 0 from rfl]
 
 private lemma star_bvSign (a : ZMod 2) : star (bvSign a) = bvSign a := by
-  rcases zmod2_cases a with rfl | rfl <;> simp [bvSign]
+  rcases CoelestisShared.QuantumBits.zmod2_cases a with rfl | rfl <;> simp [bvSign]
 
 private lemma bvSign_zero : bvSign 0 = 1 := by simp [bvSign]
 
 private lemma bvSign_one : bvSign 1 = -1 := by simp [bvSign]
-
-private lemma sqrt2_pow_sq (n : ℕ) :
-    ((Real.sqrt 2 : ℂ)) ^ n * ((Real.sqrt 2 : ℂ)) ^ n = 2 ^ n := by
-  rw [← mul_pow, ← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]
-  simp
-
-private lemma sqrt2_pow_ne_zero (n : ℕ) : ((Real.sqrt 2 : ℂ)) ^ n ≠ 0 := by
-  apply pow_ne_zero
-  exact_mod_cast (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne'
 
 /-- Character orthogonality on `(ZMod 2)ⁿ`: `∑ₓ (−1)^{t·x} = 2ⁿ` if `t = 0` and `0` otherwise. -/
 theorem bv_sum_sign_dotProduct {n : ℕ} (t : Fin n → ZMod 2) :
@@ -109,7 +98,7 @@ theorem bv_sum_sign_dotProduct {n : ℕ} (t : Fin n → ZMod 2) :
       by_contra h
       push Not at h
       exact ht (funext h)
-    have hti : t i = 1 := (zmod2_cases (t i)).resolve_left hi
+    have hti : t i = 1 := (CoelestisShared.QuantumBits.zmod2_cases (t i)).resolve_left hi
     have hEquiv := Equiv.sum_comp (Equiv.addRight (Pi.single i (1 : ZMod 2) : Fin n → ZMod 2))
       (fun x => bvSign (t ⬝ᵥ x))
     have hShift : ∑ x : Fin n → ZMod 2, bvSign (t ⬝ᵥ x)
@@ -121,17 +110,6 @@ theorem bv_sum_sign_dotProduct {n : ℕ} (t : Fin n → ZMod 2) :
       linear_combination hShift
     simpa using h2
 
-private lemma bv_neg_eq_self {n : ℕ} (z : Fin n → ZMod 2) : -z = z :=
-  funext fun i => ZMod.neg_eq_self_mod_two (z i)
-
-private lemma bv_eq_of_add_eq_zero {n : ℕ} {x z : Fin n → ZMod 2} (h : x + z = 0) : x = z := by
-  rw [← bv_neg_eq_self z, ← sub_eq_add_neg] at h
-  exact sub_eq_zero.mp h
-
-private lemma bv_add_self {n : ℕ} (x : Fin n → ZMod 2) : x + x = 0 := by
-  have h := add_neg_cancel x
-  rwa [bv_neg_eq_self] at h
-
 /-- `H^⊗n` is its own inverse. -/
 theorem bvHadamard_mul_self (n : ℕ) : bvHadamard n * bvHadamard n = 1 := by
   ext x z
@@ -140,15 +118,15 @@ theorem bvHadamard_mul_self (n : ℕ) : bvHadamard n * bvHadamard n = 1 := by
       bvHadamard n x y * bvHadamard n y z = ((2 : ℂ) ^ n)⁻¹ * bvSign ((x + z) ⬝ᵥ y) := by
     intro y
     simp only [bvHadamard, Matrix.of_apply]
-    rw [add_dotProduct, bvSign_add, dotProduct_comm y z, ← sqrt2_pow_sq n]
-    have := sqrt2_pow_ne_zero n
+    rw [add_dotProduct, bvSign_add, dotProduct_comm y z, ← CoelestisShared.QuantumBits.sqrt2_pow_sq n]
+    have := CoelestisShared.QuantumBits.sqrt2_pow_ne_zero n
     field_simp
   rw [Finset.sum_congr rfl (fun y _ => hEq y), ← Finset.mul_sum, bv_sum_sign_dotProduct]
   by_cases h : x = z
   · subst h
-    simp only [bv_add_self x, ↓reduceIte]
+    simp only [CoelestisShared.QuantumBits.bv_add_self x, ↓reduceIte]
     exact inv_mul_cancel₀ (pow_ne_zero n two_ne_zero)
-  · simp only [mt bv_eq_of_add_eq_zero h, h, ↓reduceIte, mul_zero]
+  · simp only [mt CoelestisShared.QuantumBits.bv_eq_of_add_eq_zero h, h, ↓reduceIte, mul_zero]
 
 /-- `H^⊗n` is Hermitian. -/
 theorem bvHadamard_conjTranspose (n : ℕ) : (bvHadamard n)ᴴ = bvHadamard n := by
@@ -176,7 +154,6 @@ theorem bernsteinVazirani_phase {n : ℕ} (s : Fin n → ZMod 2) :
       = fun x => bvSign (s ⬝ᵥ x) / (Real.sqrt 2 : ℂ) ^ n := by
     funext x
     simp [bvPhaseOracle, Matrix.mulVec_diagonal, div_eq_mul_inv]
-  have hMul := congrFun (congrFun (bvHadamard_mul_self n) s) 0
   funext y
   rw [bvOutput, hH0, hMid]
   have hRow : (bvHadamard n *ᵥ fun x => bvSign (s ⬝ᵥ x) / (Real.sqrt 2 : ℂ) ^ n) y

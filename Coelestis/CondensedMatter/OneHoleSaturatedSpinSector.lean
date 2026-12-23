@@ -2,7 +2,7 @@ import Coelestis.CondensedMatter.OneHoleSectorGroundRay
 import Coelestis.CondensedMatter.SpinHalfSymmetricCasimir
 
 /-!
-# CD-11 · Saturation in connected fixed-population one-hole sectors
+# CD-85 · Saturation in connected fixed-population one-hole sectors (part of CD-11)
 
 A hole hop preserves the number of down spins. In a nonempty population
 sector connected by allowed positive hops, every real minimizing vector

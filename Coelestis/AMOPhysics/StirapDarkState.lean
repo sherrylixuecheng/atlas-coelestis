@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# AM-39 · The instantaneous STIRAP dark eigenspace
+# AM-38 · The instantaneous STIRAP dark eigenspace
 
 A lossless three-level Λ system in the rotating-wave approximation at two-photon resonance,
 with real pump and Stokes Rabi frequencies. The one-photon detuning may be nonzero. The
@@ -11,7 +11,7 @@ dark eigenvector is the normalized vector `(ΩS, 0, -ΩP)`; solving the three ro
 it spans the zero eigenspace. Positive Stokes-only and pump-only endpoints identify that
 eigenspace with the initial and target levels, respectively. The characteristic polynomial
 separates the zero root from the two bright roots whenever the pulses do not both vanish.
-This is the instantaneous part of AM-20. Schrödinger evolution and its adiabatic limit
+This is the instantaneous part of AM-19. Schrödinger evolution and its adiabatic limit
 are outside this module.
 -/
 

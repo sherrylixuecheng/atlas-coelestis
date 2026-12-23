@@ -230,7 +230,7 @@ leanOptions = { autoImplicit = false }
 [[lean_lib]]
 name = "Hilbert6"
 srcDir = "vendor/hilbert6"
-roots = []
+roots = ["Hilbert6.Spectral.SpectralTheorem", "Hilbert6.Spectral.BorelCalculus", "Hilbert6.Spectral.BorelClasses", "Hilbert6.Spectral.ContinuousCalculus", "Hilbert6.Spectral.OperatorIntegral", "Hilbert6.Spectral.ProjectionValuedMeasure", "Hilbert6.Spectral.Unbounded.Basic", "Hilbert6.Spectral.Unbounded.Cayley", "Hilbert6.Spectral.Unbounded.DirectSum", "Hilbert6.Spectral.Unbounded.Eigenvector", "Hilbert6.Spectral.Unbounded.FunctionalCalculus", "Hilbert6.Spectral.Unbounded.Spectrum", "Hilbert6.Spectral.Unbounded.AbstractCalculus", "Hilbert6.Spectral.Unbounded.Commuting"]
 globs = ["Hilbert6.AQFT.Borchers", "Hilbert6.AQFT.HaagKastler.BisognanoWichmann", "Hilbert6.AQFT.HaagKastler.CovariantVacuum", "Hilbert6.AQFT.HaagKastler.EinsteinCausality", "Hilbert6.AQFT.HaagKastler.GeometricCovariance", "Hilbert6.AQFT.HaagKastler.Isotony", "Hilbert6.AQFT.HaagKastler.LocalAlgebras", "Hilbert6.AQFT.HaagKastler.LocalCommutativity", "Hilbert6.AQFT.HaagKastler.LocalVonNeumann", "Hilbert6.AQFT.HaagKastler.LorentzCovariance", "Hilbert6.AQFT.HaagKastler.LorentzCovarianceAxiom", "Hilbert6.AQFT.HaagKastler.Net", "Hilbert6.AQFT.HaagKastler.QuasilocalAction", "Hilbert6.AQFT.HaagKastler.QuasilocalAlgebra", "Hilbert6.AQFT.HaagKastler.QuasilocalColimit", "Hilbert6.AQFT.HaagKastler.QuasilocalExistence", "Hilbert6.AQFT.HaagKastler.QuasilocalIntertwiner", "Hilbert6.AQFT.HaagKastler.QuasilocalObservable", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Additivity", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Correlations", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.CyclicSubspace", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Translations", "Hilbert6.AQFT.HaagKastler.RegionAlgebra", "Hilbert6.AQFT.HaagKastler.VacuumState", "Hilbert6.AQFT.HaagKastler.Wedges", "Hilbert6.AQFT.KMS", "Hilbert6.AQFT.PositiveEnergy", "Hilbert6.AQFT.PositiveEnergyHalfPlane", "Hilbert6.AQFT.PositiveEnergyHolomorphic", "Hilbert6.Analysis.CStarCompletion", "Hilbert6.Analysis.CStarDenseExtend", "Hilbert6.Analysis.EdgeVanishing", "Hilbert6.Analysis.HorizontalLineRemovable", "Hilbert6.Analysis.StripFormula", "Hilbert6.Analysis.StripPeriodicExtension", "Hilbert6.Analysis.StripRealBoundary", "Hilbert6.Analysis.StrongContinuity", "Hilbert6.GNS.Basic", "Hilbert6.GNS.CauchySchwarz", "Hilbert6.GNS.Construction", "Hilbert6.GNS.Covariance", "Hilbert6.GNS.ExtremeState", "Hilbert6.GNS.Irreducibility", "Hilbert6.GNS.RadonNikodym", "Hilbert6.GNS.UnitaryEquiv", "Hilbert6.GNS.UnitaryRepresentation", "Hilbert6.GNS.VectorState", "Hilbert6.Geometry.PseudoRiemannian.Basic", "Hilbert6.Geometry.PseudoRiemannian.Flat", "Hilbert6.Geometry.PseudoRiemannian.LeviCivita", "Hilbert6.Operators.Conjugation", "Hilbert6.Operators.DensityTheorem", "Hilbert6.Operators.LpDiagonal", "Hilbert6.Operators.Modular.Antiunitary", "Hilbert6.Operators.Modular.Intertwining", "Hilbert6.Operators.Modular.Modular", "Hilbert6.Operators.Modular.Takesaki", "Hilbert6.Operators.Modular.TakesakiKMS", "Hilbert6.Operators.Modular.Tomita", "Hilbert6.Operators.Modular.TomitaAdjoint", "Hilbert6.Operators.Modular.VanDaele", "Hilbert6.Operators.ReducingSubspace", "Hilbert6.Spacetime.AlongPath", "Hilbert6.Spacetime.Basic", "Hilbert6.Spacetime.CausalComplement", "Hilbert6.Spacetime.CausalStructure", "Hilbert6.Spacetime.Causality", "Hilbert6.Spacetime.Curves", "Hilbert6.Spacetime.LorentzCausality", "Hilbert6.Spacetime.LorentzianSpacetime", "Hilbert6.Spacetime.Minkowski", "Hilbert6.Spacetime.MinkowskiCausalCone", "Hilbert6.Spacetime.MinkowskiDirected", "Hilbert6.Spectral.Basic", "Hilbert6.Spectral.BorelCalculus", "Hilbert6.Spectral.BorelClasses", "Hilbert6.Spectral.ContinuousCalculus", "Hilbert6.Spectral.Forms", "Hilbert6.Spectral.OperatorIntegral", "Hilbert6.Spectral.ProjectionValuedMeasure", "Hilbert6.Spectral.SpectralTheorem", "Hilbert6.Spectral.Spectrum", "Hilbert6.Spectral.Stone.Basic", "Hilbert6.Spectral.Stone.Bounded", "Hilbert6.Spectral.Stone.Density", "Hilbert6.Spectral.Stone.Exponential", "Hilbert6.Spectral.Stone.Theorem", "Hilbert6.Spectral.Unbounded.AbstractCalculus", "Hilbert6.Spectral.Unbounded.Basic", "Hilbert6.Spectral.Unbounded.Cayley", "Hilbert6.Spectral.Unbounded.Commuting", "Hilbert6.Spectral.Unbounded.Composition", "Hilbert6.Spectral.Unbounded.DirectSum", "Hilbert6.Spectral.Unbounded.Eigenvector", "Hilbert6.Spectral.Unbounded.FunctionalCalculus", "Hilbert6.Spectral.Unbounded.Integral", "Hilbert6.Spectral.Unbounded.Normal", "Hilbert6.Spectral.Unbounded.Polar", "Hilbert6.Spectral.Unbounded.Spectrum", "Hilbert6.Spectral.Unbounded.UnitaryConjugation"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
 
@@ -251,7 +251,7 @@ globs = ["PhotoLean.Forster.Basic", "PhotoLean.Forster.Criterion", "PhotoLean.Sa
 leanOptions = { autoImplicit = true }
 
 # AxQMLib: the closure of the postulate modules, StateMajorization (QI-16), detuned Rabi (AM-09),
-# and partial-trace monotonicity of the relative entropy (QI-123).
+# partial-trace monotonicity of the relative entropy (QI-123), and Fannes' inequality (N&C Thm 11.6).
 # CHSH files left out (Lean-QIT supplies QI-11). Built as two libraries, as upstream.
 [[lean_lib]]
 name = "AxQMToMathlib"
@@ -264,7 +264,7 @@ leanOptions = { autoImplicit = false, maxSynthPendingDepth = 3 }
 name = "AxQM"
 srcDir = "vendor/AxQMLib"
 roots = []
-globs = ["AxQM.Concrete.DetunedRabiAbsorption", "AxQM.Postulates.API.CompositeMeasurement", "AxQM.Postulates.API.Entropy", "AxQM.Postulates.API.EntropySpectral", "AxQM.Postulates.API.Evolution", "AxQM.Postulates.API.Fidelity", "AxQM.Postulates.API.GeneralMeasurementEnvironment", "AxQM.Postulates.API.MeasurementModel", "AxQM.Postulates.API.MeasurementOperation", "AxQM.Postulates.API.ProjectiveMeasurement", "AxQM.Postulates.API.PseudoInverse", "AxQM.Postulates.API.PureState", "AxQM.Postulates.API.Purity", "AxQM.Postulates.API.StateMajorization", "AxQM.Postulates.API.TensorPowState", "AxQM.Postulates.API.TypicalSubspace", "AxQM.Postulates.Composite", "AxQM.Postulates.Evolution", "AxQM.Postulates.Measurement", "AxQM.Postulates.Observable", "AxQM.Postulates.PartialTrace", "AxQM.Postulates.PiTensor", "AxQM.Postulates.PiTensorState", "AxQM.Postulates.QSystem", "AxQM.Postulates.StateSpace", "AxQM.Postulates.SystemIso"]
+globs = ["AxQM.Concrete.DetunedRabiAbsorption", "AxQM.NC.Ch11.Theorem11_6", "AxQM.Postulates.API.TraceDistance", "AxQM.Postulates.API.Fannes", "AxQM.Postulates.API.CompositeMeasurement", "AxQM.Postulates.API.Entropy", "AxQM.Postulates.API.EntropySpectral", "AxQM.Postulates.API.Evolution", "AxQM.Postulates.API.Fidelity", "AxQM.Postulates.API.GeneralMeasurementEnvironment", "AxQM.Postulates.API.MeasurementModel", "AxQM.Postulates.API.MeasurementOperation", "AxQM.Postulates.API.ProjectiveMeasurement", "AxQM.Postulates.API.PseudoInverse", "AxQM.Postulates.API.PureState", "AxQM.Postulates.API.Purity", "AxQM.Postulates.API.StateMajorization", "AxQM.Postulates.API.TensorPowState", "AxQM.Postulates.API.TypicalSubspace", "AxQM.Postulates.Composite", "AxQM.Postulates.Evolution", "AxQM.Postulates.Measurement", "AxQM.Postulates.Observable", "AxQM.Postulates.PartialTrace", "AxQM.Postulates.PiTensor", "AxQM.Postulates.PiTensorState", "AxQM.Postulates.QSystem", "AxQM.Postulates.StateSpace", "AxQM.Postulates.SystemIso"]
 leanOptions = { autoImplicit = false, maxSynthPendingDepth = 3 }
 
 # Lean-QIT: the closure (24 files) of Bell, Tsirelson and PPT (QI-04, QI-11, QI-14).
@@ -1893,6 +1893,15 @@ roots = ["Chandrasekaran2026.CausalDiamond.FiniteDimension.ExchangeTrace", "Chan
 name = "TauCeti"
 srcDir = "vendor/TauCeti"
 globs = ["TauCeti.+"]
+# Upstream Tau Ceti builds with Lean's default implicit auto-binding (its lakefile does not disable it).
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+# GR-14, GR-27: pseudo-riemannian (or4nge19) singularity-theorem selection; see its PORTING.md.
+[[lean_lib]]
+name = "PseudoRiemannian"
+srcDir = "vendor/pseudo-riemannian"
+roots = []
+globs = ["PseudoRiemannian.+"]
 
 [[lean_lib]]
 name = "PaperLib"
@@ -1935,3 +1944,25 @@ leanOptions = { maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }
 name = "CslibForest"
 srcDir = "vendor/CslibForest"
 globs = ["CslibFrontier.+"]
+
+# MarkovProcess: the 100-module transitive closure of MarkovProcess.Main, selected for the
+# continuous-path Feller process and strong Markov API. See vendor/MarkovProcess/PORTING.md.
+[[lean_lib]]
+name = "MarkovProcess"
+srcDir = "vendor/MarkovProcess"
+globs = ["MarkovProcess.+"]
+leanOptions = { autoImplicit = false }
+
+# BrownianMotion: the sorry-free 69-module selection of RemyDegenne/brownian-motion (Brownian motion
+# construction, Kolmogorov–Chentsov, stochastic-integral groundwork). See vendor/BrownianMotion/PORTING.md.
+[[lean_lib]]
+name = "BrownianMotion"
+srcDir = "vendor/BrownianMotion"
+globs = ["BrownianMotion.+"]
+
+# StochasticCalculus: savarin/lean-stochastic-calculus (Itô integral and formula, quadratic variation,
+# Girsanov, Novikov). See vendor/StochasticCalculus/PORTING.md.
+[[lean_lib]]
+name = "StochasticCalculus"
+srcDir = "vendor/StochasticCalculus"
+globs = ["StochasticCalculus.*"]

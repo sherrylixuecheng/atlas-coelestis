@@ -11,8 +11,6 @@ import TetraStereo.OneCenter.LocalizedNoDoubleWholeStateRule45Bridge
 import TetraStereo.OneCenter.LocalizedRerootFuelCompleteness
 import TetraStereo.OneCenter.RootedTetrahedralBranchSymmetry
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -989,8 +987,8 @@ theorem exists_localizedPhysicalTopOccurrence_frame_slotCorrespondence
       current_maps := ?_
       previous_none := ?_
       previous_maps := ?_ }
-  · simpa using! rootL
-  · simpa using! rootR
+  · exact rootL
+  · exact rootR
   · intro a b ha hb
     have aEq : a = m.ligandAtomAt c i := by
       rw [currentL] at ha

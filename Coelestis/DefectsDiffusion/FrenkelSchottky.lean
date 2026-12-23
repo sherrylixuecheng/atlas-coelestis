@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import CoelestisShared.RealElementary
 
 /-!
 # DD-04 · Frenkel and Schottky pair concentrations (proof)
@@ -385,12 +386,6 @@ theorem deriv_schottkyFreeEnergy_eq_zero_iff_eq {N kT E n : ℝ} (hN : 0 < N) (h
   · intro h
     linarith
 
-/-- `n/(N+n)` is strictly increasing on `n > 0`. -/
-private theorem schottkyFraction_lt {N a b : ℝ} (hN : 0 < N) (ha : 0 < a) (hab : a < b) :
-    a / (N + a) < b / (N + b) := by
-  rw [div_lt_div_iff₀ (by linarith) (by linarith)]
-  nlinarith
-
 /-- Sign of the Schottky derivative relative to `n*`. -/
 private theorem schottky_deriv_sign {N kT E n : ℝ} (hN : 0 < N) (hkT : 0 < kT) (hE : 0 < E)
     (hn : 0 < n) :
@@ -403,13 +398,13 @@ private theorem schottky_deriv_sign {N kT E n : ℝ} (hN : 0 < N) (hkT : 0 < kT)
   have key : E + 2 * kT * (-E / (2 * kT)) = 0 := by field_simp; ring
   constructor
   · intro hlt
-    have h := schottkyFraction_lt hN hs hlt
+    have h := CoelestisShared.RealElementary.div_add_lt_div_add hN hs hlt
     rw [hfr] at h
     have := Real.log_lt_log (Real.exp_pos _) h
     rw [Real.log_exp] at this
     nlinarith
   · intro hlt
-    have h := schottkyFraction_lt hN hn hlt
+    have h := CoelestisShared.RealElementary.div_add_lt_div_add hN hn hlt
     rw [hfr] at h
     have := Real.log_lt_log hr h
     rw [Real.log_exp] at this

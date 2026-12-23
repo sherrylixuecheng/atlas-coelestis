@@ -3,7 +3,7 @@ import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
-# MR-22 · Brillouin-function paramagnetism (statement)
+# MR-21 · Brillouin-function paramagnetism (statement)
 
 **Theory.** Brillouin (1927): `n` independent magnetic ions per unit volume, each with total
 angular momentum `J` and Landé factor `g`, in a field `B` at temperature `T`. An ion has the

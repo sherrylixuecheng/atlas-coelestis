@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Algebra.BigOperators.Field
 
 /-!
-# Dynamical matrix of a harmonic crystal and the Cartesian acoustic sum rule
+# SS-37 · Dynamical matrix of a harmonic crystal and the Cartesian acoustic sum rule
 
 **Theory.** In the harmonic approximation (Born–von Kármán) the atoms of a crystal with a
 basis obey `M_κ ü_{lκα} = -Σ_{l'κ'β} Φ(R_{l'} - R_l; κα, κ'β) u_{l'κ'β}`. Inserting a plane

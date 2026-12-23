@@ -18,16 +18,16 @@ namespace Coelestis.MaterialsResponse.Test
 open Coelestis.MaterialsResponse Complex
 
 /-- Test 1a: the hypotheses hold for water-like parameters and give a nonnegative loss. -/
-theorem water_loss_nonneg : 0 ≤ -(debyeEps 2 80 1 1).im :=
+private theorem water_loss_nonneg : 0 ≤ -(debyeEps 2 80 1 1).im :=
   debyeLoss_nonneg (by norm_num) one_pos zero_le_one
 
 /-- Test 1b: the top of the water-like Cole–Cole circle is reached at some `ω ≥ 0`. -/
-theorem water_top_reached :
+private theorem water_top_reached :
     ∃ ω : ℝ, 0 ≤ ω ∧ (debyeEps 2 80 1 ω).re = 41 ∧ -(debyeEps 2 80 1 ω).im = 39 :=
   debye_cole_cole_surj (by norm_num) one_pos (by norm_num) (by norm_num) (by norm_num)
 
 /-- Test 2a: `ε(1) = 4 − 2i` for `ε_∞ = 2`, `ε_s = 6`, `τ = 1`. -/
-theorem eps_value : debyeEps 2 6 1 1 = 4 - 2 * I := by
+private theorem eps_value : debyeEps 2 6 1 1 = 4 - 2 * I := by
   have h : (1 : ℂ) + I ≠ 0 := by
     intro h; have := congrArg Complex.re h; simp at this
   have hq : (4 : ℂ) / (1 + I) = 2 - 2 * I := by
@@ -41,15 +41,15 @@ theorem eps_value : debyeEps 2 6 1 1 = 4 - 2 * I := by
   ring
 
 /-- Test 2b: the loss at `ωτ = 1` is the peak value `Δε/2 = 2`. -/
-theorem loss_peak_value : -(debyeEps 2 6 1 1).im = 2 := by
+private theorem loss_peak_value : -(debyeEps 2 6 1 1).im = 2 := by
   rw [debyeEps_neg_im]; norm_num
 
 /-- Test 2c: the peak criterion agrees: `ωτ = 1` gives `ε'' = Δε/2`. -/
-theorem loss_peak_iff : -(debyeEps 2 6 1 1).im = (6 - 2) / 2 :=
+private theorem loss_peak_iff : -(debyeEps 2 6 1 1).im = (6 - 2) / 2 :=
   (debyeLoss_eq_half_iff (by norm_num) 1 1).mpr (by norm_num)
 
 /-- Test 3: `ε' = 3`, `ε'' = 4` at `ωτ = 2`, on the circle of centre 6 and radius 5. -/
-theorem parts_value :
+private theorem parts_value :
     (debyeEps 1 11 (1 / 2) 4).re = 3 ∧ -(debyeEps 1 11 (1 / 2) 4).im = 4 ∧
       ((3 : ℝ) - (11 + 1) / 2) ^ 2 + 4 ^ 2 = ((11 - 1) / 2) ^ 2 := by
   refine ⟨?_, ?_, by norm_num⟩
@@ -57,7 +57,7 @@ theorem parts_value :
   · rw [debyeEps_neg_im]; norm_num
 
 /-- Test 4: static value `ε(0) = ε_s = 80`. -/
-theorem static_value : debyeEps 2 80 1 0 = 80 := by
+private theorem static_value : debyeEps 2 80 1 0 = 80 := by
   simpa using debyeEps_zero 2 80 1
 
 end Coelestis.MaterialsResponse.Test

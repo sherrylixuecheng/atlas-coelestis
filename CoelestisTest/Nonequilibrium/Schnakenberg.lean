@@ -14,12 +14,12 @@ import Coelestis.Nonequilibrium.Schnakenberg
 namespace Coelestis.Nonequilibrium.Test
 
 /-- Two states, rate `2` from `0` to `1` and rate `1` back; no self-transitions. -/
-def k₂ : Fin 2 → Fin 2 → ℝ := ![![0, 2], ![1, 0]]
+private def k₂ : Fin 2 → Fin 2 → ℝ := ![![0, 2], ![1, 0]]
 
-theorem k₂_nonneg : ∀ i j, 0 ≤ k₂ i j := by
+private theorem k₂_nonneg : ∀ i j, 0 ≤ k₂ i j := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num [k₂]
 
-theorem k₂_rev : ∀ i j, k₂ i j = 0 ↔ k₂ j i = 0 := by
+private theorem k₂_rev : ∀ i j, k₂ i j = 0 ↔ k₂ j i = 0 := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num [k₂]
 
 /-- Test 1: the hypotheses of `entropyProduction_nonneg` hold together. -/
@@ -28,7 +28,7 @@ example : (∀ i j, 0 ≤ k₂ i j) ∧ (∀ i j, k₂ i j = 0 ↔ k₂ j i = 0)
   ⟨k₂_nonneg, k₂_rev, fun _ => one_pos⟩
 
 /-- Test 2: uniform weights `(1, 1)` have entropy production `log 2`. -/
-theorem uniform_entropyProduction : entropyProduction k₂ (fun _ => 1) = Real.log 2 := by
+private theorem uniform_entropyProduction : entropyProduction k₂ (fun _ => 1) = Real.log 2 := by
   simp [entropyProduction, Fin.sum_univ_two, k₂, Real.log_inv]
   ring
 

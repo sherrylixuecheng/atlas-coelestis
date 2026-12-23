@@ -1,73 +1,147 @@
 # Physlib (Physlib, PhyslibAlpha, QuantumInfo), vendored and ported to Lean v4.37.0-rc2
 
-## One-dimensional oscillator compatibility · 2026-12-15
+## Source
+
+- Upstream: https://github.com/leanprover-community/physlib, branch `master`, commit
+  `b320f771607dc3847f104dab4056110f38ae57da` (2026-12-20), Lean and Mathlib v4.37.0. Apache-2.0
+  (`LICENSE`). `README.md` is upstream's file at that commit.
+- This replaces the earlier copy of tag `v4.36.0` (commit `7d983883`), which lean_dft pins. None of
+  the earlier files or porting edits are kept: every retained file was copied unchanged from
+  `b320f771` and then edited only as listed below.
+- Not copied: upstream `docs/`, `scripts/`, the umbrella files `Physlib.lean`,
+  `PhyslibAlpha.lean` and `QuantumInfo.lean`, and the build files. The Lake libraries `Physlib`,
+  `PhyslibAlpha` and `QuantumInfo` keep their namespace globs over the retained files and are not
+  default targets.
+
+## Selection (2026-12-21)
+
+The retained tree is the import closure, inside master, of these roots (1051 Lean files: 495
+`Physlib`, 501 `PhyslibAlpha`, 55 `QuantumInfo`):
+
+1. Every Physlib, PhyslibAlpha and QuantumInfo module imported by a Lean file of this repository
+   outside `vendor/physlib/`, or named by a catalogue `physlib:` source (150 modules). Four of them
+   no longer exist at master and were mapped to their successors:
+   `Physlib.QuantumMechanics.Operators.AngularMomentum.DimThree` to
+   `Physlib.QuantumMechanics.Operators.SpaceD.AngularMomentum.DimThree`;
+   `PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.Realization.FieldStrength` to
+   `PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeBoson.AdjointFamily.GaugeLaw`;
+   `PhyslibAlpha.Relativity.LorentzGroup.Invariants.RankTwo` to
+   `Physlib.Relativity.Tensors.ComplexTensor.Metrics.Basic`; and
+   `PhyslibAlpha.Relativity.LorentzGroup.Invariants.RankFour` to
+   `PhyslibAlpha.Relativity.Tensors.ComplexTensor.Vector.ContractionTensor` (the last two only partly
+   contain the old declarations). Closure: 772 files.
+2. Foundation groups, each whole: `Physlib/QuantumMechanics/Operators/**` (30 files),
+   `Physlib/QuantumMechanics/HilbertSpaces/**` (26), `PhyslibAlpha/Mathematics/Distribution/**` (13),
+   `Physlib/Mathematics/Groups/SpecialUnitary/**` (10), `Physlib/Mathematics/Groups/Unitary/**` (1),
+   `PhyslibAlpha/CondensedMatter/Bloch/**` (8), `PhyslibAlpha/CondensedMatter/Crystal/**` (29),
+   `Physlib/CondensedMatter/Crystal/**` (8), `Physlib/FluidDynamics/**` (17),
+   `Physlib/StatisticalMechanics/**` (9) and `PhyslibAlpha/Relativity/General/**` (70). With their
+   closure they add 254 files to the 772.
+3. `PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/**` (48 files: the unbounded spectral
+   theorem and Stone's theorem), `Physlib/Relativity/LorentzAlgebra/**` (3) and
+   `Physlib/Relativity/Special/ProperTime.lean`. They add 25 files.
+
+A module is excluded when its import closure contains `sorry`, `admit`, `axiom`, `native_decide` or
+`implemented_by` in code (comments and strings are ignored). At master this concerns only
+`Physlib/Meta/Informal/SemiFormal.lean` (an `axiom helper` generated for informal statements) and
+`Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/ZMod.lean` (`native_decide`); neither is in the
+closure of any root, so nothing selected was excluded. The words still occur in comments of
+`QuantumInfo/ForMathlib/Misc.lean`, `QuantumInfo/ForMathlib/HermitianMat/CFC.lean` and two
+JordanOrderUnit docstrings ("JB axiom").
+
+Compared with the earlier copy, 716 paths remain, 335 are new and 35 are gone: 25 no longer exist
+at master (`Operators/{AngularMomentum,AngularMomentum/DimThree,Momentum,Multiplication,Position}`,
+moved under `Operators/SpaceD/`; `GaugeBoson/LocalGauge/*`, `GaugeBoson/Realization/*`,
+`LocalGaugeData/*`, `Relativity/LightConeDeriv` and `LorentzGroup/Invariants/*`), and 10 are
+outside the new closure (among them `Physlib/Meta/Informal/SemiFormal.lean`). The 2026-12-15
+oscillator compatibility edits are no longer needed: master already contains them, so the retained
+`OneDimension` files no longer import `Coelestis.Shared.SchwartzL2`.
+
+## Build
+
+All 1051 modules build with Lean and Mathlib v4.37.0-rc2 (`lake build` of every module through
+the slot runner, 10818 jobs, 2026-12-21), with no `sorry` warnings.
+
+## Changes against upstream (50 files)
+
+The causes fall into four groups, each a difference between Mathlib v4.37.0-rc2 and v4.37.0:
+
+- rc2 has no `IsZeroApply`/`IsAddApply`/`IsSMulApply`/`IsNegApply`/`IsSubApply` instances for
+  `Finsupp`, so `FunLike.coe_add` and its siblings (and the generic `add_apply`) do not evaluate
+  finitely supported functions. Fixed by adding the `Finsupp` lemma (`Finsupp.coe_add`,
+  `Finsupp.smul_apply`, `Finsupp.coe_finsetSum`, ...) to the `simp only` set or `rw`.
+- The zero function applied to a point, `0 x`, left by `fderiv_fun_const`, is not reduced by
+  `_root_.zero_apply` in rc2. Fixed by adding `Pi.zero_apply`.
+- rc2 `Finsupp.single_apply` reads `if a = a' then b else 0`; v4.37.0 reads `if a' = a`. Fixed by
+  `eq_comm`, `Finset.sum_ite_eq'`, or by flipping an equation (`.symm`) at the use site.
+- Renamed or re-signed lemmas: `LinearPMap.inverse_apply_eq` (subtype points in rc2, membership
+  proofs in v4.37.0), `pow_le_pow_left` (rc2 `pow_le_pow_left'` for ordered monoids), and `ℝ≥0`
+  (a `Subtype` in rc2, a structure in v4.37.0).
+
+No statement was changed and no declaration was added. Each edited file is credited in
+[`catalog/ports/fixes.toml`](../../catalog/ports/fixes.toml) to Claude Opus 5.5 medium.
+
+### Physlib (33 files)
 
 | File | Cause | Change |
 |---|---|---|
-| `Physlib/QuantumMechanics/HilbertSpaces/OneDimension/SchwartzSubmodule.lean` | Mathlib now takes a proof of nonzero exponent in `injective_toLp` and `coeFn_toLp`. | Import `Coelestis.Shared.SchwartzL2` privately and qualify the original `open _root_.SchwartzMap` to preserve notation. The local compatibility lemmas supply the proof via `NeZero` for the exponent 2. |
-| `Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/Completeness.lean` | `CauSeq.tendsto_limit` is no longer transitively available. | Import `Mathlib.Topology.MetricSpace.CauSeqFilter` for the existing proof. |
+| `Physlib/ClassicalMechanics/HarmonicOscillator/Solution/Basic.lean` | `0 t` after `fderiv_fun_const` (see `WaveEquation/Basic.lean`) | `trajectory_velocity`, `trajectory_acceleration`: add `Pi.zero_apply` to the `simp only` sets |
+| `Physlib/ClassicalMechanics/WaveEquation/Basic.lean` | rc2 leaves `0 x` (zero function applied) after `fderiv_fun_const`, and `FunLike.coe_smul` does not reduce `(-(c • L)) 1` for a continuous linear map | add `Pi.zero_apply` next to `fderiv_fun_const` in 6 `simp only` sets; `planeWave_time_deriv_time_deriv`: add `_root_.neg_apply, _root_.smul_apply` to a `simp only` set |
+| `Physlib/Electromagnetism/Kinematics/EMPotential.lean` | rc2 has no `Is*Apply` instances for `Finsupp` | add `Finsupp.coe_zero`, `Finsupp.coe_smul`, `Finsupp.coe_add` to three `simp only` sets |
+| `Physlib/Electromagnetism/Kinematics/FieldStrength.lean` | rc2 has no `Is*Apply` instances for `Finsupp`; `single_apply` orientation | `toFieldStrength_eq_sum_basis`: add `Finsupp.coe_finsetSum, Finsupp.smul_apply, Finset.sum_ite_eq'`; add `Finsupp.coe_sub/neg/add/smul` next to the `FunLike` lemmas in 6 `simp only` sets |
+| `Physlib/Electromagnetism/Kinematics/VectorPotential.lean` | `0 t` after `fderiv_fun_const` (see `WaveEquation/Basic.lean`) | add `Pi.zero_apply` to a `simp only` set |
+| `Physlib/Electromagnetism/TemperedDistributional/Basic.lean` | rc2 has no `Is*Apply` instances for `Finsupp` | add `Finsupp.coe_finsetSum, Finsupp.smul_apply` to a `simp only` set |
+| `Physlib/Electromagnetism/TemperedDistributional/Dynamics/KineticTerm.lean` | rc2 has no `Is*Apply` instances for `Finsupp` | add `Finsupp.coe_neg` to two `simp only` sets |
+| `Physlib/Electromagnetism/TemperedDistributional/FieldStrength.lean` | rc2 has no `Is*Apply` instances for `Finsupp` | add `Finsupp.coe_sub`, `Finsupp.add_apply`, `Finsupp.smul_apply` to three `simp only` sets |
+| `Physlib/Electromagnetism/TemperedDistributional/MagneticField.lean` | rc2 has no `Is*Apply` instances for `Finsupp` | add `Finsupp.coe_finsetSum, Finsupp.smul_apply` to a `simp only` set |
+| `Physlib/Electromagnetism/Vacuum/IsPlaneWave.lean` | `0 x` after `fderiv_fun_const` (see `WaveEquation/Basic.lean`) | add `Pi.zero_apply` to a `simp only` set |
+| `Physlib/Mathematics/ForMathlib/LinearPMap.lean` | Mathlib rc2 `LinearPMap.inverse_apply_eq` takes the points as subtypes `{y : f.inverse.domain} {x : f.domain}`; v4.37.0 takes `(hy : y ∈ f.inverse.domain) (hx : x ∈ f.domain)` | 4 call sites (`inverse_ker`, `inverse_inverse`, `inverse_compRestricted_eq`): pass the points to rc2 `inverse_apply_eq` as named subtype arguments `(y := ⟨_, hy⟩)` / `(x := ⟨_, hx⟩)` instead of membership proofs |
+| `Physlib/Mathematics/Modules/ConjModule.lean` | rc2 `simp` does not evaluate `(r • f) i` for `f : ι →₀ k` through `FunLike.coe_smul` | `starFinsupp.map_smul'`: add `Finsupp.smul_apply` to the `simp only` set |
+| `Physlib/Mathematics/VariationalCalculus/HasVarAdjoint.lean` | `0 x` after `fderiv_fun_const` (see `WaveEquation/Basic.lean`) | add `Pi.zero_apply` to a `simp only` set |
+| `Physlib/QuantumMechanics/HilbertSpaces/SpaceD/PolyBddSchwartzSubmodule.lean` | `pow_le_pow_left` for ordered monoids (`ℝ≥0∞`) is `pow_le_pow_left'` in rc2 | 2 call sites `pow_le_pow_left … 2` → `ENNReal.pow_le_pow_left …` (exponent implicit) |
+| `Physlib/QuantumMechanics/Operators/SpectralTheory/Basic.lean` | same (`LinearPMap.inverse_apply_eq`) | 2 call sites in `mem_regularityDomain_iff`: pass the points as named subtype arguments; the second becomes a local `have h_inv` used in the `simp only` |
+| `Physlib/Relativity/LorentzAlgebra/Basis.lean` | rc2 has no `IsAddApply`/`IsSMulApply` for `Finsupp`, so `FunLike.evalLinearMap` on `Fin 2 × Fin 3 →₀ ℝ` does not elaborate; the rc2 `single_apply` orientation gives `x = i` and `1 = 0` conditions | `basis_repr_boost`, `basis_repr_rotation`: `FunLike.evalLinearMap ℝ _ (a, i)` → `Finsupp.lapply (R := ℝ) (a, i)`, `FunLike.evalLinearMap_apply` → `Finsupp.lapply_apply`, and add `Finset.sum_ite_eq'` with `one_ne_zero` or `zero_ne_one` to the `simp only` sets |
+| `Physlib/Relativity/Tensors/Basic.lean` | rc2 `Finsupp.single_apply` is `if a = a' then …`, v4.37.0 `if a' = a then …`, so the equations are the other way round | `permT_basis_repr_symm_apply`: `rw [@eq_comm _ φ, @eq_comm _ _ b', eq_iff_iff]` → `rw [eq_iff_iff]` (the rc2 goal is already in the rewritten form) |
+| `Physlib/Relativity/Tensors/Constructors.lean` | rc2 has no `IsAddApply` instance for `Finsupp` (see `HermitianMat/Proj.lean`) | `fromTripleT_basis_repr`: add `Finsupp.coe_add` to a `simp only` set |
+| `Physlib/Relativity/Tensors/Contraction/Basis.lean` | same (`Finsupp` and `FunLike.coe_smul`/`coe_add`) | add `Finsupp.smul_apply` / `Finsupp.coe_add` to two `simp only` sets |
+| `Physlib/Relativity/Tensors/Contraction/CrossToEnd.lean` | rc2 has no `IsAddApply`/`IsSMulApply` for `Finsupp`, so `FunLike.coe_sum`/`coe_smul` do not evaluate finsupp sums | add `Finsupp.coe_finsetSum, Finsupp.smul_apply` to a `simp only` set; the rc2 `single_apply` orientation gives `… = φ` conditions, so also add `@eq_comm _ _ φ` before `Equiv.eq_symm_apply` |
+| `Physlib/Relativity/Tensors/Product.lean` | in rc2 `FunLike.coe_smul`/`FunLike.coe_add` do not apply to `Finsupp` | `prodT_basis_repr_apply`: add `Finsupp.smul_apply` or `Finsupp.coe_add` to four `simp only` sets |
+| `Physlib/Relativity/Tensors/RealTensor/Metrics/Basic.lean` | same | `coMetric_repr_apply_eq_minkowskiMatrix`, `contrMetric_repr_apply_eq_minkowskiMatrix`: add `Finsupp.coe_finsetSum, Finsupp.smul_apply` to the `simp only` sets |
+| `Physlib/Relativity/Tensors/RealTensor/Units/Basic.lean` | rc2 has no `Is*Apply` instances for `Finsupp` | `unitTensor_repr_apply`: add `Finsupp.coe_finsetSum` to two `simp only` sets |
+| `Physlib/Relativity/Tensors/RealTensor/Vector/Basic.lean` | rc2 `simp` leaves `(if i = j then 1 else 0) = if j = i then 1 else 0` | `spatialCLM_basis_sum_inr`: add `eq_comm` to the final `simp` set |
+| `Physlib/Relativity/Tensors/UnitTensor.lean` | rc2 `Finsupp.single_apply` orientation reverses the `ite` conditions | two `ite_eq_right` arguments: `hx (congrFun h 0)` → `hx (congrFun h 0).symm`, `h (congrFun hc 0).symm` → `h (congrFun hc 0)` |
+| `Physlib/SpaceAndTime/Space/Derivatives/Basic.lean` | rc2 leaves `0 x` (zero function applied) after `fderiv_fun_const`, so `comp_zero` does not fire | `deriv_commute`: add `Pi.zero_apply` to the `simp only` set |
+| `Physlib/SpaceAndTime/Space/Derivatives/Curl.lean` | same | add `Pi.zero_apply` to 3 `simp only` sets |
+| `Physlib/SpaceAndTime/Space/Derivatives/Div.lean` | rc2 `_root_.zero_apply` does not reduce `(0 x) v` (zero function, zero CLM) | `div_const`: add `Pi.zero_apply` to the `simp only` set |
+| `Physlib/SpaceAndTime/Space/Slice.lean` | rc2 `_root_.zero_apply` does not reduce `(0 r1) r2` for the derivative of a constant | `fderiv_slice_symm_left_apply`, `fderiv_slice_symm_right_apply`: add `Pi.zero_apply` to the `simp only` sets |
+| `Physlib/SpaceAndTime/SpaceTime/Derivatives.lean` | `0 x` after `fderiv_fun_const` (see `WaveEquation/Basic.lean`); rc2 `single_apply` orientation reverses the hypothesis `hx` | add `Pi.zero_apply` to 2 `simp only` sets; 2 call sites `eq_symm_apply.mp hx` → `eq_symm_apply.mp hx.symm` |
+| `Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Basic.lean` | rc2 `add_apply` does not apply to `Finsupp` | `pderiv_comm`: add `Finsupp.add_apply` to the `simp only` set |
+| `Physlib/SpaceAndTime/TimeAndSpace/Basic.lean` | `0 x` after `fderiv_fun_const` (see `WaveEquation/Basic.lean`) | add `Pi.zero_apply` next to `fderiv_fun_const` in 5 `simp only` sets |
+| `Physlib/SpaceAndTime/TimeAndSpace/ConstantTimeDist.lean` | `0 x` after `fderiv_fun_const` (see `WaveEquation/Basic.lean`) | add `Pi.zero_apply` to 4 `simp only` sets |
 
-These changes are confined to imports and namespace resolution. All upstream
-declarations and proof bodies are unchanged. The compatibility module depends
-only on Mathlib. The exact adapter model version was not recorded.
-
-## Atlas selection · 2026-12-15
-
-The current workspace retains 751 Lean files under the original module names.
-Atlas omitted 899 files from the earlier port, including upstream umbrella imports,
-after checking the local and catalogue dependency graph. The retained files include
-support for documented port changes and reference material. No retained proof was
-rewritten. The original licence and notices remain in this directory.
-The omission count includes 319 files previously kept by ambiguous short filenames
-in catalogue notes or by dependencies of those matches. Full source paths and
-retained imports were checked before excluding them.
-The file counts, umbrella targets and build results below describe the initial port.
-
-- Upstream: https://github.com/leanprover-community/physlib, tag `v4.36.0`, commit
-  `7d983883c51c3b2519026b9fff4a1d9d6bc44ad2` (2026-11-20), Lean v4.36.0. Apache-2.0 (`LICENSE`). This is the
-  commit lean_dft pins in its `lake-manifest.json`.
-- Copied: `Physlib/`, `PhyslibAlpha/`, `QuantumInfo/`, their root files, `LICENSE` and `README.md`. Not copied:
-  `docs/`, `scripts/` (lint and CI executables) and the build files. PhyslibAlpha is upstream's lower-review tier;
-  lean_dft imports it (`PhyslibAlpha.ProbabilisticTheory`, `PhyslibAlpha.Mathematics`).
-- Built as workspace libraries `Physlib`, `PhyslibAlpha` and `QuantumInfo`, which are not default targets: `lake
-  build` compiles only the modules that lean_dft, Englib and the repository's `CoelestisImports.lean` import. That
-  file imports every module a catalogue entry names in `from` (2026-12-12: 37 modules); `scripts/check_catalog.py`
-  fails when one is missing. The 7 files fixed for those modules are marked "(catalogue imports)" below. Englib's `Physlib.Units` import is served
-  from here (it was `vendor/physlib-units/` before; those 3 files are identical to this copy).
-- Ported together with lean_dft; see `../lean_dft/PORTING.md` for the build result and the notes.
-
-## Changes against upstream (19 files)
-
-### Physlib @ `7d983883` (physlib v4.36.0, `Physlib/`): 5 files
-
-| File | Cause | Change |
-|---|---|---|
-| `Physlib/QuantumMechanics/Operators/StateObservables/IsEigenvector.lean` | the notation `→ₗ.[ℂ]` (`LinearPMap`) is no longer reached through the existing imports (parse error "expected token") | add `public import Mathlib.LinearAlgebra.LinearPMap` |
-| `Physlib/QuantumMechanics/HilbertSpaces/SpaceD/SchwartzSubmodule.lean` | `SchwartzMap.injective_toLp` and `SchwartzMap.coeFn_toLp` take `hp : p ≠ 0` instead of `p` explicitly | `injective_toLp 2 μ` → `injective_toLp two_ne_zero μ`; `coeFn_toLp f 2 μ` → `coeFn_toLp f two_ne_zero μ` |
-| `Physlib/Mathematics/Distribution/TemperedDistribution.lean` | same (`SchwartzMap.coeFn_toLp`) | `coeFn_toLp η (1 : ℝ≥0∞) ρ` → `coeFn_toLp η (p := (1 : ℝ≥0∞)) one_ne_zero ρ` |
-| `Physlib/QuantumMechanics/HilbertSpaces/SpaceD/PolyBddSchwartzSubmodule.lean` | `MemLp` is now `inhmgELpNorm f p μ < ∞`, so the bound must be on `inhmgELpNorm` | `eLpNorm_mono_eNorm` → `inhmgELpNorm_mono_eNorm` |
-| `Physlib/Relativity/LorentzGroup/Boosts/Generalized.lean` (catalogue imports) | a `Path` is no longer coerced to `C(I, X)` in `ContinuousMap.comp` (application type mismatch) | `id_joined_generalizedBoost`: `.comp f` → `.comp f.toContinuousMap` |
-
-### QuantumInfo @ `7d983883` (physlib v4.36.0, `QuantumInfo/`): 8 files
+### PhyslibAlpha (11 files)
 
 | File | Cause | Change |
 |---|---|---|
-| `QuantumInfo/ForMathlib/LinearEquiv.lean` | after `ext; simp […]` the goal is left as a sum reindexed by the equivalence (`∑ i, M a (f.symm i) * v i = ∑ x, M a x * v (f x)`) | add `exact Fintype.sum_equiv f.symm _ _ (fun _ => by simp)` (3 lemmas; `e.symm` in `reindex_right_toEuclideanLin`) |
-| `QuantumInfo/ForMathlib/Matrix.lean` | `Matrix.rank` is now `A.cRank.toNat`; range elements no longer split by `Subtype.mk.injEq` | `zero_rank_eq_zero`: `rw [rank, …]` → `rw [← finrank_range_mulVecLin, …]`; `simpa only [Subtype.mk.injEq] using this` → `exact congrArg Subtype.val this` |
-| `QuantumInfo/ForMathlib/Matrix.lean` | `cfc_diagonal`: `StarAlgHom` has a new `map_smul'` goal after `commutes'`; `simp` refuses the `mul`/`add` subgoals (`diagonal` unfolded in the spectrum type is not type-correct) | add a bullet `intro r a; ext i j; simp [diagonal_apply]` for `map_smul'`; `subst h; simp` → `subst h; exact RCLike.ofReal_mul _ _`, and the `add` case → `subst h; exact RCLike.ofReal_add _ _` |
-| `QuantumInfo/ForMathlib/HayataGroup/TraceInequality/HilbertSchmidtOperatorSpace.lean` | `AlgEquiv` field `commutes'` replaced by `map_smul'` | `opStarHSAlgEquiv`: `commutes' r := …` (3 lines) → `map_smul' r A := by simp [star_smul]` |
-| `QuantumInfo/ForMathlib/HermitianMat/Basic.lean` | `simp` no longer rewrites the adjoint of a symmetric continuous linear map to itself | `ker_orthogonal_eq_support`, `support_orthogonal_eq_range`: `simp` → `simp [A.isSymmetric.clm_adjoint_eq]` |
-| `QuantumInfo/ForMathlib/HermitianMat/CFC.lean` | `simp` no longer expands `⟪v i, ∑ j, c j • v j⟫` for an orthonormal basis (`inner_sum` is not `simp`; real scalars need `inner_smul_right_eq_smul`), breaking the `simp_all`/`convert` chains in `mulVec_eq_zero_iff_inner_eigenvector_zero` and `ker_cfc_le_ker_on_set`; in `ker_le_ker_cfc_on_set`, `simp_all` now turns `h` into `0 ∈ s → f 0 = 0` | `mulVec_eq_zero_iff_inner_eigenvector_zero`: the 4-line `convert …/refine'` block → `rw [A.H.eigenvectorBasis.orthonormal.inner_right_fintype]; simpa [inner_sum, inner_smul_right, inner_smul_right_eq_smul, hi, orthonormal_iff_ite.mp …] using h_inner`, and `rw [Finset.sum_eq_single i] at h <;> simp_all […]; aesop` → `rwa [A.H.eigenvectorBasis.orthonormal.inner_right_fintype] at h`; `ker_cfc_le_ker_on_set`: add `inner_sum, inner_smul_right, inner_smul_right_eq_smul` to a `simp` set; `ker_le_ker_cfc_on_set`: `h _ (hs …) hj` → `h (by simpa [hj] using hs …)` |
-| `QuantumInfo/States/Mixed/MState.lean` | `Matrix.rank` is now `A.cRank.toNat`; unfolding it no longer gives `finrank` of the range (with `simp_all [← finrank_range_mulVecLin]` the equality case of one `cases` now closes by itself) | `Matrix.rank` → `← Matrix.finrank_range_mulVecLin` in two `simp_all` sets and one `rw`; insert `rw [← Matrix.finrank_range_mulVecLin]` before two `exact le_trans (Submodule.finrank_mono …) …`; delete the now-unneeded 3-line `convert! …` bullet for the closed case |
-| `QuantumInfo/Entropy/Relative.lean` | `simp` no longer expands `⟪v i, ∑ j, …⟫` for the eigenbasis (see `HermitianMat/CFC.lean`) | add `inner_sum, inner_smul_right, inner_smul_right_eq_smul` to one `simp` set |
-| `QuantumInfo/Entropy/SSA.lean` (catalogue imports) | in `Matrix.opNorm_reindex_proven`, `aesop` no longer closes the reindexed `mulVec` sum, and `simp [Matrix.mulVec, dotProduct]` leaves the inner sum reindexed by `f.symm` | `aesop` → `simp [Matrix.submatrix_mulVec_equiv, Function.comp_def]`; after that `simp` add `congr 1; refine Finset.sum_congr rfl fun x _ => ?_` and `exact congrArg (‖·‖ ^ 2) (Equiv.sum_comp f.symm fun j => A (e.symm x) j * a.ofLp j).symm` |
+| `PhyslibAlpha/CondensedMatter/Crystal/Reciprocal.lean` | rc2 `Finsupp.single_apply` orientation (see `Tensors/Basic.lean`) leaves `(if j = i …) = if i = j …` | `inner_reciprocalBasis`: add `eq_comm` to the final `simp` set |
+| `PhyslibAlpha/Mathematics/Distribution/TimeSliceSmooth.lean` | rc2 `iteratedFDeriv_fun_zero` rewrites to the zero function, leaving `0 p = 0` | `contDiff_fourier_slice_joint`: add `Pi.zero_apply` to the `rw` |
+| `PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Cayley/Basic.lean` | rc2 `LinearPMap.inverse_apply_eq` signature (see `ForMathlib/LinearPMap.lean`) | 2 call sites: drop the membership-proof arguments; the subtype points are inferred from the equation `hxy` |
+| `PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/CayleySpectralData/Basic.lean` | same | 1 call site, same change |
+| `PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/SpectralIntegral/SpecTheorem.lean` | same | 3 call sites, same change |
+| `PhyslibAlpha/QuantumMechanics/Hydrogen/Degeneracy.lean` | same | `pderiv_eq_zero_of_isHomogeneous_zero`: `FunLike.coe_zero` → `Finsupp.coe_zero`; `fischerWeight_add_single`, `fischer_add_left`: add `Finsupp.coe_add` to two `simp only` sets |
+| `PhyslibAlpha/Relativity/General/CoordinateMetric/CovariantRiemann.lean` | same | add `Finsupp.coe_neg` (2 sets) and `Finsupp.coe_add, Finsupp.coe_zero` (1 set) |
+| `PhyslibAlpha/Relativity/General/Riemann/Basic.lean` | same | add `Finsupp.coe_neg` (3 sets) and `Finsupp.coe_add, Finsupp.coe_zero` (1 set) next to the `FunLike` lemmas in `simp only` sets |
+| `PhyslibAlpha/Relativity/General/Riemann/OfConnection.lean` | same | add `Finsupp.coe_neg` (1 set) and `Finsupp.coe_add, Finsupp.coe_zero` (1 set) |
+| `PhyslibAlpha/Relativity/Tensors/ComplexTensor/Vector/InvariantCoeff.lean` | rc2 has no `Is*Apply` instances for `Finsupp`; `single_apply` orientation | `coeffEquiv_symm_apply`: `sum_apply` → `Finsupp.finsetSum_apply`, `smul_apply` → `Finsupp.smul_apply`, add `Finset.sum_ite_eq'` |
+| `PhyslibAlpha/Relativity/Tensors/Equivariant.lean` | rc2 has no `IsZeroApply`/`IsAddApply`/`IsSMulApply` for `Finsupp` | `basis_repr_smul`: `FunLike.coe_sum` → `Finsupp.coe_finsetSum`, `smul_apply` → `Finsupp.smul_apply` in two `rw`s |
 
-### PhyslibAlpha @ `7d983883` (physlib v4.36.0, `PhyslibAlpha/`): 5 files
+### QuantumInfo (6 files)
 
 | File | Cause | Change |
 |---|---|---|
-| `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Uniform.lean` (catalogue imports) | `spectralRadius_le_nnNorm` (now an alias of `spectralRadius_le_eNorm`) takes the scalar field explicitly | `spectralRadius_le_nnNorm x` → `spectralRadius_le_nnNorm ℝ x` |
-| `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Spectrum.lean` (catalogue imports) | `spectrum.isCompact` takes the scalar field explicitly; `spectralRadius` is now a supremum of `‖·‖ₑ`, not of `↑‖·‖₊` | `spectrum.isCompact (closedGenerator a)` → `spectrum.isCompact ℝ (closedGenerator a)`; `nnnorm_aeval_closedGenerator`: add `simp only [enorm_eq_nnnorm]` after the last `rw` |
-| `PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/Stinespring/Dilation.lean` (catalogue imports, QI-03) | `simp` no longer rewrites `inner` over sums and scalars without being told, leaving goals such as `inner h (x + y) = inner h x + inner h y` | add `inner_add_right`, `inner_add_left` or `inner_smul_right`/`inner_smul_left` to the six `simp` calls in `baseFunctional` and `sesquiBilinear`; drop the trailing `ring` that `simp` now makes redundant |
-| `PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/Uncertainty.lean` (catalogue imports, QD-03) | `Matrix.rank` is now `A.cRank.toNat`; unfolding it no longer gives `finrank` of the range, so `omega` in `finrank_ker_transpose` fails | `rw [rank, rank] at h3` → `rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin] at h3` |
-| `PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/Basic.lean` (catalogue imports, PP-01) | under the module system, `Module.Finite.tensorProduct` (`Mathlib.RingTheory.TensorProduct.Finite`) is not in the public import closure, so `Module.Finite ℝ (Lorentz.CoVector ⊗[ℝ] 𝔤)` fails to synthesize at the `Module.Finite ℝ (GaugeBoson 𝔤)` instance | add `public import Mathlib.RingTheory.TensorProduct.Finite` |
+| `QuantumInfo/Channels/MatrixMap.lean` | rc2 `simp` stops at `Φ (single …) j₁ j₂ = ∑ x, ∑ x_1, Φ (…) j₁ x_1 * star (if …)` | `exists_kraus`: close the goal with one `simp only [apply_ite star, star_one, star_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]` |
+| `QuantumInfo/ClassicalInfo/Prob.lean` | in rc2 `ℝ≥0` is a `Subtype` (fields `val`, `property`), in v4.37.0 a `Nonneg` structure (field `val_nonneg`, `Nonneg.mk.injEq`, `Nonneg.ext_iff`) | `toNNReal_mk`: right-hand side `{ val := x, val_nonneg := hx.1 }` → `⟨x, hx.1⟩`; `eq_iff_nnreal`: drop `Nonneg.mk.injEq` from the `simp only` set; `zero_lt_negLog`: `Nonneg.ext_iff` → `Subtype.ext_iff` (the forms of the previous port) |
+| `QuantumInfo/ForMathlib/HermitianMat/LiebConcavity.lean` | rc2 has no `IsZeroApply` for `Finsupp`, so `FunLike.coe_zero` does not evaluate `(0 : n →₀ ℂ) i` | add `Finsupp.coe_zero` to a `simp only` set |
+| `QuantumInfo/ForMathlib/HermitianMat/Proj.lean` | rc2 has no `IsAddApply (n →₀ 𝕜)` instance, so the generic `add_apply` does not apply to `Finsupp` | `projector_add_orthogonal`: `rw [← add_apply, …]` → `rw [← Finsupp.add_apply, …]` (the form of the previous port) |
+| `QuantumInfo/ForMathlib/Isometry.lean` | rc2 `simp` leaves `star (if e j = i then 1 else 0) = if e j = i then 1 else 0` | `h_conj_transpose` in `Equiv.Perm.permMatrix_mem_unitaryGroup`: append `; split_ifs <;> simp` after the `simp` |
+| `QuantumInfo/States/Pure/Qubit.lean` | after `matrix_expand` rc2 leaves an extra goal `(if tj = ti then 1 else 0) = if ti = tj then 1 else 0` (`Matrix.one_apply` orientation) | `controllize`: close it with `· exact if_congr eq_comm rfl rfl` before the existing `exact` |

@@ -1,6 +1,6 @@
 import Coelestis.AMOPhysics.SisyphusPopulationLag
 
-/-! # AM-24 · Equilibrium polarization and an opposing mean force -/
+/-! # AM-23 · Equilibrium polarization and an opposing mean force -/
 
 set_option autoImplicit false
 open MeasureTheory Coelestis.AMOPhysics

@@ -2,9 +2,9 @@ import Mathlib
 import Coelestis.Spectroscopy.FermiGoldenRule
 
 /-!
-# EL-45 · Long-track angular phase matching
+# EL-44 · Long-track angular phase matching
 
-For a track of duration 2T, EL-56 gives the squared normalized amplitude
+For a track of duration 2T, EL-55 gives the squared normalized amplitude
 sinc²((ω − k u)T), where u = cos θ and k is wave number times speed.
 With λ = kT, p = ω/k, the even kernel is sinc²((u−p)λ).
 Reuse SP-05's exact mass π. Dilation and dominated convergence give a

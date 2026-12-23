@@ -33,7 +33,7 @@ lines `t ↦ g(z + t v)` and use Mathlib's one-variable second-derivative test),
 **Not covered.** The mean-value property and the strong maximum principle; non-strict (neutral)
 equilibria, which do occur (a constant potential); stability in the dynamical (Lyapunov) sense for the
 equations of motion; continuous charge distributions; diamagnetic, magnetic, quantum and dynamic
-(Paul trap, EL-43) evasions; conductors and dielectrics; the original 1842 argument for inverse-square
+(Paul trap, EL-42) evasions; conductors and dielectrics; the original 1842 argument for inverse-square
 forces between several free particles.
 
 Catalogue id EL-19 (propositions EL-19.1 – EL-19.10).

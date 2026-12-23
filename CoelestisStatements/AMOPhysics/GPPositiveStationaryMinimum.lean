@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-28 · Whole-line comparison with a positive stationary GP profile
+# AM-27 · Whole-line comparison with a positive stationary GP profile
 
 Use real amplitudes, unit kinetic coefficient, and a repulsive local
 interaction. A strictly positive stationary profile with logarithmic

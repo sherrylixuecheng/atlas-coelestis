@@ -2,7 +2,7 @@ import QM.ManyBody.HartreeFock
 import Mathlib.Analysis.Matrix.Order
 
 /-!
-# DF-100 · Finite Müller functional on a one-body density projection
+# DF-36 · Finite Müller functional on a one-body density projection
 
 Using the same one- and two-body integrals and index convention as the finite Hartree–Fock
 functional, the Müller functional leaves the direct term unchanged and uses the positive

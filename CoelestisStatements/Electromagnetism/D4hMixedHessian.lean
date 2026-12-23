@@ -2,7 +2,7 @@ import PaulTrap3D.ReconfigurableD4h
 import Mathlib.Tactic
 
 /-!
-# Analytic mixed derivatives of the D4h potential (EL-50)
+# Analytic mixed derivatives of the D4h potential (EL-49)
 
 Differentiate each gradient component of the fixed D4h quartic in the two
 other coordinate directions. The six actual derivatives agree in symmetric

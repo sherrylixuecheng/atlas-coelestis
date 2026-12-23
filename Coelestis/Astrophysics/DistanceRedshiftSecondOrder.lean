@@ -1,4 +1,4 @@
-import Physlib.Cosmology.FLRW.Distances
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp

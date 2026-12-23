@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# CD-11 · Fermionic hopping sign in the ordered one-hole basis
+# CD-81 · Fermionic hopping sign in the ordered one-hole basis (part of CD-11)
 
 Order the occupied orbitals by site, with either spin orbital permitted
 at each occupied site. For a hop from site `j` to the hole `i`, the

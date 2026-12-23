@@ -1,7 +1,7 @@
 import Coelestis.MaterialsResponse.BrillouinParamagnetism
 
 /-!
-# Tests for MR-22 · Brillouin-function paramagnetism
+# Tests for MR-21 · Brillouin-function paramagnetism
 
 1. **The hypotheses can hold together** (the statements are not vacuous): the Brillouin law
    applies to `J = ½` (`d = 1`) and `J = 1` (`d = 2`) with `g = 2`, `μ_B = k_B = T = 1`, `B = 1`.

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PP-14 · Sign change at a simple paired crossing
+# PP-45 · Sign change at a simple paired crossing
 
 In the local paired normal form of a real skew fermion operator, the
 Pfaffian is the product of one signed coefficient for each skew block.
@@ -35,7 +35,7 @@ end Coelestis.ParticlePhysics
 end
 
 /-!
-# PP-14 · Coupled four-mode Pfaffian and signed Schur complement
+# PP-45 · Coupled four-mode Pfaffian and signed Schur complement
 
 A real skew matrix of order four has one regular pair coupled to one
 potentially crossing pair. Its actual degree-two Pfaffian is the regular

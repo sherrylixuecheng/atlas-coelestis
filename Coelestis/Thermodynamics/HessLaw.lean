@@ -5,7 +5,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
 /-!
-# Hess's law of constant heat summation
+# TH-41 · Hess's law of constant heat summation
 
 **Theory.** Enthalpy is a state function, so the enthalpy change of a reaction depends only on
 the initial and final states and not on the route. At fixed temperature and pressure each

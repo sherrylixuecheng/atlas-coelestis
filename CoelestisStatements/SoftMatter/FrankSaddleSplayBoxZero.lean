@@ -1,7 +1,7 @@
 import CoelestisStatements.SoftMatter.FrankFrameBoundary
 
 /-!
-# PS-15 · Zero-gradient Cartesian-box saddle-splay flux
+# PS-74 · Zero-gradient Cartesian-box saddle-splay flux (part of PS-15)
 
 For a constant director with vanishing gradient on a Cartesian box, the
 saddle-splay bulk integral and every oriented face flux vanish. This is a
@@ -23,13 +23,6 @@ theorem frank_saddleSplay_box_flux_zero
           frankSaddleSplayCurrent n₀ 0 j) -
         (∫ x in Icc (a ∘ j.succAbove) (b ∘ j.succAbove),
           frankSaddleSplayCurrent n₀ 0 j)) := by
-  have h := frank_saddleSplay_box_flux
-    a b hab (fun _ => n₀) (fun _ => 0)
-    (fun _ _ => 0) (fun _ _ _ => 0)
-    (fun _ _ => hasFDerivAt_const _ _)
-    (fun _ _ _ => hasFDerivAt_const _ _)
-    (by simp) (by simp)
-    (by simp [frankSaddleDensity])
-  simpa [frankSaddleSplayCurrent, frankSaddleDensity] using h
+  sorry
 
 end Coelestis.SoftMatter

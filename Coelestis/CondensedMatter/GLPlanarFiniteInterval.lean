@@ -1,6 +1,6 @@
 import Coelestis.CondensedMatter.GLPlanarInterfaceIntegral
 
-/-! CD-95 finite-interval planar energy assembly. -/
+/-! CD-94 finite-interval planar energy assembly. -/
 set_option autoImplicit false
 namespace Coelestis.CondensedMatter
 

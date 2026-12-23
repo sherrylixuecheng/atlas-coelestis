@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.LocalizedPhysicalDomainAdapters
 import TetraStereo.OneCenter.LocalizedActualPhysicalReferenceSelection
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -645,7 +643,9 @@ theorem actualGeneralReaderPhysicalBranchTransport
       have h := outward_reachable_dependencyLabel_eq_state input.certified (topTarget input c)
         (LocalizedUniversalReference.referenceState input)
         (frame.cursorAt (alpha.symm i)) (positionSource p) firstChild firstDeeper reachableStart
-      simpa [dependencyReader, ActualReaderPhysicalBranchInverse.dependencyReader] using! h
+      have simplified := h
+      simp [dependencyReader, ActualReaderPhysicalBranchInverse.dependencyReader] at simplified ⊢
+      exact simplified
     have readEqR : dependencyReader input c (positionSource q) =
         LocalizedUniversalReference.referenceState input (positionSource q).occurrence := by
       have reachableR : input.certified.ActualChildReachable tR.source (positionSource q) :=
@@ -670,7 +670,9 @@ theorem actualGeneralReaderPhysicalBranchTransport
       have h := outward_reachable_dependencyLabel_eq_state input.certified (topTarget input c)
         (LocalizedUniversalReference.referenceState input)
         (frame.cursorAt (alpha.symm j)) (positionSource q) firstChildR firstDeeperR reachableStartR
-      simpa [dependencyReader, ActualReaderPhysicalBranchInverse.dependencyReader] using! h
+      have simplified := h
+      simp [dependencyReader, ActualReaderPhysicalBranchInverse.dependencyReader] at simplified ⊢
+      exact simplified
     have stateRel : LocalizedUniversalReference.referenceState input (positionSource q).occurrence =
         (if mirror then CertifiedLocalizedCIPInput.reflectUppercaseOptionalLabel else id)
           (LocalizedUniversalReference.referenceState input (positionSource p).occurrence) := by

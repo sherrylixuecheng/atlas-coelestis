@@ -6,12 +6,13 @@ set_option autoImplicit false
 
 open Filter Set
 open scoped Topology
+open CoelestisShared.GellMannLowFreeEvolution
 
 namespace Coelestis.QuantumFieldTheory
 
 /-- On `E = ℂ`, the free evolution of the scalar Hamiltonian `H₀ = E₀` is the phase
 `exp (i E₀ t)`. -/
-theorem freeEvolution_scalar (E₀ t : ℝ) :
+private theorem freeEvolution_scalar (E₀ t : ℝ) :
     freeEvolution (algebraMap ℂ (ℂ →L[ℂ] ℂ) (E₀ : ℂ)) t =
       algebraMap ℂ (ℂ →L[ℂ] ℂ) (Complex.exp ((t : ℂ) * ((E₀ : ℂ) * Complex.I))) := by
   have h : t • (Complex.I • algebraMap ℂ (ℂ →L[ℂ] ℂ) (E₀ : ℂ)) =
@@ -25,14 +26,14 @@ theorem freeEvolution_scalar (E₀ t : ℝ) :
 
 /-- Known answer: for the scalar Hamiltonian `H₀ = E₀` the reference frame
 `exp (i (H₀ - E₀) t)` is the identity. -/
-theorem referenceFrame_scalar (E₀ t : ℝ) :
+private theorem referenceFrame_scalar (E₀ t : ℝ) :
     referenceFrame (algebraMap ℂ (ℂ →L[ℂ] ℂ) (E₀ : ℂ)) E₀ t = 1 := by
   rw [referenceFrame, freeEvolution_scalar, Algebra.algebraMap_eq_smul_one, smul_smul,
     ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, one_smul]
 
 /-- Witness (`W = 0`): with `H₀ Φ₀ = E₀ Φ₀` on `E = ℂ`, the constant `Φ₀ = 1` is the incoming
 switched state, i.e. the Schrödinger state is `exp (-i E₀ t) Φ₀`. -/
-theorem const_isIncomingSwitchedState (E₀ ε : ℝ) :
+private theorem const_isIncomingSwitchedState (E₀ ε : ℝ) :
     IsIncomingSwitchedState (algebraMap ℂ (ℂ →L[ℂ] ℂ) (E₀ : ℂ)) 0 E₀ 1 ε (fun _ => 1) := by
   refine ⟨differentiable_const _, fun t => ?_, ?_⟩
   · simp [Algebra.algebraMap_eq_smul_one]
@@ -50,7 +51,7 @@ example (E₀ : ℝ) {ε : ℝ} (hε : 0 < ε) (ψ : ℝ → ℂ)
 
 /-- Witness with a nonzero interaction: on `E = ℂ` with `H₀ = 0`, `W = 1`, `E₀ = 0`, the
 incoming state is `exp (-i exp (ε t) / ε)`, the summed Dyson series. -/
-theorem scalar_isIncomingSwitchedState {ε : ℝ} (hε : 0 < ε) :
+private theorem scalar_isIncomingSwitchedState {ε : ℝ} (hε : 0 < ε) :
     IsIncomingSwitchedState (0 : ℂ →L[ℂ] ℂ) 1 0 1 ε
       (fun t => Complex.exp (-Complex.I * ((Real.exp (ε * t) / ε : ℝ) : ℂ))) := by
   have hd : ∀ t, HasDerivAt
@@ -87,5 +88,29 @@ example {ε : ℝ} (hε : 0 < ε) :
   obtain ⟨ψ, hψ, -⟩ := incomingSwitchedState_exists (E := ℂ) 0 1 (by simp) 1 0 hε
   exact ⟨ψ, hψ, incomingSwitchedState_unique 0 1 (by simp) 1 0 hε hψ
     (scalar_isIncomingSwitchedState hε)⟩
+
+/-- `globalIncomingPropagator_exists` in the scalar algebra `ℝ` with generator `A t = exp t`
+(`ε = 1`, `M = 1`): every hypothesis is discharged. -/
+example : ∃ Uin : ℝ → ℝ, (∀ t, HasDerivAt Uin (Real.exp t * Uin t) t) ∧
+    ∀ t, ‖Uin t - 1‖ ≤ Real.exp (1 / 1 * Real.exp (1 * t)) - 1 :=
+  globalIncomingPropagator_exists (fun t => Real.exp t) Real.continuous_exp one_pos zero_le_one
+    (fun t => by rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos t), one_mul, one_mul])
+
+/-- Known answer: the scalar incoming propagator is `exp (exp t)`; it solves `U' = exp t · U`
+and saturates the Dyson-series bound. -/
+example (t : ℝ) : HasDerivAt (fun s => Real.exp (Real.exp s))
+      (Real.exp t * Real.exp (Real.exp t)) t ∧
+    ‖Real.exp (Real.exp t) - 1‖ = Real.exp (1 / 1 * Real.exp (1 * t)) - 1 := by
+  refine ⟨(Real.hasDerivAt_exp t).exp.congr_deriv (mul_comm _ _), ?_⟩
+  rw [Real.norm_eq_abs, abs_of_pos (sub_pos.mpr (Real.one_lt_exp_iff.mpr (Real.exp_pos t))),
+    one_mul, div_one, one_mul]
+
+/-- Uniqueness at concrete data `E₀ = 2`, `ε = 1`: the constant state is the only incoming one. -/
+example (ψ : ℝ → ℂ)
+    (hψ : IsIncomingSwitchedState (algebraMap ℂ (ℂ →L[ℂ] ℂ) ((2 : ℝ) : ℂ)) 0 2 1 1 ψ) :
+    ψ = fun _ => 1 :=
+  incomingSwitchedState_unique _ 0
+    ((show IsSelfAdjoint ((2 : ℝ) : ℂ) from Complex.conj_ofReal 2).algebraMap (ℂ →L[ℂ] ℂ))
+    1 2 one_pos hψ (const_isIncomingSwitchedState 2 1)
 
 end Coelestis.QuantumFieldTheory

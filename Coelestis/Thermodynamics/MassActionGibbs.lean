@@ -43,7 +43,7 @@ a positive feasible composition exists).
 
 **Not covered.** Non-ideal activities, pressure dependence and standard-state conversions,
 several phases, boundary minimizers when no positive feasible point exists, the molecular
-partition-function formula for `K` (SM-101), temperature dependence of `K` (TH-18), kinetics
+partition-function formula for `K` (SM-39), temperature dependence of `K` (TH-18), kinetics
 (KN-01, KN-04).
 
 Catalogue: proposed TH-33 (direction 18). Proof written by Claude Opus 5.5 medium; not yet built.

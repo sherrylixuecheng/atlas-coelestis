@@ -17,15 +17,15 @@ namespace Coelestis.Spectroscopy.Test
 open MeasureTheory Real
 
 /-- Gaussian line shape `e^{−E²}`. -/
-noncomputable def gauss (E : ℝ) : ℝ := Real.exp (-1 * E ^ 2)
+private noncomputable def gauss (E : ℝ) : ℝ := Real.exp (-1 * E ^ 2)
 
-theorem gauss_integrable : Integrable gauss := integrable_exp_neg_mul_sq one_pos
+private theorem gauss_integrable : Integrable gauss := integrable_exp_neg_mul_sq one_pos
 
-theorem gauss_nonneg (E : ℝ) : 0 ≤ gauss E := (Real.exp_pos _).le
+private theorem gauss_nonneg (E : ℝ) : 0 ≤ gauss E := (Real.exp_pos _).le
 
-theorem gauss_continuous : Continuous gauss := by unfold gauss; fun_prop
+private theorem gauss_continuous : Continuous gauss := by unfold gauss; fun_prop
 
-theorem gauss_bdd : BddAbove (Set.range fun E => |gauss E|) := by
+private theorem gauss_bdd : BddAbove (Set.range fun E => |gauss E|) := by
   refine ⟨1, ?_⟩
   rintro _ ⟨E, rfl⟩
   show |gauss E| ≤ 1
@@ -33,7 +33,7 @@ theorem gauss_bdd : BddAbove (Set.range fun E => |gauss E|) := by
   exact Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg E])
 
 /-- Exchange matrix element `V_ex(R) = exp(−R/L)`, so `|V_ex|² = exp(−2R/L)`. -/
-theorem Vex_sq (L R : ℝ) :
+private theorem Vex_sq (L R : ℝ) :
     ‖((Real.exp (-R / L) : ℝ) : ℂ)‖ ^ 2 = 1 * Real.exp (-2 * R / L) := by
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), sq, ← Real.exp_add,
     one_mul]
@@ -54,11 +54,11 @@ example (L R : ℝ) :=
     gauss_bdd R
 
 /-- Test 2a: the area of `e^{−E²}` is `√π`. -/
-theorem integral_gauss : ∫ E, gauss E = Real.sqrt π := by
+private theorem integral_gauss : ∫ E, gauss E = Real.sqrt π := by
   unfold gauss; rw [integral_gaussian]; simp
 
 /-- Test 2b (known answer): `J = √(π/2)/π` for two resonant Gaussians `e^{−E²}`. -/
-theorem dexterOverlap_gauss : dexterOverlap gauss gauss = Real.sqrt (π / 2) / π := by
+private theorem dexterOverlap_gauss : dexterOverlap gauss gauss = Real.sqrt (π / 2) / π := by
   unfold dexterOverlap dexterNormalize
   rw [integral_gauss]
   have hpi : Real.sqrt π * Real.sqrt π = π := Real.mul_self_sqrt pi_pos.le

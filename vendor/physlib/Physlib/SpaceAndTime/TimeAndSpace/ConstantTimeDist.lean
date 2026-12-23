@@ -6,7 +6,6 @@ Authors: Joseph Tooby-Smith
 module
 
 public import Physlib.SpaceAndTime.TimeAndSpace.Basic
-public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 /-!
 
 # Distributions which are constant in time
@@ -241,7 +240,7 @@ lemma time_integral_hasFDerivAt {d : ℕ} (η : 𝓢(Time × Space d, ℝ)) (x�
       intro x _
       simp [F']
       rw [fderiv_fun_comp, DifferentiableAt.fderiv_prodMk]
-      simp only [fderiv_fun_const, Pi.zero_apply, fderiv_fun_id]
+      simp only [fderiv_fun_const, fderiv_fun_id]
       trans ‖(fderiv ℝ ⇑η (t, x))‖ * ‖(ContinuousLinearMap.prod (0 : Space d →L[ℝ] Time)
         (ContinuousLinearMap.id ℝ (Space d)))‖
       · exact ContinuousLinearMap.opNorm_comp_le (fderiv ℝ ⇑η (t, x))
@@ -355,7 +354,7 @@ lemma integrable_fderiv_space {d : ℕ} (η : 𝓢(Time × Space d, ℝ)) (x : S
         (ContinuousLinearMap.id ℝ (Space d))‖ * (|1 + ‖t‖| ^ rt)⁻¹ := by
     intro x t
     rw [fderiv_fun_comp, DifferentiableAt.fderiv_prodMk]
-    simp only [fderiv_fun_const, Pi.zero_apply, fderiv_fun_id]
+    simp only [fderiv_fun_const, fderiv_fun_id]
     trans ‖(fderiv ℝ ⇑η (t, x))‖ * ‖(ContinuousLinearMap.prod (0 : Space d →L[ℝ] Time)
       (ContinuousLinearMap.id ℝ (Space d)))‖
     · exact ContinuousLinearMap.opNorm_comp_le (fderiv ℝ ⇑η (t, x))

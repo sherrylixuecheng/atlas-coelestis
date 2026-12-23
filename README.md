@@ -98,10 +98,10 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 <!-- database-summary -->
 
-**55 research directions · 2247 entries · 1424 catalogue links**<br>
-**1557** local proofs (including 1 wrapped from upstream), **603** imported entries and **87** pending. With 444 fully covered imports, [**2001 entries have Lean proofs for their stated scope**](#evidence).<br>
-[**8643 numbered propositions**](docs/proposition-candidates/) across **2158 entries**. Independent human reviews recorded for 0.<br>
-✦ **164 imported entries extended** with **451 Atlas propositions**. Both figures are included above.
+**55 research directions · 2301 entries · 1457 catalogue links**<br>
+**1596** local proofs (including 3 wrapped from upstream), **622** imported entries and **83** pending. With 458 fully covered imports, [**2054 entries have Lean proofs for their stated scope**](#evidence).<br>
+[**8998 numbered propositions**](docs/proposition-candidates/) across **2215 entries**. Independent human reviews recorded for 0.<br>
+✦ **167 imported entries extended** with **469 Atlas propositions**. Both figures are included above.
 
 <!-- /database-summary -->
 
@@ -295,7 +295,7 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 <!-- catalogue-counts -->
 
-![Catalogue 2247, Local 1557, Imported 603, Pending 87, Full coverage 444, Partial coverage 159, Statement only 0](docs/assets/progress-en.svg?v=2247-1557-603-87-444-159-0)
+![Catalogue 2301, Local 1596, Imported 622, Pending 83, Full coverage 458, Partial coverage 164, Statement only 0](docs/assets/progress-en.svg?v=2301-1596-622-83-458-164-0)
 
 **Recorded human reviews** · 0 local statements · 0 numbered propositions.
 
@@ -304,25 +304,25 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 | Catalogue | Local | Imported | Pending |
 |:---:|:---:|:---:|:---:|
-| **2247** | **1557** | **603** | **87** |
+| **2301** | **1596** | **622** | **83** |
 
 | Imported entries | Count |
 |---|---:|
-| Full coverage | 444 |
-| Partial coverage | 159 |
+| Full coverage | 458 |
+| Partial coverage | 164 |
 | Statement only | 0 |
 
-Pending entries include 0 awaiting work, 0 with source ports pending verification, 0 with drafts pending verification, 87 with partial local proofs, 0 with local statements only and 0 disputed entries.
+Pending entries include 0 awaiting work, 0 with source ports pending verification, 0 with drafts pending verification, 83 with partial local proofs, 0 with local statements only and 0 disputed entries.
 
 Of these imports, **7** have upstream statements and local extensions, counted by coverage above.
 
-Each catalogue ID counts once. Local `proved` entries name **6720 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Each catalogue ID counts once. Local `proved` entries name **7037 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
-The catalogue cites **1512 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **475 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
+The catalogue cites **1550 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **474 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **8638 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **8993 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **8016 distinct numbered Lean declarations** and **4928 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **8993 distinct numbered Lean declarations** and **5571 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
 
 </details>
 
@@ -349,7 +349,7 @@ In the [solid-state catalogue](catalog/48_SolidState.toml#L10-L13), the edge fro
 
 Each imported source retains its library credit. Where a file needed a local fix, [the porting credits](catalog/ports/fixes.toml) identify the model when known. A compatibility edit can leave the mathematical result unchanged.
 
-Lean’s kernel guarantees that a proof establishes the formal statement as written. Whether that statement faithfully captures the physical theory is a scientific judgment—one that calls for the original literature and a recorded human review in `reviewed`.
+Lean’s kernel guarantees that a proof establishes the formal statement as written. A local build and an unsandboxed comparator run are development checks. Linux sandbox admission requires the sandboxed comparator gate, and whether the statement faithfully captures the physical theory requires the original literature and a recorded human review in `reviewed`.
 
 The last three dials add up to the catalogue total. Local proofs include wrappers and earlier work. An entry credited to a local proof stays in that category even when it cites upstream work. The bar divides imported entries by coverage. Human review is recorded separately in `reviewed`. Run `bash scripts/check.sh` to refresh both editions. See [provenance](docs/provenance.md), the [survey](docs/generated/census.md) and the [library list](docs/generated/libraries.md).
 
@@ -378,12 +378,12 @@ Each active proposition ID counts once toward its recorded source. The table sep
 
 **[GitHub survey](census/survey/screen-merged.csv)** · found 1916, indexed 257, unindexed 1659, of those marked review 3
 
-![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-257-1659-3-1338)
+![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-257-1659-3-1346)
 
 | Source | How | Propositions | theorems / lemmas | statements only | Fields |
 |:--|:--|--:|--:|--:|--:|
 | [FormalChem](https://github.com/FormalChem/FormalChem) | local files | **303** | 298 | 5 | 23 |
-| [physlib](https://github.com/leanprover-community/physlib) | local files | **268** | 268 | 0 | 17 |
+| [physlib](https://github.com/leanprover-community/physlib) | local files | **273** | 273 | 0 | 18 |
 | [lean_dft](https://github.com/hyllios/lean_dft) | local files | **254** | 254 | 0 | 15 |
 | [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | local files | **131** | 131 | 0 | 20 |
 | [fqchem](https://github.com/the-matter-lab/fqchem) | local files | **48** | 48 | 0 | 11 |
@@ -398,10 +398,10 @@ Each active proposition ID counts once toward its recorded source. The table sep
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | local files | **17** | 17 | 0 | 1 |
 | [Englib](https://github.com/englib-community/Englib) | local files | **16** | 16 | 0 | 4 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | local files | **15** | 15 | 0 | 2 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | local files | **13** | 13 | 0 | 3 |
 | [LeanSolid](https://github.com/AI4Solid/LeanSolid) | local files | **13** | 13 | 0 | 1 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | **13** | 13 | 0 | 5 |
 | [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | local files | **12** | 12 | 0 | 2 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | local files | **10** | 10 | 0 | 2 |
 
 <!-- /library-shelf -->
 

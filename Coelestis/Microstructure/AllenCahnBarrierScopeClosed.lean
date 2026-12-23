@@ -1,5 +1,27 @@
 import Coelestis.Microstructure.AllenCahnIntervalComparison
 import Coelestis.Microstructure.AllenCahnSphericalBarrier
+
+/-!
+# MK-52 · Scope-closed Allen–Cahn interval and spherical barrier comparison
+
+This module assembles two pieces. (1) Finite-interval comparison: a
+continuous `f(t, x)`, differentiable in time and twice differentiable in
+space, nonpositive initially on `[a, b]` and on both ends for `t ∈ [0, T]`,
+and satisfying `∂ₜ f ≤ D ∂ₓ² f + L f` wherever `f > 0` in the interior, with
+`T > 0`, `a < b` and `D ≥ 0`, is nonpositive on `[0, T] × [a, b]`.
+(2) Local spherical barrier residuals: for the Allen–Cahn travelling wave
+`allenCahnWave ε` with `ε > 0`, a dimension factor `m ≥ 0`, a tube of
+half-width `δ ≥ 0` around radius `R > δ` containing `ρ`, and a speed at least
+`m δ / (R (R - δ))`, the upper barrier residual is nonnegative and the lower
+barrier residual is nonpositive at every `s`.
+
+Proof sketch: the conjunction of `allenCahn_interval_comparison`,
+`allenCahn_sphere_upper_residual` and `allenCahn_sphere_lower_residual`.
+
+It does not assert a sharp-interface limit, convergence of zero level sets,
+or general mean-curvature flow. Catalogue: MK-52 (proposition MK-52.1),
+scope-closed child of MK-14.
+-/
 set_option autoImplicit false
 namespace Coelestis.Microstructure
 open Set

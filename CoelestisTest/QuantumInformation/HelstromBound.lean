@@ -19,7 +19,7 @@ open scoped ComplexOrder MatrixOrder
 noncomputable section
 
 /-- A diagonal qubit density matrix `diag(p₀, p₁)`. -/
-def helstromTestDiag (p : Fin 2 → ℝ) (hp : ∀ i, 0 ≤ p i) (hp1 : p 0 + p 1 = 1) :
+private def helstromTestDiag (p : Fin 2 → ℝ) (hp : ∀ i, 0 ≤ p i) (hp1 : p 0 + p 1 = 1) :
     State (Fin 2) where
   matrix := diagonal (fun i => (p i : ℂ))
   pos := Matrix.PosSemidef.diagonal (by
@@ -30,33 +30,33 @@ def helstromTestDiag (p : Fin 2 → ℝ) (hp : ∀ i, 0 ≤ p i) (hp1 : p 0 + p 
     exact_mod_cast hp1
 
 /-- `ρ₀ = diag(1, 0)`. -/
-def helstromTestRho0 : State (Fin 2) :=
+private def helstromTestRho0 : State (Fin 2) :=
   helstromTestDiag ![1, 0] (by intro i; fin_cases i <;> norm_num) (by norm_num)
 
 /-- `ρ₁ = diag(0, 1)`. -/
-def helstromTestRho1 : State (Fin 2) :=
+private def helstromTestRho1 : State (Fin 2) :=
   helstromTestDiag ![0, 1] (by intro i; fin_cases i <;> norm_num) (by norm_num)
 
-theorem helstromTest_one_unitary : (1 : CMatrix (Fin 2))ᴴ * 1 = 1 := by simp
+private theorem helstromTest_one_unitary : (1 : CMatrix (Fin 2))ᴴ * 1 = 1 := by simp
 
-theorem helstromTest_rho0_eq :
+private theorem helstromTest_rho0_eq :
     helstromTestRho0.matrix = (1 : CMatrix (Fin 2)) *
       diagonal (fun i => ((![1, 0] : Fin 2 → ℝ) i : ℂ)) * (1 : CMatrix (Fin 2))ᴴ := by
   simp [helstromTestRho0, helstromTestDiag]
 
-theorem helstromTest_rho1_eq :
+private theorem helstromTest_rho1_eq :
     helstromTestRho1.matrix = (1 : CMatrix (Fin 2)) *
       diagonal (fun i => ((![0, 1] : Fin 2 → ℝ) i : ℂ)) * (1 : CMatrix (Fin 2))ᴴ := by
   simp [helstromTestRho1, helstromTestDiag]
 
 /-- Known answer: `D(diag(1, 0), diag(0, 1)) = 1`. -/
-theorem helstromTest_traceDistance : fvdgTraceDistance helstromTestRho0 helstromTestRho1 = 1 := by
+private theorem helstromTest_traceDistance : fvdgTraceDistance helstromTestRho0 helstromTestRho1 = 1 := by
   rw [fvdg_commuting_traceDistance _ _ _ helstromTest_one_unitary _ _ helstromTest_rho0_eq
     helstromTest_rho1_eq]
   norm_num [Fin.sum_univ_two]
 
 /-- Known answer: `Δ = ½ diag(1, 0) − ½ diag(0, 1) = diag(½, −½)`. -/
-theorem helstromTest_delta_eq :
+private theorem helstromTest_delta_eq :
     helstromDelta (1 / 2) (1 / 2) helstromTestRho0 helstromTestRho1 =
       (1 : CMatrix (Fin 2)) * diagonal (fun i => ((![1 / 2, -1 / 2] : Fin 2 → ℝ) i : ℂ)) *
         (1 : CMatrix (Fin 2))ᴴ := by
@@ -66,7 +66,7 @@ theorem helstromTest_delta_eq :
   fin_cases i <;> fin_cases j <;> norm_num [Matrix.diagonal_apply]
 
 /-- Known answer for the definition: the Helstrom projector of `diag(½, −½)` is `diag(1, 0)`. -/
-theorem helstromTest_projector :
+private theorem helstromTest_projector :
     helstromProjector (1 : CMatrix (Fin 2)) (![1 / 2, -1 / 2] : Fin 2 → ℝ) =
       diagonal ![1, 0] := by
   simp only [helstromProjector, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]

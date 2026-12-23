@@ -2,8 +2,6 @@ import TetraStereo.OneCenter.AuthoritativeLocalizedRule1bConformance
 import TetraStereo.OneCenter.ProductionCIPFaithfulAssembly
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -1114,7 +1112,9 @@ private theorem semantic_subtreeAt?_singleton_get
     tree.subtreeAt? [slot.1] = some (tree.children.get slot) := by
   cases tree with
   | node source children =>
-      simp [OfficialCIPSourceTree.children, OfficialCIPSourceTree.subtreeAt?]
+      have bound : (slot : ℕ) < children.length := slot.isLt
+      simp [OfficialCIPSourceTree.subtreeAt?, List.getElem?_eq_getElem bound]
+      rfl
 
 private theorem semantic_hierarchyChild_slot_lt
     {V : Type*} [DecidableEq V]
@@ -1221,6 +1221,7 @@ theorem semanticGeneratedSourceTree_childrenExact
         childTree.source =
             (subtrees.map OfficialCIPSourceTree.source).get (sourceSlots slot) := by
               simp [childTree, sourceSlots]
+              rfl
         _ = (molecule.semanticOfficialCIPChildren parentSource).get
             (permutationEquiv (sourceSlots slot)) := permutationGet (sourceSlots slot)
         _ = (molecule.semanticOfficialCIPChildren parentSource).get
@@ -1471,8 +1472,8 @@ theorem semanticGeneratedSourceTree_duplicateDistancesCorrect
                   simp [MoleculeGraph.Adj, molecule.bond_self] at adjacent
                 · rcases atAncestor with
                     ⟨ancestor, ancestorPath, ancestorAtom, ancestorDistance⟩
-                  exact Or.inr ⟨ancestor, ancestorPath, ancestorAtom, by
-                    simpa [OfficialCIPSourceTree.declarativeAddressing] using ancestorDistance⟩
+                  exact Or.inr ⟨ancestor, ancestorPath, ancestorAtom,
+                    ancestorDistance⟩
       | phantom distance => trivial
       | lonePair distance => trivial
       | auxiliary distance => trivial

@@ -1,7 +1,7 @@
 import Coelestis.ParticlePhysics.FroissartEllipticKernel
 
 /-!
-# PP-23 · Full exponential rate of the positive ellipse kernel
+# PP-21 · Full exponential rate of the positive ellipse kernel
 
 Near the maximum at the angular origin, the angular base differs from
 exp(a) by at most a quadratic error. Restrict the angular integral to

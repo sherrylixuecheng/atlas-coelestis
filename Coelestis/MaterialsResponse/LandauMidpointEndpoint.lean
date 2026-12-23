@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# MR-21 · Endpoint-safe midpoint expansion for three-dimensional Landau levels
+# MR-20 · Endpoint-safe midpoint expansion for three-dimensional Landau levels
 
 After integrating longitudinal momentum, reverse the order of the occupied
 cells so the singular endpoint is at zero. For spacing h and Fermi energy
@@ -157,7 +157,7 @@ theorem landau_midpoint_coefficient {μ : ℝ} (h x : ℕ → ℝ) (N : ℕ → 
 
 /-- One-spin integrated count C E^(3/2), spacing h = 2 m B and two spin
 copies. The orbital susceptibility defined by the quadratic grand-potential
-coefficient is −1/3 of the MR-20 Pauli coefficient. No differentiation of
+coefficient is −1/3 of the MR-19 Pauli coefficient. No differentiation of
 a rapidly oscillating remainder is claimed. -/
 theorem landau_orbital_to_pauli {μ : ℝ} (C m : ℝ) (h x : ℕ → ℝ) (N : ℕ → ℕ)
     (hp : ∀ n, 0 < h n) (hl : Tendsto h atTop (𝓝 0))

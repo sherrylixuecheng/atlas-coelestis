@@ -1,7 +1,7 @@
 import ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels
 
 /-!
-# EG-08 · Air-water partitioning (Henry's law) and Mackay fugacity models (statement)
+# EG-06 · Air-water partitioning (Henry's law) and Mackay fugacity models (statement)
 
 **Theory.** *Henry's law*: at constant temperature a dilute volatile solute in equilibrium between
 air and water has a partial pressure proportional to its aqueous concentration, `p = K_H c_w`.
@@ -42,7 +42,7 @@ fugacities (FormalChem `steadyState_pos`) is not restated.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build. The
 proofs live in `Coelestis/Environmental/FugacityPartitioning.lean` under the same names. Catalogue id
-EG-08 (propositions EG-08.1–EG-08.6).
+EG-06 (propositions EG-06.1–EG-06.6).
 -/
 
 namespace Coelestis.Environmental

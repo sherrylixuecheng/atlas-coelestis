@@ -42,7 +42,7 @@ example (N : ℕ) : gaussianChainFormFactor N 0 = 1 := by
   field_simp
 
 /-- Dumbbell form factor `P_1(y) = (1 + e^{−y})/2`. -/
-theorem dumbbell_formFactor (y : ℝ) :
+private theorem dumbbell_formFactor (y : ℝ) :
     gaussianChainFormFactor 1 y = (1 + Real.exp (-y)) / 2 := by
   simp only [gaussianChainFormFactor, Finset.sum_range_succ, Finset.sum_range_zero]
   norm_num
@@ -69,5 +69,23 @@ example : debyeFunction 1 = 2 * Real.exp (-1) := by
 example : debyeFunction 2 = (1 + Real.exp (-2)) / 2 := by
   simp only [debyeFunction]
   ring
+
+/-- The continuum integral at `x = 1` evaluates, through `debyeFunction_eq_integral`, to the
+known value `2/e`. -/
+example : (∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, Real.exp (-1 * |s - t|)) = 2 * Real.exp (-1) := by
+  rw [debyeFunction_eq_integral 1 one_pos]
+  simp [debyeFunction]
+
+/-- The discrete chains at `x = 1` converge to `g_D(1) = 2/e`. -/
+example : Filter.Tendsto (fun N : ℕ => gaussianChainFormFactor N (1 / N)) Filter.atTop
+    (nhds (2 * Real.exp (-1))) := by
+  have h := gaussianChainFormFactor_tendsto_debye 1 one_pos
+  simpa [debyeFunction] using h
+
+/-- The discrete Guinier slope at `N = 2`: `−2·4/(3·3) = −8/9`. -/
+example : HasDerivAt (gaussianChainFormFactor 2) (-8 / 9) 0 := by
+  have h := hasDerivAt_gaussianChainFormFactor_zero 2
+  convert h using 1
+  norm_num
 
 end CoelestisTest.SoftMatter

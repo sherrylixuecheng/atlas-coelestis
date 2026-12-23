@@ -40,15 +40,16 @@ theorem northAxisAverage_mem_sector {n : ℕ} {f : C(S2, ℝ)}
   let avg : sector n := ((2 * Real.pi)⁻¹ : ℝ) • ∫ t in 0..2 * Real.pi, G t
   have havg_eq :
       ((avg : sector n) : C(S2, ℝ)) = northAxisAverage f := by
-    change (sector n).subtypeL (((2 * Real.pi)⁻¹ : ℝ) • ∫ t in 0..2 * Real.pi, G t) =
-      northAxisAverage f
-    unfold northAxisAverage
-    -- PORT (rc2): `CompleteSpace (sector n)` is no longer an instance, `𝕜` must be given, and
-    -- the instance paths no longer match syntactically for `rw`; close by `exact`.
+    -- PORT (rc2): `CompleteSpace (sector n)` is no longer found by instance search, and the
+    -- scalar field of `intervalIntegral_comp_comm` must be named.
     haveI : CompleteSpace (sector n) := FiniteDimensional.completeSpace ℝ (sector n)
-    rw [ContinuousLinearMap.map_smul]
-    exact congrArg _ (ContinuousLinearMap.intervalIntegral_comp_comm (𝕜 := ℝ)
-      (sector n).subtypeL hGInt).symm
+    have hcomm := ContinuousLinearMap.intervalIntegral_comp_comm (𝕜 := ℝ) (sector n).subtypeL hGInt
+    calc ((avg : sector n) : C(S2, ℝ))
+        = ((2 * Real.pi)⁻¹ : ℝ) • (sector n).subtypeL (∫ t in 0..2 * Real.pi, G t) := rfl
+      -- the two `subtypeL` terms differ only in instance paths, so `rw` cannot match them
+      _ = ((2 * Real.pi)⁻¹ : ℝ) • ∫ t in 0..2 * Real.pi, (sector n).subtypeL (G t) :=
+          congrArg _ hcomm.symm
+      _ = northAxisAverage f := rfl
   simpa [havg_eq] using avg.2
 
 /-- North-axis averaging of a degree-`n` continuous spherical harmonic, packaged back in the

@@ -1,4 +1,5 @@
 import Coelestis.ClassicalMechanics.RouthMatrixReconstruction
+import Mathlib.Analysis.Calculus.Deriv.Prod
 
 set_option autoImplicit false
 
@@ -34,5 +35,28 @@ example (sdot w : Fin 2 → ℝ) (qdot : Fin 1 → ℝ) :
 example : routhCyclicLagrangian (Matrix.of fun _ _ => (2 : ℝ) : Matrix (Fin 1) (Fin 1) ℝ)
     (Matrix.of fun _ _ => (3 : ℝ) : Matrix (Fin 1) (Fin 1) ℝ) 0 (fun _ => 1) (fun _ => 1) = 4 := by
   norm_num [routhCyclicLagrangian, dotProduct, mulVec]
+
+/-- CM-60: state-dependent inertia and gyroscopic coupling. One cyclic and one noncyclic
+coordinate with `A(t) = 1 + t²`, `B = 1`, reduced velocity `q̇(t) = -2t(1 + t²)` and momentum
+`p = 0`; the cyclic coordinate `s(t) = t²` has `A ṡ + B q̇ = 2t(1 + t²) - 2t(1 + t²) = 0`,
+so the reconstruction formula applies with time-dependent `A` and `B ≠ 0`. -/
+example (t : ℝ) :
+    (fun _ : Fin 1 => t * t) = (fun _ : Fin 1 => (0 : ℝ) * 0) +
+      ∫ τ in (0 : ℝ)..t, (Matrix.of fun _ _ => 1 + τ ^ 2 : Matrix (Fin 1) (Fin 1) ℝ)⁻¹ *ᵥ
+        (0 - (Matrix.of fun _ _ => (1 : ℝ) : Matrix (Fin 1) (Fin 1) ℝ) *ᵥ
+          (fun _ => -2 * τ * (1 + τ ^ 2))) :=
+  routh_cyclic_reconstruction (fun τ => Matrix.of fun _ _ => 1 + τ ^ 2)
+    (fun _ => Matrix.of fun _ _ => (1 : ℝ))
+    (fun τ => by
+      rw [Matrix.det_fin_one, Matrix.of_apply]
+      positivity)
+    0 (fun τ => fun _ => -2 * τ * (1 + τ ^ 2)) (fun τ => fun _ => τ * τ)
+    (fun τ => fun _ => 1 * τ + τ * 1)
+    (fun τ => hasDerivAt_pi.2 fun _ => (hasDerivAt_id' τ).mul (hasDerivAt_id' τ))
+    (continuous_pi fun _ => by fun_prop)
+    (fun τ => by
+      funext i
+      simp [Matrix.mulVec, dotProduct]
+      ring) t
 
 end Coelestis.ClassicalMechanics

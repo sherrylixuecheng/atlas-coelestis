@@ -42,7 +42,7 @@ covers = "Fock space, RDMs, Hartree–Fock, lattice and continuum DFT, response,
 tier = 0
 plan = "vendored"
 census = "https://github.com/hyllios/lean_dft"
-note = "Vendored in vendor/lean_dft/ with its Physlib; 35 files changed (vendor/lean_dft/PORTING.md)."
+note = "Vendored in vendor/lean_dft/ with Physlib master b320f771; 38 files changed (vendor/lean_dft/PORTING.md)."
 
 [[library]]
 id = "LiebThirring"
@@ -63,14 +63,14 @@ id = "physlib"
 name = "Physlib (core, QuantumInfo, PhyslibAlpha)"
 repo = "https://github.com/leanprover-community/physlib"
 license = "Apache-2.0"
-pin = "v4.36.0"
+pin = "master b320f771"
 directions = [1, 15, 18, 19, 21, 24, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 46, 47, 48, 49, 54]
 covers = "QM foundations, hydrogen, oscillator, ensembles, Lagrangian mechanics, EM, Lorentz, Wick, crystals, Bloch; quantum information"
 tier = 0
 plan = "vendored"
 commit = "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
 census = "https://github.com/leanprover-community/physlib"
-note = "Vendored in vendor/physlib/ at the commit lean_dft pins (tag v4.36.0); 15 files changed (vendor/physlib/PORTING.md). PhyslibAlpha is a lower-review tier; QuantumInfo has its own conventions. Not a default target: only modules lean_dft, Englib and CoelestisImports.lean import are built."
+note = "Vendored in vendor/physlib/ from master commit b320f771 (2026-12-20), newer than the tag v4.36.0 lean_dft pins; 50 files changed (vendor/physlib/PORTING.md). PhyslibAlpha is a lower-review tier; QuantumInfo has its own conventions. Not a default target: only modules lean_dft, Englib and CoelestisImports.lean import are built."
 
 [[library]]
 id = "fqchem"
@@ -492,7 +492,7 @@ covers = "Nielsen & Chuang items, physical realizations"
 tier = 2
 plan = "vendored"
 census = "https://github.com/Axiomatic-AI/AxQMLib"
-note = "Vendored in vendor/AxQMLib/: the closure of the postulate modules and StateMajorization (QM-01, QI-16), plus the detuned Rabi block (AM-09); CHSH files left out; 1 file changed (PORTING.md)."
+note = "Vendored in vendor/AxQMLib/: the closure of the postulate modules and StateMajorization (QM-01, QI-16), plus the detuned Rabi block (AM-09) and Fannes' inequality (QI-142); CHSH files left out; 1 file changed (PORTING.md)."
 
 [[library]]
 id = "Lean-QIT"
@@ -594,13 +594,14 @@ id = "pseudo-riemannian"
 name = "pseudo-riemannian (or4nge19)"
 repo = "https://github.com/or4nge19/pseudo-riemannian"
 license = "Apache-2.0"
-pin = "v4.34.1"
+pin = "v4.36.0"
 directions = [32, 35]
-covers = "manifold-level Lorentzian geometry, Einstein equations"
+covers = "manifold-level Lorentzian geometry, Einstein equations; Hawking and Penrose singularity theorems, Raychaudhuri identity, null focusing and cut-area transport"
 tier = 2
-plan = "reference"
+plan = "vendored"
 census = "https://github.com/or4nge19/pseudo-riemannian"
-note = "Not imported: duplicates Lightlike for GR-01, GR-02, GR-05; not worth a second source for AC-03."
+commit = "751b4067a720b412fc74e26d6fbdbc46fa408045"
+note = "Selected on 2026-12-21 for GR-14 (Hawking, Penrose) and the GR-27 steps (null focusing, cut area, Raychaudhuri): six target modules and their import closure, 278 files. Not used for GR-01, GR-02, GR-05, which Lightlike covers. See PORTING.md for Lean and Mathlib v4.37.0-rc2 compatibility changes."
 
 [[library]]
 id = "Lightlike"
@@ -669,17 +670,18 @@ census = "https://github.com/or4nge19/SpinGlass"
 note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
-id = "brownian-motion"
+id = "BrownianMotion"
 name = "brownian-motion"
 repo = "https://github.com/RemyDegenne/brownian-motion"
 license = "Apache-2.0"
 pin = "v4.36.0-rc2"
+commit = "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f"
 directions = [42]
 covers = "Brownian motion, Kolmogorov–Chentsov"
 tier = 2
-plan = "reference"
+plan = "vendored"
 census = "https://github.com/RemyDegenne/brownian-motion"
-note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
+note = "Shared foundation (owner approval 2026-12-20). Sorry-free 69-module selection vendored under vendor/BrownianMotion; modules containing sorry and their dependents are excluded. Six API-compatibility file edits are recorded in vendor/BrownianMotion/PORTING.md and catalog/ports/fixes.toml. Used by NE-05.5–NE-05.10 (imported)."
 
 [[library]]
 id = "lean-ito"
@@ -700,12 +702,13 @@ name = "MarkovProcess"
 repo = "https://github.com/scottnarmstrong/MarkovProcess"
 license = "Apache-2.0"
 pin = "v4.35.0"
+commit = "2486404169c10c774164626503aba4ed7c1f0da5"
 directions = [42]
-covers = "Feller semigroups, Dynkin, Feynman–Kac"
-tier = 2
-plan = "reference"
+covers = "Feller semigroups, continuous-path Markov processes, strong Markov property, Dynkin, Feynman–Kac"
+tier = 0
+plan = "vendored"
 census = "https://github.com/scottnarmstrong/MarkovProcess"
-note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
+note = "Selected 100-module transitive closure of MarkovProcess.Main. Atlas admission module: CoelestisImports/Admissions/MarkovProcess.lean. Five API-compatibility file edits are recorded in vendor/MarkovProcess/PORTING.md and catalog/ports/fixes.toml."
 
 [[library]]
 id = "markov-semigroups"
@@ -1145,17 +1148,18 @@ census = "https://github.com/cgarryZA/LevyStochCalc"
 note = "Not imported: stochastic calculus (mathematics), no catalogue entry."
 
 [[library]]
-id = "lean-stochastic-calculus"
+id = "StochasticCalculus"
 name = "lean-stochastic-calculus"
 repo = "https://github.com/savarin/lean-stochastic-calculus"
 license = "Apache-2.0"
 pin = "v4.35.0-rc3"
+commit = "bde839683ba3cf1bf149355a40e9de9522babe92"
 directions = [42]
 covers = "Itô integral, Girsanov"
 tier = 3
-plan = "reference"
+plan = "vendored"
 census = "https://github.com/savarin/lean-stochastic-calculus"
-note = "Not imported: stochastic calculus (mathematics), no catalogue entry."
+note = "Shared foundation (owner approval 2026-12-20). All 66 library modules vendored under vendor/StochasticCalculus (Itô integral and formula, quadratic variation, Novikov, Girsanov, Black–Scholes); the Palomar challenge and solution files are not vendored. API-compatibility edits in 19 files are recorded in vendor/StochasticCalculus/PORTING.md and catalog/ports/fixes.toml. Used by NE-57–NE-59 and NE-61–NE-64 (imported)."
 
 [[library]]
 id = "walsh-integral"
@@ -1653,7 +1657,7 @@ covers = "Poisson multiphoton probability bound for one detector interval"
 tier = 0
 plan = "vendored"
 census = "https://github.com/Englund-Garage/lean-physics-papers"
-note = "AM-32 only. Selected file compiled on the Atlas pin."
+note = "AM-31 only. Selected file compiled on the Atlas pin."
 
 [[library]]
 id = "ZeroOneCRNT"
@@ -2207,8 +2211,8 @@ name = "csd-lean4"
 repo = "https://github.com/zblore/csd-lean4"
 license = "Apache-2.0"
 pin = "v4.33.0"
-directions = [36]
-covers = "Trace preservation, composition and relaxation for a qubit amplitude-damping formula"
+directions = [36, 46]
+covers = "Trace preservation, composition and relaxation for a qubit amplitude-damping formula; exact phase-estimation readout and the 4/π² bound"
 tier = 0
 plan = "vendored"
 census = "https://github.com/zblore/csd-lean4"
@@ -4786,12 +4790,12 @@ repo = "https://github.com/TauCetiProject/TauCeti"
 license = "Apache-2.0"
 pin = "v4.36.0"
 commit = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
-directions = [41]
-covers = "Infinite independent product measures"
+directions = [32, 41]
+covers = "Infinite independent product measures and finite-dimensional symplectic Darboux charts"
 tier = 0
-plan = "dependency"
+plan = "vendored"
 census = "https://github.com/TauCetiProject/TauCeti"
-note = "Three unchanged probability modules required by PaperLib CP-17."
+note = "Three unchanged probability modules required by PaperLib CP-17 (pin above). A second selection from commit e0e414ce57522ba17560057ad0d7f2edab91bf0c (Lean v4.37.0-rc1, 2026-12-21) adds 520 files for differential forms, Stokes, de Rham cohomology, the Poincare lemma, flows and Darboux charts (candidates for CM-25, PL-06, FL-07); it builds with 25 porting edits listed in vendor/TauCeti/PORTING.md and is admitted for CM-25."
 
 [[library]]
 id = "GibbsMeasure"
@@ -4805,7 +4809,7 @@ tier = 0
 plan = "vendored"
 census = "https://github.com/or4nge19/GibbsMeasure"
 commit = "0be14fa913f7bbf29b27d72b104148430bb6e70d"
-note = "Selected theorem and its transitive module dependencies. See PORTING.md for Lean and Mathlib v4.37.0-rc2 compatibility changes."
+note = "Selected theorem and its transitive module dependencies, extended on 2026-12-21 with all GibbsMeasure/Model modules (including the sharp-threshold Peierls phase transition in Model/SharpPhaseTransition) and their import closure, 374 files in all; Specification/Pressure (Georgii Theorem 15.30(a), pressure convexity) is mapped as SM-37; Model/GaussianHarmonicCrystalLowDim with its siblings GaussianHomogeneousExtreme and GaussianHomogeneous (Georgii Example 13.43, harmonic crystal) is mapped as CP-109. See PORTING.md for Lean and Mathlib v4.37.0-rc2 compatibility changes."
 
 [[library]]
 id = "BettiPDE"
@@ -4814,12 +4818,12 @@ repo = "https://github.com/lean-dojo/PDEAtlas"
 license = "Apache-2.0"
 pin = "v4.36.0"
 directions = [44, 52]
-covers = "Selected PDEAtlas dependencies for Betti reciprocity and the Cole–Hopf transform"
+covers = "Selected PDEAtlas dependencies for Betti reciprocity and the Cole–Hopf transform; weak elliptic spectral theory and interval sine/heat series"
 tier = 0
 plan = "vendored"
 commit = "5667695a5658fd715b2b0066e961f33fe056b258"
 census = "https://github.com/lean-dojo/PDEAtlas"
-note = "Only the necessary modules are copied into vendor/BettiPDE; see PORTING.md."
+note = "Only the necessary modules are copied into vendor/BettiPDE; see PORTING.md. Extended on 2026-12-21 with 58 modules from commit 31093401370ba22116568624ad96f6999631386e (CE-10, FL-20 audit); older files stay at the commit above."
 
 [[library]]
 id = "AnalysisBase"
@@ -4848,3 +4852,17 @@ plan = "vendored"
 census = "https://github.com/Jacob24876/LandauDamping-Public"
 commit = "6fc79bc704afe76a1782c4b9bbc52215343449f8"
 note = "The verified independent entry point is indexed as PL-16.1 with partial coverage. The moment and order restrictions are explicit. Human scientific review is pending."
+
+[[library]]
+id = "CslibForest"
+name = "cslib-frontier"
+repo = "https://github.com/cslib-community/cslib-frontier"
+license = "Apache-2.0"
+pin = "v4.37.0 upstream (Mathlib b19a33db); ported to v4.37.0-rc2 in vendor/"
+directions = [14]
+covers = "Matching polynomial of a forest equals the adjacency characteristic polynomial"
+tier = 0
+plan = "vendored"
+census = "https://github.com/cslib-community/cslib-frontier"
+commit = "183716a81d5c7cb46ad6b44df3e562bb7f09d8f8"
+note = "Nine-file closure selected for CG-20 with four compatibility edits; the leanprover/cslib dependency is dropped. Human scientific review pending."

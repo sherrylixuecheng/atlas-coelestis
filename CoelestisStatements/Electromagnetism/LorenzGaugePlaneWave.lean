@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Tactic
 
 /-!
-# Lorenz gauge for a non-null Fourier mode (EL-47)
+# Lorenz gauge for a non-null Fourier mode (EL-46)
 
 Write a contravariant real potential mode as Aμ = aμ cos(k·x). In mostly-plus
 flat coordinates, its divergence is proportional to k·a. The gradient of

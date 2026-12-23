@@ -2,8 +2,6 @@ import TetraStereo.OneCenter.LocalizedExtendedDemandDiscovery
 import TetraStereo.OneCenter.LocalizedRule3PreflightDemand
 import TetraStereo.Certificate.WeightedDemandGraph
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 namespace TetraStereo.OneCenter.CertifiedLocalizedCIPInput

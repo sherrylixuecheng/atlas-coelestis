@@ -14,19 +14,19 @@ open scoped InnerProductSpace
 namespace CoelestisTest.QuantumDynamics.MandelstamTammOrthogonalization
 
 /-- Basis state `|0⟩`. -/
-noncomputable abbrev e0 : EuclideanSpace ℂ (Fin 2) := EuclideanSpace.single 0 1
+private noncomputable abbrev e0 : EuclideanSpace ℂ (Fin 2) := EuclideanSpace.single 0 1
 
 /-- Basis state `|1⟩`. -/
-noncomputable abbrev e1 : EuclideanSpace ℂ (Fin 2) := EuclideanSpace.single 1 1
+private noncomputable abbrev e1 : EuclideanSpace ℂ (Fin 2) := EuclideanSpace.single 1 1
 
 /-- The Pauli operator `σₓ = |0⟩⟨1| + |1⟩⟨0|`. -/
-noncomputable def sigmaX : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2) :=
+private noncomputable def sigmaX : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2) :=
   (innerSL ℂ e1).smulRight e0 + (innerSL ℂ e0).smulRight e1
 
-lemma sigmaX_apply (x : EuclideanSpace ℂ (Fin 2)) :
+private lemma sigmaX_apply (x : EuclideanSpace ℂ (Fin 2)) :
     sigmaX x = ⟪e1, x⟫_ℂ • e0 + ⟪e0, x⟫_ℂ • e1 := rfl
 
-lemma sigmaX_symm : sigmaX.toLinearMap.IsSymmetric := by
+private lemma sigmaX_symm : sigmaX.toLinearMap.IsSymmetric := by
   intro x y
   change ⟪sigmaX x, y⟫_ℂ = ⟪x, sigmaX y⟫_ℂ
   rw [sigmaX_apply, sigmaX_apply]
@@ -35,10 +35,10 @@ lemma sigmaX_symm : sigmaX.toLinearMap.IsSymmetric := by
   ring
 
 /-- The trajectory `ψ(t) = cos t |0⟩ - i sin t |1⟩ = exp(-iσₓt)|0⟩`. -/
-noncomputable def traj (t : ℝ) : EuclideanSpace ℂ (Fin 2) :=
+private noncomputable def traj (t : ℝ) : EuclideanSpace ℂ (Fin 2) :=
   (Real.cos t : ℂ) • e0 + (-(Complex.I * (Real.sin t : ℂ))) • e1
 
-lemma traj_hasDerivAt (s : ℝ) :
+private lemma traj_hasDerivAt (s : ℝ) :
     HasDerivAt traj (-((Complex.I / ((1 : ℝ) : ℂ)) • sigmaX (traj s))) s := by
   have hc : HasDerivAt (fun t : ℝ => (Real.cos t : ℂ)) (((-Real.sin s : ℝ)) : ℂ) s :=
     (Real.hasDerivAt_cos s).ofReal_comp

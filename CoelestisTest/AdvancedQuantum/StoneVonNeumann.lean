@@ -22,7 +22,7 @@ open Coelestis.AdvancedQuantum Coelestis.AdvancedQuantum.StoneVonNeumannAux
 
 /-- Test 1: the standard pair with `ω = exp(2πi/N)` satisfies every hypothesis of the theorem,
 and the theorem applies to it. -/
-theorem standard_pair_hypotheses (N : ℕ) [NeZero N] :
+private theorem standard_pair_hypotheses (N : ℕ) [NeZero N] :
     let ω : ℂ := Complex.exp (2 * Real.pi * I / N)
     (∀ x y, ⟪weylClock N ω x, weylClock N ω y⟫_ℂ = ⟪x, y⟫_ℂ) ∧
     (∀ x y, ⟪weylShift N x, weylShift N y⟫_ℂ = ⟪x, y⟫_ℂ) ∧
@@ -35,7 +35,7 @@ theorem standard_pair_hypotheses (N : ℕ) [NeZero N] :
     weylShift_mul_weylClock hω, weylClockShift_isWeylIrreducible hω⟩
 
 /-- Test 1, continued: the main theorem applied to the standard pair (dimension `N`). -/
-theorem standard_pair_finrank (N : ℕ) [NeZero N] :
+private theorem standard_pair_finrank (N : ℕ) [NeZero N] :
     Module.finrank ℂ (EuclideanSpace ℂ (Fin N)) = N := by
   have hω : IsPrimitiveRoot (Complex.exp (2 * Real.pi * I / N)) N :=
     Complex.isPrimitiveRoot_exp N (NeZero.ne N)
@@ -44,7 +44,7 @@ theorem standard_pair_finrank (N : ℕ) [NeZero N] :
     (weylClockShift_isWeylIrreducible hω)
 
 /-- `-1` is a primitive square root of unity in `ℂ`. -/
-theorem isPrimitiveRoot_neg_one : IsPrimitiveRoot (-1 : ℂ) 2 := by
+private theorem isPrimitiveRoot_neg_one : IsPrimitiveRoot (-1 : ℂ) 2 := by
   have h := Complex.isPrimitiveRoot_exp 2 (by norm_num)
   have he : Complex.exp (2 * Real.pi * I / (2 : ℕ)) = -1 := by
     rw [show (2 * Real.pi * I / ((2 : ℕ) : ℂ)) = Real.pi * I by push_cast; ring]
@@ -52,25 +52,25 @@ theorem isPrimitiveRoot_neg_one : IsPrimitiveRoot (-1 : ℂ) 2 := by
   rwa [he] at h
 
 /-- Test 2: for `N = 2`, `ω = -1` the clock is Pauli `Z`. -/
-theorem clock_two_eq_pauliZ (g : EuclideanSpace ℂ (Fin 2)) :
+private theorem clock_two_eq_pauliZ (g : EuclideanSpace ℂ (Fin 2)) :
     weylClock 2 (-1) g 0 = g 0 ∧ weylClock 2 (-1) g 1 = -g 1 := by
   constructor <;> simp [weylClock_apply]
 
 /-- Test 2: for `N = 2` the shift is Pauli `X`. -/
-theorem shift_two_eq_pauliX (g : EuclideanSpace ℂ (Fin 2)) :
+private theorem shift_two_eq_pauliX (g : EuclideanSpace ℂ (Fin 2)) :
     weylShift 2 g 0 = g 1 ∧ weylShift 2 g 1 = g 0 := by
   constructor
   · rfl
   · rw [weylShift_apply]; rfl
 
 /-- Test 2: Pauli `X` and `Z` anticommute (the Weyl relation with `ω = -1`). -/
-theorem pauli_anticommute :
+private theorem pauli_anticommute :
     weylShift 2 * weylClock 2 (-1) = -(weylClock 2 (-1) * weylShift 2) := by
   rw [weylShift_mul_weylClock isPrimitiveRoot_neg_one, neg_one_smul]
 
 /-- Test 2: every irreducible anticommuting pair of unitary involutions is unitarily equivalent
 to `(Z, X)`, and acts on a two-dimensional space. -/
-theorem qubit_pair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+private theorem qubit_pair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E] [Nontrivial E] (U V : E →ₗ[ℂ] E)
     (hUunitary : ∀ x y : E, ⟪U x, U y⟫_ℂ = ⟪x, y⟫_ℂ)
     (hVunitary : ∀ x y : E, ⟪V x, V y⟫_ℂ = ⟪x, y⟫_ℂ)
@@ -86,7 +86,7 @@ theorem qubit_pair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
       hIrred⟩
 
 /-- Test 3: for `N = 3` the clock multiplies the coordinates by `1, ω, ω²`. -/
-theorem clock_three (ω : ℂ) (g : EuclideanSpace ℂ (Fin 3)) :
+private theorem clock_three (ω : ℂ) (g : EuclideanSpace ℂ (Fin 3)) :
     weylClock 3 ω g 0 = g 0 ∧ weylClock 3 ω g 1 = ω * g 1 ∧ weylClock 3 ω g 2 = ω ^ 2 * g 2 := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [weylClock_apply]
 

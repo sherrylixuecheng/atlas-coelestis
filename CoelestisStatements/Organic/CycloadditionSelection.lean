@@ -4,7 +4,7 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# Woodward–Hoffmann rules for thermal suprafacial cycloadditions (statement)
+# OR-12 · Woodward–Hoffmann rules for thermal suprafacial cycloadditions (statement)
 
 **Theory.** Woodward and Hoffmann's orbital-symmetry selection rule for concerted
 cycloadditions: in the ground state the suprafacial–suprafacial [2+2] cycloaddition is

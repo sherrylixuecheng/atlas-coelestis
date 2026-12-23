@@ -21,14 +21,6 @@ open MeasureTheory Set
 
 namespace Coelestis.ChemicalEngineering
 
-private theorem accumulation_hasDerivAt (f : ℝ → ℝ) (hf : Continuous f) (r : ℝ) :
-    HasDerivAt (graetzRadialAccumulation f) (graetzRadialWeight r * f r) r := by
-  have hSource : Continuous (fun s => graetzRadialWeight s * f s) := by
-    unfold graetzRadialWeight
-    fun_prop
-  exact intervalIntegral.integral_hasDerivAt_right (hSource.intervalIntegrable _ _)
-    hSource.aestronglyMeasurable.stronglyMeasurableAtFilter hSource.continuousAt
-
 /-- The continuous-source Green pairing equals the symmetric radial energy. -/
 theorem graetz_radial_green_bilinear_energy (f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) :
     (∫ r in (0 : ℝ)..1, graetzRadialWeight r * f r * graetzRadialGreen g r) =
@@ -48,7 +40,7 @@ theorem graetz_radial_green_bilinear_energy (f g : ℝ → ℝ) (hf : Continuous
       by_cases hr : r = 0
       · simp [hr, graetzRadialAccumulation]
       · exact mul_div_cancel₀ _ hr
-    apply ((accumulation_hasDerivAt f hf r).mul (hProfile r)).congr_deriv
+    apply ((graetz_accumulation_derivative f hf r).mul (hProfile r)).congr_deriv
     rw [hFlux]
     ring
   have hProfileCont : Continuous (graetzRadialGreen g) :=
@@ -81,7 +73,7 @@ theorem graetz_radial_green_energy_pos (f : ℝ → ℝ) (hf : Continuous f)
     have hLoc : graetzRadialAccumulation f =ᶠ[nhds r] (fun _ => 0) := by
       filter_upwards [isOpen_Ioo.mem_nhds hr] with s hs
       exact (div_eq_zero_iff.mp (hZero s hs)).resolve_right hs.1.ne'
-    have hD := (accumulation_hasDerivAt f hf r).congr_of_eventuallyEq hLoc.symm
+    have hD := (graetz_accumulation_derivative f hf r).congr_of_eventuallyEq hLoc.symm
     have hWeight : 0 < graetzRadialWeight r := by
       have hFactor : 0 < 1 - r ^ 2 := by nlinarith [hr.1, hr.2]
       exact mul_pos hr.1 hFactor

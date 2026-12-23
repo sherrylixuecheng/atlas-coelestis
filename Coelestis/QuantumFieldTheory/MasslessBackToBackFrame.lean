@@ -1,4 +1,4 @@
-import Physlib.Relativity.Tensors.RealTensor.Vector.MinkowskiProduct
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Tactic
 
 /-!

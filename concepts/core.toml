@@ -18,7 +18,7 @@ zh = "正则配分函数"
 definition = { en = "The sum of Boltzmann weights exp(−βEᵢ) over the states of a discrete system at fixed particle number and positive temperature, where β is the inverse thermal energy. It normalizes the canonical probabilities and gives the equilibrium Helmholtz free energy through F = −ln(Z)/β.", zh = "固定粒子数、温度为正的离散体系中，各状态玻尔兹曼权重 exp(−βEᵢ) 的总和，其中 β 为热能的倒数。它用于归一化正则系综的概率，并通过 F = −ln(Z)/β 给出平衡态的亥姆霍兹自由能。" }
 symbol = "Z"
 unit = "1"
-theories = ["SM-01", "SM-03", "SM-07", "SM-101"]
+theories = ["SM-01", "SM-03", "SM-07", "SM-39"]
 propositions = ["SM-01.1", "SM-03.2", "SM-07.1"]
 
 [[concept]]
@@ -27,8 +27,8 @@ en = "Chemical potential"
 zh = "化学势"
 definition = { en = "The free-energy change per added particle of one species at fixed temperature, volume and other particle numbers, μ = (∂F/∂N)_{T,V}; the molar convention multiplies by the Avogadro constant. Species reacting with stoichiometric numbers νᵢ are in chemical equilibrium when Σνᵢμᵢ = 0. In the grand canonical ensemble μ fixes the mean level occupations, and for the electrons of a molecule μ = dE/dN is minus the electronegativity.", zh = "在温度、体积及其他组分粒子数固定时，某一组分每增加一个粒子所引起的自由能变化，μ = (∂F/∂N)_{T,V}；按摩尔计时再乘以阿伏伽德罗常数。以化学计量数 νᵢ 参与反应的各组分达到化学平衡时满足 Σνᵢμᵢ = 0。在巨正则系综中，μ 决定各能级的平均占据数；对分子中的电子，μ = dE/dN 等于电负性的相反数。" }
 symbol = "μ"
-theories = ["CB-17", "SM-101", "SM-102", "TH-33"]
-propositions = ["CB-17.2", "CB-17.5", "SM-101.3", "SM-102.2", "SM-102.6", "TH-33.1"]
+theories = ["CB-17", "SM-39", "SM-40", "TH-33"]
+propositions = ["CB-17.2", "CB-17.5", "SM-39.3", "SM-40.2", "SM-40.6", "TH-33.1"]
 
 [[concept]]
 id = "chern-number"
@@ -37,8 +37,8 @@ zh = "陈数"
 definition = { en = "The integer topological invariant of a family of occupied bands over a two-dimensional Brillouin torus: the integrated Berry curvature divided by 2π. The Fukui–Hatsugai–Suzuki lattice version sums the plaquette Berry fluxes of a discretized torus and divides by 2π; it is an integer whenever all link overlaps are nonzero. By the TKNN formula the Hall conductance of the filled bands is e²/h times this number.", zh = "二维布里渊区环面上一族占据能带的整数拓扑不变量，等于贝里曲率的积分除以 2π。Fukui–Hatsugai–Suzuki 格点版本将离散环面上各小格的贝里通量求和后除以 2π；只要所有链接重叠均不为零，结果即为整数。由 TKNN 公式，占满能带的霍尔电导等于 e²/h 乘以该数。" }
 symbol = "C"
 unit = "1"
-theories = ["CD-54", "CD-55"]
-propositions = ["CD-54.3", "CD-54.4", "CD-55.1", "CD-55.3", "CD-55.5"]
+theories = ["CD-53", "CD-54"]
+propositions = ["CD-53.3", "CD-53.4", "CD-54.1", "CD-54.3", "CD-54.5"]
 
 [[concept]]
 id = "equilibrium-constant"
@@ -46,8 +46,8 @@ en = "Equilibrium constant"
 zh = "平衡常数"
 definition = { en = "The value that the reaction quotient Πᵢ aᵢ^νᵢ of a reaction with stoichiometric numbers νᵢ takes at chemical equilibrium, K = exp(−Δ_rG°/RT), with the activities aᵢ referred to a standard state. For an ideal mixture it is written with mole fractions or number densities; in statistical mechanics it follows from the molecular partition functions per unit volume and the change of reference energy.", zh = "以化学计量数 νᵢ 表示的反应达到化学平衡时反应商 Πᵢ aᵢ^νᵢ 的取值，K = exp(−Δ_rG°/RT)，其中活度 aᵢ 相对于标准态定义。对理想混合物，可用摩尔分数或数密度表示；在统计力学中，可由单位体积的分子配分函数与参考能量的变化给出。" }
 symbol = "K"
-theories = ["SM-101", "TH-33"]
-propositions = ["SM-101.5", "TH-33.2"]
+theories = ["SM-39", "TH-33"]
+propositions = ["SM-39.5", "TH-33.2"]
 
 [[concept]]
 id = "ground-state-energy"
@@ -66,8 +66,8 @@ zh = "亥姆霍兹自由能"
 definition = { en = "The internal energy minus temperature times entropy, F = U − TS. For a finite-dimensional quantum system at fixed positive temperature, the Gibbs state minimizes this expression over density matrices.", zh = "内能减去温度与熵的乘积，即 F = U − TS。对于温度固定且为正的有限维量子体系，吉布斯态使此式在所有密度矩阵中达到最小值。" }
 symbol = "F"
 unit = "J"
-theories = ["SM-02", "DF-14", "SM-101"]
-propositions = ["SM-02.1", "SM-02.2", "DF-14.2", "SM-101.1", "SM-101.2"]
+theories = ["SM-02", "DF-14", "SM-39"]
+propositions = ["SM-02.1", "SM-02.2", "DF-14.2", "SM-39.1", "SM-39.2"]
 
 [[concept]]
 id = "interplanar-spacing"
@@ -106,8 +106,8 @@ zh = "回转半径"
 definition = { en = "The root-mean-square distance of the equal-mass beads of a polymer configuration from their centre of mass, R_g² = (1/n)Σ|x_k − x_cm|², equivalently (1/n²)Σ_{k<l}|x_k − x_l|². For an ideal chain of N bonds of length b, ⟨R_g²⟩ = b²N(N + 2)/(6(N + 1)), which approaches one sixth of the mean-square end-to-end distance for long chains.", zh = "聚合物构型中各等质量链节到其质心距离的均方根，R_g² = (1/n)Σ|x_k − x_cm|²，等价于 (1/n²)Σ_{k<l}|x_k − x_l|²。对含 N 个键长为 b 的键的理想链，⟨R_g²⟩ = b²N(N + 2)/(6(N + 1))，长链时趋于均方末端距的六分之一。" }
 symbol = "R_g"
 unit = "m"
-theories = ["PS-107"]
-propositions = ["PS-107.1", "PS-107.3", "PS-107.4", "PS-107.5"]
+theories = ["PS-36"]
+propositions = ["PS-36.1", "PS-36.3", "PS-36.4", "PS-36.5"]
 
 [[concept]]
 id = "rayleigh-quotient"
@@ -144,5 +144,5 @@ zh = "第二维里系数"
 definition = { en = "The coefficient of the quadratic term when the osmotic pressure of a solution, or the pressure of a gas, is expanded in the number concentration c: Π/(kT) = c + A₂c² + O(c³). It measures pair interactions and excluded volume. For a polymer solution it vanishes at the theta condition, and in Flory–Huggins theory it is proportional to 1/2 − χ.", zh = "将溶液的渗透压（或气体的压强）按数浓度 c 展开时二次项的系数：Π/(kT) = c + A₂c² + O(c³)。它反映粒子间的成对相互作用与排除体积。对高分子溶液，它在 θ 条件下为零；在 Flory–Huggins 理论中，它正比于 1/2 − χ。" }
 symbol = "A₂"
 unit = "m³"
-theories = ["PS-108"]
-propositions = ["PS-108.2", "PS-108.3", "PS-108.5", "PS-108.6", "PS-108.7"]
+theories = ["PS-37"]
+propositions = ["PS-37.2", "PS-37.3", "PS-37.5", "PS-37.6", "PS-37.7"]

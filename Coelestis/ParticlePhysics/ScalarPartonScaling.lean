@@ -2,7 +2,7 @@ import Coelestis.ParticlePhysics.PartonShellConvolution
 import Mathlib
 
 /-!
-# PP-24 · Scalar versus spin-half Bjorken scaling
+# PP-22 · Scalar versus spin-half Bjorken scaling
 
 Use the same null collinear momenta and charge-weighted density convention
 as PartonTensor. The scalar vector current is the sum of the incident and

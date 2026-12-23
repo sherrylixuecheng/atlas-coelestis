@@ -15,7 +15,7 @@ namespace Coelestis.CriticalPhenomena
 open MeasureTheory ProbabilityTheory SimpleGraph Combinatorics.Grid
 
 /-- In the fully open configuration every vertex is joined to the origin. -/
-theorem bkTest_allOpen_reachable (v : ℤ × ℤ) :
+private theorem bkTest_allOpen_reachable (v : ℤ × ℤ) :
     (gridGraphZ2.bondOpenGraph (fun _ ↦ true)).Reachable (0, 0) v := by
   have h := reachable_origin_configOpenOn_squareBoxEdges (max v.1.natAbs v.2.natAbs)
     (fun _ ↦ true) _ v ⟨le_max_left _ _, le_max_right _ _⟩ rfl
@@ -24,7 +24,7 @@ theorem bkTest_allOpen_reachable (v : ℤ × ℤ) :
   exact h.mono (gridGraphZ2.bondOpenGraph_mono hle)
 
 /-- Known answer: the fully open configuration has at least one infinite open cluster. -/
-theorem bkTest_allOpen_mem_one :
+private theorem bkTest_allOpen_mem_one :
     (fun _ ↦ true : gridGraphZ2.edgeSet → Bool) ∈ squareAtLeastInf 1 := by
   refine ⟨fun _ ↦ (0, 0), fun _ ↦ ?_, fun i j hij ↦ absurd (Subsingleton.elim i j) hij⟩
   have huniv : gridGraphZ2.bondCluster (fun _ ↦ true) (0, 0) = Set.univ :=
@@ -34,7 +34,7 @@ theorem bkTest_allOpen_mem_one :
   exact Set.infinite_univ
 
 /-- Known answer: the fully open configuration has no two distinct infinite open clusters. -/
-theorem bkTest_allOpen_not_mem_two :
+private theorem bkTest_allOpen_not_mem_two :
     (fun _ ↦ true : gridGraphZ2.edgeSet → Bool) ∉ squareAtLeastInf 2 := by
   rintro ⟨v, -, hsep⟩
   exact hsep 0 1 (by decide)
@@ -73,10 +73,10 @@ example : ((0 : ℤ), (0 : ℤ)) ∈ squareBox 0 ∧ ((1 : ℤ), (0 : ℤ)) ∉ 
   exact absurd h1 (by decide)
 
 /-- The fair density. -/
-noncomputable def bkTestHalf : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
+private noncomputable def bkTestHalf : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
 
 /-- Known answer: opening coordinate `0` makes the event "coordinate `0` is open" sure. -/
-theorem bkTest_configOpenOn_singleton :
+private theorem bkTest_configOpenOn_singleton :
     configOpenOn (({0} : Finset (Fin 1)) : Set (Fin 1)) ⁻¹' {ω : Fin 1 → Bool | ω 0 = true} =
       Set.univ :=
   Set.eq_univ_of_forall fun _ ↦

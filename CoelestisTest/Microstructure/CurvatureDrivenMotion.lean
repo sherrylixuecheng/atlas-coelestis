@@ -16,7 +16,7 @@ namespace Coelestis.Microstructure.Test.CDM
 
 open Real Set Coelestis.Microstructure
 
-lemma t_lt_circle {t : ℝ} (ht : t ≤ 1 / 4) : t < vanishingTime 1 1 1 1 := by
+private lemma t_lt_circle {t : ℝ} (ht : t ≤ 1 / 4) : t < vanishingTime 1 1 1 1 := by
   rw [circle_vanishingTime]; norm_num; linarith
 
 /-- Witness: the explicit circular solution with `M = γ = R₀ = 1` fulfils every hypothesis of the

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import CoelestisShared.RealElementary
 
 /-!
 # DD-04 · Frenkel and Schottky pair concentrations (statement)
@@ -46,7 +47,7 @@ dilute limits `n ≪ N, N'` of the exact identities above; here they appear only
 bounds `n* < √(NN') e^{−E/2kT}` (Frenkel) and `n* > N e^{−E/2kT}` (Schottky).
 
 **Not covered here.** The exact combinatorial `ln C` (only the Stirling form is used); charged
-defects and electroneutrality with electrons and holes (DD-13); defect association and clustering;
+defects and electroneutrality with electrons and holes (DD-12); defect association and clustering;
 the temperature dependence of `E`; unequal cation and anion site numbers; and the alternative
 fixed-site convention for Schottky pairs (`C(N,n)²`).
 

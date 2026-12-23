@@ -10,10 +10,10 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
-# MR-32 · Landau–Devonshire ferroelectric susceptibility (proof)
+# MR-31 · Landau–Devonshire ferroelectric susceptibility (proof)
 
 Proofs of the statements in `CoelestisStatements/MaterialsResponse/LandauDevonshire.lean`, under
-the same names. Catalogue id MR-32.
+the same names. Catalogue id MR-31.
 
 **Proof sketch.**
 
@@ -186,7 +186,7 @@ theorem curieWeiss_landauDevonshire {a T₀ b T : ℝ} (ha : 0 < a) (hb : 0 < b)
   have h := hasDerivAt_equilibriumPolarization hmin hcont hne
   rwa [hχ] at h
 
-/-- **(MR-32.19) No continuous global quartic selection below the transition.** At fixed
+/-- **(MR-31.19) No continuous global quartic selection below the transition.** At fixed
 `T < T₀` with `a, b > 0` and `c = 0`, every selection of global minimizers is discontinuous
 at zero field. A nonzero field fixes the allowed sign of the polarization, while neither
 of the two zero-field minimizers vanishes. -/

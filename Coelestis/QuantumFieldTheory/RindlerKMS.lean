@@ -3,7 +3,7 @@ import Hilbert6.AQFT.HaagKastler.Wedges
 import Hilbert6.Operators.Modular.TakesakiKMS
 
 /-!
-# Right-wedge KMS temperature from exact boost–modular identification (QF-132)
+# Right-wedge KMS temperature from exact boost–modular identification (QF-81)
 
 Positive time rescaling inversely rescales the KMS strip. For a right-wedge
 algebra with a cyclic separating unit vector, Takesaki's theorem gives a

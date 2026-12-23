@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Gran plot for a strong acid titrated with a strong base
+# AN-12 · Gran plot for a strong acid titrated with a strong base
 
 **Theory.** A volume `V₀` of a strong monoprotic acid of concentration `C_a` is titrated with a
 strong base of concentration `C_b`; after adding a volume `v` of titrant the solution has total

@@ -1,4 +1,4 @@
-import Physlib.Relativity.LorentzAlgebra.Basic
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # Commutation relations of the Lorentz algebra so(1,3) (SR-08 extension)
@@ -29,21 +29,19 @@ the infinitesimal level).
 matrices.
 
 **Version.** Proper Lorentz algebra in `1 + 3` dimensions, defining (vector) representation.
-Membership of the generators is shown through physlib's `lorentzAlgebra.mem_iff`. The file also
-shows that the six generators span the algebra.
+The file also shows that the six generators span the algebra.
 
 **Not covered.** Linear independence of the six generators (so the dimension count 6), other
 spacetime dimensions, the spinor representations and `sl(2, ℂ)` decomposition `J ± i K`, the
 Poincaré algebra with translation generators, and the exponential map to the Lorentz group.
 
-**Proof sketch.** Membership: `Aᵀ η` and `-η A` are compared entry by entry. Commutators:
-the fifteen brackets with explicit indices (three cyclic rotation-rotation and boost-boost
-cases, all nine rotation-boost cases) are matrix identities checked entry by entry; the
-remaining rotation-rotation and boost-boost cases follow by antisymmetry, and the `ε`-sums are
-expanded over `k`. Lifting to `lorentzAlgebra` uses that the bracket, sums and scalar multiples
-are computed on the underlying matrices. Spanning: physlib's `diag_comp`, `time_comps` and
-`space_comps` give the vanishing diagonal, the symmetric time-space part and the antisymmetric
-space-space part of any `A`, and the coefficients are read off from its entries.
+**Proof sketch.** Membership: with `η` written as a diagonal matrix, `Aᵀ η = -η A` is an
+entry-wise identity, checked over the sixteen index pairs. Commutators: for each family the
+matrix identity `A B - B A = ∑ₖ c_k C_k` is checked entry by entry for all nine pairs `(i, j)`,
+and the statement in `lorentzAlgebra` follows because the bracket, sums, scalar multiples and
+negation of the subalgebra are those of the underlying matrices. Spanning: the coefficients are
+read off from the off-diagonal entries of `A`, and the remaining entries are fixed by physlib's
+`diag_comp`, `time_comps` and `space_comps`.
 
 Catalogue id: extension of SR-08. Written by Claude Opus 5.5 medium.
 -/
@@ -77,184 +75,69 @@ noncomputable def boostGen (i : Fin 3) : Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin
     | _, _ => 0
 
 
-/-- `[J_0, J_1] = J_2` as matrices. -/
-private lemma rr01 :
-    rotationGen 0 * rotationGen 1 - rotationGen 1 * rotationGen 0 = rotationGen 2 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+/-! Entries of the generators, one simp lemma per block. -/
 
-/-- `[J_1, J_2] = J_0` as matrices. -/
-private lemma rr12 :
-    rotationGen 1 * rotationGen 2 - rotationGen 2 * rotationGen 1 = rotationGen 0 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+@[simp] private lemma rotationGen_inl (i : Fin 3) (a : Fin 1) (ν : Fin 1 ⊕ Fin 3) :
+    rotationGen i (Sum.inl a) ν = 0 := by cases ν <;> rfl
 
-/-- `[J_2, J_0] = J_1` as matrices. -/
-private lemma rr20 :
-    rotationGen 2 * rotationGen 0 - rotationGen 0 * rotationGen 2 = rotationGen 1 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+@[simp] private lemma rotationGen_inr_inl (i j : Fin 3) (b : Fin 1) :
+    rotationGen i (Sum.inr j) (Sum.inl b) = 0 := rfl
 
-/-- `[K_0, K_1] = -J_2` as matrices. -/
-private lemma kk01 :
-    boostGen 0 * boostGen 1 - boostGen 1 * boostGen 0 = -rotationGen 2 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+@[simp] private lemma rotationGen_inr_inr (i j k : Fin 3) :
+    rotationGen i (Sum.inr j) (Sum.inr k) = -leviCivita3 i j k := rfl
 
-/-- `[K_1, K_2] = -J_0` as matrices. -/
-private lemma kk12 :
-    boostGen 1 * boostGen 2 - boostGen 2 * boostGen 1 = -rotationGen 0 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+@[simp] private lemma boostGen_inl_inl (i : Fin 3) (a b : Fin 1) :
+    boostGen i (Sum.inl a) (Sum.inl b) = 0 := rfl
 
-/-- `[K_2, K_0] = -J_1` as matrices. -/
-private lemma kk20 :
-    boostGen 2 * boostGen 0 - boostGen 0 * boostGen 2 = -rotationGen 1 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+@[simp] private lemma boostGen_inl_inr (i : Fin 3) (a : Fin 1) (k : Fin 3) :
+    boostGen i (Sum.inl a) (Sum.inr k) = if k = i then 1 else 0 := rfl
 
-/-- `[J_0, K_0]` as matrices. -/
-private lemma rb00 :
-    rotationGen 0 * boostGen 0 - boostGen 0 * rotationGen 0 = 0 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+@[simp] private lemma boostGen_inr_inl (i j : Fin 3) (b : Fin 1) :
+    boostGen i (Sum.inr j) (Sum.inl b) = if j = i then 1 else 0 := rfl
 
-/-- `[J_0, K_1]` as matrices. -/
-private lemma rb01 :
-    rotationGen 0 * boostGen 1 - boostGen 1 * rotationGen 0 = boostGen 2 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
+@[simp] private lemma boostGen_inr_inr (i j k : Fin 3) :
+    boostGen i (Sum.inr j) (Sum.inr k) = 0 := rfl
 
-/-- `[J_0, K_2]` as matrices. -/
-private lemma rb02 :
-    rotationGen 0 * boostGen 2 - boostGen 2 * rotationGen 0 = -boostGen 1 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
-
-/-- `[J_1, K_0]` as matrices. -/
-private lemma rb10 :
-    rotationGen 1 * boostGen 0 - boostGen 0 * rotationGen 1 = -boostGen 2 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
-
-/-- `[J_1, K_1]` as matrices. -/
-private lemma rb11 :
-    rotationGen 1 * boostGen 1 - boostGen 1 * rotationGen 1 = 0 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
-
-/-- `[J_1, K_2]` as matrices. -/
-private lemma rb12 :
-    rotationGen 1 * boostGen 2 - boostGen 2 * rotationGen 1 = boostGen 0 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
-
-/-- `[J_2, K_0]` as matrices. -/
-private lemma rb20 :
-    rotationGen 2 * boostGen 0 - boostGen 0 * rotationGen 2 = boostGen 1 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
-
-/-- `[J_2, K_1]` as matrices. -/
-private lemma rb21 :
-    rotationGen 2 * boostGen 1 - boostGen 1 * rotationGen 2 = -boostGen 0 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
-
-/-- `[J_2, K_2]` as matrices. -/
-private lemma rb22 :
-    rotationGen 2 * boostGen 2 - boostGen 2 * rotationGen 2 = 0 := by
-  ext μ ν
-  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, boostGen, leviCivita3, Matrix.mul_apply, Fintype.sum_sum_type,
-      Fin.sum_univ_three, Fin.sum_univ_one]
-
-private lemma rr10 :
-    rotationGen 1 * rotationGen 0 - rotationGen 0 * rotationGen 1 = -rotationGen 2 := by
-  rw [← neg_sub, rr01]
-
-private lemma kk10 :
-    boostGen 1 * boostGen 0 - boostGen 0 * boostGen 1 = rotationGen 2 := by
-  rw [← neg_sub, kk01, neg_neg]
-
-private lemma rr21 :
-    rotationGen 2 * rotationGen 1 - rotationGen 1 * rotationGen 2 = -rotationGen 0 := by
-  rw [← neg_sub, rr12]
-
-private lemma kk21 :
-    boostGen 2 * boostGen 1 - boostGen 1 * boostGen 2 = rotationGen 0 := by
-  rw [← neg_sub, kk12, neg_neg]
-
-private lemma rr02 :
-    rotationGen 0 * rotationGen 2 - rotationGen 2 * rotationGen 0 = -rotationGen 1 := by
-  rw [← neg_sub, rr20]
-
-private lemma kk02 :
-    boostGen 0 * boostGen 2 - boostGen 2 * boostGen 0 = rotationGen 1 := by
-  rw [← neg_sub, kk20, neg_neg]
-
-/-- `[J_i, J_j] = ε_ijk J_k` as matrices. -/
-private lemma rotation_rotation_matrix (i j : Fin 3) :
+/-- `[J_i, J_j] = ε_ijk J_k` for the underlying matrices. -/
+private lemma rotationGen_commutator (i j : Fin 3) :
     rotationGen i * rotationGen j - rotationGen j * rotationGen i =
       ∑ k, leviCivita3 i j k • rotationGen k := by
-  fin_cases i <;> fin_cases j <;>
-    simp [Fin.sum_univ_three, leviCivita3, rr01, rr02, rr10, rr12, rr20, rr21]
+  ext μ ν
+  rcases μ with a | p <;> rcases ν with b | q <;>
+    simp [Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> fin_cases p <;> fin_cases q <;> norm_num [leviCivita3]
 
-/-- `[J_i, K_j] = ε_ijk K_k` as matrices. -/
-private lemma rotation_boost_matrix (i j : Fin 3) :
+/-- `[J_i, K_j] = ε_ijk K_k` for the underlying matrices. -/
+private lemma rotationGen_boostGen_commutator (i j : Fin 3) :
     rotationGen i * boostGen j - boostGen j * rotationGen i =
       ∑ k, leviCivita3 i j k • boostGen k := by
-  fin_cases i <;> fin_cases j <;>
-    simp [Fin.sum_univ_three, leviCivita3, rb00, rb01, rb02, rb10, rb11, rb12, rb20, rb21, rb22]
+  ext μ ν
+  rcases μ with a | p <;> rcases ν with b | q <;> simp [Matrix.mul_apply, Fintype.sum_sum_type]
+  fin_cases i <;> fin_cases j <;> fin_cases p <;> norm_num [leviCivita3]
 
-/-- `[K_i, K_j] = -ε_ijk J_k` as matrices. -/
-private lemma boost_boost_matrix (i j : Fin 3) :
+/-- `[K_i, K_j] = -ε_ijk J_k` for the underlying matrices. -/
+private lemma boostGen_commutator (i j : Fin 3) :
     boostGen i * boostGen j - boostGen j * boostGen i =
       -∑ k, leviCivita3 i j k • rotationGen k := by
-  fin_cases i <;> fin_cases j <;>
-    simp [Fin.sum_univ_three, leviCivita3, kk01, kk02, kk10, kk12, kk20, kk21]
+  ext μ ν
+  rcases μ with a | p <;> rcases ν with b | q <;>
+    simp [Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_three] <;>
+    fin_cases i <;> fin_cases j <;> (try fin_cases p) <;> (try fin_cases q) <;>
+    norm_num [leviCivita3]
 
 /-- Each rotation generator lies in the Lorentz algebra. -/
 theorem rotationGen_mem (i : Fin 3) : rotationGen i ∈ lorentzAlgebra := by
   rw [lorentzAlgebra.mem_iff, minkowskiMatrix.as_diagonal]
   ext μ ν
-  fin_cases i <;> rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [rotationGen, leviCivita3]
+  rcases μ with a | p <;> rcases ν with b | q <;> simp
+  fin_cases i <;> fin_cases p <;> fin_cases q <;> norm_num [leviCivita3]
 
 /-- Each boost generator lies in the Lorentz algebra. -/
 theorem boostGen_mem (i : Fin 3) : boostGen i ∈ lorentzAlgebra := by
   rw [lorentzAlgebra.mem_iff, minkowskiMatrix.as_diagonal]
   ext μ ν
-  fin_cases i <;> rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-    simp [boostGen]
+  rcases μ with a | p <;> rcases ν with b | q <;> simp
+  split_ifs <;> norm_num
 
 /-- The rotation generator `J_i` as an element of `lorentzAlgebra`. -/
 noncomputable def rotation (i : Fin 3) : lorentzAlgebra :=
@@ -264,63 +147,49 @@ noncomputable def rotation (i : Fin 3) : lorentzAlgebra :=
 noncomputable def boost (i : Fin 3) : lorentzAlgebra :=
   ⟨boostGen i, boostGen_mem i⟩
 
+/-- A real combination of elements of `lorentzAlgebra` has the same combination of matrices as
+its underlying matrix. -/
+private lemma coe_sum_smul (c : Fin 3 → ℝ) (g : Fin 3 → lorentzAlgebra) :
+    ((∑ k, c k • g k : lorentzAlgebra) : Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin 3) ℝ) =
+      ∑ k, c k • (g k : Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin 3) ℝ) := by
+  simp only [Fin.sum_univ_three, AddMemClass.coe_add, SetLike.val_smul]
+
 /-- **Rotations close among themselves:** `[J_i, J_j] = ε_ijk J_k`. -/
 theorem lie_rotation_rotation (i j : Fin 3) :
     ⁅rotation i, rotation j⁆ = ∑ k, leviCivita3 i j k • rotation k := by
-  apply Subtype.ext
-  change rotationGen i * rotationGen j - rotationGen j * rotationGen i = _
-  rw [rotation_rotation_matrix]
-  simp only [Fin.sum_univ_three]
-  try rfl
+  refine Subtype.ext ?_
+  rw [LieSubalgebra.coe_bracket, coe_sum_smul, Ring.lie_def]
+  exact rotationGen_commutator i j
 
 /-- **Boosts transform as a vector under rotations:** `[J_i, K_j] = ε_ijk K_k`. -/
 theorem lie_rotation_boost (i j : Fin 3) :
     ⁅rotation i, boost j⁆ = ∑ k, leviCivita3 i j k • boost k := by
-  apply Subtype.ext
-  change rotationGen i * boostGen j - boostGen j * rotationGen i = _
-  rw [rotation_boost_matrix]
-  simp only [Fin.sum_univ_three]
-  try rfl
+  refine Subtype.ext ?_
+  rw [LieSubalgebra.coe_bracket, coe_sum_smul, Ring.lie_def]
+  exact rotationGen_boostGen_commutator i j
 
 /-- **Two boosts commute to a rotation:** `[K_i, K_j] = -ε_ijk J_k`. -/
 theorem lie_boost_boost (i j : Fin 3) :
     ⁅boost i, boost j⁆ = -∑ k, leviCivita3 i j k • rotation k := by
-  apply Subtype.ext
-  change boostGen i * boostGen j - boostGen j * boostGen i = _
-  rw [boost_boost_matrix]
-  simp only [Fin.sum_univ_three]
-  try rfl
+  refine Subtype.ext ?_
+  rw [LieSubalgebra.coe_bracket, NegMemClass.coe_neg, coe_sum_smul, Ring.lie_def]
+  exact boostGen_commutator i j
 
 /-- **The six generators span so(1,3):** every element of the Lorentz algebra is a real linear
 combination of `J_0, J_1, J_2, K_0, K_1, K_2`. -/
 theorem exists_eq_sum_rotation_boost (A : lorentzAlgebra) :
     ∃ α β : Fin 3 → ℝ, A = ∑ i, α i • rotation i + ∑ i, β i • boost i := by
-  have hdiag : ∀ μ, A.1 μ μ = 0 := lorentzAlgebra.diag_comp A
-  have htime : ∀ i, A.1 (Sum.inr i) (Sum.inl 0) = A.1 (Sum.inl 0) (Sum.inr i) :=
-    lorentzAlgebra.time_comps A
-  have hspace : ∀ i j, A.1 (Sum.inr i) (Sum.inr j) = -A.1 (Sum.inr j) (Sum.inr i) :=
-    lorentzAlgebra.space_comps A
-  have hd0 : A.1 (Sum.inl 0) (Sum.inl 0) = 0 := hdiag _
-  have hd1 : A.1 (Sum.inr 0) (Sum.inr 0) = 0 := hdiag _
-  have hd2 : A.1 (Sum.inr 1) (Sum.inr 1) = 0 := hdiag _
-  have hd3 : A.1 (Sum.inr 2) (Sum.inr 2) = 0 := hdiag _
-  have ht0 : A.1 (Sum.inr 0) (Sum.inl 0) = A.1 (Sum.inl 0) (Sum.inr 0) := htime 0
-  have ht1 : A.1 (Sum.inr 1) (Sum.inl 0) = A.1 (Sum.inl 0) (Sum.inr 1) := htime 1
-  have ht2 : A.1 (Sum.inr 2) (Sum.inl 0) = A.1 (Sum.inl 0) (Sum.inr 2) := htime 2
-  have hs10 : A.1 (Sum.inr 1) (Sum.inr 0) = -A.1 (Sum.inr 0) (Sum.inr 1) := hspace 1 0
-  have hs20 : A.1 (Sum.inr 2) (Sum.inr 0) = -A.1 (Sum.inr 0) (Sum.inr 2) := hspace 2 0
-  have hs21 : A.1 (Sum.inr 2) (Sum.inr 1) = -A.1 (Sum.inr 1) (Sum.inr 2) := hspace 2 1
-  let α : Fin 3 → ℝ :=
-    ![-A.1 (Sum.inr 1) (Sum.inr 2), A.1 (Sum.inr 0) (Sum.inr 2), -A.1 (Sum.inr 0) (Sum.inr 1)]
-  let β : Fin 3 → ℝ := fun i => A.1 (Sum.inl 0) (Sum.inr i)
-  have hmat : A.1 = (α 0 • rotationGen 0 + α 1 • rotationGen 1 + α 2 • rotationGen 2) +
-      (β 0 • boostGen 0 + β 1 • boostGen 1 + β 2 • boostGen 2) := by
-    ext μ ν
-    rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
-      simp [α, β, rotationGen, boostGen, leviCivita3, hd0, hd1, hd2, hd3, ht0, ht1, ht2,
-        hs10, hs20, hs21]
-  refine ⟨α, β, Subtype.ext ?_⟩
-  simp only [Fin.sum_univ_three]
-  exact hmat
+  refine ⟨![A.1 (Sum.inr 2) (Sum.inr 1), A.1 (Sum.inr 0) (Sum.inr 2),
+      A.1 (Sum.inr 1) (Sum.inr 0)], fun i => A.1 (Sum.inr i) (Sum.inl 0), Subtype.ext ?_⟩
+  rw [AddMemClass.coe_add, coe_sum_smul, coe_sum_smul]
+  ext μ ν
+  have hd := lorentzAlgebra.diag_comp A
+  have ht := lorentzAlgebra.time_comps A
+  have hs := lorentzAlgebra.space_comps A
+  simp only [Matrix.add_apply, Matrix.smul_apply, Fin.sum_univ_three, smul_eq_mul]
+  rcases μ with μ | μ <;> rcases ν with ν | ν <;> fin_cases μ <;> fin_cases ν <;>
+    norm_num [rotation, boost, rotationGen, boostGen, leviCivita3] <;>
+    linarith [hd (Sum.inl 0), hd (Sum.inr 0), hd (Sum.inr 1), hd (Sum.inr 2), ht 0, ht 1, ht 2,
+      hs 0 1, hs 0 2, hs 1 2]
 
 end Coelestis.SpecialRelativity

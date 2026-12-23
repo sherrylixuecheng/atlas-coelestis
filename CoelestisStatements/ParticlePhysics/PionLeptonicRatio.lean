@@ -1,7 +1,7 @@
 import Mathlib.Basic.Real.Basic
 
 /-!
-# Tree-level leptonic pion width ratio (PP-38, supporting PP-18)
+# Tree-level leptonic pion width ratio (PP-36, supporting PP-16)
 
 In the pion rest frame with a massless neutrino, the shared momentum magnitude
 (p) is also the neutrino energy. The charged-lepton energy (E) satisfies

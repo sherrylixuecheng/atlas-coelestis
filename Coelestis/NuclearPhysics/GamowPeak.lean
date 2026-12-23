@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
-# The Gamow peak of thermonuclear reaction rates
+# NP-29 · The Gamow peak of thermonuclear reaction rates
 
 Theory: for charged-particle reactions in a plasma at temperature `T`, the integrand of the
 thermally averaged rate is the product of the Maxwell–Boltzmann factor `exp(−E/kT)` and the

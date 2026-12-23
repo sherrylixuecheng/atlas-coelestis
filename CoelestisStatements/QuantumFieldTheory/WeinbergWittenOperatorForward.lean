@@ -32,27 +32,7 @@ theorem axial_operator_matrix_element_covariance
     (θ : ℝ) (a : Fin r → Fin 4) :
     let M := ⟪q, O (fun j => axialCircularVector (a j)) p⟫_ℂ
     axialRotationPhase m θ * M = axialRotationPhase (axialTensorWeight a) θ * M := by
-  let v := fun j => axialCircularVector (a j)
-  let c : Fin r → ℂ := fun j =>
-    axialRotationPhase (if a j = 2 then 1 else if a j = 3 then -1 else 0) θ
-  have hRot : (fun j => axialPhysicalRotation θ *ᵥ v j) = fun j => c j • v j := by
-    funext j
-    exact axial_physical_rotation_character θ (a j)
-  have hSlots : O (fun j => axialPhysicalRotation θ *ᵥ v j) =
-      axialRotationPhase (axialTensorWeight a) θ • O v := by
-    rw [hRot, O.map_smul_univ c v]
-    simp only [RingHom.id_apply]
-    exact congrArg (fun d : ℂ => d • O v) (axial_tensor_character_product a θ)
-  change axialRotationPhase m θ * ⟪q, O v p⟫_ℂ =
-    axialRotationPhase (axialTensorWeight a) θ * ⟪q, O v p⟫_ℂ
-  calc
-    _ = ⟪U θ q, O v (U θ p)⟫_ℂ := by
-      rw [hp, hq, map_smul, inner_smul_left, inner_smul_right, ← mul_assoc]
-      rw [axial_back_to_back_bra_ket_phase]
-    _ = ⟪q, O (fun j => axialPhysicalRotation θ *ᵥ v j) p⟫_ℂ := by
-      rw [hOp, hUnitary]
-    _ = _ := by
-      rw [hSlots, LinearMap.smul_apply, inner_smul_right]
+  sorry
 
 /-- A nonzero generator eigenvalue in the forward limit of an operator
 matrix element implies the Weinberg–Witten tensor-rank helicity bound. -/
@@ -72,29 +52,6 @@ theorem weinberg_witten_operator_forward_generator
       (fun a => ⟪q n, O n (fun j => axialCircularVector (a j)) (p n)⟫_ℂ))
       atTop (𝓝 ⟪u, G u⟫_ℂ)) :
     |m| ≤ (r : ℤ) := by
-  let A := fun n (a : Fin r → Fin 4) => ⟪q n, O n (fun j => axialCircularVector (a j)) (p n)⟫_ℂ
-  have hCov (n : ℕ) (θ : ℝ) (a : Fin r → Fin 4) :
-      axialRotationPhase m θ * A n a = axialRotationPhase (axialTensorWeight a) θ * A n a :=
-    axial_operator_matrix_element_covariance m (O n) (U n) (p n) (q n)
-      (hUnitary n) (hp n) (hq n) (hOp n) θ a
-  have hScalar : ⟪u, G u⟫_ℂ = eigenvalue := by
-    rw [hEigen, inner_smul_right, inner_self_eq_norm_sq_to_K, hu]
-    simp
-  change Tendsto (fun n => component n (A n)) atTop (𝓝 ⟪u, G u⟫_ℂ) at hLimit
-  rw [hScalar] at hLimit
-  let inject : ℂ →ₗ[ℂ] ((Fin r → Fin 4) → ℂ) :=
-    { toFun := fun z _ => z
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-  have hc : Continuous inject := by
-    apply continuous_pi
-    intro a
-    exact continuous_id
-  have hT := (hc.tendsto eigenvalue).comp hLimit
-  have hnz : inject eigenvalue ≠ 0 := by
-    intro h
-    exact hCharge (congrFun h (fun _ => 0))
-  exact weinberg_witten_forward_weight_bound m A (fun n => inject.comp (component n))
-    (inject eigenvalue) hCov hT hnz
+  sorry
 
 end Coelestis.QuantumFieldTheory

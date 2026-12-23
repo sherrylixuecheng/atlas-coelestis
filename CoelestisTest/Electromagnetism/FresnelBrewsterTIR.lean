@@ -40,7 +40,7 @@ private lemma sigma_tir : 2 * Real.sin (Real.pi / 4) / 1 = √2 := by
   rw [Real.sin_pi_div_four]; ring
 
 /-- Known answer: at `θᵢ = π/4` from `n₁ = 2` into `n₂ = 1` the evanescent cosine is `i`. -/
-theorem tirCosine_value : tirCosine 2 1 (Real.pi / 4) = I := by
+private theorem tirCosine_value : tirCosine 2 1 (Real.pi / 4) = I := by
   rw [tirCosine, sigma_tir, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   norm_num
 

@@ -17,7 +17,7 @@ namespace Coelestis.Nonequilibrium.Test
 open Real Set
 
 /-- Test 1a: the exponential mean solves the mean equation. -/
-theorem mean_witness (γ m₀ : ℝ) :
+private theorem mean_witness (γ m₀ : ℝ) :
     ∀ t, 0 ≤ t → HasDerivWithinAt (fun s => m₀ * Real.exp (-γ * s))
       (-γ * (fun s => m₀ * Real.exp (-γ * s)) t) (Ici 0) t := by
   intro t _
@@ -27,7 +27,7 @@ theorem mean_witness (γ m₀ : ℝ) :
   ring
 
 /-- Test 1b: the relaxing variance solves the variance equation. -/
-theorem variance_witness {γ : ℝ} (hγ : 0 < γ) (D S₀ : ℝ) :
+private theorem variance_witness {γ : ℝ} (hγ : 0 < γ) (D S₀ : ℝ) :
     ∀ t, 0 ≤ t → HasDerivWithinAt (fun s => D / γ + (S₀ - D / γ) * Real.exp (-2 * γ * s))
       (-2 * γ * (fun s => D / γ + (S₀ - D / γ) * Real.exp (-2 * γ * s)) t + 2 * D) (Ici 0) t := by
   intro t _
@@ -40,7 +40,7 @@ theorem variance_witness {γ : ℝ} (hγ : 0 < γ) (D S₀ : ℝ) :
 
 /-- Test 1c: `C(t) = (D/γ) e^{−γ|t|}` satisfies every hypothesis of
 `ou_stationary_autocorrelation`. -/
-theorem autocorrelation_witness {γ D : ℝ} :
+private theorem autocorrelation_witness {γ D : ℝ} :
     (∀ t, (fun s => D / γ * Real.exp (-γ * |s|)) (-t) = (fun s => D / γ * Real.exp (-γ * |s|)) t) ∧
     (fun s => D / γ * Real.exp (-γ * |s|)) 0 = D / γ ∧
     ∀ t, 0 ≤ t → HasDerivWithinAt (fun s => D / γ * Real.exp (-γ * |s|))

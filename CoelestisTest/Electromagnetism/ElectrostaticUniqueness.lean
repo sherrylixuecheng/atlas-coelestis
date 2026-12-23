@@ -55,3 +55,26 @@ example : groundedSpherePotential (0 : 𝔼) 1 1 (EuclideanSpace.single 0 2)
     (y := EuclideanSpace.single 0 2) (by norm_num) ?_).2 _ ?_
   · norm_num [PiLp.norm_single]
   · simp [PiLp.norm_single]
+
+/-- The non-constant harmonic potential `w(x) = x₀ x₁`. -/
+private def saddle (x : 𝔼) : ℝ := x 0 * x 1
+
+private theorem contDiff_saddle : ContDiff ℝ 2 saddle :=
+  (EuclideanSpace.proj (0 : Fin 3) : 𝔼 →L[ℝ] ℝ).contDiff.mul
+    (EuclideanSpace.proj (1 : Fin 3) : 𝔼 →L[ℝ] ℝ).contDiff
+
+-- Non-constant data: two solutions with the same source and the same non-constant boundary
+-- values `x₀ x₁` on the unit sphere coincide on the closed ball (the difference vanishes, so
+-- the energy and Green hypotheses hold for it).
+example : EqOn saddle saddle (closure unitBall) :=
+  electrostatic_dirichlet_unique (Ω := unitBall) (σ := μH[2]) (normal := id)
+    Metric.isOpen_ball (convex_ball _ _).isPreconnected unitBall_boundary_nonempty
+    contDiff_saddle contDiff_saddle (fun _ _ => rfl) (fun _ _ => rfl) (by simp)
+    (by simp [electrostaticGreenIdentity, electrostaticBoundaryPairing])
+
+-- The Neumann theorem with the same non-constant data fixes the difference to a constant.
+example : ∃ c : ℝ, EqOn (saddle - saddle) (fun _ ↦ c) (closure unitBall) :=
+  electrostatic_neumann_unique (Ω := unitBall) (σ := μH[2]) (normal := id)
+    Metric.isOpen_ball (convex_ball _ _).isPreconnected
+    contDiff_saddle contDiff_saddle (fun _ _ => rfl) (fun _ _ => rfl) (by simp)
+    (by simp [electrostaticGreenIdentity, electrostaticBoundaryPairing])

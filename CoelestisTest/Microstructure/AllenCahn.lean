@@ -37,14 +37,14 @@ example (ε L t : ℝ) : allenCahnEnergy ε L (fun _ _ => 0) t = L / 4 := by
   simp [allenCahnEnergy]; ring
 
 /-- The relaxing uniform solution `g(t) = 1/√(1 + e^{−2t})`. -/
-noncomputable def g (t : ℝ) : ℝ := 1 / √(1 + exp (-2 * t))
+private noncomputable def g (t : ℝ) : ℝ := 1 / √(1 + exp (-2 * t))
 
 /-- Its time derivative `g′ = g − g³`. -/
-noncomputable def g' (t : ℝ) : ℝ := g t - g t ^ 3
+private noncomputable def g' (t : ℝ) : ℝ := g t - g t ^ 3
 
-lemma one_add_exp_pos (t : ℝ) : 0 < 1 + exp (-2 * t) := by positivity
+private lemma one_add_exp_pos (t : ℝ) : 0 < 1 + exp (-2 * t) := by positivity
 
-lemma hasDerivAt_g (t : ℝ) : HasDerivAt g (g' t) t := by
+private lemma hasDerivAt_g (t : ℝ) : HasDerivAt g (g' t) t := by
   have hpos := one_add_exp_pos t
   have hs : HasDerivAt (fun s => 1 + exp (-2 * s)) (exp (-2 * t) * (-2)) t := by
     simpa using (((hasDerivAt_id t).const_mul (-2)).exp).const_add 1
@@ -60,7 +60,7 @@ lemma hasDerivAt_g (t : ℝ) : HasDerivAt g (g' t) t := by
   rw [show -(2 * t) = -2 * t by ring, hsqrt]
   ring
 
-lemma continuous_g : Continuous g :=
+private lemma continuous_g : Continuous g :=
   continuous_iff_continuousAt.2 fun t => (hasDerivAt_g t).continuousAt
 
 /-- Witness for (ii): the relaxing uniform field satisfies every hypothesis of the energy identity,
@@ -84,5 +84,33 @@ example (ε L t₀ : ℝ) :
       (-∫ _ in (0 : ℝ)..L, deriv (fun _ : ℝ => (1 : ℝ)) t₀ ^ 2) t₀ :=
   hasDerivAt_allenCahnEnergy_of_contDiff (φ := fun _ _ => 1) contDiff_const (fun _ _ => rfl)
     (fun _ _ => by simp) t₀
+
+/-- Known answer with a nonzero gradient: the periodic field `φ(x) = sin x` on one period
+`L = 2π` has `∂ₓφ = cos x` and `(φ² − 1)² = cos⁴ x`, so
+`E = (ε²/2) ∫ cos² + (1/4) ∫ cos⁴ = ε²π/2 + 3π/16`. A factor error in the gradient term
+(for example `ε²` in place of `ε²/2`) would change the first summand. -/
+example (ε : ℝ) : allenCahnEnergy ε (2 * π) (fun _ x => Real.sin x) 0 =
+    ε ^ 2 * π / 2 + 3 * π / 16 := by
+  have hcos2 : ∫ x in (0 : ℝ)..2 * π, cos x ^ 2 = π := by
+    rw [integral_cos_sq]
+    simp
+  have hcos4 : ∫ x in (0 : ℝ)..2 * π, cos x ^ 4 = 3 * π / 4 := by
+    have h := integral_cos_pow (a := 0) (b := 2 * π) (n := 2)
+    norm_num at h
+    rw [h]
+    ring
+  have hint : (fun x => ε ^ 2 * deriv ((fun _ x => Real.sin x) (0 : ℝ)) x ^ 2 / 2 +
+      (((fun _ x => Real.sin x) (0 : ℝ) x) ^ 2 - 1) ^ 2 / 4) =
+      fun x => ε ^ 2 / 2 * cos x ^ 2 + 1 / 4 * cos x ^ 4 := by
+    funext x
+    simp only [Real.deriv_sin]
+    rw [Real.sin_sq]
+    ring
+  unfold allenCahnEnergy
+  rw [hint, intervalIntegral.integral_add
+      ((by fun_prop : Continuous fun x => ε ^ 2 / 2 * cos x ^ 2).intervalIntegrable _ _)
+      ((by fun_prop : Continuous fun x => 1 / 4 * cos x ^ 4).intervalIntegrable _ _),
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hcos2, hcos4]
+  ring
 
 end Coelestis.Microstructure.AllenCahnTest

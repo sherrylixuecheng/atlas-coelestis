@@ -18,7 +18,7 @@ namespace Coelestis.AMOPhysics.Test
 open Matrix Filter Topology
 
 /-- Test 1: the equilibrium magnetization solves the Bloch equations. -/
-theorem equilibrium_solves (γ T₁ T₂ M₀ B₀ : ℝ) (t : ℝ) :
+private theorem equilibrium_solves (γ T₁ T₂ M₀ B₀ : ℝ) (t : ℝ) :
     HasDerivAt (fun _ : ℝ => (![0, 0, M₀] : Fin 3 → ℝ))
       (blochRHS γ T₁ T₂ M₀ ![0, 0, B₀] ![0, 0, M₀]) t := by
   convert hasDerivAt_const t (![0, 0, M₀] : Fin 3 → ℝ) using 1
@@ -30,7 +30,7 @@ example (M₀ B₀ : ℝ) :
   bloch_tendsto 1 1 1 M₀ B₀ one_pos one_pos _ (equilibrium_solves 1 1 1 M₀ B₀)
 
 /-- Test 2: clockwise precession about `ẑ` solves the free-precession hypothesis. -/
-theorem rotation_precesses (t : ℝ) :
+private theorem rotation_precesses (t : ℝ) :
     HasDerivAt (fun s : ℝ => (![Real.cos s, -Real.sin s, 0] : Fin 3 → ℝ))
       ((1 : ℝ) • ((![Real.cos t, -Real.sin t, 0] : Fin 3 → ℝ) ⨯₃ ![0, 0, 1])) t := by
   rw [hasDerivAt_pi]

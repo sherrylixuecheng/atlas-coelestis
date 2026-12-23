@@ -543,7 +543,7 @@ private noncomputable def opStarHSAlgEquiv : L ℋ ≃ₐ[ℝ] (L ℋ)ᵐᵒᵖ 
   right_inv A := by simp
   map_mul' A B := by simp [star_mul]
   map_add' A B := by simp
-  map_smul' r A := by simp [star_smul]
+  map_smul' r A := by simp
 
 omit [FiniteDimensional ℂ ℋ] in
 lemma op_isSelfAdjoint (A : L ℋ) (hA : IsSelfAdjoint A) :

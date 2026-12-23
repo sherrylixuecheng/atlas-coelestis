@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# QF-32 · Normal-threshold discontinuity of the unequal-mass scalar bubble
+# QF-95 · Normal-threshold discontinuity of the unequal-mass scalar bubble (part of QF-32)
 
 Theory: Cutkosky cutting rule for the one-loop scalar bubble with two
 different internal masses, at the level of the Feynman-parameter

@@ -193,7 +193,7 @@ private theorem energy_ineq_of_representative_R3
         (MeasureTheory.volume.restrict (Set.Ioc (0 : ℝ) t)) := fun n =>
     ENNReal.measurable_ofReal.comp_aemeasurable
       ((viscousFormSq_curve_continuousOn 𝔊 F ν u₀ (κ (alPkg.φ n)) (galSeq (κ (alPkg.φ n)))).mono
-        (fun s (hs : s ∈ Set.Ioc (0 : ℝ) t) => hs.1.le) |>.aemeasurable measurableSet_Ioc)
+        (Set.Ioc_subset_Ioi_self.trans Set.Ioi_subset_Ici_self) |>.aemeasurable measurableSet_Ioc)
   -- Fatou: ∫⁻ V₁(v) ≤ liminf_n ∫⁻ V₁(c n)
   have hFatou :
       ∫⁻ s in Set.Ioc (0 : ℝ) t, ENNReal.ofReal (viscousFormSq_R3 1 (v s : L2VF_R3)) ≤

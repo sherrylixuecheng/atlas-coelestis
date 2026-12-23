@@ -1,7 +1,7 @@
 import Coelestis.StatMech.BoseFermiOccupation
 
 /-!
-# Tests for SM-102 · Bose–Einstein and Fermi–Dirac occupations
+# Tests for SM-40 · Bose–Einstein and Fermi–Dirac occupations
 
 Witness: one level at `ε = 1`, `β = log 2 > 0`, `μ = 0 < ε`, so the bosonic hypotheses hold
 together and the weights are summable. Known answers: `exp(β (ε - μ)) = 2` gives Bose–Einstein

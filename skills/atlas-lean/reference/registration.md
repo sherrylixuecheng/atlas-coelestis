@@ -15,7 +15,7 @@ If only a subclaim is proved, document the remaining gap before considering a se
 
 ## Shared-file discipline
 - Shared files: `Coelestis.lean`, `CoelestisStatements.lean`, `CoelestisTest.lean`, `catalog/*.toml`,
-  `catalog/refs/*.bib`, `docs/proposition-review/*`, `docs/proof-queue.md`, `titles.json`.
+  `catalog/refs/*.bib`, `docs/proposition-review/*`, `docs/proof-queue.local.md`, `titles.json`.
 - Other sessions (Claude and Codex) edit them concurrently. Re-read a file immediately before editing,
   make the smallest targeted edit, never rewrite or re-serialise a whole file (`titles.json`: text
   insertion only). Back up each file first.
@@ -50,6 +50,7 @@ If only a subclaim is proved, document the remaining gap before considering a se
      for any reassignment. Use `proved` only for full stated scope with the required gates.
      It cannot carry `draft_modules`. If parent claims remain, keep partial coverage and
      register the narrower result separately. Account for other unfinished drafts before promotion.
+   - **Parent and child terminal states**: a scope-closed child is not evidence that the broader parent is complete. Keep the parent `proved-partial` while any parent-level claim remains open, and retain the child when it has an independent finite, conditional, imported or downstream-useful scope. When the parent statement itself later passes its statement, proof, test, catalogue and comparator gates, promote the parent while preserving its existing IDs and provenance. Then review each child separately. A child that is wholly contained by the completed parent and has no independent scientific boundary may be retired through a recorded migration, with a permanent `retired=true` tombstone, the old ID, the replacement parent and a reason. Never delete the ID silently. Keep children that retain a distinct scope, assumptions, source attribution or downstream dependency. Do not remove a child merely because a parent was promoted.
 3. **Authorship** — distinguish assignment from completed work. For each module match the file
    and declarations to a writer's completion handoff with confirmed runtime model and effort,
    a creation patch paired with its writing-session record, or explicit owner confirmation of
@@ -103,7 +104,7 @@ If only a subclaim is proved, document the remaining gap before considering a se
 
 ### 并行编辑
 
-三个根导入文件、`catalog/*.toml`、`catalog/refs/*.bib`、`docs/proposition-review/*`、`docs/proof-queue.md` 和 `titles.json` 都可能有其他 Claude 或 Codex 会话在写。先备份，写入前重读，只作必要的局部修改。不要重写或重新序列化整份文件，`titles.json` 只作文本插入。新建条目前再用模块名检索目录。若相同模块或定理已被登记，停止重复登记并报告。
+三个根导入文件、`catalog/*.toml`、`catalog/refs/*.bib`、`docs/proposition-review/*`、`docs/proof-queue.local.md` 和 `titles.json` 都可能有其他 Claude 或 Codex 会话在写。先备份，写入前重读，只作必要的局部修改。不要重写或重新序列化整份文件，`titles.json` 只作文本插入。新建条目前再用模块名检索目录。若相同模块或定理已被登记，停止重复登记并报告。
 
 ### 操作顺序
 
@@ -112,6 +113,7 @@ If only a subclaim is proved, document the remaining gap before considering a se
    - **拆分**　较窄的结论值得独立成理论时才拆。子项使用未占用的理论和命题编号，较宽的母项保留原编号。本库母项用 `proved-partial` 时，`crosslist` 必须指向有效的本库证明。保留已有链接。上游母项遵守扩展规则。
    - **草稿归属**　逐个把原 `draft_modules` 的待证主张对应到子项声明。只有全部待办已解决或明确移交给其他受跟踪条目，才从母项移除该模块。母项仍有待办的混合或共享草稿要保留。被导入的辅助模块可能仍有未完成工作，未用到的导入也不能说明归属。传递导入只用于安排构建。空列表省略。归属不清先查清再改。
    - **升级**　保留理论编号和已有命题身份。先核对有效编号、退役占位、历史迁移和交叉引用。首次分配且无保留编号时按科学顺序用 `.1`、`.2` 等。追加时从已分配的最大后缀之后开始，跳过保留编号。不按文件顺序推断，不复制交叉引用的编号，不给封装重复编号。EA-20 拥有 EA-20.1 至 EA-20.7，另交叉引用 EA-37.1。若已有 `.1` 且 `.2` 退役，下一个通常是 `.3`。重分配遵守 `docs/numbering.md`。只有覆盖全部陈述并通过规定检查时才使用 `proved`，此时不能保留 `draft_modules`。母项仍有缺口时保留部分覆盖，窄结论单独登记。升级前交代其余草稿。
+   - **母项与子项的终态**　范围闭合的子项不能证明更宽的母项已经完成。母项仍有任何层面的主张未解决时保持 `proved-partial`；只要子项拥有独立的有限、条件、导入范围或下游依赖，就继续保留。母项本身通过声明、证明、测试、目录和比较器门槛后，升级母项并保留原编号和 provenance。随后逐个审查子项；只有当子项完全被已完成的母项包含，且不再有独立科学边界时，才可通过有记录的 migration 退役。退役必须永久保留 `retired=true` tombstone、旧编号、替代母项和原因，不能静默删除编号。仍有独立范围、假设、来源署名或下游依赖的子项继续保留。母项升级本身不构成删除子项的理由。
 3. **署名**　将具体模块和声明与写作者的完成交接（含实际运行模型与推理档位）、创建补丁及对应会话记录，或负责人对该版本的明确确认相匹配。队列可指向证据。仅凭认领、调度模型、Git 提交者、评审者、构建或比较器无法判断作者。`by` 只填写归属条目的已确认本库证明作者。底层草稿另附证据署名，保留原署名和 `from`。证据缺失或矛盾时标记未决，先询问负责人，不能猜测。
 4. **文献**　查阅真实定理与勘误。将核对过且含 doi、eprint 或 isbn 的 API 记录放进 `catalog/refs/<同名文件>.bib`。元数据不能证明科学结论。未核实文献不填入 `ref`，不可从理论连线推测命题依赖。
 5. 核查目标三份文件，再运行 `python3.11 scripts/check_catalog.py`。迁移前核对编号与交叉引用。保留上游母项，按扩展规则登记本地改进。只升级部分结果时保留剩余草稿。

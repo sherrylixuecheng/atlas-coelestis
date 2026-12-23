@@ -2,7 +2,7 @@ import CoelestisStatements.QuantumFieldTheory.LSZTimeSpectralReduction
 import CoelestisStatements.QuantumFieldTheory.LSZJointMeasureAtom
 
 /-!
-# QF-07 · Scope-closed spectral-pole and measure reduction
+# QF-154 · Scope-closed spectral-pole and measure reduction (part of QF-07)
 
 This child assembles only supplied spectral data.  An integrable complex
 weight gives the positive-time damped transform, and an integrable joint
@@ -15,6 +15,7 @@ steps left outside this scope.
 
 set_option autoImplicit false
 open Filter MeasureTheory Set
+open scoped Topology
 
 namespace Coelestis.QuantumFieldTheory
 

@@ -1,7 +1,7 @@
 import Coelestis.SolidElectronic.WannierStark
 
 /-!
-# Tests for BS-18 · Wannier–Stark ladder and Bloch oscillations of a tight-binding chain
+# Tests for BS-24 · Wannier–Stark ladder and Bloch oscillations of a tight-binding chain
 
 1. **The hypotheses can hold together**: with `E₀ = 0`, `t = 1`, `Δ = 1`, `ħ = 1` (so `Δ ≠ 0`,
    `ħ ≠ 0`; equivalently `e = F = a = 1`) the eigenvalue equation, the Bloch-period phase and

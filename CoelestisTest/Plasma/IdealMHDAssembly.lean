@@ -61,4 +61,45 @@ example (a b : Fin 3 → ℝ) (hab : a ≤ b) (t : ℝ) :
     (fun _ _ => by simp)
   simpa [mhdBoxFlux] using h
 
+/-- Non-vacuity with a moving plasma: unit density drifting at a uniform velocity `U` through a
+uniform field `B₀`, with the translating flow map `X(s, y) = y + s • U`. The frozen-flux clause
+then compares the flux through the surface `S` carried along by the flow at two times. -/
+example (a b : Fin 3 → ℝ) (hab : a ≤ b) (t : ℝ) (U B₀ : Fin 3 → ℝ)
+    (S : ℝ × ℝ → Fin 3 → ℝ) (hS : Differentiable ℝ S) (m : Measure (ℝ × ℝ)) (s₀ s₁ : ℝ) :
+    (∫ z, (materialFluxFrame B₀ (fderiv ℝ (fun w => S w + s₁ • U) z (1, 0))
+      (fderiv ℝ (fun w => S w + s₁ • U) z (0, 1))).det ∂m) =
+    ∫ z, (materialFluxFrame B₀ (fderiv ℝ (fun w => S w + s₀ • U) z (1, 0))
+      (fderiv ℝ (fun w => S w + s₀ • U) z (0, 1))).det ∂m := by
+  have hXd (q : ℝ × (Fin 3 → ℝ)) :
+      HasFDerivAt (fun p : ℝ × (Fin 3 → ℝ) => p.2 + p.1 • U)
+        ((ContinuousLinearMap.snd ℝ ℝ (Fin 3 → ℝ)) +
+          (ContinuousLinearMap.fst ℝ ℝ (Fin 3 → ℝ)).smulRight U) q := by
+    have h := (hasFDerivAt_snd (𝕜 := ℝ) (p := q)).add
+      ((hasFDerivAt_fst (𝕜 := ℝ) (p := q)).smul_const U)
+    exact h
+  have h := ideal_mhd_conservation_and_frozen_flux a b hab t
+    (fun _ _ => 1) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => U) (fun _ _ => B₀)
+    contDiff_const contDiff_const contDiff_const contDiff_const contDiff_const
+    (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0)
+    (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0)
+    (fun _ _ => ⟨hasDerivAt_const _ _, hasDerivAt_const _ _,
+      fun _ => hasDerivAt_const _ _, fun _ => hasDerivAt_const _ _⟩)
+    (fun _ _ _ => ⟨hasDerivAt_const _ _, hasDerivAt_const _ _, hasDerivAt_const _ _,
+      fun _ => hasDerivAt_const _ _, fun _ => hasDerivAt_const _ _⟩)
+    (fun _ _ => by
+      refine ⟨by simp, by simp, by simp, fun i => by
+        simp only [cartesianCurl, Matrix.zero_apply, sub_self]
+        fin_cases i <;> simp [crossProduct], ?_⟩
+      rw [induction_curl_cross_identity]
+      simp)
+    (fun p => p.2 + p.1 • U) (contDiff_snd.add (contDiff_fst.smul contDiff_const))
+    (fun s y => by rw [(hXd (s, y)).fderiv]; simp)
+    (fun _ _ => by simp [patchDeformationMatrix, Matrix.trace])
+    (fun _ _ => by
+      simp [patchDeformationMatrix, cartesianCurl, Function.uncurry_def]
+      funext i
+      fin_cases i <;> rfl)
+    S hS m s₀ s₁
+  exact h.2.2.2
+
 end CoelestisTest.Plasma

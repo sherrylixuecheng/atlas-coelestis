@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Direct-gap absorption edge: `α(ω) ∝ √(ħω − E_g)` from the joint density of states
+# MR-35 · Direct-gap absorption edge: `α(ω) ∝ √(ħω − E_g)` from the joint density of states
 
 **Theory.** In a direct-gap semiconductor with a parabolic conduction band
 `E_c(k) = E_g + ħ²|k|²/(2m_e)` and a parabolic valence band `E_v(k) = −ħ²|k|²/(2m_h)` (both

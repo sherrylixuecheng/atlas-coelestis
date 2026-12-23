@@ -1,11 +1,12 @@
 import Coelestis.QuantumFieldTheory.GellMannLowIncomingPropagator
 
-/-! Tests for QF-31: incoming switched propagator and the Gell-Mann–Low identity. -/
+/-! Tests for QF-91: incoming switched propagator and the Gell-Mann–Low identity. -/
 
 set_option autoImplicit false
 
 open Filter Set
 open scoped Topology
+open CoelestisShared.GellMannLowFreeEvolution
 
 namespace Coelestis.QuantumFieldTheory
 
@@ -18,7 +19,7 @@ example (H₀ V : ℂ →L[ℂ] ℂ) (ε t : ℝ) : switchedGenerator H₀ V ε 
   simp [switchedGenerator]
 
 /-- Witness: with `V = 0` the constant `1` is the switched propagator from every `t₀`. -/
-theorem trivial_isForwardPropagator (H₀ : ℂ →L[ℂ] ℂ) (ε g t₀ : ℝ) :
+private theorem trivial_isForwardPropagator (H₀ : ℂ →L[ℂ] ℂ) (ε g t₀ : ℝ) :
     IsForwardPropagator (switchedGenerator H₀ 0 ε g) t₀ 0 (fun _ => 1) := by
   refine ⟨rfl, fun t _ => ?_⟩
   simpa [switchedGenerator, interactionPicture] using

@@ -39,22 +39,22 @@ example (Φ₀ Φ₁ : Fin 2 → ℂ) : HasDerivAt (fun t : ℝ ↦ Φ₀ + t �
 /-! ### Test 2: two electrons, Coulomb minus exchange -/
 
 /-- Electron 1 in orbital 0 (monomer A), electron 2 in orbital 1 (monomer B). -/
-def x₀ : Fin 2 → Fin 2 := ![0, 1]
+private def x₀ : Fin 2 → Fin 2 := ![0, 1]
 
 /-- The exchanged configuration. -/
-def x₁ : Fin 2 → Fin 2 := ![1, 0]
+private def x₁ : Fin 2 → Fin 2 := ![1, 0]
 
 /-- The product state `Φ₀ = |0 1⟩`. -/
-noncomputable def Φ₀ : (Fin 2 → Fin 2) → ℂ := Pi.single x₀ 1
+private noncomputable def Φ₀ : (Fin 2 → Fin 2) → ℂ := Pi.single x₀ 1
 
-theorem perm_univ : (Finset.univ : Finset (Equiv.Perm (Fin 2))) = {1, Equiv.swap 0 1} := by
+private theorem perm_univ : (Finset.univ : Finset (Equiv.Perm (Fin 2))) = {1, Equiv.swap 0 1} := by
   decide
 
-theorem comp_swap (x : Fin 2 → Fin 2) : x ∘ Equiv.swap 0 1 = ![x 1, x 0] := by
+private theorem comp_swap (x : Fin 2 → Fin 2) : x ∘ Equiv.swap 0 1 = ![x 1, x 0] := by
   funext i; fin_cases i <;> rfl
 
 /-- `𝒜 Φ₀ = (|0 1⟩ − |1 0⟩)/2`. -/
-theorem anti_Φ₀ :
+private theorem anti_Φ₀ :
     antisymmetrizerMatrix (Fin 2) 2 *ᵥ Φ₀ = (1 / 2 : ℂ) • (Pi.single x₀ 1 - Pi.single x₁ 1) := by
   rw [antisymmetrizerMatrix, LinearMap.toMatrix'_mulVec, QM.ManyBody.anti_apply, perm_univ]
   funext z
@@ -72,13 +72,13 @@ theorem anti_Φ₀ :
   push_cast
   split_ifs <;> ring
 
-theorem overlap_Φ₀ : exchangeOverlap (antisymmetrizerMatrix (Fin 2) 2) Φ₀ = 1 / 2 := by
+private theorem overlap_Φ₀ : exchangeOverlap (antisymmetrizerMatrix (Fin 2) 2) Φ₀ = 1 / 2 := by
   rw [exchangeOverlap, anti_Φ₀]
   simp [Φ₀, dotProduct, Pi.single_apply, x₀, x₁]
 
 /-- For an arbitrary interaction matrix, `E_pol⁽¹⁾ = J`, `E_exch⁽¹⁾ = −K`, `E⁽¹⁾ = J − K`,
 where `J` and `K` are the direct and exchange matrix elements. -/
-theorem direct_minus_exchange (V : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) :
+private theorem direct_minus_exchange (V : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) :
     polarizationEnergy1 V Φ₀ = V x₀ x₀ ∧
       exchangeEnergy1 V (antisymmetrizerMatrix (Fin 2) 2) Φ₀ = -V x₀ x₁ ∧
       srsEnergy1 V (antisymmetrizerMatrix (Fin 2) 2) Φ₀ = V x₀ x₀ - V x₀ x₁ := by

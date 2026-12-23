@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
-# Goldstone Hessian zero mode (QF-123)
+# Goldstone Hessian zero mode (QF-73)
 
 For a differentiable real potential on a finite-dimensional real field space, a
 path of surjective linear symmetries takes a stationary configuration to

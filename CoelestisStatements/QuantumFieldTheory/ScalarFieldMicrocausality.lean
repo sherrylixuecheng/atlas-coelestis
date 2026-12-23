@@ -1,4 +1,4 @@
-import PhyslibAlpha.ClassicalFieldTheory.KleinGordon.Solution
+import CoelestisShared.Physlib.QuantumFieldTheory
 import Mathlib.Algebra.Lie.OfAssociative
 
 /-!
@@ -25,14 +25,7 @@ theorem scalarFieldCausalPairing_eq_zero {d : ℕ} (m : ℝ) (f g : TestField d 
     (hSpacelike : Disjoint (tsupport (f : SpaceTime d → ℂ))
       ((causalRelation d).causalHull (tsupport (g : SpaceTime d → ℂ)))) :
     scalarFieldCausalPairing m f g = 0 := by
-  unfold scalarFieldCausalPairing
-  have hPointwise (x : SpaceTime d) :
-      (f : SpaceTime d → ℂ) x * (propagator ℂ m g : SpaceTime d → ℂ) x = 0 := by
-    by_cases hx : x ∈ tsupport (f : SpaceTime d → ℂ)
-    · exact mul_eq_zero.mpr (Or.inr (image_eq_zero_of_notMem_tsupport fun h =>
-        Set.disjoint_left.mp hSpacelike hx (propagator_support g h)))
-    · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul]
-  simp only [hPointwise, integral_zero]
+  sorry
 
 /-- The Klein–Gordon commutator relation implies spacelike commutation. -/
 theorem scalarField_commute_of_spacelike {d : ℕ} {A : Type*} [Ring A] [Algebra ℂ A]
@@ -41,7 +34,6 @@ theorem scalarField_commute_of_spacelike {d : ℕ} {A : Type*} [Ring A] [Algebra
     (hSpacelike : Disjoint (tsupport (f : SpaceTime d → ℂ))
       ((causalRelation d).causalHull (tsupport (g : SpaceTime d → ℂ)))) :
     Commute (Φ f) (Φ g) := by
-  have hZero := scalarFieldCausalPairing_eq_zero m f g hSpacelike
-  rwa [hZero, mul_zero, zero_smul, Ring.lie_def, sub_eq_zero] at hCCR
+  sorry
 
 end Coelestis.QuantumFieldTheory

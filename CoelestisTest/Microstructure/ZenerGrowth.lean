@@ -19,15 +19,15 @@ namespace Coelestis.Microstructure.ZenerGrowthTest
 
 open Real Set Coelestis.Microstructure
 
-lemma pos_of_mem {t : ℝ} (ht : 0 < t) : 0 < zenerThickness (1 / 2) 1 0 t :=
+private lemma pos_of_mem {t : ℝ} (ht : 0 < t) : 0 < zenerThickness (1 / 2) 1 0 t :=
   zenerThickness_pos (by norm_num) one_pos ht.le (Or.inr ht)
 
-lemma deriv_of_mem {t : ℝ} (ht : 0 < t) :
+private lemma deriv_of_mem {t : ℝ} (ht : 0 < t) :
     HasDerivAt (zenerThickness (1 / 2) 1 0)
       (zenerGrowthRate (1 / 2) 1 (zenerThickness (1 / 2) 1 0 t)) t :=
   zenerThickness_hasDerivAt (by norm_num) one_pos ht.le (Or.inr ht)
 
-lemma cont_Icc : ContinuousOn (zenerThickness (1 / 2) 1 0) (Icc 0 1) := by
+private lemma cont_Icc : ContinuousOn (zenerThickness (1 / 2) 1 0) (Icc 0 1) := by
   unfold zenerThickness; fun_prop
 
 /-- Witness: the explicit thickness from zero (`k = 1/2`, `D = 1`) satisfies every hypothesis of

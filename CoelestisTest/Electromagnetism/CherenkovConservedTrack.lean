@@ -1,6 +1,6 @@
 import Coelestis.Electromagnetism.CherenkovConservedTrack
 
-/-! EL-45 · The axial coordinate detects a nonzero endpoint defect. -/
+/-! EL-44 · The axial coordinate detects a nonzero endpoint defect. -/
 
 set_option autoImplicit false
 

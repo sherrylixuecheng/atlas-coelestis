@@ -1,6 +1,6 @@
 import Coelestis.Electromagnetism.CherenkovLongTrack
 
-/-! EL-45 · Threshold and a point inside the radiation cone. -/
+/-! EL-44 · Threshold and a point inside the radiation cone. -/
 set_option autoImplicit false
 open Filter Real
 open scoped Topology

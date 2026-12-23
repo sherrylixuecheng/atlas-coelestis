@@ -15,7 +15,7 @@ namespace Coelestis.Thermodynamics.Test
 
 open Coelestis.Thermodynamics
 
-noncomputable def L0 : Matrix (Fin 2) (Fin 2) ℝ := !![2, 3; 3, 5]
+private noncomputable def L0 : Matrix (Fin 2) (Fin 2) ℝ := !![2, 3; 3, 5]
 
 example : seebeck L0 2 = 3 / 4 ∧ peltier L0 = 3 / 2 := by
   norm_num [seebeck, peltier, L0]
@@ -27,7 +27,7 @@ example : peltier L0 = 2 * seebeck L0 2 :=
 
 example : chargeFlux L0 2 3 4 = 0 := by norm_num [chargeFlux, L0]
 
-noncomputable def LB (B : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![2, 3 + B; 3 - B, 5]
+private noncomputable def LB (B : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![2, 3 + B; 3 - B, 5]
 
 example : peltier (LB 1) = 2 * seebeck (LB (-1)) 2 :=
   peltier_eq_mul_seebeck_reverse (fun B => -B) LB (fun _ => 1) (fun _ => Or.inl rfl) rfl

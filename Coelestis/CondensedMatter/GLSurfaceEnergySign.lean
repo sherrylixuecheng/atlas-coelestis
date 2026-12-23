@@ -10,7 +10,7 @@ positive in type-I superconductors, zero at the critical Ginzburg–Landau param
 
 **Setting.** One-dimensional reduced model in the units of the CD-20 drafts: the Gibbs
 density at the critical field is `glPlanarDensity κ f f′ A A′`
-= κ⁻² f′² + A′² − √2 A′ + (1 − f²)²/2 + A² f² (`GLPlanarBogomolny`, CD-48). The admissible
+= κ⁻² f′² + A′² − √2 A′ + (1 − f²)²/2 + A² f² (`GLPlanarBogomolny`, CD-47). The admissible
 energies `glInterfaceEnergies κ` (`GLWholeLineEnergy`) are the limits along the symmetric
 exhaustion [−n, n] of the integrated density, over C¹ pairs (f, A) with continuous
 derivatives, superconducting left end (f → 1, A → 0, A′ → 0), normal right end (f → 0,
@@ -39,7 +39,7 @@ against 1/√2.
 there concern the infimum), the full three-dimensional functional, fields other than the
 thermodynamic critical field, and admissible classes other than the one above.
 
-Catalogue id: CD-20 (with CD-48 for the square completion).
+Catalogue id: CD-20 (with CD-47 for the square completion).
 -/
 
 set_option autoImplicit false

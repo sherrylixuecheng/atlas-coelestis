@@ -1,7 +1,7 @@
 import CoelestisStatements.QuantumFieldTheory.SchwingerProductLimit
 
 /-!
-# Finite regulated transverse-grid pair-production identity (QF-25.1)
+# QF-156 · Finite regulated transverse-grid pair-production identity (part of QF-25)
 
 For a finite transverse grid, positive field strength and mass, and a regulator
 in `(0,1)`, the independent-mode no-pair product has an exact logarithmic

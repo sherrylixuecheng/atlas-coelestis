@@ -92,88 +92,44 @@ section Move
 variable (v : Fin 4 → EuclideanSpace ℝ (Fin 3))
 
 theorem sellingMove_left (i j : Fin 4) : sellingMove v i j i = -v i := by
-  simp [sellingMove]
+  sorry
 
 theorem sellingMove_right {i j : Fin 4} (hij : i ≠ j) : sellingMove v i j j = v j := by
-  simp [sellingMove, Ne.symm hij]
+  sorry
 
 theorem sellingMove_other {i j k : Fin 4} (hki : k ≠ i) (hkj : k ≠ j) :
     sellingMove v i j k = v k + v i := by
-  simp [sellingMove, hki, hkj]
+  sorry
 
 /-- The Selling move preserves the vector sum. -/
 theorem sum_sellingMove {i j : Fin 4} (hij : i ≠ j) :
     ∑ k, sellingMove v i j k = ∑ k, v k := by
-  fin_cases i <;> fin_cases j <;> simp_all [sellingMove, Fin.sum_univ_four] <;> abel
+  sorry
 
 /-- The Selling move preserves the `ℤ`-span. -/
 theorem span_sellingMove {i j : Fin 4} (hij : i ≠ j) :
     span ℤ (Set.range (sellingMove v i j)) = span ℤ (Set.range v) := by
-  apply le_antisymm
-  · rw [span_le]
-    rintro _ ⟨k, rfl⟩
-    unfold sellingMove
-    split_ifs
-    · exact neg_mem (subset_span ⟨_, rfl⟩)
-    · exact subset_span ⟨_, rfl⟩
-    · exact add_mem (subset_span ⟨_, rfl⟩) (subset_span ⟨_, rfl⟩)
-  · rw [span_le]
-    rintro _ ⟨k, rfl⟩
-    have hMem : ∀ m, sellingMove v i j m ∈ span ℤ (Set.range (sellingMove v i j)) :=
-      fun m => subset_span ⟨m, rfl⟩
-    by_cases hki : k = i
-    · subst hki
-      have h := neg_mem (hMem k)
-      rwa [sellingMove_left, neg_neg] at h
-    by_cases hkj : k = j
-    · subst hkj
-      have h := hMem k
-      rwa [sellingMove_right v hij] at h
-    have h := add_mem (hMem k) (hMem i)
-    rwa [sellingMove_other v hki hkj, sellingMove_left, add_neg_cancel_right] at h
+  sorry
 
 /-- Exact norm-sum identity: for vectors summing to zero, the Selling move at `(i, j)` lowers
 `Σ ‖vₖ‖²` by exactly `2⟪vᵢ, vⱼ⟫`. -/
 theorem superbaseNormSum_sellingMove (hSum : ∑ k, v k = 0) {i j : Fin 4} (hij : i ≠ j) :
     superbaseNormSum (sellingMove v i j) = superbaseNormSum v - 2 * ⟪v i, v j⟫ := by
-  have hKey : ∑ k, ⟪v k, v i⟫ = 0 := by rw [← sum_inner, hSum, inner_zero_left]
-  simp only [superbaseNormSum, Fin.sum_univ_four] at hKey ⊢
-  have c01 := real_inner_comm (v 0) (v 1)
-  have c02 := real_inner_comm (v 0) (v 2)
-  have c03 := real_inner_comm (v 0) (v 3)
-  have c12 := real_inner_comm (v 1) (v 2)
-  have c13 := real_inner_comm (v 1) (v 3)
-  have c23 := real_inner_comm (v 2) (v 3)
-  fin_cases i <;> fin_cases j <;>
-    simp_all [sellingMove, norm_add_sq_real] <;> linarith
+  sorry
 
 end Move
 
 /-- A Selling move turns a superbase of `L` into a superbase of `L`. -/
 theorem IsSuperbase.sellingMove {L : Submodule ℤ (EuclideanSpace ℝ (Fin 3))}
     {v : Fin 4 → EuclideanSpace ℝ (Fin 3)} (hv : IsSuperbase L v) {i j : Fin 4} (hij : i ≠ j) :
-    IsSuperbase L (sellingMove v i j) :=
-  ⟨by rw [sum_sellingMove v hij, hv.1], by rw [span_sellingMove v hij, hv.2]⟩
+    IsSuperbase L (sellingMove v i j) := by
+  sorry
 
 /-- Any three vectors of a superbase already span the lattice over `ℤ`. -/
 theorem IsSuperbase.span_succAbove {L : Submodule ℤ (EuclideanSpace ℝ (Fin 3))}
     {v : Fin 4 → EuclideanSpace ℝ (Fin 3)} (hv : IsSuperbase L v) (k : Fin 4) :
     span ℤ (Set.range fun m : Fin 3 => v (k.succAbove m)) = L := by
-  rw [← hv.2]
-  apply le_antisymm
-  · exact span_mono (by rintro _ ⟨m, rfl⟩; exact ⟨_, rfl⟩)
-  · rw [span_le]
-    rintro _ ⟨m, rfl⟩
-    by_cases hm : m = k
-    · subst hm
-      have hk : v m = -∑ i, v (m.succAbove i) := by
-        have h := hv.1
-        rw [Fin.sum_univ_succAbove _ m] at h
-        exact eq_neg_of_add_eq_zero_left h
-      rw [hk]
-      exact neg_mem (sum_mem fun i _ => subset_span ⟨i, rfl⟩)
-    · obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq hm
-      exact subset_span ⟨i, rfl⟩
+  sorry
 
 /-- Any three vectors of a superbase of a full lattice are `ℝ`-linearly independent; together
 with `IsSuperbase.span_succAbove` they form a `ℤ`-basis of the lattice. -/
@@ -181,55 +137,18 @@ theorem IsSuperbase.linearIndependent_succAbove
     (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3))) {v : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     (hv : IsSuperbase (span ℤ (Set.range b)) v) (k : Fin 4) :
     LinearIndependent ℝ fun m : Fin 3 => v (k.succAbove m) := by
-  apply linearIndependent_of_top_le_span_of_card_eq_finrank
-  · rw [← b.span_eq, span_le]
-    rintro _ ⟨m, rfl⟩
-    have hm : b m ∈ span ℤ (Set.range fun m : Fin 3 => v (k.succAbove m)) := by
-      rw [hv.span_succAbove k]
-      exact subset_span ⟨m, rfl⟩
-    exact span_le_restrictScalars ℤ ℝ _ hm
-  · simp
+  sorry
 
 /-- The superbase attached to a lattice basis is a superbase of the lattice. -/
 theorem superbaseOfBasis_isSuperbase (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3))) :
     IsSuperbase (span ℤ (Set.range b)) (superbaseOfBasis b) := by
-  refine ⟨?_, ?_⟩
-  · simp only [superbaseOfBasis, Fin.sum_univ_four]
-    simp
-    abel
-  · apply le_antisymm
-    · rw [span_le]
-      rintro _ ⟨k, rfl⟩
-      have h : ∀ m, b m ∈ span ℤ (Set.range b) := fun m => subset_span ⟨m, rfl⟩
-      fin_cases k
-      · exact neg_mem (add_mem (add_mem (h 0) (h 1)) (h 2))
-      · exact h 0
-      · exact h 1
-      · exact h 2
-    · rw [span_le]
-      rintro _ ⟨m, rfl⟩
-      exact subset_span ⟨m.succ, by fin_cases m <;> rfl⟩
+  sorry
 
 /-- Discreteness: only finitely many superbases of a lattice have norm sum at most `C`. -/
 theorem finite_superbases_normSum_le (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3)))
     (C : ℝ) :
     {w | IsSuperbase (span ℤ (Set.range b)) w ∧ superbaseNormSum w ≤ C}.Finite := by
-  have hF := ZSpan.setFinite_inter b
-    (Metric.isBounded_closedBall (x := (0 : EuclideanSpace ℝ (Fin 3))) (r := 1 + |C|))
-  refine (Set.Finite.pi (t := fun _ : Fin 4 =>
-    Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 + |C|) ∩ span ℤ (Set.range b))
-    fun _ => hF).subset ?_
-  rintro w ⟨⟨_, hSpan⟩, hLe⟩
-  rw [Set.mem_univ_pi]
-  intro k
-  refine ⟨?_, ?_⟩
-  · rw [mem_closedBall_zero_iff]
-    have hk : ‖w k‖ ^ 2 ≤ superbaseNormSum w :=
-      Finset.single_le_sum (f := fun k => ‖w k‖ ^ 2) (fun _ _ => sq_nonneg _)
-        (Finset.mem_univ k)
-    nlinarith [sq_nonneg (‖w k‖ - 1), le_abs_self C, norm_nonneg (w k)]
-  · rw [SetLike.mem_coe, ← hSpan]
-    exact subset_span ⟨k, rfl⟩
+  sorry
 
 /-- **Selling reduction (superbase form).** From every superbase of a lattice in `ℝ³`, finitely
 many Selling steps reach an obtuse superbase of the same lattice. -/
@@ -237,50 +156,18 @@ theorem selling_reduction_superbase (b : Module.Basis (Fin 3) ℝ (EuclideanSpac
     (v : Fin 4 → EuclideanSpace ℝ (Fin 3)) (hv : IsSuperbase (span ℤ (Set.range b)) v) :
     ∃ w, Relation.ReflTransGen SellingStep v w ∧
       IsSuperbase (span ℤ (Set.range b)) w ∧ IsObtuseSuperbase w := by
-  set L := span ℤ (Set.range b) with hL
-  suffices H : ∀ n : ℕ, ∀ v, IsSuperbase L v →
-      {w | IsSuperbase L w ∧ superbaseNormSum w < superbaseNormSum v}.ncard = n →
-      ∃ w, Relation.ReflTransGen SellingStep v w ∧ IsSuperbase L w ∧ IsObtuseSuperbase w from
-    H _ v hv rfl
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro v hv hn
-    by_cases hObt : IsObtuseSuperbase v
-    · exact ⟨v, Relation.ReflTransGen.refl, hv, hObt⟩
-    simp only [IsObtuseSuperbase, not_forall, not_le] at hObt
-    obtain ⟨i, j, hij, hPos⟩ := hObt
-    have hv' : IsSuperbase L (sellingMove v i j) := hv.sellingMove hij
-    have hLt : superbaseNormSum (sellingMove v i j) < superbaseNormSum v := by
-      rw [superbaseNormSum_sellingMove v hv.1 hij]
-      linarith
-    have hSub : {w | IsSuperbase L w ∧
-        superbaseNormSum w < superbaseNormSum (sellingMove v i j)} ⊂
-        {w | IsSuperbase L w ∧ superbaseNormSum w < superbaseNormSum v} := by
-      have hLe : {w | IsSuperbase L w ∧
-          superbaseNormSum w < superbaseNormSum (sellingMove v i j)} ⊆
-          {w | IsSuperbase L w ∧ superbaseNormSum w < superbaseNormSum v} :=
-        fun w hw => ⟨hw.1, hw.2.trans hLt⟩
-      rw [Set.ssubset_iff_of_subset hLe]
-      exact ⟨sellingMove v i j, ⟨hv', hLt⟩, fun h => lt_irrefl _ h.2⟩
-    have hFin : {w | IsSuperbase L w ∧ superbaseNormSum w < superbaseNormSum v}.Finite :=
-      (finite_superbases_normSum_le b (superbaseNormSum v)).subset fun w hw => ⟨hw.1, hw.2.le⟩
-    have hCard := Set.ncard_lt_ncard hSub hFin
-    rw [hn] at hCard
-    obtain ⟨w, hReach, hw, hwObt⟩ := ih _ hCard (sellingMove v i j) hv' rfl
-    exact ⟨w, Relation.ReflTransGen.head ⟨i, j, hij, hPos, rfl⟩ hReach, hw, hwObt⟩
+  sorry
 
 /-- **Selling reduction.** Starting from the superbase `(-(b₀+b₁+b₂), b₀, b₁, b₂)` of any lattice
 basis `b` of `ℝ³`, finitely many Selling steps reach an obtuse superbase of the same lattice. -/
 theorem selling_reduction (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3))) :
     ∃ w, Relation.ReflTransGen SellingStep (superbaseOfBasis b) w ∧
-      IsSuperbase (span ℤ (Set.range b)) w ∧ IsObtuseSuperbase w :=
-  selling_reduction_superbase b _ (superbaseOfBasis_isSuperbase b)
+      IsSuperbase (span ℤ (Set.range b)) w ∧ IsObtuseSuperbase w := by
+  sorry
 
 /-- Every lattice in `ℝ³` has an obtuse superbase. -/
 theorem exists_obtuse_superbase (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3))) :
     ∃ w, IsSuperbase (span ℤ (Set.range b)) w ∧ IsObtuseSuperbase w := by
-  obtain ⟨w, -, hw, hObt⟩ := selling_reduction b
-  exact ⟨w, hw, hObt⟩
+  sorry
 
 end Coelestis.SolidState

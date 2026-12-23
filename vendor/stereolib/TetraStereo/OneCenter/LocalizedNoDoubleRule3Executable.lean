@@ -1,8 +1,6 @@
 import TetraStereo.OneCenter.LocalizedNoDoubleRule3ChemicalCompleteness
 import TetraStereo.OneCenter.LocalizedRerootChildrenExecutable
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -232,7 +230,7 @@ theorem buildLocalizedNoDoubleRule3FrameExec?_eq_buildLocalizedDescriptorBearing
               input rawKeys frameUnitsNil
           have excludedEq : input.localizedRule3CoupledExcludedPhysicalUnits rawKeys .ordinary =
               [] := by
-            simpa using! sharedNil
+            exact sharedNil
           have execEq : input.buildLocalizedNoDoubleRule3FrameExec?
                 target view (fuel + 1) cursors =
               some { rawKeys := rawKeys, coupled := false, excluded := [], keys := rawKeys } := by

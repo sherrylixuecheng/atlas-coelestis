@@ -1,7 +1,7 @@
 import CoelestisStatements.Nonequilibrium.StationaryNetworkScore
 
 /-!
-# NE-16 · Finite-time thermodynamic uncertainty for stationary networks
+# NE-44 · Finite-time thermodynamic uncertainty for stationary networks (part of NE-16)
 
 Represent square-integrable random variables in a real Hilbert space
 with unit constant vector one. X is the integrated antisymmetric jump

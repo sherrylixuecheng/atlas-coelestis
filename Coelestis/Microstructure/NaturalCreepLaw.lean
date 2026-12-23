@@ -1,7 +1,7 @@
 import Coelestis.Elasticity.OrowanTaylor
 
 /-!
-# Natural creep law: strain rate proportional to the cube of the stress
+# MK-46 · Natural creep law: strain rate proportional to the cube of the stress
 
 **Theory.** Dislocation (power-law) creep combines three relations. The Orowan rate equation
 `γ̇ = ρ b v̄` (EA-58, `Elasticity.OrowanTaylor`) gives the plastic shear rate from the dislocation

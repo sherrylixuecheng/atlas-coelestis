@@ -3,11 +3,11 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
 /-!
-# PP-22 · Known-answer and non-vacuity tests
+# PP-20 · Known-answer and non-vacuity tests
 
 * Known answers for the rotations: the quarter turn about `z` sends `e_x ↦ e_y`, the half turn
-  about `x` sends `e_z ↦ -e_z`, and the frame rotation of PP-22.2 exists for `k = e_z`.
-* The zero amplitude satisfies every hypothesis of PP-22.3 (the hypotheses are consistent).
+  about `x` sends `e_z ↦ -e_z`, and the frame rotation of PP-20.2 exists for `k = e_z`.
+* The zero amplitude satisfies every hypothesis of PP-20.3 (the hypotheses are consistent).
 * The theorem is specific to `J = 1`: the two `J = 0` two-photon amplitudes `ε₁ · ε₂` and
   `k · (ε₁ × ε₂)` are rotation invariant and Bose symmetric on all inputs and are nonzero on
   transverse photon polarizations.
@@ -33,11 +33,11 @@ example : ∃ R ∈ specialOrthogonalGroup (Fin 3) ℝ, R *ᵥ lyEz = lyEz :=
 
 /-! ### Non-vacuity -/
 
-/-- The zero amplitude satisfies the hypotheses of PP-22.3. -/
+/-- The zero amplitude satisfies the hypotheses of PP-20.3. -/
 example : LyRotationCovariant (0 : LyAmplitude) ∧ LyBoseSymmetric (0 : LyAmplitude) :=
   ⟨fun _ _ _ _ _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl⟩
 
-/-- The two photon polarizations `e_x` and `e_y` are transverse to `e_z`, so PP-22.3 applies to
+/-- The two photon polarizations `e_x` and `e_y` are transverse to `e_z`, so PP-20.3 applies to
 nonzero inputs. -/
 example : LyTransverse lyEz ![1, 0, 0] ∧ LyTransverse lyEz ![0, 1, 0] := by
   simp [LyTransverse, lyEz, dotProduct, Fin.sum_univ_three]
@@ -168,7 +168,7 @@ private lemma longAmp_apply (k : Fin 3 → ℝ) (ε ε₁ ε₂ : Fin 3 → ℂ)
 
 /-- `(ε · ε₁)(k · ε₂) - (ε · ε₂)(k · ε₁)` is rotation covariant and Bose symmetric for all
 (also non-transverse) inputs, but nonzero for the longitudinal photon polarization `ε₂ = e_z`:
-the transversality hypothesis of PP-22.3 cannot be dropped. -/
+the transversality hypothesis of PP-20.3 cannot be dropped. -/
 example :
     (∀ R ∈ specialOrthogonalGroup (Fin 3) ℝ, ∀ k ε ε₁ ε₂,
       longAmp (R *ᵥ k) (lyRotate R ε) (lyRotate R ε₁) (lyRotate R ε₂) = longAmp k ε ε₁ ε₂) ∧

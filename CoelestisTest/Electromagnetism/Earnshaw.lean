@@ -43,7 +43,7 @@ example : IsStableEquilibrium 1 (fun y : R3 => ‖y‖ ^ 2) 0 := by
   simpa using pow_pos this 2
 
 /-- The two source positions `±e₁`. -/
-noncomputable def pair : Fin 2 → R3 :=
+private noncomputable def pair : Fin 2 → R3 :=
   ![EuclideanSpace.single 0 1, EuclideanSpace.single 0 (-1)]
 
 /-- Test 1c and 2c: the midpoint of two fixed charges is away from both, so it is not a stable

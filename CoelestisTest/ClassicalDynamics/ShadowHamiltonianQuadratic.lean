@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 
 /-!
-# Tests for the quadratic-Hamiltonian extension of MD-04 (velocity-Verlet shadow form)
+# Tests for MD-28 (extension of MD-04): quadratic-Hamiltonian velocity-Verlet shadow form
 
 1. **The hypotheses of `quadEnergy_error_le` can hold together**: two coordinates, unit masses,
    `K = 1`, `h = 1`, `θ = 1/4`, with a start of positive energy.
@@ -20,13 +20,13 @@ namespace Coelestis.ClassicalDynamics.ShadowQuadraticTest
 open ChemPaperLib.ComputationalChemistry.MolecularDynamics Matrix Coelestis.ClassicalDynamics
 
 /-- Unit masses on two coordinates. -/
-def m1 : Fin 2 → ℝ := fun _ => 1
+private def m1 : Fin 2 → ℝ := fun _ => 1
 
 /-- Two coupled oscillators. -/
-def Kc : Matrix (Fin 2) (Fin 2) ℝ := !![2, -1; -1, 2]
+private def Kc : Matrix (Fin 2) (Fin 2) ℝ := !![2, -1; -1, 2]
 
 /-- Unit displacement of the first coordinate, at rest. -/
-def z0 : Phase (Fin 2) := (![1, 0], ![0, 0])
+private def z0 : Phase (Fin 2) := (![1, 0], ![0, 0])
 
 /-- Test 1: all hypotheses of `quadEnergy_error_le` hold for `K = 1`, `h = 1`, `θ = 1/4`, and the
 start has positive energy. -/
@@ -48,12 +48,12 @@ example : (∀ i, 0 < m1 i) ∧ (1 : Matrix (Fin 2) (Fin 2) ℝ).IsSymm ∧
   · simp [quadEnergy, invMass, m1, z0, dotProduct, Fin.sum_univ_two]
 
 /-- The coupled stiffness matrix acting on a vector, written out (known answer for `Kc`). -/
-theorem Kc_mulVec (v : Fin 2 → ℝ) : Kc *ᵥ v = ![2 * v 0 - v 1, 2 * v 1 - v 0] := by
+private theorem Kc_mulVec (v : Fin 2 → ℝ) : Kc *ᵥ v = ![2 * v 0 - v 1, 2 * v 1 - v 0] := by
   ext i
   fin_cases i <;> simp [Kc, mulVec, dotProduct, Fin.sum_univ_two, vecHead, vecTail] <;> ring
 
 /-- Test 2a: one step of the coupled system lands at `q' = (0, 1/2)`, `p' = (−3/4, 0)`. -/
-theorem step_z0 : quadVerlet m1 Kc 1 z0 = (![0, 1 / 2], ![-3 / 4, 0]) := by
+private theorem step_z0 : quadVerlet m1 Kc 1 z0 = (![0, 1 / 2], ![-3 / 4, 0]) := by
   rw [z0, quadVerlet_apply]
   simp only [Kc_mulVec]
   refine Prod.ext ?_ ?_ <;> funext i <;> fin_cases i <;> simp [m1, invMass] <;> norm_num

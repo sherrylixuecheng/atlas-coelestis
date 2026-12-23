@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Primary kinetic isotope effect from the loss of stretching zero-point energy
+# OR-11 · Primary kinetic isotope effect from the loss of stretching zero-point energy
 
 The textbook zero-point-energy model of the primary H/D kinetic isotope effect. In the reactant,
 the bond to the transferred atom is a harmonic stretch with force constant `k > 0` and reduced

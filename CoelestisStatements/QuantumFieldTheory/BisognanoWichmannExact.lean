@@ -2,7 +2,7 @@ import Hilbert6.AQFT.HaagKastler.BisognanoWichmann
 import Hilbert6.Operators.Modular.VanDaele
 
 /-!
-# Exact Bisognano–Wichmann boosts and wedge duality from explicit hypotheses (QF-140)
+# Exact Bisognano–Wichmann boosts and wedge duality from explicit hypotheses (QF-88)
 
 Local extension of the imported-partial entry QF-15 (Hilbert6,
 `Hilbert6.AQFT.HaagKastler.BisognanoWichmann`). Setting: a Haag–Kastler net on 3+1-dimensional

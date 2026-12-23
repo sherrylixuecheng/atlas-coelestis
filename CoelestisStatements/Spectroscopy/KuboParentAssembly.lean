@@ -45,25 +45,14 @@ theorem kubo_parent_line_shape_of_window_bounds
       (∫ ω, (↑(‖∫ t in Icc 0 ((n : ℝ) + 1),
         demodulatedDipole (kuboPhaseDipole X ω₀) ν ω t‖ ^ 2) : ℂ) ∂P))
       atTop (𝓝 (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν)) := by
-  apply kubo_relaxation_line_shape P X ω₀ ν Δ τ hC ?_ hStationary
-  intro n
-  obtain ⟨B, hB⟩ := hBound n
-  exact demodulated_dipole_kernel_integrable_of_bound
-    (P.prod ((volume.restrict (Icc 0 ((n : ℝ) + 1))).prod
-      (volume.restrict (Icc 0 ((n : ℝ) + 1)))))
-    (kuboPhaseDipole X ω₀) ν B (hMeas n) hB
+  sorry
 
 /-! The explicit Gaussian Kubo covariance supplies the L¹ hypothesis whenever
 the fluctuation scale is nonzero and the correlation time is positive. -/
-set_option maxHeartbeats 800000 in
 theorem kubo_gaussian_covariance_integrable
     (ω₀ Δ τ : ℝ) (hΔ : Δ ≠ 0) (hτ : 0 < τ) :
     Integrable (kuboCovarianceKernel ω₀ Δ τ) := by
-  change Integrable (fun u : ℝ =>
-    Complex.exp (Complex.I * (↑(ω₀ * u) : ℂ)) *
-      (Real.exp (-(Δ ^ 2 * τ ^ 2 *
-        (Real.exp (-|u| / τ) + |u| / τ - 1))) : ℂ))
-  exact kubo_gaussian_envelope_integrable Δ τ ω₀ hΔ hτ
+  sorry
 
 /-- The explicit Gaussian covariance closes the L¹ premise of the finite-window
 Kubo/Wiener--Khintchine line-shape limit. -/
@@ -89,8 +78,7 @@ theorem kubo_parent_gaussian_line_shape
       (∫ ω, (↑(‖∫ t in Icc 0 ((n : ℝ) + 1),
         demodulatedDipole (kuboPhaseDipole X ω₀) ν ω t‖ ^ 2) : ℂ) ∂P))
       atTop (𝓝 (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν)) := by
-  exact kubo_parent_line_shape_of_window_bounds P X ω₀ ν Δ τ
-    (kubo_gaussian_covariance_integrable ω₀ Δ τ hΔ hτ) hMeas hBound hStationary
+  sorry
 
 /-! The Gaussian process hypotheses can supply the stationary identity directly. -/
 theorem kubo_parent_gaussian_line_shape_from_process
@@ -128,9 +116,7 @@ theorem kubo_parent_gaussian_line_shape_from_process
       (∫ ω, (↑(‖∫ t in Icc 0 ((n : ℝ) + 1),
         demodulatedDipole (kuboPhaseDipole X ω₀) ν ω t‖ ^ 2) : ℂ) ∂P))
       atTop (𝓝 (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν)) := by
-  apply kubo_parent_gaussian_line_shape P X ω₀ ν Δ τ hΔ hτ hMeas hBound
-  exact fun t s => kubo_phase_dipole_correlation P X ω₀ Δ hτ hPath hX hQuad
-    hFirst hPair hCenter hCov t s
+  sorry
 
 theorem kubo_parent_gaussian_spectrum_nonnegative_from_process
     {Ω : Type*} [MeasurableSpace Ω]
@@ -156,19 +142,11 @@ theorem kubo_parent_gaussian_spectrum_nonnegative_from_process
       (volume.restrict (Icc 0 ((n : ℝ) + 1))))), ‖demodulatedDipole (kuboPhaseDipole X ω₀) ν p.1 p.2.1 *
         conj (demodulatedDipole (kuboPhaseDipole X ω₀) ν p.1 p.2.2)‖ ≤ B) :
     (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν).im = 0 ∧ 0 ≤ (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν).re := by
-  have hJoint : ∀ n : ℕ, Integrable (fun p : Ω × (ℝ × ℝ) =>
-      demodulatedDipole (kuboPhaseDipole X ω₀) ν p.1 p.2.1 * conj (demodulatedDipole (kuboPhaseDipole X ω₀) ν p.1 p.2.2))
-      (P.prod ((volume.restrict (Icc 0 ((n : ℝ) + 1))).prod (volume.restrict (Icc 0 ((n : ℝ) + 1))))) := by
-    intro n
-    obtain ⟨B, hB⟩ := hBound n
-    exact demodulated_dipole_kernel_integrable_of_bound _ (kuboPhaseDipole X ω₀) ν B (hMeas n) hB
-  exact stationary_dipole_spectrum_nonnegative P (kuboPhaseDipole X ω₀)
-    (kuboCovarianceKernel ω₀ Δ τ) ν (kubo_gaussian_covariance_integrable ω₀ Δ τ hΔ hτ)
-    hJoint (fun t s => kubo_phase_dipole_correlation P X ω₀ Δ hτ hPath hX hQuad hFirst hPair hCenter hCov t s)
+  sorry
 
 theorem kubo_gaussian_covariance_at_zero (ω₀ Δ τ : ℝ) :
     kuboCovarianceKernel ω₀ Δ τ 0 = (1 : ℂ) := by
-  simp [kuboCovarianceKernel, kuboRelaxationEnvelope]
+  sorry
 
 /-! The weak-drive amplitude formulation now closes the remaining link from
 the stationary Kubo covariance to an observable absorption rate. -/
@@ -196,15 +174,7 @@ theorem kubo_parent_weak_drive_absorption_rate
       (∫ ω, (↑(‖a ω ((n : ℝ) + 1)‖ ^ 2) : ℂ) ∂P))
       atTop (𝓝 ((↑(‖g‖ ^ 2) : ℂ) *
         𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν)) := by
-  have hJoint : ∀ n : ℕ, Integrable (fun p : Ω × (ℝ × ℝ) =>
-      demodulatedDipole D ν p.1 p.2.1 * conj (demodulatedDipole D ν p.1 p.2.2))
-      (P.prod ((volume.restrict (Icc 0 ((n : ℝ) + 1))).prod
-        (volume.restrict (Icc 0 ((n : ℝ) + 1))))) := by
-    intro n
-    obtain ⟨B, hB⟩ := hBound n
-    exact demodulated_dipole_kernel_integrable_of_bound _ D ν B (hMeas n) hB
-  exact weak_drive_absorption_rate P D a (kuboCovarianceKernel ω₀ Δ τ) ν g hD
-    (kubo_gaussian_covariance_integrable ω₀ Δ τ hΔ hτ) hInitial hDrive hJoint hStationary
+  sorry
 
 /-! A single parent-level interface packages the Wiener--Khintchine limit with
 the positivity conclusion used for an absorption spectrum.  This is the form
@@ -238,9 +208,6 @@ theorem kubo_parent_gaussian_process_line_shape_and_spectrum
       atTop (𝓝 (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν)) ∧
       (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν).im = 0 ∧
       0 ≤ (𝓕 (kuboCovarianceKernel ω₀ Δ τ) ν).re := by
-  refine ⟨kubo_parent_gaussian_line_shape_from_process P X ω₀ ν Δ τ hΔ hτ hPath hX hQuad
-      hFirst hPair hCenter hCov hMeas hBound, ?_⟩
-  exact kubo_parent_gaussian_spectrum_nonnegative_from_process P X ω₀ ν Δ τ hΔ hτ hPath hX hQuad
-    hFirst hPair hCenter hCov hMeas hBound
+  sorry
 
 end Coelestis.Spectroscopy

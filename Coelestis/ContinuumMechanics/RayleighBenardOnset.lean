@@ -39,8 +39,8 @@ smoothness class is considered.
 
 Proof sketch: necessity is `rayleigh_benard_nondamped_vertical_profile`
 (sine completeness and projection to the characteristic polynomial, then
-FL-46.1 and the FL-40 lower bound). Sufficiency takes k = k_c, where
-q³/k² = 27π⁴/4 (FL-40.3); FL-46.2 gives a real root σ ≥ 0 of the
+FL-45.1 and the FL-40 lower bound). Sufficiency takes k = k_c, where
+q³/k² = 27π⁴/4 (FL-40.3); FL-45.2 gives a real root σ ≥ 0 of the
 characteristic equation, and the realization lemma turns it into a mode.
 The realization lemma computes L sin(πz) = −q sin(πz) and checks the two
 equations, the plate conditions and the regularity directly.

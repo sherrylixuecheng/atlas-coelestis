@@ -7,8 +7,6 @@ import TetraStereo.OneCenter.LocalizedOccurrenceCarrierCoverage
 import TetraStereo.OneCenter.FullStateParentNoninterference
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -717,9 +715,9 @@ theorem toOfficialSourceTree_generatedBy
                   (fun child => child.occurrence.1.node) =
                 (input.intendedLocalizedRerootChildFrames cursor).map
                   (fun frame => frame.node) := by
-            simpa only [List.map_map] using! congrArg
-              (List.map (fun frame : input.LocalizedCIPOccurrenceFrame => frame.node))
-              (input.executableLocalizedRerootChildren_map cursor)
+            have simplified := congrArg (List.map (fun frame : input.LocalizedCIPOccurrenceFrame => frame.node)) (input.executableLocalizedRerootChildren_map cursor)
+            simp only [List.map_map] at simplified ⊢
+            exact simplified
           rw [frames]
           exact input.intendedLocalizedRerootChildFrames_nodes_perm_executable
             cursor derived previous previousEq previousRoot previousAddress previousLength
@@ -735,7 +733,9 @@ theorem toOfficialSourceTree_generatedBy
                   (fun child => child.occurrence.1.node)) := by
             have mapped := sourcePerm.map
               (fun child : input.LocalizedRerootCursor carrierFuel => child.occurrence.1.node)
-            simpa only [List.map_map, childrenEq] using! mapped
+            have simplified := mapped
+            simp only [List.map_map, childrenEq] at simplified ⊢
+            exact simplified
           rw [mappedSource]
           exact childNodesPerm.trans executableNodes
         · apply (OfficialCIPSourceTree.forestGeneratedBy_iff_forall
@@ -808,7 +808,7 @@ theorem localizedCumulativeTreeIncoming_of_realizes
   | mk cursor children sortedChildren childrenComputed sourcePerm childrenRealize ih =>
       rw [localizedCumulativeTreeIncoming_localizedRootTree]
       have cursorIncoming : LocalizedRerootCursorIncomingParent input cursor := by
-        simpa using! rootIncoming
+        exact rootIncoming
       refine ⟨cursorIncoming, ?_⟩
       rw [localizedCumulativeTreeIncomingList_iff_forall]
       intro child childMem

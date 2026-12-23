@@ -3,7 +3,7 @@ import CoelestisStatements.ContinuumMechanics.KolmogorovRadialBalance
 set_option autoImplicit false
 
 /-!
-# Viscous correction to the Kolmogorov four-fifths law (FL-45)
+# Viscous correction to the Kolmogorov four-fifths law (FL-44)
 
 For a stationary homogeneous isotropic model, supply the radial balance with
 viscosity ν, constant energy transfer ε and no scale-dependent forcing correction.

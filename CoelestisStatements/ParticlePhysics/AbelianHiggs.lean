@@ -1,4 +1,4 @@
-import Physlib.Relativity.MinkowskiMatrix
+import CoelestisShared.Physlib.Relativity
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Basic.Complex.Basic

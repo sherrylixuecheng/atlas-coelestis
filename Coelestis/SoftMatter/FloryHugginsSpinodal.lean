@@ -134,7 +134,6 @@ private theorem tangent_curvature_near {n : ℕ} (N : Composition n)
     exact hcont.eventually (lt_mem_nhds (hquad w hwne hw.2))
   filter_upwards [hlocal] with x hx v hv hsum
   let c : ℝ := ‖v‖⁻¹
-  have hc : 0 < c := inv_pos.mpr (norm_pos_iff.mpr hv)
   have hw : c • v ∈ K := by
     constructor
     · simp [norm_smul, c, hv]

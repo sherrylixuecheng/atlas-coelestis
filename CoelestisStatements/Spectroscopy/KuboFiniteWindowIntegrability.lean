@@ -26,6 +26,6 @@ theorem demodulated_dipole_kernel_integrable_of_bound
       conj (demodulatedDipole D ν p.1 p.2.2)‖ ≤ B) :
     Integrable (fun p : Ω × (ℝ × ℝ) =>
       demodulatedDipole D ν p.1 p.2.1 * conj (demodulatedDipole D ν p.1 p.2.2)) μ := by
-  exact Integrable.of_bound hMeas B hBound
+  sorry
 
 end Coelestis.Spectroscopy

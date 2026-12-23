@@ -1,9 +1,10 @@
 import CoelestisStatements.CriticalPhenomena.MerminWagnerTorusFourier
 import CoelestisStatements.CriticalPhenomena.MerminWagnerOperatorModes
 import CoelestisStatements.CriticalPhenomena.MerminWagnerSquareFixedField
+import CertifiedGaps.Transfer.PiTensor
 
 /-!
-# CP-11 · Spin-half square torus and the zero-field magnetization limit
+# CP-91 (part of CP-11) · Spin-half square torus and the zero-field magnetization limit
 
 In a common energy basis the local spin matrices obey the spin commutators
 and the spin-half square identities. Positivity of Hermitian squares
@@ -12,6 +13,15 @@ orthogonality supplies the transverse intensity of the same modes.
 The finite-volume estimate passes to any existing fixed-field
 thermodynamic magnetization limit and forces its zero-field limit to
 vanish. Existence of the fixed-field thermodynamic limit is an input.
+
+`square_spin_half_exists` shows the hypotheses are met by the genuine model:
+spin-½ matrices embedded on each site of `(ZMod L × ZMod L) → Fin 2`, the
+Hamiltonian diagonalized by its eigenvector unitary, and normalized Gibbs weights.
+So the headline theorem applies to the actual square-torus family (owner
+decision 2026-12-22, CP-91).
+
+CP-91.4 (`square_spin_half_pinned`): `X`, `Y`, `Z` are pinned to the Pauli embeddings `σ/2`
+up to one common unitary that diagonalizes the Hamiltonian.
 -/
 
 set_option autoImplicit false
@@ -326,5 +336,98 @@ theorem mw_square_spin_half_zero_field (β : ℝ) (hβ : 0 < β)
       (show 0 ≤ (n : ℝ) - 1 by linarith), Real.pi_gt_three]
   exact ⟨div_pos (by positivity) hden, hfine, hcut,
     mw_square_spin_half_finite (S n b) hβ hb n (Nat.lt_succ_self n)⟩
+
+/-- The genuine spin-½ Heisenberg square torus of side n + 1 in an eigenbasis of its
+Hamiltonian, with normalized Gibbs weights: non-vacuity of `MWSquareSpinHalf`. This
+supplies the family to which `mw_square_spin_half_zero_field` applies. -/
+theorem square_spin_half_exists (n : ℕ) (β b : ℝ) :
+    Nonempty (MWSquareSpinHalf (n + 1) β b (ZMod (n + 1) × ZMod (n + 1) → Fin 2)) := by
+  sorry
+
+/-! ### CP-91.4: the spin operators pinned to Pauli embeddings
+
+`mwPauliSite x A` is the one-site matrix `A` on site `x` of `Λ → Fin 2`, the identity elsewhere;
+the pinned spin operators are `σ^a_x / 2`. `square_spin_half_pinned` gives an instance of
+`MWSquareSpinHalf` whose `X`, `Y`, `Z` are these operators conjugated by one unitary that
+diagonalizes the Hamiltonian. The change of basis is forced by the energy-basis field once
+`L ≥ 2`. Written by Claude Opus 5.5 medium. -/
+
+local notation "Cfg[" L "]" => ZMod L × ZMod L → Fin 2
+
+/-- The Pauli matrix `σˣ`. -/
+noncomputable def mwPauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- The Pauli matrix `σʸ`. -/
+noncomputable def mwPauliY : Matrix (Fin 2) (Fin 2) ℂ := !![0, -Complex.I; Complex.I, 0]
+
+/-- The Pauli matrix `σᶻ`. -/
+noncomputable def mwPauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
+
+section PinnedSites
+
+variable {Λ : Type} [Fintype Λ] [DecidableEq Λ]
+
+/-- The one-site matrix `A` acting on site `x` of `Λ → Fin 2`, the identity elsewhere. -/
+noncomputable def mwPauliSite (x : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  CertifiedGaps.piTensor fun i => if i = x then A else 1
+
+/-- The spin-½ operator `σˣ_x / 2` at site `x`. -/
+noncomputable def mwPinnedSpinX (x : Λ) : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  (1/2 : ℂ) • mwPauliSite x mwPauliX
+
+/-- The spin-½ operator `σʸ_x / 2` at site `x`. -/
+noncomputable def mwPinnedSpinY (x : Λ) : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  (1/2 : ℂ) • mwPauliSite x mwPauliY
+
+/-- The spin-½ operator `σᶻ_x / 2` at site `x`. -/
+noncomputable def mwPinnedSpinZ (x : Λ) : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ :=
+  (1/2 : ℂ) • mwPauliSite x mwPauliZ
+
+/-- Operators on distinct sites commute. -/
+theorem mw_pauli_site_comm {i j : Λ} (hij : i ≠ j) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    mwPauliSite i A * mwPauliSite j B = mwPauliSite j B * mwPauliSite i A := by
+  sorry
+
+/-- A one-site involution stays an involution at every site: `σ² = 1` gives `σ_x² = 1`. -/
+theorem mw_pauli_site_sq (j : Λ) (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A * A = 1) :
+    mwPauliSite j A * mwPauliSite j A = 1 := by
+  sorry
+
+/-- The pinned operators `σ^a_x / 2` satisfy the spin-½ relations used by Mermin–Wagner:
+Hermitian `X`, commuting `X`'s, the on-site commutators and off-site commutation. -/
+theorem mw_pinned_spin_sites :
+    MWSpinSites (mwPinnedSpinX (Λ := Λ)) mwPinnedSpinY mwPinnedSpinZ := by
+  sorry
+
+/-- Each pinned spin component squares to `1/4` at every site. -/
+theorem mw_pinned_spin_square (x : Λ) :
+    mwPinnedSpinX x * mwPinnedSpinX x = (1/4 : ℝ) • (1 : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ) ∧
+    mwPinnedSpinY x * mwPinnedSpinY x = (1/4 : ℝ) • (1 : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ) ∧
+    mwPinnedSpinZ x * mwPinnedSpinZ x = (1/4 : ℝ) • (1 : Matrix (Λ → Fin 2) (Λ → Fin 2) ℂ) := by
+  sorry
+
+end PinnedSites
+
+/-- **CP-91.4.** For every side `n + 1`, `β` and `b`, `MWSquareSpinHalf` has an instance whose
+`X`, `Y`, `Z` are the pinned spin-½ operators `σ^a_x / 2` on the tensor-product space, all
+conjugated by one unitary `U`; the same `U` diagonalizes the pinned Heisenberg Hamiltonian
+with the instance's energies on the diagonal. -/
+theorem square_spin_half_pinned (n : ℕ) (β b : ℝ) :
+    ∃ (S : MWSquareSpinHalf (n + 1) β b (Cfg[n + 1]))
+      (U : Matrix.unitaryGroup (Cfg[n + 1]) ℂ),
+      (∀ x : V[n + 1],
+        S.X x = star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) * mwPinnedSpinX x *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) ∧
+        S.Y x = star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) * mwPinnedSpinY x *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) ∧
+        S.Z x = star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) * mwPinnedSpinZ x *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ)) ∧
+      star (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) *
+          mwSquareSpinHamiltonian (mwPinnedSpinX (Λ := V[n + 1]))
+            (mwPinnedSpinY (Λ := V[n + 1])) (mwPinnedSpinZ (Λ := V[n + 1])) b *
+          (U : Matrix (Cfg[n + 1]) (Cfg[n + 1]) ℂ) =
+        diagonal (fun i => (S.E i : ℂ)) := by
+  sorry
 
 end Coelestis.CriticalPhenomena

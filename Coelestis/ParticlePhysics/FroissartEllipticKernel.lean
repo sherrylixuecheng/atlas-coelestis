@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PP-23 · Lower bound for the elliptic partial-wave kernel
+# PP-21 · Lower bound for the elliptic partial-wave kernel
 
 For nonnegative ellipse parameter α, restrict the Laplace angular
 representation of the Legendre kernel at cosh α to the first third

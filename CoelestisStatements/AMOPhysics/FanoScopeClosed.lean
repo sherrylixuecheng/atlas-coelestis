@@ -2,7 +2,7 @@ import CoelestisStatements.AMOPhysics.FanoLineShape
 import CoelestisStatements.AMOPhysics.FanoChannelElimination
 
 /-!
-# AM-29 scope-closed algebraic Fano profile with finite channels
+# AM-61 · AM-28 scope-closed algebraic Fano profile with finite channels
 
 This statement closes only the normalized one-pole algebra and the finite diagonal
 channel elimination.  The direct amplitude has already been divided out, so the

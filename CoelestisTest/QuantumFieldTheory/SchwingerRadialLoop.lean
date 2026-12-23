@@ -1,10 +1,11 @@
 import Coelestis.QuantumFieldTheory.SchwingerRadialLoop
 
-/-! QF-181 tests. The denominator shift is positive, the cutoff is finite and
+/-! QF-129 tests. The denominator shift is positive, the cutoff is finite and
 nonnegative, and the stated Fourier/angular normalization has the expected
 limit. These checks stay at the prescribed radial-integral level. -/
 
 set_option autoImplicit false
+open Filter Topology
 
 namespace Coelestis.QuantumFieldTheory
 

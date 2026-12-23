@@ -17,7 +17,7 @@ namespace Coelestis.AMOPhysics.Test
 open Matrix Filter Topology Coelestis.AMOPhysics
 
 /-- `z` (hence `V = e z` for real `e`) is Hermitian. -/
-theorem starkZ_isHermitian (a₀ : ℝ) : (starkZ a₀).IsHermitian := by
+private theorem starkZ_isHermitian (a₀ : ℝ) : (starkZ a₀).IsHermitian := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [starkZ, Matrix.conjTranspose_apply]
 
 private theorem sqrt2_inv_sq : ((Real.sqrt 2)⁻¹ : ℂ) * ((Real.sqrt 2)⁻¹ : ℂ) = 1 / 2 := by
@@ -29,7 +29,7 @@ private theorem sqrt2_inv_sq : ((Real.sqrt 2)⁻¹ : ℂ) * ((Real.sqrt 2)⁻¹ 
   rw [sq, h]
 
 /-- The parabolic states are normalized and orthogonal. -/
-theorem parabolic_orthonormal :
+private theorem parabolic_orthonormal :
     star stateSMinusP0 ⬝ᵥ stateSMinusP0 = 1 ∧ star stateSPlusP0 ⬝ᵥ stateSPlusP0 = 1 ∧
       star stateSMinusP0 ⬝ᵥ stateSPlusP0 = 0 := by
   refine ⟨?_, ?_, ?_⟩
@@ -38,23 +38,23 @@ theorem parabolic_orthonormal :
   · simp [stateSMinusP0, stateSPlusP0, dotProduct, Fin.sum_univ_four]
 
 /-- The `(2s − 2p₀)/√2` branch: `ψ(F) = (2s − 2p₀)/√2`, `E(F) = E₂ + 3ea₀F`, an exact eigenpair. -/
-theorem minus_branch_eig (E₂ e a₀ : ℝ) :
+private theorem minus_branch_eig (E₂ e a₀ : ℝ) :
     ∀ᶠ F : ℝ in 𝓝 0, starkH E₂ e a₀ F *ᵥ (fun _ : ℝ => stateSMinusP0) F =
       (fun F : ℝ => (E₂ : ℂ) + 3 * e * a₀ * F) F • (fun _ : ℝ => stateSMinusP0) F :=
   Eventually.of_forall fun F => (stark_first_order_energies E₂ e a₀ F).1
 
 /-- The `2p₊₁` branch: `ψ(F) = 2p₊₁`, `E(F) = E₂`, an exact eigenpair. -/
-theorem p1_branch_eig (E₂ e a₀ : ℝ) :
+private theorem p1_branch_eig (E₂ e a₀ : ℝ) :
     ∀ᶠ F : ℝ in 𝓝 0, starkH E₂ e a₀ F *ᵥ (fun _ : ℝ => state2p1) F =
       (fun _ : ℝ => (E₂ : ℂ)) F • (fun _ : ℝ => state2p1) F :=
   Eventually.of_forall fun F => (stark_first_order_energies E₂ e a₀ F).2.2.1
 
-theorem hasDerivAt_minus (E₂ e a₀ : ℝ) :
+private theorem hasDerivAt_minus (E₂ e a₀ : ℝ) :
     HasDerivAt (fun F : ℝ => (E₂ : ℂ) + 3 * e * a₀ * F) (3 * e * a₀) 0 := by
   have h := ((hasDerivAt_id (0 : ℝ)).ofReal_comp).const_mul (3 * (e : ℂ) * a₀)
   simpa using h.const_add (E₂ : ℂ)
 
-theorem stateSMinusP0_ne_zero : stateSMinusP0 ≠ 0 := by
+private theorem stateSMinusP0_ne_zero : stateSMinusP0 ≠ 0 := by
   intro h; have := congrFun h 0; simp [stateSMinusP0] at this
 
 /-- Non-vacuity and known answer for AM-04.4: the `(2s − 2p₀)/√2` branch satisfies all the

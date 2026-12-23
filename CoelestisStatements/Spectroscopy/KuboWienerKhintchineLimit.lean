@@ -32,6 +32,6 @@ theorem kubo_wiener_khinchin_limit
       (∫ ω, (↑(‖∫ t in Icc 0 ((n : ℝ) + 1),
         demodulatedDipole (kuboPhaseDipole X ω₀) ν ω t‖ ^ 2) : ℂ) ∂P))
       atTop (𝓝 (𝓕 C ν)) := by
-  exact stationary_expected_periodogram_limit P (kuboPhaseDipole X ω₀) C ν hC hJoint hStationary
+  sorry
 
 end Coelestis.Spectroscopy

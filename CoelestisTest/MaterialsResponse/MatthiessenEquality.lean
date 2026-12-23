@@ -18,7 +18,7 @@ example : matthiessenMechanismMobility 2 (fun _ : Fin 3 => (1 : ℝ))
   norm_num [matthiessenMechanismMobility]
 
 /-- Witness: equal unit rates factorize, so the rule holds exactly. -/
-theorem unit_rates_additive :
+private theorem unit_rates_additive :
     1 / matthiessenMobility 1 (fun _ : Fin 3 => (1 : ℝ)) (fun _ (_ : Fin 2) => (1 : ℝ)) =
       ∑ i, 1 / matthiessenMechanismMobility 1 (fun _ : Fin 3 => (1 : ℝ))
         (fun _ (_ : Fin 2) => (1 : ℝ)) i :=

@@ -293,6 +293,9 @@ theorem exists_nonzero_mem_inf_northFixed_of_isRotationInvariant_of_ne_bot
     exact Continuous.subtype_mk hGcont0 fun t =>
       compContinuous_mem_sector (rotation01 t) n g.2
   have hGInt : IntervalIntegrable G volume 0 (2 * Real.pi) := hGcont.intervalIntegrable 0 (2 * Real.pi)
+  -- PORT (rc2): `CompleteSpace (sector n)` is no longer found by instance search; the averages
+  -- below are Bochner integrals in `sector n`, so supply it once here.
+  haveI : CompleteSpace (sector n) := FiniteDimensional.completeSpace ℝ (sector n)
   have hWclosed : IsClosed (W : Set (sector n)) := Submodule.closed_of_finiteDimensional W
   have h0 : volume (Set.Ioc 0 (2 * Real.pi)) ≠ 0 := by
     rw [Real.volume_Ioc]
@@ -315,20 +318,18 @@ theorem exists_nonzero_mem_inf_northFixed_of_isRotationInvariant_of_ne_bot
       rw [intervalIntegral_eq_integral_uIoc]
       simp [hpi]
     rw [hEq]
-    haveI : CompleteSpace (sector n) := FiniteDimensional.completeSpace ℝ (sector n)
     -- PORT (rc2): explicit implicit arguments; unification otherwise times out.
     exact Convex.set_average_mem (E := sector n) (μ := volume) (s := (W : Set (sector n)))
       (t := Set.Ioc 0 (2 * Real.pi)) (f := G) W.convex hWclosed h0 ht hfs hfi
   have havg_eq' : ((avg : sector n) : C(S2, ℝ)) = northAxisAverage (g : C(S2, ℝ)) := by
-    change (sector n).subtypeL (((2 * Real.pi)⁻¹ : ℝ) • ∫ t in 0..2 * Real.pi, G t) =
-      northAxisAverage (g : C(S2, ℝ))
-    unfold northAxisAverage
-    -- PORT (rc2): `CompleteSpace (sector n)` is no longer an instance, and `𝕜` must be given.
-    haveI : CompleteSpace (sector n) := FiniteDimensional.completeSpace ℝ (sector n)
-    -- PORT (rc2): the instance paths no longer match syntactically for `rw`; close by `exact`.
-    rw [ContinuousLinearMap.map_smul]
-    exact congrArg _ (ContinuousLinearMap.intervalIntegral_comp_comm (𝕜 := ℝ)
-      (sector n).subtypeL hGInt).symm
+    -- PORT (rc2): the scalar field of `intervalIntegral_comp_comm` must be named.
+    have hcomm := ContinuousLinearMap.intervalIntegral_comp_comm (𝕜 := ℝ) (sector n).subtypeL hGInt
+    calc ((avg : sector n) : C(S2, ℝ))
+        = ((2 * Real.pi)⁻¹ : ℝ) • (sector n).subtypeL (∫ t in 0..2 * Real.pi, G t) := rfl
+      -- the two `subtypeL` terms differ only in instance paths, so `rw` cannot match them
+      _ = ((2 * Real.pi)⁻¹ : ℝ) • ∫ t in 0..2 * Real.pi, (sector n).subtypeL (G t) :=
+          congrArg _ hcomm.symm
+      _ = northAxisAverage (g : C(S2, ℝ)) := rfl
   refine ⟨avg, havgW, ?_, ?_⟩
   · intro havg0
     apply northAxisAverage_ne_zero_of_northPole_ne_zero hgnorth

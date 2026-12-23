@@ -1,6 +1,6 @@
 import Coelestis.SoftMatter.FrankSaddleSplayBoxZero
 
-/-! PS-15 · Witness for zero-gradient saddle-splay box flux. -/
+/-! PS-74 · Witness for zero-gradient saddle-splay box flux (part of PS-15). -/
 
 set_option autoImplicit false
 open Matrix MeasureTheory Set

@@ -33,4 +33,11 @@ example (C M : ℝ) (hMass : 0 < M) :
     dynamicalMatrix (chainΦ C) (fun _ => M) (fun _ => 0) ((), 0) ((), 0) = 0 := by
   simpa [monatomicOmegaSq_zone_centre] using chain_dynamicalMatrix C M 0 hMass ((), 0) ((), 0)
 
+/-- Known answer at the zone boundary: for `C = 3`, `M = 2`, `q = π` the dynamical matrix
+is `(4·3/2) sin²(π/2) = 6`. -/
+example : dynamicalMatrix (chainΦ 3) (fun _ => (2 : ℝ)) (fun _ => Real.pi) ((), 0) ((), 0) = 6 := by
+  rw [chain_dynamicalMatrix 3 2 Real.pi (by norm_num), monatomicOmegaSq]
+  rw [show Real.pi * 1 / 2 = Real.pi / 2 by ring, Real.sin_pi_div_two]
+  norm_num
+
 end Coelestis.SolidState.LatticeTest

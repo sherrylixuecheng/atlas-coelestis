@@ -1,14 +1,14 @@
-import CoelestisStatements.QuantumInformation.RelativeEntropyDataProcessing
+import Coelestis.QuantumInformation.RelativeEntropyDataProcessing
 
-/-! QI-123 · The identity channel satisfies the hypotheses; known answers for the operator sum and
-for `D(ρ ‖ ρ)`. -/
+/-! QI-123 · The identity channel satisfies the hypotheses; known answers for the operator sum,
+for `D(ρ ‖ ρ)` and for the Stinespring isometry of the identity channel. -/
 
 set_option autoImplicit false
 open ContinuousLinearMap
 namespace Coelestis.QuantumInformation
 
 /-- The one-element Kraus family `{1}` is complete. -/
-theorem identityKraus_complete {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+private theorem identityKraus_complete {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] :
     ∑ _k : Unit, (1 : E →L[ℂ] E).adjoint ∘L (1 : E →L[ℂ] E) = 1 := by
   simp only [Finset.univ_unique, Finset.sum_singleton, ContinuousLinearMap.adjoint_one]
@@ -43,5 +43,35 @@ example :
   krausSum_hasSupportLE (fun _ : Unit => (1 : ℂ →L[ℂ] ℂ)) identityKraus_complete
     (nonneg_iff_isPositive.mp (isStrictlyPositive_one (A := ℂ →L[ℂ] ℂ)).nonneg)
     (HasSupportLE.of_isStrictlyPositive isStrictlyPositive_one)
+
+/-- Known answer: the Stinespring dilation of the identity channel on `ℂ` is an isometry,
+`V† V = 1`. -/
+example :
+    (krausStinespring (fun _ : Unit => (1 : ℂ →L[ℂ] ℂ))).adjoint ∘L
+        krausStinespring (fun _ : Unit => (1 : ℂ →L[ℂ] ℂ)) = 1 :=
+  krausStinespring_isometry (fun _ : Unit => (1 : ℂ →L[ℂ] ℂ)) identityKraus_complete
+
+/-- A two-element Kraus family with amplitudes `3/5`, `4/5` is complete. -/
+private theorem scalarKraus_complete :
+    ∑ k : Fin 2, (![(3 / 5 : ℂ) • (1 : ℂ →L[ℂ] ℂ), (4 / 5 : ℂ) • 1] k).adjoint ∘L
+      (![(3 / 5 : ℂ) • (1 : ℂ →L[ℂ] ℂ), (4 / 5 : ℂ) • 1] k) = 1 := by
+  ext
+  simp [Fin.sum_univ_two, map_smulₛₗ, ContinuousLinearMap.adjoint_one, map_div₀, map_ofNat]
+  norm_num
+
+/-- Known answer: the two-outcome Stinespring dilation `ℂ → ℂ ⊗ ℂ²` is an isometry. -/
+example :
+    (krausStinespring ![(3 / 5 : ℂ) • (1 : ℂ →L[ℂ] ℂ), (4 / 5 : ℂ) • 1]).adjoint ∘L
+        krausStinespring ![(3 / 5 : ℂ) • (1 : ℂ →L[ℂ] ℂ), (4 / 5 : ℂ) • 1] = 1 :=
+  krausStinespring_isometry _ scalarKraus_complete
+
+/-- Data processing through the two-element family (main theorem with this family). -/
+example :
+    quantumRelativeEntropy
+        (krausSumₗ ![(3 / 5 : ℂ) • (1 : ℂ →L[ℂ] ℂ), (4 / 5 : ℂ) • 1] 1)
+        (krausSumₗ ![(3 / 5 : ℂ) • (1 : ℂ →L[ℂ] ℂ), (4 / 5 : ℂ) • 1] 1) ≤
+      quantumRelativeEntropy (1 : ℂ →L[ℂ] ℂ) 1 :=
+  quantumRelativeEntropy_krausSum_le _ scalarKraus_complete isStrictlyPositive_one
+    isStrictlyPositive_one
 
 end Coelestis.QuantumInformation

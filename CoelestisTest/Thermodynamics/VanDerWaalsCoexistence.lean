@@ -10,6 +10,8 @@ tests check that the hypotheses `0 < b`, `0 < RT`, `b < v_l < v_g` and equal pre
 together, and that the theorems reject configurations that are not coexistence pairs.
 -/
 
+set_option autoImplicit false
+
 open Coelestis.Thermodynamics
 
 /-- Known answer: the critical isotherm passes through `(v_c, p_c) = (3, 1)`. -/
@@ -32,6 +34,13 @@ example : ¬ IsVdwMaxwellPair 27 1 6 (3 / 2) 3 0 := fun h =>
 example (vl vg p : ℝ) : ¬ IsVdwMaxwellPair 27 1 8 vl vg p :=
   vdw_no_maxwell_pair_of_supercritical (by norm_num) (by norm_num) (by norm_num)
 
-/-- Uniqueness specializes to a pair compared with itself. -/
-example (vl vg p : ℝ) (h : IsVdwMaxwellPair 27 1 6 vl vg p) : vl = vl ∧ vg = vg ∧ p = p :=
-  vdw_maxwell_pair_unique (by norm_num) (by norm_num) h h
+/-- Known answer for `IsVdwMaxwellPair`: the ordering `v_l < v_g` is part of the definition,
+so swapping the two equal-pressure volumes is rejected. -/
+example : ¬ IsVdwMaxwellPair 27 1 6 3 (3 / 2) 0 := fun h => by
+  have := h.2.1
+  norm_num at this
+
+/-- Uniqueness: two Maxwell pairs on the same subcritical isotherm agree. -/
+example (vl vg p vl' vg' p' : ℝ) (h : IsVdwMaxwellPair 27 1 6 vl vg p)
+    (h' : IsVdwMaxwellPair 27 1 6 vl' vg' p') : vl = vl' ∧ vg = vg' ∧ p = p' :=
+  vdw_maxwell_pair_unique (by norm_num) (by norm_num) h h'

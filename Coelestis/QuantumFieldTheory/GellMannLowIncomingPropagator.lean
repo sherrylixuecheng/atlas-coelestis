@@ -1,7 +1,7 @@
-import Coelestis.QuantumFieldTheory.GellMannLowFreeEvolution
+import CoelestisShared.GellMannLowFreeEvolution
 
 /-!
-# QF-31 · Incoming Gell-Mann–Low propagator from the switched dynamics
+# QF-91 · Incoming Gell-Mann–Low propagator from the switched dynamics
 
 Units with ħ = 1. Let `H₀` and `V` be bounded operators on a complex Hilbert space `E`,
 with `H₀` self-adjoint. Finite-dimensional spaces, where `E →L[ℂ] E` is the matrix algebra, are
@@ -25,7 +25,7 @@ with `‖A t‖ ≤ M exp (ε t)`:
 (`gellMannLow_incoming_identity`). The proof uses the shift `τ = log g / ε`. This shift turns coupling `g`
 at time `t` into coupling `1` at time `t + τ`. So `S_g = e^{-i H₀ τ} U₁(τ, -∞) e^{i H₀ τ}`, where `U₁`
 is the unit-coupling propagator of the ramp `exp (ε t)`. At `g = 1` this is the exact switching
-identity that the endpoint theorem QF-137 takes as an input.
+identity that the endpoint theorem QF-85 takes as an input.
 
 Not covered:
 - nondegeneracy of `Φ₀` and the limit `ε → 0` of the overlap-normalized state;
@@ -33,7 +33,7 @@ Not covered:
 - identification of the limit with the interacting ground state;
 - unbounded Hamiltonians and field-theoretic versions.
 
-Catalogue: QF-31.
+Catalogue: QF-91.
 -/
 
 set_option autoImplicit false
@@ -42,6 +42,8 @@ open Filter Set NormedSpace
 open scoped Topology NNReal
 
 namespace Coelestis.QuantumFieldTheory
+
+open CoelestisShared.GellMannLowFreeEvolution
 
 section Abstract
 
@@ -367,10 +369,6 @@ section Concrete
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
-/-- Free evolution `exp (i t H₀)`. -/
-noncomputable def freeEvolution (H₀ : E →L[ℂ] E) (t : ℝ) : E →L[ℂ] E :=
-  NormedSpace.exp (t • (Complex.I • H₀))
-
 /-- Interaction picture `V_I(t) = exp (i t H₀) V exp (-i t H₀)`. -/
 noncomputable def interactionPicture (H₀ V : E →L[ℂ] E) (t : ℝ) : E →L[ℂ] E :=
   freeEvolution H₀ t * V * freeEvolution H₀ (-t)
@@ -383,31 +381,9 @@ noncomputable def switchedGenerator (H₀ V : E →L[ℂ] E) (ε g t : ℝ) : E 
 private noncomputable def rampGenerator (H₀ V : E →L[ℂ] E) (ε t : ℝ) : E →L[ℂ] E :=
   (-(Complex.I * ((Real.exp (ε * t) : ℝ) : ℂ))) • interactionPicture H₀ V t
 
-private lemma freeEvolution_add (H₀ : E →L[ℂ] E) (a b : ℝ) :
-    freeEvolution H₀ (a + b) = freeEvolution H₀ a * freeEvolution H₀ b :=
-  GellMannLowFreeEvolution.evolution_add H₀ a b
-
-private lemma freeEvolution_zero (H₀ : E →L[ℂ] E) : freeEvolution H₀ 0 = 1 :=
-  GellMannLowFreeEvolution.evolution_zero H₀
-
-private lemma freeEvolution_neg_mul (H₀ : E →L[ℂ] E) (a : ℝ) :
-    freeEvolution H₀ (-a) * freeEvolution H₀ a = 1 :=
-  GellMannLowFreeEvolution.evolution_neg_mul H₀ a
-
-private lemma freeEvolution_continuous (H₀ : E →L[ℂ] E) : Continuous (freeEvolution H₀) :=
-  GellMannLowFreeEvolution.evolution_continuous H₀
-
-private lemma freeEvolution_hasDerivAt (H₀ : E →L[ℂ] E) (t : ℝ) :
-    HasDerivAt (freeEvolution H₀) (freeEvolution H₀ t * (Complex.I • H₀)) t :=
-  GellMannLowFreeEvolution.evolution_hasDerivAt H₀ t
-
-private lemma commute_freeEvolution (H₀ : E →L[ℂ] E) (t : ℝ) :
-    Commute (Complex.I • H₀) (freeEvolution H₀ t) :=
-  GellMannLowFreeEvolution.commute_evolution H₀ t
-
 private lemma norm_freeEvolution [Nontrivial E] (H₀ : E →L[ℂ] E) (hH₀ : IsSelfAdjoint H₀) (t : ℝ) :
     ‖freeEvolution H₀ t‖ = 1 :=
-  CStarRing.norm_of_mem_unitary (GellMannLowFreeEvolution.evolution_mem_unitary H₀ hH₀ t)
+  CStarRing.norm_of_mem_unitary (freeEvolution_mem_unitary H₀ hH₀ t)
 
 private lemma norm_interactionPicture_le [Nontrivial E] (H₀ V : E →L[ℂ] E)
     (hH₀ : IsSelfAdjoint H₀) (t : ℝ) : ‖interactionPicture H₀ V t‖ ≤ ‖V‖ := by

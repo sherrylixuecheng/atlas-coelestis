@@ -1,7 +1,7 @@
 import Coelestis.StatMech.MolecularEquilibriumConstant
 
 /-!
-# Tests for SM-101 · Equilibrium constant from molecular partition functions
+# Tests for SM-39 · Equilibrium constant from molecular partition functions
 
 Isomerization `A ⇌ B` (`ν_A = −1`, `ν_B = +1`) of two-level molecules. Species `A` has levels
 `0, a` and species `B` has levels `0, b`, measured from their reference energies `E_A, E_B`.

@@ -1,3 +1,4 @@
+import CoelestisShared.RealElementary
 import ChemPaperLib.OrganicAndInorganic.CoordinationChemistry
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.DeriveFintype
@@ -102,7 +103,6 @@ def tetrahedral : Fin 4 → Fin 3 → ℝ :=
 def squarePlanar : Fin 4 → Fin 3 → ℝ :=
   ![![1, 0, 0], ![-1, 0, 0], ![0, 1, 0], ![0, -1, 0]]
 
-private theorem sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
 
 private theorem sum_dOrbital (f : DOrbital → ℝ) :
     ∑ i, f i = f .z2 + f .x2y2 + f .xy + f .xz + f .yz := by
@@ -114,7 +114,7 @@ orbitals add up to one. -/
 theorem sigmaFactor_sum_sq (v : Fin 3 → ℝ) (hUnit : v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 = 1) :
     ∑ i, sigmaFactor i v ^ 2 = 1 := by
   rw [sum_dOrbital]
-  simp only [sigmaFactor, mul_pow, div_pow, sqrt3_sq]
+  simp only [sigmaFactor, mul_pow, div_pow, CoelestisShared.RealElementary.sqrt_three_sq]
   have hz : v 2 ^ 2 = 1 - v 0 ^ 2 - v 1 ^ 2 := by linarith
   rw [hz]; ring
 
@@ -149,7 +149,7 @@ theorem aom_tetrahedral (eσ : ℝ) :
     aomEnergy eσ tetrahedral .z2 = 0 ∧ aomEnergy eσ tetrahedral .x2y2 = 0 ∧
       aomEnergy eσ tetrahedral .xy = 4 / 3 * eσ ∧ aomEnergy eσ tetrahedral .xz = 4 / 3 * eσ ∧
       aomEnergy eσ tetrahedral .yz = 4 / 3 * eσ := by
-  have h3 : (Real.sqrt 3)⁻¹ ^ 2 = 1 / 3 := by rw [inv_pow, sqrt3_sq]; norm_num
+  have h3 : (Real.sqrt 3)⁻¹ ^ 2 = 1 / 3 := by rw [inv_pow, CoelestisShared.RealElementary.sqrt_three_sq]; norm_num
   simp only [aomEnergy, Fin.sum_univ_four, tetrahedral, sigmaFactor]
   simp [h3]
   norm_num [mul_comm]

@@ -26,25 +26,25 @@ open Coelestis.Electromagnetism MeasureTheory Set
 noncomputable section
 
 /-- Homogeneous medium of index `c`. -/
-def homog (c : ℝ) : ℝ → (Fin 2 → ℝ) → ℝ := fun _ _ => c
+private def homog (c : ℝ) : ℝ → (Fin 2 → ℝ) → ℝ := fun _ _ => c
 
 /-- Free propagation over distance `z` in the homogeneous medium. -/
-def freeRay (c z : ℝ) (w : RayPhase) : RayPhase :=
+private def freeRay (c z : ℝ) (w : RayPhase) : RayPhase :=
   (w.1 + (z / Real.sqrt (c ^ 2 - dirSq w.2)) • w.2, w.2)
 
-theorem homog_contDiff (c : ℝ) : ∀ z, ContDiff ℝ 2 (homog c z) := fun _ => contDiff_const
+private theorem homog_contDiff (c : ℝ) : ∀ z, ContDiff ℝ 2 (homog c z) := fun _ => contDiff_const
 
-theorem fderiv_homog (c z : ℝ) (x : Fin 2 → ℝ) : fderiv ℝ (homog c z) x = 0 :=
+private theorem fderiv_homog (c z : ℝ) (x : Fin 2 → ℝ) : fderiv ℝ (homog c z) x = 0 :=
   fderiv_const_apply c
 
 /-- Known answer: straight rays in a homogeneous medium. -/
-theorem rayField_homog {c z : ℝ} {w : RayPhase} (hw : dirSq w.2 < c ^ 2) :
+private theorem rayField_homog {c z : ℝ} {w : RayPhase} (hw : dirSq w.2 < c ^ 2) :
     rayField (homog c) z w = (fun i => w.2 i / Real.sqrt (c ^ 2 - dirSq w.2), 0) := by
   rw [rayField_apply (homog_contDiff c) hw]
   ext i <;> simp [homog, fderiv_homog]
 
 /-- The free-propagation flow is a ray flow (non-vacuity of `RayFlow`). -/
-def freeFlow (c : ℝ) (hc : 0 < c) : RayFlow (homog c) where
+private def freeFlow (c : ℝ) (hc : 0 < c) : RayFlow (homog c) where
   Φ := freeRay c
   U := {w | dirSq w.2 < c ^ 2}
   isOpen_U := isOpen_lt (continuous_dirSq.comp continuous_snd) continuous_const
@@ -82,7 +82,7 @@ def freeFlow (c : ℝ) (hc : 0 < c) : RayFlow (homog c) where
     intro z w hw
     simpa [homog] using hc
 
-theorem freeRay_injective (c z : ℝ) : Function.Injective (freeRay c z) := by
+private theorem freeRay_injective (c z : ℝ) : Function.Injective (freeRay c z) := by
   rintro ⟨x, p⟩ ⟨x', p'⟩ h
   simp only [freeRay, Prod.mk.injEq] at h
   obtain ⟨h1, rfl⟩ := h
@@ -124,9 +124,9 @@ example {c : ℝ} (hc : 0 < c) {S : Set RayPhase} (hS : MeasurableSet S) :
   rw [volume_toOptical_image (differentiable_const c) (fun _ => hc) hS, setLIntegral_const]
 
 /-- Linear gradient index `n(x, y) = 2 + x`. -/
-def gradIndex : ℝ → (Fin 2 → ℝ) → ℝ := fun _ x => 2 + x 0
+private def gradIndex : ℝ → (Fin 2 → ℝ) → ℝ := fun _ x => 2 + x 0
 
-theorem gradIndex_contDiff : ∀ z, ContDiff ℝ 2 (gradIndex z) := fun _ => by
+private theorem gradIndex_contDiff : ∀ z, ContDiff ℝ 2 (gradIndex z) := fun _ => by
   unfold gradIndex; fun_prop
 
 /-- Known answer: an axial ray at the origin in the gradient `n = 2 + x` bends towards `+x`:

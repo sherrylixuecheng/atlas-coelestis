@@ -2,7 +2,7 @@ import Coelestis.SoftMatter.IdealChainGyration
 import Mathlib.Analysis.InnerProductSpace.l2Space
 
 /-!
-# Tests for PS-107 · Radius of gyration of the ideal chain
+# Tests for PS-36 · Radius of gyration of the ideal chain
 
 1. **The hypotheses can hold together** (the statements are not vacuous): a deterministic chain
    (`μ` a point mass on `Unit`) whose bonds are the orthonormal unit vectors of `ℓ²(ℕ)` has
@@ -23,10 +23,10 @@ open scoped RealInnerProductSpace
 /-! ### Orthonormal-bond chain in `ℓ²(ℕ)` -/
 
 /-- Bond `i` is the `i`-th unit vector of `ℓ²(ℕ)`. -/
-noncomputable def gyrBond : ℕ → Unit → lp (fun _ : ℕ => ℝ) 2 :=
+private noncomputable def gyrBond : ℕ → Unit → lp (fun _ : ℕ => ℝ) 2 :=
   fun i _ => lp.single 2 i (1 : ℝ)
 
-lemma gyrBond_corr (i j : ℕ) :
+private lemma gyrBond_corr (i j : ℕ) :
     ∫ ω, ⟪gyrBond i ω, gyrBond j ω⟫ ∂(Measure.dirac ()) = if i = j then (1 : ℝ) ^ 2 else 0 := by
   rw [integral_dirac]
   simp only [gyrBond, lp.inner_single_left, lp.single_apply]
@@ -34,7 +34,7 @@ lemma gyrBond_corr (i j : ℕ) :
   · subst hij; simp
   · simp [hij, Ne.symm hij]
 
-lemma gyrBond_int (i j : ℕ) :
+private lemma gyrBond_int (i j : ℕ) :
     Integrable (fun ω => ⟪gyrBond i ω, gyrBond j ω⟫) (Measure.dirac ()) :=
   Integrable.of_finite
 

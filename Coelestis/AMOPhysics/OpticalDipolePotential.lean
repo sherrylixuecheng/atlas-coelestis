@@ -4,17 +4,17 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
-# AM-19 supplement · Optical dipole potential: red detuning attracts to intensity maxima
+# AM-18 supplement · Optical dipole potential: red detuning attracts to intensity maxima
 
 **Theory.** A two-level atom in a far- or near-detuned light field acquires the ground-state
-light shift `U = lightShift Δ Ω` of AM-19.5 (exact dressed energy
-`(−Δ ∓ √(Δ² + Ω²))/2`, `≈ Ω²/(4Δ)` for `|Δ| ≫ |Ω|` by AM-19.6). When the Rabi frequency
+light shift `U = lightShift Δ Ω` of AM-18.5 (exact dressed energy
+`(−Δ ∓ √(Δ² + Ω²))/2`, `≈ Ω²/(4Δ)` for `|Δ| ≫ |Ω|` by AM-18.6). When the Rabi frequency
 varies in space, `Ω² ∝ I(x)`, this shift is the optical dipole potential. For red detuning
 (`Δ = ω_L − ω₀ < 0`) it is negative and strictly decreasing in `Ω²`, so the atom is attracted to
 intensity maxima; for blue detuning it is positive and increasing, so the atom is repelled. The
 dipole force `−dU/dx = Ω Ω'/(2√(Δ² + Ω²))` (red) points up the intensity gradient.
 
-**Setting.** AM-19's rotating-wave conventions: `ħ = 1`, real Rabi frequency `Ω`, detuning
+**Setting.** AM-18's rotating-wave conventions: `ħ = 1`, real Rabi frequency `Ω`, detuning
 `Δ = ω_L − ω₀`, ground-state shift `lightShift Δ Ω` (`λ₊` for `Δ ≥ 0`, `λ₋` for `Δ < 0`).
 A spatial profile is any function `Ω : X → ℝ` (adiabatic following of the dressed ground
 state is assumed: the potential is the dressed energy evaluated pointwise).
@@ -29,7 +29,7 @@ spatial coordinate for the force.
 (`1/(ω_L + ω₀)`) term of the full dipole potential, multi-level and polarization-dependent
 shifts, non-adiabatic motion and the derivation `Ω² ∝ I` from the dipole matrix element.
 
-Catalogue parent AM-19 (extends AM-19.5 and AM-19.6). Written by Claude Opus 5.5 medium.
+Catalogue parent AM-18 (extends AM-18.5 and AM-18.6). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

@@ -2,11 +2,11 @@ import Coelestis.MaterialsResponse.WeissMolecularField
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
-# MR-31 · Néel two-sublattice mean-field antiferromagnet (proof)
+# MR-30 · Néel two-sublattice mean-field antiferromagnet (proof)
 
 Proofs of the statements in `CoelestisStatements/MaterialsResponse/NeelAntiferromagnet.lean`,
 under the same names. Normalization: `n / 2` spin-½ moments `μ` per volume on each sublattice,
-local fields `H − γ M_B` and `H − γ M_A`, `C = n μ² / k_B`, `T_N = γ C / 2`. Catalogue id MR-31.
+local fields `H − γ M_B` and `H − γ M_A`, `C = n μ² / k_B`, `T_N = γ C / 2`. Catalogue id MR-30.
 
 **Proof sketch.**
 * *Néel temperature.* With `M_B = −M_A = −m` and `H = 0`, the `A` equation is MR-04's Weiss

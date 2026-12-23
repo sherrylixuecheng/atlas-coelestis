@@ -20,3 +20,16 @@ example :
   norm_num [betheLineHamiltonian, h, Fin.sum_univ_one]
 
 end Coelestis.CondensedMatter
+
+namespace BLTest
+open Coelestis.CondensedMatter
+
+-- Two magnons z = (2, 3) at separated sites (0, 5): eigenvalue (2 + 1/2 - 2) + (3 + 1/3 - 2) = 11/6.
+example : betheLineHamiltonian (betheBulkWave ![2, 3] (betheScatteringAmplitude ![2, 3])) ![0, 5] =
+    11 / 6 * betheBulkWave ![2, 3] (betheScatteringAmplitude ![2, 3]) ![0, 5] := by
+  rw [bethe_line_hamiltonian_wave ![2, 3] (fun i => by fin_cases i <;> norm_num) ![0, 5]]
+  congr 1
+  simp [Fin.sum_univ_two]
+  norm_num
+
+end BLTest

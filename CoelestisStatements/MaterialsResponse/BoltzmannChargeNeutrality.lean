@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 
 /-!
-# Unique Fermi level from nondegenerate carrier neutrality (MR-26)
+# Unique Fermi level from nondegenerate carrier neutrality (MR-25)
 
 In the fully ionized nondegenerate model, electron and hole densities are
 nᵢ exp((E−Eᵢ)/θ) and nᵢ exp((Eᵢ−E)/θ), with θ = kBT > 0. Here N is

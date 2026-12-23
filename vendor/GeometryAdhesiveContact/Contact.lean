@@ -362,7 +362,7 @@ theorem endpoint_angle_quadratic_limit (R : ℝ) :
     · have hc : Continuous (fun t : ℝ => t/2) := by fun_prop
       simpa using (hc.continuousAt (x := (0:ℝ))).continuousWithinAt (s := Ioi (0:ℝ)) |>.tendsto
     · filter_upwards [self_mem_nhdsWithin] with t ht
-      exact div_pos (mem_Ioi.mp ht) (show (0 : ℝ) < 2 from zero_lt_two)
+      exact div_pos (mem_Ioi.mp ht) two_pos
   have H := ((hsin.comp hhalf).pow 2).const_mul (R/2)
   simp only [one_pow, mul_one] at H
   apply H.congr'

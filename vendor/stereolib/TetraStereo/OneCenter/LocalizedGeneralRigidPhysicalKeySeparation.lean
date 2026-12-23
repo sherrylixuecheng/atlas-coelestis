@@ -5,8 +5,6 @@ import TetraStereo.OneCenter.LocalizedGeneralRigidPhysicalBranchInverse
 import TetraStereo.OneCenter.LocalizedPhysicalDomainAdapters
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -300,10 +298,14 @@ theorem actualFrameCompoundTie_physicalProperTransport_generalRigid
     rw [Equiv.symm_apply_apply]
   have realizesL' : LocalizedCumulativeTreeRealizes input.certified
       (ActualReaderPhysicalBranchInverse.dependencyReader input c) tL := by
-    simpa [ActualReaderPhysicalBranchInverse.dependencyReader, actualPhysicalView] using! realizesL
+    have simplified := realizesL
+    simp [ActualReaderPhysicalBranchInverse.dependencyReader, actualPhysicalView] at simplified ⊢
+    exact simplified
   have realizesR' : LocalizedCumulativeTreeRealizes input.certified
       (ActualReaderPhysicalBranchInverse.dependencyReader input c) tR := by
-    simpa [ActualReaderPhysicalBranchInverse.dependencyReader, actualPhysicalView] using! realizesR
+    have simplified := realizesR
+    simp [ActualReaderPhysicalBranchInverse.dependencyReader, actualPhysicalView] at simplified ⊢
+    exact simplified
   have labelsSame : ∀ (path : List Nat)
       (nodeL nodeR : LocalizedCumulativeDecoratedTree input.certified
         (LocalizedUniversalReference.carrierFuel input)),

@@ -1,7 +1,7 @@
 import CoelestisStatements.AMOPhysics.FanoLineShape
 
 /-!
-# AM-29 · Real Fano parameter from an elastic background phase
+# AM-28 · Real Fano parameter from an elastic background phase
 
 For an elastic one-channel scattering matrix, multiply the unit-modulus
 background by the single Breit–Wigner factor. Divide the scattering

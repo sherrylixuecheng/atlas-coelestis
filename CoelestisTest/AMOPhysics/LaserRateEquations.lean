@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.LaserRateEquations
 
 /-!
-# Tests for AM-30 · Laser rate equations
+# Tests for AM-29 · Laser rate equations
 
 Known answers with `G = τ_c = τ = 1`: threshold inversion `N_th = 1`, threshold pump `R_th = 1`,
 and at pump `R = 3` the lasing photon number is `2`, with `(1, 2)` a steady state. Non-vacuity:

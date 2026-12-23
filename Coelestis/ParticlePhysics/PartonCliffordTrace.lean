@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# PP-24 · Four-dimensional vector-current spin trace
+# PP-22 · Four-dimensional vector-current spin trace
 
 The Clifford anticommutators and cyclicity of matrix trace imply the
 two- and four-factor traces. Specializing the four-factor expression to

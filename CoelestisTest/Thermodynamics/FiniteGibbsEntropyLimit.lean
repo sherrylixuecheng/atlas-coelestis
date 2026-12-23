@@ -19,4 +19,19 @@ example : Tendsto (finiteGibbsEntropy (fun b : Bool => if b then 1 else 0)) atTo
   rw [hcard, Nat.cast_one, Real.log_one] at h
   exact h
 
+/-- A doubly degenerate ground level: energies `(0, 0, 2)` give the residual entropy `log 2`
+(third law with ground-state degeneracy two). -/
+example : Tendsto (finiteGibbsEntropy ![(0 : ℝ), 0, 2]) atTop (𝓝 (Real.log 2)) := by
+  have h := finite_gibbs_entropy_tendsto ![(0 : ℝ), 0, 2]
+    (by intro i; fin_cases i <;> norm_num) ⟨0, rfl⟩
+  have he : Finset.univ.filter (fun j : Fin 3 => ![(0 : ℝ), 0, 2] j = 0) = {0, 1} := by
+    ext j
+    fin_cases j <;> simp
+  rw [he, Finset.card_pair (by decide)] at h
+  simpa using h
+
+/-- Known answer at infinite temperature `β = 0`: each of three levels has probability `1/3`. -/
+example : finiteGibbsProbability ![(0 : ℝ), 0, 2] 0 2 = 1 / 3 := by
+  norm_num [finiteGibbsProbability, Fin.sum_univ_three]
+
 end Coelestis.Thermodynamics

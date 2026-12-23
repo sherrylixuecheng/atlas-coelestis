@@ -5,7 +5,7 @@ import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Complex.RealDeriv
 
 /-!
-# BS-18 · Wannier–Stark ladder and Bloch oscillations of a tight-binding chain (statement)
+# BS-24 · Wannier–Stark ladder and Bloch oscillations of a tight-binding chain (statement)
 
 **Theory.** A single tight-binding band on a chain with lattice constant `a`, nearest-neighbour
 hopping `t` and site energy `E₀`, in a uniform field `F` acting on a charge `e`, has the
@@ -63,7 +63,10 @@ of the ladder in the continuum.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SolidElectronic/WannierStark.lean` under the same names.
-Catalogue id BS-18.
+Catalogue id BS-24 (scoped result for BS-17). Several items in the "Not covered" list
+above are now covered by separate entries: summability (BS-43), orthogonality (BS-44),
+normalisation and Hilbert-basis completeness (BS-30, BS-45), and the acceleration theorem and
+semiclassical amplitude (BS-46).
 -/
 
 namespace Coelestis.SolidElectronic

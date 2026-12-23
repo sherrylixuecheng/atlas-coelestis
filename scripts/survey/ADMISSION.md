@@ -59,7 +59,7 @@ An import path establishes a file dependency, not logical necessity for every th
 
 ### Workspace audit
 
-Run `python3.13 scripts/check_vendor_imports.py --report build/vendor-imports.tsv`
+Run `python3.11 scripts/check_vendor_imports.py --report build/vendor-imports.tsv`
 with the pinned Lean toolchain on PATH. This also runs in `scripts/check.sh --lean`.
 The audit parses headers without executing vendored code. It rejects duplicate imports,
 unreferenced files, modules reachable only through the import root, and redundant
@@ -124,7 +124,7 @@ import entries, source records and pre-review records.
 Run the catalogue, proposition history and relevant build checks. While work runs in
 parallel, do not generate the shared proof snapshot and do not commit on your own.
 
-At the end of each batch, run `python3.13 scripts/survey/merge_screen.py` and check the
+At the end of each batch, run `python3.11 scripts/survey/merge_screen.py` and check the
 [exported Lean libraries](../../census/survey/used-libraries.csv) against the pinned commits.
 The original repository, licence and version are maintained in the source register, and
 search evidence in the per-field tables. Used libraries with no search record are added to
@@ -221,7 +221,7 @@ Run offline tests with `python3 -m unittest discover -s tests -p test_admit.py`.
 |---|---|---|
 | FL-26 | Existence and uniqueness for the Blasius boundary value problem on a half-line | [BlasiusWeyl](blasius.toml) |
 | BC-13 | Wyman linkage integral. The steady-state diffusion formula from the same source is already covered by CE-06.5 | [Chemlib](chemlib-wyman.toml) |
-| CD-27 | Fourth-order spectral moments of the projected Hubbard model on a finite square torus | [HubbardMoments](hubbard.toml) |
+| CD-26 | Fourth-order spectral moments of the projected Hubbard model on a finite square torus | [HubbardMoments](hubbard.toml) |
 | KN-15 | Four positive steady states and their linear stability for a specified seven-reaction network | [ZeroOneCRNT](zeroone-crnt.toml) |
 | EA-26 | One-sided instability of a constant-load phase-field model along a specific cosine perturbation | [LeanPF](leanpf.toml) |
 | EA-27 | Crack speed and threshold for a harmonic elastic continuum rod. The parameter special case of the discrete chain is not yet imported | [LatticeFracture](fracture.toml) |
@@ -241,7 +241,7 @@ a fixed spin component is nonzero almost everywhere for at least one state.
 See the [three dependency ports](../../vendor/FormalChemPDE/PORTING.md). Neither selected
 declaration was edited. Build the selection with `lake build FormalChemPDE CoelestisImports`.
 
-**Manual ports.** [CD-28](fermionic.toml) records upstream declarations. Its
+**Manual ports.** [CD-27](fermionic.toml) records upstream declarations. Its
 dependencies required proof adaptations, so this recipe cannot replay the entire port
 through the unchanged-source workflow. See the exact edits for
 [FermionicLean](../../vendor/FermionicLean/PORTING.md). QI-06 was also ported by hand; its
@@ -272,7 +272,7 @@ modules from LinearAQFT, LocalAlgebrasLean and BosonicLean. The added BosonicLea
 
 ### 工作区审计
 
-固定 Lean 工具链在 PATH 时，运行 `python3.13 scripts/check_vendor_imports.py --report build/vendor-imports.tsv`；`scripts/check.sh --lean` 也执行此检查。审计只解析文件头，不执行第三方代码，拒绝重复导入、无引用文件、仅经导入根可达的模块，以及并非目录锚点的冗余直接导入。
+固定 Lean 工具链在 PATH 时，运行 `python3.11 scripts/check_vendor_imports.py --report build/vendor-imports.tsv`；`scripts/check.sh --lean` 也执行此检查。审计只解析文件头，不执行第三方代码，拒绝重复导入、无引用文件、仅经导入根可达的模块，以及并非目录锚点的冗余直接导入。
 
 `lake-only` 模块支持不在目录及本地、站点引用闭包内的显式库目标。审计包含 concordance 和 metamorphosis 来源。考虑删除前检查目标、来源及下游用途。报告不是待删除文件清单。
 
@@ -291,7 +291,7 @@ modules from LinearAQFT, LocalAlgebrasLean and BosonicLean. The added BosonicLea
 
 每批结束更新该仓库在 CSV 中的全部行，保留原证据及映射，说明固定版本、科学范围、验证结果和剩余问题。入库后填写 `atlas_import`、`library_ids`、`theory_ids`、`proposition_ids`；不改其他会话的行和字段。将可重放配方、日志和去重建议交给合并者。合并时重读共享文件、核查 ID 和依赖，再更新目录、导入入口、来源及预审记录。运行目录、命题历史和相关构建检查。并行期间不生成共享证明快照，不自行提交。
 
-每批结束运行 `python3.13 scripts/survey/merge_screen.py`，按固定提交核对[导出的 Lean 库](../../census/survey/used-libraries.csv)。原始仓库、许可、版本维护在来源登记中，检索证据维护在分学科表。已用但没有检索记录的库自动补入合并清单。字段见[导出说明](../../census/survey/README.md)，不手改导出文件。
+每批结束运行 `python3.11 scripts/survey/merge_screen.py`，按固定提交核对[导出的 Lean 库](../../census/survey/used-libraries.csv)。原始仓库、许可、版本维护在来源登记中，检索证据维护在分学科表。已用但没有检索记录的库自动补入合并清单。字段见[导出说明](../../census/survey/README.md)，不手改导出文件。
 
 ### 选择物理结果
 
@@ -315,10 +315,10 @@ modules from LinearAQFT, LocalAlgebrasLean and BosonicLean. The added BosonicLea
 
 ### 已选导入与开放依赖
 
-上方表仅列选定声明：FL-26 为半轴 Blasius 边值问题存在唯一性；BC-13 为 Wyman 联动积分，同源稳态扩散公式已由 CE-06.5 覆盖；CD-27 为有限方形环面投影 Hubbard 模型四阶谱矩；KN-15 为指定七反应网络的四个正稳态及线性稳定性；EA-26 为恒载相场模型沿指定余弦扰动的单侧失稳；EA-27 为谐弹性连续杆裂纹速度和阈值，离散链参数特例尚未导入。各配方链接见上表。
+上方表仅列选定声明：FL-26 为半轴 Blasius 边值问题存在唯一性；BC-13 为 Wyman 联动积分，同源稳态扩散公式已由 CE-06.5 覆盖；CD-26 为有限方形环面投影 Hubbard 模型四阶谱矩；KN-15 为指定七反应网络的四个正稳态及线性稳定性；EA-26 为恒载相场模型沿指定余弦扰动的单侧失稳；EA-27 为谐弹性连续杆裂纹速度和阈值，离散链参数特例尚未导入。各配方链接见上表。
 
 重放检查固定文件和目录映射，不表示人工科学批准或全库覆盖。[EA-25](leansolid.toml)包含抽象弱解结果和带几何表面牵引力的 C¹ 边界版本，LeanSolid 来源未修改。[PDEAtlas](../../vendor/BettiPDE/PORTING.md)和 [SymLean](../../vendor/BettiCAS/PORTING.md) 依赖分别引入；配方只选择 LeanSolid 文件。完整移植的本地验证须备齐依赖源码，运行 `lake build LeanSolid CoelestisImports`。
 
 [DF-23](formalchem-pde.toml)选取连续体系稳定性估计及独立的双态半范数消失判据；第二条假设至少一个态的固定自旋分量几乎处处非零。见[三个依赖移植](../../vendor/FormalChemPDE/PORTING.md)。两条选定声明均未修改，使用 `lake build FormalChemPDE CoelestisImports` 构建。
 
-**手工移植。** [CD-28](fermionic.toml)登记上游声明；依赖需要证明适配，因此该配方不能通过未修改来源流程重放全部移植。[FermionicLean](../../vendor/FermionicLean/PORTING.md)列出确切修改。QI-06 也手工移植，修改见 [LocalityLean](../../vendor/LocalityLean/PORTING.md)，并使用 LinearAQFT、LocalAlgebrasLean、BosonicLean 模块。新增 BosonicLean 模块在两个固定版本的字节一致。
+**手工移植。** [CD-27](fermionic.toml)登记上游声明；依赖需要证明适配，因此该配方不能通过未修改来源流程重放全部移植。[FermionicLean](../../vendor/FermionicLean/PORTING.md)列出确切修改。QI-06 也手工移植，修改见 [LocalityLean](../../vendor/LocalityLean/PORTING.md)，并使用 LinearAQFT、LocalAlgebrasLean、BosonicLean 模块。新增 BosonicLean 模块在两个固定版本的字节一致。

@@ -6,7 +6,7 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# SM-101 · Equilibrium constant from molecular partition functions
+# SM-39 · Equilibrium constant from molecular partition functions
 
 **Theory.** In an ideal mixture of molecules, the reaction `∑ᵢ νᵢ Aᵢ = 0` is in chemical
 equilibrium, `∑ᵢ νᵢ μᵢ = 0`, exactly when the law of mass action holds with
@@ -32,7 +32,7 @@ interactions and non-ideality, quantum statistics, how the equilibrium is reache
 minimization, see the thermodynamic law of mass action), and the existence and uniqueness of
 equilibrium populations for given element totals.
 
-Catalogue id SM-101 (proposed).
+Catalogue id SM-39 (proposed).
 -/
 
 namespace Coelestis.StatMech

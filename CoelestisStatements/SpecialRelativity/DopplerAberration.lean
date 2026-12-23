@@ -1,5 +1,4 @@
-import Physlib.Relativity.Tensors.RealTensor.Vector.MinkowskiProduct
-import Physlib.Relativity.LorentzGroup.Boosts.Apply
+import CoelestisShared.Physlib.Relativity
 
 /-!
 # SR-04 · Relativistic Doppler shift and aberration of light (statement)
@@ -49,7 +48,7 @@ open Lorentz.Vector LorentzGroup
 travelling in direction `n̂`, as a Physlib Lorentz vector: time component `ω / c`, space components
 `(ω / c) n̂ᵢ`. Nothing here requires `|n̂| = 1`; theorems that need it assume it. -/
 noncomputable def waveVector (ω c : ℝ) (n : EuclideanSpace ℝ (Fin 3)) : Lorentz.Vector 3 :=
-  fun μ => Sum.elim (fun _ => ω / c) (fun i => ω / c * n i) μ
+  ⟨fun μ => Sum.elim (fun _ => ω / c) (fun i => ω / c * n i) μ⟩
 
 /-- The time component of the wave four-vector is `ω / c`. -/
 theorem waveVector_timeComponent (ω c : ℝ) (n : EuclideanSpace ℝ (Fin 3)) :

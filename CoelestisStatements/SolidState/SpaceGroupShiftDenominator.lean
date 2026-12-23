@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# SS-03 · Finite-denominator representatives of crystallographic shifts
+# SS-33 · Finite-denominator representatives of crystallographic shifts
 
 For a finite point group with arbitrary chosen affine lift shifts, assume
 their composition defects lie in the translation lattice. Changing origin

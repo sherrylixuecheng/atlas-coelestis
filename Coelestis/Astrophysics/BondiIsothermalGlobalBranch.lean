@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AC-16 · Global isothermal branch of the dimensionless Bernoulli relation
+# AC-33 · Global isothermal branch of the dimensionless Bernoulli relation (part of AC-16)
 
 Write x = r/r_s and w = v/c. With the critical isothermal mass flux,
 the reduced Bernoulli relation is w²/2−ln w = 2 ln x+2/x−3/2.

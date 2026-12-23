@@ -220,7 +220,8 @@ theorem continuousSphereFrameSubmoduleS2_const
     ContinuousMap.const _ c ∈ continuousSphereFrameSubmoduleS2 := by
   show s2Pullback (ContinuousMap.const _ c) ∈ continuousSphereFrameSubmodule
   intro x y z hxy hxz hyz
-  simp [ContinuousMap.coeFnLinearMap_apply] -- PORT (rc2): no longer `@[simp]` (deprecated)
+  -- PORT (rc2): `coeFnLinearMap_apply` is deprecated and no longer `@[simp]`; unfold the map.
+  simp [ContinuousMap.coeFnLinearMap]
 
 theorem s2PoleAverageContinuousOfPointConstraint_mem_continuousSphereGreatCirclePointConstraintSubmoduleS2
     {f : C(S2, ℝ)}

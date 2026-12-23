@@ -1,7 +1,7 @@
 import Coelestis.ParticlePhysics.FroissartEllipticKernel
 
 /-!
-# PP-23 · Exponential partial-wave envelope from a positive ellipse sum
+# PP-21 · Exponential partial-wave envelope from a positive ellipse sum
 
 A lower bound for the angular kernel implies the exponential coefficient
 estimate. The explicit elliptic base dominates exp(α/2) by a factorization.

@@ -1,6 +1,6 @@
 import Coelestis.ParticlePhysics.FroissartLegendreRecurrence
 
-/-! PP-23 · The nonconstant quadratic Legendre moment on the ellipse axis. -/
+/-! PP-21 · The nonconstant quadratic Legendre moment on the ellipse axis. -/
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
 import Coelestis.Electromagnetism.Reciprocity
+import Coelestis.Electromagnetism.SilverMuellerCutoffReciprocity
 
 /-!
 # Tests for EL-22 · Lorentz reciprocity and Babinet's principle
@@ -26,7 +27,7 @@ open Coelestis.Electromagnetism MeasureTheory Matrix
 local notation "R3" => EuclideanSpace ℝ (Fin 3)
 
 /-- Derivative of a Cartesian coordinate, cast to `ℂ`. -/
-lemma fderiv_coord (j : Fin 3) (x v : R3) :
+private lemma fderiv_coord (j : Fin 3) (x v : R3) :
     fderiv ℝ (fun y : R3 => ((y j : ℝ) : ℂ)) x v = ((v j : ℝ) : ℂ) := by
   have h : HasFDerivAt (fun y : R3 => ((y j : ℝ) : ℂ))
       (Complex.ofRealCLM.comp (EuclideanSpace.proj j : R3 →L[ℝ] ℝ)) x :=
@@ -100,5 +101,118 @@ example (k z : ℝ) (U dU : ScreenPlane → ℂ) (x : ScreenPlane)
     kirchhoffField k z Set.univ U dU x + kirchhoffField k z (Set.univ)ᶜ U dU x =
       kirchhoffField k z Set.univ U dU x :=
   babinet_principle k z Set.univ MeasurableSet.univ U dU x hIntegrable
+
+
+/-! ### A non-degenerate witness for `lorentz_reciprocity_integral`
+
+Static limit `ω = 0` in the medium `ε = μ = 1`. Configuration 1 is the uniform field `E₁ = e₀`
+with `H₁ = J₁ = 0`. Configuration 2 is the localized magnetostatic field `H₂ = ψ e₁`, where `ψ` is
+the smooth radial bump `radialCutoff (1/2)` (equal to `1` near the origin and `0` for `‖x‖ ≥ 1`),
+with `E₂ = 0` and the current `J₂ = ∇ × H₂`. The reciprocity flux `E₁ × H₂ = ψ e₂` is integrable
+with integrable derivative, so the theorem applies; its conclusion
+`∫ (E₁ · J₂ − E₂ · J₁) = ∫ (−∂₂ψ) = 0` is a genuine cancellation over space, because the
+integrand `−∂₂ψ` is non-zero at some point. -/
+
+/-- The bump `ψ`, complexified. -/
+private noncomputable def bumpR (x : R3) : ℂ := ((radialCutoff (1 / 2) x : ℝ) : ℂ)
+
+private lemma contDiff_bumpR : ContDiff ℝ 1 bumpR :=
+  Complex.ofRealCLM.contDiff.comp (contDiff_radialCutoff _)
+
+private lemma hasCompactSupport_bumpR : HasCompactSupport bumpR :=
+  (hasCompactSupport_radialCutoff (by norm_num : (0 : ℝ) < 1 / 2)).comp_left Complex.ofReal_zero
+
+private lemma bumpR_eq_zero {x : R3} (hx : 1 ≤ ‖x‖) : bumpR x = 0 := by
+  have hx2 : 2 * (1 / 2 : ℝ) ≤ ‖x‖ := by linarith
+  simp only [bumpR]
+  rw [radialCutoff_eq_zero (by norm_num : (0 : ℝ) < 1 / 2) hx2]
+  simp
+
+/-- `∂₂ψ`. -/
+private noncomputable def dBumpR (x : R3) : ℂ := fderiv ℝ bumpR x (EuclideanSpace.single 2 1)
+
+private lemma exists_dBumpR_ne_zero : ∃ x, dBumpR x ≠ 0 := by
+  by_contra hall
+  push Not at hall
+  let γ : ℝ → R3 := fun t => t • EuclideanSpace.single 2 1
+  have hγ : ∀ t, HasDerivAt γ (EuclideanSpace.single 2 1) t := fun t => by
+    simpa [γ] using (hasDerivAt_id t).smul_const (EuclideanSpace.single (2 : Fin 3) (1 : ℝ))
+  have hd : ∀ t, HasDerivAt (fun t => bumpR (γ t)) 0 t := fun t => by
+    have h1 := ((contDiff_bumpR.differentiable one_ne_zero) (γ t)).hasFDerivAt.comp_hasDerivAt t (hγ t)
+    have h2 : fderiv ℝ bumpR (γ t) (EuclideanSpace.single 2 1) = 0 := hall (γ t)
+    rw [h2] at h1
+    exact h1
+  have hconst := is_const_of_deriv_eq_zero
+    (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) 0 1
+  have h0 : bumpR (γ 0) = 1 := by
+    simp only [γ, bumpR, zero_smul]
+    rw [radialCutoff_eq_one (by norm_num) (by simp)]
+    simp
+  have h1 : bumpR (γ 1) = 0 := bumpR_eq_zero (by simp [γ])
+  rw [h0, h1] at hconst
+  exact one_ne_zero hconst
+
+/-- The magnetostatic field `H₂ = ψ e₁`. -/
+private noncomputable def bumpH (x : R3) : Fin 3 → ℂ := bumpR x • ![0, 1, 0]
+
+/-- Known answer: the `e₀` component of `J₂ = ∇ × (ψ e₁)` is `−∂₂ψ`. -/
+private lemma phasorCurl_bumpH_zero (x : R3) : phasorCurl bumpH x 0 = -dBumpR x := by
+  have h1 : (fun y => bumpH y 1) = bumpR := by funext y; simp [bumpH]
+  have h2 : (fun y => bumpH y 2) = fun _ => 0 := by funext y; simp [bumpH]
+  simp [phasorCurl, phasorPartial, h1, h2, dBumpR]
+
+/-- Witness and known answer: the reaction integral of the uniform field against the localized
+current vanishes, although the reaction density is non-zero somewhere. -/
+example :
+    ∫ x : R3, ((![1, 0, 0] : Fin 3 → ℂ) ⬝ᵥ phasorCurl bumpH x -
+      (0 : Fin 3 → ℂ) ⬝ᵥ (0 : Fin 3 → ℂ)) = 0 ∧
+    ∃ x : R3, (![1, 0, 0] : Fin 3 → ℂ) ⬝ᵥ phasorCurl bumpH x -
+      (0 : Fin 3 → ℂ) ⬝ᵥ (0 : Fin 3 → ℂ) ≠ 0 := by
+  have hcurl0 : ∀ (e : Fin 3 → ℂ) (x : R3), phasorCurl (fun _ => e) x = 0 := by
+    intro e x; ext i; fin_cases i <;> simp [phasorCurl, phasorPartial]
+  have hdot (x : R3) : (![1, 0, 0] : Fin 3 → ℂ) ⬝ᵥ phasorCurl bumpH x = -dBumpR x := by
+    rw [← phasorCurl_bumpH_zero x]; simp [dotProduct, Fin.sum_univ_three]
+  refine ⟨?_, ?_⟩
+  · have hflux : reciprocityFlux (fun _ => ![1, 0, 0]) (fun _ => 0) (fun _ => 0) bumpH =
+        fun x => ![0, 0, bumpR x] := by
+      funext x j
+      fin_cases j <;> simp [reciprocityFlux, bumpH, cross_apply]
+    have hbInt : Integrable bumpR :=
+      contDiff_bumpR.continuous.integrable_of_hasCompactSupport hasCompactSupport_bumpR
+    have hdInt : Integrable dBumpR :=
+      ((contDiff_bumpR.continuous_fderiv one_ne_zero).clm_apply continuous_const).integrable_of_hasCompactSupport
+        (hasCompactSupport_bumpR.fderiv_apply (𝕜 := ℝ) _)
+    refine lorentz_reciprocity_integral 0 (fun _ => 1) (fun _ => 1)
+      (fun _ => ![1, 0, 0]) (fun _ => 0) (fun _ => 0)
+      (fun _ => 0) bumpH (phasorCurl bumpH)
+      (fun _ => transpose_one) (fun _ => transpose_one)
+      (differentiable_const _) (differentiable_const _) (differentiable_const _)
+      ((contDiff_bumpR.differentiable one_ne_zero).smul_const _) ?_ ?_ ?_ ?_ ?_ ?_
+    · intro x; rw [hcurl0]; simp
+    · intro x; rw [hcurl0]; simp
+    · intro x; rw [hcurl0]; simp
+    · intro x; simp
+    · intro j; rw [hflux]
+      fin_cases j
+      · simp
+      · simp
+      · simpa using hbInt
+    · intro j; rw [hflux]
+      fin_cases j
+      · have h0 : phasorPartial (fun x : R3 => (![0, 0, bumpR x] : Fin 3 → ℂ)) 0 0 = 0 := by
+          funext x; simp [phasorPartial]
+        simp only [Fin.zero_eta, Fin.isValue] at h0 ⊢
+        rw [h0]; exact integrable_zero _ _ _
+      · have h1 : phasorPartial (fun x : R3 => (![0, 0, bumpR x] : Fin 3 → ℂ)) 1 1 = 0 := by
+          funext x; simp [phasorPartial]
+        simp only [Fin.mk_one, Fin.isValue] at h1 ⊢
+        rw [h1]; exact integrable_zero _ _ _
+      · have h2 : phasorPartial (fun x : R3 => (![0, 0, bumpR x] : Fin 3 → ℂ)) 2 2 = dBumpR := by
+          have e2 : (fun y : R3 => (![0, 0, bumpR y] : Fin 3 → ℂ) 2) = bumpR := by funext y; simp
+          funext x; simp only [phasorPartial, e2, dBumpR]
+        simp only [Fin.reduceFinMk, Fin.isValue] at h2 ⊢
+        rw [h2]; exact hdInt
+  · obtain ⟨x, hx⟩ := exists_dBumpR_ne_zero
+    exact ⟨x, by simpa [hdot] using hx⟩
 
 end Coelestis.Electromagnetism.Test

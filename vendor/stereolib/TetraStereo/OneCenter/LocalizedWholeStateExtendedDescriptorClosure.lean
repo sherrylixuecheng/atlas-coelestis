@@ -9,8 +9,6 @@ import TetraStereo.OneCenter.LocalizedCarrierRealCenterActiveSimple
 import TetraStereo.OneCenter.LocalizedRerootFuelCompleteness
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
@@ -363,7 +361,9 @@ theorem forall₂_get_fin {α β : Type*} {relation : α → β → Prop}
     rw [rightLength]
     exact index.isLt
   have step := list_forall₂_getElem related index.val leftBound rightBound
-  simpa only [List.get_eq_getElem] using! step
+  have simplified := step
+  simp only [List.get_eq_getElem] at simplified ⊢
+  exact simplified
 
 /-- Equality of two Rule-1a/1b/2 constitutional comparisons is symmetric: the comparator decides
 `eq` on one orientation exactly when it decides `eq` on the other. -/

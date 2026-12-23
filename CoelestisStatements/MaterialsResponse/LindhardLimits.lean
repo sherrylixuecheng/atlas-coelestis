@@ -17,7 +17,7 @@ three-dimensional parabolic band with spin degeneracy 2 and one valley, backgrou
 permittivity `ε_r ε₀ > 0`, charge `e ≠ 0`, mass `m > 0`, `ħ > 0`, Fermi wavevector
 `k_F > 0`, and the static RPA form relative to the background,
 `ε(q) = 1 + (k_TF²/q²) F(q/(2k_F))` with `k_TF² = e² m k_F/(ε_r ε₀ π² ħ²)`. To compare
-with MR-18's degenerate (Thomas–Fermi) screening length `specTF` (stoodfast
+with MR-17's degenerate (Thomas–Fermi) screening length `specTF` (stoodfast
 `ThomasFermi`, written at `μ = k T η`), the chemical potential is identified with the
 Fermi energy by the explicit hypothesis `hFermi : k T η = ħ² k_F²/(2m)`.
 
@@ -25,7 +25,7 @@ Proved:
 * `lindhard_tendsto_one_zero`: `F(z) → 1` as `z → 0⁺` (via the vendored bound
   `lindhard_multiplier_bound` on the inverse-multiplier defect).
 * `specTF_sq_mul_thomasFermiWavevectorSq`: under `hFermi`, `λ_TF² · k_TF² = 1`, so the
-  `k_TF` in the Lindhard prefactor is MR-18's inverse degenerate screening length.
+  `k_TF` in the Lindhard prefactor is MR-17's inverse degenerate screening length.
 * `lindhardDielectric_thomasFermi_limit`: `(ε(q) − 1) q² → k_TF²` as `q → 0⁺`, and
   `lindhardDielectric_screeningLength_limit`: `(ε(q) − 1) q² λ_TF² → 1`, i.e.
   `ε(q) ≈ 1 + k_TF²/q²` at long wavelength in the ratio sense.
@@ -45,9 +45,9 @@ form; `−log(1 − z) → +∞` while the coefficient `(1+z²)/(4z²) → 1/2`.
 Not covered: the dynamic (frequency-dependent) Lindhard function, finite temperature,
 the phonon dispersion itself (the Kohn anomaly is only the singular slope of `F`), and a
 derivation of `ε(q)` from RPA; `ε(q)` is a definition here. The identification of `μ`
-with `E_F` is a hypothesis, not MR-18's `η → ∞` limit.
+with `E_F` is a hypothesis, not MR-17's `η → ∞` limit.
 Sources to be checked (the DF-24 bibliography already holds `lindhard1954properties`).
-Catalogue id: MR-46 (extension of MR-18; related DF-24).
+Catalogue id: MR-44 (extension of MR-17; related DF-24).
 Written by Claude Opus 5.5 medium.
 -/
 
@@ -85,7 +85,7 @@ theorem lindhard_eq_log_sub {z : ℝ} (hz : 0 < z) :
 theorem lindhard_tendsto_one_zero : Tendsto lindhard (𝓝[>] 0) (𝓝 1) := by
   sorry
 
-/-- Gluing to MR-18: with the chemical potential identified with the Fermi energy,
+/-- Gluing to MR-17: with the chemical potential identified with the Fermi energy,
 `k T η = ħ² k_F²/(2m)`, the degenerate screening length `specTF` satisfies
 `λ_TF² · k_TF² = 1`. -/
 theorem specTF_sq_mul_thomasFermiWavevectorSq {eps_r eps0 e m hbar k T η kF : ℝ}
@@ -102,7 +102,7 @@ theorem lindhardDielectric_thomasFermi_limit {eps_r eps0 e m hbar kF : ℝ} (hkF
       (𝓝 (thomasFermiWavevectorSq eps_r eps0 e m hbar kF)) := by
   sorry
 
-/-- In MR-18's notation: `(ε(q) − 1) q² λ_TF² → 1` as `q → 0⁺`, i.e.
+/-- In MR-17's notation: `(ε(q) − 1) q² λ_TF² → 1` as `q → 0⁺`, i.e.
 `ε(q) − 1 ~ 1/(q² λ_TF²) = k_TF²/q²`. -/
 theorem lindhardDielectric_screeningLength_limit {eps_r eps0 e m hbar k T η kF : ℝ}
     (hε : 0 < eps_r * eps0) (he : e ≠ 0) (hm : 0 < m) (hh : 0 < hbar) (hkF : 0 < kF)

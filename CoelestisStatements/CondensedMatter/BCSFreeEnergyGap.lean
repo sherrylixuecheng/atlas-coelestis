@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
-# CD-41 · Finite scalar BCS gap equation from stationarity
+# CD-40 · Finite scalar BCS gap equation from stationarity
 
 For finitely many pairing levels with energies ξ measured from the chemical
 potential, use the scalar mean-field free energy Δ²/g − (2/β) Σ log(2 cosh(βE/2)),

@@ -7,7 +7,6 @@ module
 
 public import Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Basic
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Coelestis.Shared.SchwartzL2
 /-!
 
 # Schwartz submodule of the Hilbert space
@@ -29,17 +28,17 @@ noncomputable section
 
 namespace HilbertSpace
 open MeasureTheory
-open _root_.SchwartzMap InnerProductSpace
+open SchwartzMap InnerProductSpace
 
 /-- The continuous linear map including Schwartz functions into the hilbert space. -/
 def schwartzIncl : 𝓢(ℝ, ℂ) →L[ℂ] HilbertSpace :=
   SchwartzMap.toLpCLM ℂ (E := ℝ) ℂ 2 MeasureTheory.volume
 
 lemma schwartzIncl_injective : Function.Injective schwartzIncl :=
-  SchwartzMap.injective_toLp _ _
+  SchwartzMap.injective_toLp two_ne_zero _
 
 lemma schwartzIncl_coe_ae (ψ : 𝓢(ℝ, ℂ)) :
-    ψ.1 =ᶠ[ae volume] (schwartzIncl ψ) := (SchwartzMap.coeFn_toLp _ 2 volume).symm
+    ψ.1 =ᶠ[ae volume] (schwartzIncl ψ) := (SchwartzMap.coeFn_toLp _ two_ne_zero volume).symm
 
 lemma schwartzIncl_inner (ψ1 ψ2 : 𝓢(ℝ, ℂ)) :
     ⟪schwartzIncl ψ1, schwartzIncl ψ2⟫_ℂ = ∫ x : ℝ, starRingEnd ℂ (ψ1 x) * ψ2 x := by

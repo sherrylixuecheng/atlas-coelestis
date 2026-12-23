@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Complex.Exponential
 
+/- Narrow Physlib dependency: no existing CoelestisShared.Physlib wrapper exports PhyslibAlpha.CondensedMatter.IsingModel.Basic. -/
 /-!
 # Periodic square-lattice Ising partition function as a transfer trace (CP-40)
 

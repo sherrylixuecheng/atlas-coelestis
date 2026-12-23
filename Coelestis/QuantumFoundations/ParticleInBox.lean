@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Particle in a box: eigenfunctions, energies and orthonormality
+# QM-28 · Particle in a box: eigenfunctions, energies and orthonormality
 
 Theory: a nonrelativistic particle of mass `m` confined to the interval `[0, L]` by infinitely
 high walls obeys the time-independent Schrödinger equation `-ħ²/(2m) ψ'' = E ψ` with Dirichlet

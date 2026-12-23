@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.FanoFlatContinuum
 
 /-!
-# AM-29 · Boundary self-energy for an affine continuum density
+# AM-51 · Boundary self-energy for an affine continuum density (part of AM-28)
 
 The coupling density is affine on a finite band. Dividing its numerator
 by the channel denominator reduces the upper-half-plane self-energy to

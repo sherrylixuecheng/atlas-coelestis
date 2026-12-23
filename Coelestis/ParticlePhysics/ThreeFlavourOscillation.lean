@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Tactic.LinearCombination
 import Coelestis.ParticlePhysics.JarlskogRealRephasing
+import CoelestisShared.RealElementary
 
 /-!
 # PP-05 extension · Three-flavour (PMNS) neutrino oscillation probability (proof)
@@ -27,7 +28,7 @@ and probability for `ν_α → ν_β` after time `t` are
 **Setting and assumptions.** `U : Matrix (Fin 3) (Fin 3) ℂ` with the explicit hypothesis
 `hUnitary : U ∈ Matrix.unitaryGroup (Fin 3) ℂ` where unitarity is used; `E : Fin 3 → ℝ`, `t : ℝ`
 arbitrary. The reciprocity theorem assumes `U` real up to rephasing, in the form
-`U = rephase φ ψ O` of PP-49 (`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real); unitarity is not
+`U = rephase φ ψ O` of PP-47 (`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real); unitarity is not
 needed there. The column phases `ψ` include Majorana phases.
 
 **Results.**
@@ -49,7 +50,7 @@ amplitude gains the phase `e^{i(φ_β − φ_α)}` and the real amplitude is sym
 (CP violation when `Im W ≠ 0`), the relation of `Im W` to the Jarlskog invariant, matter effects
 (MSW) and wave-packet decoherence. Sources to be checked.
 
-Catalogue id: PP-51 (extension of PP-05). Written by Claude Opus 5.5 medium.
+Catalogue id: PP-49 (extension of PP-05). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false
@@ -81,14 +82,6 @@ noncomputable def pmnsAmplitude (U : Matrix (Fin 3) (Fin 3) ℂ) (E : Fin 3 → 
 noncomputable def pmnsProb (U : Matrix (Fin 3) (Fin 3) ℂ) (E : Fin 3 → ℝ) (t : ℝ)
     (α β : Fin 3) : ℝ :=
   Complex.normSq (pmnsAmplitude U E t α β)
-
-private lemma pmns_phase_re (x : ℝ) : (cexp (-(x : ℂ) * I)).re = Real.cos x := by
-  rw [show -(x : ℂ) * I = ((-x : ℝ) : ℂ) * I by push_cast; ring, exp_ofReal_mul_I_re,
-    Real.cos_neg]
-
-private lemma pmns_phase_im (x : ℝ) : (cexp (-(x : ℂ) * I)).im = -Real.sin x := by
-  rw [show -(x : ℂ) * I = ((-x : ℝ) : ℂ) * I by push_cast; ring, exp_ofReal_mul_I_im,
-    Real.sin_neg]
 
 private lemma pmns_phase_mul_star (x : ℝ) :
     cexp (-(x : ℂ) * I) * star (cexp (-(x : ℂ) * I)) = 1 := by
@@ -133,7 +126,8 @@ private lemma pmns_normSq_sum_three (a : Fin 3 → ℂ) (θ : Fin 3 → ℝ) (δ
     Real.cos_sq_add_sin_sq _
   simp only [Fin.sum_univ_three, Fin.isValue, Fin.reduceLT, ↓reduceIte,
     add_zero, zero_add, Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re,
-    Complex.mul_im, Complex.conj_re, Complex.conj_im, pmns_phase_re, pmns_phase_im,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im, CoelestisShared.RealElementary.phase_re,
+    CoelestisShared.RealElementary.phase_im,
     pmns_sin_sq_half, Real.cos_sub, Real.sin_sub]
   linear_combination ((a 0).re ^ 2 + (a 0).im ^ 2) * hc 0
     + ((a 1).re ^ 2 + (a 1).im ^ 2) * hc 1 + ((a 2).re ^ 2 + (a 2).im ^ 2) * hc 2
@@ -254,7 +248,7 @@ theorem pmnsProb_symm_of_real (O : Matrix (Fin 3) (Fin 3) ℝ) (E : Fin 3 → �
   rw [pmnsProb, pmnsProb, pmnsAmplitude_real_symm]
 
 /-- **Reciprocity for a mixing matrix real up to rephasing.** If
-`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real (PP-49's `rephase`), then
+`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real (PP-47's `rephase`), then
 `P(α → β; t) = P(β → α; t)`. -/
 theorem pmnsProb_symm_of_rephase (φ ψ : Fin 3 → ℝ) (O : Matrix (Fin 3) (Fin 3) ℝ)
     (E : Fin 3 → ℝ) (t : ℝ) (α β : Fin 3) :

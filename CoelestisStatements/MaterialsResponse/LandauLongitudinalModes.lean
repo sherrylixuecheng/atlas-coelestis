@@ -3,7 +3,7 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 
 /-!
-# Longitudinal mode integration of the Landau grand potential (MR-21)
+# Longitudinal mode integration of the Landau grand potential (MR-20)
 
 At zero temperature, use units with longitudinal kinetic energy k². For
 transverse energy e below the chemical potential μ, the occupied longitudinal

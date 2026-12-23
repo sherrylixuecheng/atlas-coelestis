@@ -28,15 +28,15 @@ example (α L0 H0 : ℝ) (hL0 : 0 < L0) :
   exact (hD x hx.1).continuousAt.continuousWithinAt
 
 /-- The explicit solution for `α = 2`, `L0 = H0 = 1`. -/
-noncomputable def Hsq : ℝ → ℝ := fun y => 1 * (y / 1) ^ (2 : ℝ)
+private noncomputable def Hsq : ℝ → ℝ := fun y => 1 * (y / 1) ^ (2 : ℝ)
 
-theorem Hsq_law : ∀ x ∈ Ioo (0 : ℝ) 1, HasDerivAt Hsq (2 * Hsq x / x) x :=
+private theorem Hsq_law : ∀ x ∈ Ioo (0 : ℝ) 1, HasDerivAt Hsq (2 * Hsq x / x) x :=
   fun x hx => (rayleigh_solution 2 1 1 one_pos).1 x hx.1
 
-theorem Hsq_cont : ContinuousOn Hsq (Ioc 0 1) := fun x hx =>
+private theorem Hsq_cont : ContinuousOn Hsq (Ioc 0 1) := fun x hx =>
   ((rayleigh_solution 2 1 1 one_pos).1 x hx.1).continuousAt.continuousWithinAt
 
-theorem Hsq_init : Hsq 1 = 1 := (rayleigh_solution 2 1 1 one_pos).2
+private theorem Hsq_init : Hsq 1 = 1 := (rayleigh_solution 2 1 1 one_pos).2
 
 /-- Test 2a: residual ratio at `f = 1/2` is `1/2`. -/
 example : Hsq (1 / 2) / (1 / 2) = 1 / 2 := by

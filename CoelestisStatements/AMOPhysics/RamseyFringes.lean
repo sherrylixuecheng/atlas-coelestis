@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 /-!
-# AM-21 · Ramsey separated oscillatory fields: interference fringes of width set by `T` (statement)
+# AM-20 · Ramsey separated oscillatory fields: interference fringes of width set by `T` (statement)
 
 **Theory.** In Ramsey's method of separated oscillatory fields a two-level system is driven by
 two identical short pulses separated by a long field-free interval `T`. Each pulse of area
@@ -48,8 +48,8 @@ rotating-frame Hamiltonian from the laboratory frame (the rotating-wave approxim
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/AMOPhysics/RamseyFringes.lean` under the same names, and
-`lake comparator` checks that they prove exactly these statements. Catalogue id AM-21
-(propositions AM-21.1–AM-21.13).
+`lake comparator` checks that they prove exactly these statements. Catalogue id AM-20
+(propositions AM-20.1–AM-20.13).
 -/
 
 set_option autoImplicit false
@@ -98,7 +98,7 @@ def ramseyExact (δ Ω τ T : ℝ) : ℝ :=
     (Real.cos (√(δ ^ 2 + Ω ^ 2) * τ / 2) * Real.cos (δ * T / 2)
       - δ / √(δ ^ 2 + Ω ^ 2) * Real.sin (√(δ ^ 2 + Ω ^ 2) * τ / 2) * Real.sin (δ * T / 2)) ^ 2
 
-/-- AM-21.1. Closed form of one detuned pulse: with `W = √(δ² + Ω²)`,
+/-- AM-20.1. Closed form of one detuned pulse: with `W = √(δ² + Ω²)`,
 `exp(-i τ H_p) = cos(Wτ/2) · 1 - i (sin(Wτ/2)/W) · [[-δ, Ω], [Ω, δ]]`. -/
 theorem rabiPulse_eq (δ Ω τ : ℝ) (hRabi : Ω ≠ 0) :
     rabiPulse δ Ω τ =
@@ -107,7 +107,7 @@ theorem rabiPulse_eq (δ Ω τ : ℝ) (hRabi : Ω ≠ 0) :
             * Complex.I) • detunedBlock δ Ω := by
   sorry
 
-/-- AM-21.2. Free evolution only adds opposite phases:
+/-- AM-20.2. Free evolution only adds opposite phases:
 `exp(-i T H_f) = diag(e^{iδT/2}, e^{-iδT/2})`. -/
 theorem freeEvolution_eq (δ T : ℝ) :
     freeEvolution δ T = !![Complex.exp ((δ * T / 2 : ℝ) * Complex.I), 0;
@@ -123,33 +123,33 @@ theorem ramseyAmplitude_eq (δ Ω τ T : ℝ) (hRabi : Ω ≠ 0) :
         : ℂ) * Complex.I := by
   sorry
 
-/-- AM-21.3. The exact finite-pulse Ramsey probability (`Ω ≠ 0`, any `δ`, `τ`, `T`). -/
+/-- AM-20.3. The exact finite-pulse Ramsey probability (`Ω ≠ 0`, any `δ`, `τ`, `T`). -/
 theorem ramseyProb_eq_exact (δ Ω τ T : ℝ) (hRabi : Ω ≠ 0) :
     ramseyProb δ Ω τ T = ramseyExact δ Ω τ T := by
   sorry
 
-/-- AM-21.4. The Ramsey probability never exceeds one (`Ω ≠ 0`). -/
+/-- AM-20.4. The Ramsey probability never exceeds one (`Ω ≠ 0`). -/
 theorem ramseyProb_le_one (δ Ω τ T : ℝ) (hRabi : Ω ≠ 0) : ramseyProb δ Ω τ T ≤ 1 := by
   sorry
 
-/-- AM-21.5. On resonance the two pulses add up to one pulse of area `2Ωτ`:
+/-- AM-20.5. On resonance the two pulses add up to one pulse of area `2Ωτ`:
 `P(δ = 0) = sin²(Ωτ)`, independently of the dark time `T`. -/
 theorem ramseyProb_resonant (Ω τ T : ℝ) (hRabi : Ω ≠ 0) :
     ramseyProb 0 Ω τ T = Real.sin (Ω * τ) ^ 2 := by
   sorry
 
-/-- AM-21.6. Two `π/2` pulses (`Ωτ = π/2`) transfer the population completely on resonance. -/
+/-- AM-20.6. Two `π/2` pulses (`Ωτ = π/2`) transfer the population completely on resonance. -/
 theorem ramseyProb_resonant_eq_one (Ω τ T : ℝ) (hArea : Ω * τ = Real.pi / 2) :
     ramseyProb 0 Ω τ T = 1 := by
   sorry
 
-/-- AM-21.7. For `π/2` pulses of any finite duration the exact Ramsey probability is maximal at
+/-- AM-20.7. For `π/2` pulses of any finite duration the exact Ramsey probability is maximal at
 `δ = 0`. -/
 theorem ramseyProb_le_resonant (δ Ω τ T : ℝ) (hArea : Ω * τ = Real.pi / 2) :
     ramseyProb δ Ω τ T ≤ ramseyProb 0 Ω τ T := by
   sorry
 
-/-- AM-21.8. Short-pulse limit: with the pulse area fixed at `Ωτ = π/2`, i.e. `Ω = π/(2τ)`,
+/-- AM-20.8. Short-pulse limit: with the pulse area fixed at `Ωτ = π/2`, i.e. `Ω = π/(2τ)`,
 the exact Ramsey probability tends to the ideal fringe `cos²(δT/2)` as `τ → 0⁺`, for every fixed
 detuning `δ` and dark time `T`. -/
 theorem ramseyProb_tendsto_fringe (δ T : ℝ) :
@@ -157,33 +157,33 @@ theorem ramseyProb_tendsto_fringe (δ T : ℝ) :
       (𝓝 (ramseyFringe δ T)) := by
   sorry
 
-/-- AM-21.9. The ideal fringe peaks at resonance: `cos²(δT/2) ≤ 1`, with equality at `δ = 0`;
+/-- AM-20.9. The ideal fringe peaks at resonance: `cos²(δT/2) ≤ 1`, with equality at `δ = 0`;
 equivalently `cos²(δT/2) = (1 + cos δT)/2`. -/
 theorem ramseyFringe_max (δ T : ℝ) :
     ramseyFringe 0 T = 1 ∧ ramseyFringe δ T ≤ 1 ∧
       ramseyFringe δ T = (1 + Real.cos (δ * T)) / 2 := by
   sorry
 
-/-- AM-21.10. The zeros of the ideal fringe: `cos²(δT/2) = 0 ↔ δT = (2k + 1)π` for some
+/-- AM-20.10. The zeros of the ideal fringe: `cos²(δT/2) = 0 ↔ δT = (2k + 1)π` for some
 integer `k`. -/
 theorem ramseyFringe_eq_zero_iff (δ T : ℝ) :
     ramseyFringe δ T = 0 ↔ ∃ k : ℤ, δ * T = (2 * k + 1) * Real.pi := by
   sorry
 
-/-- AM-21.11. The central fringe: for `T > 0` the first zeros on either side of resonance are at
+/-- AM-20.11. The central fringe: for `T > 0` the first zeros on either side of resonance are at
 `δ = ±π/T`, and the fringe is strictly positive for `|δ| < π/T`. -/
 theorem ramseyFringe_first_zero (T : ℝ) (hT : 0 < T) :
     ramseyFringe (Real.pi / T) T = 0 ∧ ramseyFringe (-(Real.pi / T)) T = 0 ∧
       ∀ δ : ℝ, |δ| < Real.pi / T → 0 < ramseyFringe δ T := by
   sorry
 
-/-- AM-21.12. Half maximum at `δ = π/(2T)`: the central fringe has full width at half maximum
+/-- AM-20.12. Half maximum at `δ = π/(2T)`: the central fringe has full width at half maximum
 `π/T` in angular frequency, i.e. `1/(2T)` in ordinary frequency. -/
 theorem ramseyFringe_half_max (T : ℝ) (hT : T ≠ 0) :
     ramseyFringe (Real.pi / (2 * T)) T = 1 / 2 := by
   sorry
 
-/-- AM-21.13. The ideal fringe decreases strictly from its maximum at `δ = 0` to its first zero
+/-- AM-20.13. The ideal fringe decreases strictly from its maximum at `δ = 0` to its first zero
 at `δ = π/T`. -/
 theorem ramseyFringe_strictAntiOn (T : ℝ) (hT : 0 < T) :
     StrictAntiOn (fun δ => ramseyFringe δ T) (Set.Icc 0 (Real.pi / T)) := by

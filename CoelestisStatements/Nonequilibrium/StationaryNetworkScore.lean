@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# NE-16 · Finite-time uncertainty from stationary jump moment equations
+# NE-43 · Finite-time uncertainty from stationary jump moment equations (part of NE-16)
 
 For one orientation per edge, a and b are the two stationary fluxes.
 The compensated signed count Z for weights z has jumps ±z and its

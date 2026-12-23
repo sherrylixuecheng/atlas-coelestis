@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace Coelestis.Environmental
 
 /-- Phosphoric-acid-like constants with `K₁ > K₂ > K₃ > 0` (illustrative values, not data). -/
-noncomputable def testK : ℕ → ℝ := fun j => if j = 1 then 4 else if j = 2 then 1 else 1 / 4
+private noncomputable def testK : ℕ → ℝ := fun j => if j = 1 then 4 else if j = 2 then 1 else 1 / 4
 
 /-! Non-vacuity: the hypotheses of the headline theorems hold together for a triprotic acid. -/
 

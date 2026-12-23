@@ -177,11 +177,11 @@ theorem bondiPhysicalFields_bernoulli (p : BondiPhysicalParameters) {r : ℝ} (h
 
 /-- AC-16 parent contract under explicit global existence and field uniqueness hypotheses. -/
 theorem bondi_global_solution_exists_unique (p : BondiPhysicalParameters)
-    (hExist : ∃ S : BondiGlobalSolution p, True)
+    (hExist : Nonempty (BondiGlobalSolution p))
     (hUnique : ∀ (S T : BondiGlobalSolution p), S.ρ = T.ρ ∧ S.v = T.v) :
     ∃ S : BondiGlobalSolution p,
       (∀ T : BondiGlobalSolution p, S.ρ = T.ρ ∧ S.v = T.v) := by
-  rcases hExist with ⟨S, _⟩
+  obtain ⟨S⟩ := hExist
   exact ⟨S, fun T => hUnique S T⟩
 
 end Coelestis.Astrophysics

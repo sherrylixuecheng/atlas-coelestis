@@ -1,7 +1,7 @@
 import CoelestisStatements.Electromagnetism.FrankTammRadiationFlux
 
 /-!
-# EL-45 · Outgoing Green far field of a finite straight track
+# EL-44 · Outgoing Green far field of a finite straight track
 
 At fixed track duration and observation direction, a source position
 z on the track has distance d from the observer. The limits d/R → 1

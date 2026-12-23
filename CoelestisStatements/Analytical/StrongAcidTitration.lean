@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
-# Strong acid–strong base titration: the equivalence point is the point of maximum slope
+# AN-10 · Strong acid–strong base titration: the equivalence point is the point of maximum slope
 
 **Theory.** A strong monoprotic acid HA of analytical concentration `C_a` is titrated with a
 strong base MOH. Both are fully dissociated, so the only equilibrium is water autoionization

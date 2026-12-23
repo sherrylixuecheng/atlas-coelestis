@@ -1,7 +1,7 @@
 import Coelestis.Thermodynamics.CoolingSupportCapacity
 
 /-!
-# TH-23 · Cooling capacity with transition-specific access
+# TH-38 · Cooling capacity with transition-specific access
 
 A separate allowed ground-output set is given for each occupied input.
 A Hall deficit on any subset of inputs forces residual excitation,

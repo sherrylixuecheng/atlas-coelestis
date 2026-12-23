@@ -17,7 +17,7 @@ namespace Coelestis.ClassicalDynamics.Test
 open ChemPaperLib.ComputationalChemistry.MolecularDynamics
 
 /-- Start at unit displacement, at rest. -/
-noncomputable def z0 : Phase (Fin 1) := (fun _ => 1, fun _ => 0)
+private noncomputable def z0 : Phase (Fin 1) := (fun _ => 1, fun _ => 0)
 
 /-- Test 1: the hypotheses of `energy_error_le` and `energy_error_le_half` can hold, with positive
 initial energy. -/
@@ -26,7 +26,7 @@ example : (1 : ℝ) ^ 2 * 1 ^ 2 < 4 ∧ (1 : ℝ) ^ 2 * 1 ^ 2 ≤ 2 ∧ 0 < hoEn
   simp [hoEnergy, z0]
 
 /-- Test 2a: one step with `ω = h = 1` from `(1, 0)` lands at `(1/2, −3/4)`. -/
-theorem step_z0 : (hoVerlet 1 1 z0).1 0 = 1 / 2 ∧ (hoVerlet 1 1 z0).2 0 = -3 / 4 := by
+private theorem step_z0 : (hoVerlet 1 1 z0).1 0 = 1 / 2 ∧ (hoVerlet 1 1 z0).2 0 = -3 / 4 := by
   simp [hoVerlet, verletStep, kickStep, driftStep, hoForce, z0]
   constructor <;> norm_num
 

@@ -1,6 +1,6 @@
 import Coelestis.QuantumFieldTheory.WardTakahashi
 
-/-! Timelike massless example for QF-138. The sampled momenta are opposite and
+/-! Timelike massless example for QF-86. The sampled momenta are opposite and
 the free inverse and propagator agree at both points. -/
 
 namespace CoelestisTest.QuantumFieldTheory

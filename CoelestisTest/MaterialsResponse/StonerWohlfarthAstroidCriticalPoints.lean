@@ -30,7 +30,7 @@ example (θ : ℝ) :
 
 /-! Non-vacuity: `θ = π/4` is an oblique point of the astroid. -/
 
-theorem oblique_pi_div_four : Real.sin (Real.pi / 4) * Real.cos (Real.pi / 4) ≠ 0 := by
+private theorem oblique_pi_div_four : Real.sin (Real.pi / 4) * Real.cos (Real.pi / 4) ≠ 0 := by
   rw [Real.sin_pi_div_four, Real.cos_pi_div_four]
   positivity
 

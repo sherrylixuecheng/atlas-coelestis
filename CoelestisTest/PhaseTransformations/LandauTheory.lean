@@ -30,7 +30,7 @@ example : ∃ ηstar : ℝ → ℝ, (∀ b, IsMinOn (landauCubicFreeEnergy 0 b 1
   exact ⟨ηstar, hη, not_continuousAt_landauCubic_minimizer one_pos two_pos ηstar hη⟩
 
 /-- Test 2: `√(−b/(2c)) = 1` for `b = −2`, `c = 1`. -/
-theorem sqrt_neg_two : √(-(-2 : ℝ) / (2 * 1)) = 1 := by norm_num
+private theorem sqrt_neg_two : √(-(-2 : ℝ) / (2 * 1)) = 1 := by norm_num
 
 /-- Test 2: direct evaluation `F(1) = −1` and `F(0) = 0` for `a = 0`, `b = −2`, `c = 1`. -/
 example : landauFreeEnergy 0 (-2) 1 1 = -1 := by norm_num [landauFreeEnergy]

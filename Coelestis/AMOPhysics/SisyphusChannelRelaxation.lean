@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# AM-24 · Uniform fast relaxation for damped optical channels
+# AM-23 · Uniform fast relaxation for damped optical channels
 
 For each channel with fixed linewidth, detuning and Rabi coupling, compare the
 coherence and excitation to the instantaneous steady state at its slowly varying

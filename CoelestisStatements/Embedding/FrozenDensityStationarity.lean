@@ -2,7 +2,7 @@ import FQChem.Multiscale.ChoosingLayers.QuantumEnvironments
 import Mathlib.Tactic
 
 /-!
-# EM-08 · Directional stationarity in frozen-density embedding
+# EM-14 · Directional stationarity in frozen-density embedding
 
 For a fixed environment, consider a differentiable real energy along an admissible
 active-density variation. The nonadditive term uses the upstream definition.

@@ -75,19 +75,8 @@ private lemma lekG_hasDerivAt (y : ℝ) : HasDerivAt lekG (y * Real.sinh y) y :=
   have h := ((hasDerivAt_id' y).mul (Real.hasDerivAt_cosh y)).sub (Real.hasDerivAt_sinh y)
   exact h.congr_deriv (by ring)
 
-private lemma lek_mono {G G' : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
-    (hd : ∀ z ∈ Icc x y, HasDerivAt G (G' z) z) (hpos : ∀ z ∈ Ioo x y, 0 < G' z) :
-    G x < G y := by
-  have hmono := strictMonoOn_of_deriv_pos (convex_Icc x y)
-    (fun z hz => (hd z hz).continuousAt.continuousWithinAt)
-    (fun z hz => by
-      rw [interior_Icc] at hz
-      rw [(hd z (Ioo_subset_Icc_self hz)).deriv]
-      exact hpos z hz)
-  exact hmono (left_mem_Icc.mpr hxy.le) (right_mem_Icc.mpr hxy.le) hxy
-
 private lemma lekG_pos {y : ℝ} (hy : 0 < y) : 0 < lekG y := by
-  have h := lek_mono (G := lekG) (G' := fun t => t * Real.sinh t) hy
+  have h := lt_of_hasDerivAt_pos_on (G := lekG) (G' := fun t => t * Real.sinh t) hy
     (fun z _ => lekG_hasDerivAt z)
     (fun z hz => mul_pos hz.1 (Real.sinh_pos_iff.mpr hz.1))
   have e : lekG 0 = 0 := by simp [lekG]
@@ -95,7 +84,7 @@ private lemma lekG_pos {y : ℝ} (hy : 0 < y) : 0 < lekG y := by
   exact h
 
 private lemma lekF_pos {y : ℝ} (hy : 0 < y) : 0 < lekF y := by
-  have h := lek_mono (G := lekF) (G' := fun t => 2 * Real.sinh t ^ 2) hy
+  have h := lt_of_hasDerivAt_pos_on (G := lekF) (G' := fun t => 2 * Real.sinh t ^ 2) hy
     (fun z _ => lekF_hasDerivAt z)
     (fun z hz => mul_pos two_pos (pow_pos (Real.sinh_pos_iff.mpr hz.1) 2))
   have e : lekF 0 = 0 := by simp [lekF]
@@ -247,17 +236,6 @@ private lemma e2_of_Q {a b RT p x z y : ℝ} (hK : (b * x - b) * (b * x) ^ 2 * (
   have := (mul_eq_zero.mp h).resolve_right hK
   linarith
 
-private lemma exist_energy_hasDerivAt {a b RT v : ℝ} (hB : 0 < b) (hbv : b < v) :
-    HasDerivAt (maxwellVdwEnergy a b RT) (-maxwellVdwPressure a b RT v) v := by
-  have hv0 : v ≠ 0 := (hB.trans hbv).ne'
-  have hd := ((Real.hasDerivAt_log (sub_pos.mpr hbv).ne').comp v
-    ((hasDerivAt_id v).sub_const b)).const_mul (-RT)
-  have hinv := (hasDerivAt_const v a).div (hasDerivAt_id v) hv0
-  convert hd.sub hinv using 1
-  · rfl
-  · simp [maxwellVdwPressure, div_eq_mul_inv]
-    ring
-
 /-- A Maxwell pair from reduced volumes satisfying the cleared equal-pressure and equal-area
 relations. -/
 private lemma pair_of_xz {a b RT x z p L : ℝ} (hB : 0 < b) (hx : 1 < x) (hxz : x < z)
@@ -300,8 +278,8 @@ private lemma pair_of_xz {a b RT x z p L : ℝ} (hB : 0 < b) (hx : 1 < x) (hxz :
   intro v hv
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hv
   rcases hv with rfl | rfl
-  · exact ⟨by ring, (exist_energy_hasDerivAt hB hl).congr_deriv (by rw [hL])⟩
-  · refine ⟨?_, (exist_energy_hasDerivAt hB (hl.trans hlg)).congr_deriv (by rw [hG])⟩
+  · exact ⟨by ring, (maxwellVdwEnergy_hasDerivAt hB hl).congr_deriv (by rw [hL])⟩
+  · refine ⟨?_, (maxwellVdwEnergy_hasDerivAt hB (hl.trans hlg)).congr_deriv (by rw [hG])⟩
     have e5 : a / (b * z) * (b * z) = a := div_mul_cancel₀ a hbz
     have e6 : a / (b * x) * (b * x) = a := div_mul_cancel₀ a hbx
     have hxz0 : b * x * z ≠ 0 := mul_ne_zero hbx hz0.ne'

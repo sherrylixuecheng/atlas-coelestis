@@ -1,7 +1,7 @@
 import Coelestis.QuantumFieldTheory.BisognanoWichmannExact
 import CoelestisTest.QuantumFieldTheory.ScalarNetFixture
 
-/-! Tests for QF-140 in the scalar model: the trivial Haag–Kastler net represented on `ℂ` with
+/-! Tests for QF-88 in the scalar model: the trivial Haag–Kastler net represented on `ℂ` with
 vacuum `1`. Every operator on `ℂ` is a scalar, so every region algebra is all of `B(ℂ)`. The
 geometric-conjugation hypothesis of the wedge-duality theorem holds, and the theorem returns the
 known answer `R(W_L) = R(W_R)' = B(ℂ)`. The no-internal-flow hypothesis also holds there, because

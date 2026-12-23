@@ -38,7 +38,7 @@ example : (1 / 2 : ℝ) * 1 = 1 * (1 / (1 + 1 * 1)) :=
     (by norm_num)
 
 /-- The two-stage extraction of test 1b: aqueous amounts `1, 2/3, 4/9`. -/
-noncomputable def amt : ℕ → ℝ := fun k => (2 / 3) ^ k
+private noncomputable def amt : ℕ → ℝ := fun k => (2 / 3) ^ k
 
 /-- Test 1b / 3c: the stage hypotheses of `multiStage_remaining` hold together, and the amount
 left after two stages is `4/9`, matching `extractionRemaining 1 2`. -/

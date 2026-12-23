@@ -48,4 +48,36 @@ example (p q : PhaseCoordinate) :
   · intro p q
     exact poissonBracket_momentum_momentum 1 0 p q
 
+/-- The Jacobi identity applies to the three smooth coordinate functions. -/
+example (p q : PhaseCoordinate) :
+    poissonBracket (poissonBracket (position 1) (momentum 1)) (momentum 0) p q +
+        poissonBracket (poissonBracket (momentum 1) (momentum 0)) (position 1) p q +
+        poissonBracket (poissonBracket (momentum 0) (position 1)) (momentum 1) p q = 0 :=
+  poissonBracket_jacobi (position 1) (momentum 1) (momentum 0)
+    (position_smooth 1) (momentum_smooth 1) (momentum_smooth 0) p q
+
 end Coelestis.ClassicalMechanics.Test
+
+open Filter
+open scoped Topology
+
+namespace PBTest
+open _root_.ClassicalMechanics (poissonBracket poissonBracket_eq_of_hasGradientAt)
+
+example (p q : ℝ) : poissonBracket (fun _ q => q ^ 2) (fun p q => p * q) p q = 2 * q ^ 2 := by
+  rw [poissonBracket_eq_of_hasGradientAt (fp := 0) (fq := 2 * q) (gp := q) (gq := p)]
+  · simp; ring
+  · refine HasDerivAt.hasGradientAt' ?_; simpa using hasDerivAt_const p (q ^ 2)
+  · refine HasDerivAt.hasGradientAt' ?_; simpa using hasDerivAt_pow 2 q
+  · refine HasDerivAt.hasGradientAt' ?_; simpa using (hasDerivAt_id p).mul_const q
+  · refine HasDerivAt.hasGradientAt' ?_; simpa using (hasDerivAt_id q).const_mul p
+
+example (p q : ℝ) :
+    poissonBracket (poissonBracket (fun _ q => q ^ 2) (fun p q => p * q)) (fun p _ => p) p q +
+      poissonBracket (poissonBracket (fun p q => p * q) (fun p _ => p)) (fun _ q => q ^ 2) p q +
+      poissonBracket (poissonBracket (fun p _ => p) (fun _ q => q ^ 2)) (fun p q => p * q) p q
+      = 0 :=
+  Coelestis.ClassicalMechanics.poissonBracket_jacobi (X := ℝ) _ _ _ (by unfold Function.uncurry; fun_prop)
+    (by unfold Function.uncurry; fun_prop) (by unfold Function.uncurry; fun_prop) p q
+
+end PBTest

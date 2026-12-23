@@ -23,21 +23,6 @@ theorem null_cut_area_eq_iff_ae {X Y : Type*} [MeasurableSpace X] [MeasurableSpa
     (hOld : first ≤ᵐ[μ] later) (hNew : 0 ≤ᵐ[ν] new) :
     (∫ x, first x ∂μ) = (∫ x, later x ∂μ) + (∫ y, new y ∂ν) ↔
       later =ᵐ[μ] first ∧ new =ᵐ[ν] 0 := by
-  constructor
-  · intro hArea
-    have hIold := integral_mono_ae hf hl hOld
-    have hInew := integral_nonneg_of_ae hNew
-    have hDiff : (∫ x, (later - first) x ∂μ) = 0 := by
-      rw [integral_sub' hl hf]
-      linarith
-    have hZnew : (∫ y, new y ∂ν) = 0 := by linarith
-    have hZold := (integral_eq_zero_iff_of_nonneg_ae
-      (hOld.mono fun _ hx => sub_nonneg.mpr hx) (hl.sub hf)).mp hDiff
-    refine ⟨hZold.mono (fun _ hx => sub_eq_zero.mp hx), ?_⟩
-    exact (integral_eq_zero_iff_of_nonneg_ae hNew hn).mp hZnew
-  · rintro ⟨hOldEq, hNewEq⟩
-    rw [integral_congr_ae hOldEq, integral_congr_ae hNewEq]
-    change _ = _ + ∫ _a : Y, (0 : ℝ) ∂ν
-    rw [integral_zero, add_zero]
+  sorry
 
 end Coelestis.GeneralRelativity

@@ -1,6 +1,9 @@
 import Coelestis.Thermodynamics.MaxwellRelations
 
-/-! Non-vacuity and signed mixed-partial checks for TH-06 using a bilinear potential. -/
+/-! Non-vacuity and signed mixed-partial checks for TH-06 using a bilinear potential. The
+explicit-state hypotheses are fed to `maxwell_internalEnergy` and `maxwell_enthalpy`. -/
+
+set_option autoImplicit false
 
 namespace CoelestisTest.Thermodynamics
 
@@ -19,7 +22,7 @@ private theorem potential_partials (x : ℝ × ℝ) :
   simp [hDerivative, fderiv_fst, fderiv_snd]
 
 -- The internal-energy hypotheses hold at an explicit state, with varying T and P.
-example : let x : ℝ × ℝ := (-2, 3)
+private theorem state_hyp : let x : ℝ × ℝ := (-2, 3)
     ContDiffAt ℝ 2 potential x ∧
       (maxwellPartial₁ potential =ᶠ[𝓝 x] Prod.snd) ∧
       (maxwellPartial₂ potential =ᶠ[𝓝 x] fun y => -pressure y) := by
@@ -34,5 +37,16 @@ example : maxwellPartial₂ (Prod.snd : ℝ × ℝ → ℝ) (-2, 3) = 1 ∧
     maxwellPartial₁ pressure (-2, 3) = -1 := by
   unfold pressure
   simp [maxwellPartial₁, maxwellPartial₂, fderiv_fun_neg, fderiv_fst, fderiv_snd]
+
+-- Through `maxwell_internalEnergy` at the explicit state: `(∂T/∂V)ₛ = −(∂P/∂S)ᵥ`.
+example : maxwellPartial₂ (Prod.snd : ℝ × ℝ → ℝ) (-2, 3) = -maxwellPartial₁ pressure (-2, 3) := by
+  obtain ⟨hU, hT, hP⟩ := state_hyp
+  exact maxwell_internalEnergy hU hT hP
+
+-- The same potential read as an enthalpy with volume `−P`.
+example : maxwellPartial₂ (Prod.snd : ℝ × ℝ → ℝ) (-2, 3) =
+    maxwellPartial₁ (fun y => -pressure y) (-2, 3) := by
+  obtain ⟨hH, hT, hV⟩ := state_hyp
+  exact maxwell_enthalpy hH hT hV
 
 end CoelestisTest.Thermodynamics

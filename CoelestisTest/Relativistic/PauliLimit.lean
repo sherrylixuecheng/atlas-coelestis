@@ -19,9 +19,9 @@ namespace Coelestis.Relativistic.Test
 open Matrix Complex Coelestis.Relativistic
 
 /-- Unit vectors `x̂, ŷ, ẑ` with complex entries. -/
-def ex : Fin 3 → ℂ := ![1, 0, 0]
-def ey : Fin 3 → ℂ := ![0, 1, 0]
-def ez : Fin 3 → ℂ := ![0, 0, 1]
+private def ex : Fin 3 → ℂ := ![1, 0, 0]
+private def ey : Fin 3 → ℂ := ![0, 1, 0]
+private def ez : Fin 3 → ℂ := ![0, 0, 1]
 
 /-- Test 1a: `σ·x̂ = σ_x`, `σ·ŷ = σ_y`, `σ·ẑ = σ_z`. -/
 example : pauliDot ex = !![0, 1; 1, 0] := by
@@ -40,17 +40,17 @@ example : pauliDot ex * pauliDot ey = I • pauliDot ez := by
   rw [hdot, hcross, map_zero, zero_add]
 
 /-- Spin-½ operators `σₖ/2` as elements of `A = Matrix (Fin 2) (Fin 2) ℂ`. -/
-noncomputable def spinHalf : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ :=
+private noncomputable def spinHalf : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ :=
   ![(1 / 2 : ℂ) • !![0, 1; 1, 0], (1 / 2 : ℂ) • !![0, -I; I, 0], (1 / 2 : ℂ) • !![1, 0; 0, -1]]
 
-theorem spinHalf_comm : ∀ k : Fin 3,
+private theorem spinHalf_comm : ∀ k : Fin 3,
     spinHalf (k + 1) * spinHalf (k + 2) - spinHalf (k + 2) * spinHalf (k + 1)
       = (I * ((1 : ℝ) : ℂ) * ((1 : ℝ) : ℂ)) • spinHalf k := by
   intro k
   fin_cases k <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [spinHalf] <;> ring_nf <;> simp [I_sq] <;> ring
 
-theorem spinHalf_ne_zero : spinHalf ≠ 0 := by
+private theorem spinHalf_ne_zero : spinHalf ≠ 0 := by
   intro h
   have := congrFun (congrFun (congrFun h 2) 0) 0
   simp [spinHalf] at this

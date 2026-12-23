@@ -59,8 +59,8 @@ theorem mapInversePhysical {τ : ℝ} (hτ : 0<τ) (μ : Measure ℝ)
     (μ.map (decode τ)) (Ici (0:ℝ))ᶜ=0 := by
   have hm : ∀ᵐ y ∂μ, y ∈ Icc (0:ℝ) 1 := (ae_iff.mpr hs)
   have hn : ∀ᵐ y ∂μ, y ≠ (0:ℝ) := by
-    apply ae_iff.mpr
-    simpa only [not_not, Set.ofPred_eq_eq_singleton] using h0
+    refine ae_iff.mpr (measure_mono_null (fun y hy => ?_) h0)
+    exact Set.mem_singleton_iff.2 (not_not.1 hy)
   have hp : ∀ᵐ y ∂μ, y ∈ Ioc (0:ℝ) 1 := by
     filter_upwards [hm,hn] with y hy hne
     exact ⟨lt_of_le_of_ne hy.1 hne.symm,hy.2⟩

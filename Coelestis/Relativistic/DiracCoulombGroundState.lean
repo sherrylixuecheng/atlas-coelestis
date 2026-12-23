@@ -149,7 +149,6 @@ theorem diracCoulomb_ground_solves {hbar c m za : ℝ} (hHbar : 0 < hbar)
     IsRadialDiracSolution hbar c m (groundEnergy c m za) (-1)
       (radialCoulombPotential hbar c za) (groundLarge hbar c m za) (groundSmall hbar c m za) := by
   have hza2 := za_sq_eq hZa hZa1
-  have hγ := diracGamma_pos hZa hZa1
   have hsval := groundSmall_coeff_eq hZa hZa1
   have hs1 : sqrt ((1 - diracGamma za) / (1 + diracGamma za)) * za = 1 - diracGamma za := by
     rw [hsval, div_mul_cancel₀ _ hZa.ne']

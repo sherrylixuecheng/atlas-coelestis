@@ -2,7 +2,7 @@ import Mathlib.Analysis.Fourier.AddCircleMulti
 import Mathlib
 
 /-!
-# BS-16 · Entire angular Fourier approximations on the Bloch torus
+# BS-15 · Entire angular Fourier approximations on the Bloch torus
 
 Every continuous scalar orbital on a finite-dimensional unit torus
 has uniform approximants whose angular lifts are entire and separately

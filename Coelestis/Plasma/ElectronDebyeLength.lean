@@ -36,7 +36,7 @@ Proof sketch: `ρ - ρ_lin = -(e n)(exp y - 1 - y)` with `y = e φ / (k_B T)`, a
 
 Not covered: the nonlinear equation and its solutions; the jump of `φ'` at `x = 0` (the
 surface charge of the sheet); the three-dimensional Yukawa form (see PL-24); ion response,
-several species (PL-02 imported part) and kinetic or degenerate corrections (see MR-18).
+several species (PL-02 imported part) and kinetic or degenerate corrections (see MR-17).
 
 Catalogue parent: PL-02. Written by Claude Opus 5.5 medium.
 -/

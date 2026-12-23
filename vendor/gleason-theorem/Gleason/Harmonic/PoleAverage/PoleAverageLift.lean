@@ -44,17 +44,11 @@ theorem continuous_greatCircleParamPoint
     (hxy : ∀ a : X, inner (𝕜 := ℝ) (x a).1 (y a).1 = 0) :
     Continuous fun p : X × ℝ =>
       greatCircleParamPoint (x p.1) (y p.1) (hxy p.1) p.2 := by
-  -- PORT (rc2): the underlying function is given explicitly; inferring it times out.
-  refine Continuous.subtype_mk
-    (f := fun p : X × ℝ => Real.cos p.2 • (x p.1).1 + Real.sin p.2 • (y p.1).1) ?_
-    (fun p => (greatCircleParamPoint (x p.1) (y p.1) (hxy p.1) p.2).2)
-  have hxval : Continuous fun p : X × ℝ => (x p.1).1 :=
-    continuous_subtype_val.comp (hx.comp continuous_fst)
-  have hyval : Continuous fun p : X × ℝ => (y p.1).1 :=
-    continuous_subtype_val.comp (hy.comp continuous_fst)
-  have hcos : Continuous fun p : X × ℝ => Real.cos p.2 := Real.continuous_cos.comp continuous_snd
-  have hsin : Continuous fun p : X × ℝ => Real.sin p.2 := Real.continuous_sin.comp continuous_snd
-  simpa [greatCircleParamPoint] using (hcos.fun_smul hxval).fun_add (hsin.fun_smul hyval)
+  -- PORT (rc2): letting `Continuous.subtype_mk` infer the underlying function times out; prove
+  -- continuity of the ambient function first and attach the sphere membership afterwards.
+  have hamb : Continuous fun p : X × ℝ => Real.cos p.2 • (x p.1).1 + Real.sin p.2 • (y p.1).1 := by
+    fun_prop
+  exact hamb.subtype_mk fun p => (greatCircleParamPoint (x p.1) (y p.1) (hxy p.1) p.2).2
 
 theorem sphereMap_sphereTripleIsometryEquiv_equatorSpherePoint
     (x y z : spherePoint3)

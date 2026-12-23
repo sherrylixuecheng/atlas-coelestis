@@ -5,7 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import Mathlib.Algebra.MvPolynomial.Funext
 import Physlib.Mathematics.InnerProductSpace.Gaussian
-import Physlib.QuantumMechanics.Operators.AngularMomentum.DimThree
+import Physlib.QuantumMechanics.Operators.SpaceD.AngularMomentum.DimThree
 import QM.AngularMomentum.Orbital
 
 /-!

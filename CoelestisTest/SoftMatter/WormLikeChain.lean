@@ -23,31 +23,31 @@ open Real Coelestis.SoftMatter
 
 /-- Non-vacuity: the exponential tangent correlation satisfies the hypothesis of
 `meanSq_of_tangentCorrelation`. -/
-theorem tangentCorrelation_witness (P L : ℝ) :
+private theorem tangentCorrelation_witness (P L : ℝ) :
     ∃ corr : ℝ → ℝ → ℝ, ∀ s ∈ Set.Icc 0 L, ∀ s' ∈ Set.Icc 0 L,
       corr s s' = exp (-|s - s'| / P) :=
   ⟨fun s s' => exp (-|s - s'| / P), fun _ _ _ _ => rfl⟩
 
 /-- Known answer: `⟨R²⟩ = 2/e` for `P = L = 1`. -/
-theorem wlcMeanSq_one_one : wlcMeanSq 1 1 = 2 * exp (-1) := by
+private theorem wlcMeanSq_one_one : wlcMeanSq 1 1 = 2 * exp (-1) := by
   rw [wlcMeanSq_eq one_pos zero_le_one]
   simp only [div_one, one_pow, mul_one]
   ring
 
 /-- Known answer, numerically: `0.7357 < ⟨R²⟩ < 0.7358` for `P = L = 1`. -/
-theorem wlcMeanSq_one_one_numeric : 0.7357 < wlcMeanSq 1 1 ∧ wlcMeanSq 1 1 < 0.7358 := by
+private theorem wlcMeanSq_one_one_numeric : 0.7357 < wlcMeanSq 1 1 ∧ wlcMeanSq 1 1 < 0.7358 := by
   rw [wlcMeanSq_one_one]
   constructor <;> linarith [exp_neg_one_gt_d9, exp_neg_one_lt_d9]
 
 /-- Known answer: `⟨R²⟩ = 2 + 2e⁻²` for `P = 1`, `L = 2`. -/
-theorem wlcMeanSq_one_two : wlcMeanSq 1 2 = 2 + 2 * exp (-2) := by
+private theorem wlcMeanSq_one_two : wlcMeanSq 1 2 = 2 + 2 * exp (-2) := by
   rw [wlcMeanSq_eq one_pos zero_le_two]
   simp only [div_one, one_pow, mul_one]
   ring
 
 /-- The correlation only matters on `[0, L]²`: a correlation equal to `exp(−|s − s'|)` there and
 `0` elsewhere has the same double integral `2/e` over `[0, 1]²`. -/
-theorem truncatedCorrelation_example :
+private theorem truncatedCorrelation_example :
     ∫ s in (0 : ℝ)..1, ∫ s' in (0 : ℝ)..1,
       (if s ∈ Set.Icc (0 : ℝ) 1 ∧ s' ∈ Set.Icc (0 : ℝ) 1 then exp (-|s - s'| / 1) else 0) =
       2 * exp (-1) := by

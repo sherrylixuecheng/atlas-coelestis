@@ -15,24 +15,24 @@ abbrev realBasis : OrthonormalBasis (Fin 1) ℝ ℝ :=
 abbrev complexRealBasis : OrthonormalBasis (Fin 2 ⊕ Fin 1) ℝ (WithLp 2 (ℂ × ℝ)) :=
   complexBasis.prod realBasis
 
--- Porting note (Lean v4.37.0-rc2): `OrthonormalBasis.prod_apply` no longer fires on
--- `complexRealBasis` (instance mismatch between `realBasis` and `Fin 1`), so the three basis
--- vectors are evaluated here.
+-- Porting note (Lean v4.37.0-rc2): `simp`/`rw` with `OrthonormalBasis.prod_apply` no longer fire
+-- on `complexRealBasis` (the `Fintype` instance of `realBasis`'s index is `Unique.fintype`, not
+-- `Fin.fintype 1`), so the three basis vectors are evaluated here: `prod_apply` is applied by
+-- unification up to instances, and the component bases are then evaluated by `simp`.
 lemma complexRealBasis_inl_zero :
-    complexRealBasis (Sum.inl 0) = WithLp.toLp 2 ((1 : ℂ), (0 : ℝ)) := by
-  rw [show complexRealBasis (Sum.inl 0) = _ from OrthonormalBasis.prod_apply _ _ (Sum.inl 0)]
-  simp
+    complexRealBasis (Sum.inl 0) = WithLp.toLp 2 ((1 : ℂ), (0 : ℝ)) :=
+  (OrthonormalBasis.prod_apply complexBasis realBasis (Sum.inl 0)).trans (by simp)
 
 lemma complexRealBasis_inl_one :
-    complexRealBasis (Sum.inl 1) = WithLp.toLp 2 (I, (0 : ℝ)) := by
-  rw [show complexRealBasis (Sum.inl 1) = _ from OrthonormalBasis.prod_apply _ _ (Sum.inl 1)]
-  simp
+    complexRealBasis (Sum.inl 1) = WithLp.toLp 2 (I, (0 : ℝ)) :=
+  (OrthonormalBasis.prod_apply complexBasis realBasis (Sum.inl 1)).trans (by simp)
 
 lemma complexRealBasis_inr_zero :
-    complexRealBasis (Sum.inr 0) = WithLp.toLp 2 ((0 : ℂ), (1 : ℝ)) := by
-  rw [show complexRealBasis (Sum.inr 0) = _ from OrthonormalBasis.prod_apply _ _ (Sum.inr 0)]
-  simp
-  exact OrthonormalBasis.singleton_apply _
+    complexRealBasis (Sum.inr 0) = WithLp.toLp 2 ((0 : ℂ), (1 : ℝ)) :=
+  (OrthonormalBasis.prod_apply complexBasis realBasis (Sum.inr 0)).trans
+    (by
+      have hreal : realBasis 0 = 1 := OrthonormalBasis.singleton_apply _
+      simp [hreal])
 
 abbrev complexProjL : WithLp 2 (ℂ × ℝ) →L[ℝ] ℂ :=
   WithLp.fstL 2 ℝ ℂ ℝ

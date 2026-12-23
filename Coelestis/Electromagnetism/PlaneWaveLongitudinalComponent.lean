@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Tactic
 
 /-!
-# Longitudinal component of a vacuum plane wave (EL-49)
+# Longitudinal component of a vacuum plane wave (EL-48)
 
 For a smooth electric profile E(phase), each spatial derivative contributes
 its corresponding wave-covector coefficient. Gauss's vacuum equation then

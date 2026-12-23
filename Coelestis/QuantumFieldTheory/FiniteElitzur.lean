@@ -12,7 +12,7 @@ under that action and has nonzero total weight. Reindex the configuration sum by
 gauge transformation, then average over the site group. Only the orbit average of an
 observable contributes, so an observable with zero orbit average has zero expectation.
 
-This is the finite, zero-source cancellation underlying QF-29 (QF-136). The action and invariant
+This is the finite, zero-source cancellation underlying QF-29 (QF-84). The action and invariant
 weight are supplied. Compact infinite groups and source-removal limits are outside
 this formulation.
 -/

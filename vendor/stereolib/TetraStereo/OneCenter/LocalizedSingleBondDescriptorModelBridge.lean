@@ -10,8 +10,6 @@ import TetraStereo.OneCenter.LocalizedWholeStateExtendedDescriptorClosure
 import TetraStereo.OneCenter.LocalizedExtendedFuelMonotonicity
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -293,12 +291,16 @@ theorem descriptorBearingRule3Through5KeyFrame_index_data
       (localizedDescriptorBearingRule3EvaluationFuel carrierFuel - 1)
       keys.rule3Frame.excluded (base.cursorAt index) (keys.keyAt index).rule3 := by
     have extracted := forall₂_get_fin rule3Forall base.length_eq keys.rule3Length index
-    simpa [LocalizedOccurrenceRule3Through5KeyFrame.keyAt] using! extracted
+    have simplified := extracted
+    simp [LocalizedOccurrenceRule3Through5KeyFrame.keyAt] at simplified ⊢
+    exact simplified
   have rule45Decl : input.DeclarativeLocalizedRerootCompoundRule45Key target view
       (localizedOccurrenceRerootEvaluationFuel carrierFuel)
       (base.cursorAt index) (keys.keyAt index).rule45 := by
     have extracted := forall₂_get_fin keysSound.2.2.1 base.length_eq keys.rule45Length index
-    simpa [LocalizedOccurrenceRule3Through5KeyFrame.keyAt] using! extracted
+    have simplified := extracted
+    simp [LocalizedOccurrenceRule3Through5KeyFrame.keyAt] at simplified ⊢
+    exact simplified
   have rule3Nil :=
     input.declarativeLocalizedDescriptorBearingRule3Key_rule3_eq_nil_of_noDoubleRecords
       noDouble target view _ _ _ _ rule3Decl

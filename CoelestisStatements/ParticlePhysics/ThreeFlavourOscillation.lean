@@ -27,7 +27,7 @@ and probability for `ν_α → ν_β` after time `t` are
 **Setting and assumptions.** `U : Matrix (Fin 3) (Fin 3) ℂ` with the explicit hypothesis
 `hUnitary : U ∈ Matrix.unitaryGroup (Fin 3) ℂ` where unitarity is used; `E : Fin 3 → ℝ`, `t : ℝ`
 arbitrary. The reciprocity theorem assumes `U` real up to rephasing, in the form
-`U = rephase φ ψ O` of PP-49 (`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real); unitarity is not
+`U = rephase φ ψ O` of PP-47 (`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real); unitarity is not
 needed there. The column phases `ψ` include Majorana phases.
 
 **Results.**
@@ -49,7 +49,7 @@ amplitude gains the phase `e^{i(φ_β − φ_α)}` and the real amplitude is sym
 (CP violation when `Im W ≠ 0`), the relation of `Im W` to the Jarlskog invariant, matter effects
 (MSW) and wave-packet decoherence. Sources to be checked.
 
-Catalogue id: PP-51 (extension of PP-05). Written by Claude Opus 5.5 medium.
+Catalogue id: PP-49 (extension of PP-05). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false
@@ -126,7 +126,7 @@ theorem pmnsProb_symm_of_real (O : Matrix (Fin 3) (Fin 3) ℝ) (E : Fin 3 → �
   sorry
 
 /-- **Reciprocity for a mixing matrix real up to rephasing.** If
-`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real (PP-49's `rephase`), then
+`U_{αi} = e^{i(φ_α − ψ_i)} O_{αi}` with `O` real (PP-47's `rephase`), then
 `P(α → β; t) = P(β → α; t)`. -/
 theorem pmnsProb_symm_of_rephase (φ ψ : Fin 3 → ℝ) (O : Matrix (Fin 3) (Fin 3) ℝ)
     (E : Fin 3 → ℝ) (t : ℝ) (α β : Fin 3) :

@@ -151,8 +151,9 @@ lemma planeWave_time_deriv_time_deriv {d f₀ c x} {s : Direction d}
     rw [planeWave_time_deriv (h'.differentiable (by simp))]
   ext t i
   rw [Time.deriv_eq, fderiv_const_smul (by fun_prop)]
-  simp only [fderiv_eq_smul_deriv, one_smul, neg_smul, _root_.neg_apply,
-    FunLike.coe_smul, Pi.smul_apply, PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul]
+  simp only [fderiv_eq_smul_deriv, one_smul, neg_smul,
+    FunLike.coe_smul, _root_.neg_apply, _root_.smul_apply, Pi.smul_apply,
+    PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul]
   rw [← Time.deriv_eq, planeWave_time_deriv (by fun_prop)]
   simp only [fderiv_eq_smul_deriv, one_smul, Pi.smul_apply, PiLp.smul_apply, smul_eq_mul, neg_mul,
     mul_neg, neg_neg]
@@ -310,12 +311,12 @@ lemma wave_dx2 {u v : Fin d} {s : Direction d}
     change (fderiv ℝ ((fun x' => f₀' x' (s.unit u)) ∘
         fun x' => (inner ℝ x' s.unit - c * t)) x) (Space.basis u) = _
     rw [fderiv_comp, fderiv_fun_sub]
-    simp only [fderiv_fun_const, Pi.ofNat_apply, sub_zero, ContinuousLinearMap.coe_comp,
+    simp only [fderiv_fun_const, Pi.zero_apply, sub_zero, ContinuousLinearMap.coe_comp,
       Function.comp_apply]
     rw [fderiv_inner_apply]
     simp only [fderiv_fun_id, ContinuousLinearMap.coe_id', id_eq]
     trans (fderiv ℝ (fun x' => (f₀' x') (s.unit u • 1)) (inner ℝ x s.unit - c * t)) (s.unit u • 1)
-    simp only [fderiv_fun_const, Pi.ofNat_apply, _root_.zero_apply, inner_zero_right,
+    simp only [fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, inner_zero_right,
       basis_inner, zero_add, fderiv_eq_smul_deriv, smul_eq_mul, mul_one]
     conv_lhs =>
       enter [1, 2, x']

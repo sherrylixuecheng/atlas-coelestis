@@ -2,7 +2,7 @@ import CoelestisStatements.Microstructure.GrooveEnergyUniqueness
 import Mathlib
 
 /-!
-# MK-22 · Energy differentiability from the groove equation
+# MK-44 · Energy differentiability from the groove equation (part of MK-22)
 
 For the linear half-line surface-diffusion equation, assume each
 spatial point has the stated time derivative and the product of the

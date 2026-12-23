@@ -24,7 +24,7 @@ All changes are proof repairs for the newer Mathlib; no statement or definition 
 
 | File | Cause | Change |
 |---|---|---|
-| `QEC/Semantics/Core/Definitions.lean` (`scalarMatrix_quadratic_eq_block`) | `simp` no longer distributes `inner` over sums and scalars and reorders the quadruple sum | Replaced the closing `simp [...]` with `simp only [map_sum, map_smul, sum_inner, inner_sum, inner_smul_left, inner_smul_right, ...]`, two `Finset.sum_congr`, `Finset.mul_sum` and `ring` |
+| `QEC/Semantics/Core/Definitions.lean` (`scalarMatrix_quadratic_eq_block`) | `simp` no longer distributes `inner` over sums and scalars and reorders the quadruple sum | Replaced the closing `simp [...]` with `simp only [map_sum, map_smul, sum_inner, inner_sum, inner_smul_left, inner_smul_right, ...]`, `Finset.mul_sum` in the same set, and four nested `Finset.sum_congr` closed by `ring` |
 | `QEC/Semantics/Core/Definitions.lean` (`partialTraceRightRaw_trace_preserving`, `partialTraceRightRaw_split_eq_compression_split`) | `dualTensorHomEquiv` is now `LinearEquiv.ofBijective` and is not unfolded by `simp`; the new simp lemma `toLinearMap_dualDistribEquiv` rewrites the hypothesis but not the goal | Added `have hE : ∀ y, eC y = dualTensorHom Complex _ _ y := fun _ => rfl` to the `simpa` set and removed `TensorProduct.toLinearMap_dualDistribEquiv` from it |
 | `QEC/Semantics/Core/Definitions.lean` (`partialTraceRightRaw_completely_positive`) | `sum_inner` is no longer a `simp` lemma | Added `sum_inner` to the `simp` set |
 | `QEC/Semantics/Channels/Choi.lean` | `inner_smul_left` is no longer applied by `simp` | Added `inner_smul_left, mul_comm` to the `simp` set |

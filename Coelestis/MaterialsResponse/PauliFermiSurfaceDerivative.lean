@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Tactic
 
 /-!
-# Pauli susceptibility from spin splitting (MR-20)
+# Pauli susceptibility from spin splitting (MR-19)
 
 At zero temperature the two spin populations are primitive per-spin state
 counts evaluated at Fermi cutoffs shifted by ±μ B. Allow an arbitrary

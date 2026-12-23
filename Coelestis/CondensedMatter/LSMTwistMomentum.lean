@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Finite Lieb–Schultz–Mattis twist momentum shift (CD-47)
+# Finite Lieb–Schultz–Mattis twist momentum shift (CD-46)
 
 A spin-1/2 configuration on a periodic chain is represented by its down-spin
 occupation bits. The twist multiplies a configuration by (z^{∑_j j n_j}).

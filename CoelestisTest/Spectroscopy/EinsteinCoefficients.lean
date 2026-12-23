@@ -34,15 +34,15 @@ example {h c k ν T : ℝ} (hh : 0 < h) (hk : 0 < k) (hν : 0 < ν) (hT : 0 < T)
   rw [Stoodfast.Physics.StatMech.Planck.energyDensity_eq hh hk hν hT, planckDensity]
 
 /-- Boltzmann populations for `g₁ = 1`, `g₂ = 3`, `hν = k = 1`. -/
-noncomputable def N₁ : ℝ → ℝ := fun _ => 1
-noncomputable def N₂ : ℝ → ℝ := fun T => 3 * Real.exp (-(1 / T))
+private noncomputable def N₁ : ℝ → ℝ := fun _ => 1
+private noncomputable def N₂ : ℝ → ℝ := fun T => 3 * Real.exp (-(1 / T))
 
-theorem hBoltz : ∀ T, 0 < T →
+private theorem hBoltz : ∀ T, 0 < T →
     N₂ T = 3 / 1 * Real.exp (-(1 * 1 / (1 * T))) * N₁ T := by
   intro T _; simp [N₁, N₂]
 
 /-- Detailed balance at every temperature, from the converse theorem. -/
-theorem hBal : ∀ T, 0 < T →
+private theorem hBal : ∀ T, 0 < T →
     detailedBalance (8 * Real.pi) 3 1 (planckDensity 1 1 1 1 T) (N₁ T) (N₂ T) :=
   detailedBalance_of_einstein_relations (c := 1) N₁ N₂ one_pos one_pos one_pos one_pos hBoltz
     (by norm_num) (by norm_num)

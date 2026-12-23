@@ -3,7 +3,7 @@ import Mathlib.Analysis.Complex.SqrtDeriv
 import Mathlib
 
 /-!
-# BS-16 · Holomorphic orthogonalization of two Bloch columns
+# BS-15 · Holomorphic orthogonalization of two Bloch columns
 
 Reflecting momentum before conjugation extends the real-axis Gram
 entries holomorphically in any finite number of complex variables.

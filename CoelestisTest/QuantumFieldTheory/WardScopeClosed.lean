@@ -4,17 +4,14 @@ set_option autoImplicit false
 
 namespace Coelestis.QuantumFieldTheory
 
-example :
-    ward_scope_closed_forward (n := Fin 1) 2
-      (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℂ))
-      (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℂ))
-      (fun _ => (1 : Matrix (Fin 1) (Fin 1) ℂ))
-      (0 : Matrix (Fin 1) (Fin 1) ℂ) (by intro k; simp)
-      (by simpa using (hasDerivAt_const (x := (2 : ℝ))
-        (c := (1 : Matrix (Fin 1) (Fin 1) ℂ))))
-      (by fun_prop)
-      (by intro q hq; simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc, smul_eq_mul]) = by
-  norm_num
+-- The Frobenius normed structure used by `ward_scope_closed_forward`.
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
+
+/-- Non-vacuity: constant inverse pair, zero vertex, `p = 0`. -/
+example : (fun _ : ℝ => (0 : Matrix (Fin 1) (Fin 1) ℂ)) 0 = 0 :=
+  ward_scope_closed_forward (n := Fin 1) 0 (fun _ => 1) (fun _ => 1) (fun _ => 0) 0
+    (fun _ => ⟨mul_one 1, mul_one 1⟩) (hasDerivAt_const (0 : ℝ) (1 : Matrix (Fin 1) (Fin 1) ℂ))
+    continuousAt_const (fun q _ => by simp)
 
 example {n : Type*} [Fintype n] [DecidableEq n]
     (p : ℝ) (S SInv : ℝ → Matrix n n ℂ) (Γ : ℝ → Matrix n n ℂ)

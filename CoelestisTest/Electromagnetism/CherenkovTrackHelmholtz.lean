@@ -1,6 +1,6 @@
 import Coelestis.Electromagnetism.CherenkovTrackHelmholtz
 
-/-! EL-45 tests for the finite-track weak Helmholtz equation. -/
+/-! EL-44 tests for the finite-track weak Helmholtz equation. -/
 
 set_option autoImplicit false
 

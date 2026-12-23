@@ -12,9 +12,6 @@ namespace Coelestis.QuantumFieldTheory
 #check kl_recovered_shell_parent_assembly
 #check kl_recovered_shell_massless_atom_closure
 
-example : True := by
-  trivial
-
 example (ρ : Measure ℝ) (hNo : ρ (Set.Iio 0) = 0) :
     ρ (Set.Iic 0) = ρ ({0} : Set ℝ) := by
   exact kl_no_negative_mass_closure ρ hNo

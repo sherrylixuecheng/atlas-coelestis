@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic
 
 /-!
-# Bohr–van Leeuwen momentum translation (MR-19)
+# Bohr–van Leeuwen momentum translation (MR-18)
 
 At fixed configuration the magnetic vector potential shifts the full
 canonical momentum. Lebesgue translation invariance makes the momentum

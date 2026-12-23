@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!
-# PS-107 · Radius of gyration of the ideal (freely jointed) chain (statement)
+# PS-36 · Radius of gyration of the ideal (freely jointed) chain (statement)
 
 **Theory.** A chain of `N` bonds `r₀, …, r_{N-1}` joins `N + 1` beads at positions
 `R_k = r₀ + ⋯ + r_{k-1}` (`k = 0, …, N`, `R₀ = 0`). Its squared radius of gyration is the mean
@@ -44,8 +44,8 @@ the averages `⟨R²⟩/⟨R_g²⟩` is treated, not the average of the ratio.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SoftMatter/IdealChainGyration.lean` under the same names, and
-`lake comparator` checks that they prove exactly these statements. Catalogue id PS-107
-(propositions PS-107.1–PS-107.5); it extends PS-07.
+`lake comparator` checks that they prove exactly these statements. Catalogue id PS-36
+(propositions PS-36.1–PS-36.5); it extends PS-07.
 -/
 
 namespace Coelestis.SoftMatter

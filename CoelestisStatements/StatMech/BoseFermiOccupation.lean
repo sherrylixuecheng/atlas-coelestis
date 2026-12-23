@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# SM-102 · Bose–Einstein and Fermi–Dirac occupations
+# SM-40 · Bose–Einstein and Fermi–Dirac occupations
 
 A finite set of single-particle levels `k : Fin n` with real energies `ε k` is in contact with a
 particle and heat reservoir at inverse temperature `β` and chemical potential `μ` (grand
@@ -31,7 +31,7 @@ D. Englund). Summability forces `xₖ < 1` by restricting to configurations `Pi.
 
 Not covered: interacting particles, degenerate levels given as multiplicities (they can be listed
 as separate levels), infinitely many levels, continuum densities of states, the thermodynamic
-limit and Bose–Einstein condensation, and `β ≤ 0`. Catalogue id: SM-102.
+limit and Bose–Einstein condensation, and `β ≤ 0`. Catalogue id: SM-40.
 -/
 
 namespace Coelestis.StatMech

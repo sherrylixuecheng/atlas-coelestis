@@ -1,7 +1,7 @@
 import CoelestisStatements.CondensedMatter.GLPlanarInterfaceIntegral
 
 /-!
-# CD-95 · Finite-interval planar Ginzburg–Landau energy
+# CD-94 · Finite-interval planar Ginzburg–Landau energy
 
 For a one-dimensional planar profile on a finite interval `[l,r]`, with C¹
 order parameter `f` and magnetic potential `A`, the integrated Bogomolny
@@ -35,6 +35,7 @@ namespace Coelestis.CondensedMatter
     (hA : ∀ x, HasDerivAt A (dA x) x)
     (hdf : Continuous df) (hdA : Continuous dA)
     (hBoundary : A r * f r ^ 2 = A l * f l ^ 2)
+    (hInterval : l ≤ r)
     (hFirst : ∀ x ∈ Set.uIcc l r,
       dA x = (1 - f x ^ 2) / Real.sqrt 2 ∧
       Real.sqrt 2 * df x + A x * f x = 0)

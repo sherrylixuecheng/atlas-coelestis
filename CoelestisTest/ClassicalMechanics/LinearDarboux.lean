@@ -36,12 +36,6 @@ example : ∃ n : ℕ, finrank ℝ (Fin 1 ⊕ Fin 1 → ℝ) = 2 * n ∧
       LinearMap.BilinForm.toMatrix b ω = J (Fin n) ℝ :=
   exists_darboux_basis ω ω_isAlt ω_nondeg
 
-/-- Known answer: the theorem returns `n = 1` on `ℝ²`. -/
-example : ∀ n : ℕ, finrank ℝ (Fin 1 ⊕ Fin 1 → ℝ) = 2 * n → n = 1 := by
-  intro n hn
-  simp at hn
-  omega
-
 example : Even (finrank ℝ (Fin 1 ⊕ Fin 1 → ℝ)) := finrank_even_of_symplectic ω ω_isAlt ω_nondeg
 
 /-- Known answer: `J` for one degree of freedom. -/
@@ -53,3 +47,32 @@ example : ω (Pi.single (Sum.inl 0) 1) (Pi.single (Sum.inr 0) 1) = -1 ∧
   simp [J]
 
 end Coelestis.ClassicalMechanics.Test
+
+/-! Four-dimensional phase space with the scaled form 3J: the theorem returns n = 2, and
+ω(e_{p₂}, e_{q₂}) = 3. -/
+namespace LDTest
+open Coelestis.ClassicalMechanics Matrix Module
+
+private noncomputable abbrev ω₄ : LinearMap.BilinForm ℝ (Fin 2 ⊕ Fin 2 → ℝ) :=
+  Matrix.toBilin' ((3 : ℝ) • J (Fin 2) ℝ)
+
+private lemma ω₄_isAlt : ω₄.IsAlt := fun x => by
+  simp [ω₄, Matrix.toBilin'_apply, J, Fintype.sum_sum_type, Fin.sum_univ_two, Matrix.fromBlocks]
+  ring
+
+private lemma ω₄_nondeg : ω₄.Nondegenerate := by
+  refine LinearMap.BilinForm.nondegenerate_toBilin'_of_det_ne_zero' _ ?_
+  rw [Matrix.det_smul]
+  exact mul_ne_zero (by norm_num) (isUnit_det_J (Fin 2) ℝ).ne_zero
+
+example : ∃ b : Basis (Fin 2 ⊕ Fin 2) ℝ (Fin 2 ⊕ Fin 2 → ℝ),
+    LinearMap.BilinForm.toMatrix b ω₄ = J (Fin 2) ℝ := by
+  obtain ⟨n, hn, b, hb⟩ := exists_darboux_basis ω₄ ω₄_isAlt ω₄_nondeg
+  have h2 : n = 2 := by simp at hn; omega
+  subst h2
+  exact ⟨b, hb⟩
+
+example : ω₄ (Pi.single (Sum.inr 1) 1) (Pi.single (Sum.inl 1) 1) = 3 := by
+  simp [ω₄, J]
+
+end LDTest

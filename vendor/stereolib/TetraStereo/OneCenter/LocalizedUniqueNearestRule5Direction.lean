@@ -6,8 +6,6 @@ import TetraStereo.OneCenter.LocalizedActualPhysicalReferenceSelection
 import TetraStereo.OneCenter.LocalizedAcyclicCarrierInjectivity
 import TetraStereo.KernelOnly
 
--- Port (Lean v4.37.0-rc2): restore the pre-v4.37 defeq transparency behaviour for this file.
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 set_option maxHeartbeats 0
@@ -639,7 +637,7 @@ theorem actualTreeMark_reader
         (input.certified.localizedDependencyView
           (LocalizedUniversalReference.referenceState input)
           (ActualReaderPhysicalBranchInverse.topTarget input c)) cursor) tree := by
-    simpa only [ActualReaderPhysicalBranchInverse.dependencyReader] using! realizes
+    exact realizes
   have stateEq := positionNode_label_eq_state_of_outward
     (input := input.certified)
     (carrierFuel := LocalizedUniversalReference.carrierFuel input)

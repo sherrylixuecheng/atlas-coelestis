@@ -1,6 +1,13 @@
 import Coelestis.ManyBody.SlaterCondon
 
-/-! # Slater–Condon rules: known answers and a joint witness of the MB-32.13 hypotheses. -/
+/-! # Slater–Condon rules: known answers and a joint witness of the MB-32.13 hypotheses.
+
+The witness hypotheses are fed to `mp2_spinOrbital_of_slaterCondon` (with a nonzero core
+Hamiltonian), and `hamDet_diag` gives the known diagonal element.
+Not covered: a concrete Rayleigh–Schrödinger solution for `moller_plesset_of_slaterCondon`. -/
+
+set_option autoImplicit false
+
 namespace CoelestisTest.ManyBody
 
 open Coelestis.ManyBody Coelestis.Correlation QM.ManyBody
@@ -19,7 +26,7 @@ example (c : ℂ) (i j a b : Fin 3) :
   simp [antisymmetrizedIntegral]
 
 /-- The reference determinant `{0}` with one electron in two spin-orbitals. -/
-def g₀ : Determinant (Fin 2) 1 := ⟨{0}, Finset.card_singleton 0⟩
+private def g₀ : Determinant (Fin 2) 1 := ⟨{0}, Finset.card_singleton 0⟩
 
 /-- Witness: with `h = 0`, `V = 0`, `ε = (0, 1)` and the reference `{0}`, the hypotheses
 `hHerm`, `haufbau` and `hFockBlock` of `moller_plesset_of_slaterCondon` hold together. -/
@@ -40,5 +47,25 @@ example :
     simp
   · intro i _ a _
     simp [fockMatrix]
+
+/-- A nonzero diagonal core Hamiltonian `diag(3, 5)`. -/
+private def hcore : Matrix (Fin 2) (Fin 2) ℂ := !![3, 0; 0, 5]
+
+/-- Known answer through `hamDet_diag`: the one-electron reference energy is `h₀₀ = 3`. -/
+example : hamDet hcore 0 g₀ g₀ = 3 := by
+  rw [hamDet_diag]
+  simp [g₀, hcore]
+
+private theorem fock_block : ∀ i ∈ g₀.val, ∀ a ∉ g₀.val, fockMatrix hcore 0 g₀.val a i = 0 := by
+  intro i hi a ha
+  simp [g₀] at hi ha
+  subst hi
+  rw [Fin.eq_one_of_ne_zero a ha]
+  simp [fockMatrix, hcore]
+
+/-- Through the theorem: with no two-body interaction the spin-orbital MP2 energy vanishes. -/
+example : mp2Energy (detEnergy (![3, 5] : Fin 2 → ℝ)) (mpFluctuation hcore 0 ![3, 5]) g₀ = 0 := by
+  rw [mp2_spinOrbital_of_slaterCondon hcore 0 ![3, 5] g₀ fock_block]
+  simp [antisymmetrizedIntegral]
 
 end CoelestisTest.ManyBody

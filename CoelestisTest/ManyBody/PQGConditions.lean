@@ -23,17 +23,17 @@ open Matrix QM.ManyBody
 open scoped ComplexOrder
 
 /-- The one-electron configuration `|{0}⟩` in three spin orbitals. -/
-noncomputable def conf₀ : Fock 3 := EuclideanSpace.single ({0} : Finset (Fin 3)) 1
+private noncomputable def conf₀ : Fock 3 := EuclideanSpace.single ({0} : Finset (Fin 3)) 1
 
 /-- The two-electron configuration `|{0, 1}⟩` in two spin orbitals. -/
-noncomputable def conf₀₁ : Fock 2 := EuclideanSpace.single ({0, 1} : Finset (Fin 2)) 1
+private noncomputable def conf₀₁ : Fock 2 := EuclideanSpace.single ({0, 1} : Finset (Fin 2)) 1
 
 /-- Test 1a: `|{0}⟩` is normalized, so MB-09.1–MB-09.3 apply to it. -/
-theorem conf₀_norm : ‖conf₀‖ = 1 := (isNState_single _).1
+private theorem conf₀_norm : ‖conf₀‖ = 1 := (isNState_single _).1
 
 /-- Test 1b: the one-member ensemble of `|{0, 1}⟩` is a two-electron ensemble, so MB-09.4 and
 MB-09.5 (which needs `N ≥ 2`) apply to it. -/
-theorem conf₀₁_ens : IsNEnsemble 2 (fun _ : Unit => (1 : ℝ)) (fun _ => conf₀₁) := by
+private theorem conf₀₁_ens : IsNEnsemble 2 (fun _ : Unit => (1 : ℝ)) (fun _ => conf₀₁) := by
   refine ⟨fun _ => zero_le_one, by simp, fun _ => ?_⟩
   have h := isNState_single ({0, 1} : Finset (Fin 2))
   rwa [show ({0, 1} : Finset (Fin 2)).card = 2 by decide] at h
@@ -46,14 +46,14 @@ example : (rdm2Ens (fun _ : Unit => (1 : ℝ)) (fun _ => conf₀₁)).PosSemidef
   ⟨h.2.1, h.2.2.1⟩
 
 /-- `γ(|{0}⟩) = diag(1, 0, 0)`. -/
-theorem rdm1_conf₀ : rdm1 conf₀ = diagonal ![1, 0, 0] := by
+private theorem rdm1_conf₀ : rdm1 conf₀ = diagonal ![1, 0, 0] := by
   rw [conf₀, rdm1_single]
   congr 1
   funext i
   fin_cases i <;> simp
 
 /-- A one-electron state has `D = 0`: two annihilations empty it. -/
-theorem rdm2_conf₀ : rdm2 conf₀ = 0 := by
+private theorem rdm2_conf₀ : rdm2 conf₀ = 0 := by
   have hv : ∀ s : Finset (Fin 3), s.card ≠ 1 → conf₀ s = 0 := fun s hs =>
     isNState_apply_eq_zero (isNState_single ({0} : Finset (Fin 3))) (by simpa using hs)
   have h2 : ∀ a b : Fin 3, annOp b (annOp a conf₀) = 0 := by
@@ -68,14 +68,14 @@ theorem rdm2_conf₀ : rdm2 conf₀ = 0 := by
   rfl
 
 /-- Test 2a (known answer): `G_{01,01} = 1` and `G_{10,10} = 0` for `|{0}⟩`. -/
-theorem gMat_conf₀ :
+private theorem gMat_conf₀ :
     gMat (rdm1 conf₀) (rdm2 conf₀) (0, 1) (0, 1) = 1 ∧
       gMat (rdm1 conf₀) (rdm2 conf₀) (1, 0) (1, 0) = 0 := by
   rw [rdm1_conf₀, rdm2_conf₀]
   simp [gMat, kd]
 
 /-- Test 2b (known answer): `Q_{12,12} = 1`, `Q_{12,21} = -1` and `Q_{01,01} = 0` for `|{0}⟩`. -/
-theorem qMat_conf₀ :
+private theorem qMat_conf₀ :
     qMat (rdm1 conf₀) (rdm2 conf₀) (1, 2) (1, 2) = 1 ∧
       qMat (rdm1 conf₀) (rdm2 conf₀) (1, 2) (2, 1) = -1 ∧
       qMat (rdm1 conf₀) (rdm2 conf₀) (0, 1) (0, 1) = 0 := by
@@ -90,7 +90,7 @@ example : inner ℂ conf₀ (annOp 1 (annOp 2 (creOp 2 (creOp 1 conf₀)))) = 1 
   exact ⟨hQ ▸ qMat_conf₀.1, hG ▸ gMat_conf₀.1⟩
 
 /-- Two occupied orbitals give a nonzero pair density. -/
-theorem rdm2_conf₀₁_0101 : rdm2 conf₀₁ (0, 1) (0, 1) = 1 := by
+private theorem rdm2_conf₀₁_0101 : rdm2 conf₀₁ (0, 1) (0, 1) = 1 := by
   have ha : annOp 0 conf₀₁ = EuclideanSpace.single ({1} : Finset (Fin 2)) 1 := by
     rw [annOp, conf₀₁, EuclideanSpace.single, PiLp.single, toEuclideanCLM_toLp, ann_mulVec_single]
     simp [jwSign, below, EuclideanSpace.single]

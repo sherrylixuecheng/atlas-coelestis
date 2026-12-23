@@ -1,5 +1,4 @@
-import PhyslibAlpha.QuantumMechanics.Hydrogen.Eigenfunctions
-import PhyslibAlpha.QuantumMechanics.Hydrogen.RadialCompleteness
+import CoelestisShared.Physlib.QuantumMechanics
 
 /-!
 # MR-10 · Wannier–Mott exciton: hydrogenic binding energies (statement)

@@ -20,15 +20,15 @@ namespace Coelestis.Bonding.Test
 open Coelestis.Bonding InnerProductGeometry Real
 
 /-- Unit vector along `x`. -/
-noncomputable def xHat : EuclideanSpace ℝ (Fin 3) := !₂[1, 0, 0]
+private noncomputable def xHat : EuclideanSpace ℝ (Fin 3) := !₂[1, 0, 0]
 
 /-- Unit vector at 120° from `x` in the `xy` plane. -/
-noncomputable def trigonalDir : EuclideanSpace ℝ (Fin 3) := !₂[-1 / 2, √3 / 2, 0]
+private noncomputable def trigonalDir : EuclideanSpace ℝ (Fin 3) := !₂[-1 / 2, √3 / 2, 0]
 
-lemma norm_xHat : ‖xHat‖ = 1 := by
+private lemma norm_xHat : ‖xHat‖ = 1 := by
   rw [norm_eq_sqrt_real_inner, PiLp.inner_apply]; simp [xHat, Fin.sum_univ_three]
 
-lemma norm_trigonalDir : ‖trigonalDir‖ = 1 := by
+private lemma norm_trigonalDir : ‖trigonalDir‖ = 1 := by
   rw [norm_eq_sqrt_real_inner, PiLp.inner_apply]
   simp [trigonalDir, Fin.sum_univ_three]
   rw [div_pow (√3), Real.sq_sqrt (by norm_num)]
@@ -39,7 +39,7 @@ example : inner ℝ (hybrid (1 / 2) xHat) (hybrid (1 / 2) xHat) = 1 :=
   hybrid_inner_self _ _ (by norm_num) norm_xHat
 
 /-- Test 1b: four unit directions whose sp³ hybrids are orthonormal. -/
-lemma tetrahedral_witness : (∀ i, ‖tetrahedralDirection i‖ = 1) ∧
+private lemma tetrahedral_witness : (∀ i, ‖tetrahedralDirection i‖ = 1) ∧
     Orthonormal ℝ fun i => spHybrid 3 (tetrahedralDirection i) := by
   refine ⟨tetrahedralHybrid_eq_spHybrid.2.1, ?_⟩
   have h : (fun i => spHybrid 3 (tetrahedralDirection i)) = tetrahedralHybrid := by

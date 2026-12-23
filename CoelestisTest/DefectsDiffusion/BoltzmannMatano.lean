@@ -31,32 +31,32 @@ example (f : ℝ → ℝ) : similarityProfile f 4 2 = f 1 := by
   simp [similarityProfile, h]
 
 /-- The diffusion-couple profile `∫₀^η exp(−ζ²/4) dζ = √π erf(η/2)`. -/
-noncomputable def erfProfile (η : ℝ) : ℝ :=
+private noncomputable def erfProfile (η : ℝ) : ℝ :=
   ∫ ζ in (0 : ℝ)..η, Real.exp (-(ζ ^ 2 / 4))
 
-lemma continuous_gauss : Continuous fun ζ : ℝ => Real.exp (-(ζ ^ 2 / 4)) := by
+private lemma continuous_gauss : Continuous fun ζ : ℝ => Real.exp (-(ζ ^ 2 / 4)) := by
   fun_prop
 
-lemma hasDerivAt_erfProfile (η : ℝ) :
+private lemma hasDerivAt_erfProfile (η : ℝ) :
     HasDerivAt erfProfile (Real.exp (-(η ^ 2 / 4))) η :=
   (continuous_gauss.integral_hasStrictDerivAt 0 η).hasDerivAt
 
-lemma deriv_erfProfile : deriv erfProfile = fun η => Real.exp (-(η ^ 2 / 4)) :=
+private lemma deriv_erfProfile : deriv erfProfile = fun η => Real.exp (-(η ^ 2 / 4)) :=
   funext fun η => (hasDerivAt_erfProfile η).deriv
 
-lemma erf_flux :
+private lemma erf_flux :
     (fun η => (fun _ : ℝ => (1 : ℝ)) (erfProfile η) * deriv erfProfile η) =
       fun η => Real.exp (-(η ^ 2 / 4)) := by
   funext η; simp [deriv_erfProfile]
 
-lemma erf_differentiable : Differentiable ℝ erfProfile :=
+private lemma erf_differentiable : Differentiable ℝ erfProfile :=
   fun η => (hasDerivAt_erfProfile η).differentiableAt
 
-lemma erf_flux_differentiable :
+private lemma erf_flux_differentiable :
     Differentiable ℝ (fun η => (fun _ : ℝ => (1 : ℝ)) (erfProfile η) * deriv erfProfile η) := by
   rw [erf_flux]; fun_prop
 
-lemma erf_ode (η : ℝ) :
+private lemma erf_ode (η : ℝ) :
     -(η / 2) * deriv erfProfile η =
       deriv (fun ζ => (fun _ : ℝ => (1 : ℝ)) (erfProfile ζ) * deriv erfProfile ζ) η := by
   rw [erf_flux, deriv_erfProfile]
@@ -66,25 +66,25 @@ lemma erf_ode (η : ℝ) :
   rw [h.deriv]
   ring
 
-lemma tendsto_sq_div_atBot : Tendsto (fun η : ℝ => η ^ 2 / 4) atBot atTop := by
+private lemma tendsto_sq_div_atBot : Tendsto (fun η : ℝ => η ^ 2 / 4) atBot atTop := by
   have h := ((tendsto_pow_atTop (two_ne_zero)).comp tendsto_neg_atBot_atTop).atTop_div_const
     (show (0 : ℝ) < 4 by norm_num)
   simpa [Function.comp_def] using h
 
-lemma tendsto_sq_div_atTop : Tendsto (fun η : ℝ => η ^ 2 / 4) atTop atTop :=
+private lemma tendsto_sq_div_atTop : Tendsto (fun η : ℝ => η ^ 2 / 4) atTop atTop :=
   (tendsto_pow_atTop two_ne_zero).atTop_div_const (by norm_num)
 
-lemma erf_flux_atBot :
+private lemma erf_flux_atBot :
     Tendsto (fun η => (fun _ : ℝ => (1 : ℝ)) (erfProfile η) * deriv erfProfile η) atBot (𝓝 0) := by
   rw [erf_flux]
   exact Real.tendsto_exp_neg_atTop_nhds_zero.comp tendsto_sq_div_atBot
 
-lemma erf_flux_atTop :
+private lemma erf_flux_atTop :
     Tendsto (fun η => (fun _ : ℝ => (1 : ℝ)) (erfProfile η) * deriv erfProfile η) atTop (𝓝 0) := by
   rw [erf_flux]
   exact Real.tendsto_exp_neg_atTop_nhds_zero.comp tendsto_sq_div_atTop
 
-lemma erf_moment_integrable : Integrable (fun η => η * deriv erfProfile η) := by
+private lemma erf_moment_integrable : Integrable (fun η => η * deriv erfProfile η) := by
   have h := integrable_mul_exp_neg_mul_sq (b := 1 / 4) (by norm_num)
   have e : (fun x : ℝ => x * Real.exp (-(1 / 4) * x ^ 2)) =
       fun η : ℝ => η * Real.exp (-(η ^ 2 / 4)) := by

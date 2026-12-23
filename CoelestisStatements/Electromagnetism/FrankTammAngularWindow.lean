@@ -2,7 +2,7 @@ import CoelestisStatements.Electromagnetism.Cherenkov
 import Mathlib
 
 /-!
-# EL-45 · Angular phase-matching integral for the Frank–Tamm spectrum
+# EL-44 · Angular phase-matching integral for the Frank–Tamm spectrum
 
 At fixed frequency, the direction cosine u is restricted to [-1,1]. The
 transverse-current weight is 1-u² and the phase-matching centre is

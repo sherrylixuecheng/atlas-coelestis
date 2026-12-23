@@ -1,5 +1,5 @@
 import Coelestis.Inorganic.TermSymbols
-import PhyslibAlpha.QuantumMechanics.AngularMomentum.Wigner3jRational
+import CoelestisShared.Physlib.QuantumMechanics
 
 /-!
 # IC-02 · Racah parameters and the term energies of `d²`
