@@ -2,7 +2,7 @@
 import CoelestisStatements.SolidElectronic.StarkStateSummability
 
 /-!
-# BS-44 · Orthogonality of the square-summable Wannier–Stark ladder (part of BS-17)
+# Orthogonality of the square-summable Wannier–Stark ladder (supporting module, used by BS-45)
 
 The product of two Bessel eigenstates is absolutely summable. Subtract the
 site equations after multiplying by the opposite eigenstate, conjugating the

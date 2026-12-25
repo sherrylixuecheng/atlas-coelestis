@@ -35,6 +35,9 @@ same `def`s with bodies copied verbatim, and every theorem with the identical he
 Keep namespace, section variables, instance arguments and binder order identical. Omit private
 proof helpers. Never import a proof into Statements, even indirectly through a common helper.
 Check both import closures. Header screening alone cannot establish this separation.
+In the proof file, put proof-only defs after the last shared definition. Helpers used by shared
+definitions or theorem statements are public and identical in both files. A definition that embeds
+a proof goes in `CoelestisShared/`. See *Writing for the comparator* in `SKILL.md`.
 
 ## `CoelestisTest/<Dir>/<File>.lean`
 At least one **non-vacuity witness** (an `example` or theorem showing all hypotheses of the headline can
@@ -59,7 +62,7 @@ test exists. Never add a placebo test such as `example : True` or `(0 : ℝ) = 0
 
 ### 陈述
 
-`CoelestisStatements/<Dir>/<File>.lean` 使用对应导入，草稿改从 `CoelestisStatements.<Dir>.<Draft>` 引入。照录模块说明、定义及其函数体、定理头，证明写作 `sorry`。命名空间、节变量、实例参数和绑定顺序都需一致。略去证明专用的私有引理。检查两边完整的导入链，防止陈述直接或经共享模块间接导入证明。只对照声明头无法确认这一点。
+`CoelestisStatements/<Dir>/<File>.lean` 使用对应导入，草稿改从 `CoelestisStatements.<Dir>.<Draft>` 引入。照录模块说明、定义及其函数体、定理头，证明写作 `sorry`。命名空间、节变量、实例参数和绑定顺序都需一致。略去证明专用的私有引理。检查两边完整的导入链，防止陈述直接或经共享模块间接导入证明。只对照声明头无法确认这一点。证明文件中仅供证明使用的定义放在最后一个共享定义之后；共享定义或定理陈述用到的辅助定义须为公开，且两边完全一致；内嵌证明的定义放入 `CoelestisShared/`。详见 `SKILL.md` 的 *Writing for the comparator*。
 
 ### 测试
 

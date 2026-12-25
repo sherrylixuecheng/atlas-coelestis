@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Probability.Distributions.Poisson.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # MK-01 · Kolmogorov–Johnson–Mehl–Avrami kinetics `X = 1 − exp(−X_ext)`
@@ -12,8 +14,10 @@ nuclei born inside transformed material counted too). For site-saturated nucleat
 nuclei are placed by a spatial Poisson process; for continuous nucleation, germ births form a
 space-time Poisson process. In either case the probability that a given point is still untransformed
 at time `t` is the Poisson void probability `exp(−X_ext(t))` (for independent initial and continuing
-populations, the extended volumes add). This void probability is the **stated input** here; its
-derivation from the underlying Poisson process (Kolmogorov's geometric argument) is not formalised.
+populations, the extended volumes add). MK-01.1 takes this void probability as its input;
+MK-01.14 and MK-01.15 derive it (Kolmogorov's geometric argument) for a space-time Poisson point
+process of births with intensity `volume ⊗ (N₀ δ₀ + I · dt)`: the point `x` is untransformed at
+time `t` iff no birth lies in its backward growth cone, whose intensity is `X_ext(t)`.
 
 **Setting.** Real functions of time; `avramiFraction x = 1 − exp(−x)`. Growth is isotropic at a
 constant speed `G`, nuclei are spheres of radius `G (t − τ)` (`sphereVolume`), nucleation is
@@ -40,15 +44,16 @@ either at a constant rate `I` per unit volume and time or `N₀` nuclei per unit
 is constant `= 1` on `[0, T]` by the mean value theorem. The extended-volume integral reduces to
 `∫₀^t (t − τ)³ dτ = t⁴/4` by the substitution `τ ↦ t − τ` and `integral_pow`.
 
-**Not covered.** The derivation of the Poisson void probability from the spatial or space-time
-Poisson process (Kolmogorov's geometric argument); time-dependent `I(t)` or `G(t)`; anisotropic or
+**Not covered.** The existence of the space-time Poisson point process (it is a hypothesis of
+MK-01.15; Mathlib has the Poisson distribution but no point process); time-dependent `I(t)` or `G(t)`; anisotropic or
 diffusion-controlled growth (`n` non-integer); impingement corrections beyond the Poisson
 assumption (non-random nucleation sites, soft impingement); finite-size effects and grains that
 meet the specimen surface; the value of `t ≤ 0` in the Avrami plot.
 
 Only Mathlib is used (`Real.exp`, `Real.log`, `Real.rpow`, `HasDerivAt`,
 `exists_hasDerivAt_eq_slope`, `intervalIntegral.integral_comp_sub_left`, `integral_pow`).
-Catalogue id MK-01 (propositions MK-01.1 to MK-01.13).
+Catalogue id MK-01 (propositions MK-01.1 to MK-01.15; MK-01.14 and MK-01.15 written by
+Claude Opus 5.5 medium on 2026-12-25).
 -/
 
 namespace Coelestis.Microstructure
@@ -195,5 +200,129 @@ theorem avrami_plot {K n t : ℝ} (hK : 0 < K) (ht : 0 < t) :
     Real.log (-Real.log (1 - avramiLaw K n t)) = Real.log K + n * Real.log t := by
   rw [avramiLaw, sub_sub_cancel, Real.log_exp, neg_neg, Real.log_mul hK.ne'
     (Real.rpow_pos_of_pos ht n).ne', Real.log_rpow ht]
+
+
+section PoissonNucleation
+
+open MeasureTheory ProbabilityTheory
+open scoped NNReal ENNReal
+
+/-- Space-time nucleation intensity on `ℝ³ × ℝ` (MK-01.14): `N₀` nuclei per unit volume at
+`t = 0` plus births at the constant rate `I` per unit volume and time for `t > 0`. -/
+noncomputable def nucleationIntensity (N₀ I : ℝ≥0) :
+    Measure (EuclideanSpace ℝ (Fin 3) × ℝ) :=
+  (volume : Measure (EuclideanSpace ℝ (Fin 3))).prod
+    ((N₀ : ℝ≥0∞) • Measure.dirac (0 : ℝ) + (I : ℝ≥0∞) • volume.restrict (Ioi (0 : ℝ)))
+
+/-- Births `(y, s)` whose grain, a ball growing at speed `G` from its birth time `s`, covers the
+point `x` at time `t`: `s ≤ t` and `|x − y| ≤ G (t − s)` (the backward growth cone). -/
+def growthCone (G t : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
+    Set (EuclideanSpace ℝ (Fin 3) × ℝ) :=
+  {p | p.2 ≤ t ∧ dist x p.1 ≤ G * (t - p.2)}
+
+private theorem growthCone_measurableSet (G t : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
+    MeasurableSet (growthCone G t x) := by
+  have h1 : MeasurableSet {p : EuclideanSpace ℝ (Fin 3) × ℝ | p.2 ≤ t} :=
+    measurableSet_le measurable_snd measurable_const
+  have h2 : MeasurableSet {p : EuclideanSpace ℝ (Fin 3) × ℝ | dist x p.1 ≤ G * (t - p.2)} :=
+    measurableSet_le ((continuous_const.dist continuous_fst).measurable)
+      ((continuous_const.mul (continuous_const.sub continuous_snd)).measurable)
+  exact h1.inter h2
+
+private theorem extendedVolume_nonneg {N₀ I G t : ℝ} (hN₀ : 0 ≤ N₀) (hI : 0 ≤ I) (hG : 0 ≤ G)
+    (ht : 0 ≤ t) : 0 ≤ extendedVolume N₀ I G t := by
+  rw [extendedVolume_eq]; positivity
+
+/-- **Intensity of the growth cone (MK-01.14).** The nucleation intensity of the backward growth
+cone of `x` at time `t` equals the extended volume fraction `X_ext(t)`. -/
+theorem nucleationIntensity_growthCone (N₀ I : ℝ≥0) {G t : ℝ} (hG : 0 ≤ G) (ht : 0 ≤ t)
+    (x : EuclideanSpace ℝ (Fin 3)) :
+    nucleationIntensity N₀ I (growthCone G t x) =
+      ENNReal.ofReal (extendedVolume N₀ I G t) := by
+  -- the time sections of the cone are closed balls
+  have hsec : ∀ s : ℝ, (volume : Measure (EuclideanSpace ℝ (Fin 3)))
+      ((fun y => (y, s)) ⁻¹' growthCone G t x) =
+        (Iic t).indicator (fun s => ENNReal.ofReal (sphereVolume (G * (t - s)))) s := by
+    intro s
+    by_cases hs : s ≤ t
+    · have hset : (fun y => (y, s)) ⁻¹' growthCone G t x =
+          Metric.closedBall x (G * (t - s)) := by
+        ext y; simp [growthCone, hs, Metric.mem_closedBall, dist_comm]
+      have hr : 0 ≤ G * (t - s) := mul_nonneg hG (sub_nonneg.mpr hs)
+      rw [hset, EuclideanSpace.volume_closedBall_fin_three, indicator_of_mem (by exact hs),
+        sphereVolume, ← ENNReal.ofReal_pow hr, ← ENNReal.ofReal_mul (by positivity)]
+      congr 1; ring
+    · have hset : (fun y => (y, s)) ⁻¹' growthCone G t x = ∅ := by
+        ext y; simp [growthCone, hs]
+      rw [hset, measure_empty, indicator_of_notMem (by simpa using hs)]
+  have hmeas : Measurable
+      ((Iic t).indicator (fun s => ENNReal.ofReal (sphereVolume (G * (t - s))))) := by
+    refine Measurable.indicator ?_ measurableSet_Iic
+    exact ENNReal.measurable_ofReal.comp (by unfold sphereVolume; fun_prop)
+  rw [nucleationIntensity, Measure.prod_apply_symm (growthCone_measurableSet G t x)]
+  simp_rw [hsec]
+  rw [lintegral_add_measure, lintegral_smul_measure, lintegral_smul_measure,
+    lintegral_dirac' _ hmeas, indicator_of_mem (show (0 : ℝ) ∈ Iic t from ht),
+    lintegral_indicator measurableSet_Iic, Measure.restrict_restrict measurableSet_Iic,
+    Iic_inter_Ioi]
+  -- the continuous-nucleation part
+  have hcont : Continuous fun s : ℝ => sphereVolume (G * (t - s)) := by
+    unfold sphereVolume; fun_prop
+  have hint : ∫⁻ s in Ioc 0 t, ENNReal.ofReal (sphereVolume (G * (t - s))) =
+      ENNReal.ofReal (∫ s in (0 : ℝ)..t, sphereVolume (G * (t - s))) := by
+    rw [intervalIntegral.integral_of_le ht, ofReal_integral_eq_lintegral_ofReal]
+    · exact (hcont.integrableOn_Icc).mono_set Ioc_subset_Icc_self
+    · refine (ae_restrict_iff' measurableSet_Ioc).mpr (Filter.Eventually.of_forall fun s hs => ?_)
+      have : 0 ≤ G * (t - s) := mul_nonneg hG (sub_nonneg.mpr hs.2)
+      unfold sphereVolume; positivity
+  rw [hint, extendedVolume, intervalIntegral.integral_const_mul, sub_zero, smul_eq_mul, smul_eq_mul,
+    ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_coe_nnreal (p := I),
+    ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
+    ← ENNReal.ofReal_add]
+  · have : 0 ≤ G * t := mul_nonneg hG ht
+    have : 0 ≤ sphereVolume (G * t) := by unfold sphereVolume; positivity
+    positivity
+  · have : 0 ≤ ∫ s in (0 : ℝ)..t, sphereVolume (G * (t - s)) :=
+      intervalIntegral.integral_nonneg ht (fun s hs => by
+        have : 0 ≤ G * (t - s) := mul_nonneg hG (sub_nonneg.mpr hs.2)
+        unfold sphereVolume; positivity)
+    positivity
+
+/-- **KJMA from Poisson nucleation (MK-01.15).** Let the nuclei form a Poisson point process in
+space-time with intensity `nucleationIntensity N₀ I`: for every measurable set `S` of finite
+intensity, the number of nuclei in `S` is Poisson distributed with mean the intensity of `S`.
+Then the probability that a point `x` is transformed at time `t` (some nucleus has its grain
+covering `x`) is `1 − exp(−X_ext(t))`. Phantom nuclei born inside transformed material are counted;
+they do not change the covered region. -/
+theorem kjma_of_poisson_nucleation {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] (N₀ I : ℝ≥0) {G t : ℝ} (hG : 0 ≤ G) (ht : 0 ≤ t)
+    (nuclei : Ω → Set (EuclideanSpace ℝ (Fin 3) × ℝ))
+    (hMeas : ∀ S, MeasurableSet S → ∀ k : ℕ,
+      MeasurableSet {ω | (nuclei ω ∩ S).encard = k})
+    (hNucleation : ∀ S, MeasurableSet S → nucleationIntensity N₀ I S ≠ ⊤ → ∀ k : ℕ,
+      P {ω | (nuclei ω ∩ S).encard = k} =
+        poissonMeasure (nucleationIntensity N₀ I S).toNNReal {k})
+    (x : EuclideanSpace ℝ (Fin 3)) :
+    P.real {ω | ∃ p ∈ nuclei ω, p ∈ growthCone G t x} =
+      avramiFraction (extendedVolume N₀ I G t) := by
+  have hC := growthCone_measurableSet G t x
+  have hlam := nucleationIntensity_growthCone N₀ I hG ht x
+  have hEV : 0 ≤ extendedVolume N₀ I G t :=
+    extendedVolume_nonneg N₀.coe_nonneg I.coe_nonneg hG ht
+  have hvoid := hNucleation _ hC (by rw [hlam]; exact ENNReal.ofReal_ne_top) 0
+  have hset : {ω | ∃ p ∈ nuclei ω, p ∈ growthCone G t x} =
+      {ω | (nuclei ω ∩ growthCone G t x).encard = ((0 : ℕ) : ℕ∞)}ᶜ := by
+    ext ω
+    simp only [mem_compl_iff, Nat.cast_zero, Set.encard_eq_zero, Set.ext_iff]
+    simp
+  rw [hset, measureReal_compl (hMeas _ hC 0), probReal_univ, measureReal_def,
+    hvoid, hlam, poissonMeasure_singleton]
+  have hcoe : ((ENNReal.ofReal (extendedVolume N₀ I G t)).toNNReal : ℝ) =
+      extendedVolume N₀ I G t := by
+    rw [ENNReal.coe_toNNReal_eq_toReal, ENNReal.toReal_ofReal hEV]
+  rw [hcoe, pow_zero, Nat.factorial_zero, Nat.cast_one, mul_one, div_one,
+    ENNReal.toReal_ofReal (Real.exp_pos _).le, avramiFraction]
+
+end PoissonNucleation
 
 end Coelestis.Microstructure

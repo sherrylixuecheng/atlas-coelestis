@@ -25,7 +25,7 @@ between `T₁` and `T₂` (either order) and each `Cp i` is interval integrable 
 no functional form (Maier–Kelley or other) is assumed.
 
 **Version.** Fixed stoichiometry at fixed pressure, any heat-capacity profiles. Compared with
-TH-27 (integer coefficients, derivative only), the coefficients are real, the heat capacities
+an integer-coefficient, derivative-only version, the coefficients are real, the heat capacities
 depend on temperature, the reaction enthalpy is TH-41's `reactionEnthalpy`, and the integrated
 form is derived instead of assumed (the imported TH-19 propositions take `dΔ_rH/dT = Δ_rC_p`
 as a hypothesis).

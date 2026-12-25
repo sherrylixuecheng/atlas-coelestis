@@ -43,3 +43,22 @@ example : ¬ ((1 + (1 : ℝ) * 1 / (1 * 1)) * (1 + Real.log (1 + (1 : ℝ) * 1 /
   have h1 : (1 : ℝ) * 1 / (1 * 1) * (1 / 1) ^ 2 = 1 := by norm_num
   rw [h2, h1, not_lt]
   linarith
+
+/-- Non-vacuity of the characterization headline: at equal unit temperatures, unit prefactors
+and unit incident power the joint maximum exists; it is at zero gap with `e^v ≤ 2`, or at a
+positive gap obeying the band-gap balance. -/
+example : ∃ g v : ℝ, 0 ≤ g ∧ 0 < v ∧
+    ((g = 0 ∧ Real.exp v ≤ 2) ∨
+      (0 < g ∧ planckPhotonSpectrum 1 g = planckPhotonSpectrum 1 g * (Real.exp v - 1))) := by
+  obtain ⟨g, v, hg, hv, -, -, -, hBranch⟩ :=
+    sq_global_efficiency_maximum_characterization 1 1 1 1 1
+      one_pos one_pos one_pos one_pos one_pos
+  refine ⟨g, v, hg, hv, ?_⟩
+  rcases hBranch with ⟨h0, hw⟩ | ⟨hpos, hbal⟩
+  · left
+    refine ⟨h0, ?_⟩
+    have h1 : (1 : ℝ) * 1 / (1 * 1) = 1 := by norm_num
+    rw [h1] at hw
+    linarith
+  · right
+    exact ⟨hpos, by simpa only [one_mul] using hbal⟩

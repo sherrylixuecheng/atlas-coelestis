@@ -51,6 +51,38 @@ For each finding give revision, ID, source location, actual claim, supporting pa
 
 For authorized repairs, consult skills/atlas-lean/SKILL.md in the checkout and follow its writer, build-slot and verification rules. Preserve IDs and statement contracts. Escalate ambiguous mathematics for clarification. Recheck only the relevant evidence and distinguish completed checks from deferred ones. No commit, publication or toolchain migration is implied.
 
+## Retire entries · 退役
+
+Retire only with owner approval and after checking inbound links (depends, crosslist,
+extensions, theory relations, Lean importers, site and concept references). First search the
+literature and look for a mathematical or experimental counterexample (atlas-lean, "When a proof
+will not close"), and record any counterexample in the entry's `note`. A false statement
+with a counterexample is `disputed` or corrected as the owner decides (narrowing is not the
+default); a hollow one is retired or demoted.
+- An empty or wrong entry that nothing relates to: retire through a migration `drop` and remove
+  its Lean files (back them up in build/ first).
+- A named canonical theory whose proof is hollow: demote to `status = "todo"`, turn its
+  propositions into tombstones and say in the note what a real proof must derive. Retire it only
+  if another entry duplicates it or an upgraded entry covers it.
+- A wrong proposition of another author's module: retire the ID and re-expose the corrected
+  result under a fresh ID; never change an existing ID's declaration.
+
+## Compact the numbering · 删除墓碑并重新排号
+
+Optional, and only while `stage = "curation"` in `catalog/retired/numbering.toml` and the owner
+has approved this specific run. Never after the freeze.
+1. Plan in build/: the full old → new map, sequential within each theory and direction, with the
+   tombstones to delete. Show the owner the plan and its size before editing.
+2. Append one migration batch to `numbering.toml` (`drop` for removed tombstones or entries,
+   `moves` to close gaps, `reuse` for refilled slots; see `docs/numbering.md`).
+3. In the same change update every reference: catalogue fields and notes, Lean docstring IDs in
+   both trees, `docs/proposition-review` records and titles, hand-written site files
+   (`concordance.js`, `excerpts.js`, `lexicon.js`, `metamorphosis.js`, `spatial-titles.js`),
+   `catalog/explain/` file names, `concepts/*.toml` and docs. Never carry a review signature over
+   to different content.
+4. Run `check_proposition_history --base HEAD`, `check_catalog`, `check_proposition_review`,
+   `check_site_data` and the unit tests, then the exporters. Ask before committing.
+
 ## Trace scientific premises before consolidating declarations
 
 Treat the scientific role (general result, special case, shared lemma, local step)

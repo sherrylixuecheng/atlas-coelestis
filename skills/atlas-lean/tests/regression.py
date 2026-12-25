@@ -32,6 +32,7 @@ echo "$@" >> calls
 if [ "$1" = scripts/check_proposition_review.py ]; then exit "${REVIEW_RC:-0}"; fi
 if [ "$1" = build ]; then exit "${BUILD_RC:-0}"; fi
 if [ "$CHANGE" = yes ]; then echo "-- edited" >> Coelestis/D/X.lean; fi
+if [ "$CHANGE" = shared ]; then echo "-- edited" >> CoelestisShared/D/S.lean; fi
 echo "$OUTPUT"
 exit "${RC:-0}"
 """
@@ -163,6 +164,26 @@ end N
     run(1, *cmd, OUTPUT=ok, BUILD_RC="2")
     run(1, *cmd, OUTPUT=ok.replace("propext", "sorryAx"))
     run(1, *cmd, OUTPUT="")
+    # A CoelestisShared module is screened, built and axiom-probed on its own.
+    shared_file = root / "CoelestisShared" / "D" / "S.lean"
+    shared_file.parent.mkdir(parents=True)
+    shared_file.write_text(src.replace("/- /- sorry -/ -- axiom -/\n", "/- sorry -/\n"))
+    sh = [sys.executable, "-B", S / "verify_module.py", "--shared", "D/S"]
+    assert "CoelestisShared · 2 headers · 1 theorems" in run(0, *sh, "--static").stdout
+    run(0, sys.executable, "-B", S / "verify_module.py", "CoelestisShared/D/S.lean", "--static")
+    run(0, *sh, OUTPUT=ok)
+    assert (root / "calls").read_text().splitlines()[-2] == "build CoelestisShared.D.S"
+    run(1, *sh, OUTPUT=ok.replace("propext", "sorryAx"))
+    run(1, *sh, OUTPUT="")
+    run(1, *sh, OUTPUT=ok, BUILD_RC="2")
+    run(1, *sh, OUTPUT=ok, CHANGE="shared")
+    for bad in ["", "-- only a comment", src + "\nexample : True := by sorry",
+                src + "\nattribute [implemented_by id] N.f", src.replace("by trivial", "by native_decide")]:
+        shared_file.write_text(bad)
+        run(1, *sh, "--static")
+    (root / "CoelestisShared" / "Top.lean").write_text("def a := 1")
+    run(0, sys.executable, "-B", S / "verify_module.py", "--shared", "Top", "--static")
+    run(2, sys.executable, "-B", S / "verify_module.py", "Top", "--static")
     run(0, slot, "compare-local", "DF-11")
     run(0, slot, "compare", "DF-11")
     assert (root / "calls").read_text().splitlines()[-2:] == [

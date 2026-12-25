@@ -12,7 +12,7 @@ open AddCircle Finset Filter
 open scoped Topology
 namespace Coelestis.CriticalPhenomena
 
-local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+local instance instFactZeroLtOnePhysicalBulkMass : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 
 local notation "unitPeriodFourierCoeff" =>
   @AddCircle.fourierCoeff (1 : ℝ) (Fact.mk zero_lt_one) ℂ inferInstance inferInstance

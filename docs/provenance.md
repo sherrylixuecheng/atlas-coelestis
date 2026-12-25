@@ -14,13 +14,13 @@ A star records a theory in a specified setting. It may contain several [individu
 - `todo` covers targets still awaiting a local draft or import. It says nothing about whether a problem is open in science.
 - `port-pending` records copied upstream files awaiting Atlas verification. Each `port_sources` anchor identifies a vendored `library:Module#theorem`. After verification, review the scope before moving the anchors into `from` and choosing an admitted status.
 - `proof-written` lists the specific files in `draft_modules`. Each module needs a statement, proof source and test file. A draft may cover a restricted case. Read its hypotheses before using it. File checks cannot certify a build or a comparator run: even when all three source files exist, the build, comparator and admission record still need checking.
-- `proved-partial` points through `crosslist` to at least one numbered result owned by another `proved` entry, and covers only the special cases or intermediate results listed there. Only link a result after checking its scientific relevance. Related work alone does not establish coverage. Both local and imported partial entries can list additional unverified work in `draft_modules`. A module can also contain declarations already admitted under separate proposition IDs alongside work that is still pending; check each declaration and its verification record rather than treating the whole file as either admitted or unverified. These references do not change the admitted scope.
+- `proved-partial` points through `crosslist` to at least one numbered result owned by another `proved` entry, or owns its own assembly `module` and `lean` (owner decision 2026-12-24), and covers only the special cases or intermediate results listed there. Only link a result after checking its scientific relevance. Related work alone does not establish coverage. Both local and imported partial entries can list additional unverified work in `draft_modules`. A module can also contain declarations already admitted under separate proposition IDs alongside work that is still pending; check each declaration and its verification record rather than treating the whole file as either admitted or unverified. These references do not change the admitted scope.
 - All four statuses count as pending in the README. None satisfies a full prerequisite. Credit stays on the proof owner. Human review is separate.
 
 - `todo`：尚待本地草稿或导入，不表示科学上是否为开放问题。
 - `port-pending`：已复制上游文件，等待 Atlas 验证。每个 `port_sources` 锚点定位第三方 `library:Module#theorem`；验证后先审核范围，再移入 `from` 并选择准入状态。
 - `proof-written`：`draft_modules` 列出具体文件；每个模块需有声明、证明源码和测试。草稿可仅覆盖受限情形，使用前阅读假设。三个文件齐全也不能证明构建、比较器和准入记录已通过。
-- `proved-partial`：通过 `crosslist` 指向其他 `proved` 条目拥有的至少一项编号结果，仅覆盖所列特例或中间结果。先核实科学相关性再连线，相关工作本身不表示覆盖。本地及导入的部分覆盖条目均可在 `draft_modules` 列出额外未验证工作。同一模块可混有已准入命题和待办声明，应逐声明核对验证记录；这些引用不改变准入范围。
+- `proved-partial`：通过 `crosslist` 指向其他 `proved` 条目拥有的至少一项编号结果，或自身拥有汇编模块（`module` 与 `lean`，所有者 2026-12-24 决定），仅覆盖所列特例或中间结果。先核实科学相关性再连线，相关工作本身不表示覆盖。本地及导入的部分覆盖条目均可在 `draft_modules` 列出额外未验证工作。同一模块可混有已准入命题和待办声明，应逐声明核对验证记录；这些引用不改变准入范围。
 - 四种状态在首页均计为待办，均不满足完整先决条件。署名留在证明所有者条目，人工审核另行记录。
 
 ## Citation roles

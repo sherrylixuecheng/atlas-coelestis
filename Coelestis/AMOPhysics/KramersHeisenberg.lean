@@ -1,4 +1,5 @@
 import Coelestis.Response.Polarizability
+import Coelestis.QuantumDynamics.DysonAbsoluteConvergence
 
 /-!
 # AM-22 · Kramers–Heisenberg dispersion formula (proof)
@@ -21,8 +22,15 @@ same names; definitions, setting and conventions (`ħ = 1`, eigenbasis of `H₀`
    RS-02 sum-over-states entry (AM-22.7, AM-22.8).
 6. The reduced sum is a finite sum of `x / (a − ω) + y / (a + ω)` with nonzero denominators,
    continuous in `ω` (AM-22.9), and at `ω = 0` its value is AM-22.7 (AM-22.10).
+7. Hermiticity of the coupling is a check of the sixteen occupation patterns (AM-22.11).
+8. Entries commute with interval integrals of continuous matrix paths (a continuous linear
+   functional), so the Dyson entry is `Σ_r ∫₀ᵗ A_{Fr}(s) ∫₀ˢ A_{rI}(u) du ds`. On shell
+   `E_F = E_I`, and each path is `V_{Fr} V_{rI} K(E_r − E_I, t)` with
+   `K(b, t) = (i/b)(t − (e^{−ibt} − 1)/(−ib))` (`integral_exp_mul_complex`). Paths with
+   `V_{Fr} V_{rI} ≠ 0` are `(n,0,0)` and `(n,1,1)`, whose gaps are nonzero off resonance, and
+   `K(b, t)/t → i/b`. Summing over the two families gives `i M_fi` (AM-22.12).
 
-Catalogue id AM-22 (propositions AM-22.1–AM-22.10).
+Catalogue id AM-22 (propositions AM-22.1–AM-22.12).
 -/
 
 namespace Coelestis.AMOPhysics
@@ -200,5 +208,222 @@ theorem tendsto_khPolarizability_static {κ : Type*} (e : ι → ℝ) (μ : κ �
   rw [← khPolarizability_zero_eq_sosPolarizability e μ i hHerm a b]
   refine khPolarizability_continuousAt e _ _ i 0 fun n hni => ?_
   rw [ne_eq, sq_eq_sq_iff_abs_eq_abs]; simpa [sub_eq_zero] using hNondeg n hni
+
+section Amplitude
+
+open scoped Matrix.Norms.Operator
+
+/-- Atom level, occupation of the incoming mode, occupation of the outgoing mode. -/
+abbrev KHState (ι : Type*) := ι × Bool × Bool
+
+/-- Energy `E_n + a ω + b ω'` of the uncoupled atom and photon modes, `ħ = 1`. -/
+noncomputable def khFreeEnergy (e : ι → ℝ) (ω ω' : ℝ) (s : KHState ι) : ℝ :=
+  e s.1 + (if s.2.1 then ω else 0) + (if s.2.2 then ω' else 0)
+
+/-- Dipole coupling `D a + D† a† + D' a'† + D'† a'` between occupations `0` and `1`: `D` absorbs
+the incoming photon, `D'` emits the outgoing one. It contains the rotating and the counter-rotating
+terms. -/
+noncomputable def khPhotonCoupling (D D' : Matrix ι ι ℂ) : Matrix (KHState ι) (KHState ι) ℂ :=
+  Matrix.of fun s t => match s, t with
+    | (m, false, q), (n, true, q') => if q = q' then D m n else 0
+    | (m, true, q), (n, false, q') => if q = q' then star (D n m) else 0
+    | (m, _, true), (n, _, false) => D' m n
+    | (m, _, false), (n, _, true) => star (D' n m)
+    | _, _ => 0
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- **AM-22.11 · The two-mode dipole coupling is Hermitian.** -/
+theorem khPhotonCoupling_isHermitian (D D' : Matrix ι ι ℂ) :
+    (khPhotonCoupling D D').IsHermitian := by
+  ext ⟨m, a, b⟩ ⟨n, c, d⟩
+  cases a <;> cases b <;> cases c <;> cases d <;>
+    simp [khPhotonCoupling, Matrix.conjTranspose_apply]
+
+/-- Generator `−i V_I(t)` of the interaction picture, `V_I(t)_{sr} = e^{i(E_s − E_r)t} V_{sr}`. -/
+noncomputable def khInteraction (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (ω ω' t : ℝ) :
+    Matrix (KHState ι) (KHState ι) ℂ :=
+  Matrix.of fun s r => -Complex.I *
+    Complex.exp (Complex.I * (((khFreeEnergy e ω ω' s - khFreeEnergy e ω ω' r) * t : ℝ) : ℂ)) *
+    khPhotonCoupling D D' s r
+
+/-- Second-order time-ordered kernel for one intermediate state with gap `b`. -/
+private noncomputable def khKernel (b t : ℝ) : ℂ :=
+  ∫ s in (0 : ℝ)..t, (-Complex.I * Complex.exp (Complex.I * ((-b * s : ℝ) : ℂ))) *
+    ∫ r in (0 : ℝ)..s, (-Complex.I * Complex.exp (Complex.I * ((b * r : ℝ) : ℂ)))
+
+private theorem khKernel_eq (b t : ℝ) (hb : b ≠ 0) :
+    khKernel b t = Complex.I / b *
+      (t - (Complex.exp (-Complex.I * b * t) - 1) / (-Complex.I * b)) := by
+  have hb' : (b : ℂ) ≠ 0 := by exact_mod_cast hb
+  have hIb : Complex.I * b ≠ 0 := mul_ne_zero Complex.I_ne_zero hb'
+  have hIb' : -Complex.I * b ≠ 0 := by simpa [neg_mul] using hIb
+  have hinner : ∀ s : ℝ, (∫ r in (0 : ℝ)..s,
+      (-Complex.I * Complex.exp (Complex.I * ((b * r : ℝ) : ℂ)))) =
+      -Complex.I * ((Complex.exp (Complex.I * b * s) - 1) / (Complex.I * b)) := by
+    intro s
+    rw [intervalIntegral.integral_const_mul]
+    congr 1
+    have := integral_exp_mul_complex (a := 0) (b := s) hIb
+    simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero] at this
+    rw [← this]
+    refine intervalIntegral.integral_congr fun r _ => ?_
+    simp only [Complex.ofReal_mul]
+    ring_nf
+  have hpt : ∀ s : ℝ, (-Complex.I * Complex.exp (Complex.I * ((-b * s : ℝ) : ℂ))) *
+      (∫ r in (0 : ℝ)..s, (-Complex.I * Complex.exp (Complex.I * ((b * r : ℝ) : ℂ)))) =
+      Complex.I / b * (1 - Complex.exp (-Complex.I * b * s)) := by
+    intro s
+    rw [hinner s]
+    have hexp : Complex.exp (Complex.I * ((-b * s : ℝ) : ℂ)) =
+        Complex.exp (-Complex.I * b * s) := by
+      congr 1; push_cast; ring
+    have hmul : Complex.exp (-Complex.I * b * s) * Complex.exp (Complex.I * b * s) = 1 := by
+      rw [← Complex.exp_add]
+      have h0 : -Complex.I * b * s + Complex.I * b * s = 0 := by ring
+      rw [h0, Complex.exp_zero]
+    rw [hexp]
+    have hI2 : Complex.I * Complex.I = -1 := Complex.I_mul_I
+    calc -Complex.I * Complex.exp (-Complex.I * b * s) *
+          (-Complex.I * ((Complex.exp (Complex.I * b * s) - 1) / (Complex.I * b)))
+        = (Complex.I * Complex.I) * (Complex.exp (-Complex.I * b * s) *
+            Complex.exp (Complex.I * b * s) - Complex.exp (-Complex.I * b * s)) /
+            (Complex.I * b) := by ring
+      _ = Complex.I / b * (1 - Complex.exp (-Complex.I * b * s)) := by
+          rw [hmul, hI2]
+          field_simp
+          ring_nf
+          rw [Complex.I_sq]
+          ring
+  unfold khKernel
+  simp_rw [hpt]
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_sub
+      intervalIntegrable_const ((by fun_prop : Continuous fun s : ℝ =>
+        Complex.exp (-Complex.I * b * s)).intervalIntegrable 0 t)]
+  rw [integral_exp_mul_complex hIb']
+  simp
+
+private theorem tendsto_khKernel_div (b : ℝ) (hb : b ≠ 0) :
+    Tendsto (fun t : ℝ => khKernel b t / t) atTop (𝓝 (Complex.I / b)) := by
+  have hev : (fun t : ℝ => Complex.I / b * (1 - (Complex.exp (-Complex.I * b * t) - 1) /
+      (-Complex.I * b) * (t : ℂ)⁻¹)) =ᶠ[atTop] fun t : ℝ => khKernel b t / t := by
+    filter_upwards [eventually_gt_atTop 0] with t ht
+    have ht' : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+    rw [khKernel_eq b t hb, mul_div_assoc]
+    congr 1
+    rw [sub_div (t : ℂ), div_self ht', div_eq_mul_inv _ (t : ℂ)]
+  have hbound : Tendsto (fun t : ℝ => (Complex.exp (-Complex.I * b * t) - 1) /
+      (-Complex.I * b) * (t : ℂ)⁻¹) atTop (𝓝 0) := by
+    have hnorm : ∀ t : ℝ, 0 < t → ‖(Complex.exp (-Complex.I * b * t) - 1) /
+        (-Complex.I * b) * (t : ℂ)⁻¹‖ ≤ (2 / |b|) / t := by
+      intro t ht
+      have hexp : ‖Complex.exp (-Complex.I * b * t)‖ = 1 := by
+        rw [Complex.norm_exp]; simp
+      have hnum : ‖Complex.exp (-Complex.I * b * t) - 1‖ ≤ 2 := by
+        calc _ ≤ ‖Complex.exp (-Complex.I * b * t)‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
+          _ = 2 := by rw [hexp]; norm_num
+      have hden : ‖-Complex.I * (b : ℂ)‖ = |b| := by simp
+      rw [norm_mul, norm_div, norm_inv, hden, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht,
+        div_eq_mul_inv _ t]
+      gcongr
+    have hc : Tendsto (fun t : ℝ => (2 / |b|) / t) atTop (𝓝 0) :=
+      tendsto_const_nhds.div_atTop tendsto_id
+    refine squeeze_zero_norm' ?_ hc
+    filter_upwards [eventually_gt_atTop 0] with t ht
+    exact hnorm t ht
+  have hlim := (tendsto_const_nhds (x := (1 : ℂ))).sub hbound |>.const_mul (Complex.I / b)
+  rw [sub_zero, mul_one] at hlim
+  exact hlim.congr' hev
+
+private theorem khEntry_intervalIntegral {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : ℝ → Matrix κ κ ℂ) (hM : Continuous M) (a b : ℝ) (x y : κ) :
+    (∫ s in a..b, M s) x y = ∫ s in a..b, M s x y := by
+  let L₀ : Matrix κ κ ℂ →ₗ[ℝ] ℂ :=
+    { toFun := fun N => N x y, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+  have h := (LinearMap.toContinuousLinearMap L₀).intervalIntegral_comp_comm
+    (hM.intervalIntegrable (μ := MeasureTheory.volume) a b)
+  exact h.symm
+
+private theorem khPair (x y : ℂ) (β γ t : ℝ) (h : β = -γ) :
+    (∫ s in (0 : ℝ)..t, (-Complex.I * Complex.exp (Complex.I * ((β * s : ℝ) : ℂ)) * x) *
+      ∫ r in (0 : ℝ)..s, (-Complex.I * Complex.exp (Complex.I * ((γ * r : ℝ) : ℂ)) * y)) =
+      x * y * khKernel γ t := by
+  subst h
+  unfold khKernel
+  rw [← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_congr fun s _ => ?_
+  rw [intervalIntegral.integral_mul_const]
+  ring
+
+/-- **AM-22.12 · Kramers–Heisenberg sum as the second-order scattering amplitude.** On the energy
+shell `ω' = ω + E_i − E_f` and off resonance, the second-order time-ordered Dyson amplitude for
+`|i; one photon ω⟩ → |f; one photon ω'⟩`, divided by `t`, tends to `i M_fi(ω, ω')` as `t → ∞`. -/
+theorem tendsto_secondOrderAmplitude_kramersHeisenberg (e : ι → ℝ) (D D' : Matrix ι ι ℂ)
+    (i f : ι) (ω ω' : ℝ) (hEnergy : ω' = ω + e i - e f)
+    (hNonResAbs : ∀ n, e i + ω ≠ e n) (hNonResEm : ∀ n, e i - ω' ≠ e n) :
+    Tendsto (fun t : ℝ =>
+        QuantumDynamics.dysonOrderedTerm (khInteraction e D D' ω ω') 2 t
+          (f, false, true) (i, true, false) / (t : ℂ)) atTop
+      (𝓝 (Complex.I * kramersHeisenberg e D D' i f ω ω')) := by
+  set E := khFreeEnergy e ω ω' with hE
+  set V := khPhotonCoupling D D' with hV
+  set A := khInteraction e D D' ω ω' with hA
+  have hAentry : ∀ s u v, A s u v = -Complex.I *
+      Complex.exp (Complex.I * (((E u - E v) * s : ℝ) : ℂ)) * V u v := fun _ _ _ => rfl
+  have hAcont : Continuous A := by
+    refine continuous_matrix fun u v => ?_
+    simp only [hAentry]
+    fun_prop
+  have hFI : E (f, false, true) = E (i, true, false) := by
+    simp only [hE, khFreeEnergy]; simp; rw [hEnergy]; ring
+  have h1 : ∀ s, QuantumDynamics.dysonOrderedTerm A 1 s = ∫ r in (0 : ℝ)..s, A r := by
+    intro s; simp [QuantumDynamics.dysonOrderedTerm]
+  have hD1 := QuantumDynamics.continuous_dysonOrderedTerm A hAcont 1
+  have hc2 : ∀ t : ℝ, QuantumDynamics.dysonOrderedTerm A 2 t (f, false, true) (i, true, false) =
+      ∑ r, V (f, false, true) r * V r (i, true, false) * khKernel (E r - E (i, true, false)) t := by
+    intro t
+    change (∫ s in (0 : ℝ)..t, A s * QuantumDynamics.dysonOrderedTerm A 1 s)
+      (f, false, true) (i, true, false) = _
+    rw [khEntry_intervalIntegral (fun s => A s * QuantumDynamics.dysonOrderedTerm A 1 s)
+      (hAcont.mul hD1)]
+    simp_rw [Matrix.mul_apply]
+    have hint : ∀ r ∈ (Finset.univ : Finset (KHState ι)), IntervalIntegrable
+        (fun s => A s (f, false, true) r * QuantumDynamics.dysonOrderedTerm A 1 s r
+          (i, true, false)) MeasureTheory.volume 0 t := fun r _ =>
+      (Continuous.mul (hAcont.matrix_elem (f, false, true) r)
+        (hD1.matrix_elem r (i, true, false))).intervalIntegrable 0 t
+    rw [intervalIntegral.integral_finsetSum hint]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    simp_rw [h1, khEntry_intervalIntegral _ hAcont, hAentry]
+    exact khPair _ _ _ _ t (by rw [hFI]; ring)
+  have hgap : ∀ r, V (f, false, true) r * V r (i, true, false) ≠ 0 →
+      E r - E (i, true, false) ≠ 0 := by
+    rintro ⟨n, a, b⟩ hz
+    cases a <;> cases b <;> simp [hV, khPhotonCoupling] at hz ⊢
+    · simp only [hE, khFreeEnergy]; simp
+      intro h; exact hNonResAbs n (by linarith)
+    · simp only [hE, khFreeEnergy]; simp
+      intro h; exact hNonResEm n (by linarith)
+  have hterm : ∀ r, Tendsto (fun t : ℝ =>
+      V (f, false, true) r * V r (i, true, false) * khKernel (E r - E (i, true, false)) t / t)
+      atTop (𝓝 (V (f, false, true) r * V r (i, true, false) *
+        (Complex.I / ((E r - E (i, true, false) : ℝ) : ℂ)))) := by
+    intro r
+    by_cases hz : V (f, false, true) r * V r (i, true, false) = 0
+    · simp [hz]
+    · simpa [mul_div_assoc] using
+        (tendsto_khKernel_div _ (hgap r hz)).const_mul (V (f, false, true) r * V r (i, true, false))
+  have hsum := tendsto_finsetSum Finset.univ fun r _ => hterm r
+  have hfun : (fun t : ℝ => QuantumDynamics.dysonOrderedTerm A 2 t (f, false, true)
+      (i, true, false) / (t : ℂ)) = fun t : ℝ => ∑ r, V (f, false, true) r * V r (i, true, false) *
+        khKernel (E r - E (i, true, false)) t / t := by
+    funext t; rw [hc2, Finset.sum_div]
+  rw [hfun]
+  convert hsum using 2
+  rw [kramersHeisenberg, Finset.mul_sum, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  simp [Fintype.sum_prod_type, hV, khPhotonCoupling, hE, khFreeEnergy]
+  ring_nf
+
+end Amplitude
 
 end Coelestis.AMOPhysics

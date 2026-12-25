@@ -162,7 +162,7 @@ def migrate(before, after, base, current):
                 or len(set(reuse)) != len(reuse) or len(set(drop)) != len(drop)):
             raise ValueError("invalid migration moves, reuse or drop list")
         for key in drop:  # delete outright, tombstones included; the ID becomes free
-            if "." in key:
+            if "." in key and key not in previous:  # a proposition (theory IDs may also be dotted)
                 if key not in base:
                     raise ValueError(f"{key}: drop requires an existing ID")
                 del base[key]

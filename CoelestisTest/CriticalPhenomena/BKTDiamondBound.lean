@@ -1,7 +1,7 @@
 import Coelestis.CriticalPhenomena.BKTDiamondBound
 
 /-!
-# Conditional diamond-boundary estimate tests (CP-46)
+# Conditional diamond-boundary estimate tests (supporting module, used by CP-101)
 
 At radius one, take eight boundary values and one comparison value, all equal
 to 1/8. This instantiates the assumptions and attains the lower bound.

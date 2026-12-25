@@ -3,13 +3,17 @@ import CoelestisStatements.QuantumInformation.GottesmanKnill
 import Mathlib
 
 /-!
-# QI-137 · Finite stabilizer tableau synthesis (part of QI-125)
+# QI-137 · Finite stabilizer tableau synthesis and reduction (toward QI-125)
 
 This is the restricted row-echelon version of Gottesman--Knill tableau
 synthesis.  It assumes nonzero rows, disjoint active supports, and
-one supplied bounded-cost circuit per row.  General tableau reduction is not
-claimed here.  Human route: Gottesman (1998),
+one supplied bounded-cost circuit per row.  Human route: Gottesman (1998),
 https://arxiv.org/abs/quant-ph/9807006.
+
+Catalogue id: QI-137. QI-137.1 is `GkTableau.synthesize` (this restricted version,
+with supplied per-row circuits); QI-137.2–QI-137.4 (`gk_tableau_reduction`,
+`gk_tableau_reduction_square`, `gk_tableau_reduction_state`, second part of this
+file) reduce an arbitrary commuting, binary-independent tableau, modulo phase.
 -/
 
 set_option autoImplicit false
@@ -139,7 +143,7 @@ theorem gk_canonical_stage_plan_synthesis_injective
 end Coelestis.QuantumInformation
 
 /-!
-## QI-125 · Clifford reduction of an arbitrary commuting independent stabilizer tableau
+## QI-137.2–QI-137.4 · Clifford reduction of a commuting independent stabilizer tableau
 
 **Theory.** Gottesman–Knill with stabilizer-tableau input needs, before any simulation, a
 Clifford circuit that carries the stabilizer group given by its generators to a group of
@@ -223,7 +227,8 @@ def gkZVec {n : ℕ} (k : Fin n) : Fin n → ZMod 2 × ZMod 2 :=
 
 /-! ### Main results -/
 
-/-- **Tableau reduction (QI-125).** For `m` pairwise commuting Pauli generators on `n` qubits
+/-- **Tableau reduction (QI-137.2, toward QI-125).** For `m` pairwise commuting Pauli
+generators on `n` qubits
 whose binary vectors are linearly independent, there is an H/S/CNOT circuit of at most
 `m (5 n)` gates and injective pivots `piv` such that the conjugated generators span exactly the
 single-qubit `Z`'s at the pivots (Pauli products modulo phase); every conjugated generator is a

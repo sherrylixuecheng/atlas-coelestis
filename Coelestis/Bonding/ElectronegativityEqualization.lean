@@ -21,7 +21,7 @@ found by minimizing the total energy `E(q) = Σ_i E_i(q_i)` at fixed total charg
 
 **Sign convention.** `q_i` is a net *charge* (positive when the atom loses electrons), so
 `q_i = -ΔN_i`. Then `∂E_i/∂q_i = χ_i + η_i q_i = -∂E_i/∂N_i` is the electronegativity of atom `i`
-in the molecule, i.e. *minus* its electronic chemical potential (CB-06). The common value `χ̄`
+in the molecule, i.e. *minus* its electronic chemical potential (CB-17). The common value `χ̄`
 reached at the optimum (`eqElectronegativity`) is the equalized molecular electronegativity; the
 molecular chemical potential is `-χ̄`. `χ̄` is also the Lagrange multiplier of the charge
 constraint.
@@ -45,7 +45,7 @@ quadratic). If every `χ_i + η_i p_i` equals `λ` and `Σ q = Σ p`, the first 
 the second is `≥ 0`, with equality only for `q = p` since `η_i > 0`.
 
 **Not covered.** Where the quadratic model comes from (truncated Taylor expansion of `E(N)`,
-finite-difference values `χ = (I + A)/2`, `η = I - A`: CB-05, CB-06, CB-07); interatomic
+finite-difference values `χ = (I + A)/2`, `η = I - A`: CB-05, CB-07, CB-17); interatomic
 Coulomb terms `Σ_{i<j} q_i q_j J_ij` of the full EEM/QEq models (their matrix version is not
 stated here); Sanderson's geometric-mean rule; bounds keeping the charges physical.
 

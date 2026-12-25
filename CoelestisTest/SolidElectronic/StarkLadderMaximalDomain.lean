@@ -1,6 +1,6 @@
 import Coelestis.SolidElectronic.StarkLadderMaximalDomain
 
-/-! BS-17 · Tests for the maximal-domain Wannier–Stark operator: the site vector δ₀ lies in
+/-! BS-32 · Tests for the maximal-domain Wannier–Stark operator: the site vector δ₀ lies in
 the maximal domain of the chain with E₀ = 0, t = 1, Δ = eFa = 1 (so F ≠ 0); the operator has
 the known value −t at the neighbouring site; and the headline theorems apply to that state. -/
 
@@ -67,5 +67,38 @@ private theorem stark_maximal_domain_headlines_apply :
     (stark_max_domain_iff 0 1 1 one_ne_zero starkDeltaZero).1 (stark_delta_mem_domain 0 1 1),
     stark_hilbert_evolve_hasDerivAt 0 1 1 1 0 one_ne_zero starkDeltaZero
       (stark_delta_mem_domain 0 1 1)⟩
+
+/-- The spectral trajectory of `δ₀` for `E₀ = 0`, `t = Δ = ħ = 1`. -/
+private noncomputable def starkDeltaTrajectory (σ : ℝ) : StarkL2 :=
+  starkHilbertEvolve 0 1 1 1 σ one_ne_zero starkDeltaZero
+
+private theorem stark_delta_trajectory_mem (σ : ℝ) :
+    starkDeltaTrajectory σ ∈ starkMaxDomain 0 1 1 :=
+  stark_hilbert_evolve_mem_domain 0 1 1 1 σ one_ne_zero starkDeltaZero
+    (stark_delta_mem_domain 0 1 1)
+
+private theorem stark_delta_trajectory_schrodinger (σ : ℝ) :
+    HasDerivAt starkDeltaTrajectory
+      (-(Complex.I / ((1 : ℝ) : ℂ)) • starkMaxOperator 0 1 1
+        ⟨starkDeltaTrajectory σ, stark_delta_trajectory_mem σ⟩) σ :=
+  stark_hilbert_evolve_hasDerivAt 0 1 1 1 σ one_ne_zero starkDeltaZero
+    (stark_delta_mem_domain 0 1 1)
+
+/-- Non-vacuity: the hypotheses of the uniqueness theorem (maximal-domain curve solving the
+ℓ² Schrödinger equation) hold together for the trajectory of `δ₀`. -/
+private theorem stark_delta_trajectory_unique (τ : ℝ) :
+    starkDeltaTrajectory τ =
+      starkHilbertEvolve 0 1 1 1 τ one_ne_zero (starkDeltaTrajectory 0) :=
+  stark_schrodinger_solution_eq_evolve 0 1 1 1 one_ne_zero starkDeltaTrajectory
+    stark_delta_trajectory_mem stark_delta_trajectory_schrodinger τ
+
+/-- Known answer: with `E₀ = 0` and `ħ = Δ = 1` the Bloch period is `2π` and the bottom-rung
+phase is `1`, so the solution recurs exactly: `φ(τ + 2π) = φ(τ)`. -/
+private theorem stark_delta_trajectory_recurs (τ : ℝ) :
+    starkDeltaTrajectory (τ + 2 * Real.pi) = starkDeltaTrajectory τ := by
+  have hT : (2 * Real.pi : ℝ) = blochPeriod 1 1 := by simp [blochPeriod]
+  rw [hT, stark_schrodinger_solution_add_blochPeriod 0 1 1 1 one_ne_zero one_ne_zero
+      starkDeltaTrajectory stark_delta_trajectory_mem stark_delta_trajectory_schrodinger τ,
+    starkPhase_blochPeriod_eq_one 1 1 one_ne_zero one_ne_zero 0, one_smul]
 
 end Coelestis.SolidElectronic

@@ -97,4 +97,41 @@ example : roothaanHallStationary energy overlap occupied ∧
   fin_cases i <;> fin_cases j <;>
     norm_num [fock, overlap, occupied, Matrix.mul_apply, Fin.sum_univ_two]
 
+/-! One-AO closed-shell check for MF-03.3–MF-03.5: `h = −2`, `(11|11) = 1`, `C = 1`. -/
+
+private def oneAOh : Matrix (Fin 1) (Fin 1) ℂ := fun _ _ => -2
+
+private def oneAOeri : Fin 1 → Fin 1 → Fin 1 → Fin 1 → ℂ := fun _ _ _ _ => 1
+
+private def oneAOC : Matrix (Fin 1) (Fin 1) ℂ := 1
+
+/-- Known answer: `F = h + (2 − 1)(11|11) = −1` and `E = Re((h + F) P) = −3`. -/
+example : closedShellFock oneAOh oneAOeri (oneAOC * oneAOCᴴ) = (fun _ _ => -1 : Matrix (Fin 1) (Fin 1) ℂ) ∧
+    closedShellEnergy oneAOh oneAOeri (oneAOC * oneAOCᴴ) = -3 := by
+  constructor
+  · ext i j
+    fin_cases i
+    fin_cases j
+    norm_num [closedShellFock, closedShellTwoElectron, oneAOh, oneAOeri, oneAOC]
+  · norm_num [closedShellEnergy, closedShellFock, closedShellTwoElectron, oneAOh, oneAOeri,
+      oneAOC, Matrix.trace_fin_one, Matrix.mul_apply]
+
+/-- Non-vacuity: the integral symmetries, overlap and normalization hold together, and the
+one-orbital determinant is a stationary point of the computed closed-shell energy. -/
+example : roothaanHallStationary (fun C' => closedShellEnergy oneAOh oneAOeri (C' * C'ᴴ))
+    1 oneAOC := by
+  have hh : oneAOh.IsHermitian := by
+    ext i j
+    fin_cases i
+    fin_cases j
+    norm_num [oneAOh, Matrix.conjTranspose_apply]
+  have hPair : ∀ p q r s, oneAOeri p q r s = oneAOeri r s p q := fun _ _ _ _ => rfl
+  have hConj : ∀ p q r s, star (oneAOeri p q r s) = oneAOeri q p s r := by
+    intro p q r s
+    simp [oneAOeri]
+  have hNorm : oneAOCᴴ * 1 * oneAOC = 1 := by simp [oneAOC]
+  refine ((roothaanHall_closedShell_multipliers 1 oneAOh oneAOeri oneAOC Matrix.PosDef.one hh
+    hPair hConj hNorm).2.2).mpr ?_
+  simp [oneAOC]
+
 end CoelestisTest.MeanField

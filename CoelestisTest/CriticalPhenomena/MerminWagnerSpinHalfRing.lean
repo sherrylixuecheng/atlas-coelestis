@@ -13,6 +13,10 @@ import Coelestis.CriticalPhenomena.MerminWagnerSpinHalfRing
   applies to every genuine ring. The remaining hypothesis `hM` (existence of the
   fixed-field thermodynamic limit) is an input of the module and is not witnessed
   here.
+* Limit-free theorems: `mw_ring_spin_half_eventually` and
+  `mw_ring_spin_half_zero_field_limsup` apply to the same genuine ring family
+  with no limit hypothesis. Known answer: at b = 1/4 the fixed-field bound reads
+  m² ≤ βπ, since √(1/4) = 1/2.
 -/
 
 set_option autoImplicit false
@@ -51,5 +55,27 @@ example (β : ℝ) (hβ : 0 < β) (M : ℝ → ℝ)
     Filter.Tendsto M (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=
   mw_ring_spin_half_zero_field β hβ (fun n => ZMod (n + 1) → Fin 2)
     (fun n b => (ring_spin_half_exists n β b).some) M hM
+
+open Filter Topology
+
+/-- Known answer at b = 1/4 on the genuine ring family: eventually m² ≤ βπ. -/
+example (β : ℝ) (hβ : 0 < β) :
+    ∀ᶠ n in atTop,
+      (mwRingMagnetization (ring_spin_half_exists n β (1/4)).some) ^ 2 ≤ β * Real.pi := by
+  have hs : Real.sqrt (1/4 : ℝ) = 1/2 := by
+    rw [show (1/4 : ℝ) = (1/2)^2 by norm_num, Real.sqrt_sq (by norm_num)]
+  filter_upwards [mw_ring_spin_half_eventually β (1/4) hβ (by norm_num) (by norm_num)
+    (fun n => ZMod (n + 1) → Fin 2) (fun n => (ring_spin_half_exists n β (1/4)).some)]
+    with n hn
+  rw [hs] at hn
+  linarith
+
+/-- The headline applies to the genuine spin-½ ring family with no limit hypothesis. -/
+example (β : ℝ) (hβ : 0 < β) :
+    Tendsto (fun b => limsup
+      (fun n => |mwRingMagnetization (ring_spin_half_exists n β b).some|) atTop)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) :=
+  mw_ring_spin_half_zero_field_limsup β hβ (fun n => ZMod (n + 1) → Fin 2)
+    (fun n b => (ring_spin_half_exists n β b).some)
 
 end Coelestis.CriticalPhenomena

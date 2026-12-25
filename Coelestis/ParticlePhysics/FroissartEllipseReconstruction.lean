@@ -21,7 +21,7 @@ open Polynomial.Chebyshev
 
 namespace Coelestis.ParticlePhysics
 
-local instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
+local instance instFactZeroLtTwoPiFroissart : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
 
 private theorem ellipse_unit_image (t : ℝ) :
     froissartJoukowski (circleMap 0 1 t) = (Real.cos t : ℂ) := by

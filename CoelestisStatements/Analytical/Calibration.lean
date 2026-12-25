@@ -1,6 +1,13 @@
 import ChemPaperLib.AnalyticalChemistry.UncertaintyPropagation
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.CDF
+import Mathlib.Probability.Moments.Variance
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # AN-08 · Linear calibration, standard addition and detection limit (statement)
@@ -48,10 +55,20 @@ estimating `σ` from residuals, weighted (heteroscedastic) and nonlinear calibra
 correction and additive interferences in standard addition, and Currie's determination limit
 `L_Q`. The slope variance is the AN-04 formula, not a measure-theoretic `Var[b̂]`.
 
+**Propagation of uncertainty (AN-08.26 to AN-08.29; derivation for the imported AN-04).** For
+square-integrable inputs `Xᵢ` the variance of an affine response `c + Σ gᵢ Xᵢ` is the covariance
+quadratic form `Σᵢ Σⱼ gᵢ gⱼ cov(Xᵢ, Xⱼ)` (AN-08.26). For a measurable response `f` differentiable at
+`m` and inputs bounded within `R` of `m`, the scaled inputs `m + ε (X − m)` give
+`Var f / ε² → Σᵢ Σⱼ ∂ᵢf ∂ⱼf cov(Xᵢ, Xⱼ)` as `ε → 0`, `ε ≠ 0` (AN-08.27): this is first-order
+propagation as a small-noise limit. For independent inputs bounded around non-zero centres the
+relative variances add for a product (AN-08.28) and a quotient (AN-08.29). Boundedness cannot be
+dropped: for Gaussian `X` with mean `0` and `f(x) = x + exp(x⁴)`, `f(ε X)` is not square integrable
+for any `ε ≠ 0`, so Mathlib's variance is `0` while the formula gives `Var X`.
+
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Analytical/Calibration.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements.
-Catalogue id AN-08 (propositions AN-08.1 to AN-08.16).
+Catalogue id AN-08 (propositions AN-08.1 to AN-08.16 and AN-08.26 to AN-08.29).
 -/
 
 namespace Coelestis.Analytical
@@ -260,5 +277,60 @@ theorem detectionLimit_const_sigma (z σ₀ : ℝ) :
   sorry
 
 end Currie
+
+section Propagation
+
+open Filter
+open scoped Topology
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+
+/-- AN-08.26. Exact propagation of uncertainty for an affine response `c + Σ gᵢ Xᵢ` of
+square-integrable inputs: its variance is the covariance quadratic form `Σᵢ Σⱼ gᵢ gⱼ cov(Xᵢ, Xⱼ)`. -/
+theorem variance_affine_response {ι : Type*} [Fintype ι] {X : ι → Ω → ℝ}
+    (hX : ∀ i, MemLp (X i) 2 P) (c : ℝ) (g : ι → ℝ) :
+    Var[fun ω => c + ∑ i, g i * X i ω; P] = ∑ i, ∑ j, g i * g j * cov[X i, X j; P] := by
+  sorry
+
+/-- AN-08.27. First-order propagation of uncertainty as a small-noise limit. Inputs `Xᵢ` stay
+within `R` of the expansion point `m` (for instance their means) almost surely, and the response
+`f` is measurable and differentiable at `m` with derivative `f'`. For the scaled inputs
+`m + ε (X − m)` the output variance divided by `ε²` tends, as `ε → 0` with `ε ≠ 0`, to the
+gradient quadratic form `Σᵢ Σⱼ ∂ᵢf ∂ⱼf cov(Xᵢ, Xⱼ)`. -/
+theorem tendsto_variance_smallNoise {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {X : ι → Ω → ℝ} {m : ι → ℝ} {R : ℝ}
+    (hX : ∀ i, AEMeasurable (X i) P) (hBdd : ∀ i, ∀ᵐ ω ∂P, |X i ω - m i| ≤ R)
+    {f : (ι → ℝ) → ℝ} {f' : (ι → ℝ) →L[ℝ] ℝ}
+    (hMeas : Measurable f) (hf : HasFDerivAt f f' m) :
+    Tendsto (fun ε : ℝ => Var[fun ω => f (fun i => m i + ε * (X i ω - m i)); P] / ε ^ 2)
+      (𝓝[≠] 0)
+      (𝓝 (∑ i, ∑ j, f' (Pi.single i 1) * f' (Pi.single j 1) * cov[X i, X j; P])) := by
+  sorry
+
+/-- AN-08.28. Product rule: for independent inputs bounded around non-zero centres `mx`, `my`,
+the relative variances add in the small-noise limit,
+`Var(xy)/ε² → (mx my)² (Var X / mx² + Var Y / my²)`. -/
+theorem tendsto_variance_product {X Y : Ω → ℝ} {mx my R : ℝ}
+    (hX : AEMeasurable X P) (hY : AEMeasurable Y P) (hIndep : IndepFun X Y P)
+    (hBddX : ∀ᵐ ω ∂P, |X ω - mx| ≤ R) (hBddY : ∀ᵐ ω ∂P, |Y ω - my| ≤ R)
+    (hmx : mx ≠ 0) (hmy : my ≠ 0) :
+    Tendsto (fun ε : ℝ =>
+        Var[fun ω => (mx + ε * (X ω - mx)) * (my + ε * (Y ω - my)); P] / ε ^ 2) (𝓝[≠] 0)
+      (𝓝 ((mx * my) ^ 2 * (Var[X; P] / mx ^ 2 + Var[Y; P] / my ^ 2))) := by
+  sorry
+
+/-- AN-08.29. Quotient rule: for independent inputs bounded around non-zero centres `mx`, `my`,
+the relative variances add in the small-noise limit,
+`Var(x/y)/ε² → (mx/my)² (Var X / mx² + Var Y / my²)`. -/
+theorem tendsto_variance_quotient {X Y : Ω → ℝ} {mx my R : ℝ}
+    (hX : AEMeasurable X P) (hY : AEMeasurable Y P) (hIndep : IndepFun X Y P)
+    (hBddX : ∀ᵐ ω ∂P, |X ω - mx| ≤ R) (hBddY : ∀ᵐ ω ∂P, |Y ω - my| ≤ R)
+    (hmx : mx ≠ 0) (hmy : my ≠ 0) :
+    Tendsto (fun ε : ℝ =>
+        Var[fun ω => (mx + ε * (X ω - mx)) / (my + ε * (Y ω - my)); P] / ε ^ 2) (𝓝[≠] 0)
+      (𝓝 ((mx / my) ^ 2 * (Var[X; P] / mx ^ 2 + Var[Y; P] / my ^ 2))) := by
+  sorry
+
+end Propagation
 
 end Coelestis.Analytical

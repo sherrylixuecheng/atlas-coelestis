@@ -14,10 +14,11 @@ open Matrix
 open scoped Matrix BigOperators
 namespace Coelestis.CriticalPhenomena
 
-/-- A finite Hermitian transfer matrix admits an eigenbasis and trace formula. -/
+/-- A finite Hermitian transfer matrix admits an orthonormal eigenbasis and trace formula. -/
 theorem ising_finite_spectral_foundation {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℝ) (hA : A.IsHermitian) :
-    (∃ e : ι → (ι → ℝ), ∀ j, A *ᵥ e j = hA.eigenvalues j • e j) ∧
+    (∃ e : OrthonormalBasis ι ℝ (EuclideanSpace ℝ ι),
+        ∀ j, A *ᵥ ⇑(e j) = hA.eigenvalues j • ⇑(e j)) ∧
       A.trace = ∑ j, (hA.eigenvalues j : ℝ) := by
   sorry
 

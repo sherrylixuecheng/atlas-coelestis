@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
 
 /-!
-# MK-15 · Cahn–Hilliard energy dissipation on a bounded interval
+# MK-29 · Cahn–Hilliard energy dissipation on a bounded interval
 
 For constant mobility, the constitutive law and mass equation read
 `μ = W'(u) - uₓₓ` and `uₜ = μₓₓ`. At one time, the derivative of the
@@ -10,6 +10,11 @@ energy density is the spatial derivative of `uₓ uₜ + μ μₓ` minus
 `μₓ²`. Prescribing equal fluxes at the two ends gives global dissipation.
 Identifying this spatial integral with the time derivative of total
 energy and proving spatial interpolation are separate steps.
+
+Catalogue id: MK-29 (MK-29.1 `cahnHilliard_interval_energy_rate`, MK-29.2
+`cahnHilliard_energy_flux_derivative`), a scoped step toward MK-15. All fields
+are supplied real functions of `x`; their link to one profile `u(x, t)` is not
+part of the statement.
 Local proof author: GPT-6.2 Sol medium.
 -/
 

@@ -40,7 +40,7 @@ def configs():
 
 def catalog_configs(text):
     for t in tomllib.loads(text)["theory"]:
-        if t["status"] == "proved":
+        if (t["status"] == "proved" or (t["status"] == "proved-partial" and "module" in t)):
             yield t["id"], theory_config(t)
 
 

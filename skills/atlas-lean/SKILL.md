@@ -65,8 +65,11 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
 - **Statements are a contract.** Never weaken, strengthen or reword a statement to make a proof go
   through; if the drafts prove less than the entry name, state exactly what they prove and report the
   gap. Changing a reviewed statement needs a new human review. Ambiguous mathematics: stop and ask.
-- **Other authors' drafts are theirs.** Don't edit claimed drafts (other sessions, Codex/GPT) unless the
-  owner approved that specific batch; import them and build on top in a new file instead.
+- **Editing another author's file (owner rule 2026-12-25).** GPT-6.2 Sol and Claude Opus 5.5 files may
+  be edited by either writer. Small edits (repairs, ordering, renames, added wrappers or a short new
+  lemma) keep the original `by`. If the edit replaces the main argument or most of the proof, it is
+  a rewrite: the editor becomes `by`. Say which in the report. Drafts of other running sessions
+  still stay with them until they finish or the owner reassigns them.
 - When no exact upstream proof exists, hand the explicit remaining gap to the selected writer. If GPT-6.2 Sol medium is requested, use that exact model and effort for new proof work. Preserve the audit as provenance.
 - Downloads and clones of relevant upstream sources are allowed when needed. For admission, select only the necessary files and dependencies, pin the source, and preserve the licence, attribution and porting records. No git commits unless asked; never set `reviewed`.
 
@@ -88,6 +91,7 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
    registered contract. Inspect proof-only helpers before changing visibility. Never copy extra
    lemmas into a reviewed contract just to silence the screen. If files change during verification,
    discard stale results and coordinate with the author. Report local and Linux sandbox results separately.
+   A single `CoelestisShared` module: `verify_module.py --shared Dir/File` (or a `CoelestisShared/…` path) screens forbidden tokens, builds it and probes its public theorems' axioms.
    Read the `REVIEW` notices in every static handoff. For a proof-only lemma, check downstream
    references, attributes and independent scientific value before deciding its visibility. For
    a public theorem or a lemma mirrored in Statements, check its active local proposition ID.
@@ -167,6 +171,26 @@ For a review, report candidates without editing. Before an authorized merge foll
 indirect imports. One direct importer can expose a result to many downstream proofs. A short
 file or an unused-looking import alone is insufficient reason to merge or delete it.
 
+## Writing for the comparator · 让比较器能对上
+
+The comparator checks targets by type, but every other constant it reaches from them, including
+definitions and the theorems they embed, must elaborate identically in both trees.
+- **Proof-only defs after the contract.** A `def`, `abbrev` or `instance` that only the
+  `Coelestis/` file has goes after its last contract definition, or becomes a `have`, a `let` or
+  a `local notation`. Earlier, Lean reuses its `_proof_N` lemmas inside later definitions.
+- **Contract helpers are public.** A helper used by a contract definition or a theorem statement
+  is public and identical in both trees. `private` names carry the module, so they never match.
+- **No sorry proofs inside the contract.** A contract definition must not embed a theorem that is
+  `sorry` in Statements (`decay'` fields, `(h : …).toLp`, `HilbertBasis.mk h₁ h₂`,
+  `Classical.choose h`). Move the definition, its lemmas and their proofs to `CoelestisShared/`,
+  import it from both trees and keep the fully qualified names.
+- **Named instances.** In a file with a twin, give every `instance`, `local instance` and
+  `scoped instance` an explicit name, the same in both trees. Lean's generated names can carry a
+  per-tree suffix (`_coelestis` vs `_coelestisStatements`).
+
+Screen with `python3.11 -B "$S/contract_lint.py" Dir/File` (or `--all`); `verify_module.py`
+prints its findings as `REVIEW · comparator contract` notices. The lint is textual and advisory.
+
 ## Proving practice
 - **Hardest step first.** Isolate the risky implication and prove helpers bottom-up. Only Statements may use `sorry`.
 - **When local compilation is enabled**, isolate the first error. Fix errors in order: syntax → type errors → the tactic error *below* an
@@ -188,6 +212,31 @@ file or an unused-looking import alone is insufficient reason to merge or delete
 - **Assembly modules** (one file gathering results spread over drafts so an entry can name one `module`):
   expose only scientifically relevant results with hypotheses intact. Combine them only when
   the combined conclusion is meaningful. Distinguish wrappers from new implications. `check_catalog.py` requires every `lean` name to be declared in the `module` file.
+
+## When a proof will not close · 证不出来时先查文献、找反例
+- **Search the literature first.** Before calling it a gap, look for a published proof, a
+  known regime of validity and documented failures: the source paper, later papers and reviews,
+  and vendored or upstream Lean. Every source goes in through an API record (`.bib` with doi,
+  eprint or isbn), never from memory.
+- **Then look for a counterexample, mathematical or experimental.** Try small finite instances,
+  degenerate and boundary parameters (zero, one, equal masses, empty or singleton index sets) and
+  an exact rational or numerical check. Also look for measured data that contradict the claim
+  (for empirical rules, the exceptions reported in the literature). Experimental data count only
+  with a `.bib` record and the table or figure they come from.
+- **Record every counterexample in the catalogue entry.** Write it into the entry's `note`
+  (theory or proposition): the claim it refutes, the counterexample, whether it is mathematical
+  or experimental, and its source (Lean declaration, or bib key with table or figure). Where
+  feasible put a mathematical counterexample in Lean (a `¬` theorem or a test).
+- **Counterexample found: the statement is false as written.** Do not prove around it. Report it
+  with the smallest correction; the owner decides between `status = "disputed"` with a note, a
+  corrected statement (new review), or retirement.
+- **Do not narrow by default.** The owner does not prefer narrowing. A narrower statement is
+  only a proposal to the owner, and only when the literature or a recorded counterexample shows
+  the full claim fails; each added restriction needs its own recorded counterexample. Otherwise
+  the full theorem stays owed: say so in the note and set `fidelity` accordingly.
+- **No proof and no counterexample:** state the exact missing implication and keep working on
+  the full theorem. Never assume it, and never retire an entry only because it is hard
+  (retirement rules are in atlas-lean-maintenance).
 
 ## Reporting
 Give paths, the headline statements verbatim, which draft theorems were used, the verify output

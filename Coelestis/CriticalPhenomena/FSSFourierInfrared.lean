@@ -1,5 +1,5 @@
 import Mathlib
-import Coelestis.CriticalPhenomena.FSSGaussianDominationInfrared
+import Coelestis.CriticalPhenomena.FSSConditionalInfrared
 
 /-!
 # CP-18 · Fourier-space infrared bound on the periodic box

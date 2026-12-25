@@ -56,3 +56,118 @@ example : coulombEccentricity 2 1 (2 * 1 ^ 2 / 2) (2 * 1 * 1) = √5 := by
   rw [coulombEccentricity_of_impactParameter 2 1 1 1 two_pos one_ne_zero]; norm_num
 
 end Coelestis.ClassicalMechanics.Test
+
+/-!
+## Step 7 tests: repulsive Coulomb orbit from the state
+
+State `r = (1, 0, 0)`, `v = (0, 2, 0)`, `m = κ = 1` (force constant `k = −1`).
+Known answers: `L = (0, 0, 2)`, `A = (5, 0, 0)`, `E = 3`, so `e = 5 = √(1 + 2·3·4)` and the
+pericentre distance `p/(e − 1) = 4/4 = 1`.
+Non-vacuity: the hypotheses of `repulsive_orbit_of_state` hold at `φ = 0`.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.ClassicalMechanics.CM12Test
+
+open Matrix
+
+private noncomputable def startR : Fin 3 → ℝ := ![1, 0, 0]
+private noncomputable def startV : Fin 3 → ℝ := ![0, 2, 0]
+
+private theorem keplerNorm_e1 : keplerNorm ![1, 0, 0] = 1 := by
+  simp [keplerNorm, dotProduct, Fin.sum_univ_three]
+
+private theorem keplerNorm_startR : keplerNorm startR = 1 := keplerNorm_e1
+
+private theorem angularMomentum_start : keplerAngularMomentum 1 startR startV = ![0, 0, 2] := by
+  funext i
+  fin_cases i <;> simp [keplerAngularMomentum, startR, startV, cross_apply]
+
+/-- Known answer: `A = p × L − m k r̂ = (4, 0, 0) + (1, 0, 0)`. -/
+private theorem lrl_start : laplaceRungeLenz 1 (-1) startR startV = ![5, 0, 0] := by
+  funext i
+  fin_cases i <;>
+    norm_num [laplaceRungeLenz, keplerAngularMomentum, startR, startV, cross_apply,
+      keplerNorm_e1]
+
+private theorem keplerNorm_five : keplerNorm (![5, 0, 0] : Fin 3 → ℝ) = 5 := by
+  have h : (![5, 0, 0] : Fin 3 → ℝ) ⬝ᵥ ![5, 0, 0] = 25 := by
+    norm_num [dotProduct, Fin.sum_univ_three]
+  rw [keplerNorm, h, show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
+private theorem keplerNorm_two : keplerNorm (![0, 0, 2] : Fin 3 → ℝ) = 2 := by
+  have h : (![0, 0, 2] : Fin 3 → ℝ) ⬝ᵥ ![0, 0, 2] = 4 := by
+    norm_num [dotProduct, Fin.sum_univ_three]
+  rw [keplerNorm, h, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
+/-- Known answer: the pericentre distance of `p = 4`, `e = 5` is `1`. -/
+example : repulsiveOrbitRadius 4 5 0 = 1 := by
+  norm_num [repulsiveOrbitRadius]
+
+/-- Known answer: `e = √(1 + 2 E L²/(m κ²)) = √25 = 5` for `E = 3`, `L = 2`. -/
+example : coulombEccentricity 1 1 3 2 = 5 := by
+  rw [coulombEccentricity, show (1 + 2 * 3 * 2 ^ 2 / (1 * 1 ^ 2) : ℝ) = 5 ^ 2 by norm_num,
+    Real.sqrt_sq (by norm_num)]
+
+/-- Non-vacuity: every hypothesis of `repulsive_orbit_of_state` holds at the start state. -/
+example : keplerNorm startR = repulsiveOrbitRadius
+    (keplerNorm (keplerAngularMomentum 1 startR startV) ^ 2 / (1 * 1))
+    (keplerNorm (laplaceRungeLenz 1 (-1) startR startV) / (1 * 1)) 0 := by
+  have hx : startR ≠ 0 := by
+    intro h
+    have := congrFun h 0
+    simp [startR] at this
+  have hL : keplerAngularMomentum 1 startR startV ≠ 0 := by
+    rw [angularMomentum_start]
+    intro h
+    have := congrFun h 2
+    simp at this
+  have hφ : startR ⬝ᵥ laplaceRungeLenz 1 (-1) startR startV =
+      keplerNorm startR * keplerNorm (laplaceRungeLenz 1 (-1) startR startV) * Real.cos 0 := by
+    rw [lrl_start, keplerNorm_startR, keplerNorm_five, Real.cos_zero]
+    norm_num [startR, dotProduct, Fin.sum_univ_three]
+  exact (repulsive_orbit_of_state (m := 1) (κ := 1) one_pos one_pos startR startV hx hL 0 hφ).2
+
+end Coelestis.ClassicalMechanics.CM12Test
+
+/-! ## CM-12.9 tests: escape and asymptote cone
+
+Start state `r = (1, 0, 0)`, `v = (0, 2, 0)`, `m = κ = 1`. Non-vacuity of the energy hypothesis:
+`E = 3 > 0` at this state. Known answer: the limiting cosine `m κ/|A|` is `1/5 = 1/e`
+(`A = (5, 0, 0)`, `e = 5`). No global trajectory witness is given, because that needs ODE
+existence.
+-/
+
+namespace Coelestis.ClassicalMechanics.CM12EscapeTest
+
+open Matrix
+
+private noncomputable def startR : Fin 3 → ℝ := ![1, 0, 0]
+private noncomputable def startV : Fin 3 → ℝ := ![0, 2, 0]
+
+private theorem keplerNorm_startR : keplerNorm startR = 1 := by
+  simp [keplerNorm, startR, dotProduct, Fin.sum_univ_three]
+
+/-- The energy hypothesis of CM-12.9 holds at the start state: `E = 3`. -/
+example : 0 < keplerEnergy 1 (-1) startR startV := by
+  rw [keplerEnergy, keplerNorm_startR]
+  norm_num [startV, dotProduct, Fin.sum_univ_three]
+
+/-- Known answer: the limiting cosine `m κ/|A|` equals `1/e = 1/5`. -/
+example : (1 * 1 : ℝ) / keplerNorm (laplaceRungeLenz 1 (-1) startR startV) = 1 / 5 := by
+  have hN1 : keplerNorm (![1, 0, 0] : Fin 3 → ℝ) = 1 := keplerNorm_startR
+  have hA : laplaceRungeLenz 1 (-1) startR startV = ![5, 0, 0] := by
+    ext i
+    fin_cases i <;>
+      simp [laplaceRungeLenz, keplerAngularMomentum, hN1, startR, startV,
+        cross_apply] <;> norm_num
+  rw [hA]
+  have : keplerNorm (![5, 0, 0] : Fin 3 → ℝ) = 5 := by
+    rw [keplerNorm, show (![5, 0, 0] : Fin 3 → ℝ) ⬝ᵥ ![5, 0, 0] = 5 ^ 2 by
+      simp [dotProduct, Fin.sum_univ_three]; norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  rw [this]
+  norm_num
+
+end Coelestis.ClassicalMechanics.CM12EscapeTest

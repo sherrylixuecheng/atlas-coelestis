@@ -2,6 +2,8 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Tactic
+import Coelestis.Thermodynamics.MaxwellRelations
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # TH-21 · Joule–Thomson coefficient and van der Waals inversion
@@ -15,6 +17,9 @@ For the molar van der Waals equation, differentiate the equation of state along 
 differentiable isobaric branch. At nonzero heat capacity and nonzero pressure slope
 with respect to volume, the zero of the coefficient gives the exact parametric
 inversion locus. The result is local and does not select a stable equilibrium phase.
+
+The last section derives the enthalpy differential, and hence the coefficient,
+from a Gibbs potential that is `C²` at the state.
 -/
 
 namespace Coelestis.Thermodynamics
@@ -95,5 +100,93 @@ theorem vdw_jouleThomson_inversion {a b R T cp vT : ℝ} {volume : ℝ → ℝ}
     mul_eq_zero, or_iff_right hRegular]
   exact ⟨fun h => ⟨h, hPressure (hTemperature.mp (by rw [← hFactor, h, mul_zero]))⟩,
     And.left⟩
+
+end Coelestis.Thermodynamics
+
+/-!
+## The coefficient derived from a Gibbs potential
+
+Here the enthalpy differential, a hypothesis of `jouleThomson_coefficient`, is derived. For a
+Gibbs potential `G(T, P)` that is `C²` at the state, entropy, volume, enthalpy and heat capacity
+are defined from `G`: `S = −∂G/∂T`, `V = ∂G/∂P`, `H = G + T S` and `C_P = T (∂S/∂T)_P`. The chain
+and product rules give `∂H/∂T = T ∂S/∂T` and `∂H/∂P = V + T ∂S/∂P`, and the Gibbs Maxwell
+relation `(∂S/∂P)_T = −(∂V/∂T)_P` (`maxwell_gibbs`, TH-06) turns the second into
+`V − T (∂V/∂T)_P`. On a differentiable branch `T(P)` that is isenthalpic to first order, with
+`C_P ≠ 0`, solving the linear equation gives `μ = (T (∂V/∂T)_P − V) / C_P`
+(`jouleThomson_coefficient_of_gibbs`). Not covered: global existence of the isenthalpic branch
+and phase boundaries. Added by Claude Opus 5.5 medium (built and verified as
+`Thermodynamics.TH21JouleThomsonFromGibbs`, merged into this module on 2026-12-25).
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.Thermodynamics
+
+open Filter
+open scoped Topology
+
+/-- Entropy `S = −(∂G/∂T)_P` of a Gibbs potential in `(T, P)` coordinates. -/
+noncomputable def gibbsEntropy (G : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ := -maxwellPartial₁ G y
+
+/-- Volume `V = (∂G/∂P)_T` of a Gibbs potential in `(T, P)` coordinates. -/
+noncomputable def gibbsVolume (G : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ := maxwellPartial₂ G y
+
+/-- Enthalpy `H = G + T S` of a Gibbs potential in `(T, P)` coordinates. -/
+noncomputable def gibbsEnthalpy (G : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ := G y + y.1 * gibbsEntropy G y
+
+/-- Isobaric heat capacity `C_P = T (∂S/∂T)_P` of a Gibbs potential. -/
+noncomputable def gibbsHeatCapacity (G : ℝ × ℝ → ℝ) (y : ℝ × ℝ) : ℝ :=
+  y.1 * maxwellPartial₁ (gibbsEntropy G) y
+
+/-- **Joule–Thomson coefficient from a `C²` Gibbs potential.** On an isenthalpic branch
+`T(P)` with slope `μ`, `μ = (T (∂V/∂T)_P − V) / C_P`. -/
+theorem jouleThomson_coefficient_of_gibbs {G : ℝ × ℝ → ℝ} {temperature : ℝ → ℝ} {p μ : ℝ}
+    (hGibbs : ContDiffAt ℝ 2 G (temperature p, p))
+    (hTemperature : HasDerivAt temperature μ p)
+    (hIsenthalpic : HasDerivAt (fun q => gibbsEnthalpy G (temperature q, q)) 0 p)
+    (hCapacity : gibbsHeatCapacity G (temperature p, p) ≠ 0) :
+    μ = (temperature p * maxwellPartial₁ (gibbsVolume G) (temperature p, p) -
+        gibbsVolume G (temperature p, p)) / gibbsHeatCapacity G (temperature p, p) := by
+  have hPair : ∀ L : ℝ × ℝ →L[ℝ] ℝ, L (μ, 1) = μ * L (1, 0) + L (0, 1) := by
+    intro L
+    have hSplit : ((μ, 1) : ℝ × ℝ) = μ • ((1 : ℝ), (0 : ℝ)) + ((0 : ℝ), (1 : ℝ)) := by
+      ext <;> simp
+    rw [hSplit, map_add, map_smul, smul_eq_mul]
+  have hPath : HasDerivAt (fun q => (temperature q, q)) (μ, 1) p :=
+    hTemperature.prodMk (hasDerivAt_id p)
+  have hFDeriv : DifferentiableAt ℝ (fderiv ℝ G) (temperature p, p) :=
+    (hGibbs.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
+  have hEntropyDiff : DifferentiableAt ℝ (gibbsEntropy G) (temperature p, p) := by
+    show DifferentiableAt ℝ (fun y => -(fderiv ℝ G y ((1 : ℝ), (0 : ℝ)))) (temperature p, p)
+    exact (hFDeriv.clm_apply (differentiableAt_const _)).neg
+  have hGPath : HasDerivAt (fun q => G (temperature q, q))
+      (fderiv ℝ G (temperature p, p) (μ, 1)) p :=
+    (hGibbs.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt
+      (f := fun q => (temperature q, q)) p hPath
+  have hSPath : HasDerivAt (fun q => gibbsEntropy G (temperature q, q))
+      (fderiv ℝ (gibbsEntropy G) (temperature p, p) (μ, 1)) p :=
+    hEntropyDiff.hasFDerivAt.comp_hasDerivAt (f := fun q => (temperature q, q)) p hPath
+  have hHPath : HasDerivAt (fun q => gibbsEnthalpy G (temperature q, q))
+      (fderiv ℝ G (temperature p, p) (μ, 1) +
+        (μ * gibbsEntropy G (temperature p, p) +
+          temperature p * fderiv ℝ (gibbsEntropy G) (temperature p, p) (μ, 1))) p :=
+    hGPath.add (hTemperature.fun_mul hSPath)
+  have hZero := (hIsenthalpic.unique hHPath).symm
+  have hMaxwell : fderiv ℝ (gibbsEntropy G) (temperature p, p) ((0 : ℝ), (1 : ℝ)) =
+      -maxwellPartial₁ (gibbsVolume G) (temperature p, p) :=
+    maxwell_gibbs (S := gibbsEntropy G) (V := gibbsVolume G) hGibbs
+      (Filter.Eventually.of_forall fun y => by simp [gibbsEntropy])
+      (Filter.Eventually.of_forall fun _ => rfl)
+  have hS10 : gibbsEntropy G (temperature p, p) =
+      -(fderiv ℝ G (temperature p, p) ((1 : ℝ), (0 : ℝ))) := rfl
+  have hV01 : gibbsVolume G (temperature p, p) =
+      fderiv ℝ G (temperature p, p) ((0 : ℝ), (1 : ℝ)) := rfl
+  have hCp : gibbsHeatCapacity G (temperature p, p) =
+      temperature p * fderiv ℝ (gibbsEntropy G) (temperature p, p) ((1 : ℝ), (0 : ℝ)) := rfl
+  have hA := hPair (fderiv ℝ G (temperature p, p))
+  have hB := hPair (fderiv ℝ (gibbsEntropy G) (temperature p, p))
+  apply (eq_div_iff hCapacity).2
+  linear_combination hZero - hA - μ * hS10 + hV01 - temperature p * hB + μ * hCp -
+    temperature p * hMaxwell
 
 end Coelestis.Thermodynamics

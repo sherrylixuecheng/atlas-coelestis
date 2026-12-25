@@ -7,7 +7,7 @@ window.KG.premises = [
     "en":"At zero field the branches end at +Pₛ and −Pₛ. The right derivative of the positive branch and the left derivative of the negative branch both equal 1/[2a(T₀−T)]. The branches cannot form a continuous global selection."
   },
   {
-    "targets":["CB-06.1","CB-17.4","CB-17.5"], "kind":"restricted", "evidence":["CB-05.4"],
+    "targets":["CB-17.4","CB-17.5"], "kind":"restricted", "evidence":["CB-05.4"],
     "zh":"这些结果依赖光滑性；整数处的分段线性能量在 I ≠ A 时有不同的单侧斜率，不能直接用双侧导数。",
     "en":"These results require smoothness; at an integer, piecewise-linear energy has distinct one-sided slopes when I ≠ A, so a two-sided derivative cannot be assumed."
   },
@@ -102,7 +102,7 @@ window.KG.premises = [
     "en":"The Abel application still assumes a difference of squared norms equal to one. The ratio alone does not supply normalization."
   },
   {
-    "targets":["MK-40.1","MK-43.1"], "kind":"witness", "evidence":["MK-22.1"],
+    "targets":["MK-40.1","MK-43.1"], "kind":"witness", "evidence":["MK-22.6"],
     "zh":"存在性证明中构造了具体 Fourier 核，B > 0 时得到解。此处引用构造过程，不用最终结论反推前提。",
     "en":"The existence proof constructs a Fourier kernel for B > 0. Only its construction is relevant here, not a reverse inference from the final result."
   },

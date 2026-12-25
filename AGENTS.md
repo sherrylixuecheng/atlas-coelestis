@@ -115,6 +115,8 @@ pending checks. Do not infer scientific approval from `status = "proved"`.
    `status = "proved"`, `module = "<Dir>.<File>"`, `lean = [...]` and `by`. The comparator must accept it:
    same statement, only `propext`, `Quot.sound` and `Classical.choice`, accepted by the kernel.
 
+The optional `fidelity` field records how closely the Lean statement matches the named theory, independently of `status`: `faithful`, `labelled-version` (a narrower version that the entry names), `narrowed-unlabelled`, `key-step-assumed`, `conclusion-in-definition`, `vacuous`, `mismatch` or `uncertain`. Setting it never changes `status`. An entry that was only renamed to what the Lean proves, without a counterexample justifying the narrower scope, is `labelled-version` with the owed full theorem stated in its `note`. `faithful` may stand with `coverage = "partial"`: fidelity rates the statement against the entry's name, coverage the parent's named scope.
+
 If a statement is suspected to say something other than the theory, set `status = "disputed"` with a
 `note` explaining why; fixing a misformalization is a first-class contribution.
 `python3 scripts/check_catalog.py` lists the entries still awaiting statement review.
@@ -127,6 +129,7 @@ If a statement is suspected to say something other than the theory, set `status 
 - Each file opens with a module docstring: the theory in words, the setting and assumptions, a proof
   sketch, and the catalogue id(s).
 - `autoImplicit` is off. Name hypotheses after what they say (`hHerm`, `hIdem`), not `h1`, `h2`.
+- A contract definition (a `def` in both trees) must elaborate identically in `Coelestis/` and `CoelestisStatements/`. Place proof-only definitions after it, keep helpers it uses public, and put any definition that embeds a proof in `CoelestisShared/`.
 
 ## Git
 

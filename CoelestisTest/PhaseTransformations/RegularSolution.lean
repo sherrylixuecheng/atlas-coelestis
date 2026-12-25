@@ -83,4 +83,64 @@ example : ∃ cb ∈ Ioo (0 : ℝ) (1 / 2), HasDerivAt (regularSolutionFreeEnerg
     (by norm_num) (by norm_num) (by norm_num)
   exact ⟨cb, hcb, hd⟩
 
+/-! ### Common-tangent construction (PT-09.13–PT-09.16)
+
+7. **Hypotheses hold together / known answer**: two parabolic phases `g₁ = (y − 1/4)²`,
+   `g₂ = (y − 3/4)²` have the supporting common tangent `L = 0`, so they coexist on
+   `[1/4, 3/4]` and the equilibrium Gibbs energy at `x = 1/2` is `0`.
+8. **Counterexample (why the supporting-line hypothesis is needed)**: add a third phase
+   `g₃ = −1`. The chord is still tangent to `g₁` at `1/4` and to `g₂` at `3/4` (slope `0`), but
+   the envelope at `1/2` is at most `−1 < 0`, so the two phases do not coexist.
+-/
+
+section CommonTangent
+
+open OMAI.PhyslibBridge.Calphad Coelestis.PhaseTransformations
+
+/-- Two parabolic phases. -/
+noncomputable def commonTangentPairG : Fin 2 → ℝ → ℝ := ![fun y => (y - 1 / 4) ^ 2, fun y => (y - 3 / 4) ^ 2]
+
+/-- The two parabolas plus a low-lying third phase. -/
+noncomputable def commonTangentTripleG : Fin 3 → ℝ → ℝ :=
+  ![fun y => (y - 1 / 4) ^ 2, fun y => (y - 3 / 4) ^ 2, fun _ => -1]
+
+/-- Test 1: the parabolic pair coexists, `G(1/2) = 0`. -/
+example : equilibriumGibbs commonTangentPairG (1 / 2) = 0 := by
+  have hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → (0 : ℝ) ≤ commonTangentPairG p y := by
+    intro p y _
+    fin_cases p <;> simp [commonTangentPairG] <;> positivity
+  have hLine : ∀ p y, y ∈ Icc (0 : ℝ) 1 →
+      commonTangentPairG 0 (1 / 4) + (commonTangentPairG 1 (3 / 4) - commonTangentPairG 0 (1 / 4)) / (3 / 4 - 1 / 4) * (y - 1 / 4) ≤
+        commonTangentPairG p y := by
+    intro p y _
+    fin_cases p <;> norm_num [commonTangentPairG] <;> positivity
+  rw [equilibriumGibbs_eq_twoPhase_of_line_le hB (p₁ := 0) (p₂ := 1) (by norm_num) (by norm_num)
+    (by norm_num) hLine (1 / 2) ⟨by norm_num, by norm_num⟩]
+  norm_num [twoPhaseEnergy, commonTangentPairG]
+
+/-- Test 2: tangency at both compositions without coexistence. -/
+example : deriv (commonTangentTripleG 0) (1 / 4) = (commonTangentTripleG 1 (3 / 4) - commonTangentTripleG 0 (1 / 4)) / (3 / 4 - 1 / 4) ∧
+    deriv (commonTangentTripleG 1) (3 / 4) = (commonTangentTripleG 1 (3 / 4) - commonTangentTripleG 0 (1 / 4)) / (3 / 4 - 1 / 4) ∧
+    ¬ ∀ x ∈ Ioo (1 / 4 : ℝ) (3 / 4),
+      equilibriumGibbs commonTangentTripleG x = twoPhaseEnergy (commonTangentTripleG 0) (commonTangentTripleG 1) x (1 / 4) (3 / 4) := by
+  have hd₁ : deriv (fun y : ℝ => (y - 1 / 4) ^ 2) (1 / 4) = 0 := by
+    rw [show (fun y : ℝ => (y - 1 / 4) ^ 2) = (fun x : ℝ => x - 1 / 4) ^ 2 from rfl,
+      (((hasDerivAt_id' (1 / 4 : ℝ)).sub_const (1 / 4)).pow 2).deriv]; norm_num
+  have hd₂ : deriv (fun y : ℝ => (y - 3 / 4) ^ 2) (3 / 4) = 0 := by
+    rw [show (fun y : ℝ => (y - 3 / 4) ^ 2) = (fun x : ℝ => x - 3 / 4) ^ 2 from rfl,
+      (((hasDerivAt_id' (3 / 4 : ℝ)).sub_const (3 / 4)).pow 2).deriv]; norm_num
+  have hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → (-1 : ℝ) ≤ commonTangentTripleG p y := by
+    intro p y _
+    fin_cases p <;> simp [commonTangentTripleG] <;> nlinarith [sq_nonneg (y - 1 / 4), sq_nonneg (y - 3 / 4)]
+  refine ⟨?_, ?_, fun hEnv => ?_⟩
+  · show deriv (fun y : ℝ => (y - 1 / 4) ^ 2) (1 / 4) = _
+    rw [hd₁]; norm_num [commonTangentTripleG]
+  · show deriv (fun y : ℝ => (y - 3 / 4) ^ 2) (3 / 4) = _
+    rw [hd₂]; norm_num [commonTangentTripleG]
+  · have hle := equilibriumGibbs_le hB 2 (y := 1 / 2) ⟨by norm_num, by norm_num⟩
+    rw [hEnv (1 / 2) ⟨by norm_num, by norm_num⟩] at hle
+    norm_num [twoPhaseEnergy, commonTangentTripleG] at hle
+
+end CommonTangent
+
 end Coelestis.PhaseTransformations.Test

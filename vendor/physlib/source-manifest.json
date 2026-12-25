@@ -1,0 +1,3217 @@
+{
+ "source": "https://github.com/leanprover-community/physlib",
+ "commit": "b320f771607dc3847f104dab4056110f38ae57da",
+ "date": "2026-12-20",
+ "note": "upstream_blob is the git blob id at commit; files with sha256 carry the porting edits listed in PORTING.md",
+ "files": {
+  "LICENSE": {
+   "upstream_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  },
+  "Physlib/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Basic.lean": {
+   "upstream_blob": "c80dde68254219f71843ea42f9e8fc5fc28932bc"
+  },
+  "Physlib/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Prod.lean": {
+   "upstream_blob": "260cd3d6d6b1a6ecf9a746e097f7a408d5b1403e"
+  },
+  "Physlib/ClassicalMechanics/ConfigurationSpace/Basic.lean": {
+   "upstream_blob": "cdaa91148ad663a0ea55e5807342f1ea76a072b5"
+  },
+  "Physlib/ClassicalMechanics/ConfigurationSpace/Variation.lean": {
+   "upstream_blob": "93eb082361f230ec5a90a43d0e3a6a70af5dd1d2"
+  },
+  "Physlib/ClassicalMechanics/DampedHarmonicOscillator/Basic.lean": {
+   "upstream_blob": "b8bc8a3aa2e037b370d04dface55dc2dd809d10e"
+  },
+  "Physlib/ClassicalMechanics/DampedHarmonicOscillator/Solution.lean": {
+   "upstream_blob": "e158f06e5a00f185b95f2d2e99e8328bcb02bce1"
+  },
+  "Physlib/ClassicalMechanics/EulerLagrange.lean": {
+   "upstream_blob": "545d098da1aac024b15b81446f51e052f293c3de"
+  },
+  "Physlib/ClassicalMechanics/HamiltonianMechanics/Basic.lean": {
+   "upstream_blob": "91e194efab9dca15048f8d5e04b0fefef3fb3917"
+  },
+  "Physlib/ClassicalMechanics/HamiltonianMechanics/HamiltonsEquations.lean": {
+   "upstream_blob": "5244304b05a742eafca847eec1e472c026ea3cfb"
+  },
+  "Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean": {
+   "upstream_blob": "17ecb91cfe77ca4a12976de92eb2be88098aa2e1"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Basic.lean": {
+   "upstream_blob": "2a5858183ec6aeb9d26f48de2bcea0b108172249"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/AmplitudePhase.lean": {
+   "upstream_blob": "0ac0c1d980d1724b42e5e8b2ceaf1824983930a1"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/Basic.lean": {
+   "upstream_blob": "6ae2a8db384d3d0d1d3078c430a1f032a6d82e0e",
+   "sha256": "683676b1c0fdc962343d58874cd9a9b99a68a07bb27932bce83cf17f35c27be8"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/Energy.lean": {
+   "upstream_blob": "6eac729f3968fab4ab354d90e6529b5fa9e58d7c"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/InitialData.lean": {
+   "upstream_blob": "2365bb727dd700fc7fab5a21ada0b78d98c27f7b"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/Periodicity.lean": {
+   "upstream_blob": "7a4c7d365f2e0fb02b994922a32c126b0d7038f8"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/SpecialPoints.lean": {
+   "upstream_blob": "b45a6b2c617fef002185c37ca17fdb8c9f39df4c"
+  },
+  "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/Uniqueness.lean": {
+   "upstream_blob": "6876037e8010e8eb5cec1f0cf306ef7455db8bb3"
+  },
+  "Physlib/ClassicalMechanics/Lagrangian/Basic.lean": {
+   "upstream_blob": "c1350e1ff3e017f0f076b10ec7640d43923ec369"
+  },
+  "Physlib/ClassicalMechanics/Lagrangian/CriticalPoint.lean": {
+   "upstream_blob": "ec75acaf9f153cb331af2ff0ad715c462d70a964"
+  },
+  "Physlib/ClassicalMechanics/Lagrangian/FirstVariation.lean": {
+   "upstream_blob": "eaa25a389fcf3d12c43c9e8b84852822abc503b0"
+  },
+  "Physlib/ClassicalMechanics/Mass/MassUnit.lean": {
+   "upstream_blob": "e9c805bf20826caa54123d6bb6bd3fceb6bc64c2"
+  },
+  "Physlib/ClassicalMechanics/OrbitalMechanics/VisViva.lean": {
+   "upstream_blob": "76b3fcc93c8cc35cf176c54a051430e0cea18eca"
+  },
+  "Physlib/ClassicalMechanics/Pendulum/SimplePendulum/Basic.lean": {
+   "upstream_blob": "352ce8bbd1e6b96cb8855fea734799d9108cc6a3"
+  },
+  "Physlib/ClassicalMechanics/Pendulum/SimplePendulum/PeriodFormula.lean": {
+   "upstream_blob": "cc08d922d61d370761911bed672053a197f9f138"
+  },
+  "Physlib/ClassicalMechanics/Pendulum/SimplePendulum/SmallAngle.lean": {
+   "upstream_blob": "695a647cfd77f3be81e212f7efcb366a8cf4d84b"
+  },
+  "Physlib/ClassicalMechanics/Pendulum/SimplePendulum/Solution.lean": {
+   "upstream_blob": "8b689192b1738d2b84c6caec0cfaf47c4b43fa7d"
+  },
+  "Physlib/ClassicalMechanics/PhaseSpace/Basic.lean": {
+   "upstream_blob": "2c3d0c00ad9d8ec4aed6f9319fb391e59f88e2df"
+  },
+  "Physlib/ClassicalMechanics/WaveEquation/Basic.lean": {
+   "upstream_blob": "623fdd6ba32657a7dcd14ba5cdceb7608cec53c9",
+   "sha256": "97f05737b14680d79dc661e8149d3c2f272da397bf6b64d92a2fe10e2f74d844"
+  },
+  "Physlib/CondensedMatter/Crystal/Basic.lean": {
+   "upstream_blob": "837f50c4dd68086e7bbbb71412375489957a0fb5"
+  },
+  "Physlib/CondensedMatter/Crystal/Bonds.lean": {
+   "upstream_blob": "9258b3f65ebeb7feacb563e6c7f63e18b3a208c2"
+  },
+  "Physlib/CondensedMatter/Crystal/Bravais/Basic.lean": {
+   "upstream_blob": "743e09d099d3153e63ec57ab98bc5d308d2cc8ac"
+  },
+  "Physlib/CondensedMatter/Crystal/Embedding.lean": {
+   "upstream_blob": "6218b454d4ff86a9d1960fec5e8ada19457782d4"
+  },
+  "Physlib/CondensedMatter/Crystal/PeriodicGraph.lean": {
+   "upstream_blob": "52d55460ffa8e27e3fc8a0de916a91c980fbcc7e"
+  },
+  "Physlib/CondensedMatter/Crystal/Symmetry/Basic.lean": {
+   "upstream_blob": "4439730c5f3f1876495be06a0972465a245c15f2"
+  },
+  "Physlib/CondensedMatter/Crystal/Symmetry/Decomposition.lean": {
+   "upstream_blob": "f5c8c2998aa9c7587d9fc564612ac79a0bf5692c"
+  },
+  "Physlib/CondensedMatter/Crystal/Symmetry/Species.lean": {
+   "upstream_blob": "6f8c72b02d4f727bc3c1aec0386329821e32d372"
+  },
+  "Physlib/CondensedMatter/TightBindingChain/Basic.lean": {
+   "upstream_blob": "585b858e3fe02ee82d709af9a6adbe0229c8572a"
+  },
+  "Physlib/Cosmology/FLRW/Basic.lean": {
+   "upstream_blob": "d9f535cb987a3590f2a79b1f94f4468eb7d63d3f"
+  },
+  "Physlib/Cosmology/FLRW/DeSitter.lean": {
+   "upstream_blob": "a7eef026f16b4837ecf9fff4d0e52dd4b62478ac"
+  },
+  "Physlib/Cosmology/FLRW/Distances.lean": {
+   "upstream_blob": "00df5b7cd7a034712b6eba80430982896e3cd053"
+  },
+  "Physlib/Cosmology/FLRW/Solutions.lean": {
+   "upstream_blob": "c05ca2a206669525b78d0d9519367bea9729ed50"
+  },
+  "Physlib/Cosmology/FLRW/SpecificCases/EinsteinDeSitter.lean": {
+   "upstream_blob": "8cf0c3b54ffc6a35014b028eee40bcef00bbe051"
+  },
+  "Physlib/Cosmology/FLRW/SpecificCases/PowerLaw.lean": {
+   "upstream_blob": "ee4bd028536bbf25128678244427044f86eb25f6"
+  },
+  "Physlib/Electromagnetism/Basic.lean": {
+   "upstream_blob": "86f141286af02acda7739b1e85a93eae7ac570f3"
+  },
+  "Physlib/Electromagnetism/Charge/ChargeUnit.lean": {
+   "upstream_blob": "955a9cb42c7d3e3de4accafc733e7f14a1b9534e"
+  },
+  "Physlib/Electromagnetism/Current/InfiniteWire.lean": {
+   "upstream_blob": "9a99e1edafea3d763219a608c8ef8df833664cdd"
+  },
+  "Physlib/Electromagnetism/Dynamics/Basic.lean": {
+   "upstream_blob": "3b93360e9cb4eb4430082d6b44f4b5f67d5954ea"
+  },
+  "Physlib/Electromagnetism/Dynamics/CurrentDensity.lean": {
+   "upstream_blob": "506109cff7cb066ebd93083e1a1e641f40b990a6"
+  },
+  "Physlib/Electromagnetism/Dynamics/IsExtrema.lean": {
+   "upstream_blob": "ff75d4c9fa896be6602d1396ff3881f773f9cb70"
+  },
+  "Physlib/Electromagnetism/Dynamics/KineticTerm.lean": {
+   "upstream_blob": "2ee4c1796701c75c7d3f9445e9293fb65ef2e48f"
+  },
+  "Physlib/Electromagnetism/Dynamics/Lagrangian.lean": {
+   "upstream_blob": "f527ae15e24146ea1ca67dc5a26bfb58076c57b4"
+  },
+  "Physlib/Electromagnetism/Kinematics/Boosts.lean": {
+   "upstream_blob": "824f381d3ca0e39921dc8ef3d5d3ecc36d206d8e"
+  },
+  "Physlib/Electromagnetism/Kinematics/EMPotential.lean": {
+   "upstream_blob": "9bdf2f5eda7cd5eed9f96a9bbb474e95fe862e58",
+   "sha256": "0ede7b756938fc7d7fbec6ef2638f1bc312e728a1d1c6dc2c00e8d2d05b04ede"
+  },
+  "Physlib/Electromagnetism/Kinematics/ElectricField.lean": {
+   "upstream_blob": "5e298583a456b9f6c53600731983524bab11bf85"
+  },
+  "Physlib/Electromagnetism/Kinematics/FieldStrength.lean": {
+   "upstream_blob": "9192e186ef092e38e34f42674e25495248d5a701",
+   "sha256": "220a7717f4f911fade7ad5ae258dfddcd7ac09e10a808022b3f387a75cd0bff0"
+  },
+  "Physlib/Electromagnetism/Kinematics/GaugeTransformation.lean": {
+   "upstream_blob": "e07559ca6495f6a5760b321d4671b7d5c017f53c"
+  },
+  "Physlib/Electromagnetism/Kinematics/MagneticField.lean": {
+   "upstream_blob": "ffca52f7bc9b394ea73f805740160133689a1b8a"
+  },
+  "Physlib/Electromagnetism/Kinematics/ScalarPotential.lean": {
+   "upstream_blob": "9064aed7a2a94ebdfe478b4cdc84b56a6ab72859"
+  },
+  "Physlib/Electromagnetism/Kinematics/VectorPotential.lean": {
+   "upstream_blob": "aba521164a1a7bdd987452fc827b27ac7101ba38",
+   "sha256": "3542fecea36eb37c08155666abcf5fd5546e536ce8e336655f57be9117517828"
+  },
+  "Physlib/Electromagnetism/PointParticle/ThreeDimension.lean": {
+   "upstream_blob": "016837f7133c86ea0df7681d76be947d9bfe5e39"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/Basic.lean": {
+   "upstream_blob": "d0988232b4ace90a18d71cb55131e6c13161059e",
+   "sha256": "73ada3aba60c5736c51a3a8505620b71283f2668a7760e45d70522141f258425"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/Dynamics/CurrentDensity.lean": {
+   "upstream_blob": "185252a2778e19b673fc38d13b1ee6fe61ec5d0a"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/Dynamics/IsExtrema.lean": {
+   "upstream_blob": "6918483eaf621ca567b0bd863c8e01aa71970e2d"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/Dynamics/KineticTerm.lean": {
+   "upstream_blob": "9f6b67275cda776242ea82df7386ef34f107784d",
+   "sha256": "070f779377b33512e6ac8eca5b73de271bb2bf1687f42aeccbb6cfe44aadf0b2"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/Dynamics/Lagrangian.lean": {
+   "upstream_blob": "1664dc37ca74fbd0214adeb382541da3300b5d17"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/ElectricField.lean": {
+   "upstream_blob": "2b813fc8f26b523d6c6772d74d4259f071117da0"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/FieldStrength.lean": {
+   "upstream_blob": "e1c1f87da311621984deeee750dfe64fefe75ef9",
+   "sha256": "e1d16f200e299cf799598d8a49ca3aac88c3fdd32de474b69fa1e542e221e971"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/MagneticField.lean": {
+   "upstream_blob": "e96966e16663ce59c8a881e331b442b35ecca2d1",
+   "sha256": "b4d575ffdcd75df401eb2b7ffbf7480b06aba44a063681b6d4f8ea3b71b079ba"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/ScalarPotential.lean": {
+   "upstream_blob": "a0c9ad68cdb4eb72374d6440a06daefbb71717cc"
+  },
+  "Physlib/Electromagnetism/TemperedDistributional/VectorPotential.lean": {
+   "upstream_blob": "abb2a36ecacb8173e9f5ce0efe02812372ed28cd"
+  },
+  "Physlib/Electromagnetism/ThreeDimension/Basic.lean": {
+   "upstream_blob": "6e61255007d8bb0ceef5dfed55e1f9cd9ab12ac7"
+  },
+  "Physlib/Electromagnetism/ThreeDimension/MaxwellEquations.lean": {
+   "upstream_blob": "de0927556b22c585bf2e7711ef02f0460efdeb90"
+  },
+  "Physlib/Electromagnetism/Vacuum/HarmonicWave.lean": {
+   "upstream_blob": "7eee4abdae230fb2e6a629f66fce3eedc51aaa68"
+  },
+  "Physlib/Electromagnetism/Vacuum/IsPlaneWave.lean": {
+   "upstream_blob": "991b05a51faa3f07464a427c78100c61d14dc052",
+   "sha256": "49259a0d62f5349fe6e721b05ed9f214b41e434f5b4499285d41cf4d277d2dc2"
+  },
+  "Physlib/FluidDynamics/Basic.lean": {
+   "upstream_blob": "944629af966bf6c728f9054746c39acaa94dd788"
+  },
+  "Physlib/FluidDynamics/CauchyFlow/Basic.lean": {
+   "upstream_blob": "5004afa1ec8a88269963bacdb3090ec77927c58e"
+  },
+  "Physlib/FluidDynamics/CauchyFlow/BodyForce.lean": {
+   "upstream_blob": "9a88bc43b10038c318daf5a61ce892bbfb5b5e59"
+  },
+  "Physlib/FluidDynamics/CauchyFlow/Inviscid.lean": {
+   "upstream_blob": "954148f4b313831005948d46455e02869987b851"
+  },
+  "Physlib/FluidDynamics/CauchyFlow/Momentum.lean": {
+   "upstream_blob": "2bd41c2270c8fbb50142c6a624d08220cb0d2e94"
+  },
+  "Physlib/FluidDynamics/CauchyFlow/NavierStokes.lean": {
+   "upstream_blob": "a2cb9ff36c4db17f840d0ccd54043ebc482f4c54"
+  },
+  "Physlib/FluidDynamics/CauchyFlow/Newtonian.lean": {
+   "upstream_blob": "b670dac74070ae7a9b65f03f14af5a90d8d444f0"
+  },
+  "Physlib/FluidDynamics/Euler/Basic.lean": {
+   "upstream_blob": "e23739459acc18b1e9e65591a63e0999c6aaec4f"
+  },
+  "Physlib/FluidDynamics/FluidFlow/Basic.lean": {
+   "upstream_blob": "24202c480b1f122b46d960286acd85bc8705fc78"
+  },
+  "Physlib/FluidDynamics/FluidFlow/Continuity.lean": {
+   "upstream_blob": "b0fd99f14c3600772883aa57d8e94a753e9c6116"
+  },
+  "Physlib/FluidDynamics/FluidFlow/Incompressible.lean": {
+   "upstream_blob": "dfa192294f0d35c2e24b048e4f063264aa5d2873"
+  },
+  "Physlib/FluidDynamics/FluidFlow/Kinematics.lean": {
+   "upstream_blob": "dc0d6f62d0d05d827a9a112903407aa9eb3baf71"
+  },
+  "Physlib/FluidDynamics/FluidFlow/Momentum.lean": {
+   "upstream_blob": "923b2eb87761866c421f6abfb0f28fdfc3913be0"
+  },
+  "Physlib/FluidDynamics/FluidFlow/Newtonian.lean": {
+   "upstream_blob": "8659b4f60ec3223572c1c3c5935223ea8da67ed7"
+  },
+  "Physlib/FluidDynamics/ThermodynamicCauchyFlow/Basic.lean": {
+   "upstream_blob": "01713aa5475423ac6245d0d188fbd4929c3be3be"
+  },
+  "Physlib/FluidDynamics/ThermodynamicCauchyFlow/Bernoulli.lean": {
+   "upstream_blob": "4a509926d947534f4bf0ed431072f9de0ca6975d"
+  },
+  "Physlib/FluidDynamics/ThermodynamicCauchyFlow/Isentropic.lean": {
+   "upstream_blob": "caf45d45c4300cd27a43dd41c676ab38a0554d92"
+  },
+  "Physlib/Mathematics/CStarAlgebra/CompletelyPositiveMap.lean": {
+   "upstream_blob": "e4ca926b68c754202c65928488488e9fa9f3bb87"
+  },
+  "Physlib/Mathematics/Calculus/AdjFDeriv.lean": {
+   "upstream_blob": "299c9ddfa6a4161f607d8d9f885b7490888d71c2"
+  },
+  "Physlib/Mathematics/Calculus/Divergence.lean": {
+   "upstream_blob": "60ecadc8371be64d6d7fbe5d06ba1eaa420f9f92"
+  },
+  "Physlib/Mathematics/Calculus/Gradient.lean": {
+   "upstream_blob": "aaa36af1998eaf9de15647e4046685d7dace1a40"
+  },
+  "Physlib/Mathematics/Calculus/ParametricIntegration.lean": {
+   "upstream_blob": "3160e27f142d90afe74eb11d69451acd35fd558c"
+  },
+  "Physlib/Mathematics/Calculus/PartialDerivatives.lean": {
+   "upstream_blob": "f468c3a55398ec459a364cc1a42d4cf4e20eb90a"
+  },
+  "Physlib/Mathematics/Distribution/PowMul.lean": {
+   "upstream_blob": "8a631828e990bc362696d92a122f383b8719888e"
+  },
+  "Physlib/Mathematics/Distribution/TemperedDistribution.lean": {
+   "upstream_blob": "4ce7a8bc477646c41c5752bf81f5ff6ff29b36d5"
+  },
+  "Physlib/Mathematics/ForMathlib/Analytic.lean": {
+   "upstream_blob": "f69ae9ad2b413ef1b2286952d61353b19a8df3d7"
+  },
+  "Physlib/Mathematics/ForMathlib/CStarAlgebra/CommutativeCompletelyPositive.lean": {
+   "upstream_blob": "a0ec99f6aec052882e04d81ab4f27768c16cb15b"
+  },
+  "Physlib/Mathematics/ForMathlib/CompletelyPositiveMap.lean": {
+   "upstream_blob": "2ae94d04940c5fd852781fa534f503fcb919829a"
+  },
+  "Physlib/Mathematics/ForMathlib/DataStructures/Matrix/LieTrace.lean": {
+   "upstream_blob": "bc2b8d789c6bb85564fef19834b8a9d2d1f494a6"
+  },
+  "Physlib/Mathematics/ForMathlib/Distribution.lean": {
+   "upstream_blob": "d1c80a3e7df855bb0394258945826ed4000797b4"
+  },
+  "Physlib/Mathematics/ForMathlib/FDerivCurry.lean": {
+   "upstream_blob": "3dd64883ec044e6a86e21d1e735db63083b52420"
+  },
+  "Physlib/Mathematics/ForMathlib/Fin.lean": {
+   "upstream_blob": "25b6becfe3c9c2e6f90f2c5a4c7c284b4a5aaba0"
+  },
+  "Physlib/Mathematics/ForMathlib/Geometry/Manifold/Sphere.lean": {
+   "upstream_blob": "8dacacfde41f77ed7763574ec5349d93179fe566"
+  },
+  "Physlib/Mathematics/ForMathlib/HasTemperateGrowth.lean": {
+   "upstream_blob": "a74c16fedf1cd7c1e77b584b64a23ce45ad975fb"
+  },
+  "Physlib/Mathematics/ForMathlib/Hermitian.lean": {
+   "upstream_blob": "040cdba7fd132c8592d65daa5ff192688733efa1"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/Parseval.lean": {
+   "upstream_blob": "1bad8b87da3fcd2c47dd038fba80fb06fe6e545d"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/PolarDecomposition.lean": {
+   "upstream_blob": "0f0c359cc668585e4f070a436db16ed2e993a91c"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/AbsoluteValue.lean": {
+   "upstream_blob": "d431717642a57ca8a353ab7aa068b3f341bdf1dc"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Basic.lean": {
+   "upstream_blob": "2cd517e38b677812a18db179d26900eb70ebae33"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Complete.lean": {
+   "upstream_blob": "b8f84c3b52231fbad8860a8b19ca040d4e064893"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Functional.lean": {
+   "upstream_blob": "6821efa5c137bbea6ad845c8a80f7e9109c13778"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Ideal.lean": {
+   "upstream_blob": "2d1a59835054d9ccd53c4aad58137d27c6eb2a9f"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Norm.lean": {
+   "upstream_blob": "a85efd3623a05bfea66dd82b666e9a89fb0207d5"
+  },
+  "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Trace.lean": {
+   "upstream_blob": "d4f54cbbd1a09147f1abe1ed6a4242be44b31ec5"
+  },
+  "Physlib/Mathematics/ForMathlib/Integration/Basic.lean": {
+   "upstream_blob": "fab82ba4d34b27277bcd5c9d8d5806311078f2a4"
+  },
+  "Physlib/Mathematics/ForMathlib/LinearMaps.lean": {
+   "upstream_blob": "1a6593049a697501462daa7ab12eb217b2caa555"
+  },
+  "Physlib/Mathematics/ForMathlib/LinearPMap.lean": {
+   "upstream_blob": "d7bcf239dcf2f3df0e59cd907aca5046432fd63c",
+   "sha256": "172b3abacc52779a08623ec862c479554a16dcf0a99b9805d80bad36812a799b"
+  },
+  "Physlib/Mathematics/ForMathlib/List/InsertIdx.lean": {
+   "upstream_blob": "b9f4ae4fc91bb13bf5de1eaf7c1c5fe918125dc7"
+  },
+  "Physlib/Mathematics/ForMathlib/List/InsertionSort.lean": {
+   "upstream_blob": "c5bb0310e4bdafd9544db5bd10ac1de89da1fdd2"
+  },
+  "Physlib/Mathematics/ForMathlib/List.lean": {
+   "upstream_blob": "b4becbebdf14116c43ae0ec04202b76e9b2a3b25"
+  },
+  "Physlib/Mathematics/ForMathlib/OneParameterSubgroups/Basic.lean": {
+   "upstream_blob": "e0f7e591a0398f868119c4872d9c54ccab9ccaaa"
+  },
+  "Physlib/Mathematics/ForMathlib/OneParameterSubgroups/Unitary.lean": {
+   "upstream_blob": "0817b36418f6d80b563c843fb69e1c3efb9701d4"
+  },
+  "Physlib/Mathematics/ForMathlib/PosSemidef.lean": {
+   "upstream_blob": "73f1f9b1f9799037ec7cf3cf9a0fee742b34df48"
+  },
+  "Physlib/Mathematics/ForMathlib/SchurTriangulation.lean": {
+   "upstream_blob": "3620babdedbc5b8b26c1db5fd9c9bb0c22bc2e59"
+  },
+  "Physlib/Mathematics/ForMathlib/SesquilinearForm.lean": {
+   "upstream_blob": "5c18d593befb4b2780b45a540ba1b5cf03c2524e"
+  },
+  "Physlib/Mathematics/ForMathlib/TestFunction.lean": {
+   "upstream_blob": "452ecca17ee53872bea398d4244bea86b346394c"
+  },
+  "Physlib/Mathematics/ForMathlib/Trigonometry/SinSq.lean": {
+   "upstream_blob": "98aee8286d96596c424f84e3bafced18e3c62d70"
+  },
+  "Physlib/Mathematics/ForMathlib/Trigonometry/Tanh.lean": {
+   "upstream_blob": "3996bc7aa1832039da63438409329559cd32e533"
+  },
+  "Physlib/Mathematics/Groups/SO3/Basic.lean": {
+   "upstream_blob": "99c37d635833436bedb11ed78f482c06bc2974ff"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/Exponential.lean": {
+   "upstream_blob": "bc184cd80abd0c8b64dc55aa3b4584659384451f"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/ExponentialChart.lean": {
+   "upstream_blob": "171c88e0bffca69017bd2683a3d3ed538c443866"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/Adjoint.lean": {
+   "upstream_blob": "60ae48c778c219e5c52698ab0ab7f8680be4f07f"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/Basic.lean": {
+   "upstream_blob": "0f897fe33c944f3fcd7f5f8b2ffbfcb2755e54ef"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/Contractions.lean": {
+   "upstream_blob": "a952dd8475c2a47d77df8093d3f18b71b9d6864c"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/GellMann/Adjoint.lean": {
+   "upstream_blob": "f0187a9bf7a37fea3e071f21297ad5103b658089"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/GellMann/Basic.lean": {
+   "upstream_blob": "4d18958d26a36c7fbe6e40d7011f349644a3c3ca"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/GellMann/SpecialCases.lean": {
+   "upstream_blob": "ae418d67f712634e722277ceb9c2a6c7ac8ace51"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/KillingForm.lean": {
+   "upstream_blob": "a44d75f6d90dc2dd40095fdadfd265b95a03612a"
+  },
+  "Physlib/Mathematics/Groups/SpecialUnitary/Manifold.lean": {
+   "upstream_blob": "53f9968b93fcb27339552f93e31e60066a027724"
+  },
+  "Physlib/Mathematics/Groups/Unitary/Manifold.lean": {
+   "upstream_blob": "0d122265ef97f22cf29450bc144fb6cc29e799d1"
+  },
+  "Physlib/Mathematics/InnerProductSpace/Adjoint.lean": {
+   "upstream_blob": "9161b1fb2b97dc98198ab43a1b61870c9965fea0"
+  },
+  "Physlib/Mathematics/InnerProductSpace/Basic.lean": {
+   "upstream_blob": "9627f1ce3f07e8eb909e629cf604c52a74a68633"
+  },
+  "Physlib/Mathematics/InnerProductSpace/Calculus.lean": {
+   "upstream_blob": "e5b79dc1050535b72f1e071dd21cdeaf755c8a8a"
+  },
+  "Physlib/Mathematics/InnerProductSpace/Gaussian.lean": {
+   "upstream_blob": "b71940af9875f1b561f9747fb285cbe1fc703bd2"
+  },
+  "Physlib/Mathematics/InnerProductSpace/Submodule.lean": {
+   "upstream_blob": "afeb98227a6f3896a0861269c511366d615a4ec0"
+  },
+  "Physlib/Mathematics/KroneckerDelta/Basic.lean": {
+   "upstream_blob": "91aee2c65d8fc49ffa2cefb1eb4736bbcaca58b6"
+  },
+  "Physlib/Mathematics/LeviCivita/Basic.lean": {
+   "upstream_blob": "788546417f30661a6c02baad8f565a6261004ac0"
+  },
+  "Physlib/Mathematics/Modules/ConjModule.lean": {
+   "upstream_blob": "7a5d82ae7e46329fe7d30b70a32e7c7c348400f4",
+   "sha256": "615dc4a0e89895c840b94b093f6fc14b5e4f19db02c935e8dc5ed883d416bb09"
+  },
+  "Physlib/Mathematics/Modules/CrossProductMatrix.lean": {
+   "upstream_blob": "946f369fc567695f517aa5245a6e5c2d827f680a"
+  },
+  "Physlib/Mathematics/SpecialFunctions/EllipticIntegral.lean": {
+   "upstream_blob": "b94c73be3f0db04f1a93b5c39fcf2e77dff033fd"
+  },
+  "Physlib/Mathematics/SpecialFunctions/PhysHermite.lean": {
+   "upstream_blob": "0950cd758b001659e4dec47f48be4fe650f0904d"
+  },
+  "Physlib/Mathematics/VariationalCalculus/Basic.lean": {
+   "upstream_blob": "251b691ede50bb9fc547e2c8565e210a52cc561e"
+  },
+  "Physlib/Mathematics/VariationalCalculus/HasVarAdjDeriv.lean": {
+   "upstream_blob": "2f4d25c7967866c19ddeea2d919e0d7a523a5c84"
+  },
+  "Physlib/Mathematics/VariationalCalculus/HasVarAdjoint.lean": {
+   "upstream_blob": "d4d0fc2b4ede5ebde7fafe50a6720cb6651baf62",
+   "sha256": "f201801227f34191993e0d84af6151f2bf88215b6cbe51736030aa112f5bf905"
+  },
+  "Physlib/Mathematics/VariationalCalculus/HasVarGradient.lean": {
+   "upstream_blob": "4698332a509c39661446d4a2087d29eeeb09aaa9"
+  },
+  "Physlib/Mathematics/VariationalCalculus/Interval.lean": {
+   "upstream_blob": "b6448cd43a7fb7ade83fee52c88f4ceed54fe3b1"
+  },
+  "Physlib/Mathematics/VariationalCalculus/IsLocalizedfunctionTransform.lean": {
+   "upstream_blob": "3f9345b2373ad4b8d6f71a4e8f845513379e0b38"
+  },
+  "Physlib/Mathematics/VariationalCalculus/IsTestFunction.lean": {
+   "upstream_blob": "f4c9a89a59201782d7a29a8bb2442320fe34871e"
+  },
+  "Physlib/Meta/Informal/Basic.lean": {
+   "upstream_blob": "19d6607761563bb3dade809731f18276f79dafe8"
+  },
+  "Physlib/Meta/TODO/Basic.lean": {
+   "upstream_blob": "8b9c93b367b39917660cf2e1431a7cc2c0266b37"
+  },
+  "Physlib/Optics/Frequency.lean": {
+   "upstream_blob": "ff949d0bc96ad1a8f0533e80514796a0b9527144"
+  },
+  "Physlib/Optics/Wavelength.lean": {
+   "upstream_blob": "9988ae969c111037a1625dd48ce17357648ed9ce"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/Basic.lean": {
+   "upstream_blob": "ad8ba4a7451b7173924984306a92d7a897c20f9a"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/FamilyMaps.lean": {
+   "upstream_blob": "e111f2b72fbc8e9b7ddea3cb838e5303a704d72c"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/Ordinary/Basic.lean": {
+   "upstream_blob": "f26d97b532f46f38b6bb1ef01ea7c8b25c82509c"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/Ordinary/DimSevenPlane.lean": {
+   "upstream_blob": "d0c8057cbada955b3fbbabadd6051720541aa5e9"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/Permutations.lean": {
+   "upstream_blob": "8893a0e6a4f707b2b4537109eb6822fcd98d30bd"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/PlusU1/BMinusL.lean": {
+   "upstream_blob": "84a62e2e6d76a190ff4102de4b9f9ba5db055d64"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/PlusU1/Basic.lean": {
+   "upstream_blob": "230332eea177a254b67d92999039bf8b4d69c952"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/PlusU1/FamilyMaps.lean": {
+   "upstream_blob": "a2b287e4a4cbf8dffd06143c91cb83b956640351"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/PlusU1/HyperCharge.lean": {
+   "upstream_blob": "15ee8d24694346702b671b2887ba068a234da37d"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/PlusU1/PlaneNonSols.lean": {
+   "upstream_blob": "a1f09392d067ce7d5cb5d0bf9631a533e1fb3e02"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/PlusU1/QuadSolToSol.lean": {
+   "upstream_blob": "35263be7c54508677a4440e44d216ab3be20c638"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/TwoHDM/Basic.lean": {
+   "upstream_blob": "79435acdc0b21ce5a419cfda73748e197fa747c9"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/TwoHDM/GramMatrix.lean": {
+   "upstream_blob": "1e836575fe234948eecf353cd8c242a5a66c92c5"
+  },
+  "Physlib/Particles/BeyondTheStandardModel/TwoHDM/Potential.lean": {
+   "upstream_blob": "7c57899f1d9165241fbf45a82a8724757c42b893"
+  },
+  "Physlib/Particles/FlavorPhysics/CKMMatrix/Basic.lean": {
+   "upstream_blob": "877239228f52e836c30dee788ba30f625f705c17"
+  },
+  "Physlib/Particles/FlavorPhysics/CKMMatrix/Invariants.lean": {
+   "upstream_blob": "e6c66283810997e716f05f64f2d5a847e7f81b57"
+  },
+  "Physlib/Particles/FlavorPhysics/CKMMatrix/PhaseFreedom.lean": {
+   "upstream_blob": "36dba588d8387371e982032e6573d759cb8bcb19"
+  },
+  "Physlib/Particles/FlavorPhysics/CKMMatrix/Relations.lean": {
+   "upstream_blob": "f6329af3d4ce12d37501ac172c52a8cca65e3b37"
+  },
+  "Physlib/Particles/FlavorPhysics/CKMMatrix/Rows.lean": {
+   "upstream_blob": "6d95d8c4bc42653cfd6fcad543bf967ed63ecbf7"
+  },
+  "Physlib/Particles/FlavorPhysics/CKMMatrix/StandardParameterization/Basic.lean": {
+   "upstream_blob": "4d33ba2365ddfff911cde335128453ab408e2e17"
+  },
+  "Physlib/Particles/FlavorPhysics/CKMMatrix/StandardParameterization/StandardParameters.lean": {
+   "upstream_blob": "d0b2d707b98a613ecf6befd602ecb0ac31387d6f"
+  },
+  "Physlib/Particles/StandardModel/GaugeGroup/Basic.lean": {
+   "upstream_blob": "af7d764a18f17d971ddbbe5e0587fd2f3e9a4af2"
+  },
+  "Physlib/Particles/StandardModel/GaugeGroup/Unbroken.lean": {
+   "upstream_blob": "20242b93813ceb11c1e62fadd92d80beda5bd2ef"
+  },
+  "Physlib/Particles/StandardModel/HiggsBoson/Basic.lean": {
+   "upstream_blob": "402b9e1f96a2e7bcd4a15841ea3d346360ec36c8"
+  },
+  "Physlib/Particles/StandardModel/HiggsBoson/Potential.lean": {
+   "upstream_blob": "4b8803201cd0cd44264d32db5706498cb8bbc928"
+  },
+  "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/B3.lean": {
+   "upstream_blob": "58bb432e803b1513663b7970588838100640396e"
+  },
+  "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/Basic.lean": {
+   "upstream_blob": "b3a1d21f3492c87bd2fbd9643603b25a1ad4d19a"
+  },
+  "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/LineY3B3.lean": {
+   "upstream_blob": "a15e9e86b6432ee0e9c8e9cb55209e5caf76a0bc"
+  },
+  "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/OrthogY3B3/Basic.lean": {
+   "upstream_blob": "0074b53a78aa1981b1380f7853e7aaaf0477ff11"
+  },
+  "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/OrthogY3B3/PlaneWithY3B3.lean": {
+   "upstream_blob": "82b18a4a65127346570c7da650c4f33fe18b83e0"
+  },
+  "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/OrthogY3B3/ToSols.lean": {
+   "upstream_blob": "11c66ba7b89fff61e3a3df808177cfc4fa1a0dca"
+  },
+  "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/Y3.lean": {
+   "upstream_blob": "45bff9f18360318ce072d8ded2f2855fb17290ef"
+  },
+  "Physlib/ProbabilisticTheory/Basic.lean": {
+   "upstream_blob": "6d27bd38b2f0e35af17ff92537903e0cb4f15142"
+  },
+  "Physlib/ProbabilisticTheory/CStarAlgebra/Basic.lean": {
+   "upstream_blob": "2e0560531015d794896f5305de047359dddbff95"
+  },
+  "Physlib/ProbabilisticTheory/CStarAlgebra/Channel.lean": {
+   "upstream_blob": "eb706fe6e0904a2a809bdd1762d9fc47ee776990"
+  },
+  "Physlib/ProbabilisticTheory/CStarAlgebra/CompletelyPositive.lean": {
+   "upstream_blob": "59bcc83ce135470fe5ae3dac17bd40b0dc17ae6e"
+  },
+  "Physlib/ProbabilisticTheory/CStarAlgebra/Effect.lean": {
+   "upstream_blob": "ca0f72bcbd131e595d237fb4c2f8d94a8d8e3448"
+  },
+  "Physlib/ProbabilisticTheory/CStarAlgebra/Reversible.lean": {
+   "upstream_blob": "25012347f2b33db50c17be0935124c2d84fa8d8e"
+  },
+  "Physlib/ProbabilisticTheory/CStarAlgebra/State.lean": {
+   "upstream_blob": "ea87c19ce02ea8975c1c35a189c3d460c0692ccd"
+  },
+  "Physlib/ProbabilisticTheory/CStarAlgebra/Traciality.lean": {
+   "upstream_blob": "f46c8a2e32f56c158c6785ea13310176589d077c"
+  },
+  "Physlib/ProbabilisticTheory/Channel/Basic.lean": {
+   "upstream_blob": "ecaaec3fa28d20e79f20efbcd7e0f9739b8a6b31"
+  },
+  "Physlib/ProbabilisticTheory/Channel/Convex.lean": {
+   "upstream_blob": "197f99e0b2d25b4e056e753d725a25b02a54c3bb"
+  },
+  "Physlib/ProbabilisticTheory/Channel/Reversible.lean": {
+   "upstream_blob": "20d3ef4168311dbae7e8321adcf58646d024f0fe"
+  },
+  "Physlib/ProbabilisticTheory/Effect/Basic.lean": {
+   "upstream_blob": "69bf4bf0ea45afb0a5515cd68308de12852e21c1"
+  },
+  "Physlib/ProbabilisticTheory/Effect/Complement.lean": {
+   "upstream_blob": "d174f3898e5825893be4cd94df1a9009e45b0686"
+  },
+  "Physlib/ProbabilisticTheory/Effect/Convex.lean": {
+   "upstream_blob": "c4b13b02425583a1f754059a72a296c380fc0ee6"
+  },
+  "Physlib/ProbabilisticTheory/Effect/Sharp.lean": {
+   "upstream_blob": "0506a25c0248be1de43ab879f24f390ffac79b7f"
+  },
+  "Physlib/ProbabilisticTheory/OrderUnit/Archimedean.lean": {
+   "upstream_blob": "566292d770db30c60acc647be83b8c299f0261ce"
+  },
+  "Physlib/ProbabilisticTheory/OrderUnit/Basic.lean": {
+   "upstream_blob": "2c532a20dbab4e307294cc8f48dcc639095e1d2f"
+  },
+  "Physlib/ProbabilisticTheory/OrderUnit/Cone.lean": {
+   "upstream_blob": "3c7ee30e562f67a84af974ed8fbdb78b32c57e6d"
+  },
+  "Physlib/ProbabilisticTheory/State/Basic.lean": {
+   "upstream_blob": "d6a9e637fcdcfd15a1aab33ba1d3e9b2c6969a5a"
+  },
+  "Physlib/QFT/AnomalyCancellation/Basic.lean": {
+   "upstream_blob": "9446d5a15b2473c33a055c07f05c90301d051488"
+  },
+  "Physlib/QFT/AnomalyCancellation/GroupActions.lean": {
+   "upstream_blob": "09f91bde5ec08d94930986d96e7d717165c6725f"
+  },
+  "Physlib/QFT/PerturbationTheory/CreateAnnihilate.lean": {
+   "upstream_blob": "709182f8ab8c5e8610b8c2bd1a5ad71aeb46b7f6"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldOpFreeAlgebra/Basic.lean": {
+   "upstream_blob": "c38f54abdfc9aff26fcfe088f7fa761d6bc794a8"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldOpFreeAlgebra/Grading.lean": {
+   "upstream_blob": "b8e8d75e72eeb23a1bd94ab0ee45064424346f8e"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldOpFreeAlgebra/NormalOrder.lean": {
+   "upstream_blob": "b0a2ace0c7ef34decc1b10c8ca7bbb47e4671a0b"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldOpFreeAlgebra/SuperCommute.lean": {
+   "upstream_blob": "f24c0bd3858fc9cb83efe77289e38e1c1732ff2e"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldOpFreeAlgebra/TimeOrder.lean": {
+   "upstream_blob": "8f07abd3c3749ecc99bf6277cf9620b198f2e046"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldSpecification/Basic.lean": {
+   "upstream_blob": "069fbae6c35386ed85d1058e01f2b2ece52872f9"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldSpecification/CrAnFieldOp.lean": {
+   "upstream_blob": "246fe75dcd72a3d3abf769b4c063295af42c56c2"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldSpecification/CrAnSection.lean": {
+   "upstream_blob": "45dd50b06dec2d49e46974a6e90562e172cef56f"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldSpecification/Filters.lean": {
+   "upstream_blob": "9af5225752dd53567523b4353d96c8891a4273a6"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldSpecification/NormalOrder.lean": {
+   "upstream_blob": "40a3d26530e6e1f6e47507b414e4aa42530b2fe6"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldSpecification/TimeOrder.lean": {
+   "upstream_blob": "36dd039b852de4020780c121078971d4a4865525"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldStatistics/Basic.lean": {
+   "upstream_blob": "9bd05c06989f8c528f83b94947be505e04259b73"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldStatistics/ExchangeSign.lean": {
+   "upstream_blob": "c7bf60ea7cb013e34e69c86a9be06922d9c60dc4"
+  },
+  "Physlib/QFT/PerturbationTheory/FieldStatistics/OfFinset.lean": {
+   "upstream_blob": "2cf6e64948fee3d003b5b89e2d4d561729aa8aad"
+  },
+  "Physlib/QFT/PerturbationTheory/Koszul/KoszulSign.lean": {
+   "upstream_blob": "875d2aca8f395a4e4c8db1624cfb1e165057fce4"
+  },
+  "Physlib/QFT/PerturbationTheory/Koszul/KoszulSignInsert.lean": {
+   "upstream_blob": "05a2ee95ead2ae3dbb20d036baa20d28f36056be"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/Basic.lean": {
+   "upstream_blob": "3e23848207bf292de23bd52e1541f71e53e78eab"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/NormalOrder/Basic.lean": {
+   "upstream_blob": "4f34b74938a153e2ff7e602f885dc4b4c52394be"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/NormalOrder/Lemmas.lean": {
+   "upstream_blob": "42cd94e2916e9a2a2671fced2c4b50d43df31abb"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/NormalOrder/WickContractions.lean": {
+   "upstream_blob": "e19c3f6c1e685baece11b324bcd96141dd2d18ac"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/SuperCommute.lean": {
+   "upstream_blob": "50cf80965bf8ee9ea36e9794e9cca7ad457da4ab"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/TimeContraction.lean": {
+   "upstream_blob": "091fa274b39295bd34f641c80650a48a41d75d78"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/TimeOrder.lean": {
+   "upstream_blob": "b665e74193d9d61edbe1215927db152effd84c6a"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/WickTerm.lean": {
+   "upstream_blob": "947fd32ecd7198861970e0101300eefe038b3d06"
+  },
+  "Physlib/QFT/PerturbationTheory/WickAlgebra/WicksTheorem.lean": {
+   "upstream_blob": "497879840124d4acca5ee7042d1c41a82f8c0007"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/Basic.lean": {
+   "upstream_blob": "b58276257425915724e42d22a06e5c5054226c14"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/Erase.lean": {
+   "upstream_blob": "8f8a408b70b83a38cda15795ba55164a52889ecc"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/ExtractEquiv.lean": {
+   "upstream_blob": "ca663d84da8c4bdc0332eef2b47187356b6edde0"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/InsertAndContract.lean": {
+   "upstream_blob": "6a962bdf125019dd6ebc88798b092bb8f982e861"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/InsertAndContractNat.lean": {
+   "upstream_blob": "6133977cd574f06e138c48e8cd51194644ce20d5"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/Sign/Basic.lean": {
+   "upstream_blob": "5a8282fdddfbfcb2948af74f8032dc97f74adf3d"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/Sign/InsertNone.lean": {
+   "upstream_blob": "c12ec3b5abd28f159bdd566fa81f2e8437fdf5f3"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/Sign/InsertSome.lean": {
+   "upstream_blob": "3ccacd25819fa7feade5eaa216ef2d758738db3f"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/TimeContract.lean": {
+   "upstream_blob": "ec014fd96b973a210439feceb61572ce2314bb5f"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/Uncontracted.lean": {
+   "upstream_blob": "7d288279478a262502edac4a4e5c7b299223146c"
+  },
+  "Physlib/QFT/PerturbationTheory/WickContraction/UncontractedList.lean": {
+   "upstream_blob": "e716bc87b1b76f1da93763d367772081291f80ab"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Basic.lean": {
+   "upstream_blob": "a8b51c241fd7e4e66a93aea0018c31c94dcf0f33"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/BasisLinear.lean": {
+   "upstream_blob": "befd8834a8b9b4b3e35392e0b92b1f9d552aa9a9"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/ConstAbs.lean": {
+   "upstream_blob": "6e2f89d073e15a0de9d208775dcd27a27d2823a2"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Even/BasisLinear.lean": {
+   "upstream_blob": "b78838f29dd39b5a8a72d3eb1eb3f73dda5b1845"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Even/LineInCubic.lean": {
+   "upstream_blob": "35f7e7742d2107ba676ff97dfbc1134eff36c9b2"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Even/Parameterization.lean": {
+   "upstream_blob": "5ca4494e4ac48993f068f6dfa79603d308790d5c"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/LineInPlaneCond.lean": {
+   "upstream_blob": "f30fe89092f5634e7f931f3e5daa8d67986e882d"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Odd/BasisLinear.lean": {
+   "upstream_blob": "59d49a57787a0e231cb9099d9b99f4e47fe2341d"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Odd/LineInCubic.lean": {
+   "upstream_blob": "4e6ad1fed8d8cb772b449242da8cf5212626d29e"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Odd/Parameterization.lean": {
+   "upstream_blob": "fc24ea854dc2855e175f6229c9cdb623f4152d90"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Permutations.lean": {
+   "upstream_blob": "3d32a550842b49969f8f9eeec4903da4e23f05e6"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/Sorts.lean": {
+   "upstream_blob": "225b9d78b398ee4cb98226b6fd95c5aec7dcb6ed"
+  },
+  "Physlib/QFT/QED/AnomalyCancellation/VectorLike.lean": {
+   "upstream_blob": "c2279611287f52d13c40a4a65efd1ce4915a2cfe"
+  },
+  "Physlib/QuantumMechanics/Blackbody/PlancksLaw.lean": {
+   "upstream_blob": "1ba1ce4a1968bdab15ee5c0c32455bf31db667f2"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/Basic.lean": {
+   "upstream_blob": "0a412da1dc199366094a1910523e7eba0466ba8d"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/Eigenstates.lean": {
+   "upstream_blob": "d78e5687cb4eb6e999a6885e2de5d14654b918db"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/LadderOperators.lean": {
+   "upstream_blob": "f38f83cf2d86cd2507e19560f209a4a26016b4cb"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/NumberOperator.lean": {
+   "upstream_blob": "ef4bdf83f2da085076d832bb3e9415a5bada7e52"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/Basic.lean": {
+   "upstream_blob": "b7318f70256f28360f68128df245ae1c6e3c2970"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/Completeness.lean": {
+   "upstream_blob": "9539b9a452996db039a8b54956dd1d1ca9939ba0"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/Eigenfunction.lean": {
+   "upstream_blob": "b0106e26ad2c7ae4cd0ddf186ea26af81e35508b"
+  },
+  "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/TISE.lean": {
+   "upstream_blob": "9949961c6ced726c6403d013464e37fdd68052e8"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Basic.lean": {
+   "upstream_blob": "c5c2129fab83d2ae5a657cf00a85d7cb115f5581"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean": {
+   "upstream_blob": "8a05ef34875d0862710515f8b0d85ca160200ae0"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Effect.lean": {
+   "upstream_blob": "572c04c4c355c9ffff4436ae462f7014ae13acdd"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/FiniteTarget/Basic.lean": {
+   "upstream_blob": "0d6546bce291d3f692736a476d3a9c86404a962b"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/FiniteTarget/Operators.lean": {
+   "upstream_blob": "c98f627e3faa683ef912fc25adee37f758ad10af"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/OneDimension/Basic.lean": {
+   "upstream_blob": "c9152cfff058401e329b60f65b776b5ccb883bb6"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/OneDimension/Gaussians.lean": {
+   "upstream_blob": "e53a74ef773ff0775026f9645fdeb7e39b4c1892"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/OneDimension/PlaneWaves.lean": {
+   "upstream_blob": "2843462f6ae1babc4c62586e8210e7f7c8c8e1b2"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/OneDimension/PositionStates.lean": {
+   "upstream_blob": "eda69e810fad85392c87ed4577c475c45901a536"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/OneDimension/SchwartzSubmodule.lean": {
+   "upstream_blob": "8c72c21bfe6cb484d23f8a99b4ab6fbc6d832438"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Qubit/Basic.lean": {
+   "upstream_blob": "51e1247edb57477c9bafee2caba2d6154cec4b02"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Qubit/Gates/Hadamard.lean": {
+   "upstream_blob": "d2cc3be4ea5dec6c1c0b65e5bd9897a6c33a92fe"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Qubit/Gates/Pauli.lean": {
+   "upstream_blob": "53cf2d30a54e049c1a8cfe2167c3387ea7e54efc"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Qubit/Gates/Phase.lean": {
+   "upstream_blob": "7c781c4955b76dd4fb7dc38a3a554a9daa883f02"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Qubit/PauliChannel.lean": {
+   "upstream_blob": "322685c74a9baac0c358fae73d9df1be04daf619"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/Reversible.lean": {
+   "upstream_blob": "8c2c9ac93fe249006fb14436e8a4afad3c472431"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/Basic.lean": {
+   "upstream_blob": "8afda7356097506e0e08445eb86c41dd7c75d720"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/DirichletSubmodule.lean": {
+   "upstream_blob": "1aecd4a3fd89b6d5b33cdb78d5a8b219792f893e"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/Fourier.lean": {
+   "upstream_blob": "f056d12432b47ac46cf09f4860a379c18a290f59"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/MomentumStates.lean": {
+   "upstream_blob": "8676352e77d6e916a44a54f2c71f6e7ac2f93766"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/PolyBddSchwartzSubmodule.lean": {
+   "upstream_blob": "34cf29dbd2c82930ca7309c864d5f15fab047c45",
+   "sha256": "801b0ced850ecc06877995a67fac778b3c5d8f01c6a4e6c1e59f6e1ef05352a4"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/PositionStates.lean": {
+   "upstream_blob": "f47dda822fe1c88e891eef142960f97775e3b047"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/SchwartzSubmodule.lean": {
+   "upstream_blob": "7b3601168e9c3b885652b1aaa0597828afe593b5"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/SobolevSubmodule.lean": {
+   "upstream_blob": "baa79dc082cbed17f62ac20b46956472ea460a4f"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/TensorProducts/CompleteTensorProduct.lean": {
+   "upstream_blob": "d6c416c0b5c8e0c62371552a24e47cdac1019a40"
+  },
+  "Physlib/QuantumMechanics/HilbertSpaces/VectorState.lean": {
+   "upstream_blob": "4e9dca5ab1f82fcd89d0675bd51b9aad034e7f1e"
+  },
+  "Physlib/QuantumMechanics/Hydrogen/Basic.lean": {
+   "upstream_blob": "3643930eec2a54655867ec91a26dd9957659b557"
+  },
+  "Physlib/QuantumMechanics/Hydrogen/LaplaceRungeLenzVector.lean": {
+   "upstream_blob": "0df5149f66404493566134f4b04d8935ff6ac74e"
+  },
+  "Physlib/QuantumMechanics/Hydrogen/Rydberg.lean": {
+   "upstream_blob": "95f00c3835e386ae358e31422c03a569232cd4da"
+  },
+  "Physlib/QuantumMechanics/Operators/Basic.lean": {
+   "upstream_blob": "db6d5e03ecc0968ca06c22538373eccb8f731209"
+  },
+  "Physlib/QuantumMechanics/Operators/Commutation.lean": {
+   "upstream_blob": "db7bf4093e1140c33a334e14e26ee90d97956af8"
+  },
+  "Physlib/QuantumMechanics/Operators/Covariance.lean": {
+   "upstream_blob": "6294d719b579e075242cb330926d47270690afce"
+  },
+  "Physlib/QuantumMechanics/Operators/EssentiallySelfAdjoint.lean": {
+   "upstream_blob": "b54a135f6831c9435a04ece87161ed7f0dd6f79e"
+  },
+  "Physlib/QuantumMechanics/Operators/Examples.lean": {
+   "upstream_blob": "de26ec44ca60513d5d35971bbc0a3e851c104497"
+  },
+  "Physlib/QuantumMechanics/Operators/OneDimension/Commutation.lean": {
+   "upstream_blob": "4b146601f9215f1fc3d13c42f525cc17d2b9b460"
+  },
+  "Physlib/QuantumMechanics/Operators/OneDimension/Momentum.lean": {
+   "upstream_blob": "0c2a6bae02335f07bac76ce13bd17b493d58fb0b"
+  },
+  "Physlib/QuantumMechanics/Operators/OneDimension/Parity.lean": {
+   "upstream_blob": "8c7753ca0751f86a774a606b704c9da603493a2f"
+  },
+  "Physlib/QuantumMechanics/Operators/OneDimension/Position.lean": {
+   "upstream_blob": "18f9b26135bf2710e5083462478f325319ba6d28"
+  },
+  "Physlib/QuantumMechanics/Operators/OneDimension/Unbounded.lean": {
+   "upstream_blob": "add7fd1bc9d2c29d166587b929eecd5805690a40"
+  },
+  "Physlib/QuantumMechanics/Operators/SelfAdjoint.lean": {
+   "upstream_blob": "4717b445a3aec34a2e2033a24e1778b41d147a66"
+  },
+  "Physlib/QuantumMechanics/Operators/SpaceD/AngularMomentum/DimThree.lean": {
+   "upstream_blob": "df1cc657d7c178992d8ee50232b9a97877688557"
+  },
+  "Physlib/QuantumMechanics/Operators/SpaceD/AngularMomentum.lean": {
+   "upstream_blob": "53e1c658bd3a10e05255efb359eadd3bb3e11b27"
+  },
+  "Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean": {
+   "upstream_blob": "cb797304e5dbe219708ad41f4046dffb4130e98f"
+  },
+  "Physlib/QuantumMechanics/Operators/SpaceD/Multiplication.lean": {
+   "upstream_blob": "690f217910955e5c7c0c122ed34ba2410d9a524d"
+  },
+  "Physlib/QuantumMechanics/Operators/SpaceD/Position.lean": {
+   "upstream_blob": "638a3a56fe6b3e5dbd639475152cd1dccf61a2ef"
+  },
+  "Physlib/QuantumMechanics/Operators/SpectralTheory/Basic.lean": {
+   "upstream_blob": "2fab3c795257fee9d34330251ffc0842bb53ce36",
+   "sha256": "dead07f268497d9c0140c090fa14b1de091bf30119024c623169504eeb8b8037"
+  },
+  "Physlib/QuantumMechanics/Operators/SpectralTheory/EssentiallySelfAdjoint.lean": {
+   "upstream_blob": "4c29e95d3af065ebd8b5342a7d8403e091a4ee25"
+  },
+  "Physlib/QuantumMechanics/Operators/SpectralTheory/KatoRellich.lean": {
+   "upstream_blob": "21ba56545d5f46520be5ba94702454b8ccb50970"
+  },
+  "Physlib/QuantumMechanics/Operators/SpectralTheory/Multiplication.lean": {
+   "upstream_blob": "4eec6421a2a869d1ff4cc2ef1acc0240ec662b38"
+  },
+  "Physlib/QuantumMechanics/Operators/SpectralTheory/SelfAdjoint.lean": {
+   "upstream_blob": "da0faa02fb1766dae4d864a0461ebdf1e4c601f4"
+  },
+  "Physlib/QuantumMechanics/Operators/SpectralTheory/SpectralMeasure.lean": {
+   "upstream_blob": "412a8b9308335c6e2a863fc0a46aff2a53df6e5d"
+  },
+  "Physlib/QuantumMechanics/Operators/SpectralTheory/Symmetric.lean": {
+   "upstream_blob": "a1f12a11d6f62262d47efedf41bdde02ed6169a1"
+  },
+  "Physlib/QuantumMechanics/Operators/StateObservables/ExpectedValue.lean": {
+   "upstream_blob": "1bad44c9c19905f8f543e4e6da701c63587882f4"
+  },
+  "Physlib/QuantumMechanics/Operators/StateObservables/IsEigenvector.lean": {
+   "upstream_blob": "0c5855ac484ec2d0faa5b9020b55e65b46daad60"
+  },
+  "Physlib/QuantumMechanics/Operators/StateObservables/Variance.lean": {
+   "upstream_blob": "ce72ab96f1fe0861d6659badbf6e4cc013d74cee"
+  },
+  "Physlib/QuantumMechanics/Operators/Symmetric.lean": {
+   "upstream_blob": "ac889a97f40d05c3fbfb8fb67774dae9277a30fa"
+  },
+  "Physlib/QuantumMechanics/Operators/Unbounded.lean": {
+   "upstream_blob": "5fdda15a5ade4c82e7af948e19e722be9e65321d"
+  },
+  "Physlib/QuantumMechanics/Operators/Uncertainty.lean": {
+   "upstream_blob": "051a45f26b9161d6494ac432b9e9bf0edf212929"
+  },
+  "Physlib/QuantumMechanics/Operators/UnitaryConj.lean": {
+   "upstream_blob": "9a71bfbb13d763a77cebbb69c277e87cb82ee529"
+  },
+  "Physlib/QuantumMechanics/PlanckConstant.lean": {
+   "upstream_blob": "025d036a5e635f11518069d35da0b161bbbe507f"
+  },
+  "Physlib/QuantumMechanics/PoschlTeller/Basic.lean": {
+   "upstream_blob": "206aec2df3afc6c7bbd98b137e6783cf5961ea57"
+  },
+  "Physlib/QuantumMechanics/PoschlTeller/Scattering.lean": {
+   "upstream_blob": "0e9e777b7f332a3b0cd80fec05642bcb6198792f"
+  },
+  "Physlib/QuantumMechanics/SpaceDQuantumSystem.lean": {
+   "upstream_blob": "2ce360c1bf6b7464e76f3ebe7436fbafad8f8ec7"
+  },
+  "Physlib/Relativity/Causality/Basic.lean": {
+   "upstream_blob": "028fafe7d8ea6b8404fd095d2c5ec3a6b9e418e2"
+  },
+  "Physlib/Relativity/Causality/CausallyFollows.lean": {
+   "upstream_blob": "e457b3bc67b3493f55d74b50721866ccf7fc5503"
+  },
+  "Physlib/Relativity/Causality/LightLike.lean": {
+   "upstream_blob": "2782153a3ff97668ac0e0558cfaee191c11cecde"
+  },
+  "Physlib/Relativity/Causality/TimeLike.lean": {
+   "upstream_blob": "962450fb8fe2e3d90a56dc37eb7f76696c8041e6"
+  },
+  "Physlib/Relativity/Fermions/Dirac/Basic.lean": {
+   "upstream_blob": "3c3c802232183a3e08c04a04b584c28f8fdd15a1"
+  },
+  "Physlib/Relativity/Fermions/Dirac/GammaMatrices.lean": {
+   "upstream_blob": "b333f5bd15b0bde8ad03039b102c714c845457f8"
+  },
+  "Physlib/Relativity/Fermions/Weyl/Contraction.lean": {
+   "upstream_blob": "63c5bc8aa81ded87d70501acfa32f25434bfdb3b"
+  },
+  "Physlib/Relativity/Fermions/Weyl/DualLeftHanded.lean": {
+   "upstream_blob": "efc2ad3bf52d1eea27c415cc987da24ad702982a"
+  },
+  "Physlib/Relativity/Fermions/Weyl/DualRightHanded.lean": {
+   "upstream_blob": "780feb4ed86b20cf7a157d7ba9288ea41e4ae526"
+  },
+  "Physlib/Relativity/Fermions/Weyl/LeftHanded.lean": {
+   "upstream_blob": "5112127400f0e038b171d4ec413ef323bdaef118"
+  },
+  "Physlib/Relativity/Fermions/Weyl/Metric.lean": {
+   "upstream_blob": "cd31d13d59961f2b80b5a3485a8f727e245c92e7"
+  },
+  "Physlib/Relativity/Fermions/Weyl/RightHanded.lean": {
+   "upstream_blob": "af436188a89d30251b9491b5982f5e22b8e04a21"
+  },
+  "Physlib/Relativity/Fermions/Weyl/Two.lean": {
+   "upstream_blob": "36946e3f1dc63278fad76f917dd13c2bf9403611"
+  },
+  "Physlib/Relativity/Fermions/Weyl/Unit.lean": {
+   "upstream_blob": "92213df0378da03a5376b4f017f4bbcb120b3f87"
+  },
+  "Physlib/Relativity/LorentzAlgebra/Basic.lean": {
+   "upstream_blob": "f2218531f7446e439aace069e2098d107e67e60f"
+  },
+  "Physlib/Relativity/LorentzAlgebra/Basis.lean": {
+   "upstream_blob": "cccc7dfcce94ff747662a41056a1f4a6e015802d",
+   "sha256": "bd50a1069c3dd408616ab70ed9873dca4b3b5a060b1d35272fd8d3f426e36a18"
+  },
+  "Physlib/Relativity/LorentzAlgebra/ExponentialMap.lean": {
+   "upstream_blob": "31ca256e861b9cad15460640e2aee36e552ef462"
+  },
+  "Physlib/Relativity/LorentzGroup/Basic.lean": {
+   "upstream_blob": "d86faed5eb99f6f401eb5ac70066f1ee88674f7f"
+  },
+  "Physlib/Relativity/LorentzGroup/Boosts/Apply.lean": {
+   "upstream_blob": "1d72ab058d6a7d7467d6171e5057b75a707d844e"
+  },
+  "Physlib/Relativity/LorentzGroup/Boosts/Axis.lean": {
+   "upstream_blob": "eb9a5b9e21355717a2c9ffe14f907a0855384e94"
+  },
+  "Physlib/Relativity/LorentzGroup/Boosts/Basic.lean": {
+   "upstream_blob": "596d1a5a7dfcdcf26456a960e131ccf7b4c3ec10"
+  },
+  "Physlib/Relativity/LorentzGroup/Boosts/Generalized.lean": {
+   "upstream_blob": "fb6f88e93919b36ba08b9d3486fe81715f83c64a"
+  },
+  "Physlib/Relativity/LorentzGroup/Orthochronous/Basic.lean": {
+   "upstream_blob": "27429a6d5f189b53a6d33080a8287d6931f53f9c"
+  },
+  "Physlib/Relativity/LorentzGroup/Proper.lean": {
+   "upstream_blob": "acde0acf819752d1115b70fb2361becddad76825"
+  },
+  "Physlib/Relativity/LorentzGroup/Restricted/Basic.lean": {
+   "upstream_blob": "f4e07482502e1e2494723882976442d5a1911db3"
+  },
+  "Physlib/Relativity/LorentzGroup/Restricted/FromBoostRotation.lean": {
+   "upstream_blob": "ae889e4a32f6ae815c89be273cdd5eb235744abb"
+  },
+  "Physlib/Relativity/LorentzGroup/Rotations.lean": {
+   "upstream_blob": "f2c3b1089da102e6a3bcb5773d9cd6d44831eaa9"
+  },
+  "Physlib/Relativity/LorentzGroup/ToVector.lean": {
+   "upstream_blob": "b7717e8d60866a304c06f85dfbbee5e4c1eaee19"
+  },
+  "Physlib/Relativity/MinkowskiMatrix.lean": {
+   "upstream_blob": "62bd2f4fedd7fb6de5e83649d6a787aba40e0f97"
+  },
+  "Physlib/Relativity/PauliMatrices/Basic.lean": {
+   "upstream_blob": "8095dcd9e71bd4c7f3d393a29e984568cab3ca7a"
+  },
+  "Physlib/Relativity/PauliMatrices/SelfAdjoint.lean": {
+   "upstream_blob": "2aa6b3505478b44b6c9406e05c3027b9fba0fa20"
+  },
+  "Physlib/Relativity/SL2C/AxisRotations.lean": {
+   "upstream_blob": "7ed75206d8fba97355a958a7bdfc97ed245c2311"
+  },
+  "Physlib/Relativity/SL2C/Basic.lean": {
+   "upstream_blob": "6aeb6736b543c96972e4bdb0b0a8a1d9d59b1345"
+  },
+  "Physlib/Relativity/SL2C/CayleyKlein.lean": {
+   "upstream_blob": "64d34ff62a6018752f2c3d1b3bc1bf38b5ea8d79"
+  },
+  "Physlib/Relativity/SL2C/Cover.lean": {
+   "upstream_blob": "5eefea947742c2270eef30d7504aa5788ae6ae1a"
+  },
+  "Physlib/Relativity/SL2C/SelfAdjoint.lean": {
+   "upstream_blob": "85d5de8eb898729f3518ca4758a8f6729b43bed2"
+  },
+  "Physlib/Relativity/Special/ProperTime.lean": {
+   "upstream_blob": "e14734a17edc8947d48e3db85ad39b90ad6c8693"
+  },
+  "Physlib/Relativity/Special/TwinParadox/Basic.lean": {
+   "upstream_blob": "a6fe3737fafc0b59e3929fccf3f5f500ff7e8abf"
+  },
+  "Physlib/Relativity/SpeedOfLight.lean": {
+   "upstream_blob": "12b4e5a6424efe5a1ba3979b534822260018f65f"
+  },
+  "Physlib/Relativity/Tensors/Basic.lean": {
+   "upstream_blob": "47af4ecb0bf89b6d715cbaa133ed0f1a44ea5720",
+   "sha256": "fd21c8f7c2b929d92bdc3b9ee55eaa3d92108122157a7573095a8cb041b65925"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Basic.lean": {
+   "upstream_blob": "e53160d89b2e7a9715cdf7e2a4a17232d1fdcbf0"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Matrix/Pre.lean": {
+   "upstream_blob": "e97771d4112487466e6b1ad028d8fbecc902134b"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Metrics/Basic.lean": {
+   "upstream_blob": "cd65f1fefa20e3fed11c50b62609b5e7e8a45e77"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Metrics/Pre.lean": {
+   "upstream_blob": "b442ea59a61065683844fb3f7c49214b0e4761d7"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/OfGaussianInt.lean": {
+   "upstream_blob": "58cc73c456f8ee93ca9ca14bc5d4dee2a0030071"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Units/Pre.lean": {
+   "upstream_blob": "eda3f6dfae63d60c7f9b1fcff62a31b1e742115e"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Vector/Basic.lean": {
+   "upstream_blob": "c2f1d751595deb586d1fc371996309f956a1817f"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Vector/Contraction.lean": {
+   "upstream_blob": "32dab9a95501599ccf54e2407445c3fd0dc96ced"
+  },
+  "Physlib/Relativity/Tensors/ComplexTensor/Vector/Modules.lean": {
+   "upstream_blob": "7a88569ceaf5f39548d18f52f22db7fe056be822"
+  },
+  "Physlib/Relativity/Tensors/ComponentIdx/Basic.lean": {
+   "upstream_blob": "a238cb8269cacdb52c1c5081fe57ebb356984fe7"
+  },
+  "Physlib/Relativity/Tensors/ComponentIdx/Contraction.lean": {
+   "upstream_blob": "2b3ab25495c04d9833824a4988942d5a2ecea624"
+  },
+  "Physlib/Relativity/Tensors/ComponentIdx/Insert.lean": {
+   "upstream_blob": "99a7be313763d2ff2c17cc0a7464b379a5eadf69"
+  },
+  "Physlib/Relativity/Tensors/ComponentIdx/Pair.lean": {
+   "upstream_blob": "65fbf0f67122d863b735e1bb902629383e3d0c35"
+  },
+  "Physlib/Relativity/Tensors/ComponentIdx/Product.lean": {
+   "upstream_blob": "d4ecaf5ddc00f884e760b4c0e4f88263fcfcd0d5"
+  },
+  "Physlib/Relativity/Tensors/ComponentIdx/Single.lean": {
+   "upstream_blob": "344b0eed8492083197c697c2ca319510b791ff2c"
+  },
+  "Physlib/Relativity/Tensors/Conjugation/Basic.lean": {
+   "upstream_blob": "5aa8e8869aeb9d27dd29ec53938ed57d3ce4a832"
+  },
+  "Physlib/Relativity/Tensors/Constructors.lean": {
+   "upstream_blob": "867675ad52d478683f93b50bb93999a227fbc57f",
+   "sha256": "3cbe061ac65220e7dd9151dc0eb74181d8e4ac7533bda3603290f2053431e854"
+  },
+  "Physlib/Relativity/Tensors/Contraction/Basic.lean": {
+   "upstream_blob": "cfbfee573af184f0e0ddb6b9508c19c16c13ad29"
+  },
+  "Physlib/Relativity/Tensors/Contraction/Basis.lean": {
+   "upstream_blob": "5f822817f5ccd0a9ad60a037356e46dac6cb16dd",
+   "sha256": "e558a5ef72722d83d19e9a90dd548c292c233f121e53eda022c1becc645c676a"
+  },
+  "Physlib/Relativity/Tensors/Contraction/CrossToEnd.lean": {
+   "upstream_blob": "533dc4253c20abeff6c65da34bc44cdd26e68d39",
+   "sha256": "6acb0e9f9563378b2c0e7fd76a225b0bb380d86f2f230d70d96e95d01db76bf6"
+  },
+  "Physlib/Relativity/Tensors/Contraction/CrossToSlot.lean": {
+   "upstream_blob": "c72cf687e1db3cf02c1f7f066a3cb75af67d9bd5"
+  },
+  "Physlib/Relativity/Tensors/Contraction/Products.lean": {
+   "upstream_blob": "cd2d9b03ba8f8b0418a8c7916304f36e46e1df74"
+  },
+  "Physlib/Relativity/Tensors/Contraction/Pure.lean": {
+   "upstream_blob": "15c9a2bcb7070d84bbc6b12ccff40d44bc945020"
+  },
+  "Physlib/Relativity/Tensors/Contraction/RankTwo.lean": {
+   "upstream_blob": "1a08054b6650c36b145570fafbad8ad0fe6790db"
+  },
+  "Physlib/Relativity/Tensors/Contraction/SuccSuccAbove.lean": {
+   "upstream_blob": "ba1d6569243da1cc5a97738b80d0f174f8859d92"
+  },
+  "Physlib/Relativity/Tensors/Contraction/UnitTensorContraction.lean": {
+   "upstream_blob": "5b6f9afe24669fd3f6c1b913aa5a221ad1600ce1"
+  },
+  "Physlib/Relativity/Tensors/Dual.lean": {
+   "upstream_blob": "25eec062511648b7b1b760737041116ccb7e68fc"
+  },
+  "Physlib/Relativity/Tensors/Elab.lean": {
+   "upstream_blob": "e3d06c0a46aeb8e0795ceed9214c87bca3156aa1"
+  },
+  "Physlib/Relativity/Tensors/Evaluation.lean": {
+   "upstream_blob": "4154874d5b7d4092430fba38262906a5bf297f71"
+  },
+  "Physlib/Relativity/Tensors/MetricTensor.lean": {
+   "upstream_blob": "df106edb676013c790c6df651670b39705316659"
+  },
+  "Physlib/Relativity/Tensors/Product.lean": {
+   "upstream_blob": "d7e3c1ce736870418a532c093f3e1b929fe76ce9",
+   "sha256": "cc54e7251b7dc81829a0fcc82e9a7f0fe973167eac38a55757d286ce9aa795ea"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Basic.lean": {
+   "upstream_blob": "954fd2f4b458250d7c044f8c23009517d491a4aa"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/CoVector/Basic.lean": {
+   "upstream_blob": "b517732ec34c92efc694dc4adc2788499b3eda2f"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/CoVector/Tensorial.lean": {
+   "upstream_blob": "63491c2d3bde2097db908dad61bfd6a8aa5140cc"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Contraction/CrossToEnd.lean": {
+   "upstream_blob": "f5cb49da7d17c9ce2133f5023628c5c1aa3b4e3e"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Matrix/Pre.lean": {
+   "upstream_blob": "f8d256682666b62b1b73dd7705cf9717bbcb09d6"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Metrics/Basic.lean": {
+   "upstream_blob": "388af80f8b1366f1ebe8065e8d4101c2163766bf",
+   "sha256": "5f060966fc3dd25b5a097f6c50002d79d5648c25fe012686993ebae3de2854c4"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Metrics/Pre.lean": {
+   "upstream_blob": "e965d29a19d6a5df1d3c54ae7f908f0caab5a916"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Units/Basic.lean": {
+   "upstream_blob": "33b628463c1fe802f8b738be19dc49bddd1e795a",
+   "sha256": "a9157eb6dd5e077d9c601caf7577290a3fa92b6539501083f4a597ece6956678"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Units/Pre.lean": {
+   "upstream_blob": "237eff06aef8e6d103201ed5bd8c89897c2fff8e"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Vector/Basic.lean": {
+   "upstream_blob": "8e00c8abdd01ad66c3d3ce9880bdf154710d533b",
+   "sha256": "f47dd46e8948e9871b0d719a48d3d92765a7f5811e50a1a1b2410bffd09cee0e"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Vector/MinkowskiProduct.lean": {
+   "upstream_blob": "b635185665b37e5e413902f73f07be0dadc5cb78"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Vector/Pre/Basic.lean": {
+   "upstream_blob": "53e83a5a09c5db9453e2e34c0643339de52407fb"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Vector/Pre/Contraction.lean": {
+   "upstream_blob": "4700732d584c2d6971bd8cfd1d521b0cbc7a18a5"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Vector/Pre/Modules.lean": {
+   "upstream_blob": "dd585f594a0f6e18e42f3e322494826fc09c4e0b"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Vector/Representation.lean": {
+   "upstream_blob": "9ecaae9f138387f4eb8188882b4fb59b9249d3c9"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Vector/Tensorial.lean": {
+   "upstream_blob": "a6851327f7930eab7036634feba00f8271a2fbbf"
+  },
+  "Physlib/Relativity/Tensors/RealTensor/Velocity/Basic.lean": {
+   "upstream_blob": "76d33e7eed91dcb4435c59cdbbd2cae61d295b15"
+  },
+  "Physlib/Relativity/Tensors/Reindexing.lean": {
+   "upstream_blob": "2a92e5c498cb965579726792aa189bb197b99933"
+  },
+  "Physlib/Relativity/Tensors/TensorSpecies/Basic.lean": {
+   "upstream_blob": "a701ca13ee707c547e704304e148863bc38094b2"
+  },
+  "Physlib/Relativity/Tensors/TensorSpecies/DualBasis.lean": {
+   "upstream_blob": "672215247d94bf10402ea6e9d6405adb3dd2097a"
+  },
+  "Physlib/Relativity/Tensors/Tensorial.lean": {
+   "upstream_blob": "f665f03e2e2b3e00daddc1dd14e88fdd9431e718"
+  },
+  "Physlib/Relativity/Tensors/UnitTensor.lean": {
+   "upstream_blob": "fba39679587c9bd55de108753ce052983ff34231",
+   "sha256": "485e0d3aa86fad1a99b2781d692c4b257427b15eb4f25a548b2d58259e4903bc"
+  },
+  "Physlib/SpaceAndTime/GalileanGroup/Basic.lean": {
+   "upstream_blob": "79dce50b6b46453acea482c3ad02774c849b5e63"
+  },
+  "Physlib/SpaceAndTime/Space/Basic.lean": {
+   "upstream_blob": "2349171542672f50063fb395e70840bbcca7403e"
+  },
+  "Physlib/SpaceAndTime/Space/ConstantSliceDist.lean": {
+   "upstream_blob": "9ec547fee6baa137e739c6b33a07c8535bac9277"
+  },
+  "Physlib/SpaceAndTime/Space/CrossProduct.lean": {
+   "upstream_blob": "5aa5a575c0295e6bb5449bf2d8ccdeb941caa3c9"
+  },
+  "Physlib/SpaceAndTime/Space/Derivatives/Basic.lean": {
+   "upstream_blob": "5e1be73f708e61eaa417d6c97b13d6220b5010d7",
+   "sha256": "cabd0ba634176704a1857e163a400e598223195618b56e9c4225cf17a1de96be"
+  },
+  "Physlib/SpaceAndTime/Space/Derivatives/Curl.lean": {
+   "upstream_blob": "0b90d69a0d5a4b335c235e1a9cde584a43a79536",
+   "sha256": "4e592f663f4ea29cd1cfe320e6e441167cbe28dd5cc2983095df90ba4c818388"
+  },
+  "Physlib/SpaceAndTime/Space/Derivatives/Div.lean": {
+   "upstream_blob": "efd7d5a2e98f46ff8bdd008a847e43fd0c846478",
+   "sha256": "6a6417498425a4e0a651ece6dbec88e6485161d161111d6686d7b6a03ab81b20"
+  },
+  "Physlib/SpaceAndTime/Space/Derivatives/Grad.lean": {
+   "upstream_blob": "071fc68c4f01a1396def6d8aa1be0908fe54c9e3"
+  },
+  "Physlib/SpaceAndTime/Space/Derivatives/Laplacian.lean": {
+   "upstream_blob": "bbcbbc85ce1e4aaaef5bdd08d3bab87499a4bfc5"
+  },
+  "Physlib/SpaceAndTime/Space/Derivatives/MatrixDiv.lean": {
+   "upstream_blob": "eddc791cb08893a44e470e9cdd253f7f5f9120ed"
+  },
+  "Physlib/SpaceAndTime/Space/DistOfFunction.lean": {
+   "upstream_blob": "a60d87ba8b596e5864886dda7067085a4bd770de"
+  },
+  "Physlib/SpaceAndTime/Space/EuclideanGroup/Action.lean": {
+   "upstream_blob": "15950e40a5ffb86834f3c8b6c6f487ee2526e2ca"
+  },
+  "Physlib/SpaceAndTime/Space/EuclideanGroup/AffineGroup.lean": {
+   "upstream_blob": "5e57a6106af1086b65432420802966bb7daaad74"
+  },
+  "Physlib/SpaceAndTime/Space/EuclideanGroup/Basic.lean": {
+   "upstream_blob": "cb378c177a988d9851e4989375cc02987659b2e8"
+  },
+  "Physlib/SpaceAndTime/Space/Integrals/Basic.lean": {
+   "upstream_blob": "8a12ea370e811b66cba6fa039cc3a2f8f253fd97"
+  },
+  "Physlib/SpaceAndTime/Space/Integrals/IntegrationByParts.lean": {
+   "upstream_blob": "80f9ee0845178bc4aea54e6cf082ed3a14f6c53a"
+  },
+  "Physlib/SpaceAndTime/Space/Integrals/NormPow.lean": {
+   "upstream_blob": "cb5b4d0b10dd2dd5dc27500a8c99ac566e8b83f9"
+  },
+  "Physlib/SpaceAndTime/Space/Integrals/RadialAngularMeasure.lean": {
+   "upstream_blob": "d22ac22b96cbb5c5e10ad2a9a5e3589d317ad783"
+  },
+  "Physlib/SpaceAndTime/Space/IsDistBounded.lean": {
+   "upstream_blob": "26fce2c9718f92f150a4d3a9ec905dc275169711"
+  },
+  "Physlib/SpaceAndTime/Space/LengthUnit.lean": {
+   "upstream_blob": "4eb56ef37ecc471ff2263f76351142252719e28c"
+  },
+  "Physlib/SpaceAndTime/Space/Module.lean": {
+   "upstream_blob": "8217965b6137a8a511d138f1fb43b5c3242c0fd6"
+  },
+  "Physlib/SpaceAndTime/Space/Norm/Basic.lean": {
+   "upstream_blob": "087dc9b7a16f10316a4235437f3ed0ca06fa479c"
+  },
+  "Physlib/SpaceAndTime/Space/Norm/Regularized.lean": {
+   "upstream_blob": "15260a8362d06be316d326aee10dbe28a7af4879"
+  },
+  "Physlib/SpaceAndTime/Space/Origin.lean": {
+   "upstream_blob": "407ee90489d425c2602af07437ee4f19f872d49c"
+  },
+  "Physlib/SpaceAndTime/Space/Slice.lean": {
+   "upstream_blob": "51d1d69a85062985699f14f208905fa6d365ddd6",
+   "sha256": "f3f655b65025341cd4d1d139e1a0ffe700a47e360146e5e9c500a923f575f07f"
+  },
+  "Physlib/SpaceAndTime/Space/Translations.lean": {
+   "upstream_blob": "c83b234df00f9de8e23637aa24d496e6bcf9af22"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/Basic.lean": {
+   "upstream_blob": "82dfb228b469b0517d6e9559ed096506977dcae2"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/Boosts.lean": {
+   "upstream_blob": "d9ff4765bda4de7109e8c75de43c20a7c3cdf10a"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/Derivatives.lean": {
+   "upstream_blob": "c8098b88d66cf169243eeb3964c5a5b69ca05265",
+   "sha256": "a520baa22dfa8e4eec448be4f76d7027b733495b729885a963e98d7533ec0efa"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/LorentzAction.lean": {
+   "upstream_blob": "087a57d9c2423d53e5d0ce230806b242474142ec"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Basic.lean": {
+   "upstream_blob": "f0ade8f603ea92aa214454d97949b987192f52b1",
+   "sha256": "d5a6dfe2c308f2e7f600680937c12734d768e60127da0588d51c2ae31857e840"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Matrix.lean": {
+   "upstream_blob": "eb68c572a6cd64cc090531404bb5c8cee2f24fcb"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Star.lean": {
+   "upstream_blob": "63090464ec7b54dceea1e25fa71e57b90e50d07d"
+  },
+  "Physlib/SpaceAndTime/SpaceTime/TimeSlice.lean": {
+   "upstream_blob": "91afdb0e8d3186ca78db1464091f25fc6a2466e2"
+  },
+  "Physlib/SpaceAndTime/Time/Basic.lean": {
+   "upstream_blob": "63014334fb55c8c6bc28e3a80295fd07677083f7"
+  },
+  "Physlib/SpaceAndTime/Time/Derivatives.lean": {
+   "upstream_blob": "2d2cef389d3b84d11f29b7e92b8c6d2354592554"
+  },
+  "Physlib/SpaceAndTime/Time/InnerProductSpace.lean": {
+   "upstream_blob": "45717ea6f604f3a8413291c9043622315e7c186d"
+  },
+  "Physlib/SpaceAndTime/Time/ManifoldCurves.lean": {
+   "upstream_blob": "2cc87e937ebceb32c78fab8ec027d61fe3cc3443"
+  },
+  "Physlib/SpaceAndTime/Time/TimeUnit.lean": {
+   "upstream_blob": "5ee4dd0f8163221621ee13e623ab9e2f352369b9"
+  },
+  "Physlib/SpaceAndTime/TimeAndSpace/Basic.lean": {
+   "upstream_blob": "6fd664f3550a7bba5b7472930fbb58e5148fe6ef",
+   "sha256": "b2ec0419425caa097c5cdf2ab8026a9fe825c4fe9178999dfcfdf74559c58698"
+  },
+  "Physlib/SpaceAndTime/TimeAndSpace/ConstantTimeDist.lean": {
+   "upstream_blob": "42e63c76c2a75c826a6d174f4a83b7a107c8fca5",
+   "sha256": "06bf6bb81f1ced34f32e15d49ec56959d92cb9d00c557d26de33cebd0f05781e"
+  },
+  "Physlib/StatisticalMechanics/BoltzmannConstant.lean": {
+   "upstream_blob": "82c4b1b47a91d989d2e65b743e790030c7f3f7cc"
+  },
+  "Physlib/StatisticalMechanics/CanonicalEnsemble/Basic.lean": {
+   "upstream_blob": "41477bc0eefe42c1c7c3c97f45e2a59b29d0bd41"
+  },
+  "Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean": {
+   "upstream_blob": "66724d73300420bcf4e33d16972b7111373b4720"
+  },
+  "Physlib/StatisticalMechanics/CanonicalEnsemble/Lemmas.lean": {
+   "upstream_blob": "17df64bee81f51ecf45632cf4325dc9dfaf9ad8d"
+  },
+  "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases/Paramagnet.lean": {
+   "upstream_blob": "13abaa7f4d4245b445c7999de972539d69df9db1"
+  },
+  "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases/TwoState.lean": {
+   "upstream_blob": "3a8c295936884354b9e0f9a5798207cc053bfcda"
+  },
+  "Physlib/StatisticalMechanics/MicroCanonicalEnsemble/Basic.lean": {
+   "upstream_blob": "84ab873b9c246b4de1664e581ebaf87e07649f87"
+  },
+  "Physlib/StatisticalMechanics/MicroCanonicalEnsemble/IdealGas.lean": {
+   "upstream_blob": "e42e8e02bdb884209ad6225059bb704614cb36ef"
+  },
+  "Physlib/StatisticalMechanics/MicroCanonicalEnsemble/ThermoQuantities.lean": {
+   "upstream_blob": "d209b539e1530af1a95259296a4098b92f497c39"
+  },
+  "Physlib/Thermodynamics/Temperature/Basic.lean": {
+   "upstream_blob": "1af875c3eaa7a7023a3055f2da78d7cde6dc2282"
+  },
+  "Physlib/Thermodynamics/Temperature/TemperatureUnits.lean": {
+   "upstream_blob": "1f494e182bb040f75c170d61dc907bfcd387018f"
+  },
+  "Physlib/Units/Basic.lean": {
+   "upstream_blob": "c1b6bc84efe441bab2de05ba1c55a576f992746f"
+  },
+  "Physlib/Units/Dimension.lean": {
+   "upstream_blob": "a3e8a5f32985753106515ab9ee26740a429300c8"
+  },
+  "Physlib/Units/Exponent.lean": {
+   "upstream_blob": "e4c03010af40dc4ebd54c8902ad47d23e09536bc"
+  },
+  "Physlib/Units/LTMCTDimensionBase.lean": {
+   "upstream_blob": "e7cc00e3b7e33e05e4e7c8c297588e5eb6fcc44c"
+  },
+  "Physlib/Units/PositiveRealUnit.lean": {
+   "upstream_blob": "8987db90316200d18ab1778e9f6cd82b6e9afc08"
+  },
+  "Physlib/Units/UnitDependent.lean": {
+   "upstream_blob": "95f5804da740aaa193a17767ab1c38f6a0ba511f"
+  },
+  "Physlib/Units/WithDim/Basic.lean": {
+   "upstream_blob": "35e893605e3ca5807eb4a6bfedcae97582652a5b"
+  },
+  "Physlib/Units/WithDim/Momentum.lean": {
+   "upstream_blob": "5c8055dcd149d31b9bf175e2ff24b74ad5096537"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/AdjointFamily/Bracket.lean": {
+   "upstream_blob": "f89b2dc93d2e77da35f716b5d085ad75864c5bf0"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/AdjointFamily/CovariantDeriv.lean": {
+   "upstream_blob": "8622c85502c8be88f9231d8e8be5390dc4f4580e"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/AdjointFamily/GaugeLaw.lean": {
+   "upstream_blob": "081f123fb734bec2264e27d90fee0ce922da7f09"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/AdjointFamily/Generation.lean": {
+   "upstream_blob": "011c88191012fed50f14afb5814b8b8822001a70"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/AdjointCoeff.lean": {
+   "upstream_blob": "4787a8b3e5118e843a101559d04d24d1cb25f9f1"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeJetGroup.lean": {
+   "upstream_blob": "4018106c4d5c8afc2843bda4a2cc214ebe4748fa"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetOperations.lean": {
+   "upstream_blob": "22d34c000f85fdb625ce5a0bdf552aaa7f675bc7"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Adjoint.lean": {
+   "upstream_blob": "332100e774a17f132d30e7cb5e7ac69e8aab7268"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Basic.lean": {
+   "upstream_blob": "f547544cf76eafe2e53d9208aa20de0c3c6888c9"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Jet.lean": {
+   "upstream_blob": "ac93e11f807e62a13c5836a42f461a4729afeb20"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/OneParameter.lean": {
+   "upstream_blob": "e87d7c3f4ea6d475edcce6e63f0e8d23989789ee"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/MaurerCartan.lean": {
+   "upstream_blob": "2830ffff10b555815f72cde1cb2047ee76acd166"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Prod.lean": {
+   "upstream_blob": "6b65569db7541a13e7d6cf1f21825c5e67de853b"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/SymmetrizedMaurerCartan.lean": {
+   "upstream_blob": "7e1829d7229933e70caa4d1a0d5ccb794ef497a8"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Truncation.lean": {
+   "upstream_blob": "01635758cd08f700c928d8e0afd412b95eceb159"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/LocalFieldAlgebra/Realization/Lorentz.lean": {
+   "upstream_blob": "eb272770803693bfe6fbeffcbd06054888f00854"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/MatterField/Basic.lean": {
+   "upstream_blob": "6e8163a6eddd20695dd61482af68f66843dd794e"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/MatterField/DerivRep.lean": {
+   "upstream_blob": "ed7a1b72ef7311a9e7229b908c00373759c67833"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/Basic.lean": {
+   "upstream_blob": "d0da47741a7bec4d212f3f652d167a186b9c0c07"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/CausalPropagator.lean": {
+   "upstream_blob": "42ca29921a153324f95ed9930b1f1facf74e87d2"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/Localization.lean": {
+   "upstream_blob": "f626b37c386b8a486c8cf1dd572bb1c1c5e75cd4"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/SmoothFields.lean": {
+   "upstream_blob": "e312590f975c8eea597b4bc0b450c37eb2004f01"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/Uniqueness.lean": {
+   "upstream_blob": "588f6f3c10f9c956f76dc41b65cac65b272687b2"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/Basic.lean": {
+   "upstream_blob": "a5cca316f90a4ffa908f4b58e1ac50db5cd5d7c5"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/ClosedForm/MasslessSpace.lean": {
+   "upstream_blob": "87dde671a0db18c8750b3cac6a2dc2927f40e771"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/Coordinates.lean": {
+   "upstream_blob": "fa8d0f5b58c01bc3b2beee4d94bb7f535d7f7ad8"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/CutoffResponse.lean": {
+   "upstream_blob": "75db2be5f5d10856348a1ecb10e59e14df28b017"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/DistributionSources.lean": {
+   "upstream_blob": "ffb1bbe8b13812f438648a384848f506a806378e"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/FinitePropagation.lean": {
+   "upstream_blob": "6d82dc2eebc87cf4447994e45e86a47bbc45f053"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/FreeEvolution.lean": {
+   "upstream_blob": "f0dddb39598e7e16eeb8f1a9b40dd8c260057a88"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/GreenOperators.lean": {
+   "upstream_blob": "999333d543dacdedd1cd18501738d052728d01cc"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/Multiplier.lean": {
+   "upstream_blob": "6c0613fb07dabb7211756df07f3db5e3f9f1fca7"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/RetardedSolution.lean": {
+   "upstream_blob": "438ee5575325450a0cc432d579e760b5881c2ec4"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/Smoothness.lean": {
+   "upstream_blob": "9a53ba053a03c1bd1471ecede49720642225c201"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/Solution.lean": {
+   "upstream_blob": "26579aa60bbcffe1a29a3d20749d28645943555e"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/TemperedSlice.lean": {
+   "upstream_blob": "9a57af935b29648f86b81b03b5633017f2a1de39"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/WaveEquation/Basic.lean": {
+   "upstream_blob": "9a31233f844233129ccc4247872c405cc0b5ed8f"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/WaveEquation/Kirchhoff/Phase.lean": {
+   "upstream_blob": "7976c08766cb28964104618682087ab4d450c051"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/WaveEquation/Kirchhoff/Propagator.lean": {
+   "upstream_blob": "d49ef31439cf2e24217f7aad4d1a25c696c04308"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/WaveEquation/Kirchhoff/Setting.lean": {
+   "upstream_blob": "af8c7e4bf3acd5003cf71cbd55ae4a16bca5f25c"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/WaveEquation/Kirchhoff/SphericalMean.lean": {
+   "upstream_blob": "f9dbe66f5cbe43c8a4bb937c80f0de73ccffba44"
+  },
+  "PhyslibAlpha/ClassicalFieldTheory/WaveEquation/Poincare.lean": {
+   "upstream_blob": "8e5024e72af1d3c4e47ae2102ee68489038cf32b"
+  },
+  "PhyslibAlpha/ClassicalMechanics/CentralForce/AngularMomentum.lean": {
+   "upstream_blob": "019c6f6bcedef54aec3f224c38ea09a05a1aa991"
+  },
+  "PhyslibAlpha/ClassicalMechanics/CentralForce/Basic.lean": {
+   "upstream_blob": "09e41f15105dad8859fba8de0493fa638baef7cb"
+  },
+  "PhyslibAlpha/ClassicalMechanics/CentralForce/ConservedQuantities.lean": {
+   "upstream_blob": "8de5b24bdb7b638e05da7fb70b04f50ed1bf4956"
+  },
+  "PhyslibAlpha/ClassicalMechanics/CentralForce/LiouvilleIntegrable.lean": {
+   "upstream_blob": "194e7c892877622472d8a890171591d2cd05922b"
+  },
+  "PhyslibAlpha/ClassicalMechanics/LiouvilleIntegrable/Basic.lean": {
+   "upstream_blob": "32c4f0cb3fdbdd2289f84451d7ee014a4b6ca2d2"
+  },
+  "PhyslibAlpha/ClassicalMechanics/MomentMap/Basic.lean": {
+   "upstream_blob": "b4be5eb515e94571994045836ff34fc139ecd491"
+  },
+  "PhyslibAlpha/ClassicalMechanics/MomentMap/GalileanMass.lean": {
+   "upstream_blob": "237af8a006f51064479facf56bdf9b8b2968a0b6"
+  },
+  "PhyslibAlpha/ClassicalMechanics/MomentMap/GalileanMassCocycle.lean": {
+   "upstream_blob": "933972c8c74b806c548836418e23f2cf31f83e6f"
+  },
+  "PhyslibAlpha/ClassicalMechanics/NortonDome/Basic.lean": {
+   "upstream_blob": "80c620dd637bbab7c8b92f39ff12b2c9943c42e7"
+  },
+  "PhyslibAlpha/ClassicalMechanics/NortonDome/Determinism.lean": {
+   "upstream_blob": "9ba048027690672249eb14834cc0f29b222d1825"
+  },
+  "PhyslibAlpha/ClassicalMechanics/NortonDome/NewtonianSystem.lean": {
+   "upstream_blob": "3a2d27b3c2cd192cbe78593dd36ea65dcd843bcf"
+  },
+  "PhyslibAlpha/ClassicalMechanics/NortonDome/PeanoExistence.lean": {
+   "upstream_blob": "6763a3d96f33472c1a01620a15f6aae32f18e7f7"
+  },
+  "PhyslibAlpha/ClassicalMechanics/NortonDome/PosPartPow.lean": {
+   "upstream_blob": "869ae0673fcc92c68287c7ce43259f03c5821ce7"
+  },
+  "PhyslibAlpha/ClassicalMechanics/NortonDome/Solution.lean": {
+   "upstream_blob": "5afec857c566596a7ee4cd0088d81436dacccb7f"
+  },
+  "PhyslibAlpha/ClassicalMechanics/NortonDome/Sqrt.lean": {
+   "upstream_blob": "60e636b44dccea26c128e644186c7173157d26a3"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Circular.lean": {
+   "upstream_blob": "0c1e3b6309ecb138ce3b33e81bcb6d2bcdbb22d0"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Differentiation.lean": {
+   "upstream_blob": "7ef2f1be499bf6c3919389c84aad6b439743c886"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Dynamics.lean": {
+   "upstream_blob": "3e06396fe11bb1bdc76e5e325d9fbc0c40c3a61e"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Endpoints.lean": {
+   "upstream_blob": "24ec3db042efd41570859e146b4dcd99be24220b"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Geometry.lean": {
+   "upstream_blob": "3b1012298f0a091be44231035366446e7327614b"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Impulses.lean": {
+   "upstream_blob": "69cc806e1793a53c79f7710b8c2adcd59d55338c"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Invariants.lean": {
+   "upstream_blob": "3bc79216f13bead76c49260b5b8a5a359affc64a"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/KeplerClock.lean": {
+   "upstream_blob": "c52b8844d8dc41d77f724b0fa117c7136bccb51f"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Parameters.lean": {
+   "upstream_blob": "1a12fe4c8cc885d2a3e9b41cc1e1d43bde1ac2b4"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Plane.lean": {
+   "upstream_blob": "09bfe393ae1ecd65cefbd181444100b45d4ede82"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/PublicStatement.lean": {
+   "upstream_blob": "1fb6b793c8a0f072511c263f6a06a1e5a41d0654"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Transfer.lean": {
+   "upstream_blob": "107b483ff77d3e9b335804ebfb1e8ebe1a2ffb56"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/Bielliptic.lean": {
+   "upstream_blob": "dfb2490e12c79b939dcf0f657f24764a4525fa11"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/EndpointBounds.lean": {
+   "upstream_blob": "70dcb33b4d0b242f81e36c3dd7f5613d4499e75a"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/EndpointOptimality.lean": {
+   "upstream_blob": "05dd84a5c5a92071b1248552658719322e07af86"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/Fuel.lean": {
+   "upstream_blob": "0d02505bc02072ab196162fe14b6f24dab3a9177"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/KeplerConservation.lean": {
+   "upstream_blob": "45a2abf6706e04fe1a711ccf2e9ac4b5eae2ff1f"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/PhysicalUnits.lean": {
+   "upstream_blob": "5ba7aaaba2a17b914d3dca34eeb6236ec017513c"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/PlanarState.lean": {
+   "upstream_blob": "0bada330f1bc9a2a26985bce2d27dfbc5f87cad4"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/PublicStatement.lean": {
+   "upstream_blob": "5c9f939a951ecb14ee4c403fae1b51820a67f94c"
+  },
+  "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/Shape.lean": {
+   "upstream_blob": "171f130173e089bc72b83488afe99373e527d68a"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/Algebraic.lean": {
+   "upstream_blob": "a82d804e23333890d8689303b712ca6b6832df13"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/FiniteBloch.lean": {
+   "upstream_blob": "d761c9ccb502518c8228e23b45cf92fab2f04f44"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/Hypercubic.lean": {
+   "upstream_blob": "89c315d77c78bb60b865b3210647372fea5dd3ce"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/PointSymmetry.lean": {
+   "upstream_blob": "68c176d5310c622a9c24a3269def1907ea325f15"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/RegularRep.lean": {
+   "upstream_blob": "d43d9f0540e9e0590cec53461a54b0eb1a7439b3"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/SiteRepresentation.lean": {
+   "upstream_blob": "d9b612c5d9b41867b0d1ec1c315d81e9eb50aa70"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/Spectrum.lean": {
+   "upstream_blob": "6702f021b193a3f41c5848b032080bb5763052cd"
+  },
+  "PhyslibAlpha/CondensedMatter/Bloch/TightBindingChain.lean": {
+   "upstream_blob": "9ff421974938651e5c0e35039809e9e34461205e"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Balls.lean": {
+   "upstream_blob": "f0c5f1a83a7ca32c629f96166fc5f705c12bb517"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Basic.lean": {
+   "upstream_blob": "ed0165a60e616035ca7169a43d277babc033f474"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Brillouin.lean": {
+   "upstream_blob": "7a6b8fe5c4420bc5d58ca548e3b7c1af673690f8"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/BrillouinCoordinates.lean": {
+   "upstream_blob": "ad31ed43673c3695bf70e29b8761c10403c08949"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Examples/AxisStepWords.lean": {
+   "upstream_blob": "71d6d8ef05d9f48e803b2e806f628164f0988e62"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Examples/Basic.lean": {
+   "upstream_blob": "8f1611d5cb928a5f8f940da4216922d3cbd7f112"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Examples/Monoclinic.lean": {
+   "upstream_blob": "0e1672a92c8073c86b1521fa168bf19e5a7741c3"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Examples/Orthorhombic.lean": {
+   "upstream_blob": "315c0d41aac0bff26574df27e761c30508b08139"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Examples/Rhombohedral.lean": {
+   "upstream_blob": "a955611be58be636cd64a04fbdd149ba7f7db558"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Examples/TetragonalHexagonal.lean": {
+   "upstream_blob": "544bb3583fad2611bfcdba81d897e442b120a160"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Examples/ThreeDimensional.lean": {
+   "upstream_blob": "ff1dc1e9db4aa5af497cb028dc437ca121150fef"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Folner.lean": {
+   "upstream_blob": "31cf937854a9b132fb7fcb566a95fbc0103f015d"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Geometry.lean": {
+   "upstream_blob": "1c568822876f86589d8537c908d6931327b7c855"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Graph.lean": {
+   "upstream_blob": "07b89af490ca02508114fe0aafbb9c5aabd1df38"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/InvariantState.lean": {
+   "upstream_blob": "9ce0948608a2fc8dd63f7efa5852368886c110e3"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/InvariantStateUncertainty.lean": {
+   "upstream_blob": "503f80fa52f318e0f4e48d948377f2b4b0ad02f8"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/ManyBody.lean": {
+   "upstream_blob": "118ff29a39c3161bbac904faee8e647ba98062bf"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Basic.lean": {
+   "upstream_blob": "09e48812f1cf5189e54438e16b8cd101cbb75bbb"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Count.lean": {
+   "upstream_blob": "eeac579682b8d833b9613992530ec54eb9096575"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Cubic.lean": {
+   "upstream_blob": "37680a63dfef8f66cc316af10b16d16879ae7aa2"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Hypercubic.lean": {
+   "upstream_blob": "beead85c2a3c955c42418e8ec16a7dfcabe4ff92"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Monoclinic.lean": {
+   "upstream_blob": "34c30179893d127c9d6f9ebee745b3e63cc03e72"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Orthorhombic.lean": {
+   "upstream_blob": "6848fd49301ca6c53cd6f533e8fcd08142864fa6"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Rhombohedral.lean": {
+   "upstream_blob": "1922ce654b81d419cce687a1c587241fe6957f49"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/Sublattices.lean": {
+   "upstream_blob": "81179dec9e3460349650be3a48929009e9e67a4f"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/PointGroup/TetragonalHexagonal.lean": {
+   "upstream_blob": "394657734894f136fde5be1c022a338f44235c0f"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/QuasiLocal.lean": {
+   "upstream_blob": "92ae03a107928156bc1a7b6390eb5becb734d192"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Reciprocal.lean": {
+   "upstream_blob": "30bcc1a3429d3a0f229979e27d611ba4d03b97d1",
+   "sha256": "33deb42bc9dd6303d3548a218c0629d83148248947c56a7dc83c3b92de646c49"
+  },
+  "PhyslibAlpha/CondensedMatter/Crystal/Symmetry.lean": {
+   "upstream_blob": "c1c44a040ff79ab5038be7e2cb642fb125b06548"
+  },
+  "PhyslibAlpha/CondensedMatter/IsingModel/Basic.lean": {
+   "upstream_blob": "7fadb3349c5723ce63acd43ec3ebc82a544e1ce9"
+  },
+  "PhyslibAlpha/CondensedMatter/IsingModel/Examples.lean": {
+   "upstream_blob": "cd071111528c31febe6689d16d27152d1e834391"
+  },
+  "PhyslibAlpha/CondensedMatter/QuasiLocal/Gibbs.lean": {
+   "upstream_blob": "5e8750bab205ea788b3335dcb2de525b5b61cab3"
+  },
+  "PhyslibAlpha/CondensedMatter/QuasiLocal/Instances.lean": {
+   "upstream_blob": "49b82931fcfe3e46e242854a543f1bae46d053fd"
+  },
+  "PhyslibAlpha/CondensedMatter/QuasiLocal/Interaction.lean": {
+   "upstream_blob": "2c5f6842e8fe4c30f0a222b7d9fbdf29292ac0c8"
+  },
+  "PhyslibAlpha/CondensedMatter/QuasiLocal/InvariantLimit.lean": {
+   "upstream_blob": "47d4fb81365514d1d2f9c62d137b6ed7eadee67b"
+  },
+  "PhyslibAlpha/CondensedMatter/QuasiLocal/LimitState.lean": {
+   "upstream_blob": "13e42f0d00a088c0131b6632b845c413734dbb3a"
+  },
+  "PhyslibAlpha/CondensedMatter/QuasiLocal/Local.lean": {
+   "upstream_blob": "bd815fa58757fbbe821c1d9b51547be7da367f15"
+  },
+  "PhyslibAlpha/CondensedMatter/QuasiLocal/Symmetry.lean": {
+   "upstream_blob": "2b318d58b5388e69c810dca08fafb24a7f5a2c6a"
+  },
+  "PhyslibAlpha/CondensedMatter/TightBindingChain/Current/Basic.lean": {
+   "upstream_blob": "87b537d51009c6eab689eec0636c3cb60953fadc"
+  },
+  "PhyslibAlpha/CondensedMatter/TightBindingChain/Current/MandelstamTamm.lean": {
+   "upstream_blob": "c560482f66a06dd1066d2d7c3588a265d2b66188"
+  },
+  "PhyslibAlpha/CondensedMatter/TightBindingChain/Open/Basic.lean": {
+   "upstream_blob": "10530594bc8b8dd87c60021966a245940087fc58"
+  },
+  "PhyslibAlpha/CondensedMatter/TightBindingChain/Open/Uncertainty.lean": {
+   "upstream_blob": "4c76c58fcb523e4a16c9a83a134707d29f348011"
+  },
+  "PhyslibAlpha/Electromagnetism/BoxChargeConservation.lean": {
+   "upstream_blob": "cbb712dfc4d52f9c8eb16e5cadce0a5dd2352610"
+  },
+  "PhyslibAlpha/Electromagnetism/TemperedDistributional/WireJunction.lean": {
+   "upstream_blob": "cb2fe300ac6e7389f1a1ff01438416d7748f5c89"
+  },
+  "PhyslibAlpha/Mathematics/Analysis/LocalOperator.lean": {
+   "upstream_blob": "f61bd9c1c7b4440f28689ba2128842fa1653d5f1"
+  },
+  "PhyslibAlpha/Mathematics/Calculus/IteratedFDerivBounds.lean": {
+   "upstream_blob": "73249888ac2fe12c94c1128adf4c526865b2a441"
+  },
+  "PhyslibAlpha/Mathematics/Calculus/MatrixDeriv.lean": {
+   "upstream_blob": "35fc83b3341c65afc084de617b0c9d1defabffbc"
+  },
+  "PhyslibAlpha/Mathematics/Calculus/ParametricIntegral.lean": {
+   "upstream_blob": "3ce182737661607519714ea33a11863afdb552b1"
+  },
+  "PhyslibAlpha/Mathematics/Calculus/SmoothDistance.lean": {
+   "upstream_blob": "eb9514bce750d7eec46aa4b3f1e3c1f501690f02"
+  },
+  "PhyslibAlpha/Mathematics/Convex/Choquet/BoundaryRepresentation.lean": {
+   "upstream_blob": "4997ff90ce127b909724a8ec7cbffb55251285fe"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/CompactSupport.lean": {
+   "upstream_blob": "66b2e1bc01416e3b953a73933487f70abc8f4f95"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/Duhamel.lean": {
+   "upstream_blob": "63a0ef24769dad9b956c4ac98dbbc0b5f327fcca"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/ExpTwist.lean": {
+   "upstream_blob": "4bf21d526de4f9afc1b8e2a871b07183978526a6"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/ExpTwistCLM.lean": {
+   "upstream_blob": "3985f6a89acc0c6df9425ddca0f14eda0637d942"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/FourierMultiplier.lean": {
+   "upstream_blob": "a64803570aa63b823dce2d9d5f7740aff11a9691"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/OfFun.lean": {
+   "upstream_blob": "1299070c1e07f200834024ecf036bb75757d0ffc"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/SchwartzDensity.lean": {
+   "upstream_blob": "90bc525958de867edd836613c45950c2995c4c55"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/SchwartzPointwise.lean": {
+   "upstream_blob": "db54ed340d4269cfa8559e1cd2b6e6cd1a01b1d1"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/TestFunction.lean": {
+   "upstream_blob": "08df8d2e2879f895078dbd38ee6d8e88e0608861"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/TimeSlice.lean": {
+   "upstream_blob": "196409f79b5b7835085fcd4b633cc8ef29e40d15"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/TimeSliceFourier.lean": {
+   "upstream_blob": "91af8c858f9a37d09bfe56b37dc927be31c88902"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/TimeSliceSmooth.lean": {
+   "upstream_blob": "c977ec48fcdf3cde19b60c0068037a78a2a2bb89",
+   "sha256": "de535cbbaeb6ec55af66bca54081a2e9e158aa6d14e5ffbca2c08ff4a59f106d"
+  },
+  "PhyslibAlpha/Mathematics/Distribution/Translation.lean": {
+   "upstream_blob": "d06a6aa3ae9237355d79294e4c261e61b132f3ec"
+  },
+  "PhyslibAlpha/Mathematics/ForMathlib/Analysis/Normed/Algebra/LieProductFormula.lean": {
+   "upstream_blob": "a297f7593dd5059262ef1ea4c0690f7a2e2f6e35"
+  },
+  "PhyslibAlpha/Mathematics/ForMathlib/Analysis/Normed/Algebra/MatrixExponential.lean": {
+   "upstream_blob": "d88e46d72d987958d7823685807853d440e7bdbc"
+  },
+  "PhyslibAlpha/Mathematics/ForMathlib/Analysis/Normed/Algebra/MatrixLieAlgebra.lean": {
+   "upstream_blob": "e0e77f89b63609aedf19fb02c22c97923501cb22"
+  },
+  "PhyslibAlpha/Mathematics/ForMathlib/Fin.lean": {
+   "upstream_blob": "dcb0c391d654552dde5f5808daef6006dbf977c6"
+  },
+  "PhyslibAlpha/Mathematics/ForMathlib/Finset.lean": {
+   "upstream_blob": "9520614add8c0a420d65ae42e8976b863a30ac21"
+  },
+  "PhyslibAlpha/Mathematics/Fourier/Integral.lean": {
+   "upstream_blob": "92ffee1af8a306140fd1e8c676c169d4d4d70b35"
+  },
+  "PhyslibAlpha/Mathematics/Fourier/Inversion.lean": {
+   "upstream_blob": "8c963e55ab69a0c1e3f4bfb8dccf90a569b4a3d8"
+  },
+  "PhyslibAlpha/Mathematics/Fourier/SchwartzDecay.lean": {
+   "upstream_blob": "9a6b056fdc363af623cba0bf69508e1377d44606"
+  },
+  "PhyslibAlpha/Mathematics/Geometry/Simplex.lean": {
+   "upstream_blob": "59f0304bb5531b05410ff06ed3536a2aef7404df"
+  },
+  "PhyslibAlpha/Mathematics/Geometry/Sphere/Fourier.lean": {
+   "upstream_blob": "8c8920b0c21d3274fd146824a226b9471aecfed5"
+  },
+  "PhyslibAlpha/Mathematics/Geometry/Sphere/Polar.lean": {
+   "upstream_blob": "43410db2c8383ba2111d8b44f599cb8e296d0450"
+  },
+  "PhyslibAlpha/Mathematics/Geometry/Sphere/Profile.lean": {
+   "upstream_blob": "5643128d86c4751ee22ef7bfd41aff80d20ea99c"
+  },
+  "PhyslibAlpha/Mathematics/InvariantReduction.lean": {
+   "upstream_blob": "0339890d5d7b9e7c7bbb22d750d643dd233f8850"
+  },
+  "PhyslibAlpha/Mathematics/LadderSystem/Basic.lean": {
+   "upstream_blob": "1470983f983d0b6447f3be44bee0effb68213b84"
+  },
+  "PhyslibAlpha/Mathematics/LeviCivita/Basic.lean": {
+   "upstream_blob": "33da258691614c56d913e863a7a06783f93d34bc"
+  },
+  "PhyslibAlpha/Mathematics/LinearCombination.lean": {
+   "upstream_blob": "e4675013835e1aa5e22472204558fd2d812cc822"
+  },
+  "PhyslibAlpha/Mathematics/MeasureTheory/BoundedMeasurable.lean": {
+   "upstream_blob": "a0dff391de2f9628ff1fa1531cb34de253f8c504"
+  },
+  "PhyslibAlpha/Mathematics/MeasureTheory/IntegrationFunctional.lean": {
+   "upstream_blob": "e9d09249a214ce3785770c7146490ae91a61e721"
+  },
+  "PhyslibAlpha/Mathematics/MeasureTheory/PositiveFunctionalIntegral.lean": {
+   "upstream_blob": "6f999a480abb02e2982b32931f3eb1079d272b45"
+  },
+  "PhyslibAlpha/Mathematics/MeasureTheory/RegularMeasure.lean": {
+   "upstream_blob": "d8c7b6d96c450e99fd6a811fd0eebcf201d3bd02"
+  },
+  "PhyslibAlpha/Mathematics/MultisetAntidiagonal.lean": {
+   "upstream_blob": "d21531f1560db1555d79eb31e8942e75af30e6cb"
+  },
+  "PhyslibAlpha/Mathematics/MvPolynomialTranslation.lean": {
+   "upstream_blob": "ed7fe759bafdbe0b9c70328c40f9c61c1c4d40eb"
+  },
+  "PhyslibAlpha/Mathematics/Order/CausalRelation.lean": {
+   "upstream_blob": "36595b6c68df803da28726d08d6bb4b6659c2bc6"
+  },
+  "PhyslibAlpha/Mathematics/Order/Freudenthal.lean": {
+   "upstream_blob": "2d9349f0917bb4dee859aca8baaf748662007e7f"
+  },
+  "PhyslibAlpha/Mathematics/Order/PositiveDual/Basic.lean": {
+   "upstream_blob": "0cae7ae78eca84779c6e7e2af9673a9098d76b1e"
+  },
+  "PhyslibAlpha/Mathematics/Order/PositiveDual/RieszKantorovich.lean": {
+   "upstream_blob": "1ea463530d5a7bd17f5632f9d2e97eb11948306f"
+  },
+  "PhyslibAlpha/Mathematics/Order/PositiveDual/UpperEnvelope.lean": {
+   "upstream_blob": "10efa71d96fa60cfcdc749bea9b7ddeb236b7c83"
+  },
+  "PhyslibAlpha/Mathematics/Order/StrongUnit.lean": {
+   "upstream_blob": "f574b99899b2426785e2e5c88b46d89306edb242"
+  },
+  "PhyslibAlpha/Mathematics/Order/VectorLattice.lean": {
+   "upstream_blob": "31bfc54f9a2524eebad9759f7922646cc260c7f0"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Invariants.lean": {
+   "upstream_blob": "b0f27b2c4d4eef3b075f3bc5e3375caba6835c77"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Reynolds/Basic.lean": {
+   "upstream_blob": "46e2f9e63881f3d735e0072f3304a5cfe7905ebe"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Reynolds/Compact.lean": {
+   "upstream_blob": "b513028c617991e49eec0335285d11ee9089e50a"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Basic.lean": {
+   "upstream_blob": "fdc438a48d687a819476d75186063c41379a1a21"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/BivariateBasis.lean": {
+   "upstream_blob": "d90874c67a1c9f834dd6e83578296023dc9d15d9"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Casimir.lean": {
+   "upstream_blob": "eb3740f5c91be3f7c89c770c42f0a9c8e33ed27f"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Classification.lean": {
+   "upstream_blob": "0f21ccede4fc680011e6d36482b880323fe8081e"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/ClebschGordan.lean": {
+   "upstream_blob": "32a4dae6005f8cf87320095d7388c26889876f93"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/CommutingActions.lean": {
+   "upstream_blob": "2a12df507b68775cf16db4a69bfe76e26bc85a21"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Construction.lean": {
+   "upstream_blob": "b4de384a568c63ce7d94d04f3da12c977d52bd41"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Exponential.lean": {
+   "upstream_blob": "030e87d4cb45e1173a8a7773ce3b1542097f6cfd"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/HolomorphicPart.lean": {
+   "upstream_blob": "2a41d77914c2097e552fe227bffa88c6463b66d7"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Schur.lean": {
+   "upstream_blob": "d1271f4432fbfcbbe9990ad00b9b99e659df8f43"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/TensorDecomposition.lean": {
+   "upstream_blob": "8a48e022f4f49a328be3882fc3a4d1289e77ab08"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/TensorHighestWeight.lean": {
+   "upstream_blob": "2649ec6a2f5fd03d6b2a9c15d4d968fe9b907740"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/TensorIntertwiner.lean": {
+   "upstream_blob": "0168255e877daf6d00ba27b798f3db24b2a6e251"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Triple.lean": {
+   "upstream_blob": "f5912031424942e31ef6dcb30617994e7b6dbb26"
+  },
+  "PhyslibAlpha/Mathematics/RepresentationTheory/SlotAction.lean": {
+   "upstream_blob": "63d183022586bfc7a3f311c90f6abd390e4382d8"
+  },
+  "PhyslibAlpha/Mathematics/SpecialFunctions/Laguerre.lean": {
+   "upstream_blob": "818defc016d011f9bb4d5fd3beb7805fb9692c54"
+  },
+  "PhyslibAlpha/Mathematics/SpecialFunctions/SincPropagator/Basic.lean": {
+   "upstream_blob": "427cf949a0e1e8511d5b08156337ad2d4503b366"
+  },
+  "PhyslibAlpha/Mathematics/SpecialFunctions/SincPropagator/Oscillator.lean": {
+   "upstream_blob": "b69aa2916e44da8c5d01835e65cd057ae63f3834"
+  },
+  "PhyslibAlpha/Mathematics/SpecialFunctions/SincPropagator/Series.lean": {
+   "upstream_blob": "5e4f2aa3c7e278a637c6a3a995757960e25dd6df"
+  },
+  "PhyslibAlpha/Mathematics/Sublinear.lean": {
+   "upstream_blob": "58c72fca91d36185b84c6077b8f85d42ea136cd0"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Fourier/Pontryagin/DualEval.lean": {
+   "upstream_blob": "99385ca6fd7ac024334d32aba0d3717e2daf5262"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Fourier/Pontryagin/Measure.lean": {
+   "upstream_blob": "56365154dfbb12cb32fc5fdf3b8a15dbd34cbe38"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/Fourier/Pontryagin/Uniqueness.lean": {
+   "upstream_blob": "e1a499de630d18d2f25909787fd783a3348f1c20"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/InnerProductSpace/BasisSpan.lean": {
+   "upstream_blob": "981bddbc4f3bd093c9ae06f71f188f32f5050f21"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Analysis/InnerProductSpace/CourantFischer.lean": {
+   "upstream_blob": "dd9e4d6246178ffb0d4d45c75a5d788825f7590f"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/LinearAlgebra/Dimension/Submodule.lean": {
+   "upstream_blob": "f267e8e4bb6cbdb0f55ca0e456a137146570e9e8"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/MeasureTheory/Measure/FiniteMeasureExt.lean": {
+   "upstream_blob": "1c132c6b0d64d8f05d2d47cf41545cd676215ada"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Topology/Algebra/ContinuousMonoidHom/Polish.lean": {
+   "upstream_blob": "9b1b9022bf1ce63a77dcf3b27c9f12e73ce5ac64"
+  },
+  "PhyslibAlpha/Mathematics/TauCeti/Topology/Algebra/PontryaginDual.lean": {
+   "upstream_blob": "4e00889aed84054d12ea58dbb21ed671bb78cd22"
+  },
+  "PhyslibAlpha/Particles/QED/Basic.lean": {
+   "upstream_blob": "9bbeff51e99ffea5c501779c0e51fe913f79d7db"
+  },
+  "PhyslibAlpha/Particles/QED/Fields.lean": {
+   "upstream_blob": "56fc75a1ab9a8d98e044cc98e57a5f17df3b846c"
+  },
+  "PhyslibAlpha/Particles/QED/GammaMatrices.lean": {
+   "upstream_blob": "e53b4b4e12d3420eb29878c4355001d98d0043fd"
+  },
+  "PhyslibAlpha/Particles/QED/GaugeInvariance.lean": {
+   "upstream_blob": "4fac038cec86d3735fc9722aaa0d0ba5b70695ce"
+  },
+  "PhyslibAlpha/Particles/QED/JetCompleteness.lean": {
+   "upstream_blob": "6b8ac5ce02cbc901f5278b5f6f68f868adc22ae2"
+  },
+  "PhyslibAlpha/Particles/QED/Lagrangian.lean": {
+   "upstream_blob": "1b305f43792ecb5c3e6626ad7e3b90d036c4d3dd"
+  },
+  "PhyslibAlpha/Particles/QED/LorentzInvariance.lean": {
+   "upstream_blob": "bc7cae55e3f5618e8eefa8223c4fb83980c984ac"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Algebra/Derivation.lean": {
+   "upstream_blob": "799a05e9ced30118b5449887c251f554fd6aa1ad"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Algebra/Statistics.lean": {
+   "upstream_blob": "cd0cdd908f4100a13730c55eff4af0ddf522950f"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/GNS.lean": {
+   "upstream_blob": "ddfa47bea82d0d367831457664e42d7869e4e131"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/OrderUnit.lean": {
+   "upstream_blob": "7e83d97f9a42853907323e5e9dee5afc33004846"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/Stinespring/Dilation.lean": {
+   "upstream_blob": "86028ffe8e328fdf85a98dd4cd1f7e2b8d6533bb"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/Stinespring/Kernel.lean": {
+   "upstream_blob": "41043dc160036cefb65e0a7aa2fdbdbda78fea88"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/Uncertainty.lean": {
+   "upstream_blob": "958cc2a50b8d4af6b5fe8c95e97bce747eedd014"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Channel/Basic.lean": {
+   "upstream_blob": "70fce38380ea53886a1cbca65383f8c2f0bb5be4"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Channel/Normal.lean": {
+   "upstream_blob": "d7e44f8b61fb9eab102dc4f6b646dd847a578da2"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Channel/Operation.lean": {
+   "upstream_blob": "debbdbcbad6f67499d889c38d857688bcae14a0b"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/Basic.lean": {
+   "upstream_blob": "79ec909fb1110cc8909e682cc48c0d59fc90bbdb"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/BauerSimplex.lean": {
+   "upstream_blob": "4779b2d41dade2cdbfff775634a13a3be05da3bb"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/BoundedMeasurable.lean": {
+   "upstream_blob": "520b8cf7ae18c18c5e2febe3b32c7c2258fcb428"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/Channel.lean": {
+   "upstream_blob": "b2704c7784370c2c0db2b999531581f01faf0c58"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/EnsembleRefinement.lean": {
+   "upstream_blob": "63d07067def0298618720343ebc1d3057626df38"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/FiniteSystem.lean": {
+   "upstream_blob": "1902d29b95561da54d4b54f3c22cb8a6c54bf06d"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/LatticeObservables.lean": {
+   "upstream_blob": "75c4a05f53640b5ad13ef0f61477448b68686a17"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/NormalStates.lean": {
+   "upstream_blob": "2883b15122d76f8393b60ad9bc8f82676b03902c"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/PureState.lean": {
+   "upstream_blob": "90de2048f27644e7e16d7181336065d877c78ddb"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/SimplexStateSpace.lean": {
+   "upstream_blob": "f62c4067bae3f4ffb0402229cf9642c3c9d558e5"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Classical/UniqueDecomposition.lean": {
+   "upstream_blob": "f1c1feea9b60fc76c6dc730c5bb3c57677c05bda"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Dynamics/Generator.lean": {
+   "upstream_blob": "6e26845e291264ac6bcc391f0f320017b5d35e95"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Dynamics/GeneratorIsDerivation.lean": {
+   "upstream_blob": "ae792e2d843666decdd72e82eaf3e11b49cdd84c"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Dynamics/OneParameterGroup.lean": {
+   "upstream_blob": "5c2f1ebddce0c6e3c05cc2b5f6e4ca46094205a3"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Effect/Basic.lean": {
+   "upstream_blob": "2a29a4ba4dd2b13881d46545012b1b64d9360ac8"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Effect/Complement.lean": {
+   "upstream_blob": "3e8fc6e00fa4ebabe40959f14b4a854c4ab093d0"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Effect/Convex.lean": {
+   "upstream_blob": "d11cbfbd92c4dbf97d73c8ef85e38531c7f3896a"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Effect/Interval.lean": {
+   "upstream_blob": "08fa74848cb104e37153fd672e32769ecc1ad269"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Effect/Metric.lean": {
+   "upstream_blob": "bdd11e307dd312caf4aeb5fb99915ee31dee0513"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Effect/Sharp.lean": {
+   "upstream_blob": "d4ffd3d02a48abbf80d4a588521a38660e61a8a4"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/JointSpectral/Basic.lean": {
+   "upstream_blob": "5d7983d8b87e16ba46c57c02b2547530e7c54ae0"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/OrthonormalMeasurement.lean": {
+   "upstream_blob": "3f02ca990d011e5ddbf4f39aa03c53472176d13b"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/State/Density.lean": {
+   "upstream_blob": "55c42d7799b313beaa6c15c0aae23de6c7333888"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/State/DensityUncertainty.lean": {
+   "upstream_blob": "18717ccb80f50d3681f9fbd32a7ec7584225c2c0"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/State/Vector.lean": {
+   "upstream_blob": "01b401605f477f5bbc0e4333794d7b8c7edf9ec7"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/State/VectorUncertainty.lean": {
+   "upstream_blob": "b1f21a2386ed6fbc72c9128c242502ace946f076"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Trace.lean": {
+   "upstream_blob": "b20c5cd20a7aa3184694724723c71702d7abdba5"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Banach.lean": {
+   "upstream_blob": "38569dbf9f2cd91e4ef411a1f858cff140dd3458"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Basic.lean": {
+   "upstream_blob": "70be54c64d4c3294660605a72d99f32918dcadd2"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/GeneralIdeal.lean": {
+   "upstream_blob": "3b51a8fba6ac925a6b7f05d2f7c7a696d0541d18"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/GeneralProduct.lean": {
+   "upstream_blob": "ca8b43299f7c06fc66a39784f658305a3157c556"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/HilbertSchmidt.lean": {
+   "upstream_blob": "1afb5f72e84ec173800ef61d36f00f495c13f281"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/IdealNorm.lean": {
+   "upstream_blob": "0fba838d2dd94b384cd684739962777934287887"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Pairing.lean": {
+   "upstream_blob": "10c0b6182a5e5b692d6bd4badc8753b22cdd1a01"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/Polar.lean": {
+   "upstream_blob": "8a4b0b20a615f633bd0b6447e631c26e3faf4810"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/RankOne.lean": {
+   "upstream_blob": "a5b2ce160b9a0e4826f07e940db1ee5e82ac4fc7"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/TraceClass/TraceAlgebra.lean": {
+   "upstream_blob": "81e70aff159b87e7d6697cde02853d9a1e9d77f7"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/AnalyticVector/Basic.lean": {
+   "upstream_blob": "4b845d78d38b4593e728f551ade7030f7a2ff62e"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/AnalyticVector/Local.lean": {
+   "upstream_blob": "0a5f5b21595ceed97e566b02e2f773349585df63"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/AnalyticVector/Nelson.lean": {
+   "upstream_blob": "137ce88d38e3feab35da9755e3313a0fba465721"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Basic.lean": {
+   "upstream_blob": "0e8de7e061c63db1f1fc8c10d12a7d122778d8f7"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/BoundedIntegral.lean": {
+   "upstream_blob": "38d4d7e7143cd41289e2e003419d3e7b2e47a01a"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/BoundedIntegralAlgebra.lean": {
+   "upstream_blob": "9ff1a1dd8a985c64df720da367d3e1429b4e4127"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/BoundedIntegralCommute.lean": {
+   "upstream_blob": "269272642bf45de3c4c04ad5f931b07b95b7a791"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/BoundedSelfAdjointData.lean": {
+   "upstream_blob": "ecd0cbd615533a8ad7cae1d54c4f74df6987ec83"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Cayley/Basic.lean": {
+   "upstream_blob": "453d78b45305f7b678862272cb17480c784d55ff",
+   "sha256": "c776360c2972930957ed7c965eecff166e9511e3b799c91bf9ca5cb93a90b969"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Cayley/Certificate.lean": {
+   "upstream_blob": "27d171874fbc82df4b20cf2b240f2eb2faf6ff23"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Cayley/Inverse.lean": {
+   "upstream_blob": "5d135656205213c4d01050660dfbed57c7d1150a"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Cayley/Measure.lean": {
+   "upstream_blob": "90dc133e9f122f384c18c706d858b269f92941ab"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/CayleySpectralData/Basic.lean": {
+   "upstream_blob": "e493a2d50c8d2e0225b04a0ec9a16ea92fc52d8b",
+   "sha256": "d2915e6996cd57d80644a7d9e87a56b4ab52aae1a736595a81fb8c5a8b158be1"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/CayleySpectralData/SpecTheorem.lean": {
+   "upstream_blob": "d3eb818deec007b4aa78a699a661beaf0e7d6cf2"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Conjugation.lean": {
+   "upstream_blob": "96f12d7546ae3bbcc97dda3c833dd3dfb0dddf13"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/ContinuousCalculus.lean": {
+   "upstream_blob": "8fd65b42c60d8c73a2eb19cc33aa2ac01275a9e2"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/Closed.lean": {
+   "upstream_blob": "7249405f8dab037c9704d14e04fa67364e376ad3"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/Defs.lean": {
+   "upstream_blob": "0678d4aed74d097cda21fe92ffa182b96fdf1768"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/Smul.lean": {
+   "upstream_blob": "684c58c475c2f3e256f2055d55e52c16141e1d90"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/WeakCompact.lean": {
+   "upstream_blob": "a3031515ec995a73e9d8b4bce2c5ddf661aad6d1"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/EssentialSpectrum/Weyl.lean": {
+   "upstream_blob": "f641647807885a9c9983f085016bd55d7c0c8d29"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/CandidateGenerator.lean": {
+   "upstream_blob": "cb34a95bb0c078b51f113aa776223f9090e636e6"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/GardingVectorWitness.lean": {
+   "upstream_blob": "6f8b1d0a8a89fda9f4dd5a798dfca8d51f672351"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/GardingVectors.lean": {
+   "upstream_blob": "7e21acf93083f13051d390b4100933bd4046c557"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/GaussianKernelGrowth.lean": {
+   "upstream_blob": "b572eca43be29da80b3ab355ca959c6be04b1284"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/GeneratorInvariance.lean": {
+   "upstream_blob": "57c3cfe0ba6205e272cc710a09c653adefabfdb2"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/GenericGardingKernel.lean": {
+   "upstream_blob": "d3aadbb7e31e04b86995f270300eaca9cf6650ed"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/IteratedKernelGrowth.lean": {
+   "upstream_blob": "6f26d780bad40f7dd419e4c08eb09b4eba834477"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/StoneGenerator.lean": {
+   "upstream_blob": "961071ddb3b630868f93125ee3004b3f7e004e00"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Existence/StoneReconstruction.lean": {
+   "upstream_blob": "37fe9a326118232b42d2c1d0db5144eb0d810671"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Flow/Stone.lean": {
+   "upstream_blob": "2aba5217bc166c5e4b95d75196db82796bf90307"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Flow/StoneAPI.lean": {
+   "upstream_blob": "e64b591638857f6245c5676a0f8e7dc0e4a93b36"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Flow/StoneInvariance.lean": {
+   "upstream_blob": "e73b23fabc8b178ed6f9f3b744d19317bfa50a86"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/RealAnalytic.lean": {
+   "upstream_blob": "e3d521b102a6b19afed1453d6518fa441a017757"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/ScalarMeasure.lean": {
+   "upstream_blob": "0909cb14149ff79ab62072459437affc57e73ec7"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/SelfAdjointSpectralTheorem.lean": {
+   "upstream_blob": "a95a1b4ac49fe02701d6cc0cfd6b61b11b2a1405"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/SpectralIntegral/Construction.lean": {
+   "upstream_blob": "45422b36a7a9ad7ebeaa55f40a88a6ea746c2b89"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/SpectralIntegral/SpecTheorem.lean": {
+   "upstream_blob": "3f9f126f4d196dafbcb3d5500407df3116586d62",
+   "sha256": "6b453e302fa7ea37c7fa6d53c74f025f4d4a6af498ede3aa2046fcb9ce614904"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/SpectralPointMass.lean": {
+   "upstream_blob": "933edf36ac472951145a877ea175e491f26f7b33"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/StarHomSpec/Commutant.lean": {
+   "upstream_blob": "55ff4cf693c38d53fd8f10d7e2accb1d7aa1a09e"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/StarHomSpec/Functional.lean": {
+   "upstream_blob": "da50c4c21eb0ba89ffaa7fdb2c0fd6d4ac62e288"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/StarHomSpec/SesquilinearForm.lean": {
+   "upstream_blob": "5fa7d2a8fe2a2d363aba0d4b0a307c60eb0e3d4e"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/StarHomSpec/SpectralMeasure.lean": {
+   "upstream_blob": "619182597b27b41c6911ef1a12723a41ae484300"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/Stone.lean": {
+   "upstream_blob": "589f36498ec0501d74c6fc0c0862889170e98550"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/StoneUnitaryGroup.lean": {
+   "upstream_blob": "e794ffd65b28b26b66c4f850eab5aad5a4ad0dbd"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/UnitaryInfra/SesquilinearForm.lean": {
+   "upstream_blob": "b65a48489c10f2edbd273cd54298445e18314daf"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/UnitaryInfra/SpectralMeasure.lean": {
+   "upstream_blob": "797f8044320b8e343e23bff57902a0a354e1013d"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded/WeakIntegral.lean": {
+   "upstream_blob": "7d2891c1d211f0f8c28f943e888d78e335cbc1ba"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Basic.lean": {
+   "upstream_blob": "9490197ea38778fbd114c9301cb24f53e468f010"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Conditioning.lean": {
+   "upstream_blob": "86640e4ecc9a87cb8ed7950b0237072899ea8a6d"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/Basic.lean": {
+   "upstream_blob": "91e71145a4e0b59bb4a45300f87092a7261a878a"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/Dynamics.lean": {
+   "upstream_blob": "99463677bd5b114b2ce73b451657c31baa8f3011"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/CFC.lean": {
+   "upstream_blob": "911edebd209b6da5a476158b877d0231d476b24c"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Closed.lean": {
+   "upstream_blob": "1c540ce916df7f4d9da85ef95f7f6b2753559526"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Inherited.lean": {
+   "upstream_blob": "101a2de67207d2c9a0a45d2dcb54f35038f66411"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/PosInvertibility.lean": {
+   "upstream_blob": "fa43d5c349608aeb93af2278972b41d737335c85"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Spectrum.lean": {
+   "upstream_blob": "0da972006a8a74c0dbbe9cea0c40196cedeb4300"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/SqrtUniqueness.lean": {
+   "upstream_blob": "f77d476b6c83ae5272fa10bba3f7bcae5bf793fd"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/JB/GeneratedByOne/Uniform.lean": {
+   "upstream_blob": "f4084819bb2c0085f602f0f1db8812b161bf782a"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Lueders.lean": {
+   "upstream_blob": "120adf88909c1c4f57c1b20eef6d840fc97666dd"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Observable.lean": {
+   "upstream_blob": "1a8aa0f8303df8062e2d73e55893cf5c4075efd3"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Operator.lean": {
+   "upstream_blob": "fa992c9da4a194eb7e74276a36783311036670cc"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Power/Associative.lean": {
+   "upstream_blob": "c218dd948ada56451e47f2730da9c22ef092f7ad"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Power/GeneratedByOne.lean": {
+   "upstream_blob": "a537e8d41d56eff3dcffee4b3b7bea8949fb8593"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Power/Ring.lean": {
+   "upstream_blob": "70e4f69ee518dfbed765c255092fe06e408ab9c2"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Quadratic/Order.lean": {
+   "upstream_blob": "0bf7ef6533dae1ecfef8384f89f32a22b5e8d137"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Measurement/Basic.lean": {
+   "upstream_blob": "737e4564ad7d8bedff3df9182a5fbd92dab18341"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Measurement/BornRule.lean": {
+   "upstream_blob": "b4c0545f398bd9db4f7c25aa3b399c93a3b2331f"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Measurement/EffectValuedMeasure.lean": {
+   "upstream_blob": "f76df64fd3e95915d549ec8ce3c0d2cfe93081c6"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Measurement/Finite.lean": {
+   "upstream_blob": "21dc26481e54478e28e5fcd382c5dd8be4adbc04"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Measurement/Pushforward.lean": {
+   "upstream_blob": "3653856624866216af372010583a9eaf34df3ea0"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/OrderUnit/Archimedean.lean": {
+   "upstream_blob": "2013a357ca152f6892d6da6cfb716eee02ca3e34"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/OrderUnit/Basic.lean": {
+   "upstream_blob": "21e8069089174b267646e68111759040ca4c6df8"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/OrderUnit/Cone.lean": {
+   "upstream_blob": "153c93886d4c22e8c83a6357f1888bf1f1295c35"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/OrderUnit/Lattice.lean": {
+   "upstream_blob": "04c2b6c963776e49fe9c017b72ff0562d89073f0"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/OrderUnit/Normed.lean": {
+   "upstream_blob": "028e7c20ce8f28efca02babcdafd127fbfd4f7ef"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/OrderUnit/PositiveDual.lean": {
+   "upstream_blob": "de53bcf4cf55adcecb888e3fb2ef5a846df57783"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/AlgebraNet.lean": {
+   "upstream_blob": "62861b4cf5b2ac5ece42d677103c43046443c0f9"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/Limit.lean": {
+   "upstream_blob": "aa552a5fb940633fad4b6aef9a677a5ebb59ebc4"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/State.lean": {
+   "upstream_blob": "3adb6de34f565a045a6ef040e65d70054bf35df5"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/AbelianSpectral.lean": {
+   "upstream_blob": "d85400cc17e12dc11eb77ad95d03f26158e62cb7"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/Bands.lean": {
+   "upstream_blob": "1ea2d14c2c1739828af5898f895061efd597a18a"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/Commutant.lean": {
+   "upstream_blob": "d048f178327caddc51ee394e8b55bda65fbdae3d"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/Floquet.lean": {
+   "upstream_blob": "3f2a116bc5240a796f3505f5b1957378e038f2f1"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/Koopman.lean": {
+   "upstream_blob": "34739b707f27d0d30d8fb3f40f58003decdfd616"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/MomentumSectors.lean": {
+   "upstream_blob": "c4d44b5cca0fa9a0318d66b80c8af11be405ccfa"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/Orthogonality.lean": {
+   "upstream_blob": "9b9d844a9d90c76477c41cceea56b81478c2dfda"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/PointCovariance.lean": {
+   "upstream_blob": "c3e216b784211a2f90228d3d0bce93c8b3eb477c"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/SectorReduction.lean": {
+   "upstream_blob": "a3f8f3325cf18f85dcc976c88b15f57d59913fbe"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Representation/VectorMeasure.lean": {
+   "upstream_blob": "7699acf682b0d39d1668ac102af647da5c8ddf4d"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/GNS.lean": {
+   "upstream_blob": "dc6e5b4d26eb82f69abff35928b833d9fb81b1d4"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Invariant.lean": {
+   "upstream_blob": "b12038c6dadd1f5c21a3a8cf72aa76b57208c005"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Jordan.lean": {
+   "upstream_blob": "c4d90aa7956d92cb428370cb070e686db20c3221"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Lie.lean": {
+   "upstream_blob": "6852e37365727930fd2f480d4028cc4746d680ae"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Observable.lean": {
+   "upstream_blob": "bf4b713f2a7618f79da64f6c61fa4404d0ebe0f5"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Restrict.lean": {
+   "upstream_blob": "190a393a27b9ccdc9e247af2b1b7860e6f70e473"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/SelfAdjoint.lean": {
+   "upstream_blob": "ddd87d324559baf5f1a3ebe99f0c31fa05dc5563"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/StateUncertainty.lean": {
+   "upstream_blob": "bac111d1cd83dd453381ebaa85c697071c308aaa"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Statistics.lean": {
+   "upstream_blob": "a976a9b1e1c19b08cae676b338c4c2e40cc5b6b1"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Traciality.lean": {
+   "upstream_blob": "ca4fe638e12d66098535e02430e5f2da07e3e4e8"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/State/Basic.lean": {
+   "upstream_blob": "9f1bd3b6c9862801cf2a82599ef28418bb1f6fb2"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/State/Convex.lean": {
+   "upstream_blob": "cf18cbdefc3c9ef26e8614329d9c85c2131ddb37"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/State/Metric.lean": {
+   "upstream_blob": "c6e46ac8018c5d2384600e430228e3bcea774030"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/State/Separation.lean": {
+   "upstream_blob": "2268ba84528cee6bae3fcbcbf39a7e7a907e3103"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/State/StateSpace.lean": {
+   "upstream_blob": "4901eb46403cb46810fd776c85d79e4c20e39897"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/State/WeightEquivalence.lean": {
+   "upstream_blob": "5f01055d8e928bbe842fefb115a07558834d1f3e"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Weight/Basic.lean": {
+   "upstream_blob": "1bf78b7af5ac9ae1a0b572bd9f11d92c8eb682ab"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Weight/Continuous.lean": {
+   "upstream_blob": "76b009763b20d992f796982dcb06f01985f6e0e7"
+  },
+  "PhyslibAlpha/ProbabilisticTheory/Weight/Extension.lean": {
+   "upstream_blob": "e38cc5a02c4164427766c22c42771ceee912fc2a"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/Addition.lean": {
+   "upstream_blob": "13ff8c9c063a8989a8079d40768b54904835b30f"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/Basic.lean": {
+   "upstream_blob": "19227a622c423a7d66faec22f73e3249ce44d5db"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/ClebschGordanCoefficients.lean": {
+   "upstream_blob": "502981b991544f757c8d82545d921f71f91f5c49"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/ClebschGordanFormula.lean": {
+   "upstream_blob": "fa36bf072c4f2aaaeb047b8f934a2890192ab01f"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/CouplingSchemes.lean": {
+   "upstream_blob": "933c258a6a5c7b8010adfb3e44cf875ed157a508"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/MultipoleSumRule.lean": {
+   "upstream_blob": "47c9399bfb173322c5b4e38bcbed038d6291a416"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/NormalizedBasis.lean": {
+   "upstream_blob": "a9b2b633d6c0e0285aa283daf7f1729ae34243d1"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/ProjectionTheorem.lean": {
+   "upstream_blob": "c871b2f030c79ad4e8a24b3b36c10941b0d46761"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/SelectionRules.lean": {
+   "upstream_blob": "027ff3998eaa1a1780c2e52d6c89512629f91747"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/SixJ.lean": {
+   "upstream_blob": "c099e723e970d6612b7fb9805d0090dcdfbe2fa2"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/SixJSymmetry.lean": {
+   "upstream_blob": "43f319f8f53f428c611749d391327ee84422f166"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/SpinOrbit.lean": {
+   "upstream_blob": "c99f99ca9bb60e1c07b0cf4c64950754a5072bc1"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/Wigner3j.lean": {
+   "upstream_blob": "7ad71a3e16c485cb894bfd3ee027d668344e7357"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/Wigner3jRational.lean": {
+   "upstream_blob": "809cffc7308128888fad392b0283e903d795b979"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/WignerEckart.lean": {
+   "upstream_blob": "c01102313786ef82ea770a9aef64fb0135a446b6"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/WignerEckartIrreducible.lean": {
+   "upstream_blob": "b248b7a38b4edad627f9964b06ce04f1fe774b09"
+  },
+  "PhyslibAlpha/QuantumMechanics/AngularMomentum/WignerEckartNormalized.lean": {
+   "upstream_blob": "a3cd934a09774658da3fb3221885efff4a952f65"
+  },
+  "PhyslibAlpha/QuantumMechanics/Blackbody/RayleighJeans.lean": {
+   "upstream_blob": "4d38b35912002abcc481bbdc76301dad85acb510"
+  },
+  "PhyslibAlpha/QuantumMechanics/HilbertSpaces/FiniteTarget/Operators.lean": {
+   "upstream_blob": "b5d8e1696b06b94ee16d0b4765388ec911ff10ae"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/BoundStatesL2.lean": {
+   "upstream_blob": "81874e03f3f74a7dc0e59b5cdb5e2ae2a482ff09"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/Degeneracy.lean": {
+   "upstream_blob": "4ea6f96f49d85629db50a86d2249382b6add8a22",
+   "sha256": "a4519fdf089cc724386ddde498c26d19556cd3331379c0323e44d9e1112772c6"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/Eigenfunctions.lean": {
+   "upstream_blob": "4685212d1adefbc5caf90e7a2563b4ed4c627453"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/FineStructure.lean": {
+   "upstream_blob": "8ad7f610a8681070e38e20769272ff61e87a409a"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/PauliSpectrum.lean": {
+   "upstream_blob": "c345e8afe84d848eb42d604699f7d7fb40cfd819"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/PolyBounded.lean": {
+   "upstream_blob": "da48a1bb1fdb80cb7743665f76239acd456f067f"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/RadialCompleteness.lean": {
+   "upstream_blob": "624fa6be13e836fa80da240bb62695bc1098ea8c"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/RadialFunctions.lean": {
+   "upstream_blob": "13e50f3f08cfb0be0ecfb02ef05de4901be2b100"
+  },
+  "PhyslibAlpha/QuantumMechanics/Hydrogen/RadialQuantization.lean": {
+   "upstream_blob": "aeb5022bf09a06cf9348e8f5c745e893f0c5c891"
+  },
+  "PhyslibAlpha/Relativity/Bispinors/BispinorMatrix.lean": {
+   "upstream_blob": "d2754e61f5741ade2cf918273bbdf8b1b92ee760"
+  },
+  "PhyslibAlpha/Relativity/Bispinors/ComplexifiedAction.lean": {
+   "upstream_blob": "95421e3e9db422e51a043bd0183c0b3e052cf5d2"
+  },
+  "PhyslibAlpha/Relativity/Bispinors/MetricPairing.lean": {
+   "upstream_blob": "7d3118ae739a8cb5091280d95525820bf602ddb4"
+  },
+  "PhyslibAlpha/Relativity/Causality/LightCone.lean": {
+   "upstream_blob": "d3228e37011d28deff5f60e9d272f2e33e35ac63"
+  },
+  "PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean": {
+   "upstream_blob": "6ac37f57328a7a15ae785f778243be5b2d71dd04"
+  },
+  "PhyslibAlpha/Relativity/Fermions/Weyl/Metric.lean": {
+   "upstream_blob": "533a0aa55557f20286c254f818845ff98a095368"
+  },
+  "PhyslibAlpha/Relativity/Fermions/Weyl/MetricPairing.lean": {
+   "upstream_blob": "2ab9402b8e2e2016e1017901e7a8dcabbd766a24"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/Basic.lean": {
+   "upstream_blob": "1226bb80f60b46bb8566392299f131dc9152a398"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/Christoffel.lean": {
+   "upstream_blob": "b73bf08e2374b21eb0679dfbf06cacbcf83b5943"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/CovariantRiemann.lean": {
+   "upstream_blob": "1cde203f6efc3b340760a97982184094c99f929e",
+   "sha256": "a9736cd30321a8cf38c398ab2e98b32f4236cebca7d20474e031c0995ba3e469"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/Einstein.lean": {
+   "upstream_blob": "84db35ac2d1cc72e1758f984caf59d732124abfc"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/Hessian.lean": {
+   "upstream_blob": "48c93c2b9bdc5a28a4f4d0a18a54facc622d6e93"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/Kretschmann.lean": {
+   "upstream_blob": "fddf851178c34e8a3d68cef261dcf765681a0466"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/MinkowskiDalembertian.lean": {
+   "upstream_blob": "f4736127a82a92670fd3dcebfc412bd17b6fde40"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/Ricci.lean": {
+   "upstream_blob": "00b025694f47d3f59830d202516430d53034caf1"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/RicciScalar.lean": {
+   "upstream_blob": "bc5da3f18c00494cc82a17db8633d0af4f4ccb54"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/Riemann.lean": {
+   "upstream_blob": "8e839b61f93ffac651f3e9eff9fa02c66b262fb0"
+  },
+  "PhyslibAlpha/Relativity/General/CoordinateMetric/ToRiemannTensor.lean": {
+   "upstream_blob": "85369f41219d0f8bbe88a93ffb6891d4b41e6bfc"
+  },
+  "PhyslibAlpha/Relativity/General/Einstein/Basic.lean": {
+   "upstream_blob": "0cef51872a11c426d659dafafa04274d633bc979"
+  },
+  "PhyslibAlpha/Relativity/General/Einstein/OfRiemann.lean": {
+   "upstream_blob": "85ed8a190b359f46942d8ea169ea07d858c00bb7"
+  },
+  "PhyslibAlpha/Relativity/General/Einstein/Trace.lean": {
+   "upstream_blob": "6647765dd2d6db9268328bd3bd01c3d6b232ccc0"
+  },
+  "PhyslibAlpha/Relativity/General/Einstein/Vacuum.lean": {
+   "upstream_blob": "f9fb85b216af9556af52b1fa9695fa93c332f537"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Basic.lean": {
+   "upstream_blob": "16cefb4fcb706d9927945b26bcb3282cd7794fd8"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Conformal/Basic.lean": {
+   "upstream_blob": "28fe4249a9e9363a84fc74a58d98d8535eed913c"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Conformal/Christoffel.lean": {
+   "upstream_blob": "ecfb6c0c43b32ee6f206005df77bd8953a5c095e"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Conformal/Einstein.lean": {
+   "upstream_blob": "7725aaae164a9854e9e21579e0eaee0ab17b715f"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Conformal/NullVector.lean": {
+   "upstream_blob": "9c6bf4958b1e6f0113560766e643fa3c57357816"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Conformal/Ricci.lean": {
+   "upstream_blob": "ba9c7b0f782f8c041a9853af36a8f67e1a701035"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Conformal/RicciScalar.lean": {
+   "upstream_blob": "08801394f70dafa6f0beaf6139ed9c58bfee3ac2"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/CovariantRiemann.lean": {
+   "upstream_blob": "47d96973645db60d71defa58dc10d11ff223190c"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/Basic.lean": {
+   "upstream_blob": "c39dcdf9bfe80cc93c5b893b1e56494c03686fd8"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/Christoffel.lean": {
+   "upstream_blob": "a42a38fc607efa6350360514e09bd66e0a87ecf0"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/EinsteinCurv.lean": {
+   "upstream_blob": "866d36388f4505892c1f7fc2c2bdffa6d78d7e83"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/EinsteinVacuum.lean": {
+   "upstream_blob": "32fe62cb4a64b1f263704896a5ac4e78bfa589f2"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/GaugeTransform.lean": {
+   "upstream_blob": "9771195d1ed41a07679d85b1b2509431b063a715"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/Linearity.lean": {
+   "upstream_blob": "c2b755ac1153bd1a7e26c5efd261f995297df903"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/LorenzGauge.lean": {
+   "upstream_blob": "f46e810bd0dd79852e74cf15a55aa227b76b3588"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/NewtonianPerturbation.lean": {
+   "upstream_blob": "309d725b36c0a1d37353e6d373f798e84df00e19"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/PlaneWave.lean": {
+   "upstream_blob": "0bfedd914253edd9a443be47ccd3fc72fe798ee8"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/RicciCurv.lean": {
+   "upstream_blob": "9233ac2dd8c86b96d1835b28f30abc07a1f714ff"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/RiemannCurv.lean": {
+   "upstream_blob": "a599b86347d7f47036a79af340fd1a5ce568e731"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Linearized/TraceReversed.lean": {
+   "upstream_blob": "cc94eb61f3cfdc5a41ffc37929c33e8dc1e99246"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/ReissnerNordstrom.lean": {
+   "upstream_blob": "4b0f27923113ae8a205ca063e8ae1e9762d60ba2"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/Basic.lean": {
+   "upstream_blob": "f9f97b6e3b510d9d67ff1a79297d206968de34e9"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/Christoffel.lean": {
+   "upstream_blob": "ef527dedbb5d26823c1abc33f6039a2f477adcdc"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/ChristoffelDeriv.lean": {
+   "upstream_blob": "62622452f30318c100d90b3c00f0764e89d31169"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/CovariantRiemann.lean": {
+   "upstream_blob": "c60afdf47d0c6f0e109456266b3c3ce1cfbccfd3"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/Derivatives.lean": {
+   "upstream_blob": "e031bed136b68ca3c991764b42c7df44e2f3a552"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/EinsteinCurv.lean": {
+   "upstream_blob": "0cc9ca322381a69b14ab5191dfcbbf5c7066e0ed"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/Kretschmann.lean": {
+   "upstream_blob": "46cfee35470bf7328899673df9292c45cefe92a7"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/KretschmannValue.lean": {
+   "upstream_blob": "ed70a5d7bc371b1fc723b01d5a10a6b168e9e14f"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/ReissnerNordstrom.lean": {
+   "upstream_blob": "dfdbd835246e8d1e8286d4fe0a29c55ffa9c2d57"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/ReissnerNordstromDeSitter.lean": {
+   "upstream_blob": "cdf79d1cc3dba8394c334ce65cc3fe84d4cc32c1"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/RicciCurv.lean": {
+   "upstream_blob": "3c05f5856821b18886ffb90ab821f98e8967964f"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/RiemannCurv.lean": {
+   "upstream_blob": "342e90d17c6658dccc9784dbed8b26d93caaaa00"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/Schwarzschild.lean": {
+   "upstream_blob": "07735ecbab4db82b059e5dfc53fa6514eb682dcb"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spherical/Tables.lean": {
+   "upstream_blob": "b89b220303d4749b2d3e081179af7d3b7d5773cd"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Basic.lean": {
+   "upstream_blob": "33093e5e307d2254e1c7f7f990fd522209c139e7"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Christoffel.lean": {
+   "upstream_blob": "60bc3732edd976129999e548a3c6610abfe93df6"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/ChristoffelDeriv.lean": {
+   "upstream_blob": "248ab9caa7ceb04f81e618cc1389af9c30a290a2"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/ChristoffelTable.lean": {
+   "upstream_blob": "ecf4e4fc8db9bd371fb59e666b17a68cd9a900f3"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Coordinates.lean": {
+   "upstream_blob": "6ec20d5556af13014bec35b08bebc4bed9058e28"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/CovariantRiemann.lean": {
+   "upstream_blob": "a86446846fcaa911012d76bae9c64f983f41bba3"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Derivatives.lean": {
+   "upstream_blob": "8fea77379116f1bb55b558a88b6e7a561f6a40b0"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/EinsteinCurv.lean": {
+   "upstream_blob": "8fc55a0aab3da998d5ba42c5f4e0ca28bce62b6c"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Kretschmann.lean": {
+   "upstream_blob": "c1a6733ef4eb95e33eb6c759e862262bc7396383"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/KretschmannValue.lean": {
+   "upstream_blob": "e2ac3291a4762d20f6f8f504f3b8015fd65c80ed"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/ReissnerNordstrom.lean": {
+   "upstream_blob": "06626950e61453c4910f64d65a45aaf4ea12dce8"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/RicciCurv.lean": {
+   "upstream_blob": "e031fe693f219ead4ec34f61afea7eb8796d2f07"
+  },
+  "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/RiemannCurv.lean": {
+   "upstream_blob": "fdf5b1a920e7e52065c5f8fe7e96756684482f50"
+  },
+  "PhyslibAlpha/Relativity/General/Ricci/Basic.lean": {
+   "upstream_blob": "db187a3da3c2c5cb0e0060c18f15516a5d80e081"
+  },
+  "PhyslibAlpha/Relativity/General/Ricci/OfRiemann.lean": {
+   "upstream_blob": "9bfd72c5de86556b0cd5fc844be85239d79aeb1f"
+  },
+  "PhyslibAlpha/Relativity/General/Ricci/Scalar.lean": {
+   "upstream_blob": "c14d918992c961f7ab6b78a69e6f9cba862b68f4"
+  },
+  "PhyslibAlpha/Relativity/General/Riemann/Basic.lean": {
+   "upstream_blob": "1f317bddfcab1d268af049b0446cb23ac2c51839",
+   "sha256": "04d3e396df7eaacf2ed45b3b983033aba4aad14d3213610ce409a1054209261d"
+  },
+  "PhyslibAlpha/Relativity/General/Riemann/Kretschmann.lean": {
+   "upstream_blob": "5421f7270021a0a182db36db891337843b3a0429"
+  },
+  "PhyslibAlpha/Relativity/General/Riemann/OfConnection.lean": {
+   "upstream_blob": "ea236a68d1ceb4f565e87355f47912a77fed80a1",
+   "sha256": "9d11bd741a7a00c1b70227da362c828ed0d40ad4c7effc6acaae846b6ac4665b"
+  },
+  "PhyslibAlpha/Relativity/General/Schwarzschild/IncompressibleSphere.lean": {
+   "upstream_blob": "a2dd09ac2d67c493431451bda70e310bac0fdb5f"
+  },
+  "PhyslibAlpha/Relativity/IsLorentzDeriv.lean": {
+   "upstream_blob": "fc49fc249d21d74e6a0fa46e38eea3e8c307446b"
+  },
+  "PhyslibAlpha/Relativity/LorentzGroup/Basic.lean": {
+   "upstream_blob": "86ae46fef7bdd33db75060cbdbaad54653c478c8"
+  },
+  "PhyslibAlpha/Relativity/LorentzGroup/Boosts/Axis.lean": {
+   "upstream_blob": "2b13dd03fba5f67f6ee2e230c8629d8959edee49"
+  },
+  "PhyslibAlpha/Relativity/LorentzGroup/Invariants/CentreEigenspace.lean": {
+   "upstream_blob": "f68ea9384c6d4589da829ce55158e608849fb041"
+  },
+  "PhyslibAlpha/Relativity/LorentzGroup/Invariants/Reynolds.lean": {
+   "upstream_blob": "750e041d305ecc974afa7395721a1060ac1ab5ed"
+  },
+  "PhyslibAlpha/Relativity/MinkowskiMatrix.lean": {
+   "upstream_blob": "e7db00c6f1f94cb2f45fa3fa62db996698696fe5"
+  },
+  "PhyslibAlpha/Relativity/PauliMatrices/Anticommuting.lean": {
+   "upstream_blob": "a99bb9666e22b8c2848a5fa34f769fa1766dc29a"
+  },
+  "PhyslibAlpha/Relativity/PauliMatrices/SelfAdjoint.lean": {
+   "upstream_blob": "defeeb0bba07bf69a2b385ae41e0cb64b1084a7b"
+  },
+  "PhyslibAlpha/Relativity/Poincare/Basic.lean": {
+   "upstream_blob": "693f06046fb77b360858a75fff5373ceed080abd"
+  },
+  "PhyslibAlpha/Relativity/Poincare/Causality.lean": {
+   "upstream_blob": "714493589eb6ddf16f147b11d3f0a6dd8279bbe1"
+  },
+  "PhyslibAlpha/Relativity/Poincare/Fields.lean": {
+   "upstream_blob": "19e094822b99ec154a88f7aacdbdbfc63e714b00"
+  },
+  "PhyslibAlpha/Relativity/SL2C/AxisRotations.lean": {
+   "upstream_blob": "7de7df7026c62c511345556bbf390fce81fd87bd"
+  },
+  "PhyslibAlpha/Relativity/SL2C/Basic.lean": {
+   "upstream_blob": "dc1047aeecd510515d958674b904e45c08e0c3a7"
+  },
+  "PhyslibAlpha/Relativity/Tensors/ComplexTensor/Metrics/Basic.lean": {
+   "upstream_blob": "46438ac447eb8c75b8545f05d04766bf31dbdd47"
+  },
+  "PhyslibAlpha/Relativity/Tensors/ComplexTensor/Metrics/Pre.lean": {
+   "upstream_blob": "6bfd9afbca135f4b939a909adba10f61c6901e2a"
+  },
+  "PhyslibAlpha/Relativity/Tensors/ComplexTensor/Vector/ContractionTensor.lean": {
+   "upstream_blob": "e1fb21dd9e2ba435372c9acdf177b91ace4a1f27"
+  },
+  "PhyslibAlpha/Relativity/Tensors/ComplexTensor/Vector/InvariantCoeff.lean": {
+   "upstream_blob": "6b847b7f68ce7d822a98983fe3b11248bf1e4007",
+   "sha256": "ff4637a1be4e3fc25c41559a555c6d58744dfd1125bc261285178c188d3e45e5"
+  },
+  "PhyslibAlpha/Relativity/Tensors/Equivariant.lean": {
+   "upstream_blob": "727c4ac3a6be42dc6725b57ce9f932609c8d2e33",
+   "sha256": "96e4640af013d875245c4cd4bdd7414d6a506c3f561512fb34a041c25432f46e"
+  },
+  "PhyslibAlpha/Relativity/Tensors/Reindexing.lean": {
+   "upstream_blob": "1e68dedd27ba74d51e679b7074ae3515f56c5fb7"
+  },
+  "PhyslibAlpha/SpaceAndTime/SpaceTime/Derivatives.lean": {
+   "upstream_blob": "cc8d8515d155eab17eb53eb50536fd1820b1ccaf"
+  },
+  "PhyslibAlpha/SpaceAndTime/SpaceTime/Fields.lean": {
+   "upstream_blob": "102a12a1421ac61bd499cdf8e8e6451b7f161913"
+  },
+  "PhyslibAlpha/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Basic.lean": {
+   "upstream_blob": "2e450ff60a8ef066f2e28a1f02f6ebc04a1b0d53"
+  },
+  "PhyslibAlpha/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Matrix.lean": {
+   "upstream_blob": "f9ff820de3f36228e6537acb5363de78f762ead2"
+  },
+  "QuantumInfo/Channels/Bundled.lean": {
+   "upstream_blob": "416fd78013d15e0855f2af14c1b3a96f63a83cc4"
+  },
+  "QuantumInfo/Channels/CPTP.lean": {
+   "upstream_blob": "9bcb9f675905f905bd6152f822bf36baa6ecdb45"
+  },
+  "QuantumInfo/Channels/MatrixMap.lean": {
+   "upstream_blob": "62119c21feda9c753f84fda528ce7fa8f54ee0c3",
+   "sha256": "01fc98fdc18ddd937e17e7236f10f51e250bb24caa17cf27bb440b846bd4154f"
+  },
+  "QuantumInfo/Channels/Unbundled.lean": {
+   "upstream_blob": "2f3e37d8d13ba2af6a624075f916b840b1ed21cf"
+  },
+  "QuantumInfo/ClassicalInfo/Distribution.lean": {
+   "upstream_blob": "612c44ba1f58dedb67106583c117ea6b52b865c6"
+  },
+  "QuantumInfo/ClassicalInfo/Entropy.lean": {
+   "upstream_blob": "f8a9dd094d6bbe23755b36417932f804cde37a01"
+  },
+  "QuantumInfo/ClassicalInfo/ForMathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean": {
+   "upstream_blob": "bc918b0644d0ccd31b7a2f69e22da44e459991a2"
+  },
+  "QuantumInfo/ClassicalInfo/Prob.lean": {
+   "upstream_blob": "542ab4ab8b4499faa56b41222b314de534b2a01d",
+   "sha256": "a39b738d6642c5dbd94373a8455c04284ed9a5c6129946040996c3084302c45a"
+  },
+  "QuantumInfo/Entropy/Relative.lean": {
+   "upstream_blob": "4d0fe35951af15a7d18c6965afc9e37f33150ac0"
+  },
+  "QuantumInfo/Entropy/SSA.lean": {
+   "upstream_blob": "f8e3c7acbe7a14945fc7c33c5d6d11b8514b0ade"
+  },
+  "QuantumInfo/Entropy/VonNeumann.lean": {
+   "upstream_blob": "d98c0b4682a2a37cc3be59b82d895a332c1af050"
+  },
+  "QuantumInfo/ForMathlib/ComplexLaplaceTransform.lean": {
+   "upstream_blob": "bd7e8d45c235c97b8824391fb2644e3074365fb0"
+  },
+  "QuantumInfo/ForMathlib/ContinuousLinearMap.lean": {
+   "upstream_blob": "fb33510297fc0a168d75d81a78ca5868223086ac"
+  },
+  "QuantumInfo/ForMathlib/ExchangeRelations.lean": {
+   "upstream_blob": "065465bb311174f12a0b95c26550a23530b1d6f2"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/BlockDiagonal.lean": {
+   "upstream_blob": "876814ca5f1142cab591244360c72e4112b5fa36"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/GeneralizedPerspectiveFunction.lean": {
+   "upstream_blob": "9c8032458263ff5af703b231e53529ffde42934c"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/HilbertSchmidtOperatorSpace.lean": {
+   "upstream_blob": "d0196470450ba34789c2b3e12ebf1bde6d2602eb"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/JensenOperatorInequality.lean": {
+   "upstream_blob": "9e38b3d183ed6154a1665dd7467076f6e3ac66ba"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/JensenOperatorInequalityIImpIV.lean": {
+   "upstream_blob": "cfcbe3ddf63a0a210138b6bef9b49ea9cce250dc"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/LiebAndoTrace.lean": {
+   "upstream_blob": "5d1a6151c4e1eb885b259c7ebdcffdf1691c117f"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/LownerHeinzCore.lean": {
+   "upstream_blob": "a0f25642dc3de1ca213e83305d4b919cab026ed2"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/LownerHeinzTheorem.lean": {
+   "upstream_blob": "1dc5e4a91206502686f5940628e9962fc741b75e"
+  },
+  "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/OperatorGeometricMean.lean": {
+   "upstream_blob": "cf15c94a663b4f816cb9728c62197f3d0c7a23b0"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Basic.lean": {
+   "upstream_blob": "281ca4f58567ed261f045f6c636f14590514ebd5"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/CFC.lean": {
+   "upstream_blob": "7e06b7458b3fa5606e0aecf7004ee06996a66f2b"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/CompoundMatrix.lean": {
+   "upstream_blob": "3573652c4498b6f7e40214fa82075ac0ee265239"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Inner.lean": {
+   "upstream_blob": "2738c783c888c2fc73b98a82f33b322663c80db5"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/LiebConcavity.lean": {
+   "upstream_blob": "a3229efe06e2339446984ab88c15f3ab72ea4b6a",
+   "sha256": "09019d823bd11007cc212a5be30f32a791d56c676ddc39a0c77aa600b135913b"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/LogExp.lean": {
+   "upstream_blob": "676853ad17c0847f0b3f566ddbad41e52d363980"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/NonSingular.lean": {
+   "upstream_blob": "f99f5864d9c452ca37d2e97ca51819c2ff27e505"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Order.lean": {
+   "upstream_blob": "c43c325b666e619c0ee7607a879db26273287271"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Peierls.lean": {
+   "upstream_blob": "0520a7541188ff0aac280c9d67a60ad28b9b65ad"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Proj.lean": {
+   "upstream_blob": "1e4d910fc022e61f71670b3065c97113dd2b7ac3",
+   "sha256": "7fe0924be0a687759bc082475a6ea17ca90df3d3a98d46968764ba0b6f19825b"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Reindex.lean": {
+   "upstream_blob": "16015d9b9dd6a1eb658a5466acb9d11d451c2732"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Rpow.lean": {
+   "upstream_blob": "26ed184ef8fb217610fccc3586182361d868c2e4"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Schatten.lean": {
+   "upstream_blob": "a5adba23d157cca93692782a8e369708e3b3b4f5"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Sqrt.lean": {
+   "upstream_blob": "debd2ff4bf955fbd5d8805660bfdae443c951fca"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Trace.lean": {
+   "upstream_blob": "2d9da0d9f5aa15118eb9b2e7e90d30d2bfa20783"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat/Unitary.lean": {
+   "upstream_blob": "25ad5086051ac6685b8a73b671a15eb78b142407"
+  },
+  "QuantumInfo/ForMathlib/HermitianMat.lean": {
+   "upstream_blob": "bc60cf12de4cf5df1740a29c25f03f7538afa188"
+  },
+  "QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean": {
+   "upstream_blob": "40d9ef186f40dca828f4a24615a8a79758899ce6"
+  },
+  "QuantumInfo/ForMathlib/Isometry.lean": {
+   "upstream_blob": "1b2a53f335a39323869b26c20074f5eea9caa290",
+   "sha256": "29160db86fb440ba07abcb70b90481b31b1caae42d0510fe5b01d3c57f948f6b"
+  },
+  "QuantumInfo/ForMathlib/LinearEquiv.lean": {
+   "upstream_blob": "e9c5098147fdb1b19f4addfd0c17fa975a8b03fd"
+  },
+  "QuantumInfo/ForMathlib/Majorization.lean": {
+   "upstream_blob": "fdc2be8ccac2b08bc887f8d11379477b1f748b08"
+  },
+  "QuantumInfo/ForMathlib/Matrix.lean": {
+   "upstream_blob": "5600abfb6e27cc5a82885ae384761ed1ed608f9d"
+  },
+  "QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean": {
+   "upstream_blob": "2ec59c9c85c19b1f0ae3f1fbc4ccef290fa9ff18"
+  },
+  "QuantumInfo/ForMathlib/Minimax.lean": {
+   "upstream_blob": "e7a1fcbb7303cf2ae502116c0e36b20148f9709d"
+  },
+  "QuantumInfo/ForMathlib/Misc.lean": {
+   "upstream_blob": "7fa0857953ba950ab6bc406658cf763b78a2779f"
+  },
+  "QuantumInfo/ForMathlib/SionMinimax.lean": {
+   "upstream_blob": "a47ac9d2b402e9de5bf7d4e1da77a907353fea61"
+  },
+  "QuantumInfo/ForMathlib/Tactic/Commutes/Attribute.lean": {
+   "upstream_blob": "31425b21113ce8f05b220302fd70f680a4dc2043"
+  },
+  "QuantumInfo/ForMathlib/Tactic/Commutes.lean": {
+   "upstream_blob": "2bc3cb21c2e8ee5618b36e90879ee46c334183c2"
+  },
+  "QuantumInfo/Operators/Unitary.lean": {
+   "upstream_blob": "2ad6a21863c5133f88fa4dc0529bf366616b538c"
+  },
+  "QuantumInfo/States/Mixed/MState.lean": {
+   "upstream_blob": "a627cba75a98ddc4da81026638829ba5e0e3f1c2"
+  },
+  "QuantumInfo/States/Pure/Braket.lean": {
+   "upstream_blob": "fa9ebcfcc3c08360c720d7f4178993bbc847dc85"
+  },
+  "QuantumInfo/States/Pure/Qubit.lean": {
+   "upstream_blob": "993b1d927efe448b7173ed47cf5195c8b9340bbb",
+   "sha256": "bbfc3ed546736d3158211a1aace51840a78562bc1a78793b0c36c8796111eaf9"
+  },
+  "README.md": {
+   "upstream_blob": "16fd7d635aadb493a92fc610d761f38b12c92b95"
+  }
+ }
+}

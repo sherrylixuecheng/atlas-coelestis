@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 namespace Coelestis.CriticalPhenomena
 
-local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+local instance instFactZeroLtOneDiagonalSymbol : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 
 /-- The continuous log of the ordered-phase diagonal symbol, with the numerator carrying
 the negative Fourier mode. -/

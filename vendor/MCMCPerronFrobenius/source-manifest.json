@@ -1,0 +1,41 @@
+{
+  "source": "https://github.com/or4nge19/MCMC",
+  "commit": "581afc0b974c78d53eb2ac671cf6d28be2c35c69",
+  "date": "2026-11-27",
+  "license": "Apache-2.0",
+  "note": "upstream_blob is the git blob id at commit; files with sha256 carry the porting edits listed in PORTING.md",
+  "files": {
+    "LICENSE": {
+      "upstream_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    "MCMC/PF/Auxiliary.lean": {
+      "upstream_blob": "16d2515f32f5e874e05047ddaf656bde71583a53",
+      "sha256": "a1d6d8f76356a8c73298304fc05a358e848665feab36b332ccd18163067724b1"
+    },
+    "MCMC/PF/Combinatorics/Quiver/Path.lean": {
+      "upstream_blob": "e12ec387ba9025b9acd2173a2c55cafc126c3944"
+    },
+    "MCMC/PF/Data/List.lean": {
+      "upstream_blob": "178c9b436d97c996673257397590e5560df01b87"
+    },
+    "MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/CollatzWielandt.lean": {
+      "upstream_blob": "96a0019e1c2fab60d11c3032584363e59ddce938"
+    },
+    "MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Irreducible.lean": {
+      "upstream_blob": "60d2fcf3b52add35c91d7242e46ae5add1bf1dc3"
+    },
+    "MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Lemmas.lean": {
+      "upstream_blob": "48925a07459b02be862ea92dfb8bddaa22f39a13",
+      "sha256": "fe19e97e8fe9aed861e1983a114e7213e6f05a46307808e155cfba83c229e864"
+    },
+    "MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Primitive.lean": {
+      "upstream_blob": "b6254b38b2c401c1eb2e112112cbcec2bd230ffb"
+    },
+    "MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Uniqueness.lean": {
+      "upstream_blob": "17e9779535dfd22bd7106ad66ee9d15159ebc9ff"
+    },
+    "MCMC/PF/LinearAlgebra/Matrix/Spectrum.lean": {
+      "upstream_blob": "2c3c8dc0c271f5912d73c263848c3cc91910751a"
+    }
+  }
+}

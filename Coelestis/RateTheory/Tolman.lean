@@ -1,4 +1,5 @@
 import ChemPaperLib.StatisticalMechanics.BoltzmannGibbs
+import ChemPaperLib.Kinetics.ArrheniusLaw
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic.FieldSimp
@@ -22,6 +23,13 @@ beta, although only positive beta is used in the temperature formulation.
 
 Proof sketch: differentiate finite weighted sums of exponentials; quotient and logarithm
 rules give the difference of normalized energy moments; apply the chain rule.
+
+RT-03.4 (Arrhenius law, RT-01) integrates the operational definition: a positive rate
+constant k(T) on T > 0 has a temperature-independent activation energy, R*T^2*d(log k)/dT = Ea
+for every T > 0, exactly when k(T) = A*exp(-Ea/(R*T)) for some A > 0, with FormalChem's
+`ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius`. Proof sketch: log k + Ea/(R*T) has zero
+derivative on the connected open half-line, so it is a constant log A; conversely
+differentiate log A - Ea/(R*T).
 
 Not covered: deriving canonical equilibration from dynamics, temperature-dependent
 microscopic rates, depletion of reactive states, continuous energy spectra, quantum
@@ -126,5 +134,48 @@ theorem tolman_activationEnergy (E r : ι → ℝ) (hr : ∀ i, 0 ≤ r i)
   rw [hlog.deriv]
   field_simp [hkB.ne', hT.ne']
   ring
+
+/-- **RT-03.4** Arrhenius law from a temperature-independent activation energy. For a positive
+rate constant `k` on `T > 0`, the operational activation energy `R T² d(log k)/dT` equals the
+constant `Ea` at every `T > 0` exactly when `k = A exp(-Ea/(R T))` there for some `A > 0`. -/
+theorem arrhenius_iff_const_activationEnergy {k : ℝ → ℝ} {Ea R : ℝ} (hR : 0 < R)
+    (hk : ∀ T, 0 < T → 0 < k T) :
+    (∀ T, 0 < T → HasDerivAt (fun t => Real.log (k t)) (Ea / (R * T ^ 2)) T) ↔
+      ∃ A, 0 < A ∧ ∀ T, 0 < T → k T = ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius A Ea R T := by
+  have hInv : ∀ T, 0 < T →
+      HasDerivAt (fun t => Ea / (R * t)) (-(Ea / (R * T ^ 2))) T := by
+    intro T hT
+    have hne : R * T ≠ 0 := (mul_pos hR hT).ne'
+    have h := (hasDerivAt_const T Ea).fun_div ((hasDerivAt_id' T).const_mul R) hne
+    convert h using 1
+    field_simp <;> ring
+  constructor
+  · intro hlog
+    set g : ℝ → ℝ := fun t => Real.log (k t) + Ea / (R * t) with hg
+    have hgd : ∀ T, 0 < T → HasDerivAt g 0 T := by
+      intro T hT
+      have h := (hlog T hT).fun_add (hInv T hT)
+      simpa only [add_neg_cancel] using h
+    have hdiff : DifferentiableOn ℝ g (Set.Ioi 0) := fun T hT =>
+      (hgd T hT).differentiableAt.differentiableWithinAt
+    have hzero : (Set.Ioi (0 : ℝ)).EqOn (deriv g) 0 := fun T hT => (hgd T hT).deriv
+    have hconst : ∀ T, 0 < T → g T = g 1 := fun T hT =>
+      isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi hdiff hzero hT
+        (Set.mem_Ioi.mpr one_pos)
+    refine ⟨Real.exp (g 1), Real.exp_pos _, fun T hT => ?_⟩
+    have hT' := hconst T hT
+    simp only [hg] at hT'
+    rw [ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius, ← Real.exp_log (hk T hT),
+      ← Real.exp_add]
+    congr 1
+    simp only [hg]
+    linarith
+  · rintro ⟨A, hA, hkA⟩ T hT
+    have hev : (fun t => Real.log A - Ea / (R * t)) =ᶠ[nhds T] fun t => Real.log (k t) := by
+      filter_upwards [lt_mem_nhds hT] with t ht
+      rw [hkA t ht, ChemPaperLib.Kinetics.ArrheniusLaw.log_arrhenius hA]
+    have h := ((hasDerivAt_const T (Real.log A)).fun_sub (hInv T hT))
+    rw [zero_sub, neg_neg] at h
+    exact h.congr_of_eventuallyEq hev.symm
 
 end Coelestis.RateTheory

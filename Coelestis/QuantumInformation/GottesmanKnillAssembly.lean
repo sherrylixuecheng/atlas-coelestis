@@ -9,8 +9,8 @@ cost polynomial in the number of qubits, gates and measurements.
 
 **Version (reading fixed by the project owner on 2026-12-18).** The stabilizer input is given
 by a Clifford circuit `Q` that prepares it from a computational basis state `|a⟩`, and the
-complexity is measured by operation counts (a random-access slot model, as in QI-117 and
-QI-118). Inputs given as stabilizer-generator tableaux and a Turing-machine runtime model are
+complexity is measured by operation counts (a random-access slot model, as in
+QI-117). Inputs given as stabilizer-generator tableaux and a Turing-machine runtime model are
 separate versions and are not covered.
 
 **Setting.** `n` qubits; gates `GkGate n` (H, S, CNOT on distinct qubits) with matrices
@@ -29,14 +29,14 @@ each random outcome, `1` for each deterministic one), i.e. the joint Born probab
 returned outcome sequence.
 
 **Proof sketch.** Assembly of `gk_basis_input_sampling` (QI-121.1, which builds on
-`gkPrepared_sampling`, QI-117.1, the counted propagation `gkCountedPropagation_spec`, QI-118.1,
+`gkPrepared_sampling`, QI-117.1, the counted propagation `gkCountedPropagation_spec`,
 and Clifford conjugation tracking, QI-116.1) applied to the circuit `Q ++ P`, together with the
 composition rule `gkCircuitMat (Q ++ P) = gkCircuitMat P * gkCircuitMat Q`.
 
 **Not covered.** Synthesis of a preparation circuit from arbitrary stabilizer generators,
 Aaronson–Gottesman tableau complexity, bit complexity or machine runtime, qudits.
 
-Catalogue id QI-25 (QI-25.1). Covering entries: QI-116, QI-117, QI-118, QI-121.
+Catalogue id QI-25 (QI-25.1). Covering entries: QI-116, QI-117, QI-121.
 -/
 
 set_option autoImplicit false

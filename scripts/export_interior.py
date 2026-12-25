@@ -75,7 +75,7 @@ def proposition_entries():
     registry.folder = ROOT / "vendor/FormalChem"
     for _, direction in catalog.load():
         for theory in direction["theory"]:
-            if theory["status"] not in {"proved", "imported", "imported-improved", "imported-partial", "imported-statement", "imported-statement-extended"}:
+            if not (theory["status"] == "proved-partial" and "module" in theory) and theory["status"] not in {"proved", "imported", "imported-improved", "imported-partial", "imported-statement", "imported-statement-extended"}:
                 continue
             for prop in theory.get("propositions", []):
                 if prop.get("retired") or prop.get("kind", "theorem") != "theorem":

@@ -93,3 +93,39 @@ example :
   exact ⟨qx, qy, hSum, hqx, hqy, hx, hy⟩
 
 end Coelestis.Elasticity
+
+/-!
+Tests for `EA38RiceCurrentPlaneFields` (EA-38).
+Written by Claude Opus 5.5 medium.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.Elasticity
+
+/-- Known answer: the displacement `u = (x, x)` has `∂₀u₀ = 1` and `∂₁u₀ = 0`. -/
+example : displacementGradient (fun _ => Prod.fst) ((3 : ℝ), (4 : ℝ)) 0 0 = 1 := by
+  simp [displacementGradient, planeBasis, fderiv_fst]
+
+example : displacementGradient (fun _ => Prod.fst) ((3 : ℝ), (4 : ℝ)) 0 1 = 0 := by
+  simp [displacementGradient, planeBasis, fderiv_fst]
+
+/-- Non-vacuity: the displacement `u = (x, x)` with the energy `W(H) = H₀₀`
+(stress `S₀₀ = 1`, all other components zero) meets every hypothesis. -/
+example :
+    ∑ j, fderiv ℝ (riceCurrentField (fun H => H 0 0)
+      (fun _ i j => if i = 0 ∧ j = 0 then (1 : ℝ) else 0) (fun _ => Prod.fst) j)
+      ((3 : ℝ), (4 : ℝ)) (planeBasis j) = 0 := by
+  refine rice_current_field_divergence_zero (fun _ => Prod.fst) (fun H => H 0 0)
+    (fun _ i j => if i = 0 ∧ j = 0 then (1 : ℝ) else 0) ((3 : ℝ), (4 : ℝ))
+    ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0).comp
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => Fin 2 → ℝ) 0))
+    (fun _ => contDiffAt_fst) ?_ ?_ (fun _ _ => differentiableAt_const _) ?_
+  · exact ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0).comp
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => Fin 2 → ℝ) 0)).hasFDerivAt
+  · intro K
+    simp [Fin.sum_univ_two]
+  · intro i
+    simp
+
+end Coelestis.Elasticity

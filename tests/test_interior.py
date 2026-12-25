@@ -23,6 +23,7 @@ class InteriorSnapshotTest(unittest.TestCase):
             for _, direction in export.catalog.load()
             for theory in direction["theory"]
             if theory["status"] == "proved" or theory["status"].startswith("imported")
+            or (theory["status"] == "proved-partial" and "module" in theory)
             for prop in theory.get("propositions", [])
             if not prop.get("retired") and prop.get("kind") != "statement"
         }

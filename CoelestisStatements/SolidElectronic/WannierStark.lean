@@ -64,7 +64,7 @@ of the ladder in the continuum.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SolidElectronic/WannierStark.lean` under the same names.
 Catalogue id BS-24 (scoped result for BS-17). Several items in the "Not covered" list
-above are now covered by separate entries: summability (BS-43), orthogonality (BS-44),
+above are now covered by separate entries: summability (BS-43), orthogonality (BS-30),
 normalisation and Hilbert-basis completeness (BS-30, BS-45), and the acceleration theorem and
 semiclassical amplitude (BS-46).
 -/

@@ -14,7 +14,7 @@ set_option autoImplicit false
      `W(i a) = 2U`;
    * with circulation, at the top `z = i a` the radial velocity is zero: `z W = i (2Ua − Γ/(2π))`;
    * a uniform stream with no body, `W ≡ U`, has zero Blasius force.
-3. **Consequence**: with `Γ = 0` the pressure force on the cylinder vanishes (d'Alembert, FL-02).
+3. **Consequence**: with `Γ = 0` the pressure force on the cylinder vanishes (d'Alembert).
 -/
 
 open Real Complex Filter Asymptotics Bornology

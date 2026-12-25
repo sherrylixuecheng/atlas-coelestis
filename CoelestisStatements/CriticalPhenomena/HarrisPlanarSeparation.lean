@@ -314,3 +314,57 @@ theorem exit_down {n : ℕ} {b x : ℤ × ℤ} (hb : b ∈ squareBox n) (hx : x 
   sorry
 
 end Coelestis.CriticalPhenomena
+
+/-!
+## CP-50 / CP-49 · The primal–dual arm exclusion hypothesis holds
+
+Theory: Harris–Kesten threshold for square-lattice Bernoulli bond percolation at `p = 1/2`.
+
+Setting: nearest-neighbour bonds of `ℤ²`, each open independently with probability `1/2`, and
+the planar dual configuration in PaperLib's coordinates. For the box `[-n, n]²`, `harrisArm n`
+are the four exterior primal arms and `harrisJoint` intersects them with the four dual arms.
+
+CP-50.3 (`harrisKesten_of_harrisArm_exclusion`) and its general form CP-49.3
+(`harrisKesten_of_arm_exclusion`, instantiated at `A = harrisArm`) assume
+`hsep : ∃ᶠ n, P(harrisJoint (harrisArm n)) = 0`. This module proves that hypothesis for every
+`n`, with no assumption.
+
+Proof sketch: Zhang's planar separation lemma (CP-51.3, `harrisPlanarSeparation`) puts the joint
+arm event inside the union of "two distinct infinite primal clusters" and "two distinct infinite
+dual clusters". Burton–Keane uniqueness (CP-47.3 at `p = 1/2`, and CP-47.4 for the dual) gives
+both events probability zero; subadditivity finishes. The same calculation is the body of
+CP-47.5; here it is stated as a standalone result on the arm events.
+
+Not covered: the general CP-49.3 for arbitrary increasing equiprobable events, where the joint
+exclusion is not true in general.
+
+Catalogue ids: CP-50 (discharges `hsep` of CP-50.3), CP-49 (instance `A = harrisArm`).
+Statement mirror of the proof module; proofs are `sorry`.
+Written by Claude Opus 5.5 medium.
+-/
+
+namespace Coelestis.CriticalPhenomena
+
+open Filter MeasureTheory SimpleGraph Combinatorics.Grid
+
+set_option autoImplicit false
+
+/-- **Primal–dual arm exclusion.** For every box `[-n, n]²`, at `p = 1/2` the four exterior
+primal arms and the four exterior dual arms almost surely do not all occur. -/
+theorem harrisJoint_harrisArm_real_eq_zero (n : ℕ) :
+    (gridGraphZ2.bondMeasure harrisHalf).real (harrisJoint (harrisArm n)) = 0 := by
+  sorry
+
+/-- The hypothesis `hsep` of CP-50.3 (and of CP-49.3 at `A = harrisArm`) holds. -/
+theorem harrisArm_exclusion_frequently :
+    ∃ᶠ n in atTop,
+      (gridGraphZ2.bondMeasure harrisHalf).real (harrisJoint (harrisArm n)) = 0 := by
+  sorry
+
+/-- CP-50.3 with its arm-exclusion hypothesis discharged: `θ(1/2) = 0` and `p_c = 1/2`. -/
+theorem harrisKesten_square_of_harrisArm (x : Fin 2 → ℤ) :
+    (intLatticeGraph 2).bondTheta harrisHalf x = 0 ∧
+      (intLatticeGraph 2).bondCritProb x = 1 / 2 := by
+  sorry
+
+end Coelestis.CriticalPhenomena

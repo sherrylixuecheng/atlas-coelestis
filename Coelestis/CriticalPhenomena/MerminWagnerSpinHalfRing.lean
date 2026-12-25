@@ -23,12 +23,20 @@ What this module proves:
   uniform in L.
 * `mw_ring_spin_half_fixed_field`: if, at a fixed field 0 < b ≤ 1, the
   magnetizations of rings of size n + 1 converge to M, then M² ≤ 2βπ√b.
-* `mw_ring_spin_half_zero_field` (headline): if, at every positive field, the
-  ring magnetization has a thermodynamic limit M(b), then M(b) → 0 as b → 0⁺.
+* `mw_ring_spin_half_zero_field`: if, at every positive field, the ring
+  magnetization has a thermodynamic limit M(b), then M(b) → 0 as b → 0⁺.
+* `mw_ring_spin_half_eventually`: at a fixed field 0 < b ≤ 1, every
+  sufficiently large ring has m² ≤ 2βπ√b, so the magnetizations are eventually
+  bounded and their limit superior is a genuine one.
+* `mw_ring_spin_half_zero_field_limsup` (headline): for every family of rings,
+  limsup_{n→∞} |m(n, b)| → 0 as b → 0⁺. No thermodynamic limit is assumed; it
+  implies `mw_ring_spin_half_zero_field`, since |M(b)| equals the limit
+  superior whenever the limit M(b) exists.
 
 Assumptions: spin ½ (through Y² = Z² = ¼); β > 0; a strictly positive Gibbs
-state in an energy basis; the existence of the fixed-field thermodynamic limit
-is an input (hypothesis `hM`), as in the two-dimensional draft.
+state in an energy basis. Only `mw_ring_spin_half_fixed_field` and
+`mw_ring_spin_half_zero_field` take the existence of the fixed-field
+thermodynamic limit as an input (hypothesis `hM`).
 
 Proof sketch: port of `mw_square_spin_half_finite`. Positivity of Hermitian
 squares bounds the exchange products and the field term, so the double
@@ -37,7 +45,9 @@ The Bogoliubov inequality (`mw_gibbs_mode`) with the order commutator
 ⟨[Cₖ, Aₖ]⟩ = i⟨Σ Z⟩ bounds each mode, and character orthogonality on ZMod L
 bounds the total transverse intensity by L²/2. The one-dimensional mesh
 estimate `merminWagner_line_fixed_field_order` then gives m² ≤ 2βπ√b
-uniformly in fine meshes, which passes to the limit and to b → 0.
+uniformly in fine meshes, which passes to the limit and to b → 0. The same
+estimate holds for all large rings, so the limit superior of |m| lies between 0
+and √(2βπ√b), which tends to zero with b.
 
 Not covered: general spin S (the catalogue entry's reading); the existence of
 the thermodynamic limit itself; anisotropic or long-range couplings.
@@ -602,5 +612,67 @@ theorem ring_spin_half_exists (n : ℕ) (β b : ℝ) :
         xz_off := fun i j hij => by rw [hcLie, s.xz_off i j hij, map_zero] }
   · rw [div_div_div_cancel_right₀ hZs.ne', ← Real.exp_sub, Real.log_exp]
     ring
+
+/-! ### Zero-field magnetization without an assumed volume limit (CP-65.8, CP-65.9) -/
+
+/-- An eventual bound pins the limit superior of absolute values between 0 and the bound. -/
+private lemma mw_ring_limsup_abs_le {u : ℕ → ℝ} {G : ℝ} (h : ∀ᶠ n in atTop, |u n| ≤ G) :
+    0 ≤ limsup (fun n => |u n|) atTop ∧ limsup (fun n => |u n|) atTop ≤ G :=
+  ⟨le_limsup_of_frequently_le (Frequently.of_forall fun n => abs_nonneg (u n))
+      (isBoundedUnder_of_eventually_le h),
+    limsup_le_of_le (isCoboundedUnder_le_of_le atTop fun n => abs_nonneg (u n)) h⟩
+
+/-- At a fixed field 0 < b ≤ 1, every sufficiently large spin-half ring obeys
+m² ≤ 2βπ√b. The ring of index n has n + 1 sites. No volume limit is assumed. -/
+theorem mw_ring_spin_half_eventually (β b : ℝ) (hβ : 0 < β) (hb : 0 < b) (hb1 : b ≤ 1)
+    (ιN : ℕ → Type*) [∀ n, Fintype (ιN n)] [∀ n, DecidableEq (ιN n)]
+    (S : ∀ n, MWRingSpinHalf (n + 1) β b (ιN n)) :
+    ∀ᶠ n in atTop, (mwRingMagnetization (S n)) ^ 2 ≤ 2 * β * Real.pi * Real.sqrt b := by
+  let q (n : ℕ) := 2 * Real.pi / ((n + 1 : ℕ) : ℝ)
+  have hq : Tendsto q atTop (𝓝 0) :=
+    (tendsto_const_div_atTop_nhds_zero_nat (2 * Real.pi)).comp (tendsto_add_atTop_nat 1)
+  have hs : 0 < Real.sqrt b := Real.sqrt_pos.mpr hb
+  have hs1 : Real.sqrt b ≤ 1 := Real.sqrt_le_one.mpr hb1
+  have hfine : ∀ᶠ n in atTop, q n ≤ Real.sqrt b / 2 :=
+    hq.eventually (eventually_le_nhds (by positivity))
+  filter_upwards [hfine, eventually_ge_atTop (1 : ℕ)] with n hf hn
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hden : 0 < ((n + 1 : ℕ) : ℝ) := by positivity
+  have hcut : 1 ≤ q n * n := by
+    dsimp [q]
+    rw [div_mul_eq_mul_div₀]
+    apply (le_div_iff₀ hden).mpr
+    push_cast
+    nlinarith [mul_nonneg (show 0 ≤ 2 * Real.pi - 2 by linarith [Real.pi_gt_three])
+      (show 0 ≤ (n : ℝ) - 1 by linarith), Real.pi_gt_three]
+  have h := merminWagner_line_fixed_field_order n (q n) b (mwRingMagnetization (S n))
+    (β * Real.pi / 2) (div_pos (by positivity) hden) hb hf (hs1.trans hcut)
+    (mw_ring_spin_half_finite (S n) hβ hb n (Nat.lt_succ_self n))
+  calc
+    _ ≤ 4 * (β * Real.pi / 2) * Real.sqrt b := h
+    _ = _ := by ring
+
+/-- Mermin–Wagner for the spin-half Heisenberg ring without an assumed
+thermodynamic limit: the limit superior over ring sizes of the absolute
+magnetization tends to zero as the field b → 0⁺. -/
+theorem mw_ring_spin_half_zero_field_limsup (β : ℝ) (hβ : 0 < β)
+    (ιN : ℕ → Type*) [∀ n, Fintype (ιN n)] [∀ n, DecidableEq (ιN n)]
+    (S : ∀ n (b : ℝ), MWRingSpinHalf (n + 1) β b (ιN n)) :
+    Tendsto (fun b => limsup (fun n => |mwRingMagnetization (S n b)|) atTop)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  have hc : Continuous fun b : ℝ => Real.sqrt (2 * β * Real.pi * Real.sqrt b) :=
+    Real.continuous_sqrt.comp (continuous_const.mul Real.continuous_sqrt)
+  have hup : Tendsto (fun b : ℝ => Real.sqrt (2 * β * Real.pi * Real.sqrt b))
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    have h := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+    simpa using h
+  have hbd : ∀ᶠ b in 𝓝[>] (0 : ℝ), 0 ≤ limsup (fun n => |mwRingMagnetization (S n b)|) atTop ∧
+      limsup (fun n => |mwRingMagnetization (S n b)|) atTop ≤
+        Real.sqrt (2 * β * Real.pi * Real.sqrt b) := by
+    filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with b hb
+    exact mw_ring_limsup_abs_le ((mw_ring_spin_half_eventually β b hβ hb.1 hb.2.le ιN
+      (fun n => S n b)).mono fun n hn => Real.abs_le_sqrt hn)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hup
+    (hbd.mono fun _ h => h.1) (hbd.mono fun _ h => h.2)
 
 end Coelestis.CriticalPhenomena

@@ -1,4 +1,5 @@
 import Coelestis.Nonequilibrium.OrnsteinUhlenbeck
+import BrownianMotion.Gaussian.BrownianMotion
 
 /-!
 # Tests for NE-07 · Ornstein–Uhlenbeck process
@@ -86,5 +87,47 @@ example {γ kT M : ℝ} (hγ : 0 < γ) (hM : 0 < M) (hkT : 0 < kT) :
     ∫ v, v ^ 2 * ouStationaryDensity γ (γ * kT / M) v = kT / M := by
   rw [ouStationaryDensity_variance hγ (by positivity)]
   field_simp
+
+/-! ### Tests for the Wiener-integral process (NE-07.13–NE-07.17)
+
+4. **The hypotheses can hold together**: the canonical Brownian motion `brownian` on
+   `(ℝ≥0 → ℝ, gaussianLimit)` of the vendored brownian-motion library is pre-Brownian, and
+   `ouKernel_memLp` supplies the `L²` representative; for `γ = D = 1` the law of `x(t)` is
+   `N(0, 1 − e^{−2t})`.
+5. **Known answers**: the kernel at `t = 0` vanishes (the process starts at `x(0) = 0`), and for
+   `γ = D = 1` the variance `Cov(x(t), x(t))` is `1 − e^{−2t}`.
+Written by Claude Opus 5.5 medium.
+-/
+
+section Process
+
+open MeasureTheory ProbabilityTheory StochasticCalculus
+open scoped NNReal
+
+/-- Test 4: non-vacuity with the canonical Brownian motion; the law of `x(t)` for `γ = D = 1`. -/
+example (t : ℝ≥0) :
+    gaussianLimit.map (fun ω => Real.sqrt (2 * 1) *
+      wienerIntegral isBrownianReal_brownian.toIsPreBrownianReal
+        (MemLp.toLp (ouKernel 1 t) (ouKernel_memLp 1 t)) ω) =
+      gaussianReal 0 (1 / 1 * (1 - Real.exp (-(2 * 1 * t)))).toNNReal :=
+  ouWiener_map_eq_gaussianReal _ one_pos zero_le_one t _ (MemLp.coeFn_toLp _)
+
+/-- Test 5a: the kernel at `t = 0` vanishes, so the process starts at `0`. -/
+example (γ : ℝ) (s : ℝ≥0) : ouKernel γ 0 s = 0 := by
+  simp [ouKernel]
+
+/-- Test 5b: for `γ = D = 1` the variance of `x(t)` is `1 − e^{−2t}`. -/
+example (t : ℝ≥0) :
+    cov[fun ω => Real.sqrt (2 * 1) * wienerIntegral isBrownianReal_brownian.toIsPreBrownianReal
+          (MemLp.toLp (ouKernel 1 t) (ouKernel_memLp 1 t)) ω,
+        fun ω => Real.sqrt (2 * 1) * wienerIntegral isBrownianReal_brownian.toIsPreBrownianReal
+          (MemLp.toLp (ouKernel 1 t) (ouKernel_memLp 1 t)) ω; gaussianLimit] =
+      1 - Real.exp (-(2 * (t : ℝ))) := by
+  rw [ouWiener_covariance _ one_pos zero_le_one t t _ _ (MemLp.coeFn_toLp _)
+    (MemLp.coeFn_toLp _)]
+  rw [sub_self, abs_zero, mul_zero, neg_zero, Real.exp_zero]
+  ring_nf
+
+end Process
 
 end Coelestis.Nonequilibrium.Test

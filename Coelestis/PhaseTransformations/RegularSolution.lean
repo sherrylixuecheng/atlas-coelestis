@@ -1,3 +1,4 @@
+import OMAICalphad
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
@@ -20,6 +21,12 @@ is convex. If `kT < Ω/2`, the bound `ln((1 − c)/c) ≤ (1 − 2c)/c` gives `f
 the binodal, `f' < 0` on `(0, c₀]` with `c₀ = e^{−Ω/kT}/2`; a minimizer `m` of `f` on
 `[c₀, 1/2]` (extreme value theorem) is then, using the symmetry `f(c) = f(1 − c)`, a global
 minimizer on `(0, 1)`, hence `f'(m) = 0`, and `m ≠ 1/2` because `f(kT/Ω) < f(1/2)`.
+
+**Common tangent (PT-09.13–PT-09.16).** (⇐) The affine chord is convex and below every curve, so
+it lies below the convex envelope; convexity and `G ≤ g` bound `G` above by the lever mixture.
+(⇒) A convex `G` agreeing with an affine function on an open interval lies above it on `[0, 1]`
+(slope monotonicity), and `g p₁ − L` then has a local minimum at `x₁`, so `g₁'(x₁)` is the chord
+slope; likewise at `x₂`. Written by Claude Opus 5.5 medium.
 -/
 
 namespace Coelestis.PhaseTransformations
@@ -370,5 +377,155 @@ theorem regularSolution_exists_binodal {Ω kT : ℝ} (hΩ : 0 < Ω) (hkT : 0 < k
   convert hasDerivAt_regularSolutionFreeEnergy Ω kT hm' using 1
   rw [sub_sub_cancel]
   linarith
+
+/-! ### Binary common-tangent construction (PT-09.13–PT-09.16)
+
+General two-phase coexistence on top of openmaterials-ai `OMAICalphad` (PT-02). For phase Gibbs
+curves `g p` on `y ∈ [0, 1]`, bounded below by a common `B`, two phases with compositions
+`x₁ < x₂` coexist (the equilibrium Gibbs energy equals the lever-rule mixture on `(x₁, x₂)`) iff
+the chord through `(x₁, g₁(x₁))`, `(x₂, g₂(x₂))` is a common tangent lying below every phase curve
+on `[0, 1]` (interior compositions, curves differentiable there). Tangency alone is not enough: a
+third phase may lie below the common tangent (counterexample in the test file). Not covered:
+multicomponent systems, three-phase equilibria, non-differentiable curves.
+-/
+
+section CommonTangent
+
+open OMAI.PhyslibBridge.Calphad
+
+/-- A single phase at an admissible composition is a mixture. -/
+theorem commonTangent_mixtureEnergies_nonempty {P : Type*} (g : P → ℝ → ℝ) (p : P) {x : ℝ}
+    (hx : x ∈ Icc (0 : ℝ) 1) : (mixtureEnergies g x).Nonempty :=
+  ⟨g p x, 1, fun _ => 1, fun _ => p, fun _ => x, fun _ => zero_le_one, fun _ => hx, by simp,
+    by simp, by simp⟩
+
+/-- **Supporting common line ⇒ coexistence.** If the chord through `(x₁, g₁(x₁))` and
+`(x₂, g₂(x₂))` lies below every phase curve on `[0, 1]`, the equilibrium Gibbs energy equals the
+lever-rule two-phase energy on `[x₁, x₂]`. -/
+theorem equilibriumGibbs_eq_twoPhase_of_line_le {P : Type*} {g : P → ℝ → ℝ} {B : ℝ}
+    (hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → B ≤ g p y) {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 ≤ x₁) (h12 : x₁ < x₂) (h1 : x₂ ≤ 1)
+    (hLine : ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y) :
+    ∀ x ∈ Icc x₁ x₂, equilibriumGibbs g x = twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂ := by
+  intro x hx
+  have hpos : 0 < x₂ - x₁ := sub_pos.mpr h12
+  have hne : x₂ - x₁ ≠ 0 := hpos.ne'
+  have hx₁ : x₁ ∈ Icc (0 : ℝ) 1 := ⟨h0, by linarith⟩
+  have hx₂ : x₂ ∈ Icc (0 : ℝ) 1 := ⟨by linarith, h1⟩
+  have hxI : x ∈ Icc (0 : ℝ) 1 := ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  apply le_antisymm
+  · have ha : 0 ≤ (x₂ - x) / (x₂ - x₁) := div_nonneg (by linarith [hx.2]) hpos.le
+    have hb : 0 ≤ (x - x₁) / (x₂ - x₁) := div_nonneg (by linarith [hx.1]) hpos.le
+    have hab : (x₂ - x) / (x₂ - x₁) + (x - x₁) / (x₂ - x₁) = 1 := by
+      rw [← add_div, div_eq_one_iff_eq hne]; ring
+    have hcomb : ((x₂ - x) / (x₂ - x₁)) • x₁ + ((x - x₁) / (x₂ - x₁)) • x₂ = x := by
+      rw [smul_eq_mul, smul_eq_mul, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div,
+        div_eq_iff hne]
+      ring
+    have h := (equilibriumGibbs_convexOn hB).2 hx₁ hx₂ ha hb hab
+    rw [hcomb, smul_eq_mul, smul_eq_mul] at h
+    calc equilibriumGibbs g x
+        ≤ (x₂ - x) / (x₂ - x₁) * equilibriumGibbs g x₁ +
+            (x - x₁) / (x₂ - x₁) * equilibriumGibbs g x₂ := h
+      _ ≤ (x₂ - x) / (x₂ - x₁) * g p₁ x₁ + (x - x₁) / (x₂ - x₁) * g p₂ x₂ :=
+          add_le_add (mul_le_mul_of_nonneg_left (equilibriumGibbs_le hB p₁ hx₁) ha)
+            (mul_le_mul_of_nonneg_left (equilibriumGibbs_le hB p₂ hx₂) hb)
+      _ = twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂ := by
+          rw [twoPhaseEnergy, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div]
+  · have hchord : twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂ =
+        g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (x - x₁) := by
+      unfold twoPhaseEnergy; field_simp; ring
+    rw [hchord]
+    refine le_equilibriumGibbs_of_convex
+      (φ := fun y => g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁)) ?_ hLine
+      (commonTangent_mixtureEnergies_nonempty g p₁ hxI)
+    refine ⟨convex_Icc 0 1, fun y _ z _ a b _ _ hab => le_of_eq ?_⟩
+    simp only [smul_eq_mul]
+    linear_combination ((g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * x₁ - g p₁ x₁) * hab
+
+/-- **Coexistence ⇒ supporting line.** If the equilibrium Gibbs energy follows the lever-rule
+two-phase energy on `(x₁, x₂)`, the chord lies below every phase curve on `[0, 1]`. -/
+theorem line_le_of_equilibriumGibbs_eq_twoPhase {P : Type*} {g : P → ℝ → ℝ} {B : ℝ}
+    (hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → B ≤ g p y) {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 ≤ x₁) (h12 : x₁ < x₂) (h1 : x₂ ≤ 1)
+    (hEnv : ∀ x ∈ Ioo x₁ x₂, equilibriumGibbs g x = twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂) :
+    ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y := by
+  intro p y hy
+  refine le_trans ?_ (equilibriumGibbs_le hB p hy)
+  set m := (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) with hm
+  have hne : x₂ - x₁ ≠ 0 := (sub_pos.mpr h12).ne'
+  have hEnvL : ∀ x ∈ Ioo x₁ x₂, equilibriumGibbs g x = g p₁ x₁ + m * (x - x₁) := by
+    intro x hx
+    rw [hEnv x hx, hm]
+    unfold twoPhaseEnergy; field_simp; ring
+  obtain ⟨A, Bq, hxA, hAB, hBx⟩ : ∃ A Bq : ℝ, x₁ < A ∧ A < Bq ∧ Bq < x₂ :=
+    ⟨(2 * x₁ + x₂) / 3, (x₁ + 2 * x₂) / 3, by linarith, by linarith, by linarith⟩
+  have hAI : A ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
+  have hBI : Bq ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
+  have eA := hEnvL A ⟨hxA, by linarith⟩
+  have eB := hEnvL Bq ⟨by linarith, hBx⟩
+  have hconv := equilibriumGibbs_convexOn hB
+  have hslopeAB : (equilibriumGibbs g Bq - equilibriumGibbs g A) / (Bq - A) = m := by
+    rw [eA, eB, div_eq_iff (sub_pos.mpr hAB).ne']; ring
+  by_cases hyin : y ∈ Ioo x₁ x₂
+  · exact (hEnvL y hyin).symm.le
+  rcases le_or_gt y x₁ with hyx | hyx
+  · have hs := hconv.slope_mono_adjacent hy hBI (by linarith : y < A) hAB
+    rw [hslopeAB, div_le_iff₀ (by linarith : (0 : ℝ) < A - y), eA] at hs
+    linarith
+  · have hyx₂ : x₂ ≤ y := by
+      by_contra hc
+      exact hyin ⟨hyx, lt_of_not_ge hc⟩
+    have hs := hconv.slope_mono_adjacent hAI hy hAB (by linarith : Bq < y)
+    rw [hslopeAB, le_div_iff₀ (by linarith : (0 : ℝ) < y - Bq), eB] at hs
+    linarith
+
+/-- **Supporting line ⇒ common tangent.** If the chord lies below every phase curve and the
+compositions are interior, both curves are tangent to it at their compositions. -/
+theorem commonTangent_of_line_le {P : Type*} {g : P → ℝ → ℝ} {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 < x₁) (h12 : x₁ < x₂) (h1 : x₂ < 1)
+    (hd₁ : DifferentiableAt ℝ (g p₁) x₁) (hd₂ : DifferentiableAt ℝ (g p₂) x₂)
+    (hLine : ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y) :
+    deriv (g p₁) x₁ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) ∧
+      deriv (g p₂) x₂ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) := by
+  set m := (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) with hm
+  have hne : x₂ - x₁ ≠ 0 := (sub_pos.mpr h12).ne'
+  have hlineD : ∀ z, HasDerivAt (fun y => g p₁ x₁ + m * (y - x₁)) m z := fun z =>
+    ((((hasDerivAt_id' z).sub_const x₁).const_mul m).const_add (g p₁ x₁)).congr_deriv
+      (mul_one m)
+  have key : ∀ (p : P) (z : ℝ), 0 < z → z < 1 → DifferentiableAt ℝ (g p) z →
+      g p z = g p₁ x₁ + m * (z - x₁) → deriv (g p) z = m := by
+    intro p z hz0 hz1 hd hval
+    have hmin : IsLocalMin (fun y => g p y - (g p₁ x₁ + m * (y - x₁))) z := by
+      filter_upwards [Icc_mem_nhds hz0 hz1] with y hy
+      show g p z - (g p₁ x₁ + m * (z - x₁)) ≤ g p y - (g p₁ x₁ + m * (y - x₁))
+      linarith [hLine p y hy]
+    have hzero := hmin.hasDerivAt_eq_zero (hd.hasDerivAt.sub (hlineD z))
+    linarith
+  refine ⟨key p₁ x₁ h0 (by linarith) hd₁ (by ring), key p₂ x₂ (by linarith) h1 hd₂ ?_⟩
+  rw [hm, div_mul_cancel₀ _ hne]
+  ring
+
+/-- **Common-tangent construction.** For interior compositions `x₁ < x₂` where both curves are
+differentiable, the two phases coexist on `(x₁, x₂)` if and only if the chord is a common
+tangent of both curves that lies below every phase curve on `[0, 1]`. -/
+theorem equilibriumGibbs_twoPhase_iff_commonTangent {P : Type*} {g : P → ℝ → ℝ} {B : ℝ}
+    (hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → B ≤ g p y) {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 < x₁) (h12 : x₁ < x₂) (h1 : x₂ < 1)
+    (hd₁ : DifferentiableAt ℝ (g p₁) x₁) (hd₂ : DifferentiableAt ℝ (g p₂) x₂) :
+    (∀ x ∈ Ioo x₁ x₂, equilibriumGibbs g x = twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂) ↔
+      deriv (g p₁) x₁ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) ∧
+        deriv (g p₂) x₂ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) ∧
+        ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y := by
+  constructor
+  · intro hEnv
+    have hLine := line_le_of_equilibriumGibbs_eq_twoPhase hB h0.le h12 h1.le hEnv
+    exact ⟨(commonTangent_of_line_le h0 h12 h1 hd₁ hd₂ hLine).1,
+      (commonTangent_of_line_le h0 h12 h1 hd₁ hd₂ hLine).2, hLine⟩
+  · rintro ⟨-, -, hLine⟩ x hx
+    exact equilibriumGibbs_eq_twoPhase_of_line_le hB h0.le h12 h1.le hLine x
+      (Ioo_subset_Icc_self hx)
+
+end CommonTangent
 
 end Coelestis.PhaseTransformations

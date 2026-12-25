@@ -29,7 +29,7 @@ species suffices). Element conservation of the reaction is the explicit hypothes
 are allowed.
 
 **Version.** Ideal bookkeeping at a single `(T, p)`: enthalpies of mixing, of phase changes not
-listed as separate species, and the temperature dependence of `Δ_rH` (Kirchhoff, TH-19/TH-27)
+listed as separate species, and the temperature dependence of `Δ_rH` (Kirchhoff, TH-19/TH-44)
 are not modelled.
 
 **Proof sketch.** `ν ↦ Σᵢ νᵢ Hᵢ` is linear; the formation identity follows by exchanging the

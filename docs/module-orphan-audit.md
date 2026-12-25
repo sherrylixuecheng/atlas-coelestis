@@ -6,6 +6,8 @@ The inventory was generated on 2026-12-23 with `python3.11 scripts/audit_module_
 
 Current inventory: **125 modules** without a catalogue anchor, out of **1913** local proof files.
 
+Update of 2026-12-25 (by hand, not a regeneration): three uncatalogued modules were added to the root files `Coelestis.lean`, `CoelestisStatements.lean` and `CoelestisTest.lean`, and are listed below as rooted but uncatalogued. `CriticalPhenomena/FSSGaussianDominationInfrared.lean` was removed; its two theorems moved into `CriticalPhenomena/FSSConditionalInfrared.lean` as CP-39.3 and CP-39.4. The counts above are those of 2026-12-23. A rerun of `scripts/audit_module_mapping.py --json` on 2026-12-25 reports 282 modules without an anchor out of 2033 local proof files; the other additions are not yet reflected here.
+
 ## AMOPhysics
 
 - `Coelestis/AMOPhysics/StirapUniformSweep.lean` — awaiting registration or archiving
@@ -17,6 +19,7 @@ Current inventory: **125 modules** without a catalogue anchor, out of **1913** l
 
 ## ChemicalEngineering
 
+- `Coelestis/ChemicalEngineering/GraetzModalLimit.lean` — rooted 2026-12-25, awaiting registration or archiving. Downstream Graetz limit for a countable mode expansion: wall gradient of a separated mode from its mixing-cup average, and limiting Nusselt number λ₀²/2 from the slowest simple mode under absolutely summable amplitudes (`graetz_mode_flux`, `graetz_tail_zero`, `graetz_nusselt_limit`); spectrum, completeness and the value of λ₀ are not derived. Sibling of the CE-10 modules (`GraetzSolutionAssembly` and its components); formerly a CE-10 `draft_modules` entry.
 - `Coelestis/ChemicalEngineering/GraetzParentScopeClosed.lean` — awaiting registration or archiving
 
 ## ClassicalDynamics
@@ -34,6 +37,8 @@ Current inventory: **125 modules** without a catalogue anchor, out of **1913** l
 - `Coelestis/CondensedMatter/HaldaneTwoValleyHalfFlux.lean` — awaiting registration or archiving
 - `Coelestis/CondensedMatter/IsingMajoranaFactorization.lean` — awaiting registration or archiving
 - `Coelestis/CondensedMatter/IsingOccupationBasis.lean` — awaiting registration or archiving
+- `Coelestis/CondensedMatter/LiebMattisPairedReference.lean` — rooted 2026-12-25, awaiting registration or archiving. Highest-weight Marshall reference state built from disjoint singlets plus up excess spins: Marshall-nonnegative, with the excess-spin magnetization, and killed by total raising, without exchange-graph assumptions (`lieb_mattis_paired_*`). Sibling of the CD-22 component modules collected by `LiebMattisAssembly` (for example `LiebMattisSpinSReference`); formerly a CD-22 `draft_modules` entry.
+- `Coelestis/CondensedMatter/LiebMattisUnequalTrimer.lean` — rooted 2026-12-25, awaiting registration or archiving. Lieb–Mattis ordering for the open spin-half trimer with arbitrary positive unequal bonds: exact ground energy for any positive bond strengths, by completing a square at the largest weighted-path-Laplacian eigenvalue a+b+√(a²−ab+b²), and total spin one half for every ground state (`unequal_trimer_ground_spin_half`). Imports `LiebMattisTrimer` (CD-52, equal-exchange trimer); sibling of the CD-22 and CD-52 modules; formerly a CD-22 `draft_modules` entry.
 - `Coelestis/CondensedMatter/OneHoleConnectedGroundState.lean` — awaiting registration or archiving
 
 ## ContinuumMechanics
@@ -55,7 +60,7 @@ Current inventory: **125 modules** without a catalogue anchor, out of **1913** l
 ## CriticalPhenomena
 
 - `Coelestis/CriticalPhenomena/FSSFiniteVolumeAssembly.lean` — awaiting registration or archiving
-- `Coelestis/CriticalPhenomena/FSSGaussianDominationInfrared.lean` — awaiting registration or archiving
+- `Coelestis/CriticalPhenomena/FSSGaussianDominationInfrared.lean` — removed 2026-12-25; merged into `CriticalPhenomena/FSSConditionalInfrared.lean` (CP-39), where its two theorems are CP-39.3 (`fssTorusGibbs_bondSecondMoment_le`) and CP-39.4 (`fssTorusGibbs_modeSecondMoment_le`). No longer an open item.
 - `Coelestis/CriticalPhenomena/GHSInteraction.lean` — awaiting registration or archiving
 - `Coelestis/CriticalPhenomena/GHSMomentCone.lean` — awaiting registration or archiving
 - `Coelestis/CriticalPhenomena/GHSUrsellBridge.lean` — awaiting registration or archiving

@@ -1966,3 +1966,9 @@ globs = ["BrownianMotion.+"]
 name = "StochasticCalculus"
 srcDir = "vendor/StochasticCalculus"
 globs = ["StochasticCalculus.*"]
+
+# Irreducible Perron–Frobenius from or4nge19/MCMC at 581afc0b. See vendor/MCMCPerronFrobenius/PORTING.md.
+[[lean_lib]]
+name = "MCMCPerronFrobenius"
+srcDir = "vendor/MCMCPerronFrobenius"
+globs = ["MCMC.+"]

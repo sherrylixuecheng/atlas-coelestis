@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic
 
 /-!
-# Conditional diamond-boundary step of the planar XY proof (CP-46)
+# Conditional diamond-boundary step of the planar XY proof (supporting module, used by CP-101)
 
 Van Engelenburg and Lis (2023), proof of Theorem 1, use the sum of the correlations
 on the radius-`2n` diamond, which has `8n` vertices. The correlation at the

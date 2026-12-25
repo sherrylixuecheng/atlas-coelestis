@@ -16,7 +16,7 @@ open AddCircle MeasureTheory
 open scoped ComplexConjugate
 namespace Coelestis.CriticalPhenomena
 
-local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+local instance instFactZeroLtOneOrderedCompression : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 
 /-- Positive real part for the physical branch, not its square. -/
 theorem ising_symbol_accretive {k : ℝ} (hk : |k| < 1) :

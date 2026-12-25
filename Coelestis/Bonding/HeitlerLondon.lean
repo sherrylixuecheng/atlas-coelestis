@@ -9,6 +9,12 @@ The symmetric spatial energy and antisymmetric spatial energy are respectively
 (J + K)/(1 + S²) and (J - K)/(1 - S²). Spin antisymmetry associates them
 with singlet and triplet states; that association and the integrals are inputs,
 not derived here. This does not prove a molecular ground-state ordering.
+
+Catalogue id: CB-02. The registered result is CB-02.2 `heitler_london_order`,
+the ordering criterion (J + K)/(1 + S²) < (J - K)/(1 - S²) ↔ K < S² J.
+`heitler_london_eigenpairs` (the retired CB-02.1, which is CB-01.1 with overlap
+S²) is kept as a supporting lemma that identifies the two fractions as secular
+eigenvalues; it is not a catalogue proposition of its own.
 -/
 namespace Coelestis.Bonding
 open scoped Matrix

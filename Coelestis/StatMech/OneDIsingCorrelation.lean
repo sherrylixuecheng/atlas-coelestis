@@ -2,6 +2,8 @@ import ComparatorChallenges.OneDIsingCorrelation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # SM-38 (SM-09 statement) · Exact two-point correlation of an open Ising chain
@@ -13,12 +15,18 @@ remaining spins. With an insertion of the leftmost spin, summation gives
 that factor times the next spin and the hyperbolic tangent of the coupling
 times inverse temperature. Iterating these identities gives the exact
 correlation for arbitrary ordered site pairs. The result is finite-volume.
+
+The same summation over the leftmost spin gives the exact partition function
+`Z_N = 2 (2 cosh βJ)^N` of the chain with `N` bonds, hence the exact zero-field
+free energy per bond, `(log Z_N) / N → log (2 cosh βJ)` (SM-38.2, SM-38.3).
+Fields and periodic boundary conditions are not covered.
 -/
 
 namespace Coelestis.StatMech
 
 open ComparatorChallenges.OneDIsingCorrelation
-open scoped BigOperators
+open Filter
+open scoped BigOperators Topology
 
 private theorem weight_cons {N : ℕ} (J β : ℝ) (b : Bool) (σ : Fin (N + 1) → Bool) :
     weight (N := N + 1) J β (Fin.cons b σ) =
@@ -111,5 +119,33 @@ private theorem ising_open_chain_correlation {N : ℕ} (J β : ℝ) (i j : Fin (
 theorem ising_open_chain_correlation_decay : CorrelationDecay := by
   intro N J β model i j hij
   exact ising_open_chain_correlation J β i j hij
+
+/-- Exact zero-field partition function of the open chain with `N` bonds (SM-38.2). -/
+theorem ising_open_chain_partition (N : ℕ) (J β : ℝ) :
+    ∑ σ : Fin (N + 1) → Bool, weight J β σ = 2 * (2 * Real.cosh (β * J)) ^ N := by
+  induction N with
+  | zero => simp [weight, energy]
+  | succ N ih =>
+    have h := sum_weight_tail J β (fun _ : Fin (N + 1) → Bool => (1 : ℝ))
+    simp only [mul_one] at h
+    rw [h, ih, Real.cosh_eq]
+    ring
+
+/-- Exact zero-field free energy per bond: `(log Z_N) / N → log (2 cosh βJ)` (SM-38.3). -/
+theorem ising_open_chain_free_energy (J β : ℝ) :
+    Tendsto (fun N : ℕ => Real.log (∑ σ : Fin (N + 1) → Bool, weight J β σ) / N) atTop
+      (𝓝 (Real.log (2 * Real.cosh (β * J)))) := by
+  have hc : 0 < 2 * Real.cosh (β * J) := by
+    have := Real.cosh_pos (β * J)
+    linarith
+  have hlim : Tendsto (fun N : ℕ => Real.log 2 / (N : ℝ) + Real.log (2 * Real.cosh (β * J)))
+      atTop (𝓝 (0 + Real.log (2 * Real.cosh (β * J)))) :=
+    (tendsto_const_div_atTop_nhds_zero_nat (Real.log 2)).add tendsto_const_nhds
+  rw [zero_add] at hlim
+  refine hlim.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with N hN
+  have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
+  rw [ising_open_chain_partition, Real.log_mul two_ne_zero (pow_pos hc N).ne', Real.log_pow]
+  field_simp
 
 end Coelestis.StatMech

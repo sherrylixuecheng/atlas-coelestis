@@ -50,3 +50,53 @@ theorem graetz_finite_radial_scope_closed (R dR J : ℝ → ℝ) (lam : ℝ)
   sorry
 
 end Coelestis.ChemicalEngineering
+
+/-!
+## CE-26 · Finite radial Graetz mode: energy identity and `4 < λ ≤ 8` without the variational principle
+
+**Theory.** The first radial Graetz eigenvalue of laminar tube flow with a constant wall
+temperature (`λ₀ ≈ 7.313` in the normalization below).
+
+**Setting.** Tube radius `1`. A radial mode `R` with continuous `R` and `R'`, flux `J = r R'`
+on `[0, 1]`, `J' = −λ r (1 − r²) R` there, `J(0) = 0`, `R(1) = 0`, and `R > 0` on `(0, 1)`.
+
+**What changes against CE-26.1 (`graetz_finite_radial_scope_closed`).** That theorem assumes the
+Rayleigh minimum principle `hVar` (that `λ` is the lowest eigenvalue) and instantiates it at
+`1 − r²` to get `λ ≤ 8`. Here `hVar` is dropped. Positivity of the mode alone forces
+`7.313 < λ < 7.314` by the polynomial comparison certificates of CE-19
+(`graetz_nusselt_enclosure`), which gives `4 < λ ≤ 8`. The energy identity is CE-10's
+`graetz_radial_energy`, unchanged.
+
+**Proof sketch.** Replace `J` by the globally continuous `r ↦ r R'(r)`, which agrees with `J` on
+`[0, 1]` and therefore has the same derivative on `(0, 1)`; there `R' = J/r`. Apply
+`graetz_nusselt_enclosure` with `q = λ`.
+
+Not covered: existence of the mode (see `graetz_positive_mode_exists`), higher modes, the axial
+problem and the Nusselt limit.
+
+Catalogue id: CE-26 (uses CE-10, CE-19). Written by Claude Opus 5.5 medium.
+-/
+
+set_option autoImplicit false
+
+open Set Filter
+open scoped Topology
+
+namespace Coelestis.ChemicalEngineering
+
+/-- **CE-26 without the variational principle.** A positive regular radial Graetz mode has the
+energy identity and its separation constant satisfies `4 < λ ≤ 8`. -/
+theorem graetz_finite_radial_bounds_of_positive_mode (R dR J : ℝ → ℝ) (lam : ℝ)
+    (hR : Continuous R) (hdR : Continuous dR)
+    (hRd : ∀ r ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt R (dR r) r)
+    (hJ : ∀ r ∈ Set.uIcc (0 : ℝ) 1, J r = r * dR r)
+    (hJd : ∀ r ∈ Set.uIcc (0 : ℝ) 1,
+      HasDerivAt J (-lam * graetzRadialWeight r * R r) r)
+    (hJ₀ : J 0 = 0) (hR₁ : R 1 = 0)
+    (hPos : ∀ r ∈ Set.Ioo (0 : ℝ) 1, 0 < R r) :
+    (∫ r in (0 : ℝ)..1, r * (dR r)^2) =
+        lam * (∫ r in (0 : ℝ)..1, graetzRadialWeight r * (R r)^2) ∧
+      4 < lam ∧ lam ≤ 8 := by
+  sorry
+
+end Coelestis.ChemicalEngineering

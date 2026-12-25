@@ -47,3 +47,83 @@ example : vdwMolarPressure 4 1 1 2 2 = 1 := by
   exact hInversion.mp (by norm_num) |>.2.trans (by norm_num)
 
 end CoelestisTest.Thermodynamics
+
+/-!
+## Tests: the coefficient from a Gibbs potential
+
+Toy Gibbs potential `G(T, P) = −T²/2 + P`: `S = T`, `V = 1`, `H = T²/2 + P`, `C_P = T`.
+Along `T(q) = 1 − q` the enthalpy `(1 − q)²/2 + q` is stationary at `q = 0`, so every hypothesis
+of `jouleThomson_coefficient_of_gibbs` holds there (non-vacuity). The theorem then gives the
+slope `−1`, which matches the known answer `(T ∂V/∂T − V)/C_P = (1·0 − 1)/1 = −1`.
+-/
+
+set_option autoImplicit false
+
+namespace CoelestisTest.Thermodynamics.TH21
+
+open Coelestis.Thermodynamics
+
+private noncomputable def toyGibbs (y : ℝ × ℝ) : ℝ := -(1 / 2) * (y.1 * y.1) + y.2
+
+private theorem toyGibbs_hasFDerivAt (y : ℝ × ℝ) :
+    HasFDerivAt toyGibbs ((-(1 / 2) : ℝ) • (y.1 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      y.1 • ContinuousLinearMap.fst ℝ ℝ ℝ) + ContinuousLinearMap.snd ℝ ℝ ℝ) y :=
+  ((hasFDerivAt_fst.fun_mul hasFDerivAt_fst).const_mul (-(1 / 2) : ℝ)).add hasFDerivAt_snd
+
+private theorem toyGibbs_partials (y : ℝ × ℝ) :
+    fderiv ℝ toyGibbs y ((1 : ℝ), (0 : ℝ)) = -y.1 ∧
+      fderiv ℝ toyGibbs y ((0 : ℝ), (1 : ℝ)) = 1 := by
+  rw [(toyGibbs_hasFDerivAt y).fderiv]
+  constructor <;> simp <;> ring
+
+private theorem toy_entropy : gibbsEntropy toyGibbs = fun y => y.1 := by
+  funext y
+  simp [gibbsEntropy, maxwellPartial₁, (toyGibbs_partials y).1]
+
+private theorem toy_volume : gibbsVolume toyGibbs = fun _ => 1 := by
+  funext y
+  simp [gibbsVolume, maxwellPartial₂, (toyGibbs_partials y).2]
+
+private theorem toy_capacity (y : ℝ × ℝ) : gibbsHeatCapacity toyGibbs y = y.1 := by
+  have hFst : HasFDerivAt (fun x : ℝ × ℝ => x.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) y :=
+    hasFDerivAt_fst
+  rw [gibbsHeatCapacity, maxwellPartial₁, toy_entropy, hFst.fderiv]
+  simp
+
+private theorem toy_volume_slope (y : ℝ × ℝ) : maxwellPartial₁ (gibbsVolume toyGibbs) y = 0 := by
+  rw [maxwellPartial₁, toy_volume]
+  simp
+
+private theorem toyGibbs_contDiff : ContDiff ℝ 2 toyGibbs := by
+  unfold toyGibbs
+  fun_prop
+
+private theorem toy_path : HasDerivAt (fun q : ℝ => 1 - q) (-1) 0 := by
+  simpa using (hasDerivAt_id' (0 : ℝ)).const_sub (1 : ℝ)
+
+private theorem toy_isenthalpic :
+    HasDerivAt (fun q : ℝ => gibbsEnthalpy toyGibbs (1 - q, q)) 0 0 := by
+  have hFun : (fun q : ℝ => gibbsEnthalpy toyGibbs (1 - q, q)) =
+      fun q => 1 / 2 * ((1 - q) * (1 - q)) + q := by
+    funext q
+    simp only [gibbsEnthalpy, toy_entropy, toyGibbs]
+    ring
+  rw [hFun]
+  convert ((toy_path.fun_mul toy_path).const_mul (1 / 2 : ℝ)).add (hasDerivAt_id' (0 : ℝ))
+    using 1
+  norm_num
+
+/-- Non-vacuity: all hypotheses hold at `(T, P) = (1, 0)`, and the theorem returns slope `−1`. -/
+example : (-1 : ℝ) = ((1 - 0) * maxwellPartial₁ (gibbsVolume toyGibbs) (1 - 0, 0) -
+    gibbsVolume toyGibbs (1 - 0, 0)) / gibbsHeatCapacity toyGibbs (1 - 0, 0) :=
+  jouleThomson_coefficient_of_gibbs (temperature := fun q => 1 - q) (p := 0)
+    toyGibbs_contDiff.contDiffAt toy_path toy_isenthalpic
+    (by rw [toy_capacity]; norm_num)
+
+/-- Known answer: the coefficient formula evaluates to `(1·0 − 1)/1 = −1`. -/
+example : ((1 - 0 : ℝ) * maxwellPartial₁ (gibbsVolume toyGibbs) (1 - 0, 0) -
+    gibbsVolume toyGibbs (1 - 0, 0)) / gibbsHeatCapacity toyGibbs (1 - 0, 0) = -1 := by
+  rw [toy_volume_slope, toy_capacity, toy_volume]
+  norm_num
+
+end CoelestisTest.Thermodynamics.TH21

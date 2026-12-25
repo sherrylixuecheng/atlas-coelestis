@@ -7,7 +7,8 @@ import Coelestis.CriticalPhenomena.BKTDiamondBound
 Four half-open sides count each lattice vertex exactly once. For a finite-box
 diamond test with sum below one, strictness and finite-volume continuity exclude
 the supremum from the testing set. At and above that endpoint the bound passes
-to the thermodynamic limit and CP-46 converts it to a pointwise square bound.
+to the thermodynamic limit and the diamond-boundary step
+(`BKTDiamondBound`) converts it to a pointwise square bound.
 
 The transition argument is conditional. It requires convergence,
 a nonempty bounded testing region, a decay criterion below a

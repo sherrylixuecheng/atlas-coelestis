@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Probability.Distributions.Gaussian.Real
+import StochasticCalculus.WienerIntegral
 
 /-!
 # NE-07 · Ornstein–Uhlenbeck process (statement)
@@ -124,5 +125,77 @@ equation. -/
 theorem ouStationaryDensity_variance {γ D : ℝ} (hγ : 0 < γ) (hD : 0 < D) :
     ∫ x, x ^ 2 * ouStationaryDensity γ D x = D / γ := by
   sorry
+
+/-! ### The process: variation-of-constants Wiener integral (NE-07.13–NE-07.17)
+
+Started at `x(0) = 0`, the solution of `dx = −γ x dt + √(2D) dB` is the variation-of-constants
+Wiener integral `x(t) = √(2D) ∫₀ᵗ e^{−γ(t−s)} dB_s`. The kernel `s ↦ e^{−γ(t−s)} 1_{(0,t]}(s)` is
+square integrable on the time axis; the Wiener integral `J₁` of the vendored StochasticCalculus
+library (an isometry `L²(ℝ≥0) → L²(P)` with `J₁ 1_{(0,t]} = B t`) maps it to a centred Gaussian
+variable. The kernel Gram matrix gives the law `N(0, (D/γ)(1 − e^{−2γt}))` at every time and the
+covariance `(D/γ)(e^{−γ|t−s|} − e^{−γ(s+t)})`, which tends to the stationary
+`(D/γ) e^{−γτ}` at fixed lag `τ`. An `L²` representative `F` of the kernel is passed with the
+hypothesis `F =ᵐ ouKernel γ t`; `ouKernel_memLp` supplies one. -/
+
+section Process
+
+open scoped NNReal InnerProductSpace
+open ProbabilityTheory StochasticCalculus
+
+/-- The variation-of-constants kernel `s ↦ e^{−γ(t−s)} 1_{(0,t]}(s)` on the time axis `ℝ≥0`. -/
+noncomputable def ouKernel (γ : ℝ) (t : ℝ≥0) (s : ℝ≥0) : ℝ :=
+  (Set.Ioc (0 : ℝ) t).indicator (fun y => Real.exp (-(γ * ((t : ℝ) - y)))) (s : ℝ)
+
+/-- The kernel is square integrable on the time axis. -/
+theorem ouKernel_memLp (γ : ℝ) (t : ℝ≥0) :
+    MemLp (ouKernel γ t) 2 nonnegativeLebesgueMeasure := by
+  sorry
+
+/-- Gram matrix of the kernels: `⟨k_s, k_t⟩ = (e^{−γ|t−s|} − e^{−γ(s+t)}) / (2γ)`. -/
+theorem ouKernel_inner {γ : ℝ} (hγ : 0 < γ) (s t : ℝ≥0)
+    (F G : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ s)
+    (hG : G =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    ⟪F, G⟫_ℝ =
+      (Real.exp (-(γ * |(t : ℝ) - s|)) - Real.exp (-(γ * ((s : ℝ) + t)))) / (2 * γ) := by
+  sorry
+
+/-- **Gaussian law at time `t`.** With `x(0) = 0`, the variation-of-constants solution
+`x(t) = √(2D) J₁(k_t)` has law `N(0, (D/γ)(1 − e^{−2γt}))`. -/
+theorem ouWiener_map_eq_gaussianReal {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D)
+    (t : ℝ≥0) (F : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    P.map (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω) =
+      gaussianReal 0 (D / γ * (1 - Real.exp (-(2 * γ * t)))).toNNReal := by
+  sorry
+
+/-- **Covariance.** With `x(0) = 0`,
+`Cov(x(s), x(t)) = (D/γ)(e^{−γ|t−s|} − e^{−γ(s+t)})`. -/
+theorem ouWiener_covariance {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D)
+    (s t : ℝ≥0) (F G : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ s)
+    (hG : G =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    cov[fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω,
+        fun ω => Real.sqrt (2 * D) * wienerIntegral hB G ω; P] =
+      D / γ * (Real.exp (-(γ * |(t : ℝ) - s|)) - Real.exp (-(γ * ((s : ℝ) + t)))) := by
+  sorry
+
+/-- **Relaxation to the stationary correlation.** At fixed lag `τ`, the covariance of the
+solution started at `x(0) = 0` tends to the stationary `(D/γ) e^{−γτ}` as the earlier time grows;
+at `τ = 0` the variance tends to `D/γ`. -/
+theorem ouWiener_covariance_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D)
+    (F : ℝ≥0 → Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : ∀ t, F t =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) (τ : ℝ≥0) :
+    Tendsto (fun s : ℝ≥0 =>
+        cov[fun ω => Real.sqrt (2 * D) * wienerIntegral hB (F s) ω,
+          fun ω => Real.sqrt (2 * D) * wienerIntegral hB (F (s + τ)) ω; P])
+      atTop (𝓝 (D / γ * Real.exp (-(γ * τ)))) := by
+  sorry
+
+end Process
+
 
 end Coelestis.Nonequilibrium

@@ -15,6 +15,22 @@ class ComparatorSelectionTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('NOT-A-THEORY', result.stderr)
 
+    def test_partial_entry_with_assembly_is_compared(self):
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import comparator
+        text = """
+[[theory]]
+id = "XX-1"
+status = "proved-partial"
+module = "Dir.XAssembly"
+lean = ["Coelestis.Dir.x"]
+
+[[theory]]
+id = "XX-2"
+status = "proved-partial"
+"""
+        self.assertEqual([i for i, _ in comparator.catalog_configs(text)], ['XX-1'])
+
 
 if __name__ == '__main__':
     unittest.main()

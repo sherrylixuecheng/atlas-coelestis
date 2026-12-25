@@ -1,6 +1,7 @@
 import Coelestis.ChemicalEngineering.Micromixing
 
-/-! A no-reaction witness for all comparison hypotheses and a conversion check (CE-08). -/
+/-! A no-reaction witness for all comparison hypotheses, a conversion check, and a first-order
+batch known answer for the design integral (CE-08). -/
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped Topology
@@ -27,5 +28,13 @@ example :
 
 example : micromixingConversion 1 (1 / 2) = 1 / 2 := by
   norm_num [micromixingConversion]
+
+/-- First-order batch decay `c(s) = e^{-s}` with `r(c) = c`: the design integral from `e^{-t}`
+to `1` equals the elapsed time `t`, i.e. `∫ dc / c = -log (e^{-t})`. -/
+example (t : ℝ) (ht : 0 ≤ t) :
+    ChemPaperLib.ChemicalEngineering.Reactors.tauPFR (fun c => c) (Real.exp (-t)) 1 = t := by
+  have h := batch_time_eq_tauPFR (rate := fun c => c) (batch := fun s => Real.exp (-s)) ht
+    (fun s _ => by simpa using (hasDerivAt_neg s).exp) continuousOn_id (fun s _ => Real.exp_pos _)
+  simpa using h.symm
 
 end Coelestis.ChemicalEngineering

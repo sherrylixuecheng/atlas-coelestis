@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Data.Matrix.Mul
 
 /-!
 # Tracer correlation factor under geometric lag correlations (DD-10)
@@ -49,6 +51,157 @@ theorem tracerCorrelationFactor_eq_of_geometric (lag : ℕ → ℝ) (ρ : ℝ)
 theorem tendsto_finiteTracerCorrelationFactor_of_geometric (lag : ℕ → ℝ) (ρ : ℝ)
     (hlag : ∀ k : ℕ, lag (k + 1) = ρ ^ (k + 1)) (hρ : |ρ| < 1) :
     Tendsto (finiteTracerCorrelationFactor lag) atTop (𝓝 ((1 + ρ) / (1 - ρ))) := by
+  sorry
+
+end Coelestis.DefectsDiffusion
+
+/-!
+## DD-10 · Geometric lag law from a direction chain with proportional mean drift
+
+Theory: tracer correlation factor `f = (1 + ⟨cos θ⟩) / (1 − ⟨cos θ⟩)` for correlated tracer jumps.
+
+The existing DD-10 theorems (`tracerCorrelationFactor_eq_of_geometric`,
+`tendsto_finiteTracerCorrelationFactor_of_geometric`) assume the geometric lag law
+`cₖ = ρ^k` (`hlag`). Here that law is derived.
+
+Setting (finite model): jump vectors take values `v d` in a real inner product space `E`, for a
+finite set `D` of directions, all of length `a ≠ 0`. The jump direction sequence is a Markov
+chain with initial law `π` (`∑ π = 1`) and transition matrix `P`, so the mean cosine at lag `k` is
+`cₖ = (∑_{d,d'} π d (P^k) d d' ⟪v d, v d'⟫) / a²` (`markovLagCorrelation`).
+
+Assumption (`hDrift`): the mean next jump vector, given the current direction `d`, is `ρ • v d`.
+For a cubic lattice this is what point-group symmetry gives, since the only vector fixed by the
+stabilizer of a jump direction is a multiple of that direction; this module takes it as an
+explicit hypothesis and does not derive it from the vacancy mechanism. Under `hDrift`, `ρ` is
+the mean cosine between successive jumps.
+
+Results: `∑_{d'} (P^k) d d' • v d' = ρ^k • v d` (`markov_drift_pow`), hence `cₖ = ρ^k`
+(`markovLagCorrelation_eq_pow`), and the DD-10 correlation factor and its finite-jump limit with
+`hlag` discharged (`tracerCorrelationFactor_eq_of_markov_drift`,
+`tendsto_finiteTracerCorrelationFactor_of_markov_drift`).
+
+Proof sketch: induction on `k` with `P^(k+1) = P^k * P`, exchanging the two finite sums; then
+pair with `v d` and use `‖v d‖ = a`.
+
+Not covered: the non-Markov memory of an actual vacancy mechanism beyond the one-step drift
+condition, derivation of `hDrift` from lattice symmetry, and the computation of `ρ` for a given
+lattice.
+
+Catalogue id: DD-10. Statement mirror of the proof module (proofs are `sorry`).
+Written by Claude Opus 5.5 medium.
+-/
+
+namespace Coelestis.DefectsDiffusion
+
+open Filter
+open scoped BigOperators Topology
+
+set_option autoImplicit false
+
+/-- Mean cosine at lag `k` of a Markov chain of jump directions with initial law `π`, transition
+matrix `P`, jump vectors `v` and jump length `a`. -/
+noncomputable def markovLagCorrelation {D E : Type*} [Fintype D] [DecidableEq D]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (π : D → ℝ) (P : Matrix D D ℝ) (v : D → E) (a : ℝ) (k : ℕ) : ℝ :=
+  (∑ d, ∑ d', π d * (P ^ k) d d' * inner ℝ (v d) (v d')) / a ^ 2
+
+/-- Proportional one-step mean drift propagates: after `k` steps the mean jump vector is
+`ρ^k • v d`. -/
+theorem markov_drift_pow {D E : Type*} [Fintype D] [DecidableEq D]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (P : Matrix D D ℝ) (v : D → E) (ρ : ℝ)
+    (hDrift : ∀ d, ∑ d', P d d' • v d' = ρ • v d) (k : ℕ) :
+    ∀ d, ∑ d', (P ^ k) d d' • v d' = ρ ^ k • v d := by
+  sorry
+
+/-- **Geometric lag law.** Under the proportional mean drift the lag-`k` mean cosine is `ρ^k`. -/
+theorem markovLagCorrelation_eq_pow {D E : Type*} [Fintype D] [DecidableEq D]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (π : D → ℝ) (P : Matrix D D ℝ) (v : D → E) (a ρ : ℝ)
+    (hπ : ∑ d, π d = 1) (hNorm : ∀ d, ‖v d‖ = a) (ha : a ≠ 0)
+    (hDrift : ∀ d, ∑ d', P d d' • v d' = ρ • v d) (k : ℕ) :
+    markovLagCorrelation π P v a k = ρ ^ k := by
+  sorry
+
+/-- DD-10 with the lag law derived: the correlation factor of the direction chain is
+`(1 + ρ) / (1 − ρ)`, with absolutely summable positive-lag correlations. -/
+theorem tracerCorrelationFactor_eq_of_markov_drift {D E : Type*} [Fintype D] [DecidableEq D]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (π : D → ℝ) (P : Matrix D D ℝ) (v : D → E) (a ρ : ℝ)
+    (hπ : ∑ d, π d = 1) (hNorm : ∀ d, ‖v d‖ = a) (ha : a ≠ 0)
+    (hDrift : ∀ d, ∑ d', P d d' • v d' = ρ • v d) (hρ : |ρ| < 1) :
+    Summable (fun k : ℕ => |markovLagCorrelation π P v a (k + 1)|) ∧
+      tracerCorrelationFactor (markovLagCorrelation π P v a) = (1 + ρ) / (1 - ρ) := by
+  sorry
+
+/-- DD-10 with the lag law derived: the finite-jump factors tend to `(1 + ρ) / (1 − ρ)`. -/
+theorem tendsto_finiteTracerCorrelationFactor_of_markov_drift {D E : Type*} [Fintype D]
+    [DecidableEq D] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (π : D → ℝ) (P : Matrix D D ℝ) (v : D → E) (a ρ : ℝ)
+    (hπ : ∑ d, π d = 1) (hNorm : ∀ d, ‖v d‖ = a) (ha : a ≠ 0)
+    (hDrift : ∀ d, ∑ d', P d d' • v d' = ρ • v d) (hρ : |ρ| < 1) :
+    Tendsto (finiteTracerCorrelationFactor (markovLagCorrelation π P v a)) atTop
+      (𝓝 ((1 + ρ) / (1 - ρ))) := by
+  sorry
+
+end Coelestis.DefectsDiffusion
+
+/-!
+## The one-step drift condition from lattice symmetry
+
+Here `hDrift` is derived from the symmetry of the lattice. A family of maps `act g` permutes
+the jump directions and linear maps `R g` act on the jump vectors compatibly,
+`v (act g d) = R g (v d)`. The transition matrix is invariant, `P (g d) (g d') = P d d'`, and the
+symmetries act transitively on directions. The only vectors fixed by every symmetry that fixes
+a direction `d` are multiples of `v d`. Cubic lattices have this line-stabilizer property.
+Then the mean next jump `m d = ∑_{d'} P d d' v d'` is equivariant, so it is fixed by the
+stabilizer of `d` and is a multiple of `v d`. Transitivity makes the factor independent of `d`
+(`markov_drift_of_symmetry`). With `hDrift` derived, the factor is the one-step mean cosine
+`c₁`, and `f = (1 + c₁)/(1 − c₁)` (`tracerCorrelationFactor_eq_of_symmetry`).
+Not covered: the Markov property itself, a proof of the line-stabilizer property for a
+specific lattice, and the value of `c₁` for a given vacancy mechanism.
+Written by Claude Opus 5.5 medium (2026-12-25).
+-/
+
+namespace Coelestis.DefectsDiffusion
+
+open Filter
+open scoped BigOperators Topology
+
+set_option autoImplicit false
+
+/-- **Drift from symmetry.** An invariant transition matrix on a lattice whose symmetries act
+transitively on jump directions and fix only the line of each direction has proportional
+one-step mean drift. -/
+theorem markov_drift_of_symmetry {D E G : Type*} [Fintype D] [DecidableEq D]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (P : Matrix D D ℝ) (v : D → E) (act : G → D → D) (R : G → E →ₗ[ℝ] E)
+    (hv : ∀ g d, v (act g d) = R g (v d))
+    (hP : ∀ g d d', P (act g d) (act g d') = P d d')
+    (hBij : ∀ g, Function.Bijective (act g))
+    (hTrans : ∀ d d', ∃ g, act g d = d')
+    (hStab : ∀ d (w : E), (∀ g, act g d = d → R g w = w) → ∃ c : ℝ, w = c • v d)
+    (d₀ : D) :
+    ∃ ρ : ℝ, ∀ d, ∑ d', P d d' • v d' = ρ • v d := by
+  sorry
+
+/-- **DD-10 from lattice symmetry.** For an invariant Markov chain of jump directions on a
+lattice with the line-stabilizer property, the positive-lag correlations are absolutely summable
+and `f = (1 + c₁)/(1 − c₁)`, where `c₁` is the one-step mean cosine and `|c₁| < 1`. -/
+theorem tracerCorrelationFactor_eq_of_symmetry {D E G : Type*} [Fintype D] [DecidableEq D]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (π : D → ℝ) (P : Matrix D D ℝ) (v : D → E) (a : ℝ) (act : G → D → D)
+    (R : G → E →ₗ[ℝ] E)
+    (hπ : ∑ d, π d = 1) (hNorm : ∀ d, ‖v d‖ = a) (ha : a ≠ 0)
+    (hv : ∀ g d, v (act g d) = R g (v d))
+    (hP : ∀ g d d', P (act g d) (act g d') = P d d')
+    (hBij : ∀ g, Function.Bijective (act g))
+    (hTrans : ∀ d d', ∃ g, act g d = d')
+    (hStab : ∀ d (w : E), (∀ g, act g d = d → R g w = w) → ∃ c : ℝ, w = c • v d)
+    (d₀ : D) (hρ : |markovLagCorrelation π P v a 1| < 1) :
+    Summable (fun k : ℕ => |markovLagCorrelation π P v a (k + 1)|) ∧
+      tracerCorrelationFactor (markovLagCorrelation π P v a) =
+        (1 + markovLagCorrelation π P v a 1) / (1 - markovLagCorrelation π P v a 1) := by
   sorry
 
 end Coelestis.DefectsDiffusion

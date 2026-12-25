@@ -18,6 +18,8 @@ Summing that expression over the exits recovers the total formation cross sectio
 
 The formation law, spin weights, conservation and statistical averaging enter
 as model inputs. The model omits width-fluctuation corrections and direct reactions.
+The last section derives the decay law from Bohr independence and reciprocity of the
+averaged transition probabilities.
 -/
 
 open scoped BigOperators
@@ -72,5 +74,68 @@ theorem hauserFeshbach_sum_exits (T : S → C → ℝ) (g : S → ℝ) (a : C) (
   apply Finset.sum_congr rfl
   intro s _
   rw [← Finset.sum_div, ← Finset.mul_sum, mul_div_cancel_right₀ _ (hTotal s).ne']
+
+end Coelestis.NuclearPhysics
+
+/-!
+## The decay law from independence and reciprocity
+
+In one sector the energy-averaged compound transition probability from entrance `a` to exit `b`
+is `W a b`. Bohr independence says `W a b = T a * p b` with an entrance-independent decay
+distribution `p`; reciprocity (time-reversal invariance of the averaged S-matrix) says
+`W a b = W b a`. Summing `T a * p b = T b * p a` over `a` with `∑ p = 1` gives
+`p b = T b / ∑ T` (`np22_decay_of_reciprocity`), and feeding this into NP-22.2 gives the
+Hauser–Feshbach cross section with the decay hypothesis replaced by independence and
+reciprocity (`np22_cross_section_of_reciprocity`). Independence itself (statistical averaging)
+remains an input. Added by Claude Opus 5.5 medium (built and verified as
+`NuclearPhysics.NP22HauserFeshbachReciprocity`, merged into this module on 2026-12-25).
+-/
+
+set_option autoImplicit false
+
+open scoped BigOperators
+
+namespace Coelestis.NuclearPhysics
+
+/-- Independence and reciprocity of the averaged transition probabilities force the decay
+distribution to be proportional to the exit transmissions. -/
+theorem np22_decay_of_reciprocity {C : Type*} [Fintype C] (T p : C → ℝ) (W : C → C → ℝ)
+    (hTotal : 0 < ∑ c, T c) (hNorm : ∑ c, p c = 1)
+    (hIndependence : ∀ a b, W a b = T a * p b)
+    (hReciprocity : ∀ a b, W a b = W b a) :
+    ∀ c, p c = T c / ∑ d, T d := by
+  intro c
+  have hSwap : ∀ a, T a * p c = T c * p a := by
+    intro a
+    have hSymm := hReciprocity a c
+    rw [hIndependence, hIndependence] at hSymm
+    exact hSymm
+  have hSum : (∑ a, T a) * p c = T c := by
+    calc (∑ a, T a) * p c = ∑ a, T a * p c := by rw [Finset.sum_mul]
+      _ = ∑ a, T c * p a := Finset.sum_congr rfl fun a _ => hSwap a
+      _ = T c * ∑ a, p a := by rw [Finset.mul_sum]
+      _ = T c := by rw [hNorm, mul_one]
+  rw [eq_div_iff (ne_of_gt hTotal), mul_comm]
+  exact hSum
+
+/-- The Hauser–Feshbach cross section with the decay law derived from reciprocity. -/
+theorem np22_cross_section_of_reciprocity {S C : Type*} [Fintype S] [Fintype C]
+    (T p : S → C → ℝ) (W : S → C → C → ℝ) (g formation : S → ℝ) (σ : C → ℝ) (a b : C) (k : ℝ)
+    (hT : ∀ s c, 0 ≤ T s c) (hTotal : ∀ s, 0 < ∑ c, T s c)
+    (hNorm : ∀ s, ∑ c, p s c = 1)
+    (hIndependence : ∀ s a b, W s a b = T s a * p s b)
+    (hReciprocity : ∀ s a b, W s a b = W s b a)
+    (hFormation : ∀ s, formation s = Real.pi / k^2 * g s * T s a)
+    (hFactor : ∀ c, σ c = ∑ s, formation s * p s c) :
+    σ b = Real.pi / k^2 * ∑ s, g s * T s a * T s b / ∑ c, T s c := by
+  refine hauserFeshbach_cross_section T p g formation σ a b k hT hTotal (fun s => ?_)
+    hFormation hFactor
+  have hLaw := np22_decay_of_reciprocity (T s) (p s) (W s) (hTotal s) (hNorm s)
+    (hIndependence s) (hReciprocity s)
+  refine ⟨fun c => ?_, hNorm s, ⟨1 / ∑ d, T s d, fun c => ?_⟩⟩
+  · rw [hLaw c]
+    exact div_nonneg (hT s c) (le_of_lt (hTotal s))
+  · rw [hLaw c]
+    ring
 
 end Coelestis.NuclearPhysics

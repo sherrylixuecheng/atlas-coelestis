@@ -1,4 +1,4 @@
-import CoelestisStatements.CriticalPhenomena.IsingFiniteTransferSpectrum
+import Coelestis.CriticalPhenomena.IsingFiniteTransferSpectrum
 
 /-! CP-05 smoke test for the finite diagonal transfer-spectrum assembly. -/
 

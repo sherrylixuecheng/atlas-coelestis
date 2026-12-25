@@ -31,7 +31,7 @@ of calculus, using continuity) gives the pointwise law `N(r ν) = r² N₀(ν)`,
 `h (ν/r) / (k_B T) = h ν / (k_B T r)`. The `a⁻³` and `a⁻⁴` laws follow by the change of
 variables `ν = r x` on `(0, ∞)`.
 
-Not covered: the geodesic derivation of `ν ∝ 1/a` (see AC-07 and AC-24) and the
+Not covered: the geodesic derivation of `ν ∝ 1/a` (see AC-07 and AC-30) and the
 derivation of number conservation from the Boltzmann (Liouville) equation; both are
 packaged in `hBand`. The Stefan–Boltzmann value of the integrals (their finiteness and
 the `π⁴/15` constant) is not used: the scaling identities hold for the Lebesgue integrals

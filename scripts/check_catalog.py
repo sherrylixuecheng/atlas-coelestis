@@ -16,6 +16,7 @@ keeps its id with `retired = true` and a `note`. Use a theory-level `crosslist` 
 proposition IDs to index another theory’s declarations without re-registering them.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -30,8 +31,11 @@ from reference_roles import check_references
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = {"todo", "port-pending", "proof-written", "proved-partial", "stated", "proved", "disputed", "imported", "imported-improved", "imported-partial", "imported-statement", "imported-statement-extended"}
 SETTING = {"finite-dim", "discrete", "continuum", "assumption-based"}
+# How closely the Lean statement matches the named theory; independent of `status` (see AGENTS.md).
+FIDELITY = {"faithful", "labelled-version", "narrowed-unlabelled", "key-step-assumed",
+            "conclusion-in-definition", "vacuous", "mismatch", "uncertain"}
 REQUIRED = {"id", "name", "who", "year", "setting", "status"}
-OPTIONAL = {"port_sources", "draft_modules", "coverage", "extensions", "crosslist", "propositions", "contribution", "from", "depends", "generalizes", "approximates", "equivalent", "note", "ref", "ref_roles", "module", "lean", "reviewed", "by"}
+OPTIONAL = {"port_sources", "draft_modules", "coverage", "extensions", "crosslist", "propositions", "contribution", "from", "depends", "generalizes", "approximates", "equivalent", "note", "ref", "ref_roles", "module", "lean", "reviewed", "by", "fidelity"}
 PROPOSITION_REQUIRED = {"id", "name", "lean"}
 PROPOSITION_OPTIONAL = {"kind", "source", "file", "reviewed", "depends"}
 # A `proved` entry names its module (`QuantumFoundations.Variational`) and theorems (`lean`). The statement
@@ -412,6 +416,18 @@ def draft_sources(t):
     return paths
 
 
+def check_fidelity(t):
+    """Problem with the optional `fidelity` field, or None."""
+    if "fidelity" in t and t["fidelity"] not in FIDELITY:
+        return f"fidelity {t['fidelity']!r} not in {sorted(FIDELITY)}"
+    return None
+
+
+def owns_local_proof(t):
+    """A proved entry, or a proved-partial entry that owns an assembly module of its proved parts."""
+    return t.get("status") == "proved" or (t.get("status") == "proved-partial" and "module" in t)
+
+
 def check_proved(where, t):
     """The statement and proof files exist and both declare every listed theorem."""
     errors = []
@@ -526,9 +542,9 @@ def check_proposition_source(theory, prop, where, sources, registry):
             return [f"{where}: file requires an upstream source"]
         if lean not in theory.get("lean", []):
             return [f"{where}: {lean} is not a local declaration"]
-        if not theory.get("module") or theory.get("status") not in ("proved", "stated"):
-            return [f"{where}: a local proposition needs a module and a proved or stated theory"]
-        lib = "Coelestis" if theory["status"] == "proved" else "CoelestisStatements"
+        if not theory.get("module") or not (owns_local_proof(theory) or theory.get("status") == "stated"):
+            return [f"{where}: a local proposition needs a module and a proved, proved-partial or stated theory"]
+        lib = "Coelestis" if owns_local_proof(theory) else "CoelestisStatements"
         path = ROOT / lib / (theory["module"].replace(".", "/") + ".lean")
         if not path.is_file() or proposition_declaration_line(path, lean) is None:
             return [f"{where}: {lean} not found in {path.relative_to(ROOT)}"]
@@ -601,6 +617,41 @@ def port_credits():
     return credits
 
 
+def vendor_pins(credits):
+    """A vendored library with a file-level source manifest must match its pinned upstream commit,
+    except for files that carry a recorded porting edit."""
+    errors = []
+    for manifest in sorted((ROOT / "vendor").glob("*/source-manifest.json")):
+        data = json.loads(manifest.read_text())
+        if not isinstance(data, dict) or "files" not in data:
+            continue  # module-level manifests (no file hashes) are documentation only
+        lib = manifest.parent
+        if not re.fullmatch("[0-9a-f]{40}", data.get("commit", "")):
+            errors.append(f"{manifest.relative_to(ROOT)}: commit must be a full 40-character hash")
+        porting = (lib / "PORTING.md").read_text() if (lib / "PORTING.md").is_file() else ""
+        present = {p.relative_to(lib).as_posix() for p in lib.rglob("*") if p.is_file()}
+        for rel in sorted(present - set(data["files"]) - {"PORTING.md", "source-manifest.json"}):
+            errors.append(f"vendor/{lib.name}/{rel}: not in source-manifest.json")
+        for rel, entry in data["files"].items():
+            path = lib / rel
+            if not path.is_file():
+                errors.append(f"vendor/{lib.name}/{rel}: listed in source-manifest.json but missing")
+                continue
+            raw = path.read_bytes()
+            if "sha256" in entry:
+                if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+                    errors.append(f"vendor/{lib.name}/{rel}: changed since its recorded porting edit; "
+                                  "update PORTING.md and source-manifest.json together")
+                if f"`{rel}`" not in porting:
+                    errors.append(f"vendor/{lib.name}/{rel}: porting edit not described in PORTING.md")
+                if rel.endswith(".lean") and f"{lib.name}/{rel}" not in credits:
+                    errors.append(f"vendor/{lib.name}/{rel}: porting edit has no catalog/ports/fixes.toml credit")
+            elif hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest() != entry["upstream_blob"]:
+                errors.append(f"vendor/{lib.name}/{rel}: differs from upstream {data['commit'][:8]} "
+                              "without a recorded porting edit")
+    return errors
+
+
 def check_declaration_ownership(theories):
     """One active record per Lean constant. Other theories link to that record."""
     errors, owners, active = [], {}, {}
@@ -638,7 +689,7 @@ def check_declaration_ownership(theories):
         if not isinstance(refs, list) or not all(isinstance(pid, str) for pid in refs):
             errors.append(f"{tid}: crosslist must be a list of proposition IDs")
             continue
-        if theory.get("status") == "proved-partial" and not any(
+        if theory.get("status") == "proved-partial" and "module" not in theory and not any(
                 pid in active and active[pid] != tid and theories[active[pid]]["status"] == "proved"
                 for pid in refs):
             errors.append(f"{tid}: proved-partial requires a crosslisted local proof")
@@ -683,12 +734,14 @@ def check(catalogs, registry=None):
             ids[t.get("id")] = f.name
             if t.get("status") not in STATUS:
                 errors.append(f"{where}: status {t.get('status')!r} not in {sorted(STATUS)}")
-            if t.get("status") == "proved" and t.get("by") not in PROOF_MODELS:
+            if owns_local_proof(t) and t.get("by") not in PROOF_MODELS:
                 errors.append(f"{where}: missing or invalid proof model in by")
-            if t.get("status") != "proved" and "by" in t:
+            if not owns_local_proof(t) and "by" in t:
                 errors.append(f"{where}: by is only for local proofs")
             if "reviewed" in t and not valid_proposition_review(t["reviewed"]):
                 errors.append(f'{where}: reviewed must be "<name> YYYY-MM-DD"')
+            if problem := check_fidelity(t):
+                errors.append(f"{where}: {problem}")
             if t.get("setting") not in SETTING:
                 errors.append(f"{where}: setting {t.get('setting')!r} not in {sorted(SETTING)}")
             if str(t.get("status", "")).startswith("imported") and not t.get("from"):
@@ -702,8 +755,10 @@ def check(catalogs, registry=None):
                     draft_sources(t)
                 except ValueError as exc:
                     errors.append(f"{where}: {exc}")
-            if t.get("status") in ("proof-written", "proved-partial") and ("module" in t or "lean" in t):
+            if t.get("status") == "proof-written" and ("module" in t or "lean" in t):
                 errors.append(f"{where}: keep admitted declarations on their proved owner")
+            if t.get("status") == "proved-partial" and ("module" in t) != ("lean" in t):
+                errors.append(f"{where}: a proved-partial assembly needs both `module` and `lean`")
             if "contribution" in t:
                 if t.get("status") != "proved" or t["contribution"] not in ("direct", "derived", "wrapper", "prior-project"):
                     errors.append(f"{where}: invalid local proof contribution")
@@ -711,7 +766,7 @@ def check(catalogs, registry=None):
                     errors.append(f"{where}: a wrapper needs its upstream source")
             if "propositions" in t:
                 errors += check_propositions(t, where, sources, registry)
-            if t.get("status") == "proved":
+            if owns_local_proof(t):
                 errors += check_proved(where, t)
             errors += check_references(t, bib, where)
             for src in t.get("from", []):
@@ -797,8 +852,9 @@ def main():
         registry = Registry(formalchem_registry(formalchem))
         registry.folder = formalchem.parent
     catalogs = load()
-    port_credits()
+    credits = port_credits()
     errors, entries = check(catalogs, registry)
+    errors += vendor_pins(credits)
     explain_errors, explained, explain_reviewed = check_explanations(catalogs)
     errors += explain_errors
     live = {t["id"] for _, _, t, _ in entries}

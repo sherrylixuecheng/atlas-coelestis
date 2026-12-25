@@ -145,3 +145,43 @@ theorem bronsted_marcus_alpha {lam : ℝ} (hlam : 0 < lam) :
   sorry
 
 end Coelestis.Organic
+
+/-!
+## The Brønsted law inside the Marcus model: approximate, not exact
+
+The linear free-energy relation `hLFER` above is an empirical input. Inside the Marcus
+intersecting-parabola model it is false for three or more acids (`marcus_not_linear`: the
+barrier has nonzero second difference), so it cannot be derived there. What the model does give
+is the law with `α = 1/2` up to an explicit error: if every proton-transfer free energy
+`ΔG°ᵢ + d` lies within `δ` of zero, then for any two acids
+`|log₁₀(kᵢ/kⱼ) − ½ log₁₀(K_a,i/K_a,j)| ≤ δ/(2λ) · |log₁₀(K_a,i/K_a,j)|`
+(`bronsted_law_of_marcus`). The constant is attained when both energies tend to `δ`.
+Added by Claude Opus 5.5 medium (OR-06.8, OR-06.9).
+-/
+
+namespace Coelestis.Organic
+
+open ChemPaperLib.Electrochemistry.Marcus
+
+/-- **Brønsted law from Marcus barriers, with error bound.** For proton-transfer free energies
+`ΔG°ᵢ + d` within `δ` of zero, two catalysts obey the `α = 1/2` law up to the relative error
+`δ/(2λ)`. -/
+theorem bronsted_law_of_marcus {ι : Type*} {kBoltz h R T lam d δ : ℝ} {dG0 k Ka : ι → ℝ}
+    (hkB : 0 < kBoltz) (hh : 0 < h) (hR : 0 < R) (hT : 0 < T) (hlam : 0 < lam)
+    (hKa : ∀ i, Ka i = Real.exp (-dG0 i / (R * T)))
+    (hk : ∀ i, k i = eyringRate kBoltz h R T (marcusBarrier lam (dG0 i + d)))
+    (hSmall : ∀ i, |dG0 i + d| ≤ δ) (i j : ι) :
+    |Real.logb 10 (k i / k j) - 1 / 2 * Real.logb 10 (Ka i / Ka j)| ≤
+      δ / (2 * lam) * |Real.logb 10 (Ka i / Ka j)| := by
+  sorry
+
+/-- **The exact linear law fails for Marcus barriers.** Three equally spaced proton-transfer
+free energies never lie on one line `ΔG‡ = α x + c`, since the second difference of the barrier
+is `s²/(2λ) ≠ 0`. -/
+theorem marcus_not_linear {lam x s : ℝ} (hlam : 0 < lam) (hs : s ≠ 0) :
+    ¬ ∃ α c : ℝ, marcusBarrier lam x = α * x + c ∧
+      marcusBarrier lam (x + s) = α * (x + s) + c ∧
+      marcusBarrier lam (x + 2 * s) = α * (x + 2 * s) + c := by
+  sorry
+
+end Coelestis.Organic

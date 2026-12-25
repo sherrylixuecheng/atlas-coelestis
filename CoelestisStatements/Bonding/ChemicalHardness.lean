@@ -7,7 +7,7 @@ import Mathlib.Analysis.Convex.Function
 **Theory.** Parr and Pearson (1983) introduced the *absolute hardness* of an atom, ion or molecule
 as half the second derivative of its energy with respect to the electron number,
 `η = ½ ∂²E/∂N²`, the companion of the electronic chemical potential `μ = ∂E/∂N`
-(minus the absolute electronegativity, CB-06). Given only the three energies `E(N-1)`, `E(N)`,
+(minus the absolute electronegativity, CB-17). Given only the three energies `E(N-1)`, `E(N)`,
 `E(N+1)`, i.e. the ionization energy `I = E(N-1) - E(N)` and the electron affinity
 `A = E(N) - E(N+1)`, one fits the unique quadratic through the three points and reads off
 `μ = -(I + A)/2`, `η = (I - A)/2`, and the Mulliken electronegativity `χ = (I + A)/2 = -μ`.

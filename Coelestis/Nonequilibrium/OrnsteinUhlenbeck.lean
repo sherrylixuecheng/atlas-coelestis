@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Probability.Distributions.Gaussian.Real
+import StochasticCalculus.WienerIntegral
 
 /-!
 # NE-07 · Ornstein–Uhlenbeck process (proof)
@@ -219,5 +220,186 @@ theorem ouStationaryDensity_variance {γ D : ℝ} (hγ : 0 < γ) (hD : 0 < D) :
     (X := fun x : ℝ => x) measurable_id.aemeasurable (by simp)
   rw [variance_fun_id_gaussianReal, Real.coe_toNNReal _ (by positivity)] at hv
   exact hv.symm
+
+/-! ### The process: variation-of-constants Wiener integral (NE-07.13–NE-07.17)
+
+Started at `x(0) = 0`, the solution of `dx = −γ x dt + √(2D) dB` is the variation-of-constants
+Wiener integral `x(t) = √(2D) ∫₀ᵗ e^{−γ(t−s)} dB_s`. The kernel `s ↦ e^{−γ(t−s)} 1_{(0,t]}(s)` is
+square integrable on the time axis; the Wiener integral `J₁` of the vendored StochasticCalculus
+library (an isometry `L²(ℝ≥0) → L²(P)` with `J₁ 1_{(0,t]} = B t`) maps it to a centred Gaussian
+variable. The kernel Gram matrix gives the law `N(0, (D/γ)(1 − e^{−2γt}))` at every time and the
+covariance `(D/γ)(e^{−γ|t−s|} − e^{−γ(s+t)})`, which tends to the stationary
+`(D/γ) e^{−γτ}` at fixed lag `τ`. An `L²` representative `F` of the kernel is passed with the
+hypothesis `F =ᵐ ouKernel γ t`; `ouKernel_memLp` supplies one. -/
+
+section Process
+
+open scoped NNReal InnerProductSpace
+open ProbabilityTheory StochasticCalculus
+
+/-- The variation-of-constants kernel `s ↦ e^{−γ(t−s)} 1_{(0,t]}(s)` on the time axis `ℝ≥0`. -/
+noncomputable def ouKernel (γ : ℝ) (t : ℝ≥0) (s : ℝ≥0) : ℝ :=
+  (Set.Ioc (0 : ℝ) t).indicator (fun y => Real.exp (-(γ * ((t : ℝ) - y)))) (s : ℝ)
+
+/-- The kernel is square integrable on the time axis. -/
+theorem ouKernel_memLp (γ : ℝ) (t : ℝ≥0) :
+    MemLp (ouKernel γ t) 2 nonnegativeLebesgueMeasure := by
+  have hEq : ouKernel γ t =
+      (Set.Ioc (0 : ℝ≥0) t).indicator (fun s : ℝ≥0 => Real.exp (-(γ * ((t : ℝ) - s)))) := by
+    funext s
+    by_cases hs : s ∈ Set.Ioc (0 : ℝ≥0) t
+    · have hs' : (s : ℝ) ∈ Set.Ioc (0 : ℝ) t :=
+        ⟨NNReal.coe_pos.2 hs.1, NNReal.coe_le_coe.2 hs.2⟩
+      simp only [ouKernel, Set.indicator_of_mem hs, Set.indicator_of_mem hs']
+    · have hs' : (s : ℝ) ∉ Set.Ioc (0 : ℝ) t := fun h =>
+        hs ⟨NNReal.coe_pos.1 h.1, NNReal.coe_le_coe.1 h.2⟩
+      simp only [ouKernel, Set.indicator_of_notMem hs, Set.indicator_of_notMem hs']
+  rw [hEq, memLp_indicator_iff_restrict
+    (measurableSet_Ioc : MeasurableSet (Set.Ioc (0 : ℝ≥0) t)).nullMeasurableSet]
+  have : IsFiniteMeasure (nonnegativeLebesgueMeasure.restrict (Set.Ioc (0 : ℝ≥0) t)) :=
+    isFiniteMeasure_restrict.mpr (nonnegativeLebesgueMeasure_Ioc_ne_top 0 t)
+  have hcont : Continuous fun s : ℝ≥0 => Real.exp (-(γ * ((t : ℝ) - s))) := by fun_prop
+  refine MemLp.of_bound hcont.measurable.aestronglyMeasurable (Real.exp (|γ| * t)) ?_
+  refine ae_restrict_of_forall_mem measurableSet_Ioc fun s hs => ?_
+  have hst : (s : ℝ) ≤ t := NNReal.coe_le_coe.2 hs.2
+  have hs0 : (0 : ℝ) ≤ s := s.coe_nonneg
+  rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+  apply Real.exp_le_exp.2
+  have h1 : -γ * ((t : ℝ) - s) ≤ |γ| * ((t : ℝ) - s) :=
+    mul_le_mul_of_nonneg_right (neg_le_abs γ) (by linarith)
+  have h2 : |γ| * ((t : ℝ) - s) ≤ |γ| * t :=
+    mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg γ)
+  linarith
+
+/-- Gram matrix of the kernels: `⟨k_s, k_t⟩ = (e^{−γ|t−s|} − e^{−γ(s+t)}) / (2γ)`. -/
+theorem ouKernel_inner {γ : ℝ} (hγ : 0 < γ) (s t : ℝ≥0)
+    (F G : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ s)
+    (hG : G =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    ⟪F, G⟫_ℝ =
+      (Real.exp (-(γ * |(t : ℝ) - s|)) - Real.exp (-(γ * ((s : ℝ) + t)))) / (2 * γ) := by
+  set m : ℝ := min (s : ℝ) t with hm
+  set g : ℝ → ℝ := (Set.Ioc (0 : ℝ) m).indicator
+    (fun y => Real.exp (-(γ * ((s : ℝ) + t))) * Real.exp (2 * γ * y)) with hg
+  have hprod : ∀ᵐ x ∂nonnegativeLebesgueMeasure, ⟪F x, G x⟫_ℝ = g (x : ℝ) := by
+    filter_upwards [hF, hG] with x hx hy
+    rw [hx, hy, RCLike.inner_apply, conj_trivial]
+    simp only [ouKernel, hg, hm, Set.indicator, Set.mem_Ioc, le_min_iff]
+    split_ifs with h1 h2 h3 h3 h2 h3 h3 <;>
+      first
+        | (rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring)
+        | (exfalso; tauto)
+        | simp
+  rw [L2.inner_def, integral_congr_ae hprod]
+  have hemb : MeasurableEmbedding ((↑) : ℝ≥0 → ℝ) :=
+    NNReal.isClosedEmbedding_coe.measurableEmbedding
+  have hm0 : 0 ≤ m := le_min s.coe_nonneg t.coe_nonneg
+  have hconv : ∫ x, g (x : ℝ) ∂nonnegativeLebesgueMeasure =
+      ∫ y in Set.range ((↑) : ℝ≥0 → ℝ), g y := by
+    rw [← hemb.map_comap, hemb.integral_map]
+    rfl
+  have hrange : Set.range ((↑) : ℝ≥0 → ℝ) ∩ Set.Ioc 0 m = Set.Ioc 0 m := by
+    refine Set.inter_eq_right.2 fun y hy => ⟨⟨y, hy.1.le⟩, rfl⟩
+  rw [hconv, hg, setIntegral_indicator measurableSet_Ioc, hrange,
+    ← intervalIntegral.integral_of_le hm0, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_comp_mul_left (fun y => Real.exp y) (by positivity : 2 * γ ≠ 0),
+    integral_exp, mul_zero, Real.exp_zero, smul_eq_mul]
+  have hexp : Real.exp (-(γ * ((s : ℝ) + t))) * Real.exp (2 * γ * m) =
+      Real.exp (-(γ * |(t : ℝ) - s|)) := by
+    rw [← Real.exp_add]
+    congr 1
+    rcases le_total (s : ℝ) t with hst | hst
+    · rw [hm, min_eq_left hst, abs_of_nonneg (sub_nonneg.2 hst)]
+      ring
+    · rw [hm, min_eq_right hst, abs_of_nonpos (by linarith)]
+      ring
+  rw [← hexp]
+  field_simp
+
+/-- **Gaussian law at time `t`.** With `x(0) = 0`, the variation-of-constants solution
+`x(t) = √(2D) J₁(k_t)` has law `N(0, (D/γ)(1 − e^{−2γt}))`. -/
+theorem ouWiener_map_eq_gaussianReal {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D)
+    (t : ℝ≥0) (F : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    P.map (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω) =
+      gaussianReal 0 (D / γ * (1 - Real.exp (-(2 * γ * t)))).toNNReal := by
+  have hJ := map_wienerIntegral_eq_gaussianReal hB F
+  have hmeas : Measurable (wienerIntegral hB F) := (Lp.stronglyMeasurable _).measurable
+  have hcomp : (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω) =
+      (fun x => Real.sqrt (2 * D) * x) ∘ (wienerIntegral hB F) := rfl
+  rw [hcomp, ← Measure.map_map (measurable_const_mul _) hmeas, hJ, gaussianReal_map_const_mul,
+    mul_zero]
+  congr 1
+  have hn : ((‖F‖₊ ^ 2 : ℝ≥0) : ℝ) = (1 - Real.exp (-(2 * γ * t))) / (2 * γ) := by
+    have h2 : -(γ * ((t : ℝ) + t)) = -(2 * γ * t) := by ring
+    rw [NNReal.coe_pow, coe_nnNorm, ← real_inner_self_eq_norm_sq,
+      ouKernel_inner hγ t t F F hF hF, sub_self, abs_zero, mul_zero, neg_zero, Real.exp_zero, h2]
+  have hnn : 0 ≤ D / γ * (1 - Real.exp (-(2 * γ * t))) := by
+    refine mul_nonneg (div_nonneg hD hγ.le) (sub_nonneg.2 (Real.exp_le_one_iff.2 ?_))
+    have : (0 : ℝ) ≤ 2 * γ * t := by positivity
+    linarith
+  apply NNReal.eq
+  rw [NNReal.coe_mul, NNReal.coe_mk, hn, Real.sq_sqrt (by linarith), Real.coe_toNNReal _ hnn]
+  field_simp
+
+/-- **Covariance.** With `x(0) = 0`,
+`Cov(x(s), x(t)) = (D/γ)(e^{−γ|t−s|} − e^{−γ(s+t)})`. -/
+theorem ouWiener_covariance {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D)
+    (s t : ℝ≥0) (F G : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ s)
+    (hG : G =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    cov[fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω,
+        fun ω => Real.sqrt (2 * D) * wienerIntegral hB G ω; P] =
+      D / γ * (Real.exp (-(γ * |(t : ℝ) - s|)) - Real.exp (-(γ * ((s : ℝ) + t)))) := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  rw [covariance_const_mul_left, covariance_const_mul_right,
+    covariance_eq_sub (Lp.memLp _) (Lp.memLp _), integral_wienerIntegral, integral_wienerIntegral]
+  have hinner := inner_wienerIntegral hB F G
+  rw [L2.inner_def] at hinner
+  have hprod : ∫ ω, (⇑(wienerIntegral hB F) * ⇑(wienerIntegral hB G)) ω ∂P = ⟪F, G⟫_ℝ := by
+    rw [← hinner]
+    congr 1
+    funext ω
+    rw [RCLike.inner_apply, conj_trivial, Pi.mul_apply, mul_comm]
+  rw [hprod, ouKernel_inner hγ s t F G hF hG]
+  have hsq : Real.sqrt (2 * D) * Real.sqrt (2 * D) = 2 * D := Real.mul_self_sqrt (by linarith)
+  rw [← mul_assoc, hsq]
+  field_simp
+  ring
+
+/-- **Relaxation to the stationary correlation.** At fixed lag `τ`, the covariance of the
+solution started at `x(0) = 0` tends to the stationary `(D/γ) e^{−γτ}` as the earlier time grows;
+at `τ = 0` the variance tends to `D/γ`. -/
+theorem ouWiener_covariance_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D)
+    (F : ℝ≥0 → Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : ∀ t, F t =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) (τ : ℝ≥0) :
+    Tendsto (fun s : ℝ≥0 =>
+        cov[fun ω => Real.sqrt (2 * D) * wienerIntegral hB (F s) ω,
+          fun ω => Real.sqrt (2 * D) * wienerIntegral hB (F (s + τ)) ω; P])
+      atTop (𝓝 (D / γ * Real.exp (-(γ * τ)))) := by
+  have hcov : ∀ s : ℝ≥0,
+      cov[fun ω => Real.sqrt (2 * D) * wienerIntegral hB (F s) ω,
+        fun ω => Real.sqrt (2 * D) * wienerIntegral hB (F (s + τ)) ω; P] =
+      D / γ * (Real.exp (-(γ * τ)) - Real.exp (-(γ * ((s : ℝ) + ((s + τ : ℝ≥0) : ℝ))))) := by
+    intro s
+    rw [ouWiener_covariance hB hγ hD s (s + τ) (F s) (F (s + τ)) (hF s) (hF (s + τ))]
+    congr 3
+    rw [NNReal.coe_add, add_sub_cancel_left, abs_of_nonneg τ.coe_nonneg]
+  simp_rw [hcov]
+  have hcoe : Tendsto (fun s : ℝ≥0 => (s : ℝ)) atTop atTop := NNReal.tendsto_coe_atTop.2 tendsto_id
+  have hlin : Tendsto (fun s : ℝ≥0 => γ * ((s : ℝ) + ((s + τ : ℝ≥0) : ℝ))) atTop atTop := by
+    refine tendsto_atTop_mono (fun s => ?_) (hcoe.const_mul_atTop hγ)
+    have := s.coe_nonneg
+    have := τ.coe_nonneg
+    rw [NNReal.coe_add]
+    nlinarith
+  have hdecay := Real.tendsto_exp_neg_atTop_nhds_zero.comp hlin
+  have := (tendsto_const_nhds (x := Real.exp (-(γ * τ)))).sub hdecay
+  simpa using this.const_mul (D / γ)
+
+end Process
 
 end Coelestis.Nonequilibrium

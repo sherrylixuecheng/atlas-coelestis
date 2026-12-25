@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
+import CoelestisStatements.ClassicalMechanics.Kepler
 
 /-!
 # CM-12 · Rutherford scattering cross section for a repulsive Coulomb potential (statement)
@@ -34,14 +35,22 @@ calculus. The chain proved here is:
    particles per unit solid angle for a uniform azimuthally symmetric beam of unit flux), it equals
    `(k/(4E))² / sin⁴(θ/2)`.
 
+7. *The repulsive orbit from Newton's equation* (`repulsive_eccentricity_of_state`,
+   `repulsive_orbit_of_state`, `repulsive_orbit_of_motion`, last section, which imports CM-01
+   `Kepler`). The Laplace–Runge–Lenz vector `A` and the angular momentum `L` of CM-01 are conserved
+   for either sign of the force constant, and `r · A = |L|² + mκ|r|` for `k = −κ`. Hence, with `φ`
+   the angle from `A` to `r`, `e cos φ − 1 > 0` and `|r| = p/(e cos φ − 1)` at every time, with
+   `p = |L|²/(mκ)` and `e = |A|/(mκ) = √(1 + 2EL²/(mκ²))`.
+
 **Assumptions** (explicit hypotheses): `k > 0` (repulsive), `E > 0` (unbound), `b > 0`, and
 `0 < θ < π` where the cross section is evaluated.
 
-**Not derived here, and not covered.** That the trajectory of Newton's equation `m r̈ = k r/|r|³`
-*is* the hyperbola `r = p/(e cos φ − 1)` with `e` and `p` as above: steps 2–3 start from the polar
-orbit equation and from the eccentricity–energy relation, which are the content of CM-01 (proved
-there for the attractive case; the repulsive case is the same algebra with `k < 0`, not yet stated
-in Lean). This file deliberately does not import CM-01. Also not covered: the attractive Coulomb
+**Not derived here, and not covered.** Steps 2–3 start from the polar orbit equation and from the
+eccentricity–energy relation as given geometry. Step 7 derives both from Newton's equation
+`m r̈ = κ r/|r|³` (CM-01's `IsKeplerMotion` with force constant `k = −κ`) for trajectories with
+nonzero angular momentum. Still not derived: that the incoming and outgoing velocity directions are
+the asymptotes `φ = ∓φ∞` (the limits of the trajectory as `t → ±∞`), so the deflection angle of
+step 3 remains the angle between the asymptotes by definition, and existence of solutions. Also not covered: the attractive Coulomb
 case (same formula), the two-body reduction and the centre-of-mass to laboratory frame conversion,
 screening, the total cross section (divergent), relativistic and quantum corrections (the quantum
 Born and exact Coulomb results happen to coincide with this formula), and the actual counting
@@ -121,3 +130,126 @@ theorem rutherford_crossSection (k E θ : ℝ) (hk : 0 < k) (hE : 0 < E) (hθ0 :
 
 end Coelestis.ClassicalMechanics
 
+/-!
+## Step 7 · the repulsive orbit from Newton's equation
+
+Reuses the Kepler problem of CM-01 with force constant `k = −κ` (`m v̇ = κ r/|r|³`).
+Written by Claude Opus 5.5 medium (built and verified as
+`ClassicalMechanics.CM12RepulsiveCoulombOrbit`, merged into this module on 2026-12-25).
+-/
+
+namespace Coelestis.ClassicalMechanics
+
+open Matrix
+
+/-- **Repulsive eccentricity from the state.** For `m, κ > 0` and `r ≠ 0`, the reduced length
+`|A|/(m κ)` of the Laplace–Runge–Lenz vector for the repulsive force constant `−κ` is
+`√(1 + 2 E L²/(m κ²))`. -/
+theorem repulsive_eccentricity_of_state {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ)
+    (x w : Fin 3 → ℝ) (hx : x ≠ 0) :
+    keplerNorm (laplaceRungeLenz m (-κ) x w) / (m * κ) =
+      coulombEccentricity m κ (keplerEnergy m (-κ) x w)
+        (keplerNorm (keplerAngularMomentum m x w)) := by
+  sorry
+
+
+/-- **Repulsive conic from the state.** For a state with nonzero angular momentum and `φ` the
+angle between `x` and `A`, `e cos φ − 1 > 0` and `|x| = p/(e cos φ − 1)`. -/
+theorem repulsive_orbit_of_state {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ)
+    (x w : Fin 3 → ℝ) (hx : x ≠ 0) (hL : keplerAngularMomentum m x w ≠ 0) (φ : ℝ)
+    (hφ : x ⬝ᵥ laplaceRungeLenz m (-κ) x w =
+      keplerNorm x * keplerNorm (laplaceRungeLenz m (-κ) x w) * Real.cos φ) :
+    0 < keplerNorm (laplaceRungeLenz m (-κ) x w) / (m * κ) * Real.cos φ - 1 ∧
+      keplerNorm x = repulsiveOrbitRadius
+        (keplerNorm (keplerAngularMomentum m x w) ^ 2 / (m * κ))
+        (keplerNorm (laplaceRungeLenz m (-κ) x w) / (m * κ)) φ := by
+  sorry
+
+
+/-- **Repulsive conic along Newton's equation.** Along a solution of `m v̇ = κ r/|r|³` with
+nonzero angular momentum, at every time `|r| = p/(e cos φ − 1)` with `e cos φ > 1`, where `φ`
+is the angle from the conserved Laplace–Runge–Lenz vector, `p = |L|²/(m κ)` and
+`e = |A|/(m κ) = √(1 + 2 E L²/(m κ²))`. -/
+theorem repulsive_orbit_of_motion {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ)
+    {r v : ℝ → Fin 3 → ℝ} (hK : IsKeplerMotion m (-κ) r v)
+    (hL : keplerAngularMomentum m (r 0) (v 0) ≠ 0) (t φ : ℝ)
+    (hφ : r t ⬝ᵥ laplaceRungeLenz m (-κ) (r 0) (v 0) =
+      keplerNorm (r t) * keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)) * Real.cos φ) :
+    0 < keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)) / (m * κ) * Real.cos φ - 1 ∧
+      keplerNorm (r t) = repulsiveOrbitRadius
+        (keplerNorm (keplerAngularMomentum m (r 0) (v 0)) ^ 2 / (m * κ))
+        (keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)) / (m * κ)) φ ∧
+      keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)) / (m * κ) =
+        coulombEccentricity m κ (keplerEnergy m (-κ) (r 0) (v 0))
+          (keplerNorm (keplerAngularMomentum m (r 0) (v 0))) := by
+  sorry
+
+
+end Coelestis.ClassicalMechanics
+
+/-!
+## CM-12 · Escape and asymptotic directions of the repulsive Coulomb trajectory (CM-12.9)
+
+**What changes against CM-12.8.** CM-12.8 shows that at every time the position lies on the
+hyperbola `|r| = p/(e cos φ − 1)`. That the in- and outgoing directions are its asymptotes was
+taken, not derived. Here, along Newton's equation with the repulsive force `κ r/|r|³` and
+energy `E > 0`, the distance tends to infinity as `t → ±∞` and the cosine of the angle between
+`r(t)` and the Laplace–Runge–Lenz vector `A` tends to `m κ/|A| = 1/e` in both limits.
+
+**Proof sketch.** With `g = r · v`, Newton's equation and energy conservation give
+`g' = |v|² + κ/(m|r|) = |v|²/2 + E/m ≥ E/m`. Two monotonicity arguments then give
+`|r(t)|² ≥ |r(0)|² + 2 g(0) t + (E/m) t²`, which tends to infinity in both directions. The orbit
+identity `r · A = |L|² + m κ |r|` gives `cos φ = (|L|²/|r| + m κ)/|A| → m κ/|A|`.
+
+Not covered: which of the two asymptotes is the incoming one (the sign of `sin φ` at `±∞`,
+from the monotone polar angle), hence the deflection angle as the angle between the limiting
+velocities, and existence of trajectories.
+
+Catalogue id: CM-12. Written by Claude Opus 5.5 medium.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.ClassicalMechanics
+
+open Matrix Filter Topology Set
+
+/-- Derivative of a dot product of two curves in `ℝ³`. -/
+theorem rutherford_hasDerivAt_dot {a b : ℝ → Fin 3 → ℝ} {a' b' : Fin 3 → ℝ} {t : ℝ}
+    (ha : HasDerivAt a a' t) (hb : HasDerivAt b b' t) :
+    HasDerivAt (fun s => a s ⬝ᵥ b s) (a' ⬝ᵥ b t + a t ⬝ᵥ b') t := by
+  sorry
+
+theorem rutherford_dot_self_nonneg (x : Fin 3 → ℝ) : 0 ≤ x ⬝ᵥ x := by
+  sorry
+
+theorem rutherford_keplerNorm_sq (x : Fin 3 → ℝ) : keplerNorm x ^ 2 = x ⬝ᵥ x := by
+  sorry
+
+/-- **Escape of repulsive Coulomb motion.** Along Newton's equation with the repulsive force
+`κ r/|r|³` and positive energy, `|r|² ≥ |r(0)|² + 2 (r(0)·v(0)) t + (E/m) t²` at every time. -/
+theorem repulsive_normSq_lower_bound {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ)
+    {r v : ℝ → Fin 3 → ℝ} (hK : IsKeplerMotion m (-κ) r v) (t : ℝ) :
+    r 0 ⬝ᵥ r 0 + 2 * (r 0 ⬝ᵥ v 0) * t + keplerEnergy m (-κ) (r 0) (v 0) / m * t ^ 2 ≤
+      r t ⬝ᵥ r t := by
+  sorry
+
+/-- **The repulsive trajectory escapes and approaches the asymptote cone (CM-12.9).** Along
+Newton's equation with the repulsive Coulomb force `κ r/|r|³` and positive energy `E`, the
+distance tends to infinity as `t → +∞` and as `t → −∞`, and the cosine of the angle between `r(t)`
+and the conserved Laplace–Runge–Lenz vector `A` tends to `m κ/|A| = 1/e` in both limits. So the
+incoming and outgoing directions lie on the asymptotes `cos φ = 1/e` of the hyperbola. -/
+theorem repulsive_escape_asymptote {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ)
+    {r v : ℝ → Fin 3 → ℝ} (hK : IsKeplerMotion m (-κ) r v)
+    (hE : 0 < keplerEnergy m (-κ) (r 0) (v 0)) :
+    Tendsto (fun t => keplerNorm (r t)) atTop atTop ∧
+      Tendsto (fun t => keplerNorm (r t)) atBot atTop ∧
+      Tendsto (fun t => r t ⬝ᵥ laplaceRungeLenz m (-κ) (r 0) (v 0) /
+          (keplerNorm (r t) * keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)))) atTop
+        (𝓝 (m * κ / keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)))) ∧
+      Tendsto (fun t => r t ⬝ᵥ laplaceRungeLenz m (-κ) (r 0) (v 0) /
+          (keplerNorm (r t) * keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)))) atBot
+        (𝓝 (m * κ / keplerNorm (laplaceRungeLenz m (-κ) (r 0) (v 0)))) := by
+  sorry
+
+end Coelestis.ClassicalMechanics

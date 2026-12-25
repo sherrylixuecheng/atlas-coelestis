@@ -1,4 +1,5 @@
 import ChemPaperLib.StatisticalMechanics.BoltzmannGibbs
+import ChemPaperLib.Kinetics.ArrheniusLaw
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic.FieldSimp
@@ -22,6 +23,13 @@ beta, although only positive beta is used in the temperature formulation.
 
 Proof sketch: differentiate finite weighted sums of exponentials; quotient and logarithm
 rules give the difference of normalized energy moments; apply the chain rule.
+
+RT-03.4 (Arrhenius law, RT-01) integrates the operational definition: a positive rate
+constant k(T) on T > 0 has a temperature-independent activation energy, R*T^2*d(log k)/dT = Ea
+for every T > 0, exactly when k(T) = A*exp(-Ea/(R*T)) for some A > 0, with FormalChem's
+`ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius`. Proof sketch: log k + Ea/(R*T) has zero
+derivative on the connected open half-line, so it is a constant log A; conversely
+differentiate log A - Ea/(R*T).
 
 Not covered: deriving canonical equilibration from dynamics, temperature-dependent
 microscopic rates, depletion of reactive states, continuous energy spectra, quantum
@@ -60,6 +68,15 @@ theorem tolman_activationEnergy (E r : ι → ℝ) (hr : ∀ i, 0 ≤ r i)
     (hactive : ∃ i, 0 < r i) (kB T : ℝ) (hkB : 0 < kB) (hT : 0 < T) :
     kB * T ^ 2 * deriv (fun t => Real.log (thermalRate E r (1 / (kB * t)))) T =
       reactingMeanEnergy E r (1 / (kB * T)) - meanE (1 / (kB * T)) E := by
+  sorry
+
+/-- **RT-03.4** Arrhenius law from a temperature-independent activation energy. For a positive
+rate constant `k` on `T > 0`, the operational activation energy `R T² d(log k)/dT` equals the
+constant `Ea` at every `T > 0` exactly when `k = A exp(-Ea/(R T))` there for some `A > 0`. -/
+theorem arrhenius_iff_const_activationEnergy {k : ℝ → ℝ} {Ea R : ℝ} (hR : 0 < R)
+    (hk : ∀ T, 0 < T → 0 < k T) :
+    (∀ T, 0 < T → HasDerivAt (fun t => Real.log (k t)) (Ea / (R * T ^ 2)) T) ↔
+      ∃ A, 0 < A ∧ ∀ T, 0 < T → k T = ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius A Ea R T := by
   sorry
 
 end Coelestis.RateTheory

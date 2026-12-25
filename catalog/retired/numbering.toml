@@ -31,3 +31,39 @@ drop = ["GR-63", "PS-73"]
 [[migration]]
 reason = "Delete CP-108 at owner direction 2026-12-22: its finite-torus bound m^2 <= budget / sum(kernel) was the supplied budget hypothesis divided by a positive number and never used the spin structure, so it carried no scientific content. Its Lean files (MerminWagnerFiniteTorusBound) are removed."
 drop = ["CP-108"]
+
+[[migration]]
+reason = "Delete PS-74 at owner direction 2026-12-23: its statement fixed the gradient to zero and each face term was the same integral subtracted from itself, so it only said that 0 integrates to 0 and carried no scientific content. Its Lean files (FrankSaddleSplayBoxZero) are removed."
+drop = ["PS-74"]
+
+[[migration]]
+reason = "Delete PL-79 at owner direction 2026-12-24: its energy hypothesis was redundant, its nonnegativity conclusions followed at once from the assumed positive tension floor, and its coercive bound was PL-56.1 unchanged. No other entry refers to it. Its Lean files (MHDLineTiedScopeClosed) are removed."
+drop = ["PL-79"]
+
+[[migration]]
+reason = "Delete CD-96, AC-41, BS-55, EL-76, PL-78, PL-80, QF-154, SS-41, FL-42, NE-30, NE-33, CM-46, EM-14, PS-50, QA-60 and QF-115 at owner direction 2026-12-24: a statement screen found that each conclusion restated a supplied hypothesis, an existing proposition or an elementary identity, so the entries carried no scientific content of their own. No entry depended on them and no other module imported them. Parent crosslists, extensions and notes that named them are updated, and their Lean files are removed."
+drop = ["CD-96", "AC-41", "BS-55", "EL-76", "PL-78", "PL-80", "QF-154", "SS-41", "FL-42", "NE-30", "NE-33", "CM-46", "EM-14", "PS-50", "QA-60", "QF-115"]
+
+[[migration]]
+reason = "Delete FL-02, CP-52 and TH-27 at owner direction 2026-12-24: FL-02 was FL-12.2 and FL-12.4 at zero circulation, CP-52 restated the two conjuncts of CP-51.4, and TH-27 is superseded by TH-44, which proves the differential and integrated Kirchhoff law. Parent crosslists, extensions and notes are updated, and their Lean files (DAlembertZeroCirculation, HarrisKesten, KirchhoffDifferential) are removed. In the same change BC-07, PP-13, EG-08, MK-18, MK-19, MK-21, DD-11, RT-06, RT-13, IC-06 and VR-13 return to todo, because their former formalizations assumed the named result as a hypothesis or definition; their propositions are kept as retired tombstones."
+drop = ["FL-02", "CP-52", "TH-27"]
+
+[[migration]]
+reason = "Delete BS-44, SS-40, CP-100, QF-157, GR-66, CB-06, AC-24, CD-76, CP-46, QA-48, QI-118 and QI-119 at owner direction 2026-12-24. BS-44, SS-40, CP-100 and QF-157 restated BS-30.3, SS-16, CP-99.1 and QF-76.1; GR-66 is superseded by GR-48, which derives the area comparison from null focusing; CB-06 assembled results that CB-17 and CB-07 prove for the same Parr-Donnelly-Levy-Palke theory. AC-24, CD-76, CP-46, QA-48, QI-118 and QI-119 took their conclusions as hypotheses or were elementary helpers of their parents. Dependents now point to BS-30.3, SS-16 and CB-17 or drop the helper; parent crosslists, extensions and notes are updated. The Lean files of GR-66 and CB-06 (NullCutAreaAssembly, ElectronegativityAssembly) are removed; the other modules stay as unregistered helpers because other modules import them. In the same change ES-09 returns to todo."
+drop = ["BS-44", "SS-40", "CP-100", "QF-157", "GR-66", "CB-06", "AC-24", "CD-76", "CP-46", "QA-48", "QI-118", "QI-119"]
+
+[[migration]]
+reason = "Delete AM-61 at owner direction 2026-12-24: its reduced detuning and residue were free variables not tied to the channel model, so the profile conjunct restated AM-60.1 and nothing linked the channel equations to the Fano shape. No entry depended on it and no other module imported it; its Lean files (FanoScopeClosed) are removed. In the same change AC-40.2, MB-09.1, MB-09.4, CB-02.1, EL-21.7-21.9, IM-06.3 and PS-33.2 are retired as propositions that restated hypotheses, definitions or other propositions."
+drop = ["AM-61"]
+
+[[migration]]
+reason = "Delete PS-31 at owner direction 2026-12-24: completing the square in two free reals that are not tied to any surface; its Lean files (HelfrichCurvatureSplit) are removed and PS-20 no longer crosslists it. In the same change PT-06, CP-04, NP-09, IC-09 and QD-13 return to todo, and PP-10 becomes proved-partial over its crosslisted extensions, because their former formalizations did not prove the named theorem; their propositions are kept as retired tombstones. Eleven entries whose titles overstated their content (BS-28, CM-61, CD-21, CD-50, EL-55, GR-56, MK-29, MR-29, PL-27, PL-28, PP-50) are renamed to what they prove."
+drop = ["PS-31"]
+
+[[migration]]
+reason = "Delete PS-24 at owner direction 2026-12-24 (merged into PS-76): it derived the fixed-tube N^3 and N^-2 reptation powers by arithmetic on prescribed renewal and diffusion formulas, while PS-76 proves the same N^3 exit time and N^-2 renewal diffusivity from an explicit fixed-tube renewal model. PS-11 now crosslists PS-76.1 instead of PS-24.1. No other entry depended on PS-24 and no other module imported it; its Lean files (FixedTubeReptation) are removed."
+drop = ["PS-24"]
+
+[[migration]]
+reason = "Delete SS-11.3 at owner direction 2026-12-25: the only top-level dotted ID, a derived scope-closed assembly whose four conjuncts restate SS-28.1, SS-28.2, SS-34.1 and SS-34.2, which SS-11 already crosslists. No entry depended on it and no other module imported it; its Lean files (BravaisCenteringAssembly) are removed. SS-11.4 and later propositions keep their numbers."
+drop = ["SS-11.3"]

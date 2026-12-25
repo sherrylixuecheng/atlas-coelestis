@@ -63,3 +63,49 @@ example : lswMeanRadius 9 1 7 = 4 := by
   exact (pow_left_inj₀ (Real.rpow_nonneg (by norm_num) _) (by norm_num) three_ne_zero).mp h
 
 end Coelestis.Microstructure.Test.LSW
+
+/-!
+Tests for `MK10LSWSelection` (MK-10).
+Written by Claude Opus 5.5 medium.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.Microstructure
+
+/-- Known answer: the LSW reduced velocity vanishes at `γ = 9/4`, `ρ = 3/2`. -/
+example : lswReducedVelocity (9 / 4) (3 / 2) = 0 := by
+  norm_num [lswReducedVelocity]
+
+/-- Known answer: `p₁(1) = 1`. -/
+example : lswSelectionCubic 1 1 = 1 := by
+  norm_num [lswSelectionCubic]
+
+/-- Non-vacuity of the selection hypothesis: `A = 9`, `K = 4`. -/
+example : ∃ ρ : ℝ, 0 < ρ ∧ lswSelectionCubic (9 / 4) ρ = 0 ∧
+    deriv (lswSelectionCubic (9 / 4)) ρ = 0 :=
+  ⟨3 / 2, by norm_num, (lsw_selection_double_root_iff (by norm_num)).2 ⟨rfl, rfl⟩⟩
+
+/-- The selection condition fails for `γ = 1`. -/
+example : ¬ ∃ ρ : ℝ, 0 < ρ ∧ lswSelectionCubic 1 ρ = 0 ∧
+    deriv (lswSelectionCubic 1) ρ = 0 := by
+  rintro ⟨ρ, hρ, hp, hd⟩
+  have h := ((lsw_selection_double_root_iff hρ).1 ⟨hp, hd⟩).1
+  norm_num at h
+
+/-- Non-vacuity and known answer for the reduced dynamics: `r(s) = s + 1`,
+`r*(s) = s`, `A = 4`, `K = 3` at `t = 1`, where `d((s+1)/s)/ds = −1`. -/
+example : HasDerivAt (fun s : ℝ => (s + 1) / s) (-1) 1 := by
+  have hGrowth : HasDerivAt (fun s : ℝ => s + 1) (lswGrowthRate 4 1 (1 + 1)) 1 := by
+    rw [show lswGrowthRate 4 1 (1 + 1) = (1 : ℝ) by norm_num [lswGrowthRate]]
+    exact (hasDerivAt_id' 1).add_const 1
+  have hCritical : HasDerivAt (fun s : ℝ => s) (3 / (3 * 1 ^ 2)) 1 := by
+    rw [show (3 : ℝ) / (3 * 1 ^ 2) = 1 by norm_num]
+    exact hasDerivAt_id' 1
+  have h := lsw_reduced_radius_hasDerivAt (A := 4) (K := 3) (t := 1)
+    (fun s : ℝ => s + 1) (fun s => s) (by norm_num) (by norm_num) (by norm_num)
+    hGrowth hCritical
+  convert h using 1
+  norm_num [lswReducedVelocity]
+
+end Coelestis.Microstructure

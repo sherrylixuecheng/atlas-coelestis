@@ -62,4 +62,39 @@ example : lsIntercept (![0, 1, 2] : Fin 3 → ℝ) (fun i => 2 * (3 + ![0, 1, 2]
 example (σ₀ : ℝ) : detectionLimit (criticalLevel 1.645 σ₀) 1.645 σ₀ = 3.29 * σ₀ := by
   rw [detectionLimit_const_sigma]; norm_num
 
+section Propagation
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped Topology
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+
+/-- Test 4a (AN-08.26, known answer): for one square-integrable input, `Var[3 + 2 X] = 4 Var X`. -/
+example (X : Ω → ℝ) (hX : MemLp X 2 P) : Var[fun ω => 3 + 2 * X ω; P] = 4 * Var[X; P] := by
+  have h := variance_affine_response (P := P) (X := fun _ : Fin 1 => X) (fun _ => hX) 3
+    (fun _ => 2)
+  simp only [Fin.sum_univ_one] at h
+  rw [h, covariance_self hX.aestronglyMeasurable.aemeasurable]
+  ring
+
+/-- Test 4b (AN-08.28, AN-08.29): the hypotheses hold together, with constant inputs at the
+non-zero centres `2` and `3`, which are independent and bounded with `R = 0`. -/
+example :
+    Tendsto (fun ε : ℝ =>
+        Var[fun _ : Ω => (2 + ε * ((2 : ℝ) - 2)) * (3 + ε * ((3 : ℝ) - 3)); P] / ε ^ 2) (𝓝[≠] 0)
+      (𝓝 ((2 * 3) ^ 2 * (Var[fun _ : Ω => (2 : ℝ); P] / 2 ^ 2 +
+        Var[fun _ : Ω => (3 : ℝ); P] / 3 ^ 2))) ∧
+    Tendsto (fun ε : ℝ =>
+        Var[fun _ : Ω => (2 + ε * ((2 : ℝ) - 2)) / (3 + ε * ((3 : ℝ) - 3)); P] / ε ^ 2) (𝓝[≠] 0)
+      (𝓝 ((2 / 3) ^ 2 * (Var[fun _ : Ω => (2 : ℝ); P] / 2 ^ 2 +
+        Var[fun _ : Ω => (3 : ℝ); P] / 3 ^ 2))) :=
+  ⟨tendsto_variance_product (R := 0) aemeasurable_const aemeasurable_const
+      (indepFun_const_left _ _) (Eventually.of_forall fun _ => by simp)
+      (Eventually.of_forall fun _ => by simp) two_ne_zero three_ne_zero,
+    tendsto_variance_quotient (R := 0) aemeasurable_const aemeasurable_const
+      (indepFun_const_left _ _) (Eventually.of_forall fun _ => by simp)
+      (Eventually.of_forall fun _ => by simp) two_ne_zero three_ne_zero⟩
+
+end Propagation
+
 end Coelestis.Analytical.Test

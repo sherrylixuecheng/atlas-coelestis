@@ -26,7 +26,7 @@ This file proves, in a finite basis:
 * **IM-06.2** The exact symmetrized energy formula: if `Ψ` is an eigenvector of `H₀ + V` with
   eigenvalue `E`, `H₀` is Hermitian with `H₀ Φ₀ = E₀ Φ₀`, `𝒜` commutes with `H₀ + V` and
   `⟨Φ₀|𝒜 Ψ⟩ ≠ 0`, then `E − E₀ = ⟨Φ₀|V 𝒜 Ψ⟩ / ⟨Φ₀|𝒜 Ψ⟩`.
-* **IM-06.3** `E⁽¹⁾ = ⟨Φ₀|V𝒜Φ₀⟩/⟨Φ₀|𝒜Φ₀⟩` splits as `E_pol⁽¹⁾ + E_exch⁽¹⁾` with
+* **Exchange split** `E⁽¹⁾ = ⟨Φ₀|V𝒜Φ₀⟩/⟨Φ₀|𝒜Φ₀⟩` splits as `E_pol⁽¹⁾ + E_exch⁽¹⁾` with
   `E_exch⁽¹⁾ = (⟨Φ₀|V𝒜Φ₀⟩ − E_pol⁽¹⁾⟨Φ₀|𝒜Φ₀⟩)/⟨Φ₀|𝒜Φ₀⟩`.
 * **IM-06.4** `E⁽¹⁾` is the derivative of `E_SRS` at `λ = 0` for any polarization function
   continuous at `0` with `Φ_pol(0) = Φ₀`.
@@ -145,9 +145,9 @@ theorem symmetrized_energy_exact (H₀ V 𝒜 : Matrix ι ι ℂ) (Φ₀ Ψ : ι
   rw [add_mulVec, dotProduct_add, hLeft] at hFull
   linear_combination (-1 : ℂ) * hFull
 
-/-! ### IM-06.3 · polarization plus exchange -/
+/-! ### Polarization plus exchange (definitional, not a numbered proposition) -/
 
-/-- **IM-06.3.** The first-order SRS energy is the polarization energy plus the first-order
+/-- The first-order SRS energy is the polarization energy plus the first-order
 exchange energy, provided the exchange overlap `⟨Φ₀|𝒜 Φ₀⟩` is nonzero. -/
 theorem srsEnergy1_eq_pol_add_exch (V 𝒜 : Matrix ι ι ℂ) (Φ₀ : ι → ℂ)
     (hOverlap : exchangeOverlap 𝒜 Φ₀ ≠ 0) :

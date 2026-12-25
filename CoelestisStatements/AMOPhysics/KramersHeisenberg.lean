@@ -1,4 +1,5 @@
 import CoelestisStatements.Response.Polarizability
+import CoelestisStatements.QuantumDynamics.DysonAbsoluteConvergence
 
 /-!
 # AM-22 · Kramers–Heisenberg dispersion formula for light scattering (statement)
@@ -57,17 +58,37 @@ perturbation theory.
   `(E_n − E_i)² ≠ ω₀²` for `n ≠ i`.
 * AM-22.10 `tendsto_khPolarizability_static`: for a non-degenerate level, `α_{ab}(ω) → α^SOS_ab`
   as `ω → 0`.
+* AM-22.11 `khPhotonCoupling_isHermitian`: the dipole coupling of the atom to one incoming and one
+  outgoing photon mode is Hermitian.
+* AM-22.12 `tendsto_secondOrderAmplitude_kramersHeisenberg`: on the energy shell and off
+  resonance, the second-order time-ordered (Dyson) amplitude for
+  `|i; one photon ω⟩ → |f; one photon ω'⟩`, divided by `t`, tends to `i M_fi(ω, ω')`.
 
-**Not covered here.** Damping (resonance widths `iΓ_n/2`) and the resonance region; the derivation of
-the second-order amplitude from the quantized radiation field (the `A²` seagull term, which the dipole
-gauge does not need, and the photon mode sum); cross sections and the `ω⁴` law; orientation averaging;
-continuum intermediate states; and the identification of `α(ω)` with the linear response of the exact
-time-dependent problem.
+**Derivation of the amplitude (AM-22.11, AM-22.12).** The sum `M_fi` above is a definition; these
+two results derive it. The states are `(n, a, b)`: atom level `n`, occupation `a ∈ {0, 1}` of the
+incoming mode and `b ∈ {0, 1}` of the outgoing mode, with free energy
+`E_n + a ω + b ω'`. The coupling `V = D a + D† a† + D' a'† + D'† a'` (mode amplitudes absorbed into
+`D` and `D'`) contains the rotating and the counter-rotating terms. The interaction-picture generator
+is `−i V_I(t)` with `V_I(t)_{sr} = e^{i(E_s − E_r)t} V_{sr}`, and the second-order amplitude is the
+`(f,0,1), (i,1,0)` entry of the ordered Dyson coefficient `D₂(t) = ∫₀ᵗ A(s) ∫₀ˢ A(r) dr ds` of
+QD-38 (`dysonOrderedTerm`, with the `L∞` operator norm on matrices). The only intermediate states
+are `(n,0,0)` (absorb first, gap `E_n − E_i − ω`) and `(n,1,1)` (emit first, gap `E_n − E_i + ω'`),
+so the denominators, their signs and the two-term structure are computed, not assumed. Truncating
+the occupations at `1` drops no second-order path for this transition. On shell each path gives
+`(i/Δ)(t − (1 − e^{−iΔt})/(iΔ))`, so `D₂(t)/t → i M_fi`. Off resonance is needed: at a resonance
+(two levels, `i = f = 0`, `ω = ω' = E₁ − E₀`, `D₁₀ ≠ 0`, `D'₀₁ ≠ 0`) the second-order amplitude grows
+like `t²`, so `D₂(t)/t` diverges.
+
+**Not covered here.** Damping (resonance widths `iΓ_n/2`) and the resonance region; the full
+quantized radiation field (the `A²` seagull term of the `A·p` gauge, the equivalence of the two
+gauges, and the photon mode sum); the golden-rule rate, cross sections and the `ω⁴` law; orientation
+averaging; continuum intermediate states; and the identification of `α(ω)` with the linear response
+of the exact time-dependent problem (RS-14 derives the mixed electric–magnetic case).
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build. The
 proofs live in `Coelestis/AMOPhysics/KramersHeisenberg.lean` under the same names, and `lake
 comparator` checks that they prove exactly these statements. Catalogue id AM-22
-(propositions AM-22.1–AM-22.10).
+(propositions AM-22.1–AM-22.12).
 -/
 
 namespace Coelestis.AMOPhysics
@@ -170,5 +191,54 @@ theorem tendsto_khPolarizability_static {κ : Type*} (e : ι → ℝ) (μ : κ �
     Tendsto (khPolarizability e (μ b) (μ a) i) (𝓝 0)
       (𝓝 (Response.sosPolarizability e μ i a b : ℂ)) := by
   sorry
+
+section Amplitude
+
+open scoped Matrix.Norms.Operator
+
+/-- Atom level, occupation of the incoming mode, occupation of the outgoing mode. -/
+abbrev KHState (ι : Type*) := ι × Bool × Bool
+
+/-- Energy `E_n + a ω + b ω'` of the uncoupled atom and photon modes, `ħ = 1`. -/
+noncomputable def khFreeEnergy (e : ι → ℝ) (ω ω' : ℝ) (s : KHState ι) : ℝ :=
+  e s.1 + (if s.2.1 then ω else 0) + (if s.2.2 then ω' else 0)
+
+/-- Dipole coupling `D a + D† a† + D' a'† + D'† a'` between occupations `0` and `1`: `D` absorbs
+the incoming photon, `D'` emits the outgoing one. It contains the rotating and the counter-rotating
+terms. -/
+noncomputable def khPhotonCoupling (D D' : Matrix ι ι ℂ) : Matrix (KHState ι) (KHState ι) ℂ :=
+  Matrix.of fun s t => match s, t with
+    | (m, false, q), (n, true, q') => if q = q' then D m n else 0
+    | (m, true, q), (n, false, q') => if q = q' then star (D n m) else 0
+    | (m, _, true), (n, _, false) => D' m n
+    | (m, _, false), (n, _, true) => star (D' n m)
+    | _, _ => 0
+
+/-- Generator `−i V_I(t)` of the interaction picture, `V_I(t)_{sr} = e^{i(E_s − E_r)t} V_{sr}`. -/
+noncomputable def khInteraction (e : ι → ℝ) (D D' : Matrix ι ι ℂ) (ω ω' t : ℝ) :
+    Matrix (KHState ι) (KHState ι) ℂ :=
+  Matrix.of fun s r => -Complex.I *
+    Complex.exp (Complex.I * (((khFreeEnergy e ω ω' s - khFreeEnergy e ω ω' r) * t : ℝ) : ℂ)) *
+    khPhotonCoupling D D' s r
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- **AM-22.11 · The two-mode dipole coupling is Hermitian.** -/
+theorem khPhotonCoupling_isHermitian (D D' : Matrix ι ι ℂ) :
+    (khPhotonCoupling D D').IsHermitian := by
+  sorry
+
+/-- **AM-22.12 · Kramers–Heisenberg sum as the second-order scattering amplitude.** On the energy
+shell `ω' = ω + E_i − E_f` and off resonance, the second-order time-ordered Dyson amplitude for
+`|i; one photon ω⟩ → |f; one photon ω'⟩`, divided by `t`, tends to `i M_fi(ω, ω')` as `t → ∞`. -/
+theorem tendsto_secondOrderAmplitude_kramersHeisenberg (e : ι → ℝ) (D D' : Matrix ι ι ℂ)
+    (i f : ι) (ω ω' : ℝ) (hEnergy : ω' = ω + e i - e f)
+    (hNonResAbs : ∀ n, e i + ω ≠ e n) (hNonResEm : ∀ n, e i - ω' ≠ e n) :
+    Tendsto (fun t : ℝ =>
+        QuantumDynamics.dysonOrderedTerm (khInteraction e D D' ω ω') 2 t
+          (f, false, true) (i, true, false) / (t : ℂ)) atTop
+      (𝓝 (Complex.I * kramersHeisenberg e D D' i f ω ω')) := by
+  sorry
+
+end Amplitude
 
 end Coelestis.AMOPhysics

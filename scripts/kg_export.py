@@ -220,7 +220,7 @@ def build_graph(revision, sky, proof):
                 graph.edge(parent, "has_proposition", node, evidence)
                 if prop.get("retired"):
                     continue
-                if theory["status"] in PROOF_BACKED and prop.get("kind", "theorem") == "theorem":
+                if (theory["status"] in PROOF_BACKED or (theory["status"] == "proved-partial" and "module" in theory)) and prop.get("kind", "theorem") == "theorem":
                     expected_roots.add(pid)
                 for other in prop.get("depends", []):
                     graph.edge(node, "proposition_depends", f"proposition:{other}", evidence)

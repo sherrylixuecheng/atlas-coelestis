@@ -38,8 +38,8 @@ Proved:
 Proof sketch: by SS-08 (`exists_gauss_reduced_basis`) choose an integral basis `c` with
 `‖c₀‖ ≤ ‖c₁‖` and `2 |⟪c₀, c₁⟫| ≤ ‖c₀‖²`. Then
 `G₀₀ G₁₁ - G₀₁² ≥ G₀₀² - G₀₀²/4 = (3/4) ‖c₀‖⁴ ≥ (3/4) (2ρ)⁴`, and the Gram determinant does not
-depend on the basis. Attainment uses the vector form of the successive-minima bound (SS-40,
-`reduced_basis_first_minimum`) to show that `‖b₀‖` is the minimal nonzero norm.
+depend on the basis. Attainment uses the vector form of the successive-minima bound (SS-16 in
+Gram coordinates; `reduced_basis_first_minimum`) to show that `‖b₀‖` is the minimal nonzero norm.
 
 Not covered: Thue's theorem for arbitrary (non-lattice) disk packings, packings of other convex
 bodies, the identification of `cellArea` with Mathlib's `ZLattice.covolume` (for full lattices of
@@ -83,7 +83,7 @@ theorem cellArea_basis_indep {L : Submodule ℤ V} (b c : Module.Basis (Fin 2) �
   sorry
 
 /-- For a Lagrange-Gauss reduced integral basis, `‖b₀‖` is a lower bound of the norms of all
-nonzero lattice vectors (lattice form of SS-40). -/
+nonzero lattice vectors (lattice form of SS-16). -/
 theorem reduced_basis_norm_le {L : Submodule ℤ V} (b : Module.Basis (Fin 2) ℤ L)
     (hOrder : ‖((b 0 : L) : V)‖ ≤ ‖((b 1 : L) : V)‖)
     (hRed : 2 * |⟪((b 0 : L) : V), ((b 1 : L) : V)⟫| ≤ ‖((b 0 : L) : V)‖ ^ 2)

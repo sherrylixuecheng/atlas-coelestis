@@ -20,7 +20,7 @@ open scoped BigOperators Matrix Topology
 
 namespace Coelestis.CriticalPhenomena
 
-local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+local instance instFactZeroLtOneSquaredSymbolSzego : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 
 noncomputable def isingSquaredSymbol (k : ℝ) (x : AddCircle (1 : ℝ)) : ℂ :=
   (1 - (k : ℂ) * AddCircle.fourier (-1) x) / (1 - (k : ℂ) * AddCircle.fourier 1 x)

@@ -1,6 +1,7 @@
 import ChemPaperLib.ChemicalEngineering.Transport
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # CE-11 · Weisz–Prater criterion for internal diffusion limitation (statement)
@@ -22,8 +23,13 @@ M3-Transport). Then `C_WP = 3(φ coth φ − 1)` is strictly increasing, and for
 `15/(15 + φ²) < η < 1`, which gives the explicit criterion `0 < 1 − η < C_WP/15`: e.g. `C_WP ≤ 0.3`
 forces `η > 0.98`. On the other side `η < 3/φ` and `η < 9/C_WP`.
 
-**Not covered.** The derivation of `etaSphere` from the reaction–diffusion boundary-value problem
-(it is taken as the definition, as in CE-02); quantitative bounds for orders `n ≠ 1`, slabs,
+**Effectiveness factors from the boundary-value problem (CE-11.9, CE-11.10).** For a first-order
+reaction in a slab (`c'' = φ² c`, `c'(0) = 0`, `c(1) = 1`) or a sphere (`r c'' + 2 c' = φ² r c`,
+`c(1) = 1`) on the dimensionless interval `[0, 1]`, every twice-differentiable profile is the
+explicit one and its mean gives `etaSlab φ = tanh φ/φ` and `etaSphere φ`. These derive the closed
+forms that CE-02 (FormalChem M3-Transport) takes as definitions.
+
+**Not covered.** Quantitative bounds for orders `n ≠ 1`, slabs,
 cylinders or other shapes; non-isothermal particles (Prater temperature rise), external
 mass-transfer resistance, multiple reactions, and the conventional numeric thresholds
 (`C_WP < 0.3` or `< 1`) beyond what the `1 − η < C_WP/15` bound gives.
@@ -31,7 +37,7 @@ mass-transfer resistance, multiple reactions, and the conventional numeric thres
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/ChemicalEngineering/WeiszPrater.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements. Catalogue id CE-11
-(propositions CE-11.1–CE-11.8).
+(propositions CE-11.1–CE-11.10).
 -/
 
 namespace Coelestis.ChemicalEngineering
@@ -105,6 +111,36 @@ theorem etaSphere_lt_three_div {φ : ℝ} (hφ : 0 < φ) : etaSphere φ < 3 / φ
 modulus forces a small effectiveness factor. -/
 theorem etaSphere_lt_nine_div_weiszPrater {φ : ℝ} (hφ : 0 < φ) :
     etaSphere φ < 9 / weiszPraterSphere φ := by
+  sorry
+
+/-- **CE-11.9** Slab effectiveness factor from the reaction–diffusion boundary-value problem
+(CE-02). In the dimensionless slab coordinate `x ∈ [0, 1]` (centre `0`, surface `1`) a
+first-order reaction with Thiele modulus `φ > 0` gives `c'' = φ² c`, with symmetry `c'(0) = 0`
+and surface concentration `c(1) = 1`. Every such twice-differentiable profile is
+`c(x) = cosh(φ x)/cosh φ`, and the effectiveness factor (mean rate over surface rate)
+`∫₀¹ c` equals `etaSlab φ = tanh φ/φ`. -/
+theorem slab_effectiveness_of_bvp {φ : ℝ} (hφ : 0 < φ) {c c' : ℝ → ℝ}
+    (hc : ∀ x ∈ Icc (0 : ℝ) 1, HasDerivWithinAt c (c' x) (Icc 0 1) x)
+    (hc' : ∀ x ∈ Icc (0 : ℝ) 1, HasDerivWithinAt c' (φ ^ 2 * c x) (Icc 0 1) x)
+    (hsym : c' 0 = 0) (hsurf : c 1 = 1) :
+    (∀ x ∈ Icc (0 : ℝ) 1, c x = cosh (φ * x) / cosh φ) ∧
+      ∫ x in (0 : ℝ)..1, c x = ChemPaperLib.ChemicalEngineering.Transport.etaSlab φ := by
+  sorry
+
+/-- **CE-11.10** Spherical effectiveness factor from the reaction–diffusion boundary-value
+problem (CE-02). In the dimensionless radius `r ∈ [0, 1]` a first-order reaction gives
+`(1/r²)(r² c')' = φ² c`, written as `r c'' + 2 c' = φ² r c` so that it also holds at the centre,
+with surface concentration `c(1) = 1`. Every such profile, twice differentiable on the closed
+ball radius `[0, 1]`, is `c(r) = sinh(φ r)/(r sinh φ)` for `0 < r ≤ 1`, and the effectiveness
+factor (volume-averaged rate over surface rate) `3 ∫₀¹ r² c` equals
+`etaSphere φ = (3/φ)(coth φ − 1/φ)`. -/
+theorem sphere_effectiveness_of_bvp {φ : ℝ} (hφ : 0 < φ) {c c' c'' : ℝ → ℝ}
+    (hc : ∀ r ∈ Icc (0 : ℝ) 1, HasDerivWithinAt c (c' r) (Icc 0 1) r)
+    (hc' : ∀ r ∈ Icc (0 : ℝ) 1, HasDerivWithinAt c' (c'' r) (Icc 0 1) r)
+    (hode : ∀ r ∈ Icc (0 : ℝ) 1, r * c'' r + 2 * c' r = φ ^ 2 * r * c r)
+    (hsurf : c 1 = 1) :
+    (∀ r ∈ Ioc (0 : ℝ) 1, c r = sinh (φ * r) / (r * sinh φ)) ∧
+      3 * ∫ r in (0 : ℝ)..1, r ^ 2 * c r = etaSphere φ := by
   sorry
 
 end Coelestis.ChemicalEngineering

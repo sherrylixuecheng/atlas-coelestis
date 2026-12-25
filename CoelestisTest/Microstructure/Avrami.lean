@@ -59,4 +59,39 @@ example : Real.log (-Real.log (1 - avramiLaw 1 4 (Real.exp 1))) = 4 := by
 example (t : ℝ) : avramiFraction (extendedVolume 0 (3 / π) 1 t) = avramiLaw 1 4 t := by
   rw [avrami_exponent_four]; congr 1; field_simp
 
+section PoissonNucleationTests
+
+open MeasureTheory ProbabilityTheory
+open scoped NNReal ENNReal
+
+/-- Known answer (MK-01.14): one initial nucleus per unit volume, no later nucleation, growth speed
+`1`, time `1`: the growth cone has intensity `4π/3`, the volume of the unit ball. -/
+example (x : EuclideanSpace ℝ (Fin 3)) :
+    nucleationIntensity 1 0 (growthCone 1 1 x) = ENNReal.ofReal (4 * π / 3) := by
+  rw [nucleationIntensity_growthCone 1 0 zero_le_one zero_le_one x, NNReal.coe_one,
+    NNReal.coe_zero, extendedVolume_site_saturated]
+  norm_num
+
+/-- The zero intensity measure. -/
+theorem nucleationIntensity_zero_zero : nucleationIntensity 0 0 = 0 := by
+  simp [nucleationIntensity]
+
+/-- Witness (MK-01.15): the empty point process on a one-point probability space is a Poisson
+process of intensity zero, so the hypotheses hold together; the transformed probability is
+`1 − exp 0 = 0`. -/
+example (G t : ℝ) (hG : 0 ≤ G) (ht : 0 ≤ t) (x : EuclideanSpace ℝ (Fin 3)) :
+    (Measure.dirac ()).real {_ω : Unit | ∃ p ∈ (∅ : Set (EuclideanSpace ℝ (Fin 3) × ℝ)),
+      p ∈ growthCone G t x} = avramiFraction (extendedVolume 0 0 G t) := by
+  refine kjma_of_poisson_nucleation (Measure.dirac ()) 0 0 hG ht (fun _ => ∅)
+    (fun _ _ _ => Subsingleton.measurableSet) ?_ x
+  intro S _ _ k
+  rw [nucleationIntensity_zero_zero, FunLike.coe_zero, Pi.zero_apply, ENNReal.toNNReal_zero,
+    poissonMeasure_singleton]
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simp
+  · have hne : (k : ℕ∞) ≠ 0 := by exact_mod_cast hk.ne'
+    simp [Set.encard_empty, hne.symm, zero_pow hk.ne']
+
+end PoissonNucleationTests
+
 end Coelestis.Microstructure.Test.KJMA

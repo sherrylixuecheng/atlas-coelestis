@@ -10,9 +10,12 @@ where α is cπL²D/160 for the prescribed hard-rod kernel. The positive
 third isotropic moment of P₂ enters entropy with a negative coefficient.
 An explicit upper bound on the fourth-order remainder gives a winning
 positive trial at α=199/2000, below the quadrupolar quadratic threshold
-1/10. Minimization of the entropy-to-amplitude ratio on the restricted family
-gives coexistence with a positive amplitude gap. Global minimization over
-arbitrary orientation densities is separate.
+1/10. Minimization of the entropy-to-amplitude ratio over amplitudes in
+[0, 1/2] gives one coupling at which the isotropic state and an ordered trial
+have equal free energy at fixed concentration. This is not two-phase
+coexistence: no pressure or chemical-potential balance is shown, and 1/2 is a
+cutoff (larger admissible amplitudes do better). Catalogue id: PS-47 (parent
+PS-13). Global minimization over arbitrary orientation densities is separate.
 -/
 
 set_option autoImplicit false
@@ -313,7 +316,9 @@ theorem onsager_quadrupole_entropy_lower (t : ℝ) (ht : t ∈ Icc (0 : ℝ) (1 
     _ ≤ _ := intervalIntegral.integral_mono_on (by norm_num)
       (((hA.add hB).sub hC).intervalIntegrable _ _) (hF.intervalIntegrable _ _) hLe
 
-/-- The restricted trial family has coexistence with a positive order-parameter gap. -/
+/-- At one coupling below `1/10`, the isotropic state and an ordered trial of amplitude in
+`[1/100, 1/2]` have equal free energy and both minimize over amplitudes in `[0, 1/2]`. The name
+is historical: this is not two-phase coexistence. -/
 theorem onsager_quadrupole_coexistence :
     ∃ α t : ℝ, 0 < α ∧ α < 1 / 10 ∧ t ∈ Icc (1 / 100) (1 / 2) ∧
       onsagerQuadrupoleEntropy t - α * t ^ 2 = 0 ∧

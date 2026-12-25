@@ -1,7 +1,7 @@
 import Coelestis.QuantumFieldTheory.QEDVacuumPolarizationBeta
 
 /-!
-# QF-13 · Radial subtraction of the one-loop vacuum-polarization scalar
+# QF-144 · Cutoff removal in the scalar coefficient of the one-loop QED vacuum polarization
 
 After Euclidean rotation and Feynman parametrization, the transverse scalar
 uses the radial integral of u/(u+D)² with u the squared radial momentum.
@@ -12,6 +12,17 @@ interval and vanishes pointwise. Thus the subtracted radial scalar gives
 the logarithm used in the existing one-loop beta proof.
 The diagrammatic trace, transverse projection and overall coefficient are
 inputs from the reduction to this scalar integral.
+
+The loop particle is a Dirac fermion: the weight x(1−x)/(2π²) comes from
+the spinor trace. "Scalar" means the coefficient of the transverse tensor,
+not scalar QED, whose weight would be (1−2x)²/(16π²).
+
+Massive version: for fermion mass m > 0 and Euclidean momenta Q₁, Q₂ the
+denominators are m² + x(1−x)Q_i², which stay ≥ m² on [0, 1]. The cutoff
+integrand differs from log(D₂/D₁) by at most 2(D₁+D₂)/Λ, uniformly in x,
+so the cutoff difference converges to the Feynman-parameter logarithm.
+With Q₁ = 0 this is log(1 + x(1−x)Q²/m²), the standard one-loop result.
+Catalogue id QF-144 (related parent QF-13).
 -/
 
 set_option autoImplicit false
@@ -191,5 +202,114 @@ theorem qed_massless_polarization_cutoff_limit (t : ℝ) :
       integral_Ioc_eq_integral_Ioo]
   rw [← he]
   exact hLim.const_mul (1 / (2 * Real.pi ^ 2))
+
+/-- The radial cutoff integral is continuous in a positive
+Feynman-parameter denominator. -/
+theorem qed_radial_polarization_continuousOn {s : Set ℝ} {D : ℝ → ℝ} {Λ : ℝ}
+    (hΛ : 0 ≤ Λ) (hCont : ContinuousOn D s) (hPos : ∀ x ∈ s, 0 < D x) :
+    ContinuousOn (fun x => qedRadialPolarization (D x) Λ) s := by
+  have hL : ContinuousOn (fun x => Λ + D x) s := continuousOn_const.add hCont
+  have hPos' : ∀ x ∈ s, 0 < Λ + D x := fun x hx => by linarith [hPos x hx]
+  have hc : ContinuousOn
+      (fun x => Real.log (Λ + D x) - Real.log (D x) + D x / (Λ + D x) - 1) s :=
+    (((hL.log fun x hx => (hPos' x hx).ne').sub (hCont.log fun x hx => (hPos x hx).ne')).add
+      (hCont.div hL fun x hx => (hPos' x hx).ne')).sub continuousOn_const
+  exact hc.congr fun x hx => qed_radial_polarization_eval (hPos x hx) hΛ
+
+/-- At cutoff Λ the subtracted radial integral differs from log(d₂/d₁) by at most 2(d₁+d₂)/Λ. -/
+theorem qed_radial_subtraction_log_bound {d₁ d₂ Λ : ℝ} (hd₁ : 0 < d₁) (hd₂ : 0 < d₂)
+    (hΛ : 0 < Λ) :
+    |qedRadialPolarization d₁ Λ - qedRadialPolarization d₂ Λ - Real.log (d₂ / d₁)| ≤
+      2 * (d₁ + d₂) / Λ := by
+  rw [qed_radial_polarization_eval hd₁ hΛ.le, qed_radial_polarization_eval hd₂ hΛ.le,
+    Real.log_div hd₂.ne' hd₁.ne']
+  have hSplit (d : ℝ) (hd : 0 < d) :
+      Real.log (Λ + d) = Real.log Λ + Real.log (1 + d / Λ) := by
+    rw [← Real.log_mul hΛ.ne' (by positivity)]
+    congr 1
+    field_simp
+  have hRem (d : ℝ) (hd : 0 < d) : 0 ≤ Real.log (1 + d / Λ) + d / (Λ + d) ∧
+      Real.log (1 + d / Λ) + d / (Λ + d) ≤ 2 * d / Λ := by
+    have hDiv : 0 ≤ d / Λ := by positivity
+    have hLog := Real.log_le_sub_one_of_pos (show 0 < 1 + d / Λ by positivity)
+    have hFrac : d / (Λ + d) ≤ d / Λ := div_le_div_of_nonneg_left hd.le hΛ (by linarith)
+    refine ⟨add_nonneg (Real.log_nonneg (by linarith)) (by positivity), ?_⟩
+    have hTwo : 2 * d / Λ = d / Λ + d / Λ := by ring
+    linarith
+  rw [hSplit d₁ hd₁, hSplit d₂ hd₂]
+  obtain ⟨h₁a, h₁b⟩ := hRem d₁ hd₁
+  obtain ⟨h₂a, h₂b⟩ := hRem d₂ hd₂
+  have hSum : 2 * (d₁ + d₂) / Λ = 2 * d₁ / Λ + 2 * d₂ / Λ := by ring
+  rw [abs_le]
+  constructor <;> linarith
+
+set_option maxHeartbeats 2000000 in
+/-- Massive version: for fermion mass `m > 0` and Euclidean momenta `Q₁`, `Q₂`, the cutoff
+difference of the coefficient converges to the Feynman-parameter logarithm. -/
+theorem qed_massive_polarization_cutoff_limit {m : ℝ} (hMass : 0 < m) (Q₁ Q₂ : ℝ) :
+    Tendsto (fun Λ : ℝ => (1 / (2 * Real.pi ^ 2)) * ∫ x in (0 : ℝ)..1, x * (1 - x) *
+        (qedRadialPolarization (m ^ 2 + x * (1 - x) * Q₁ ^ 2) Λ -
+          qedRadialPolarization (m ^ 2 + x * (1 - x) * Q₂ ^ 2) Λ)) atTop
+      (𝓝 ((1 / (2 * Real.pi ^ 2)) * ∫ x in (0 : ℝ)..1, x * (1 - x) *
+        Real.log ((m ^ 2 + x * (1 - x) * Q₂ ^ 2) / (m ^ 2 + x * (1 - x) * Q₁ ^ 2)))) := by
+  have hm : 0 < m ^ 2 := by positivity
+  have hW (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : 0 ≤ x * (1 - x) :=
+    mul_nonneg hx.1 (by linarith [hx.2])
+  have hW₁ (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : x * (1 - x) ≤ 1 := by
+    nlinarith [hx.1, hx.2]
+  have hD (Q x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : 0 < m ^ 2 + x * (1 - x) * Q ^ 2 := by
+    have := mul_nonneg (hW x hx) (sq_nonneg Q)
+    linarith
+  have hDle (Q x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) :
+      m ^ 2 + x * (1 - x) * Q ^ 2 ≤ m ^ 2 + Q ^ 2 := by
+    have := mul_le_of_le_one_left (sq_nonneg Q) (hW₁ x hx)
+    linarith
+  have hDc (Q : ℝ) : ContinuousOn (fun x : ℝ => m ^ 2 + x * (1 - x) * Q ^ 2) (Icc 0 1) := by
+    fun_prop
+  have hTint : IntervalIntegrable (fun x : ℝ => x * (1 - x) *
+      Real.log ((m ^ 2 + x * (1 - x) * Q₂ ^ 2) / (m ^ 2 + x * (1 - x) * Q₁ ^ 2))) volume 0 1 := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le zero_le_one]
+    exact (by fun_prop : ContinuousOn (fun x : ℝ => x * (1 - x)) (Icc 0 1)).mul
+      (((hDc Q₂).div (hDc Q₁) fun x hx => (hD Q₁ x hx).ne').log
+        fun x hx => (div_pos (hD Q₂ x hx) (hD Q₁ x hx)).ne')
+  have hFint (Λ : ℝ) (hΛ : 0 < Λ) : IntervalIntegrable (fun x : ℝ => x * (1 - x) *
+      (qedRadialPolarization (m ^ 2 + x * (1 - x) * Q₁ ^ 2) Λ -
+        qedRadialPolarization (m ^ 2 + x * (1 - x) * Q₂ ^ 2) Λ)) volume 0 1 := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le zero_le_one]
+    exact (by fun_prop : ContinuousOn (fun x : ℝ => x * (1 - x)) (Icc 0 1)).mul
+      ((qed_radial_polarization_continuousOn hΛ.le (hDc Q₁) (hD Q₁)).sub
+        (qed_radial_polarization_continuousOn hΛ.le (hDc Q₂) (hD Q₂)))
+  set k : ℝ := 1 / (2 * Real.pi ^ 2) with hk
+  have hk0 : 0 ≤ k := by positivity
+  set C : ℝ := 2 * ((m ^ 2 + Q₁ ^ 2) + (m ^ 2 + Q₂ ^ 2)) with hC
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hBound : Tendsto (fun Λ : ℝ => k * (C / Λ)) atTop (𝓝 0) := by
+    simpa only [mul_zero, id_eq] using
+      ((tendsto_const_nhds (x := C)).div_atTop tendsto_id).const_mul k
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hBound
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with Λ hΛ
+  rw [← mul_sub, ← intervalIntegral.integral_sub (hFint Λ hΛ) hTint, norm_mul,
+    Real.norm_of_nonneg hk0]
+  refine mul_le_mul_of_nonneg_left ?_ hk0
+  have hI := intervalIntegral.norm_integral_le_of_norm_le_const (a := (0 : ℝ)) (b := 1)
+    (C := C / Λ) (f := fun x : ℝ => x * (1 - x) *
+      (qedRadialPolarization (m ^ 2 + x * (1 - x) * Q₁ ^ 2) Λ -
+        qedRadialPolarization (m ^ 2 + x * (1 - x) * Q₂ ^ 2) Λ) - x * (1 - x) *
+      Real.log ((m ^ 2 + x * (1 - x) * Q₂ ^ 2) / (m ^ 2 + x * (1 - x) * Q₁ ^ 2))) (by
+    intro x hx
+    rw [uIoc_of_le zero_le_one] at hx
+    have hx' : x ∈ Icc (0 : ℝ) 1 := ⟨hx.1.le, hx.2⟩
+    have hP := qed_radial_subtraction_log_bound (hD Q₁ x hx') (hD Q₂ x hx') hΛ
+    have hQ : 2 * ((m ^ 2 + x * (1 - x) * Q₁ ^ 2) + (m ^ 2 + x * (1 - x) * Q₂ ^ 2)) / Λ ≤
+        C / Λ := by
+      apply div_le_div_of_nonneg_right _ hΛ.le
+      linarith [hDle Q₁ x hx', hDle Q₂ x hx']
+    rw [← mul_sub, Real.norm_eq_abs, abs_mul, abs_of_nonneg (hW x hx')]
+    calc x * (1 - x) * |_| ≤ 1 * |_| :=
+          mul_le_mul_of_nonneg_right (hW₁ x hx') (abs_nonneg _)
+      _ ≤ C / Λ := by rw [one_mul]; exact hP.trans hQ)
+  simpa using hI
 
 end Coelestis.QuantumFieldTheory

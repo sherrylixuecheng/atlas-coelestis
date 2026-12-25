@@ -16,7 +16,7 @@ net source (the body is closed). The Kutta–Joukowski theorem says the force is
 `F_x − i F_y = i ρ U Γ`, i.e. **drag `F_x = 0`** and **lift `F_y = −ρ U Γ`**: the lift has magnitude
 `ρ |U| |Γ|` and is perpendicular to the stream. The sign convention is that `Γ = ∮ (u dx + v dy)` is
 taken counterclockwise, so a clockwise circulation (`Γ < 0`) with a stream from left to right
-(`U > 0`) gives an upward lift `ρ U |Γ|`. With `Γ = 0` this is d'Alembert's paradox (FL-02).
+(`U > 0`) gives an upward lift `ρ U |Γ|`. With `Γ = 0` this is d'Alembert's paradox.
 
 **Setting.** Mathlib's complex analysis. `W : ℂ → ℂ` is holomorphic on the closed exterior
 `{z | R ≤ ‖z‖}` of a circle of radius `R > 0` that encloses the body (`DifferentiableOn ℂ`), and its

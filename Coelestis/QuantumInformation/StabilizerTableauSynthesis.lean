@@ -2,7 +2,7 @@ import Coelestis.QuantumInformation.StabilizerRowEchelonSynthesis
 import Coelestis.QuantumInformation.StabilizerSinglePauliReduction
 
 /-!
-# QI-137 · Finite stabilizer tableau synthesis (part of QI-125)
+# QI-137 · Finite stabilizer tableau synthesis and reduction (toward QI-125)
 
 A finite tableau packages the row-level invariants needed by the synthesis
 argument.  The rows are nonzero, each row has a selected
@@ -11,6 +11,11 @@ are confined to their own support, so preservation of earlier pivots is derived
 rather than supplied as a black-box hypothesis.
 Human route: Gottesman--Knill tableau reduction, Gottesman (1998),
 https://arxiv.org/abs/quant-ph/9807006.
+
+Catalogue id: QI-137. QI-137.1 is `GkTableau.synthesize` (this restricted version,
+with supplied per-row circuits); QI-137.2–QI-137.4 (`gk_tableau_reduction`,
+`gk_tableau_reduction_square`, `gk_tableau_reduction_state`, second part of this
+file) reduce an arbitrary commuting, binary-independent tableau, modulo phase.
 -/
 
 set_option autoImplicit false
@@ -310,7 +315,7 @@ theorem GkTableau.synthesize_of_canonical_stage_plan
 end Coelestis.QuantumInformation
 
 /-!
-## QI-125 · Clifford reduction of an arbitrary commuting independent stabilizer tableau
+## QI-137.2–QI-137.4 · Clifford reduction of a commuting independent stabilizer tableau
 
 **Theory.** Gottesman–Knill with stabilizer-tableau input needs, before any simulation, a
 Clifford circuit that carries the stabilizer group given by its generators to a group of
@@ -1170,7 +1175,8 @@ private theorem gkr_reduce_prefix {m n : ℕ} (b : Fin m → Fin n → ZMod 2 ×
 
 /-! ### Main results -/
 
-/-- **Tableau reduction (QI-125).** For `m` pairwise commuting Pauli generators on `n` qubits
+/-- **Tableau reduction (QI-137.2, toward QI-125).** For `m` pairwise commuting Pauli
+generators on `n` qubits
 whose binary vectors are linearly independent, there is an H/S/CNOT circuit of at most
 `m (5 n)` gates and injective pivots `piv` such that the conjugated generators span exactly the
 single-qubit `Z`'s at the pivots (Pauli products modulo phase); every conjugated generator is a

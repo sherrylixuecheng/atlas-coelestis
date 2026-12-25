@@ -56,3 +56,26 @@ example :=
     (fun _ => transmission_total)
 
 end CoelestisTest.NuclearPhysics
+
+/-!
+## Tests: the decay law from reciprocity
+
+Witness: two exit channels with transmissions `1` and `3`, decay distribution `T / 4` and
+`W a b = T a * p b`. These satisfy normalization, independence and reciprocity together.
+Known answer: the derived decay law gives branching `3 / 4` to the second channel.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.NuclearPhysics.Test
+
+open scoped BigOperators
+
+example : (![1, 3] : Fin 2 → ℝ) 1 / ∑ d, (![1, 3] : Fin 2 → ℝ) d = 3 / 4 := by
+  rw [← np22_decay_of_reciprocity (![1, 3] : Fin 2 → ℝ) (fun c => (![1, 3] : Fin 2 → ℝ) c / 4)
+    (fun a b => (![1, 3] : Fin 2 → ℝ) a * ((![1, 3] : Fin 2 → ℝ) b / 4))
+    (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
+    (fun _ _ => rfl) (fun a b => by beta_reduce; ring) 1]
+  norm_num
+
+end Coelestis.NuclearPhysics.Test

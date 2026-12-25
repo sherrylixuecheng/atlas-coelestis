@@ -23,12 +23,20 @@ What this module proves:
   uniform in L.
 * `mw_ring_spin_half_fixed_field`: if, at a fixed field 0 < b ≤ 1, the
   magnetizations of rings of size n + 1 converge to M, then M² ≤ 2βπ√b.
-* `mw_ring_spin_half_zero_field` (headline): if, at every positive field, the
-  ring magnetization has a thermodynamic limit M(b), then M(b) → 0 as b → 0⁺.
+* `mw_ring_spin_half_zero_field`: if, at every positive field, the ring
+  magnetization has a thermodynamic limit M(b), then M(b) → 0 as b → 0⁺.
+* `mw_ring_spin_half_eventually`: at a fixed field 0 < b ≤ 1, every
+  sufficiently large ring has m² ≤ 2βπ√b, so the magnetizations are eventually
+  bounded and their limit superior is a genuine one.
+* `mw_ring_spin_half_zero_field_limsup` (headline): for every family of rings,
+  limsup_{n→∞} |m(n, b)| → 0 as b → 0⁺. No thermodynamic limit is assumed; it
+  implies `mw_ring_spin_half_zero_field`, since |M(b)| equals the limit
+  superior whenever the limit M(b) exists.
 
 Assumptions: spin ½ (through Y² = Z² = ¼); β > 0; a strictly positive Gibbs
-state in an energy basis; the existence of the fixed-field thermodynamic limit
-is an input (hypothesis `hM`), as in the two-dimensional draft.
+state in an energy basis. Only `mw_ring_spin_half_fixed_field` and
+`mw_ring_spin_half_zero_field` take the existence of the fixed-field
+thermodynamic limit as an input (hypothesis `hM`).
 
 Proof sketch: port of `mw_square_spin_half_finite`. Positivity of Hermitian
 squares bounds the exchange products and the field term, so the double
@@ -37,7 +45,9 @@ The Bogoliubov inequality (`mw_gibbs_mode`) with the order commutator
 ⟨[Cₖ, Aₖ]⟩ = i⟨Σ Z⟩ bounds each mode, and character orthogonality on ZMod L
 bounds the total transverse intensity by L²/2. The one-dimensional mesh
 estimate `merminWagner_line_fixed_field_order` then gives m² ≤ 2βπ√b
-uniformly in fine meshes, which passes to the limit and to b → 0.
+uniformly in fine meshes, which passes to the limit and to b → 0. The same
+estimate holds for all large rings, so the limit superior of |m| lies between 0
+and √(2βπ√b), which tends to zero with b.
 
 Not covered: general spin S (the catalogue entry's reading); the existence of
 the thermodynamic limit itself; anisotropic or long-range couplings.
@@ -134,6 +144,26 @@ open CertifiedGaps
 
 theorem ring_spin_half_exists (n : ℕ) (β b : ℝ) :
     Nonempty (MWRingSpinHalf (n + 1) β b (ZMod (n + 1) → Fin 2)) := by
+  sorry
+
+/-! ### Zero-field magnetization without an assumed volume limit (CP-65.8, CP-65.9) -/
+
+/-- At a fixed field 0 < b ≤ 1, every sufficiently large spin-half ring obeys
+m² ≤ 2βπ√b. The ring of index n has n + 1 sites. No volume limit is assumed. -/
+theorem mw_ring_spin_half_eventually (β b : ℝ) (hβ : 0 < β) (hb : 0 < b) (hb1 : b ≤ 1)
+    (ιN : ℕ → Type*) [∀ n, Fintype (ιN n)] [∀ n, DecidableEq (ιN n)]
+    (S : ∀ n, MWRingSpinHalf (n + 1) β b (ιN n)) :
+    ∀ᶠ n in atTop, (mwRingMagnetization (S n)) ^ 2 ≤ 2 * β * Real.pi * Real.sqrt b := by
+  sorry
+
+/-- Mermin–Wagner for the spin-half Heisenberg ring without an assumed
+thermodynamic limit: the limit superior over ring sizes of the absolute
+magnetization tends to zero as the field b → 0⁺. -/
+theorem mw_ring_spin_half_zero_field_limsup (β : ℝ) (hβ : 0 < β)
+    (ιN : ℕ → Type*) [∀ n, Fintype (ιN n)] [∀ n, DecidableEq (ιN n)]
+    (S : ∀ n (b : ℝ), MWRingSpinHalf (n + 1) β b (ιN n)) :
+    Tendsto (fun b => limsup (fun n => |mwRingMagnetization (S n b)|) atTop)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
   sorry
 
 end Coelestis.CriticalPhenomena

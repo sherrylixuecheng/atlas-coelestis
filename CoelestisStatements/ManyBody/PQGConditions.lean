@@ -37,7 +37,14 @@ ensemble Q and G conditions (`qMatEns_posSemidef`, `gMatEns_posSemidef`, MB-05.5
 as the pure-state Q and G conditions and the operator identities behind `qMat` and `gMat`. MB-09
 packages the three conditions together and adds the Garrod–Percus form in terms of `D` alone
 (MB-09.5): for an `N`-electron ensemble with `N ≥ 2`, `γ` is recovered from `D` by contraction and
-the three conditions hold with that `γ`.
+the three conditions hold with that `γ`. The packaged operator identities and Gram forms
+(`qMat_gMat_eq_expectation`, `pqg_eq_gram`, formerly MB-09.2 and MB-09.3) are retired as
+propositions because they restate upstream `lean_dft` results.
+
+**Which G.** `gMat` is the unsubtracted particle–hole matrix. Garrod and Percus (1964) state the
+G condition for the matrix with the `γγ` term subtracted, `G - g g†` with `g_(i,j) = γ_ij`. MB-09.6
+proves that this covariance form is positive semidefinite for every `N`-electron ensemble with
+`N ≥ 1`, using the contraction `G e = N g` (`e_(k,l) = δ_kl`) and `e† G e = N²`.
 
 **Not covered here.** Sufficiency (P, Q, G are necessary, not sufficient, for `N`-representability);
 the three-index conditions `T1`, `T2`, `T2'` (Erdahl 1978, Zhao et al. 2004) and higher `(2,2)`/`k`
@@ -54,7 +61,7 @@ namespace Coelestis.ManyBody
 open Matrix QM.ManyBody
 open scoped ComplexOrder
 
-/-- **MB-09.1 (P, Q, G conditions, pure state).** For a normalized state `Ψ` (in particular any
+/-- **P, Q, G conditions, pure state (MB-05.4, MB-05.13, MB-05.14).** For a normalized state `Ψ` (in particular any
 `N`-electron state), the two-particle matrix `D`, the two-hole matrix `Q(γ, D)` and the
 particle–hole matrix `G(γ, D)` are all positive semidefinite. -/
 theorem pqg_posSemidef {M : ℕ} {Ψ : Fock M} (hΨ : ‖Ψ‖ = 1) :
@@ -62,7 +69,8 @@ theorem pqg_posSemidef {M : ℕ} {Ψ : Fock M} (hΨ : ‖Ψ‖ = 1) :
       (gMat (rdm1 Ψ) (rdm2 Ψ)).PosSemidef := by
   sorry
 
-/-- **MB-09.2 (Q and G as expectation values).** For a normalized state the affine expressions
+/-- **Q and G as expectation values (upstream `qMat_eq_inner`, `gMat_eq_inner`; formerly MB-09.2,
+retired).** For a normalized state the affine expressions
 `qMat γ D` and `gMat γ D` are exactly the two-hole and particle–hole expectation values:
 `Q_{ij,kl} = ⟨Ψ, c_i c_j c_l† c_k† Ψ⟩` and `G_{ij,kl} = ⟨Ψ, c_i† c_j c_l† c_k Ψ⟩`
 (the linear relations follow from the anticommutation relations; `Q` needs `⟨Ψ, Ψ⟩ = 1`). -/
@@ -71,7 +79,8 @@ theorem qMat_gMat_eq_expectation {M : ℕ} {Ψ : Fock M} (hΨ : ‖Ψ‖ = 1) (p
       gMat (rdm1 Ψ) (rdm2 Ψ) p q = inner ℂ Ψ (creOp p.1 (annOp p.2 (creOp q.2 (annOp q.1 Ψ)))) := by
   sorry
 
-/-- **MB-09.3 (Gram form).** For a normalized state, `D`, `Q` and `G` are Gram matrices:
+/-- **Gram form (upstream `rdm2_eq_inner`, `qMat_eq_inner'`, and `gMat_eq_inner` rewritten with
+`inner_creOp`, `inner_annOp`; formerly MB-09.3, retired).** For a normalized state, `D`, `Q` and `G` are Gram matrices:
 `D_{ij,kl} = ⟨c_j c_i Ψ, c_l c_k Ψ⟩`, `Q_{ij,kl} = ⟨c_j† c_i† Ψ, c_l† c_k† Ψ⟩`,
 `G_{ij,kl} = ⟨c_j† c_i Ψ, c_l† c_k Ψ⟩`. This is why each is positive semidefinite. -/
 theorem pqg_eq_gram {M : ℕ} {Ψ : Fock M} (hΨ : ‖Ψ‖ = 1) (p q : Fin M × Fin M) :
@@ -80,7 +89,7 @@ theorem pqg_eq_gram {M : ℕ} {Ψ : Fock M} (hΨ : ‖Ψ‖ = 1) (p q : Fin M ×
       gMat (rdm1 Ψ) (rdm2 Ψ) p q = inner ℂ (creOp p.2 (annOp p.1 Ψ)) (creOp q.2 (annOp q.1 Ψ)) := by
   sorry
 
-/-- **MB-09.4 (P, Q, G conditions, ensembles).** For an `N`-electron ensemble (convex combination
+/-- **P, Q, G conditions, ensembles (MB-05.5, MB-05.6, MB-05.21).** For an `N`-electron ensemble (convex combination
 of normalized `N`-electron states), the ensemble `D`, `Q(γ, D)` and `G(γ, D)` are positive
 semidefinite. -/
 theorem pqg_posSemidef_ens {M N : ℕ} {ι : Type*} [Fintype ι] {w : ι → ℝ} {Ψ : ι → Fock M}
@@ -101,6 +110,19 @@ theorem pqg_conditions_of_rdm2 {M N : ℕ} {ι : Type*} [Fintype ι] {w : ι →
         (rdm2Ens w Ψ)).PosSemidef ∧
       (gMat (((N : ℂ) - 1)⁻¹ • Matrix.of (fun i j => ∑ k, rdm2Ens w Ψ (i, k) (j, k)))
         (rdm2Ens w Ψ)).PosSemidef := by
+  sorry
+
+/-- **MB-09.6 (Garrod–Percus covariance form of the G condition).** For an `N`-electron ensemble
+with `N ≥ 1`, the particle–hole matrix with the `γγ` term subtracted,
+`G_{ij,kl} - γ_ij conj(γ_kl)`, i.e. `G - g g†` with `g_(i,j) = γ_ij`, is positive semidefinite.
+This is the form printed by Garrod and Percus (1964); for fixed `N` it follows from `G ⪰ 0`: with
+`e_(k,l) = δ_kl`, antisymmetry and the contraction give `G e = N g` and `e† G e = N²`, and
+`x† (G - g g†) x = y† G y` for `y = x - (e† G x / N²) e`. -/
+theorem gMat_sub_outer_posSemidef {M N : ℕ} {ι : Type*} [Fintype ι] {w : ι → ℝ}
+    {Ψ : ι → Fock M} (hN : 1 ≤ N) (h : IsNEnsemble N w Ψ) :
+    (gMat (rdm1Ens w Ψ) (rdm2Ens w Ψ) -
+      vecMulVec (fun p : Fin M × Fin M => rdm1Ens w Ψ p.1 p.2)
+        (star fun p : Fin M × Fin M => rdm1Ens w Ψ p.1 p.2)).PosSemidef := by
   sorry
 
 end Coelestis.ManyBody

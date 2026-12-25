@@ -82,3 +82,65 @@ class ReceiptsTest(unittest.TestCase):
         for changes in (dict(accepted=False), dict(exit_code=1), dict(input_sha256="bad")):
             with self.assertRaises(ValueError):
                 ledger.public_entry(json.dumps(dict(json.loads(raw), **changes)).encode(), configs)
+
+
+class SandboxReceiptsCliTest(unittest.TestCase):
+    def setUp(self):
+        import sandbox_receipts
+        self.ledger = sandbox_receipts
+        self.config = dict(c.configs())["QM-02"]
+        report = {k: {"judgement": "success"} for k in c.STEPS}
+        report["kernel_reports"] = {"Lean default": {"judgement": "success"}}
+        report["config"] = self.config
+        result = subprocess.CompletedProcess([], 0, json.dumps(
+            {"sandboxed": True, "judgement": "accepted", "report": report}), "")
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        d = Path(self.dir.name)
+        c.record_result(d, "QM-02", self.config, result, time.monotonic(), "b" * 64)
+        self.good = next(d.glob("*.json"))
+        self.bad = d / "bad.json"
+        self.bad.write_text(json.dumps(dict(json.loads(self.good.read_text()), accepted=False)))
+        (d / "broken.json").write_text("{not json")
+        self.out = d / "linux.json"
+        patch.object(self.ledger, "LEDGER", self.out).start()
+        self.addCleanup(patch.stopall)
+
+    def run_main(self, *argv):
+        with patch("sys.argv", ["sandbox_receipts.py", *map(str, argv)]), \
+                patch("sys.stdout"), patch("sys.stderr") as err:
+            self.ledger.main()
+        return "".join(call.args[0] for call in err.write.call_args_list)
+
+    def test_bad_receipts_are_skipped_with_warnings(self):
+        d = Path(self.dir.name)
+        err = self.run_main(self.bad, d / "broken.json", self.good, d / "absent.json")
+        self.assertEqual(err.count("skipped "), 3)
+        self.assertIn("Skipped 3 of 4 receipts", err)
+        alone = json.loads(self.out.read_text())
+        self.out.unlink()
+        self.run_main(self.good)
+        self.assertEqual(alone, json.loads(self.out.read_text()))
+        self.assertEqual(list(alone["verified"]), ["QM-02"])
+
+    def test_gap_list_lists_targets_without_matching_receipt(self):
+        configs = [("QM-02", self.config), ("QM-05", dict(c.configs())["QM-05"])]
+        text = self.ledger.gap_list(configs, {})
+        self.assertIn("- Missing Linux receipts: **2**\n", text)
+        self.assertTrue(text.endswith("## Missing theory IDs\n\n- `QM-02`\n- `QM-05`\n"))
+        _, entry = self.ledger.public_entry(self.good.read_bytes(), dict(configs))
+        text = self.ledger.gap_list(configs, {"QM-02": entry})
+        self.assertIn("**1**", text)
+        self.assertNotIn("`QM-02`", text)
+        # A stale receipt (other theorem names) does not close the gap.
+        stale = [("QM-02", dict(self.config, theorem_names=["other"]))]
+        self.assertIn("`QM-02`", self.ledger.gap_list(stale, {"QM-02": entry}))
+
+    def test_gap_list_mode_writes_file_and_refuses_receipts(self):
+        target = Path(self.dir.name) / "gaps.md"
+        with patch.object(self.ledger, "GAP_LIST", target), \
+                patch.object(self.ledger.comparator, "configs", lambda: iter([("QM-02", self.config)])):
+            self.run_main("--gap-list")
+            self.assertIn("- `QM-02`", target.read_text())
+            with self.assertRaises(SystemExit):
+                self.run_main("--gap-list", self.good)

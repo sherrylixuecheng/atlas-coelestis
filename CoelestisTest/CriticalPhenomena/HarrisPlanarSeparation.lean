@@ -42,3 +42,31 @@ example : (intLatticeGraph 2).bondTheta harrisHalf 0 = 0 ∧
   harrisKesten_square 0
 
 end Coelestis.CriticalPhenomena
+
+/-! CP-50 / CP-49 · Known answers for the discharged primal–dual arm exclusion. -/
+
+set_option autoImplicit false
+
+namespace Coelestis.CriticalPhenomena
+
+open Filter MeasureTheory SimpleGraph Combinatorics.Grid
+
+/-- Known answer: on the box `[-3, 3]²` the joint primal–dual arm event has probability zero. -/
+example : (gridGraphZ2.bondMeasure harrisHalf).real (harrisJoint (harrisArm 3)) = 0 :=
+  harrisJoint_harrisArm_real_eq_zero 3
+
+/-- Non-vacuity of the old hypothesis: the discharged `hsep` is accepted by CP-50.3 itself,
+which then gives `θ(1/2) = 0` at the origin. -/
+example : (intLatticeGraph 2).bondTheta harrisHalf 0 = 0 :=
+  (harrisKesten_of_harrisArm_exclusion harrisArm_exclusion_frequently 0).1
+
+/-- The four arms are still individually equiprobable (CP-50.2), so the exclusion is a statement
+about their joint occurrence, not about each arm separately. -/
+example (i : Fin 4) : (gridGraphZ2.bondMeasure harrisHalf).real (harrisArm 3 i) =
+    (gridGraphZ2.bondMeasure harrisHalf).real (harrisArm 3 0) :=
+  bondMeasure_real_harrisArm_eq harrisHalf 3 i
+
+/-- Known answer: the critical probability is `1/2`. -/
+example : (intLatticeGraph 2).bondCritProb 0 = 1 / 2 := (harrisKesten_square_of_harrisArm 0).2
+
+end Coelestis.CriticalPhenomena

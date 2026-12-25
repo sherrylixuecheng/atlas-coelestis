@@ -63,7 +63,7 @@ id = "physlib"
 name = "Physlib (core, QuantumInfo, PhyslibAlpha)"
 repo = "https://github.com/leanprover-community/physlib"
 license = "Apache-2.0"
-pin = "master b320f771"
+pin = "master b320f771607dc3847f104dab4056110f38ae57da (2026-12-20)"
 directions = [1, 15, 18, 19, 21, 24, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 46, 47, 48, 49, 54]
 covers = "QM foundations, hydrogen, oscillator, ensembles, Lagrangian mechanics, EM, Lorentz, Wick, crystals, Bloch; quantum information"
 tier = 0
@@ -416,17 +416,18 @@ census = "https://github.com/ATOMSLab/LeanDimensionalAnalysis"
 note = "Not imported: no catalogue entry it proves (batch-3 screen, 2026-12-12)."
 
 [[library]]
-id = "MCMC"
+id = "MCMCPerronFrobenius"
 name = "MCMC (or4nge19)"
 repo = "https://github.com/or4nge19/MCMC"
 license = "Apache-2.0"
 pin = "4.34.1"
-directions = [20]
+directions = [20, 43]
 covers = "MCMC, Perron–Frobenius, Krein–Rutman"
 tier = 2
-plan = "reference"
+plan = "vendored"
 census = "https://github.com/or4nge19/MCMC"
-note = "Not imported: duplicates fqchem for MD-05."
+commit = "581afc0b974c78d53eb2ac671cf6d28be2c35c69"
+note = "Only the irreducible Perron–Frobenius closure (9 modules under MCMC/PF) is vendored, for CD-22; the MCMC part still duplicates fqchem for MD-05 and is not imported."
 
 [[library]]
 id = "eliashberg-tc-bounds"

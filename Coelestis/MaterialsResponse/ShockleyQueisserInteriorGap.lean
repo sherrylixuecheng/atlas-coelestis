@@ -29,6 +29,13 @@ stationarity `(1 + v)e^v = 1 + G(g)/D(g)`, the band-gap balance
 gap, and positive efficiency. Because the maximum is joint, `g` also maximizes the
 optimal-voltage efficiency `b ↦ sup_u η(b, u)`.
 
+Headline for MR-15's chosen version (`sq_global_efficiency_maximum_characterization`) needs no
+zero-gap condition: the joint maximum exists, obeys the voltage stationarity, and either sits at
+zero gap with `e^v − 1 ≤ a` (non-positive right gap derivative) or at a positive gap obeying the
+band-gap balance. The zero-gap condition is the sharp first-order criterion that rules out the
+first branch; it is a property of the parameters (it fails at equal temperatures), so it cannot
+be derived from positivity alone and stays an explicit hypothesis of the interior-gap corollaries.
+
 Proof sketch: the global maximum exists (`sq_global_power_maximum`). If its gap were zero, the
 bounds `T e e^{−e/T} ≤ n(T, e) ≤ T e` and the zero-gap condition make the gap derivative of the
 power at fixed `v₀` positive on an interval `(0, cell · log K)`; the mean value theorem then gives
@@ -83,15 +90,11 @@ private lemma planckPhotonSpectrum_ge_boltzmann {T e : ℝ} (hT : 0 < T) (he : 0
     _ = e * (T * (e / T)) * Real.exp (e / T) := by ring
     _ = e ^ 2 * Real.exp (e / T) := by rw [hTx]; ring
 
-/-- Under the zero-gap condition, an optimal zero-gap voltage is beaten by a positive gap. -/
-private lemma sq_zero_gap_beaten (source cell gain emission v : ℝ)
-    (hs : 0 < source) (hc : 0 < cell) (hg : 0 < gain) (he : 0 < emission) (hv : 0 < v)
-    (hZeroGapBeaten :
-      (1 + gain * source / (emission * cell)) *
-          (1 + Real.log (1 + gain * source / (emission * cell))) <
-        1 + gain * sqPhotonTail source 0 / (emission * sqPhotonTail cell 0))
-    (hStat0 : (1 + v) * Real.exp v =
-      1 + gain * sqPhotonTail source 0 / (emission * sqPhotonTail cell 0)) :
+/-- If the voltage satisfies `e^v − 1 > gain·source/(emission·cell)`, opening a small positive
+gap raises the fixed-voltage power above its zero-gap value. -/
+private lemma sq_positive_gap_beats_endpoint (source cell gain emission v : ℝ)
+    (hs : 0 < source) (hc : 0 < cell) (hg : 0 < gain) (he : 0 < emission)
+    (hw : gain * source / (emission * cell) < Real.exp v - 1) :
     ∃ b : ℝ, 0 < b ∧
       sqPower source cell gain emission 0 v < sqPower source cell gain emission b v := by
   obtain ⟨cs, -, -⟩ := sq_tail_properties hs
@@ -99,25 +102,9 @@ private lemma sq_zero_gap_beaten (source cell gain emission v : ℝ)
   have hec : 0 < emission * cell := mul_pos he hc
   have hgsrc : 0 < gain * source := mul_pos hg hs
   have ha : 0 < gain * source / (emission * cell) := div_pos hgsrc hec
-  have h1a : 1 < 1 + gain * source / (emission * cell) := by linarith
-  have hlogpos : 0 < Real.log (1 + gain * source / (emission * cell)) := Real.log_pos h1a
-  -- The optimal zero-gap voltage exceeds `log (1 + a)`.
-  have hvlog : Real.log (1 + gain * source / (emission * cell)) < v := by
-    by_contra hle
-    push_neg at hle
-    have hexp : Real.exp v ≤ 1 + gain * source / (emission * cell) := by
-      calc Real.exp v ≤ Real.exp (Real.log (1 + gain * source / (emission * cell))) :=
-            Real.exp_le_exp.mpr hle
-        _ = 1 + gain * source / (emission * cell) := Real.exp_log (by linarith)
-    have hmono : (1 + v) * Real.exp v ≤
-        (1 + Real.log (1 + gain * source / (emission * cell))) *
-          (1 + gain * source / (emission * cell)) :=
-      mul_le_mul (by linarith) hexp (Real.exp_pos v).le (by linarith)
-    linarith
-  have hw : gain * source / (emission * cell) < Real.exp v - 1 := by
-    have h := Real.exp_lt_exp.mpr hvlog
-    rw [Real.exp_log (by linarith)] at h
-    linarith
+  have hv : 0 < v := by
+    have h1 : 1 < Real.exp v := by linarith
+    exact Real.one_lt_exp_iff.mp h1
   have hgs : gain * source < emission * cell * (Real.exp v - 1) := by
     have h := mul_lt_mul_of_pos_right hw hec
     rw [div_mul_cancel₀ _ hec.ne'] at h
@@ -176,6 +163,41 @@ private lemma sq_zero_gap_beaten (source cell gain emission v : ℝ)
   have hnum := (div_pos_iff_of_pos_right (by linarith : (0 : ℝ) < cell * Real.log K - 0)).mp hq
   exact ⟨cell * Real.log K, hb1, sub_pos.mp hnum⟩
 
+/-- Under the zero-gap condition, an optimal zero-gap voltage is beaten by a positive gap. -/
+private lemma sq_zero_gap_beaten (source cell gain emission v : ℝ)
+    (hs : 0 < source) (hc : 0 < cell) (hg : 0 < gain) (he : 0 < emission)
+    (hZeroGapBeaten :
+      (1 + gain * source / (emission * cell)) *
+          (1 + Real.log (1 + gain * source / (emission * cell))) <
+        1 + gain * sqPhotonTail source 0 / (emission * sqPhotonTail cell 0))
+    (hStat0 : (1 + v) * Real.exp v =
+      1 + gain * sqPhotonTail source 0 / (emission * sqPhotonTail cell 0)) :
+    ∃ b : ℝ, 0 < b ∧
+      sqPower source cell gain emission 0 v < sqPower source cell gain emission b v := by
+  have hec : 0 < emission * cell := mul_pos he hc
+  have hgsrc : 0 < gain * source := mul_pos hg hs
+  have ha : 0 < gain * source / (emission * cell) := div_pos hgsrc hec
+  have h1a : 1 < 1 + gain * source / (emission * cell) := by linarith
+  have hlogpos : 0 < Real.log (1 + gain * source / (emission * cell)) := Real.log_pos h1a
+  -- The optimal zero-gap voltage exceeds `log (1 + a)`.
+  have hvlog : Real.log (1 + gain * source / (emission * cell)) < v := by
+    by_contra hle
+    push_neg at hle
+    have hexp : Real.exp v ≤ 1 + gain * source / (emission * cell) := by
+      calc Real.exp v ≤ Real.exp (Real.log (1 + gain * source / (emission * cell))) :=
+            Real.exp_le_exp.mpr hle
+        _ = 1 + gain * source / (emission * cell) := Real.exp_log (by linarith)
+    have hmono : (1 + v) * Real.exp v ≤
+        (1 + Real.log (1 + gain * source / (emission * cell))) *
+          (1 + gain * source / (emission * cell)) :=
+      mul_le_mul (by linarith) hexp (Real.exp_pos v).le (by linarith)
+    linarith
+  have hw : gain * source / (emission * cell) < Real.exp v - 1 := by
+    have h := Real.exp_lt_exp.mpr hvlog
+    rw [Real.exp_log (by linarith)] at h
+    linarith
+  exact sq_positive_gap_beats_endpoint source cell gain emission v hs hc hg he hw
+
 /-- Photon-number `T³` law: the full Planck photon tail from zero scales as the cube of
 the temperature. -/
 theorem sqPhotonTail_zero_scaling (T : ℝ) (hT : 0 < T) :
@@ -219,7 +241,7 @@ theorem sq_global_efficiency_maximum_interior_gap (source cell gain emission inc
     rcases eq_or_lt_of_le hg0 with hzero | hlt
     · subst hzero
       obtain ⟨b, hb, hlt⟩ := sq_zero_gap_beaten source cell gain emission v
-        hSource hCell hGain hEmission hv hZeroGapBeaten hStat
+        hSource hCell hGain hEmission hZeroGapBeaten hStat
       exact absurd (hGlobal b v hb.le hv.le) (not_le.mpr hlt)
     · exact hlt
   have hLocal : IsLocalMax (fun b : ℝ => sqPower source cell gain emission b v) g := by
@@ -265,5 +287,48 @@ theorem sq_global_efficiency_maximum_interior_gap_of_temperatures
     try ring
   exact sq_global_efficiency_maximum_interior_gap source cell gain emission incident
     hSource hCell hGain hEmission hIncident (by rw [hratio]; exact hHotSource)
+
+/-- **Characterization of the detailed-balance optimum (MR-15).** With no condition beyond
+positivity of the temperatures, prefactors and incident power, the full-Planck efficiency attains
+a joint maximum over all gaps `b ≥ 0` and voltages `u ≥ 0`. At the maximizer `(g, v)` the voltage
+stationarity holds and the efficiency is positive, and exactly one of two first-order conditions
+in the gap holds: either the gap is zero and `e^v − 1 ≤ gain·source/(emission·cell)` (the
+right-hand gap derivative at zero is not positive), or the gap is positive and the band-gap balance
+`gain · n(source, g) = emission · n(cell, g) · (e^v − 1)` holds. -/
+theorem sq_global_efficiency_maximum_characterization (source cell gain emission incident : ℝ)
+    (hSource : 0 < source) (hCell : 0 < cell) (hGain : 0 < gain) (hEmission : 0 < emission)
+    (hIncident : 0 < incident) :
+    ∃ g v : ℝ, 0 ≤ g ∧ 0 < v ∧
+      (1 + v) * Real.exp v =
+        1 + gain * sqPhotonTail source g / (emission * sqPhotonTail cell g) ∧
+      0 < sqPower source cell gain emission g v / incident ∧
+      (∀ b u : ℝ, 0 ≤ b → 0 ≤ u →
+        sqPower source cell gain emission b u / incident ≤
+          sqPower source cell gain emission g v / incident) ∧
+      ((g = 0 ∧ Real.exp v - 1 ≤ gain * source / (emission * cell)) ∨
+        (0 < g ∧ gain * planckPhotonSpectrum source g =
+          emission * planckPhotonSpectrum cell g * (Real.exp v - 1))) := by
+  obtain ⟨g, v, hg0, hv, hStat, hPos, hGlobal⟩ :=
+    sq_global_power_maximum source cell gain emission hSource hCell hGain hEmission
+  refine ⟨g, v, hg0, hv, hStat, div_pos hPos hIncident,
+    fun b u hb hu => div_le_div_of_nonneg_right (hGlobal b u hb hu) hIncident.le, ?_⟩
+  rcases eq_or_lt_of_le hg0 with hzero | hgpos
+  · left
+    subst hzero
+    refine ⟨rfl, ?_⟩
+    by_contra hw
+    obtain ⟨b, hb, hlt⟩ := sq_positive_gap_beats_endpoint source cell gain emission v
+      hSource hCell hGain hEmission (not_le.mp hw)
+    exact absurd (hGlobal b v hb.le hv.le) (not_le.mpr hlt)
+  · right
+    have hLocal : IsLocalMax (fun b : ℝ => sqPower source cell gain emission b v) g := by
+      change ∀ᶠ b in 𝓝 g, sqPower source cell gain emission b v ≤
+        sqPower source cell gain emission g v
+      filter_upwards [eventually_gt_nhds hgpos] with b hb
+      exact hGlobal b v hb.le hv.le
+    have hCrit := hLocal.hasDerivAt_eq_zero
+      (sqPower_hasDerivAt_gap_twoSided source cell gain emission g v hSource hCell hgpos)
+    have hInner := (mul_eq_zero.mp hCrit).resolve_left hv.ne'
+    exact ⟨hgpos, by linarith⟩
 
 end Coelestis.MaterialsResponse

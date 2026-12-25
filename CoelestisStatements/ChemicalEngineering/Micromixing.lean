@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Probability.Distributions.Exponential
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import ChemPaperLib.ChemicalEngineering.Reactors
 
 /-!
 # Segregated flow and maximum mixedness with an exponential RTD (CE-08)
@@ -19,6 +21,11 @@ assumes a batch profile and a CSTR equilibrium, and does not characterize arbitr
 or solve the maximum-mixedness boundary-value problem for a general RTD. It does not formalize
 Danckwerts' concentration-variance intensity of segregation, an age-variance degree-of-mixing
 index, or a mixing/segregation time scale.
+
+The batch profile itself is linked to the ideal-reactor design integral of CE-01: a batch
+trajectory `c' = -r(c)` with a continuous positive rate along it reaches `c(t)` after exactly
+`t = ∫_{c(t)}^{c(0)} dc / r(c)`, the upstream plug-flow space time `tauPFR` (substitution
+`u = c(s)` in `∫_0^t 1 ds`).
 -/
 
 set_option autoImplicit false
@@ -63,6 +70,15 @@ theorem exponential_micromixing_comparison {hazard cIn cMixed : ℝ} (hHazard : 
     (ConvexOn ℝ (Icc 0 cIn) rate → xMixed ≤ xSeg) ∧
     (ConcaveOn ℝ (Icc 0 cIn) rate → xSeg ≤ xMixed) ∧
     ((∃ k : ℝ, ∀ c ∈ Icc 0 cIn, rate c = k * c) → xSeg = xMixed) := by
+  sorry
+
+/-- A batch reactor obeying `c' = -r(c)` from `c(0)` reaches `c(t)` after exactly the
+plug-flow space-time integral `t = ∫_{c(t)}^{c(0)} dc / r(c)` (CE-08.3, for CE-01). -/
+theorem batch_time_eq_tauPFR {rate batch : ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t)
+    (hBatch : ∀ s ∈ Icc 0 t, HasDerivAt batch (-rate (batch s)) s)
+    (hRate : ContinuousOn rate (batch '' Icc 0 t))
+    (hPos : ∀ s ∈ Icc 0 t, 0 < rate (batch s)) :
+    t = ChemPaperLib.ChemicalEngineering.Reactors.tauPFR rate (batch t) (batch 0) := by
   sorry
 
 end Coelestis.ChemicalEngineering

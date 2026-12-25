@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Probability.Distributions.Poisson.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # MK-01 · Kolmogorov–Johnson–Mehl–Avrami kinetics `X = 1 − exp(−X_ext)` (statement)
@@ -12,8 +14,10 @@ nuclei born inside transformed material counted too). For site-saturated nucleat
 nuclei are placed by a spatial Poisson process; for continuous nucleation, germ births form a
 space-time Poisson process. In either case the probability that a given point is still untransformed
 at time `t` is the Poisson void probability `exp(−X_ext(t))` (for independent initial and continuing
-populations, the extended volumes add). This void probability is the **stated input** here; its
-derivation from the underlying Poisson process (Kolmogorov's geometric argument) is not formalised.
+populations, the extended volumes add). MK-01.1 takes this void probability as its input;
+MK-01.14 and MK-01.15 derive it (Kolmogorov's geometric argument) for a space-time Poisson point
+process of births with intensity `volume ⊗ (N₀ δ₀ + I · dt)`: the point `x` is untransformed at
+time `t` iff no birth lies in its backward growth cone, whose intensity is `X_ext(t)`.
 
 **Setting.** Real functions of time; `avramiFraction x = 1 − exp(−x)`. Growth is isotropic at a
 constant speed `G`, nuclei are spheres of radius `G (t − τ)` (`sphereVolume`), nucleation is
@@ -40,8 +44,8 @@ either at a constant rate `I` per unit volume and time or `N₀` nuclei per unit
 is constant `= 1` on `[0, T]` by the mean value theorem. The extended-volume integral reduces to
 `∫₀^t (t − τ)³ dτ = t⁴/4` by the substitution `τ ↦ t − τ` and `integral_pow`.
 
-**Not covered.** The derivation of the Poisson void probability from the spatial or space-time
-Poisson process (Kolmogorov's geometric argument); time-dependent `I(t)` or `G(t)`; anisotropic or
+**Not covered.** The existence of the space-time Poisson point process (it is a hypothesis of
+MK-01.15; Mathlib has the Poisson distribution but no point process); time-dependent `I(t)` or `G(t)`; anisotropic or
 diffusion-controlled growth (`n` non-integer); impingement corrections beyond the Poisson
 assumption (non-random nucleation sites, soft impingement); finite-size effects and grains that
 meet the specimen surface; the value of `t ≤ 0` in the Avrami plot.
@@ -49,7 +53,8 @@ meet the specimen surface; the value of `t ≤ 0` in the Avrami plot.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Microstructure/Avrami.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements.
-Catalogue id MK-01 (propositions MK-01.1 to MK-01.13).
+Catalogue id MK-01 (propositions MK-01.1 to MK-01.15; MK-01.14 and MK-01.15 written by
+Claude Opus 5.5 medium on 2026-12-25).
 -/
 
 namespace Coelestis.Microstructure
@@ -154,5 +159,53 @@ theorem avrami_exponent_three (N₀ G t : ℝ) :
 theorem avrami_plot {K n t : ℝ} (hK : 0 < K) (ht : 0 < t) :
     Real.log (-Real.log (1 - avramiLaw K n t)) = Real.log K + n * Real.log t := by
   sorry
+
+
+section PoissonNucleation
+
+open MeasureTheory ProbabilityTheory
+open scoped NNReal ENNReal
+
+/-- Space-time nucleation intensity on `ℝ³ × ℝ` (MK-01.14): `N₀` nuclei per unit volume at
+`t = 0` plus births at the constant rate `I` per unit volume and time for `t > 0`. -/
+noncomputable def nucleationIntensity (N₀ I : ℝ≥0) :
+    Measure (EuclideanSpace ℝ (Fin 3) × ℝ) :=
+  (volume : Measure (EuclideanSpace ℝ (Fin 3))).prod
+    ((N₀ : ℝ≥0∞) • Measure.dirac (0 : ℝ) + (I : ℝ≥0∞) • volume.restrict (Ioi (0 : ℝ)))
+
+/-- Births `(y, s)` whose grain, a ball growing at speed `G` from its birth time `s`, covers the
+point `x` at time `t`: `s ≤ t` and `|x − y| ≤ G (t − s)` (the backward growth cone). -/
+def growthCone (G t : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
+    Set (EuclideanSpace ℝ (Fin 3) × ℝ) :=
+  {p | p.2 ≤ t ∧ dist x p.1 ≤ G * (t - p.2)}
+
+/-- **Intensity of the growth cone (MK-01.14).** The nucleation intensity of the backward growth
+cone of `x` at time `t` equals the extended volume fraction `X_ext(t)`. -/
+theorem nucleationIntensity_growthCone (N₀ I : ℝ≥0) {G t : ℝ} (hG : 0 ≤ G) (ht : 0 ≤ t)
+    (x : EuclideanSpace ℝ (Fin 3)) :
+    nucleationIntensity N₀ I (growthCone G t x) =
+      ENNReal.ofReal (extendedVolume N₀ I G t) := by
+  sorry
+
+/-- **KJMA from Poisson nucleation (MK-01.15).** Let the nuclei form a Poisson point process in
+space-time with intensity `nucleationIntensity N₀ I`: for every measurable set `S` of finite
+intensity, the number of nuclei in `S` is Poisson distributed with mean the intensity of `S`.
+Then the probability that a point `x` is transformed at time `t` (some nucleus has its grain
+covering `x`) is `1 − exp(−X_ext(t))`. Phantom nuclei born inside transformed material are counted;
+they do not change the covered region. -/
+theorem kjma_of_poisson_nucleation {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] (N₀ I : ℝ≥0) {G t : ℝ} (hG : 0 ≤ G) (ht : 0 ≤ t)
+    (nuclei : Ω → Set (EuclideanSpace ℝ (Fin 3) × ℝ))
+    (hMeas : ∀ S, MeasurableSet S → ∀ k : ℕ,
+      MeasurableSet {ω | (nuclei ω ∩ S).encard = k})
+    (hNucleation : ∀ S, MeasurableSet S → nucleationIntensity N₀ I S ≠ ⊤ → ∀ k : ℕ,
+      P {ω | (nuclei ω ∩ S).encard = k} =
+        poissonMeasure (nucleationIntensity N₀ I S).toNNReal {k})
+    (x : EuclideanSpace ℝ (Fin 3)) :
+    P.real {ω | ∃ p ∈ nuclei ω, p ∈ growthCone G t x} =
+      avramiFraction (extendedVolume N₀ I G t) := by
+  sorry
+
+end PoissonNucleation
 
 end Coelestis.Microstructure

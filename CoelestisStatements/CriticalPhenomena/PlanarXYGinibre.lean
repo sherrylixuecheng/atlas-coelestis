@@ -57,7 +57,7 @@ theorem xy_duplicate_covariance [μ.IsAddHaarMeasure]
 noncomputable def angleMeasurableSpace : MeasurableSpace Real.Angle := borel Real.Angle
 
 attribute [local instance] angleMeasurableSpace
-local instance : BorelSpace Real.Angle := ⟨rfl⟩
+local instance instBorelSpaceAngleGinibre : BorelSpace Real.Angle := ⟨rfl⟩
 
 /-- Specialization to angular differences on any finite graph. -/
 theorem xy_torus_covariance {n : ℕ}

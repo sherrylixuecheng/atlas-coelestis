@@ -232,3 +232,80 @@ theorem bronsted_marcus_alpha {lam : ℝ} (hlam : 0 < lam) :
     unfold transferCoeff; field_simp; ring
 
 end Coelestis.Organic
+
+/-!
+## The Brønsted law inside the Marcus model: approximate, not exact
+
+The linear free-energy relation `hLFER` above is an empirical input. Inside the Marcus
+intersecting-parabola model it is false for three or more acids (`marcus_not_linear`: the
+barrier has nonzero second difference), so it cannot be derived there. What the model does give
+is the law with `α = 1/2` up to an explicit error: if every proton-transfer free energy
+`ΔG°ᵢ + d` lies within `δ` of zero, then for any two acids
+`|log₁₀(kᵢ/kⱼ) − ½ log₁₀(K_a,i/K_a,j)| ≤ δ/(2λ) · |log₁₀(K_a,i/K_a,j)|`
+(`bronsted_law_of_marcus`). The constant is attained when both energies tend to `δ`.
+Added by Claude Opus 5.5 medium (OR-06.8, OR-06.9).
+-/
+
+namespace Coelestis.Organic
+
+open ChemPaperLib.Electrochemistry.Marcus
+
+/-- **Brønsted law from Marcus barriers, with error bound.** For proton-transfer free energies
+`ΔG°ᵢ + d` within `δ` of zero, two catalysts obey the `α = 1/2` law up to the relative error
+`δ/(2λ)`. -/
+theorem bronsted_law_of_marcus {ι : Type*} {kBoltz h R T lam d δ : ℝ} {dG0 k Ka : ι → ℝ}
+    (hkB : 0 < kBoltz) (hh : 0 < h) (hR : 0 < R) (hT : 0 < T) (hlam : 0 < lam)
+    (hKa : ∀ i, Ka i = Real.exp (-dG0 i / (R * T)))
+    (hk : ∀ i, k i = eyringRate kBoltz h R T (marcusBarrier lam (dG0 i + d)))
+    (hSmall : ∀ i, |dG0 i + d| ≤ δ) (i j : ι) :
+    |Real.logb 10 (k i / k j) - 1 / 2 * Real.logb 10 (Ka i / Ka j)| ≤
+      δ / (2 * lam) * |Real.logb 10 (Ka i / Ka j)| := by
+  have hlog : 0 < Real.log 10 := Real.log_pos (by norm_num)
+  have hRT : 0 < R * T * Real.log 10 := by positivity
+  have hkpos : ∀ m, 0 < k m := fun m => by rw [hk]; exact eyringRate_pos hkB hh hT _
+  have hKpos : ∀ m, 0 < Ka m := fun m => by rw [hKa]; exact Real.exp_pos _
+  have hLval : Real.logb 10 (Ka i / Ka j) = -(dG0 i - dG0 j) / (R * T * Real.log 10) := by
+    rw [Real.logb_div (hKpos i).ne' (hKpos j).ne', hKa, hKa, logb_exp_neg_div,
+      logb_exp_neg_div]
+    ring
+  have hkval : Real.logb 10 (k i / k j) = Real.logb 10 (Ka i / Ka j) *
+      (1 / 2 + ((dG0 i + d) + (dG0 j + d)) / (4 * lam)) := by
+    rw [Real.logb_div (hkpos i).ne' (hkpos j).ne', hk, hk, logb_eyringRate hkB hh hT,
+      logb_eyringRate hkB hh hT, hLval]
+    unfold marcusBarrier
+    field_simp
+    ring
+  rw [hkval]
+  have hsplit : Real.logb 10 (Ka i / Ka j) *
+        (1 / 2 + ((dG0 i + d) + (dG0 j + d)) / (4 * lam)) -
+      1 / 2 * Real.logb 10 (Ka i / Ka j) =
+      Real.logb 10 (Ka i / Ka j) * (((dG0 i + d) + (dG0 j + d)) / (4 * lam)) := by ring
+  have h4 : (0 : ℝ) < 4 * lam := by positivity
+  rw [hsplit, abs_mul, abs_div, abs_of_pos h4]
+  have hab : |(dG0 i + d) + (dG0 j + d)| ≤ 2 * δ :=
+    (abs_add_le _ _).trans (by linarith [hSmall i, hSmall j])
+  calc |Real.logb 10 (Ka i / Ka j)| * (|(dG0 i + d) + (dG0 j + d)| / (4 * lam))
+      ≤ |Real.logb 10 (Ka i / Ka j)| * (2 * δ / (4 * lam)) := by
+        gcongr
+    _ = δ / (2 * lam) * |Real.logb 10 (Ka i / Ka j)| := by
+        field_simp
+        ring
+
+/-- **The exact linear law fails for Marcus barriers.** Three equally spaced proton-transfer
+free energies never lie on one line `ΔG‡ = α x + c`, since the second difference of the barrier
+is `s²/(2λ) ≠ 0`. -/
+theorem marcus_not_linear {lam x s : ℝ} (hlam : 0 < lam) (hs : s ≠ 0) :
+    ¬ ∃ α c : ℝ, marcusBarrier lam x = α * x + c ∧
+      marcusBarrier lam (x + s) = α * (x + s) + c ∧
+      marcusBarrier lam (x + 2 * s) = α * (x + 2 * s) + c := by
+  rintro ⟨α, c, h0, h1, h2⟩
+  have key : marcusBarrier lam (x + 2 * s) - 2 * marcusBarrier lam (x + s) +
+      marcusBarrier lam x = s ^ 2 / (2 * lam) := by
+    unfold marcusBarrier
+    field_simp
+    ring
+  rw [h0, h1, h2] at key
+  have hzero : s ^ 2 / (2 * lam) = 0 := by rw [← key]; ring
+  exact div_ne_zero (pow_ne_zero 2 hs) (by positivity) hzero
+
+end Coelestis.Organic

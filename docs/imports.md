@@ -2556,3 +2556,7 @@ Linux sandbox comparator verification remain pending for all of them.
 All 17 wrappers in this reconciliation compiled in isolation during the maintenance pass after
 materializing the required vendor `.olean` files. This is a local targeted-build result only.
 Human scientific review and Linux sandbox comparator verification remain pending.
+
+### CD-22 (pending) · MCMCPerronFrobenius irreducible Perron–Frobenius
+
+[or4nge19/MCMC](https://github.com/or4nge19/MCMC/tree/581afc0b974c78d53eb2ac671cf6d28be2c35c69), Apache-2.0, upstream Lean/Mathlib `v4.34.1`, downloaded with owner approval on 2026-12-24. `vendor/MCMCPerronFrobenius` holds the nine-module closure of `MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Irreducible.lean`; two proofs needed API-drift fixes, recorded in the [port record](../vendor/MCMCPerronFrobenius/PORTING.md). It supplies `Matrix.exists_positive_eigenvector_of_irreducible`, `Matrix.eigenvector_is_positive_of_irreducible`, `Matrix.uniqueness_of_positive_eigenvector_gen` and `Matrix.pft_irreducible` for Mathlib's `Matrix.IsIrreducible` (nonnegative, strongly connected), with only the standard axioms. No catalogue entry maps these declarations yet; CD-22 is the intended user. Human scientific review is pending.

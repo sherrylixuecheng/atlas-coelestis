@@ -1081,3 +1081,6 @@
 "tang-kiang-lean/TangKiang/Theorem2.lean" = "Claude Opus 5.5 medium"
 # wallpaper-groups
 "wallpaper-groups/WallpaperGroups/Geometry/StrongToGeometric.lean" = "Claude Opus 5.5 medium"
+# MCMCPerronFrobenius
+"MCMCPerronFrobenius/MCMC/PF/Auxiliary.lean" = "Claude Opus 5.5 medium"
+"MCMCPerronFrobenius/MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Lemmas.lean" = "Claude Opus 5.5 medium"

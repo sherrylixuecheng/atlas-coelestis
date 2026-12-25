@@ -1,4 +1,4 @@
-"""Screen an Atlas proof trio. Header comparison is textual, not a comparator verdict."""
+"""Screen an Atlas proof trio, or one CoelestisShared module. Header comparison is textual, not a comparator verdict."""
 
 import argparse
 import os
@@ -7,6 +7,8 @@ import re
 import subprocess
 import tempfile
 import tomllib
+
+from contract_lint import lint_module
 
 SLOT = Path(__file__).resolve().with_name("lean_slot.sh")
 ROOT = Path(os.environ.get("ATLAS_ROOT") or Path.cwd()).resolve()
@@ -200,8 +202,26 @@ def screen(original, rel=None):
     return names
 
 
-def verify(rel, names, original):
-    modules = [tree + "." + rel.replace("/", ".") for tree, src in zip(TREES, original) if src is not None]
+def screen_shared(original):
+    """A CoelestisShared module has no statement or test twin: forbidden tokens only."""
+    src = strip_comments(original)
+    code = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', src)
+    if not code.strip():
+        raise ValueError("CoelestisShared module is empty")
+    bad = set(FORBIDDEN.findall(code))
+    if bad:
+        raise ValueError(f"CoelestisShared forbidden tokens {sorted(bad)}")
+    decls = headers(src)
+    if not decls:
+        raise ValueError("no public theorem, lemma or definition recognized")
+    names = [n for n, (kind, _) in decls.items() if kind != "def"]
+    print(f"Static screen OK · CoelestisShared · {len(decls)} headers · {len(names)} theorems/lemmas", flush=True)
+    if names:
+        print("Declarations:", ", ".join(names), flush=True)
+    return names
+
+
+def verify(modules, names, original, reread):
     subprocess.run([SLOT, "build", *modules], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         probe = Path(tmp) / "Axioms.lean"
@@ -224,7 +244,7 @@ def verify(rel, names, original):
         extra = {s.strip() for s in matches[0].split(",") if s.strip()} - ALLOWED
         if extra:
             raise ValueError(f"{name}: unexpected axioms {sorted(extra)}")
-    if sources(rel) != original:
+    if reread() != original:
         raise ValueError("sources changed during verification, discard this result")
     print(f"PASS · targeted builds and {len(names)} axiom checks only")
 
@@ -232,17 +252,36 @@ def verify(rel, names, original):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--static", action="store_true", help="read files only, never start Lean")
-    parser.add_argument("module", help="Dir/File")
+    parser.add_argument("--shared", action="store_true",
+                        help="one CoelestisShared module (implied by a CoelestisShared/ path)")
+    parser.add_argument("module", help="Dir/File, or [Dir/]File with --shared")
     args = parser.parse_args()
-    rel = args.module.removesuffix(".lean").removeprefix("Coelestis/")
-    if not re.fullmatch(r"[\w']+(?:/[\w']+)+", rel):
-        parser.error("expected Dir/File")
+    rel = args.module.removesuffix(".lean")
+    shared = args.shared or rel.startswith("CoelestisShared/")
+    rel = rel.removeprefix("CoelestisShared/" if shared else "Coelestis/")
+    if not re.fullmatch(r"[\w']+(?:/[\w']+)" + ("*" if shared else "+"), rel):
+        parser.error("expected [Dir/]File" if shared else "expected Dir/File")
     try:
-        original = sources(rel)
-        names = screen(original, rel)
+        if shared:
+            path = ROOT / "CoelestisShared" / (rel + ".lean")
+            reread = path.read_text
+            original = reread()
+            names = screen_shared(original)
+            modules = ["CoelestisShared." + rel.replace("/", ".")]
+        else:
+            reread = lambda: sources(rel)
+            original = reread()
+            names = screen(original, rel)
+            modules = [tree + "." + rel.replace("/", ".")
+                       for tree, src in zip(TREES, original) if src is not None]
+            try:
+                for path, line, code, msg in lint_module(ROOT, rel) or ():
+                    print(f"REVIEW · comparator contract [{code}] · {path}:{line}: {msg}")
+            except (OSError, ValueError, tomllib.TOMLDecodeError) as exc:
+                print(f"REVIEW · contract lint unavailable · {exc}")
         if args.static:
             print("Unbuilt by this check · axioms and comparator unchecked")
         else:
-            verify(rel, names, original)
+            verify(modules, names, original, reread)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"FAIL · {exc}")

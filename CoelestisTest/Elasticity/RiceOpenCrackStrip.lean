@@ -61,3 +61,58 @@ example : (∫ s in (0 : ℝ)..1,
       fun _ => by simp [faceStress]⟩)
 
 end Coelestis.Elasticity
+
+/-!
+## Tests for EA-23.2 · J-integral on contours between flat traction-free faces
+
+1. **The hypotheses can hold together with a nonzero field**: the displacement `u = (x, x)` with
+   energy `W(H) = H₀₀` (stress `S₀₀ = 1`, all other components zero, so the faces `y = 0` and
+   `y = 1` are traction-free) and the identity strip satisfies every hypothesis of
+   `rice_elastic_notch_strip`.
+2. **Known answer** for the current: uniaxial stress `σ₀₀ = 1` parallel to the faces with
+   `W = 1/2` and `∂ₓu = (1, 0)` gives `P₀ = W − σ₀₀ ∂ₓu₀ = −1/2` and `P₁ = 0`.
+Written by Claude Opus 5.5 medium.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.Elasticity.RiceElasticNotchStripTest
+
+open Coelestis.Elasticity
+
+/-- The linear energy `W(H) = H₀₀` as a continuous linear map. -/
+noncomputable def testEnergyCLM : (Fin 2 → Fin 2 → ℝ) →L[ℝ] ℝ :=
+  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0).comp
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => Fin 2 → ℝ) 0)
+
+/-- Test 1: the hypotheses hold together for `u = (x, x)`, `W(H) = H₀₀` and the identity strip. -/
+example : (∫ s in (0 : ℝ)..1,
+      riceCurrentField (fun H => H 0 0) (fun _ i j => if i = 0 ∧ j = 0 then (1 : ℝ) else 0)
+          (fun _ => Prod.fst) 0 (id ((0 : ℝ), s)) * (fderiv ℝ id ((0 : ℝ), s) (0, 1)).2 -
+        riceCurrentField (fun H => H 0 0) (fun _ i j => if i = 0 ∧ j = 0 then (1 : ℝ) else 0)
+          (fun _ => Prod.fst) 1 (id ((0 : ℝ), s)) * (fderiv ℝ id ((0 : ℝ), s) (0, 1)).1) =
+    ∫ s in (0 : ℝ)..1,
+      riceCurrentField (fun H => H 0 0) (fun _ i j => if i = 0 ∧ j = 0 then (1 : ℝ) else 0)
+          (fun _ => Prod.fst) 0 (id ((1 : ℝ), s)) * (fderiv ℝ id ((1 : ℝ), s) (0, 1)).2 -
+        riceCurrentField (fun H => H 0 0) (fun _ i j => if i = 0 ∧ j = 0 then (1 : ℝ) else 0)
+          (fun _ => Prod.fst) 1 (id ((1 : ℝ), s)) * (fderiv ℝ id ((1 : ℝ), s) (0, 1)).1 := by
+  refine rice_elastic_notch_strip (fun _ => Prod.fst) (fun H => H 0 0)
+    (fun _ i j => if i = 0 ∧ j = 0 then (1 : ℝ) else 0) (fun _ => testEnergyCLM) id
+    contDiff_id (fun _ _ => contDiffAt_fst) (fun _ => testEnergyCLM.hasFDerivAt) ?_
+    (fun _ _ _ => differentiableAt_const _) ?_ ?_
+  · intro _ K
+    simp [testEnergyCLM, Fin.sum_univ_two]
+  · intro _ i
+    simp
+  · intro t s _
+    exact ⟨by simp, fun i => by simp⟩
+
+/-- Test 2a: `P₀ = W − σ₀₀ ∂ₓu₀ = 1/2 − 1 = −1/2` for uniaxial stress parallel to the faces. -/
+example : riceCurrent (1 / 2) (fun i j => if i = 0 ∧ j = 0 then 1 else 0) ![1, 0] 0 = -1 / 2 := by
+  norm_num [riceCurrent, Fin.sum_univ_two]
+
+/-- Test 2b: the normal current `P₁` vanishes for the same traction-free state. -/
+example : riceCurrent (1 / 2) (fun i j => if i = 0 ∧ j = 0 then 1 else 0) ![1, 0] 1 = 0 := by
+  norm_num [riceCurrent, Fin.sum_univ_two]
+
+end Coelestis.Elasticity.RiceElasticNotchStripTest

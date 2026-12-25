@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib
 
 /-!
 # MK-10 · Lifshitz–Slyozov–Wagner coarsening: growth law and cube law
@@ -200,5 +201,134 @@ theorem lswMeanRadius_div_tendsto {K r₀ : ℝ} (hK : 0 < K) :
   rw [← Real.div_rpow hsum.le ht.le]
   congr 1
   field_simp
+
+end Coelestis.Microstructure
+
+set_option autoImplicit false
+
+/-!
+# MK-10 · LSW coarsening: the cube-law rate 4A/9 from the selection condition
+
+**Theory.** Lifshitz–Slyozov–Wagner (LSW) coarsening. In the mean-field
+growth law `dr/dt = (A/r)(1/r* − 1/r)` (`lswGrowthRate`), write the particle
+radius in units of the critical radius, `ρ = r/r*`, and suppose the critical
+radius coarsens by the cube law `d(r*³)/dt = K` with an unknown constant
+`K > 0`. In logarithmic time `τ = ln r*³` the reduced radius obeys
+`dρ/dτ = v_γ(ρ) = γ (ρ − 1)/ρ² − ρ/3`, `γ = A/K` (`lswReducedVelocity`), and
+`v_γ(ρ) = −p_γ(ρ)/(3ρ²)` with the cubic `p_γ(ρ) = ρ³ − 3γρ + 3γ`
+(`lswSelectionCubic`). The LSW selection condition is that `v_γ` has a
+positive double zero (the reduced flow is marginally stable at one size).
+
+**Results.**
+1. `lsw_reduced_radius_hasDerivAt`: for `r, r* > 0`, `K ≠ 0`, the growth law
+   for `r` and `dr*/dt = K/(3 r*²)` give
+   `d(r/r*)/dt = (K/r*³) v_{A/K}(r/r*)`.
+2. `lsw_selection_double_root_iff`: for `ρ > 0`, `p_γ(ρ) = 0 ∧ p_γ'(ρ) = 0`
+   iff `γ = 9/4` and `ρ = 3/2`.
+3. `lsw_selected_rate`: the selection condition forces `K = 4A/9`.
+4. `lsw_cube_law_selected`: if a mean radius obeys `d(r̄³)/dt = K` on
+   `(0, T)` and the selection condition holds for `γ = A/K`, then
+   `r̄(t)³ = r̄₀³ + (4A/9) t` (via MK-10.3 `lsw_cube_law`).
+
+**Assumptions.** The growth law with `A > 0` is the MK-10 model input. Still
+assumed, not derived: the cube-law form `d(r*³)/dt = K` (similarity ansatz),
+the identification of the mean radius with the critical radius, and the
+marginal-stability selection itself, which LSW justify from solute
+conservation and the asymptotic stability of the size distribution.
+
+**What this replaces.** MK-10.3 takes the rate `K` as an arbitrary constant;
+here its LSW value is derived from the selection condition.
+
+**Proof sketch.** Quotient rule and `field_simp`; the double-zero conditions
+give `γ = ρ²` and `ρ²(3 − 2ρ) = 0`.
+
+Catalogue: MK-10 (derived strengthening of MK-10.3).
+Written by Claude Opus 5.5 medium; not yet built.
+-/
+
+namespace Coelestis.Microstructure
+
+/-- LSW reduced velocity `dρ/dτ` of the reduced radius `ρ = r/r*` in logarithmic
+time `τ = ln r*³`, with `γ = A/K`. -/
+noncomputable def lswReducedVelocity (γ ρ : ℝ) : ℝ := γ * (ρ - 1) / ρ ^ 2 - ρ / 3
+
+/-- LSW selection cubic `ρ³ − 3γρ + 3γ = −3ρ² · lswReducedVelocity γ ρ`. -/
+noncomputable def lswSelectionCubic (γ ρ : ℝ) : ℝ := ρ ^ 3 - 3 * γ * ρ + 3 * γ
+
+/-- The reduced velocity is `−p_γ(ρ)/(3ρ²)`. -/
+theorem lswReducedVelocity_eq (γ : ℝ) {ρ : ℝ} (hρ : ρ ≠ 0) :
+    lswReducedVelocity γ ρ = -lswSelectionCubic γ ρ / (3 * ρ ^ 2) := by
+  unfold lswReducedVelocity lswSelectionCubic
+  field_simp
+  ring
+
+/-- **Reduced LSW dynamics.** The growth law for `r` and the cube law
+`dr*/dt = K/(3 r*²)` for the critical radius give
+`d(r/r*)/dt = (K/r*³) · lswReducedVelocity (A/K) (r/r*)`. -/
+theorem lsw_reduced_radius_hasDerivAt {A K t : ℝ} (r rStar : ℝ → ℝ)
+    (hK : K ≠ 0) (hr : 0 < r t) (hrStar : 0 < rStar t)
+    (hGrowth : HasDerivAt r (lswGrowthRate A (rStar t) (r t)) t)
+    (hCritical : HasDerivAt rStar (K / (3 * rStar t ^ 2)) t) :
+    HasDerivAt (fun s => r s / rStar s)
+      (K / rStar t ^ 3 * lswReducedVelocity (A / K) (r t / rStar t)) t := by
+  have h := hGrowth.fun_div hCritical hrStar.ne'
+  convert h using 1
+  have hr0 : r t ≠ 0 := hr.ne'
+  have hs0 : rStar t ≠ 0 := hrStar.ne'
+  simp only [lswGrowthRate, lswReducedVelocity]
+  field_simp
+
+/-- Derivative of the selection cubic in `ρ`. -/
+theorem lswSelectionCubic_hasDerivAt (γ ρ : ℝ) :
+    HasDerivAt (lswSelectionCubic γ) (3 * ρ ^ 2 - 3 * γ) ρ := by
+  have h := ((hasDerivAt_pow 3 ρ).fun_sub ((hasDerivAt_id' ρ).const_mul (3 * γ))).add_const
+    (3 * γ)
+  exact h.congr_deriv (by norm_num)
+
+/-- **LSW selection.** A positive radius ratio is a double zero of the
+selection cubic exactly when `γ = 9/4` and `ρ = 3/2`. -/
+theorem lsw_selection_double_root_iff {γ ρ : ℝ} (hρ : 0 < ρ) :
+    (lswSelectionCubic γ ρ = 0 ∧ deriv (lswSelectionCubic γ) ρ = 0) ↔
+      (γ = 9 / 4 ∧ ρ = 3 / 2) := by
+  rw [(lswSelectionCubic_hasDerivAt γ ρ).deriv]
+  unfold lswSelectionCubic
+  constructor
+  · rintro ⟨hp, hd⟩
+    have hγ : γ = ρ ^ 2 := by linarith
+    subst hγ
+    have h2 : ρ ^ 2 * (3 - 2 * ρ) = 0 := by linear_combination hp
+    have hρ2 : ρ ^ 2 ≠ 0 := by positivity
+    have h3 : 3 - 2 * ρ = 0 := (mul_eq_zero.1 h2).resolve_left hρ2
+    have hρv : ρ = 3 / 2 := by linarith
+    refine ⟨?_, hρv⟩
+    rw [hρv]
+    norm_num
+  · rintro ⟨rfl, rfl⟩
+    constructor <;> norm_num
+
+/-- **LSW rate.** The selection condition at `γ = A/K` forces `K = 4A/9`. -/
+theorem lsw_selected_rate {A K : ℝ} (hK : 0 < K)
+    (hSelect : ∃ ρ, 0 < ρ ∧ lswSelectionCubic (A / K) ρ = 0 ∧
+      deriv (lswSelectionCubic (A / K)) ρ = 0) :
+    K = 4 * A / 9 := by
+  obtain ⟨ρ, hρ, hp, hd⟩ := hSelect
+  have hγ := ((lsw_selection_double_root_iff hρ).1 ⟨hp, hd⟩).1
+  have hK0 : K ≠ 0 := hK.ne'
+  field_simp at hγ
+  linarith
+
+/-- **LSW cube law with the selected rate.** A mean radius with constant
+`d(r̄³)/dt = K` on `(0, T)`, under the selection condition for `γ = A/K`,
+satisfies `r̄(t)³ = r̄₀³ + (4A/9) t` on `[0, T]`. -/
+theorem lsw_cube_law_selected {A K r₀ T : ℝ} (hK : 0 < K) (rbar : ℝ → ℝ)
+    (hcont : ContinuousOn rbar (Set.Icc 0 T))
+    (hode : ∀ t ∈ Set.Ioo 0 T, HasDerivAt (fun s => rbar s ^ 3) K t)
+    (hinit : rbar 0 = r₀)
+    (hSelect : ∃ ρ, 0 < ρ ∧ lswSelectionCubic (A / K) ρ = 0 ∧
+      deriv (lswSelectionCubic (A / K)) ρ = 0) :
+    ∀ t ∈ Set.Icc 0 T, rbar t ^ 3 = r₀ ^ 3 + 4 * A / 9 * t := by
+  intro t ht
+  rw [← lsw_selected_rate hK hSelect]
+  exact lsw_cube_law rbar hcont hode hinit t ht
 
 end Coelestis.Microstructure

@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
-# CB-06 · Electronegativity as minus the electronic chemical potential (statement)
+# CB-17 · Electronegativity as minus the electronic chemical potential (statement)
 
 **Theory.** Parr, Donnelly, Levy and Palke (1978) identified the Lagrange multiplier `μ` of the
 electron-number constraint in the density-functional Euler equation with the derivative of the
@@ -63,7 +63,7 @@ one-sided derivatives `μ⁻ = -I`, `μ⁺ = -A` of the exact `E(N)` and the der
 grand-canonical/zero-temperature-limit justification of `χ = -μ` at integer `N`; Sanderson's
 geometric-mean rule.
 
-Catalogue id CB-06.
+Catalogue id CB-17.
 -/
 
 namespace Coelestis.Bonding

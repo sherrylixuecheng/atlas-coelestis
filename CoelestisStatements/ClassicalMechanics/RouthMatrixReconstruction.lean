@@ -28,8 +28,8 @@ Not covered: the reduced Euler–Lagrange equation of the Routhian for arbitrary
 coordinates; smooth dependence of `A⁻¹` on `q` (continuity of the reconstructed velocity is
 assumed, not derived); Lagrangians that are not quadratic in the cyclic velocities.
 
-Catalogue parent: CM-24 (Atlas extension CM-46 covers a single cyclic coordinate with
-constant inertia). Written by Claude Opus 5.5 medium.
+Catalogue id CM-60, under the parent CM-24. Written by
+Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

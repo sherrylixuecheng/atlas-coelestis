@@ -8,6 +8,10 @@
 - This replaces the earlier copy of tag `v4.36.0` (commit `7d983883`), which lean_dft pins. None of
   the earlier files or porting edits are kept: every retained file was copied unchanged from
   `b320f771` and then edited only as listed below.
+- `source-manifest.json` pins every retained file to this commit: it records each file's upstream
+  git blob id, and the SHA-256 of the 50 files edited below. `scripts/check_catalog.py` fails if a
+  file differs from upstream without an entry here, or if an edited file changes again without
+  updating this table and the manifest together.
 - Not copied: upstream `docs/`, `scripts/`, the umbrella files `Physlib.lean`,
   `PhyslibAlpha.lean` and `QuantumInfo.lean`, and the build files. The Lake libraries `Physlib`,
   `PhyslibAlpha` and `QuantumInfo` keep their namespace globs over the retained files and are not

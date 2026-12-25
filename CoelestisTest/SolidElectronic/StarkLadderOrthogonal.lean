@@ -1,6 +1,6 @@
 import Coelestis.SolidElectronic.StarkLadderOrthogonal
 
-/-! BS-44 · Orthogonality at nonzero hopping and the site-state limit (part of BS-17). -/
+/-! Orthogonality at nonzero hopping and the site-state limit (supporting module, used by BS-45). -/
 
 set_option autoImplicit false
 open scoped InnerProductSpace

@@ -116,8 +116,8 @@ def formalchem_snapshot():
 
 def source_links(t, registry, files):
     links = []
-    if t.get("module") and t["status"] in ("proved", "stated"):
-        base = "Coelestis" if t["status"] == "proved" else "CoelestisStatements"
+    if t.get("module") and t["status"] in ("proved", "proved-partial", "stated"):
+        base = "CoelestisStatements" if t["status"] == "stated" else "Coelestis"
         path = base + "/" + t["module"].replace(".", "/") + ".lean"
         text = (ROOT / path).read_text()
         line = 1
@@ -194,7 +194,7 @@ def proposition_links(theory, registry, files):
         if prop.get("retired"):
             continue
         if "source" not in prop:
-            base = "Coelestis" if theory["status"] == "proved" else "CoelestisStatements"
+            base = "CoelestisStatements" if theory["status"] == "stated" else "Coelestis"
             path = ROOT / base / (theory["module"].replace(".", "/") + ".lean")
             line = proposition_declaration_line(path, prop["lean"])
             if line is None:
@@ -221,7 +221,7 @@ def proposition_links(theory, registry, files):
 def sandbox_record(theory, ledger):
     """Only attach a historical result to matching files and exact declarations."""
     record = ledger["verified"].get(theory["id"])
-    if not record or theory["status"] != "proved" or not sandbox_receipts.matches(record, theory_config(theory)):
+    if not record or theory["status"] not in ("proved", "proved-partial") or "module" not in theory or not sandbox_receipts.matches(record, theory_config(theory)):
         return {}
     return {"sandbox": {"bundle": record["input_sha256"], "toolchain": record["toolchain"],
                         "receipt": record["receipt_sha256"], "checkedAt": record["checked_at"],

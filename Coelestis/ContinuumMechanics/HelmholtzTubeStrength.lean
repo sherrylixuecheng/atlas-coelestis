@@ -37,7 +37,7 @@ theorem in parameter space leaves only the two cap fluxes, the lateral faces con
 Not covered: tubes whose cross-sections are not images of a square (e.g. annular tubes, or a
 tube described by its boundary surface rather than a parametrization of the solid), piecewise
 `C²` or merely Lipschitz parametrizations, and the existence of a vortex-tube parametrization
-for a given vortex line bundle. Helmholtz's first two statements are FL-47 and FL-42.
+for a given vortex line bundle. Helmholtz's first statement is FL-47; the second belongs to FL-07.
 
 Catalogue id: FL-62 (part of FL-07). Written by Claude Opus 5.5 medium.
 -/

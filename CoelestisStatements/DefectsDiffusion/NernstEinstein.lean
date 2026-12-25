@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import CoelestisStatements.ContinuumMechanics.StokesSphereTraction
 
 /-!
 # Nernst–Einstein relation σ = n q² D / kT (DD-01)
@@ -24,18 +25,27 @@ of the Boltzmann profile in any one non-zero field fixes `σ` for every field
 (`driftCurrent_eq_nernstEinstein_of_zeroFlux`). Conversely a measured drift conductivity
 `σ = n q² B` gives the diffusion coefficient `D = σ k T / (n q²)` (`diffusivity_of_conductivity`).
 
+**General potential and Stokes–Einstein.** In any differentiable potential `φ` whose field is
+non-zero at one point, the Boltzmann profile carries zero flux if and only if `D = B k T`
+(`zeroFlux_iff_einstein_of_potential`); with charge `1` and `φ = V` this is the Einstein relation
+for a mechanical mobility `B` in a potential energy `V` (PS-05). A sphere of radius `a` dragged
+through a fluid of viscosity `η` at constant velocity has the mobility `B = 1/(6 π η a)` by force
+balance against the explicit Stokes flow of FL-06, so zero flux gives the Stokes–Einstein
+coefficient `D = k T/(6 π η a)` (`stokesEinstein_of_zeroFlux`).
+
 Assumptions (all explicit): one carrier species, non-interacting (dilute) carriers so that the
 equilibrium profile is Boltzmann, linear response (mobility independent of field), one spatial
 dimension (isotropic medium), constant `D` and `B`.
 
 Not covered: the Haven ratio and correlation factor between tracer and charge diffusivities
 (the `D` here is the charge or "conductivity" diffusion coefficient), several carrier species
-(σ is then a sum), concentration-dependent `D` and activity corrections, non-uniform fields
-in the zero-flux step, AC response, and the microscopic justification of the Boltzmann
-profile.
+(σ is then a sum), concentration-dependent `D` and activity corrections, AC response, the
+mean square displacement `2 D t`, and the microscopic justification of the Boltzmann profile
+(it is the hypothesis of the zero-flux steps).
 
 Proof sketch: `n' = n · qE/(kT)`, so `J = n q E (B − D/(kT))`, which vanishes iff
-`D = B k T` since `n, q, E ≠ 0`; the rest is algebra.
+`D = B k T` since `n, q, E ≠ 0`; the rest is algebra. In a general potential the same factorisation
+`J = n q (−φ') (B − D/(kT))` is evaluated at a point where `φ' ≠ 0`.
 
 Catalogue id: DD-01 (depends on PS-05, the Einstein relation `D = B k T` for a mechanical
 mobility, imported from FormalChem in its harmonic-trap form).
@@ -102,6 +112,40 @@ theorem driftCurrent_eq_nernstEinstein_of_zeroFlux {n₀ n q k T E₀ D B : ℝ}
 theorem diffusivity_of_conductivity {n q k T D B σ : ℝ} (hn : 0 < n) (hq : q ≠ 0)
     (hEinstein : D = B * k * T) (hσ : σ = n * q ^ 2 * B) :
     D = σ * k * T / (n * q ^ 2) := by
+  sorry
+
+/-- Derivative of the Boltzmann profile in a differentiable potential `φ`. -/
+theorem hasDerivAt_boltzmannProfile {n₀ q k T : ℝ} {φ : ℝ → ℝ} (hφ : Differentiable ℝ φ)
+    (x : ℝ) :
+    HasDerivAt (boltzmannProfile n₀ q k T φ)
+      (boltzmannProfile n₀ q k T φ x * (-(q * deriv φ x) / (k * T))) x := by
+  sorry
+
+/-- DD-01.7. Einstein relation in a general potential. In a differentiable potential `φ` whose
+field `−φ'` is non-zero at some point, the Boltzmann profile `n₀ exp(−q φ/kT)` carries zero
+drift–diffusion flux everywhere if and only if `D = B k T`. With `q = 1` and `φ = V` this is the
+Einstein relation for a particle of mechanical mobility `B` in a potential energy `V`.
+The hypothesis `hField` cannot be dropped: in a constant potential the flux vanishes for every
+`D`. -/
+theorem zeroFlux_iff_einstein_of_potential {n₀ q k T D B : ℝ} {φ : ℝ → ℝ} (hk : 0 < k)
+    (hT : 0 < T) (hn₀ : 0 < n₀) (hq : q ≠ 0) (hφ : Differentiable ℝ φ)
+    (hField : ∃ x, deriv φ x ≠ 0) :
+    (∀ x, particleFlux D B q (boltzmannProfile n₀ q k T φ) φ x = 0) ↔ D = B * k * T := by
+  sorry
+
+/-- DD-01.8. Stokes–Einstein relation. A sphere of radius `a > 0` in a fluid of viscosity
+`η > 0` is pulled by a force `F ≠ 0` along the first axis and drifts at the velocity `B F`.
+In the rest frame of the sphere the fluid streams past it at `−B F`, and the force balance
+`hBalance` says that the applied force and the fluid force of the explicit Stokes flow (FL-06)
+sum to zero; this fixes the mobility `B = 1/(6 π η a)`. If in addition the Boltzmann density in
+a potential energy `V` with a non-zero force somewhere carries zero flux, then
+`D = k T / (6 π η a)`. -/
+theorem stokesEinstein_of_zeroFlux {n₀ k T D B η a F : ℝ} {V : ℝ → ℝ} (hk : 0 < k)
+    (hT : 0 < T) (hn₀ : 0 < n₀) (hη : 0 < η) (ha : 0 < a) (hF : F ≠ 0)
+    (hBalance : F + ContinuumMechanics.stokesSphereForce a η (-(B * F)) ![1, 0, 0] 0 = 0)
+    (hV : Differentiable ℝ V) (hField : ∃ x, deriv V x ≠ 0)
+    (hZero : ∀ x, particleFlux D B 1 (boltzmannProfile n₀ 1 k T V) V x = 0) :
+    D = k * T / (6 * Real.pi * η * a) := by
   sorry
 
 end Coelestis.DefectsDiffusion

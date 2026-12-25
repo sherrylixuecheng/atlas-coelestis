@@ -1,7 +1,7 @@
 import Coelestis.CondensedMatter.OneHoleSpinLift
 
 /-!
-# CD-76 · Tests for one-hole spin configurations and the scalar eigenvector lift (part of CD-11)
+# Tests for one-hole spin configurations and the scalar eigenvector lift (supporting module, used by CD-77)
 
 * Known answers: on three sites, moving the hole from site 0 to site 1 relabels the
   occupied site 1 as site 0 and keeps site 2; the uniform spin configuration is fixed.

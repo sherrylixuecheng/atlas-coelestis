@@ -84,4 +84,35 @@ example : (Real.logb 10 (eyringRate 1 1 1 1 (marcusBarrier 1 (1 / 2))) -
   rw [bronsted_marcus_secant one_pos one_pos one_pos one_pos one_pos (by norm_num)]
   norm_num [transferCoeff]
 
+/-! ### OR-06.8 and OR-06.9: the Marcus model
+
+5. **Non-vacuity, approximate law**: with `λ = 1`, `d = 0`, `δ = 1/2` and `ΔG° = (1/2, 0)`, every
+   hypothesis of `bronsted_law_of_marcus` holds.
+6. **Known answer, second difference**: `B(2) − 2B(1) + B(0) = 9/4 − 2 + 1/4 = 1/2 = s²/(2λ)` for
+   `λ = s = 1`, which is why `marcus_not_linear` applies at `x = 0`, `s = 1`.
+-/
+
+private noncomputable def dG0M : Bool → ℝ := fun b => if b then 1 / 2 else 0
+private noncomputable def KaM : Bool → ℝ := fun b => Real.exp (-dG0M b / (1 * 1))
+private noncomputable def kM : Bool → ℝ := fun b => eyringRate 1 1 1 1 (marcusBarrier 1 (dG0M b + 0))
+
+/-- The window hypothesis `|ΔG° + d| ≤ δ` holds for both acids with `δ = 1/2`. -/
+private lemma dG0M_small : ∀ b, |dG0M b + 0| ≤ 1 / 2 := by
+  intro b; cases b <;> norm_num [dG0M, abs_of_nonneg]
+
+/-- The approximate Brønsted law for the Marcus family. -/
+example : |Real.logb 10 (kM true / kM false) - 1 / 2 * Real.logb 10 (KaM true / KaM false)| ≤
+    1 / 2 / (2 * 1) * |Real.logb 10 (KaM true / KaM false)| :=
+  bronsted_law_of_marcus one_pos one_pos one_pos one_pos one_pos (fun _ => rfl) (fun _ => rfl)
+    dG0M_small true false
+
+/-- Known answer: the second difference of the Marcus barrier with `λ = 1`, step `1`. -/
+example : marcusBarrier 1 2 - 2 * marcusBarrier 1 1 + marcusBarrier 1 0 = 1 / 2 := by
+  norm_num [marcusBarrier]
+
+/-- Three equally spaced acids never satisfy an exact linear relation in the Marcus model. -/
+example : ¬ ∃ α c : ℝ, marcusBarrier 1 0 = α * 0 + c ∧ marcusBarrier 1 (0 + 1) = α * (0 + 1) + c ∧
+    marcusBarrier 1 (0 + 2 * 1) = α * (0 + 2 * 1) + c :=
+  marcus_not_linear one_pos one_ne_zero
+
 end Coelestis.Organic.Test.Bronsted

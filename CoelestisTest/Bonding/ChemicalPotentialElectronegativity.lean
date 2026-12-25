@@ -1,9 +1,12 @@
 import Coelestis.Bonding.ChemicalPotentialElectronegativity
 import Coelestis.Bonding.MullikenElectronegativity
 import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
-# Tests for CB-06 · Electronegativity as minus the electronic chemical potential
+# Tests for CB-17 · Electronegativity as minus the electronic chemical potential
 
 1. **Sanderson direction, known answers.** `I_A = 10`, `A_A = 2` (`χ_A = 6`, `μ_A = -6`) and
    `I_B = 6`, `A_B = 0` (`χ_B = 3`, `μ_B = -3`), `η_A = η_B = 1`: `ΔN* = 3/4 > 0`, electrons flow
@@ -14,6 +17,11 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 3. **The envelope hypotheses can hold together.** Two sites, `F(ρ) = 2(ρ₀ + ρ₁)` (a continuous
    linear map, so `F' = F`), `E(N) = 2N`, `D = univ`, `ρ₀ = (1/2, 1/2)`, `N₀ = 1`; then the
    multiplier is `μ = 2 = E'(1)` and `χ = -2`.
+4. **Non-degenerate envelope.** Two sites, the strictly convex `F(ρ) = ρ₀² + ρ₁²`, whose
+   minimum on `ρ₀ + ρ₁ = N` is `E(N) = N²/2` at `ρ = (N/2, N/2)`. Here `E ∘ Σ < F` off the
+   diagonal, so the upper contact is not an identity. At `ρ₀ = (1/2, 1/2)`, `N₀ = 1` the
+   hypotheses hold together and the multiplier produced is the known slope `μ = E'(1) = 1`,
+   read off the minimizer rather than supplied.
 -/
 
 namespace Coelestis.Bonding.Test
@@ -68,6 +76,41 @@ example : ∃ μ : ℝ, μ = 2 ∧ -deriv (fun N : ℝ => N * 2) 1 = -μ := by
       (by norm_num [linF_apply, Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
       linF.hasFDerivAt (hasDerivAt_mul_const (2 : ℝ)).differentiableAt
   exact ⟨μ, hμ.unique (hasDerivAt_mul_const (2 : ℝ)), hχ⟩
+
+/-- Test 4: the energy `E(N) = N²/2` of the two-site quadratic model has slope `1` at `N = 1`. -/
+private theorem quadE_hasDerivAt : HasDerivAt (fun N : ℝ => N * N / 2) 1 1 :=
+  (((hasDerivAt_id' (1 : ℝ)).fun_mul (hasDerivAt_id' (1 : ℝ))).div_const 2).congr_deriv
+    (by norm_num)
+
+/-- Test 4: the quadratic functional `F(ρ) = ρ₀² + ρ₁²` is Fréchet differentiable at
+`(1/2, 1/2)`. -/
+private theorem quadF_hasFDerivAt :
+    ∃ F' : (Fin 2 → ℝ) →L[ℝ] ℝ,
+      HasFDerivAt (fun ρ : Fin 2 → ℝ => ρ 0 * ρ 0 + ρ 1 * ρ 1) F' (![1 / 2, 1 / 2] : Fin 2 → ℝ) :=
+  ⟨_, ((hasFDerivAt_apply (𝕜 := ℝ) (0 : Fin 2) (![1 / 2, 1 / 2] : Fin 2 → ℝ)).fun_mul
+      (hasFDerivAt_apply (𝕜 := ℝ) (0 : Fin 2) (![1 / 2, 1 / 2] : Fin 2 → ℝ))).fun_add
+    ((hasFDerivAt_apply (𝕜 := ℝ) (1 : Fin 2) (![1 / 2, 1 / 2] : Fin 2 → ℝ)).fun_mul
+      (hasFDerivAt_apply (𝕜 := ℝ) (1 : Fin 2) (![1 / 2, 1 / 2] : Fin 2 → ℝ)))⟩
+
+/-- Test 4: the hypotheses of `electronegativity_eq_neg_multiplier` hold together for the
+strictly convex two-site model, with `E ∘ Σ ≠ F`, and the multiplier is the known `μ = 1`. -/
+example : ∃ μ : ℝ, μ = 1 ∧ -deriv (fun N : ℝ => N * N / 2) 1 = -μ := by
+  obtain ⟨F', hF⟩ := quadF_hasFDerivAt
+  obtain ⟨μ, -, hμ, hχ⟩ :=
+    electronegativity_eq_neg_multiplier (ι := Fin 2)
+      (fun ρ : Fin 2 → ℝ => ρ 0 * ρ 0 + ρ 1 * ρ 1) F' (fun N : ℝ => N * N / 2) Set.univ
+      ![1 / 2, 1 / 2] 1 Filter.univ_mem
+      (fun ρ _ => by
+        simp only [Fin.sum_univ_two]
+        nlinarith [sq_nonneg (ρ 0 - ρ 1)])
+      (by norm_num) (by norm_num [Fin.sum_univ_two]) hF quadE_hasDerivAt.differentiableAt
+  exact ⟨μ, hμ.unique quadE_hasDerivAt, hχ⟩
+
+/-- Test 4: away from the diagonal the upper contact is strict, `E(Σρ) < F(ρ)`, so the
+witness is not the degenerate `E ∘ Σ = F` case. -/
+example : (fun N : ℝ => N * N / 2) ((1 : ℝ) + 0) <
+    (fun ρ : Fin 2 → ℝ => ρ 0 * ρ 0 + ρ 1 * ρ 1) ![1, 0] := by
+  norm_num
 
 /-- The numerical kink has no differentiable upper contact for a one-site model. -/
 example (F : (Fin 1 → ℝ) → ℝ)

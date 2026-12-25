@@ -29,6 +29,13 @@ stationarity `(1 + v)e^v = 1 + G(g)/D(g)`, the band-gap balance
 gap, and positive efficiency. Because the maximum is joint, `g` also maximizes the
 optimal-voltage efficiency `b ↦ sup_u η(b, u)`.
 
+Headline for MR-15's chosen version (`sq_global_efficiency_maximum_characterization`) needs no
+zero-gap condition: the joint maximum exists, obeys the voltage stationarity, and either sits at
+zero gap with `e^v − 1 ≤ a` (non-positive right gap derivative) or at a positive gap obeying the
+band-gap balance. The zero-gap condition is the sharp first-order criterion that rules out the
+first branch; it is a property of the parameters (it fails at equal temperatures), so it cannot
+be derived from positivity alone and stays an explicit hypothesis of the interior-gap corollaries.
+
 Proof sketch: the global maximum exists (`sq_global_power_maximum`). If its gap were zero, the
 bounds `T e e^{−e/T} ≤ n(T, e) ≤ T e` and the zero-gap condition make the gap derivative of the
 power at fixed `v₀` positive on an interval `(0, cell · log K)`; the mean value theorem then gives
@@ -96,6 +103,28 @@ theorem sq_global_efficiency_maximum_interior_gap_of_temperatures
       ∀ b u : ℝ, 0 ≤ b → 0 ≤ u →
         sqPower source cell gain emission b u / incident ≤
           sqPower source cell gain emission g v / incident := by
+  sorry
+
+/-- **Characterization of the detailed-balance optimum (MR-15).** With no condition beyond
+positivity of the temperatures, prefactors and incident power, the full-Planck efficiency attains
+a joint maximum over all gaps `b ≥ 0` and voltages `u ≥ 0`. At the maximizer `(g, v)` the voltage
+stationarity holds and the efficiency is positive, and exactly one of two first-order conditions
+in the gap holds: either the gap is zero and `e^v − 1 ≤ gain·source/(emission·cell)` (the
+right-hand gap derivative at zero is not positive), or the gap is positive and the band-gap balance
+`gain · n(source, g) = emission · n(cell, g) · (e^v − 1)` holds. -/
+theorem sq_global_efficiency_maximum_characterization (source cell gain emission incident : ℝ)
+    (hSource : 0 < source) (hCell : 0 < cell) (hGain : 0 < gain) (hEmission : 0 < emission)
+    (hIncident : 0 < incident) :
+    ∃ g v : ℝ, 0 ≤ g ∧ 0 < v ∧
+      (1 + v) * Real.exp v =
+        1 + gain * sqPhotonTail source g / (emission * sqPhotonTail cell g) ∧
+      0 < sqPower source cell gain emission g v / incident ∧
+      (∀ b u : ℝ, 0 ≤ b → 0 ≤ u →
+        sqPower source cell gain emission b u / incident ≤
+          sqPower source cell gain emission g v / incident) ∧
+      ((g = 0 ∧ Real.exp v - 1 ≤ gain * source / (emission * cell)) ∨
+        (0 < g ∧ gain * planckPhotonSpectrum source g =
+          emission * planckPhotonSpectrum cell g * (Real.exp v - 1))) := by
   sorry
 
 end Coelestis.MaterialsResponse

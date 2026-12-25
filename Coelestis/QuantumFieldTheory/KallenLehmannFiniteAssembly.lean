@@ -1,7 +1,7 @@
 import Coelestis.QuantumFieldTheory.FiniteMassSpectralMeasure
 
 /-!
-# QF-157 · Finite positive spectral measure and two-point kernel assembly
+# Finite positive spectral measure and two-point kernel assembly
 
 A finite collection of nonnegative mass-squared atoms and overlap amplitudes
 assembles into a positive spectral measure and its Euclidean two-point kernel.
@@ -9,6 +9,9 @@ The kernel is a finite Stieltjes sum and is continuous for positive momentum
 squared. This is a finite atomic model only. It does not construct a Wightman
 two-point distribution, prove positivity or temperedness in the continuum, or
 establish the interacting Källén--Lehmann theorem and mass-shell reconstruction.
+
+Supporting module, not a catalogue entry since the 2026-12-24 retirement; the atomic
+kernel identity is QF-76.1.
 -/
 
 set_option autoImplicit false

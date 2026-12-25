@@ -1,4 +1,4 @@
-import CoelestisStatements.Spectroscopy.KuboParentAssembly
+import Coelestis.Spectroscopy.KuboParentAssembly
 
 /-! SP-13 smoke test for the window-bound Kubo parent assembly. -/
 

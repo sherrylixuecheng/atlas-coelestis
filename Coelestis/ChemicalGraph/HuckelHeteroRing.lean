@@ -1,3 +1,4 @@
+import ChemPaperLib.MaterialsAndSolidState.BandTheory
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Real.Sqrt
@@ -210,5 +211,245 @@ theorem heteroRingHuckel_spectrum (n : ℕ) [NeZero n] (αA αB β : ℝ) (j : �
     have h := congrArg Complex.ofReal h2
     push_cast at h ⊢
     linear_combination h
+
+/-! ## Bond-alternating (SSH) ring
+
+The same `2n`-site ring with zero on-site energy and alternating resonance (hopping) integrals:
+the bond `(x, x + 1)` carries `t1` when `x` is even (inside a two-site cell) and `t2` when `x` is
+odd (between cells). This is the Su–Schrieffer–Heeger ring of `n` cells of length `a`. For
+`n = 1` the two bonds join the same pair and add, so the off-diagonal entry is `t1 + t2`. -/
+
+/-- Hopping on the bond `(x, x + 1)`: `t1` for even `x`, `t2` for odd `x`. -/
+def sshBondHopping (n : ℕ) (t1 t2 : ℝ) (x : ZMod (2 * n)) : ℝ :=
+  if x.val % 2 = 0 then t1 else t2
+
+/-- Hamiltonian of the SSH ring of `n` cells: `H x (x+1) = H (x+1) x = sshBondHopping x`. -/
+noncomputable def sshRing (n : ℕ) (t1 t2 : ℝ) : Matrix (ZMod (2 * n)) (ZMod (2 * n)) ℂ :=
+  Matrix.of fun x y =>
+    (if y = x + 1 then ((sshBondHopping n t1 t2 x : ℝ) : ℂ) else 0) +
+      (if y = x - 1 then ((sshBondHopping n t1 t2 (x - 1) : ℝ) : ℂ) else 0)
+
+/-- The action of the SSH ring: `(H ψ)(x) = t(x) ψ(x+1) + t(x−1) ψ(x−1)`. -/
+theorem sshRing_mulVec (n : ℕ) [NeZero n] (t1 t2 : ℝ) (ψ : ZMod (2 * n) → ℂ)
+    (x : ZMod (2 * n)) :
+    (sshRing n t1 t2 *ᵥ ψ) x =
+      ((sshBondHopping n t1 t2 x : ℝ) : ℂ) * ψ (x + 1) +
+        ((sshBondHopping n t1 t2 (x - 1) : ℝ) : ℂ) * ψ (x - 1) := by
+  simp only [sshRing, Matrix.mulVec, dotProduct, Matrix.of_apply, add_mul, ite_mul,
+    zero_mul, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+
+/-- Bloch vectors whose sublattice amplitudes solve the off-diagonal 2×2 Bloch problem
+`[[0, t1 ω + t2 ω⁻¹], [t1 ω⁻¹ + t2 ω, 0]] (u, v) = E (u, v)` are eigenvectors of the SSH ring. -/
+theorem sshRing_bloch_eigen (n : ℕ) [NeZero n] (t1 t2 : ℝ) (u v ω E : ℂ)
+    (hRoot : ω ^ (2 * n) = 1)
+    (hA : ((t1 : ℂ) * ω + (t2 : ℂ) * ω⁻¹) * v = E * u)
+    (hB : ((t1 : ℂ) * ω⁻¹ + (t2 : ℂ) * ω) * u = E * v) :
+    sshRing n t1 t2 *ᵥ heteroRingBloch n u v ω = E • heteroRingBloch n u v ω := by
+  have hω0 : ω ≠ 0 := by
+    intro h0
+    rw [h0, zero_pow (by have hn := NeZero.ne n; omega)] at hRoot
+    exact zero_ne_one hRoot
+  funext x
+  rw [sshRing_mulVec, Pi.smul_apply, smul_eq_mul]
+  have hPowPlus : ω ^ (x + 1).val = ω ^ x.val * ω := pow_val_add_one n ω hRoot x
+  have hPowMinus : ω ^ (x - 1).val = ω ^ x.val * ω⁻¹ := by
+    have h := pow_val_add_one n ω hRoot (x - 1)
+    rw [sub_add_cancel] at h
+    rw [h, mul_assoc, mul_inv_cancel₀ hω0, mul_one]
+  have hParPlus : (x + 1).val % 2 = 0 ↔ ¬ x.val % 2 = 0 := val_add_one_parity n x
+  have hParMinus : (x - 1).val % 2 = 0 ↔ ¬ x.val % 2 = 0 := by
+    have h := val_add_one_parity n (x - 1)
+    rw [sub_add_cancel] at h
+    tauto
+  simp only [heteroRingBloch, sshBondHopping, hPowPlus, hPowMinus]
+  by_cases hx : x.val % 2 = 0
+  · have hP : ¬ (x + 1).val % 2 = 0 := fun h => (hParPlus.mp h) hx
+    have hM : ¬ (x - 1).val % 2 = 0 := fun h => (hParMinus.mp h) hx
+    simp only [hx, hP, hM, ↓reduceIte]
+    linear_combination (ω ^ x.val) * hA
+  · have hP : (x + 1).val % 2 = 0 := hParPlus.mpr hx
+    have hM : (x - 1).val % 2 = 0 := hParMinus.mpr hx
+    simp only [hx, hP, hM, ↓reduceIte]
+    linear_combination (ω ^ x.val) * hB
+
+/-- SSH dispersion from the Hamiltonian: at every allowed wave vector `k = 2πj/(n a)` of the
+ring with cell length `a ≠ 0`, both `±√(t1² + t2² + 2 t1 t2 cos(k a))` (FormalChem's
+`sshBranchSq`) are eigenvalues of the SSH ring with a nonzero eigenvector. -/
+theorem sshRing_spectrum (n : ℕ) [NeZero n] (t1 t2 a : ℝ) (hLattice : a ≠ 0) (j : ℕ) (E : ℝ)
+    (hLevel : E = Real.sqrt (ChemPaperLib.MaterialsAndSolidState.BandTheory.sshBranchSq t1 t2 a
+        (2 * Real.pi * j / (n * a))) ∨
+      E = -Real.sqrt (ChemPaperLib.MaterialsAndSolidState.BandTheory.sshBranchSq t1 t2 a
+        (2 * Real.pi * j / (n * a)))) :
+    ∃ ψ : ZMod (2 * n) → ℂ, ψ ≠ 0 ∧ sshRing n t1 t2 *ᵥ ψ = (E : ℂ) • ψ := by
+  have hn : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne n)
+  have hka : 2 * Real.pi * j / (n * a) * a = 2 * (Real.pi * j / n) := by
+    field_simp
+  have hr := ChemPaperLib.MaterialsAndSolidState.BandTheory.sshBranchSq_nonneg t1 t2 a
+    (2 * Real.pi * j / (n * a))
+  have hE2 : E ^ 2 = t1 ^ 2 + t2 ^ 2 + 2 * t1 * t2 *
+      (2 * Real.cos (Real.pi * j / n) ^ 2 - 1) := by
+    have hSq : E ^ 2 = ChemPaperLib.MaterialsAndSolidState.BandTheory.sshBranchSq t1 t2 a
+        (2 * Real.pi * j / (n * a)) := by
+      rcases hLevel with h | h <;> rw [h]
+      · exact Real.sq_sqrt hr
+      · rw [neg_sq]; exact Real.sq_sqrt hr
+    rw [hSq, ChemPaperLib.MaterialsAndSolidState.BandTheory.sshBranchSq, hka, Real.cos_two_mul]
+  obtain ⟨ω, hRoot, hSum⟩ := bloch_phase n j
+  have hω0 : ω ≠ 0 := by
+    intro h0
+    rw [h0, zero_pow (by have hn := NeZero.ne n; omega)] at hRoot
+    exact zero_ne_one hRoot
+  have hInv : ω * ω⁻¹ = 1 := mul_inv_cancel₀ hω0
+  have hE2c : (E : ℂ) ^ 2 = (t1 : ℂ) ^ 2 + (t2 : ℂ) ^ 2 + 2 * (t1 : ℂ) * (t2 : ℂ) *
+      (2 * ((Real.cos (Real.pi * j / n) : ℝ) : ℂ) ^ 2 - 1) := by
+    have h := congrArg (fun r : ℝ => (r : ℂ)) hE2
+    push_cast at h ⊢
+    exact h
+  have hSum' : ω + ω⁻¹ = 2 * ((Real.cos (Real.pi * j / n) : ℝ) : ℂ) := by
+    rw [hSum]; push_cast; ring
+  have hProd : ((t1 : ℂ) * ω + (t2 : ℂ) * ω⁻¹) * ((t1 : ℂ) * ω⁻¹ + (t2 : ℂ) * ω) =
+      (E : ℂ) ^ 2 := by
+    linear_combination ((t1 : ℂ) ^ 2 + (t2 : ℂ) ^ 2 - 2 * (t1 : ℂ) * (t2 : ℂ)) * hInv +
+      (t1 : ℂ) * (t2 : ℂ) * (ω + ω⁻¹ + 2 * ((Real.cos (Real.pi * j / n) : ℝ) : ℂ)) * hSum' -
+      hE2c
+  have hOne : (1 : ZMod (2 * n)).val = 1 := by
+    rw [ZMod.val_one_eq_one_mod]
+    exact Nat.mod_eq_of_lt (by have hn := NeZero.ne n; omega)
+  by_cases hc : (t1 : ℂ) * ω + (t2 : ℂ) * ω⁻¹ = 0
+  · have hE0 : (E : ℂ) = 0 := by
+      rw [hc, zero_mul] at hProd
+      exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hProd.symm
+    refine ⟨heteroRingBloch n 0 1 ω, ?_,
+      sshRing_bloch_eigen n t1 t2 0 1 ω E hRoot ?_ ?_⟩
+    · intro h0
+      have h11 := congrFun h0 1
+      rw [Pi.zero_apply, heteroRingBloch, hOne] at h11
+      norm_num at h11
+      exact hω0 h11
+    · rw [hc, hE0]; ring
+    · rw [hE0]; ring
+  · refine ⟨heteroRingBloch n ((t1 : ℂ) * ω + (t2 : ℂ) * ω⁻¹) E ω, ?_,
+      sshRing_bloch_eigen n t1 t2 _ _ ω E hRoot ?_ ?_⟩
+    · intro h0
+      have h00 := congrFun h0 0
+      rw [Pi.zero_apply, heteroRingBloch, ZMod.val_zero] at h00
+      norm_num at h00
+      exact hc h00
+    · ring
+    · linear_combination hProd
+
+/-- No level of the SSH ring lies inside the gap: every eigenvalue satisfies
+`||t1| − |t2|| ≤ |E|`, for all real hoppings and every ring size. -/
+theorem sshRing_gap (n : ℕ) [NeZero n] (t1 t2 E : ℝ) (ψ : ZMod (2 * n) → ℂ)
+    (hNonzero : ψ ≠ 0) (hEigen : sshRing n t1 t2 *ᵥ ψ = (E : ℂ) • ψ) :
+    |(|t1| - |t2|)| ≤ |E| := by
+  have hParMinus : ∀ x : ZMod (2 * n), (x - 1).val % 2 = 0 ↔ ¬ x.val % 2 = 0 := by
+    intro x
+    have h := val_add_one_parity n (x - 1)
+    rw [sub_add_cancel] at h
+    tauto
+  have hPair : ∀ x : ZMod (2 * n),
+      |sshBondHopping n t1 t2 x| * |sshBondHopping n t1 t2 (x - 1)| = |t1| * |t2| ∧
+        sshBondHopping n t1 t2 (x - 1) ^ 2 + sshBondHopping n t1 t2 x ^ 2 = t1 ^ 2 + t2 ^ 2 := by
+    intro x
+    by_cases hx : x.val % 2 = 0
+    · have hM : ¬ (x - 1).val % 2 = 0 := fun h => ((hParMinus x).mp h) hx
+      refine ⟨?_, ?_⟩ <;> simp only [sshBondHopping, hx, hM, ↓reduceIte, mul_comm, add_comm]
+    · have hM : (x - 1).val % 2 = 0 := (hParMinus x).mpr hx
+      refine ⟨?_, ?_⟩ <;> simp only [sshBondHopping, hx, hM, ↓reduceIte, mul_comm, add_comm]
+  have hPoint : ∀ x : ZMod (2 * n),
+      sshBondHopping n t1 t2 x ^ 2 * ‖ψ (x + 1)‖ ^ 2 +
+          sshBondHopping n t1 t2 (x - 1) ^ 2 * ‖ψ (x - 1)‖ ^ 2 -
+        |t1| * |t2| * (‖ψ (x + 1)‖ ^ 2 + ‖ψ (x - 1)‖ ^ 2) ≤ E ^ 2 * ‖ψ x‖ ^ 2 := by
+    intro x
+    have hx := congrFun hEigen x
+    rw [sshRing_mulVec, Pi.smul_apply, smul_eq_mul] at hx
+    set A := |sshBondHopping n t1 t2 x|
+    set B := |sshBondHopping n t1 t2 (x - 1)|
+    set P := ‖ψ (x + 1)‖
+    set Q := ‖ψ (x - 1)‖
+    set a : ℂ := ((sshBondHopping n t1 t2 x : ℝ) : ℂ) * ψ (x + 1)
+    set b : ℂ := ((sshBondHopping n t1 t2 (x - 1) : ℝ) : ℂ) * ψ (x - 1)
+    have hNa : ‖a‖ = A * P := by simp only [a, A, P, norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    have hNb : ‖b‖ = B * Q := by simp only [b, B, Q, norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    have hNab : ‖a + b‖ = |E| * ‖ψ x‖ := by
+      rw [hx, norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    have h1 : ‖a‖ ≤ ‖a + b‖ + ‖b‖ := by
+      calc ‖a‖ = ‖(a + b) - b‖ := by rw [add_sub_cancel_right]
+        _ ≤ ‖a + b‖ + ‖b‖ := norm_sub_le _ _
+    have h2 : ‖b‖ ≤ ‖a + b‖ + ‖a‖ := by
+      calc ‖b‖ = ‖(a + b) - a‖ := by rw [add_sub_cancel_left]
+        _ ≤ ‖a + b‖ + ‖a‖ := norm_sub_le _ _
+    have hSqLe : (A * P - B * Q) ^ 2 ≤ (|E| * ‖ψ x‖) ^ 2 := by
+      rw [← hNa, ← hNb, ← hNab]
+      exact sq_le_sq' (by linarith) (by linarith)
+    have hAB : A * B = |t1| * |t2| := (hPair x).1
+    have hA2 : sshBondHopping n t1 t2 x ^ 2 = A ^ 2 := (sq_abs _).symm
+    have hB2 : sshBondHopping n t1 t2 (x - 1) ^ 2 = B ^ 2 := (sq_abs _).symm
+    have hE2 : E ^ 2 = |E| ^ 2 := (sq_abs _).symm
+    have hAM : 2 * P * Q ≤ P ^ 2 + Q ^ 2 := by nlinarith [sq_nonneg (P - Q)]
+    have hABnn : 0 ≤ A * B := mul_nonneg (abs_nonneg _) (abs_nonneg _)
+    have hCross := mul_le_mul_of_nonneg_left hAM hABnn
+    rw [hA2, hB2, hE2, ← hAB]
+    nlinarith [hSqLe, hCross]
+  set p : ZMod (2 * n) → ℝ := fun y => ‖ψ y‖ ^ 2 with hp
+  have hS1 : ∑ x, sshBondHopping n t1 t2 x ^ 2 * ‖ψ (x + 1)‖ ^ 2 =
+      ∑ y, sshBondHopping n t1 t2 (y - 1) ^ 2 * p y := by
+    rw [← Equiv.sum_comp (Equiv.addRight (1 : ZMod (2 * n)))
+      (fun y => sshBondHopping n t1 t2 (y - 1) ^ 2 * p y)]
+    simp only [Equiv.coe_addRight, add_sub_cancel_right, hp]
+  have hS2 : ∑ x, sshBondHopping n t1 t2 (x - 1) ^ 2 * ‖ψ (x - 1)‖ ^ 2 =
+      ∑ y, sshBondHopping n t1 t2 y ^ 2 * p y :=
+    Equiv.sum_comp (Equiv.subRight (1 : ZMod (2 * n)))
+      (fun y => sshBondHopping n t1 t2 y ^ 2 * p y)
+  have hS3 : ∑ x, ‖ψ (x + 1)‖ ^ 2 = ∑ y, p y :=
+    Equiv.sum_comp (Equiv.addRight (1 : ZMod (2 * n))) p
+  have hS4 : ∑ x, ‖ψ (x - 1)‖ ^ 2 = ∑ y, p y :=
+    Equiv.sum_comp (Equiv.subRight (1 : ZMod (2 * n))) p
+  have hS5 : ∑ y, sshBondHopping n t1 t2 (y - 1) ^ 2 * p y +
+      ∑ y, sshBondHopping n t1 t2 y ^ 2 * p y = (t1 ^ 2 + t2 ^ 2) * ∑ y, p y := by
+    rw [← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    rw [← add_mul, (hPair y).2]
+  have hTotal := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hPoint x
+  rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+    Finset.sum_add_distrib, hS1, hS2, hS3, hS4] at hTotal
+  have hPos : 0 < ∑ y, p y := by
+    obtain ⟨x, hx⟩ := Function.ne_iff.mp hNonzero
+    refine Finset.sum_pos' (fun y _ => by positivity) ⟨x, Finset.mem_univ x, ?_⟩
+    have := norm_pos_iff.mpr hx
+    simp only [hp]
+    positivity
+  have hIneq : (|t1| - |t2|) ^ 2 * ∑ y, p y ≤ E ^ 2 * ∑ y, p y := by
+    have hT1 : t1 ^ 2 = |t1| ^ 2 := (sq_abs _).symm
+    have hT2 : t2 ^ 2 = |t2| ^ 2 := (sq_abs _).symm
+    rw [hT1, hT2] at hS5
+    nlinarith [hTotal, hS5]
+  exact sq_le_sq.mp (le_of_mul_le_mul_right hIneq hPos)
+
+/-- For an even number of cells both `±|t1 − t2|` are levels of the SSH ring (wave vector
+`k = π/a`). With `t1 t2 ≥ 0` this attains the bound of `sshRing_gap`, so the one-particle gap
+of the ring is `2|t1 − t2|`. -/
+theorem sshRing_gap_attained (n : ℕ) [NeZero n] (hEven : Even n) (t1 t2 : ℝ) :
+    (∃ ψ : ZMod (2 * n) → ℂ, ψ ≠ 0 ∧ sshRing n t1 t2 *ᵥ ψ = ((|t1 - t2| : ℝ) : ℂ) • ψ) ∧
+      ∃ ψ : ZMod (2 * n) → ℂ, ψ ≠ 0 ∧ sshRing n t1 t2 *ᵥ ψ = ((-|t1 - t2| : ℝ) : ℂ) • ψ := by
+  obtain ⟨m, hm⟩ := hEven
+  have hm0 : (m : ℝ) ≠ 0 := by
+    have hn := NeZero.ne n
+    intro h
+    have : m = 0 := by exact_mod_cast h
+    omega
+  have hk : 2 * Real.pi * (m : ℝ) / ((n : ℝ) * 1) * 1 = Real.pi := by
+    rw [hm]
+    push_cast
+    field_simp
+    ring
+  have hRoot : Real.sqrt (ChemPaperLib.MaterialsAndSolidState.BandTheory.sshBranchSq t1 t2 1
+      (2 * Real.pi * (m : ℝ) / ((n : ℝ) * 1))) = |t1 - t2| := by
+    rw [ChemPaperLib.MaterialsAndSolidState.BandTheory.sshBranchSq, hk, Real.cos_pi,
+      show t1 ^ 2 + t2 ^ 2 + 2 * t1 * t2 * (-1) = (t1 - t2) ^ 2 by ring]
+    exact Real.sqrt_sq_eq_abs _
+  exact ⟨sshRing_spectrum n t1 t2 1 one_ne_zero m _ (Or.inl hRoot.symm),
+    sshRing_spectrum n t1 t2 1 one_ne_zero m _ (Or.inr (by rw [hRoot]))⟩
 
 end Coelestis.ChemicalGraph

@@ -1,3 +1,4 @@
+import OMAICalphad
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
@@ -34,6 +35,10 @@ solution in units `kT = 1` and keeps its binary-edge lemmas private, so no defin
 `c_b < c_s` (binodal outside the spinodal); asymmetric (sub-regular) models, temperature-dependent
 `Ω`, quasi-chemical corrections; the derivation of `f` from a lattice model; ternary and
 multicomponent gaps; kinetics of spinodal decomposition (Cahn–Hilliard).
+
+**General common tangent (PT-09.13–PT-09.16, extension of PT-02).** The last section states, for
+arbitrary binary phase curves and openmaterials-ai's `equilibriumGibbs`, that two phases coexist
+iff their chord is a common tangent lying below every phase curve; see its section docstring.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/PhaseTransformations/RegularSolution.lean` under the same names.
@@ -134,5 +139,64 @@ theorem regularSolution_exists_binodal {Ω kT : ℝ} (hΩ : 0 < Ω) (hkT : 0 < k
       ∀ c ∈ Ioo (0 : ℝ) 1,
         regularSolutionFreeEnergy Ω kT cb ≤ regularSolutionFreeEnergy Ω kT c := by
   sorry
+
+/-! ### Binary common-tangent construction (PT-09.13–PT-09.16)
+
+General two-phase coexistence on top of openmaterials-ai `OMAICalphad` (PT-02). For phase Gibbs
+curves `g p` on `y ∈ [0, 1]`, bounded below by a common `B`, two phases with compositions
+`x₁ < x₂` coexist (the equilibrium Gibbs energy equals the lever-rule mixture on `(x₁, x₂)`) iff
+the chord through `(x₁, g₁(x₁))`, `(x₂, g₂(x₂))` is a common tangent lying below every phase curve
+on `[0, 1]` (interior compositions, curves differentiable there). Tangency alone is not enough: a
+third phase may lie below the common tangent (counterexample in the test file). Not covered:
+multicomponent systems, three-phase equilibria, non-differentiable curves.
+-/
+
+section CommonTangent
+
+open OMAI.PhyslibBridge.Calphad
+
+/-- **Supporting common line ⇒ coexistence.** If the chord through `(x₁, g₁(x₁))` and
+`(x₂, g₂(x₂))` lies below every phase curve on `[0, 1]`, the equilibrium Gibbs energy equals the
+lever-rule two-phase energy on `[x₁, x₂]`. -/
+theorem equilibriumGibbs_eq_twoPhase_of_line_le {P : Type*} {g : P → ℝ → ℝ} {B : ℝ}
+    (hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → B ≤ g p y) {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 ≤ x₁) (h12 : x₁ < x₂) (h1 : x₂ ≤ 1)
+    (hLine : ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y) :
+    ∀ x ∈ Icc x₁ x₂, equilibriumGibbs g x = twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂ := by
+  sorry
+
+/-- **Coexistence ⇒ supporting line.** If the equilibrium Gibbs energy follows the lever-rule
+two-phase energy on `(x₁, x₂)`, the chord lies below every phase curve on `[0, 1]`. -/
+theorem line_le_of_equilibriumGibbs_eq_twoPhase {P : Type*} {g : P → ℝ → ℝ} {B : ℝ}
+    (hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → B ≤ g p y) {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 ≤ x₁) (h12 : x₁ < x₂) (h1 : x₂ ≤ 1)
+    (hEnv : ∀ x ∈ Ioo x₁ x₂, equilibriumGibbs g x = twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂) :
+    ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y := by
+  sorry
+
+/-- **Supporting line ⇒ common tangent.** If the chord lies below every phase curve and the
+compositions are interior, both curves are tangent to it at their compositions. -/
+theorem commonTangent_of_line_le {P : Type*} {g : P → ℝ → ℝ} {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 < x₁) (h12 : x₁ < x₂) (h1 : x₂ < 1)
+    (hd₁ : DifferentiableAt ℝ (g p₁) x₁) (hd₂ : DifferentiableAt ℝ (g p₂) x₂)
+    (hLine : ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y) :
+    deriv (g p₁) x₁ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) ∧
+      deriv (g p₂) x₂ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) := by
+  sorry
+
+/-- **Common-tangent construction.** For interior compositions `x₁ < x₂` where both curves are
+differentiable, the two phases coexist on `(x₁, x₂)` if and only if the chord is a common
+tangent of both curves that lies below every phase curve on `[0, 1]`. -/
+theorem equilibriumGibbs_twoPhase_iff_commonTangent {P : Type*} {g : P → ℝ → ℝ} {B : ℝ}
+    (hB : ∀ p y, y ∈ Icc (0 : ℝ) 1 → B ≤ g p y) {p₁ p₂ : P} {x₁ x₂ : ℝ}
+    (h0 : 0 < x₁) (h12 : x₁ < x₂) (h1 : x₂ < 1)
+    (hd₁ : DifferentiableAt ℝ (g p₁) x₁) (hd₂ : DifferentiableAt ℝ (g p₂) x₂) :
+    (∀ x ∈ Ioo x₁ x₂, equilibriumGibbs g x = twoPhaseEnergy (g p₁) (g p₂) x x₁ x₂) ↔
+      deriv (g p₁) x₁ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) ∧
+        deriv (g p₂) x₂ = (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) ∧
+        ∀ p y, y ∈ Icc (0 : ℝ) 1 → g p₁ x₁ + (g p₂ x₂ - g p₁ x₁) / (x₂ - x₁) * (y - x₁) ≤ g p y := by
+  sorry
+
+end CommonTangent
 
 end Coelestis.PhaseTransformations

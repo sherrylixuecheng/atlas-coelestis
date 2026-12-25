@@ -1,15 +1,17 @@
-"""Import trusted Linux comparator receipts or check the versioned public ledger."""
+"""Import trusted Linux comparator receipts, check the public ledger or write its gap list."""
 import argparse
 from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 import comparator
 
 ROOT = comparator.ROOT
 LEDGER = ROOT / "catalog/verification/linux.json"
+GAP_LIST = ROOT / "docs/linux-comparator-receipts.md"
 
 
 def matches(entry, config):
@@ -50,16 +52,49 @@ def public_entry(raw, configs):
     return tid, entry
 
 
+def gap_list(configs, records):
+    """Markdown list of comparator targets, in catalogue order, with no matching receipt."""
+    missing = [tid for tid, config in configs if not (tid in records and matches(records[tid], config))]
+    return "\n".join([
+        "# Linux comparator receipts", "",
+        "> This is an automatically collected gap list. Local comparator runs are not Linux sandbox receipts "
+        "and are intentionally excluded.", "",
+        "- Checked with `python3 scripts/sandbox_receipts.py`",
+        f"- Missing Linux receipts: **{len(missing)}**",
+        "- No receipt or catalogue status was changed by this report.", "",
+        "## Missing theory IDs", "",
+        *(f"- `{tid}`" for tid in missing), ""])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipts", nargs="*", type=Path, help="trusted accepted JSON receipts")
+    parser.add_argument("--gap-list", action="store_true",
+                        help="write docs/linux-comparator-receipts.md from the ledger; imports nothing")
     args = parser.parse_args()
-    configs = dict(comparator.configs())
+    if args.gap_list and args.receipts:
+        parser.error("--gap-list takes no receipts")
     records = json.loads(LEDGER.read_text())["verified"] if LEDGER.exists() else {}
+    if args.gap_list:
+        GAP_LIST.write_text(gap_list(list(comparator.configs()), records))
+        print(f"Wrote {GAP_LIST}")
+        return
+    configs = dict(comparator.configs())
+    skipped = 0
     for path in args.receipts:
-        tid, new = public_entry(path.read_bytes(), configs)
-        if tid not in records or datetime.fromisoformat(new["checked_at"]) >= datetime.fromisoformat(records[tid]["checked_at"]):
+        try:
+            tid, new = public_entry(path.read_bytes(), configs)
+            newer = tid not in records or (datetime.fromisoformat(new["checked_at"])
+                                           >= datetime.fromisoformat(records[tid]["checked_at"]))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as err:
+            # ValueError covers malformed JSON and dates; the others, missing or mistyped fields.
+            print(f"skipped {path}: {type(err).__name__}: {err}", file=sys.stderr)
+            skipped += 1
+            continue
+        if newer:
             records[tid] = new
+    if skipped:
+        print(f"Skipped {skipped} of {len(args.receipts)} receipts", file=sys.stderr)
     stale = [tid for tid, entry in records.items() if not matches(entry, configs.get(tid))]
     if stale:
         raise SystemExit("Unmatched Linux receipts: " + ", ".join(stale))
