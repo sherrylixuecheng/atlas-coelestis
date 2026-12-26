@@ -1,42 +1,87 @@
 # Atlas 交接给志龙和 Claude
 
-2026-12-26 · 分工更新 · GitHub 基线 `1f5279c7`
+2026-12-26 · 第二批 · 公开基线 [f567718b](https://github.com/sherrylixuecheng/atlas-coelestis/commit/f567718b31c9aa207cf9378ed5e93d488c823cab)
 
-志龙，请按[任务分表](zhilong-partial-counterexamples.md)推进 **205 个 ID**。每批最多五条。A–C 的关键假设审查和 D1 的 `proved-partial` 父条目全部由本地负责，相关依赖只需记录，不另行认领。嵌在其他条目中的反例线索跟随原 ID。
+## 上一批
 
-| 组别 | 数量 | 交付内容 |
-|---|---:|---|
-| D2 | 117 | 对照上游定理和本地扩展，找出尚未覆盖的前提或结论 |
-| D3 | 8 | 核对部分导入，给出可复用声明或需补的局部证明 |
-| D4 | 3 | 对照上游陈述和本地证明，列明量词及假设差别 |
-| E | 77 | 检查独立反例，写清被删除的假设、保留的前提和失败的结论 |
+[205 条回传](zhilong-handoff-205/README.md)已合入 main，原分支已关闭。187 套中采用交接稿 174 套，另 13 套沿用本地版本。源码接入不代表 Lean 或沙盒验证通过。构建、验收和父条目组装由本地负责，请勿重交。
+
+## 这一批 · 只做剩余缺口
+
+[248 条任务表](zhilong-labelled-versions.md)包括 246 条 `labelled-version` 和 2 条 `key-step-assumed`（CD-33、FL-29）。请从末列的具体问题开始，保留已有版本。54 条标有“本地待验”，只做与现有目标分离的增量。另有 64 条标有“先定范围”，两类可以重合。若文献只支持现有版本，注明证据即可，不必强行推广。
+
+1. **证明**：补上完整定理，或补上通向它的一个明确步骤，比如去掉一个假设、推广一个维度或一个情形。
+2. **反例**：说明更窄的范围确有必要。写清删掉的条件、保留的前提和失败的结论。
+3. **记录**：两者都做不到时，写明尝试过的范围，以及还缺的那一步推导。
+
+每批最多五条，做完一批回传一批。CP-04、CP-102 和 AC-40 本轮只做文字核对，相关证明由本地推进。
 
 ## 首批五条
 
-先做三条导入复核和两条反例核查。完成后按分表继续，遇到冲突或依赖未就绪就记录阻塞，跳到下一条。
-
-| ID | 首项检查 |
+| ID | 从哪一步开始 |
 |---|---|
-| [QM-06](zhilong-partial-counterexamples.md#task-qm-06) | 区分非简并展开、简并情形和级数收敛，列出已有定理的前提 |
-| [CR-07](zhilong-partial-counterexamples.md#task-cr-07) | 对照上游连通簇展开的声明与证明范围 |
-| [DF-13](zhilong-partial-counterexamples.md#task-df-13) | 分开列出上游陈述和本地扩展，核对下界问题的假设 |
-| [MF-12](zhilong-partial-counterexamples.md#task-mf-12) | 复用现有双周期见证，核对更新规则和两个交替状态 |
-| [DF-02](zhilong-partial-counterexamples.md#task-df-02) | 逐个对应反例与被反驳的加强版，核实其余前提 |
+| [QM-16](zhilong-labelled-versions.md#task-qm-16) | 定义 9j 符号，证明它乘四个 √(2j+1) 因子后等于两种四角动量耦合态的重叠，再给出用 6j 的求和展开 |
+| [CG-01](zhilong-labelled-versions.md#task-cg-01) | 证明 e − v + c 等于圈空间维数，也就是使图变成森林所需删去的最少边数 |
+| [TH-48](zhilong-labelled-versions.md#task-th-48) | 本地已写单反应隐函数分支及响应公式。只做多反应推广，先处理反应坐标 Hessian 可逆时的局部向量分支 |
+| [PT-11](zhilong-labelled-versions.md#task-pt-11) | 由能量的一阶变分推出 Euler–Lagrange 方程，不再把它当作定义；再证明 tanh 剖面在连接 ±1 的剖面中能量最小 |
+| [MD-11](zhilong-labelled-versions.md#task-md-11) | 把 Zwanzig 恒等式从有限状态推广到连续构型空间，即一般测度下的 Boltzmann 权重 |
 
-## 给 Claude 的执行要求
+## 每条怎么做
 
-1. 先读 [AGENTS.md](../AGENTS.md)、[Atlas 证明流程](../skills/atlas-lean/SKILL.md) 和 [维护流程](../skills/atlas-lean-maintenance/SKILL.md)。运行 `git status --short --branch` 和 `git rev-parse HEAD`。若本地有 `docs/proof-queue.local.md`，核对在做的 ID 和交叉模块。按当前文件重新筛选，已经解决的条目注明依据，避免重复实现。
-2. **本阶段暂停构建。** 可读源码、核对文献、写证明草稿及配套陈述和测试。不要运行 Lean、Lake、comparator、GZ 或 CI，不启动后台构建，不提交、不清理、不触碰论文、缓存、回执或生成物。保留其他会话的修改。
-3. 新证明按项目规定使用经确认的 Claude Opus 5.5 medium 或 GPT-6.2 Sol medium。已有任务按原写作者配置续写，保留归属。无法确认时先做审查和拆解。不要把审查者登记成证明作者。
-4. 写之前查本地目录、其他方向、共享模块、vendor 和线上 Lean 实现。优先直接调用现有定理。每次只处理一个明确的假设，记录它由哪些更基础的条件推出。若推导只在特定模型成立，另写具体推论，保留原定理。不得改弱陈述、把结论藏进定义、增加同义假设或引入新公理。证明和测试中不得使用 `sorry`、`admit`。
-5. 目录的 `status`、`fidelity`、`reviewed`、`by` 和历史 ID 暂不改。先在独立模块完成草稿，列出拟接入的 import 和受影响的调用方，避免改动公共根模块。新陈述与证明同名同路径，测试覆盖非空实例和已知答案，组装模块按仓库例外执行。
+### 0 · 开工前
 
-## 工作树交接
+- 读 [AGENTS.md](../AGENTS.md)、[Atlas 证明流程](../skills/atlas-lean/SKILL.md) 和[维护流程](../skills/atlas-lean-maintenance/SKILL.md)。
+- 从最新 `main` 开一个新分支 `handoff/zhilong-labelled-248`，运行 `git rev-parse HEAD` 记下基线。
+- 每批开始前同步最新 main，按 ID、模块名和定理结论查[任务表](zhilong-labelled-versions.md)、[上一批回传](zhilong-handoff-205/table.md)、当前目录和公开源码。也查其他 ID 下的同义结果。有重复就引用本地版本，注明剩余差别。无需访问维护者的私有队列。
 
-如收到单独的源码包，请解压到独立目录查阅。快照含未提交的改动，单独拉取 main 无法复现。动笔前在自己的 Git 工作树核对版本和认领，再逐文件比对。不要把快照覆盖到已有仓库。包内没有本地私有队列、构建缓存、沙箱回执或论文。
+### 1 · 写出完整命题
 
-26 条已标明“本地已有工作”，请只查剩余缺口。已有局部结果不代表父条目已闭合。PL-75 和 SR-12 已定位 Lean 测试，无需重复起草。
+- 依次读目录条目的 `name`、`note`、`propositions`、`module` 和 `lean`，再读对应的 Lean 文件，弄清现在证了什么。
+- 先确定文献支持的命题与适用范围。查找原始定理，可以是原论文、经典教材或核对过的二手来源，记下定理号、公式号或页码。不要凭记忆引用：文献信息从 Crossref、arXiv 或 OpenAlex 取，带 DOI、arXiv 号或 ISBN。
+- 用文字写出完整定理的设定、每条假设和结论，再逐条列出它和现有 Lean 陈述的差别，例如维数、有限与连续、特例与一般、作为输入的假设。`note` 没写欠缺范围的 64 条，这一步的结果本身就要回传。
+
+### 2 · 查已有形式化
+
+- 搜本仓库的其他方向、`CoelestisShared/`、`vendor/`、Mathlib，以及线上 Lean 项目（physlib、lean_dft 等）。
+- 找到可用的声明，记下仓库、提交、许可证、声明名、假设和证明状态，直接调用，不重写。
+
+### 3 · 选一个差别动手
+
+- 每次只处理第 1 步列出的一个差别，从最小、最接近现有证明的那个开始。
+- 能证就证；证明只在特定模型下成立时，另写一个具体推论，原定理保留。
+- 怀疑差别不可去掉时，先在小维度、边界值、退化情形或最简单的几何里找反例，并验证其余前提都成立、结论确实失败。不要为凑数制造反例。
+
+### 4 · 写 Lean 草稿
+
+- 新建模块，不改现有模块和已审陈述。三件套同名同路径：`Coelestis/<Dir>/<File>.lean` 放证明，`CoelestisStatements/<Dir>/<File>.lean` 放同名陈述（证明写 `sorry`），`CoelestisTest/<Dir>/<File>.lean` 放测试。
+- 测试至少要有一个见证，说明假设能同时成立，再加一个已知答案检查。不要写 `example : True` 这类空测试。
+- 物理假设写成有名字的显式假设，如 `hHerm`、`hPos`，不要藏进定义；不要弱化现有陈述，不要加同义假设。
+- 证明和测试里不得出现 `sorry`、`admit`、`axiom`、`native_decide`、`implemented_by`。导入用 Mathlib 细分模块，不要整包 `import Mathlib`。
+- 新结果不自己编号，在回传里写“拟编为某条目下、排在某前置结果之后”；辅助引理不编号。
+- 证明作者只能是 Claude Opus 5.5 medium 或 GPT-6.2 Sol medium。在文件头和回传里如实记录实际模型和推理强度。其他模型仅做查证与文字记录。
+
+### 5 · 本阶段的边界
+
+- 暂停构建：不运行 Lean、Lake、comparator、GZ 或手动触发 CI，草稿由本地排队构建。
+- 不改目录的 `status`、`fidelity`、`reviewed`、`by` 和编号，改动建议写进回传。
+- 不碰论文、缓存、回执和生成文件，不覆盖其他会话的修改。
 
 ## 回传格式
 
-每个 ID 一行，列出原声明、证据或文献页码、保留假设、剩余缺口、草稿文件、原作者和待验证目标。已有同范围结果时回传调用链即可。无法核实的线索注明原因。
+把以下内容推到分支 `handoff/zhilong-labelled-248`：Lean 草稿按仓库路径放置，文字材料放在 `docs/zhilong-handoff-248/`。每个 ID 在 `docs/zhilong-handoff-248/table.md` 写一行，列如下：
+
+| 列 | 内容 |
+|---|---|
+| ID | 目录编号 |
+| 完整命题 | 第 1 步写出的定理，附文献与定理号或页码 |
+| 现有范围 | 现有 Lean 声明名及其实际证明的内容 |
+| 本次结果 | 证明、反例或记录三选一，一句话说明 |
+| 保留假设 | 本次结果仍然依赖的前提 |
+| 剩余缺口 | 离完整定理还差什么 |
+| 查重 | 第 2 步找到的已有形式化，没有就写“未找到”及搜索范围 |
+| 草稿文件 | 三件套路径 |
+| 待验证目标 | 陈述文件中的全部定理名 |
+| 拟编号与 fidelity | 例如“QM-16 下，排在 QM-16.4 之后；完整后建议 faithful” |
+| 写作模型 | 模型和推理强度 |
+
+证明全文按批放在 `docs/zhilong-handoff-248/proofs/<批次>.md`。区分“已证”“已写未构建”“只有纸面证明”“只有数值支持”和“未解决”。发现原条目疑似有错时，附最小见证单独列出。
