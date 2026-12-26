@@ -243,7 +243,7 @@ theorem exists_global_integral_curve (v : ℝ → R3 → R3) (K : ℝ≥0)
     exact ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
   exact (hy (T' t) t ht).congr_of_eventuallyEq hloc
 
-private lemma gronwallBound_zero_left (K ε x : ℝ) :
+lemma gronwallBound_zero_left (K ε x : ℝ) :
     gronwallBound 0 K ε x = ε * gronwallBound 0 K 1 x := by
   unfold gronwallBound
   split_ifs <;> ring
@@ -472,30 +472,6 @@ theorem lagrangian_flow_of_lipschitz_velocity (U : ℝ × R3 → R3) (hU : ContD
       (fun t => ⟨hα q.2 t, trivial⟩) (by rw [hY0, hα0])
     exact congrFun h q.1
 
-private noncomputable def flowEntryCLM (i j : Fin 3) : ((ℝ × R3) →L[ℝ] R3) →L[ℝ] ℝ :=
-  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) i).comp
-    (ContinuousLinearMap.apply ℝ R3 ((0 : ℝ), (Pi.single j (1 : ℝ) : R3)))
-
-private noncomputable def flowCurlCLM : ((ℝ × R3) →L[ℝ] R3) →L[ℝ] R3 :=
-  ContinuousLinearMap.pi fun m =>
-    (![flowEntryCLM 2 1 - flowEntryCLM 1 2, flowEntryCLM 0 2 - flowEntryCLM 2 0,
-      flowEntryCLM 1 0 - flowEntryCLM 0 1] : Fin 3 → (((ℝ × R3) →L[ℝ] R3) →L[ℝ] ℝ)) m
-
-private lemma flow_vorticity_eq (U : ℝ × R3 → R3) (hU : Differentiable ℝ U) :
-    eulerVorticity U = fun q => flowCurlCLM (fderiv ℝ U q) := by
-  funext q
-  have h := ((hU (q.1, q.2)).hasFDerivAt.comp q.2 (hasFDerivAt_prodMk_right q.1 q.2)).fderiv
-  rw [eulerVorticity]
-  change cartesianCurl (patchDeformationMatrix (fderiv ℝ (U ∘ fun y => (q.1, y)) q.2)) = _
-  rw [h]
-  funext m
-  fin_cases m <;> simp [flowCurlCLM, flowEntryCLM, cartesianCurl, patchDeformationMatrix]
-
-private lemma flow_vorticity_contDiff (U : ℝ × R3 → R3) (hU : ContDiff ℝ 2 U) :
-    ContDiff ℝ 1 (eulerVorticity U) := by
-  rw [flow_vorticity_eq U (hU.differentiable (by norm_num))]
-  exact flowCurlCLM.contDiff.comp (hU.fderiv_right (m := 1) (by norm_num))
-
 /-- Vortex-stretching law along any C¹ particle path `p` with `p' = u(t, p)`. -/
 private lemma stretching_along_path (U : ℝ × R3 → R3) (Q : ℝ × R3 → ℝ)
     (hU : ContDiff ℝ 2 U) (hQ : ContDiff ℝ 2 Q)
@@ -509,7 +485,7 @@ private lemma stretching_along_path (U : ℝ × R3 → R3) (Q : ℝ × R3 → �
   set x := p τ with hx
   set G := fderiv ℝ (eulerVorticity U) (τ, x) with hG
   have hωG : HasFDerivAt (eulerVorticity U) G (τ, x) :=
-    ((flow_vorticity_contDiff U hU).differentiable (by norm_num) (τ, x)).hasFDerivAt
+    ((euler_vorticity_contDiff U hU).differentiable (by norm_num) (τ, x)).hasFDerivAt
   have hmat : HasDerivAt (fun σ => eulerVorticity U (σ, p σ)) (G (1, U (τ, x))) τ := by
     have hcurve : HasDerivAt (fun σ => (σ, p σ)) ((1 : ℝ), U (τ, x)) τ :=
       (hasDerivAt_id' τ).prodMk hp
@@ -528,7 +504,7 @@ private lemma stretching_along_path (U : ℝ × R3 → R3) (Q : ℝ × R3 → �
   rw [hspace, patch_deformation_mulVec] at hstretch
   exact hmat.congr_deriv (hsplit.trans hstretch)
 
-private lemma det_eq_patch (L : R3 →L[ℝ] R3) : L.det = (patchDeformationMatrix L).det := by
+lemma det_eq_patchMatrix (L : R3 →L[ℝ] R3) : L.det = (patchDeformationMatrix L).det := by
   rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix (Pi.basisFun ℝ (Fin 3))]
   congr 1
 
@@ -579,7 +555,7 @@ theorem helmholtz_cauchy_vorticity_of_C1_flow (U : ℝ × R3 → R3) (Q : ℝ ×
         simpa [patchDeformationMatrix] using h
       have h := material_jacobian_hasDerivAt (fun s => patchDeformationMatrix (F s b))
         (patchDeformationMatrix A') r hent
-      simpa only [← det_eq_patch] using h
+      simpa only [← det_eq_patchMatrix] using h
     have hag : ∀ r, HasDerivAt g (A r (g r)) r := by
       intro r
       have hω := stretching_along_path U Q hU hQ hEuler (fun s => X (s, b)) r (hpath r b)

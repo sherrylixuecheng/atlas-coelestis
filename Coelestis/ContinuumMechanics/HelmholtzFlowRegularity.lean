@@ -49,11 +49,6 @@ open scoped NNReal Topology
 
 local notation "R3" => (Fin 3 → ℝ)
 
-private lemma gronwall_scale (K ε x : ℝ) :
-    gronwallBound 0 K ε x = ε * gronwallBound 0 K 1 x := by
-  unfold gronwallBound
-  split_ifs <;> ring
-
 private lemma gronwall_one_nonneg {K : ℝ} (hK : 0 ≤ K) {x : ℝ} (hx : 0 ≤ x) :
     0 ≤ gronwallBound 0 K 1 x := by
   have h := gronwallBound_mono (δ := 0) (K := K) (ε := 1) le_rfl zero_le_one hK hx
@@ -109,7 +104,7 @@ private lemma param_cont_fwd (f : ℝ → R3 → R3 → R3) (K : ℝ≥0)
     (fun σ _ => (hy p σ).hasDerivWithinAt)
     (fun σ hσ => by rw [dist_comm]; exact (hbound σ (Ico_subset_Icc_self hσ)).le)
     (by rw [hy0, hy0, dist_self]) s hs
-  rw [zero_add, sub_zero, gronwall_scale] at hdist
+  rw [zero_add, sub_zero, gronwallBound_zero_left] at hdist
   refine hdist.trans ?_
   have hmono : gronwallBound 0 K 1 s ≤ G :=
     gronwallBound_mono (δ := 0) (K := K) (ε := 1) le_rfl zero_le_one K.2 hs.2
@@ -247,7 +242,7 @@ private lemma param_deriv_fwd (f : ℝ → R3 → R3 → R3) (K : ℝ≥0)
           _ = M * ‖z s k‖ + M * ‖k‖ := by ring)
     intro s hs
     have h := hG s hs
-    rw [sub_zero, gronwall_scale] at h
+    rw [sub_zero, gronwallBound_zero_left] at h
     refine h.trans ?_
     have hmono : gronwallBound 0 M 1 s ≤ gronwallBound 0 M 1 t :=
       gronwallBound_mono (δ := 0) (K := M) (ε := 1) le_rfl zero_le_one hM0 hs.2
@@ -298,7 +293,7 @@ private lemma param_deriv_fwd (f : ℝ → R3 → R3 → R3) (K : ℝ≥0)
     (show dist (y (p + k) 0) (y p 0 + z 0 k) ≤ 0 by rw [hy0, hy0, hz0]; simp)
     t ⟨ht, le_rfl⟩
   beta_reduce at hdist
-  rw [zero_add, sub_zero, gronwall_scale, dist_eq_norm, ← sub_sub] at hdist
+  rw [zero_add, sub_zero, gronwallBound_zero_left, dist_eq_norm, ← sub_sub] at hdist
   refine hdist.trans ?_
   have hfrac : ε' * ((Cz + 1) * G1) ≤ ε := by
     rw [hε'def, div_mul_eq_mul_div, div_le_iff₀ hden]

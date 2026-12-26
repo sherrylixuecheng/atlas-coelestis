@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.CriticalPhenomena.FSSMeasureReflection
 
 /-!

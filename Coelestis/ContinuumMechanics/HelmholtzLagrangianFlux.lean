@@ -50,11 +50,6 @@ open scoped NNReal Topology Matrix
 
 local notation "R3" => (Fin 3 → ℝ)
 
-private lemma det_eq_patchMatrix (L : R3 →L[ℝ] R3) :
-    L.det = (patchDeformationMatrix L).det := by
-  rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix (Pi.basisFun ℝ (Fin 3))]
-  congr 1
-
 /-- **Liouville: the derived flow is orientation preserving.** For a C¹ velocity field and any
 flow map whose spatial derivative `F` solves the Jacobian equation `∂ₜF = (∇u)(t, X) F` with
 `F(0) = id`, the Jacobian `det F(t, a)` is positive at every time. -/

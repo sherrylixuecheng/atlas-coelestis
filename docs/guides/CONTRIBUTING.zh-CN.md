@@ -17,6 +17,15 @@
 
 幅度较大的改动建议先通过 Issue 或 Discussion 沟通范围；细节修正可直接提交 Pull Request；若希望尽早讨论思路，也非常欢迎先提交草稿 PR（Draft PR）。提交时请写明所解决的问题、具体改动、已运行的检查（以及尚未运行的检查），并附上对应的目录编号或文献出处。
 
+## 补证明与提交反例
+
+可从[本轮任务清单](../zhilong-partial-counterexamples.md)选题。先核对最新目录与进行中的工作，再按 [Atlas 维护流程](../../skills/atlas-lean-maintenance/SKILL.md) 查找现有结果。任务清单中的暂停构建要求仅适用于该批交接。
+
+- 对 `proved-partial` 父条目，列出已覆盖的子命题、缺失的推导和仍需保留的假设。复用外部证明时记录仓库、固定版本、许可证、声明与验证状态。增加子命题不会自动完成父条目。
+- 对 `key-step-assumed`，写清准备消去的条件及推出该条件的更基础前提。若仅覆盖特例，保留原命题并独立陈述特例。
+- 反例需写出要反驳的精确命题、具体见证、其余前提的证明和失败的结论。若只反驳删除某个假设后的加强版，请标明原命题仍成立。数值实验可作为线索。
+- 用 `ref_roles` 记录文献角色、位置和支持范围，必要时限定到具体命题。背景引用不代表原文已经证明相同结论。
+
 ## 寻找已有的 Lean 成果
 
 先读[普查指南](../../scripts/survey/README-sweep.md)。查看新发行版用[增量检查](../../scripts/survey/README-sweep.md#release-monitor)，目录有变动时用 `--refresh` 离线比对，需要重新检索 GitHub 时用 `--full`。 增量检查只标记需审核的变动；项目不会自动安装定时任务。
@@ -30,10 +39,10 @@
    - 待审阅的形式化陈述放入 `CoelestisStatements/`（仅此处允许用 `sorry` 占位）；
    - 在 `CoelestisTest/` 中同步提供至少一个假设非空见证（证明各前提可以同时满足）与一个已知特例检验。汇总类模块（文件名含 `Assembly`、`ScopeClosed` 或 `Parent`）不必单独写测试；不得添加 `example : True` 或 `(0 : ℝ) = 0` 这类空洞测试；
    - 完整证明放入同路径的 `Coelestis/` 模块，并在根 `.lean` 文件中挂载导入。全库严禁新增任何自定义 `axiom`。
-3. **尊重署名并记录编号变更。** 如实填写 `by`、`contribution` 以及引用外部开源项目时的 `from`；凡有 AI 协助编写的命题或证明，已知模型型号时请据实署名，未知则不臆测。数据库整理阶段允许通过[编号迁移记录](../numbering.md)调整理论和子命题编号、补用退役空位。正式冻结后编号永久保留；退役条目须保留墓碑记录（tombstone），子命题间的 `depends` 仅在实际证明确有依赖时填写。
+3. **尊重署名并记录编号变更。** 如实填写 `by`、`contribution` 以及引用外部开源项目时的 `from`；新本地证明的作者按 [AGENTS.md](../../AGENTS.md) 限定为 `Claude Opus 5.5 medium` 或 `GPT-6.2 Sol medium`。核实实际写作者和推理档位，保留既有署名，不从认领或验证推断作者。数据库整理阶段允许通过[编号迁移记录](../numbering.md)调整理论和子命题编号、补用退役空位。正式冻结后编号永久保留；退役条目须保留墓碑记录（tombstone），子命题间的 `depends` 仅在实际证明确有依赖时填写。
 4. **严格区分机器核验与人工科学审阅。** Lean 内核只担保「证明严格推出了写下的形式化命题」；至于这条命题是否忠实表达了物理理论，必须由研究者对照原始文献独立审阅，并单独记录于 `reviewed`。`status = "proved"`、本机编译通过或 AI 工作记录均不代表通过科学审阅。若有范围收窄或附加条件，须在条目中如实写明。
 
-完整的准入细则与暂行入库说明见本指南。引入第三方开源 Lean 代码至 `vendor/` 时，须完整保留原项目的许可证与版权声明，并在该库的 `PORTING.md` 中逐笔记录移植修改（详见[引入说明](../imports.md)与[来源规范](../provenance.md)）。
+完整的准入细则与暂行入库说明见 [AGENTS.md](../../AGENTS.md)。引入第三方开源 Lean 代码至 `vendor/` 时，须完整保留原项目的许可证与版权声明，并在该库的 `PORTING.md` 中逐笔记录移植修改（详见[引入说明](../imports.md)与[来源规范](../provenance.md)）。
 
 ## 按改动运行核查
 
@@ -43,7 +52,10 @@
 python3 scripts/check_catalog.py
 python3 scripts/check_proposition_history.py --base HEAD
 bash scripts/check.sh
+python3 scripts/export_editions.py
 ```
+
+请在具有完整 Git 历史的工作副本中刷新版本记录。文献变更也可能影响中英文 README、站点数据与合集。检查并一同提交相关生成文件，再次运行生成器确认无新增差异。普通推送到 main 会运行轻量 CI。全量 Lean 构建和沙箱 comparator 需单独触发。
 
 | 改动范围 | 需运行的检查与注意事项 |
 |---|---|

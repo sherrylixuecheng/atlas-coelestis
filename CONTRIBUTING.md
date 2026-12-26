@@ -24,6 +24,15 @@ and `--full` runs a new public survey. No schedule is installed. Follow the
 [admission guide](scripts/survey/ADMISSION.md) to inspect selected declarations,
 verify them and explicitly apply an import. Scientific review remains separate. Use the survey’s `screen.csv` to locate repositories, then select declarations from their Lean sources. Compare the pinned source’s hypotheses, conclusion and scope against existing catalogue results, then confirm reuse permission before preparing and verifying an import.
 
+## Extending proofs and submitting counterexamples
+
+See the [current tasks in Chinese](docs/zhilong-partial-counterexamples.md). Check the live catalogue and coordinate overlapping work before following the [maintenance guide](skills/atlas-lean-maintenance/SKILL.md). The build pause in the handoff applies only to that batch.
+
+- For a `proved-partial` parent, list the covered propositions, the missing implication and the assumptions still needed. For upstream proofs, record repository, revision, licence, declaration and verification status. Adding a child does not establish full coverage.
+- For `key-step-assumed`, identify the hypothesis to remove and derive it from more basic conditions. Keep a narrower special case as a separate statement.
+- For a counterexample, state the exact claim, exhibit the witness, verify all remaining premises and prove the conclusion fails. If you removed a hypothesis, say explicitly that the original theorem survives. Numerical experiments can guide this search.
+- Use `ref_roles` to record the role, locator and scope of a source. Limit the link to specific propositions where appropriate. Background citations alone do not establish a derivation.
+
 ## Scientific and Lean standards
 
 1. **Name the exact version.** Spell out the mathematical setting, definitions, explicit physical hypotheses, conclusion, and what remains outside the scope. Every citation in `ref` must point to a verified record in `catalog/refs/` (checked via DOI, arXiv, or ISBN); never cite from memory.
@@ -31,10 +40,10 @@ verify them and explicitly apply an import. Scientific review remains separate. 
    - Place the formal statement in `CoelestisStatements/`, where `sorry` is permitted solely as a placeholder awaiting proof.
    - Add at least one non-vacuity witness (showing the hypotheses can hold simultaneously) and one known-answer check in `CoelestisTest/`. Assembly, scope-closed and parent modules (file names containing `Assembly`, `ScopeClosed` or `Parent`) need no test file of their own; never add a placebo test such as `example : True` or `(0 : ℝ) = 0`.
    - Place the complete proof in the matching `Coelestis/` module and wire imports through the root `.lean` files. No new `axiom` declarations are permitted anywhere.
-3. **Preserve provenance and track ID changes.** Record `by`, `contribution`, and external `from` references accurately. When AI tools assisted with a statement or proof, disclose the model honestly if known, and never guess one. During curation, [recorded migrations](docs/numbering.md) may renumber theories and propositions or fill retired gaps. IDs become permanent at the explicit freeze. Retire obsolete IDs with an explicit tombstone, and record a proposition-level `depends` link only when the proof genuinely relies on it.
+3. **Preserve provenance and track ID changes.** Record `by`, `contribution`, and external `from` references accurately. Under [AGENTS.md](AGENTS.md), new local proof authors must be `Claude Opus 5.5 medium` or `GPT-6.2 Sol medium`. Confirm the actual writer and effort, preserve existing credits and never infer authorship from claims or verification runs. During curation, [recorded migrations](docs/numbering.md) may renumber theories and propositions or fill retired gaps. IDs become permanent at the explicit freeze. Retire obsolete IDs with an explicit tombstone, and record a proposition-level `depends` link only when the proof genuinely relies on it.
 4. **Keep machine verification and human review distinct.** Lean’s kernel certifies that a proof establishes the written formal statement; whether that statement faithfully represents the physical theory requires independent human review against the literature, recorded separately in `reviewed`. Never infer scientific approval from `status = "proved"`, a passing local build, or an AI working note. State conditional or restricted scope explicitly.
 
-Full admission rules—including provisional indexing notes—are described in this guide. When porting third-party Lean libraries into `vendor/`, preserve upstream licences and attribution notices intact, and log every porting adjustment in that library’s `PORTING.md` (see [imports](docs/imports.md) and [provenance](docs/provenance.md)).
+See [AGENTS.md](AGENTS.md) for admission rules and provisional indexing notes. When porting third-party Lean libraries into `vendor/`, preserve upstream licences and attribution notices intact, and log every porting adjustment in that library’s `PORTING.md` (see [imports](docs/imports.md) and [provenance](docs/provenance.md)).
 
 ## Verify what you changed
 
@@ -46,7 +55,10 @@ Use Python 3.11+ and the pinned Lean toolchain described in [setup](docs/setup.m
 python3 scripts/check_catalog.py
 python3 scripts/check_proposition_history.py --base HEAD
 bash scripts/check.sh
+python3 scripts/export_editions.py
 ```
+
+Use a full Git history for the editions export. Bibliography edits can affect both READMEs, site data and collections. Inspect and commit the corresponding generated changes, then rerun the generators to check for drift. Pushes to main run lightweight CI. The full Lean build and sandboxed comparator require separate workflow inputs.
 
 | Change | Required checks and notes |
 |---|---|

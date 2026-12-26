@@ -381,7 +381,7 @@ theorem helmholtz_incompressible_vortex_lines (U : ℝ × R3 → R3) (Q : ℝ ×
   exact ⟨helmholtz_vorticity_cauchy_of_flow X U (eulerVorticity U) hX hU1 hzero hflow hω t a,
     helmholtz_vortex_line_of_flow X U (eulerVorticity U) hX hU1 hzero hflow hω γ σ hγ t s⟩
 
-private lemma vorticity_contDiff (U : ℝ × R3 → R3) (hU : ContDiff ℝ 2 U) :
+lemma euler_vorticity_contDiff (U : ℝ × R3 → R3) (hU : ContDiff ℝ 2 U) :
     ContDiff ℝ 1 (eulerVorticity U) := by
   rw [vorticity_eq U (hU.differentiable (by norm_num))]
   exact curlCLM.contDiff.comp (hU.fderiv_right (m := 1) (by norm_num))
@@ -418,7 +418,7 @@ theorem helmholtz_euler_tube_strength (U : ℝ × R3 → R3) (hU : ContDiff ℝ 
     vortexTubeStrength (fun y => eulerVorticity U (t, y)) Φ s₀ =
       vortexTubeStrength (fun y => eulerVorticity U (t, y)) Φ s₁ := by
   have hω : ContDiff ℝ 1 (fun y => eulerVorticity U (t, y)) :=
-    (vorticity_contDiff U hU).comp (contDiff_const.prodMk contDiff_id)
+    (euler_vorticity_contDiff U hU).comp (contDiff_const.prodMk contDiff_id)
   exact helmholtz_vortex_tube_strength_eq (fun y => eulerVorticity U (t, y)) Φ s₀ s₁ W univ
     hle hWopen hBox hΦ isOpen_univ (mapsTo_univ _ _) hω.contDiffOn
     (fun p _ => euler_vorticity_divergence_free U hU t (Φ p)) hSideU hSideV

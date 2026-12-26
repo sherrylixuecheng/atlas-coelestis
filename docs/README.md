@@ -6,7 +6,7 @@ Choose a doorway according to what you want to do. · 从你的目的出发，�
 |---|---|
 | Understand the project's purpose / 了解项目愿景 | [Vision](vision.md#english) · [项目愿景](vision.md#chinese), [Roadmap · 研究方向](../ROADMAP.md) |
 | Explore the website / 使用网站 | [User manual](guides/user-manual.md), [中文用户手册](guides/user-manual.zh-CN.md), [Site guide · 网站说明](../site/README.md) |
-| Contribute / 参与共建 | [Contributing guide](../CONTRIBUTING.md), [中文共建指南](guides/CONTRIBUTING.zh-CN.md), [Repository rules · 仓库规则](../AGENTS.md) |
+| Contribute / 参与共建 | [Contributing guide](../CONTRIBUTING.md), [中文共建指南](guides/CONTRIBUTING.zh-CN.md), [Proof tasks and counterexamples · 证明与反例交接](zhilong-claude-handoff.md), [Imported results and counterexamples · 导入覆盖与反例](zhilong-partial-counterexamples.md), [Repository rules · 仓库规则](../AGENTS.md) |
 | Formalize a physical claim / 形式化物质科学命题 | [atlas-lean Agent Skill · 双语手册](../skills/atlas-lean/README.md) · [SKILL.md · 技能指令](../skills/atlas-lean/SKILL.md) |
 | Audit an existing proof / 复查已有证明 | [atlas-lean-maintenance · 双语手册](../skills/atlas-lean-maintenance/README.md) |
 | Explore the knowledge graph / 探索知识图谱 | [Knowledge graph](knowledge-graph.md) · [知识图谱](knowledge-graph.zh-CN.md) |
