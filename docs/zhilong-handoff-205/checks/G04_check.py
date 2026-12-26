@@ -51,7 +51,7 @@ assert f(mp.mpf('.005')) > 1e6*f(mp.mpf('.02')) and mp.log(1/mp.mpf('.01'))/6 < 
 ok("TH-14")
 
 # ---------- TH-16
-def mono(ex, c): 
+def mono(ex, c):
     p = Fr(1)
     for E, C in zip(ex, c): p *= C**int(E)
     return p

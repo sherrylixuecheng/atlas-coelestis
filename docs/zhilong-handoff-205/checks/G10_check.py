@@ -158,7 +158,7 @@ close(abs(math.cos(qb) * math.cos(qw) - 1.25 * math.sin(qb) * math.sin(qw)), 1)
 ok("CD-03")
 
 # ---------------- CD-06
-def bcsF(x, xi, g, be): 
+def bcsF(x, xi, g, be):
     E_ = np.sqrt(xi ** 2 + x); return x / g - 2 / be * np.sum(np.log(2 * np.cosh(be * E_ / 2)))
 xi = np.array([-1., -.2, 0., .4, 1.3]); be = 3.
 crit = sum(be / 2 if q_ == 0 else math.tanh(be * abs(q_) / 2) / abs(q_) for q_ in xi)
@@ -207,7 +207,7 @@ for lev in (np.array([0., 1, 2, 5, 6, 7]), np.array([0., 0, 1, 5, 5, 7])):   # �
     ev, U_ = np.linalg.eigh(H0 - eps * X_); Pm = U_[:, :occ] @ U_[:, :occ].conj().T
     assert np.allclose((Pp - Pm) / 2 / eps, dxP, atol=1e-7)
     cur = np.trace(Y_ @ r1); kub = 2 * Ef * sum((X_[i, j] * Y_[j, i]).imag / (lev[i] - lev[j]) ** 2 for i in range(occ) for j in range(occ, D))
-    assert abs(cur - kub) < 1e-10; 
+    assert abs(cur - kub) < 1e-10;
     if len(set(lev)) == D:
         Om = [-2 * sum((X_[n, m_] * Y_[m_, n]).imag / (lev[n] - lev[m_]) ** 2 for m_ in range(D) if m_ != n) for n in range(occ)]
         close(cur.real, -Ef * sum(Om))
@@ -223,7 +223,7 @@ def zak(v, w, L, ph=None):
 for L in (4, 6, 8, 20):
     for v_, w_ in ((1, 2), (1, 1.01), (2, 1), (.1, 3), (1.01, 1)):
         mn, th = zak(v_, w_, L, np.exp(1j * rng.uniform(0, 6, L))); assert mn > 1e-6
-        close(math.cos(th), -1 if v_ < w_ else 1); 
+        close(math.cos(th), -1 if v_ < w_ else 1);
 mn, th = zak(1, 2, 2); assert mn < 1e-15; print("   L=2, w>v: 两条连接为零")
 assert zak(2, 1, 2)[0] > .9
 for L in (3, 5, 7):

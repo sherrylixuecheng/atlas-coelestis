@@ -205,7 +205,7 @@ f3=lambda x:np.exp(-x[0]**2-2*x[1]**2+.3*x[2])+x[0]*x[2]**2
 th,ph,rh=sp.symbols('theta phi rho',positive=True)
 n_=[sp.sin(th)*sp.cos(ph),sp.sin(th)*sp.sin(ph),sp.cos(th)]
 poly=X[0]**4+X[0]**2*X[1]*2+X[2]**3*X[0]+X[1]**2*X[2]**2
-def mean(F,R): 
+def mean(F,R):
     F=F.subs({X[i]:sp.Rational(i+1,3)+R*n_[i] for i in range(3)},simultaneous=True)
     return sp.integrate(sp.integrate(sp.expand(F*sp.sin(th)),(ph,0,2*sp.pi)),(th,0,sp.pi))/(4*sp.pi)
 lap=sum(sp.diff(poly,z,2) for z in X)

@@ -87,7 +87,7 @@ t=sp.symbols('t',real=True); c5,s5=sp.cos(5*t),sp.sin(5*t)
 for sg in(1,-1):
     Hm=sp.Matrix([[3*sg,4],[4,-3*sg]]); p=sp.Matrix([c5-I*sg*R(3,5)*s5,-I*R(4,5)*s5]); assert sp.simplify(I*p.diff(t)-Hm*p)==sp.zeros(2,1)
 print("ok DF-15 two-site pair")
-T4=np.zeros((4,4)); 
+T4=np.zeros((4,4));
 for i in range(4): T4[i,(i+1)%4]=T4[(i+1)%4,i]=-1
 vf=lambda t:np.array([np.sin(3*t),1.,.3*t,-2.]); p0=np.array([.6,.5j,-.4,-.2j+.0]); p0=p0/np.linalg.norm(p0); P=[p0.copy(),p0.copy()]
 for k in range(800):
@@ -138,7 +138,7 @@ for _ in range(30):
     T=Tm(P); ev=np.linalg.eigvalsh(T)
     if ev[0]<-1: continue
     E=.5*np.sum(np.sqrt(1+ev)-1); pair=-.75*sum(np.linalg.norm(P[a]-P[b])**-6 for a in range(4) for b in range(a)); assert abs(E-pair)<=3/16*np.sum(abs(ev)**3)+1e-12
-P=np.array([[0,0,0],[1,0,0],[.3,1.1,0]]); T=Tm(P); 
+P=np.array([[0,0,0],[1,0,0],[.3,1.1,0]]); T=Tm(P);
 r12,r23,r31=[np.linalg.norm(q) for q in(P[1]-P[0],P[2]-P[1],P[0]-P[2])]; co=lambda a,b,c:(a*a+b*b-c*c)/(2*a*b)
 atm=9/16*(1+3*co(r12,r31,r23)*co(r12,r23,r31)*co(r23,r31,r12))/(r12*r23*r31)**3
 ok("IM-03 C9=9/16 from tr T^3/32",abs(np.trace(T@T@T)/32-atm)<1e-12)
@@ -147,7 +147,7 @@ ok("IM-03 k=1/2 nonadditive",sp.N(sp.sqrt(2)-sp.sqrt(R(1,2))-3*sp.sqrt(R(3,2))+3
 # QD-08
 A,B=[rng.normal(size=(3,3)) for _ in range(2)]
 def S2(t): return expm(t/2*A)@expm(t*B)@expm(t/2*A)
-def lift(S,m_): 
+def lift(S,m_):
     p=1/(4-4**(1/m_)); return lambda t:S(p*t)@S(p*t)@S((1-4*p)*t)@S(p*t)@S(p*t)
 S4=lift(S2,3)
 er=lambda S,t:np.linalg.norm(S(t)-expm(t*(A+B))); print("   local orders",np.log2(er(S2,.1)/er(S2,.05)),np.log2(er(S4,.1)/er(S4,.05)))

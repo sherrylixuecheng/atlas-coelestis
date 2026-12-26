@@ -53,7 +53,7 @@ assert rts[0] < 2 < rts[1] < 4 < rts[2] and all(abs(f(100, y)-30) < mp.mpf(10)**
 ts = (7+mp.sqrt(17))/4; h = lambda y: mp.e**(2*y)/(y**2*(y-2)); Ks = h(ts)
 assert abs(mp.diff(h, ts)) < 1e-15 and abs(Ks-mp.mpf('43.1015')) < 1e-3
 grid = [mp.mpf(i)/1000 for i in range(1, 12000)]
-def mono(K): 
+def mono(K):
     v = [f(K, y) for y in grid[::10]]; return all(v[i] < v[i+1] for i in range(len(v)-1))
 assert mono(Ks*0.999) and not mono(Ks*1.05)
 print("  EC-13 三个 t:", [mp.nstr(y, 8) for y in rts], " t*=", mp.nstr(ts, 8), " K*=", mp.nstr(Ks, 8))
@@ -115,7 +115,7 @@ ok("SP-10")
 # ---- AN-04 ----
 for ep in (1., .1, .01):
     N = 1/ep**2+1/ep
-    for y in (N*1.0001, 2*N, 10*N): 
+    for y in (N*1.0001, 2*N, 10*N):
         T = mp.mpf(ep)*y; assert -y*y/mp.mpf(2)+2*T**4 >= 0 and T+mp.e**(min(T**4, 1e6)) >= mp.e**(min(T**4, 1e6))/2
 z = sp.symbols('z'); fz = z+sp.exp(z**4); assert sp.diff(fz, z).subs(z, 0) == 1 and sp.diff(fz, z, 2).subs(z, 0) == 0
 # 正面结果旁证：f = sin x + 2x（全局 Lipschitz）、高斯输入

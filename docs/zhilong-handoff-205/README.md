@@ -1,8 +1,14 @@
 # atlas-coelestis 交接任务：205 条总说明
 
-核对版本 `6b420387`。起草者 Claude Opus 5.6，`by` 如何登记由维护者决定。除本目录外，没有改动仓库的任何文件。
+原始交接基于 `6b420387`，起草者 Claude Opus 5.6。
 
-## 状态
+## 当前源码与核验范围
+
+[总表](table.md)列出 187 套草稿在本库的实际路径。其中 174 套采用交接稿，GR-32 和 PP-06 只提取新增部分。其余 13 套优先保留本地实现，未采纳的独有结论仍需逐项复核。三棵树中的 `HandoffDraftAssembly.lean` 是独立核验入口，不加入默认根构建。目录中的 `draft_modules` 只记录待核验源码，不改变覆盖范围或作者登记。
+
+本节以下保留交接时的评估。组别笔记、旧路径和原待验证目标对应[原始交接 2e24574e](https://github.com/sherrylixuecheng/atlas-coelestis/tree/2e24574eb9ae601e8c3b67ee1928b8e43d252d7b/docs/zhilong-handoff-205)。原稿的 `lean/` 目录不再重复存放。
+
+## 交接时的状态
 
 - 205 个 ID 都已处理，逐条见 [table.md](table.md)。
 - 每条都有可读的中文证明、反例或核对。各组检验脚本已重跑通过，数值检验不代替证明。
@@ -70,4 +76,4 @@
 - `proofs/B01.md`（首批 5 条）、`proofs/G01.md` 至 `G12.md`：证明全文。
 - `checks/`：对应的检验脚本，需要 numpy、scipy、sympy、mpmath，数值部分不能代替证明。
 - [supplementary-leads.md](supplementary-leads.md)：22 个补充文件的核对。
-- `lean/<组>/`：Lean 草稿，三棵树与仓库镜像。它们没有登记到根模块，默认构建不会编译；验证通过后再移到 `Coelestis/`、`CoelestisStatements/`、`CoelestisTest/`。
+- 现行入口见[证明](../../Coelestis/HandoffDraftAssembly.lean)、[陈述](../../CoelestisStatements/HandoffDraftAssembly.lean)和[测试](../../CoelestisTest/HandoffDraftAssembly.lean)。

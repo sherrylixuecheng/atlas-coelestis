@@ -44,9 +44,9 @@ a_,b_,c_,d_=sp.symbols('a b c d',real=True)
 z(((a_+d_)**2+(b_-c_)**2-(a_-d_)**2-(b_+c_)**2)/4-(a_*d_-b_*c_))
 R=lambda t: np.array([[np.cos(t),np.sin(t)],[-np.sin(t),np.cos(t)]])
 qw=lambda k: np.array([[0,1/k],[-k,0]])
-assert np.allclose(qw(2.)@qw(3.),np.diag([-3/2,-2/3])); 
+assert np.allclose(qw(2.)@qw(3.),np.diag([-3/2,-2/3]));
 for _ in range(50):
-    M=rng.normal(size=(2,2)); 
+    M=rng.normal(size=(2,2));
     if np.linalg.det(M)<0: M=M[::-1]
     M/=math.sqrt(np.linalg.det(M)); U,sv,V=np.linalg.svd(M)
     if np.linalg.det(U)<0: U=U@np.diag([1,-1]); V=np.diag([1,-1])@V
@@ -103,7 +103,7 @@ c1=np.kron(c,I); c2=np.kron(I,c); assert np.allclose(c1@c2,c2@c1); kl=np.kron(Z,
 assert np.allclose(c1@kl+kl@c1,0) and np.allclose(c1.T@kl+kl@c1.T,0) and np.allclose(kl@kl.T,c2@c2.T); ok('QA-06')
 # ---------- QF-04
 for N_ in (2,4,6):
-    B1,B2=.3*sx,.4*np.array([[1,0],[0,-1]]); U=expm(-1j*B2)@expm(-1j*B1); 
+    B1,B2=.3*sx,.4*np.array([[1,0],[0,-1]]); U=expm(-1j*B2)@expm(-1j*B1);
     T=sum(np.linalg.matrix_power(-1j*B2,k)@np.linalg.matrix_power(-1j*B1,m)/math.factorial(k)/math.factorial(m) for k in range(N_+1) for m in range(N_+1-k))
     bd=sum(.7**k/math.factorial(k) for k in range(N_+1,40)); assert np.linalg.norm(U-T,2)<=bd+1e-14
 ok('QF-04')

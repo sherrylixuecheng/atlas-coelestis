@@ -23,7 +23,7 @@ def expm(H,t):
     w,v=np.linalg.eigh(H); return v@np.diag(np.exp(1j*t*w))@v.conj().T
 def qi06():
     n=5
-    def op(A,i): 
+    def op(A,i):
         M=np.eye(1)
         for j in range(n): M=np.kron(M,A if j==i else I2)
         return M
@@ -92,7 +92,7 @@ def qi54():
     p=3; assert all(((u+c)**3-(v+c)**3-(u**3-v**3))%p==0 for u in range(3) for v in range(3) for c in range(3))
 def qi56():
     w=np.exp(2j*np.pi/3); Xs=np.roll(np.eye(3),1,axis=0).astype(complex); Zs=np.diag([1,w,w*w])
-    F=np.array([[w**(i*j) for j in range(3)] for i in range(3)])/3**.5; P=np.diag([1,w,w]) 
+    F=np.array([[w**(i*j) for j in range(3)] for i in range(3)])/3**.5; P=np.diag([1,w,w])
     key=lambda U:(lambda V:tuple(np.round(V.ravel()*1e5).astype(complex)+0))(U/ (lambda z:z/abs(z))(U.ravel()[np.flatnonzero(abs(U.ravel())>1e-6)[0]]))
     G={key(np.eye(3,dtype=complex)):np.eye(3,dtype=complex)}; fr=list(G.values())
     while fr:
@@ -146,7 +146,7 @@ def qi140():
         q=sum(abs(c[i])**2*abs(F.conj().T@np.exp(2j*np.pi*phi[i]*np.arange(T))/T**.5)**2 for i in range(d)); assert np.allclose(pr,q)
 def qi77():
     H=np.diag([0,1]); assert H[1,1]==1 and np.linalg.eigvalsh(H)[0]==0
-    J=np.array([[0,1],[-1,0]]); 
+    J=np.array([[0,1],[-1,0]]);
     for _ in range(20): v=rc(2); assert abs(np.vdot(v,J@v).real)<1e-10 and np.linalg.norm(J@v)>1e-6
     for _ in range(50):
         A=rc(4,4); A=A+A.conj().T; w,v=np.linalg.eigh(A); u=rc(4); u/=np.linalg.norm(u)
@@ -178,7 +178,7 @@ def ss08():
         if det==0: continue
         res=[]
         for (u,v) in ((a,b),(b-3*a,a+0),(5*a+2*b,2*a+b)):
-            u,v=u.copy(),v.copy(); 
+            u,v=u.copy(),v.copy();
             if u@u>v@v: u,v=v,u
             n0=u@u; st=0
             while True:
@@ -188,7 +188,7 @@ def ss08():
             assert 2*abs(u@v)<=u@u<=v@v and st<=math.log2(n0/(u@u))+2+1e-9; res.append((u@u,v@v,abs(u@v)))
         assert len(set(res))==1
 def ss48():
-    def rot(n,e): 
+    def rot(n,e):
         K=rng.normal(size=(n,n))*e; K=K-K.T; from scipy.linalg import expm as ex; return ex(K)
     N=lambda M:np.linalg.norm(M,2)
     for n in (2,3,4,5):
