@@ -94,7 +94,9 @@ class CheckScriptTest(unittest.TestCase):
         self.assertIn("lean: ok", result.stdout)
         self.assertIn("statements: ok", result.stdout)
         self.assertEqual((self.root / "lake_calls").read_text(),
-                         "build\nbuild CoelestisShared\nbuild CoelestisStatements\n")
+                         "build\nbuild CoelestisShared\n"
+                         "build CoelestisStatements +CoelestisStatements.IsolatedImports "
+                         "+CoelestisTest.StatementImports\n")
         self.assertEqual(json.loads((self.root / "comparator_args.json").read_text()),
                          ["--run", "--no-sandbox"])
 
