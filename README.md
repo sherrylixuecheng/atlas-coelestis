@@ -329,7 +329,7 @@ The catalogue cites **1635 [bibliographic records](catalog/refs/)**, counted by 
 
 Numbered mappings include **11590 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **10070 distinct numbered Lean declarations** and **5969 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **11590 distinct numbered Lean declarations** and **7583 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
 
 </details>
 
