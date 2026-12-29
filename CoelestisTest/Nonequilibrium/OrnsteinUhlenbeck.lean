@@ -130,4 +130,78 @@ example (t : ℝ≥0) :
 
 end Process
 
+-- ==== appended: R-GR09-GR20-NE07 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### Tests for the stationary process (NE-07.18–NE-07.19)
+
+6. **The hypotheses can hold together**: on `ℝ × (ℝ≥0 → ℝ)` with the product of `N(0, 1)` and the
+   Gaussian projective limit, the second coordinate is a measurable pre-Brownian motion and the
+   first coordinate is an independent `N(0, D/γ)` initial value for `γ = D = 1`.
+7. **Known answers**: for `γ = D = 1` the law of `x(t)` is `N(0, 1)` at every `t`, and
+   `Cov(x(s), x(t)) = e^{−|t−s|}`; at equal times the variance is `1`.
+Written by Claude Opus 5.5 medium.
+-/
+
+section Stationary
+
+open MeasureTheory ProbabilityTheory StochasticCalculus
+open scoped NNReal
+
+private noncomputable abbrev statP : Measure (ℝ × (ℝ≥0 → ℝ)) :=
+  (gaussianReal 0 1).prod gaussianLimit
+
+private def statB (t : ℝ≥0) (ω : ℝ × (ℝ≥0 → ℝ)) : ℝ := ω.2 t
+
+private lemma statB_meas (t : ℝ≥0) : Measurable (statB t) :=
+  (measurable_pi_apply t).comp measurable_snd
+
+private lemma statB_pre : IsPreBrownianReal statB statP := by
+  refine HasLaw.IsPreBrownianReal ⟨measurable_snd.aemeasurable, ?_⟩
+  have h : (fun ω : ℝ × (ℝ≥0 → ℝ) => (statB · ω)) = Prod.snd := rfl
+  rw [h, Measure.map_snd_prod]
+  simp
+
+private lemma statX_law : HasLaw (fun ω : ℝ × (ℝ≥0 → ℝ) => ω.1)
+    (gaussianReal 0 (1 / 1 : ℝ).toNNReal) statP := by
+  refine ⟨measurable_fst.aemeasurable, ?_⟩
+  have h : (fun ω : ℝ × (ℝ≥0 → ℝ) => ω.1) = Prod.fst := rfl
+  rw [h, Measure.map_fst_prod]
+  simp
+
+private lemma statX_indep :
+    IndepFun (fun ω : ℝ × (ℝ≥0 → ℝ) => ω.1) (fun ω t => statB t ω) statP :=
+  indepFun_prod (X := id) (Y := id) measurable_id measurable_id
+
+/-- Test 6 and 7a: the stationary law `N(0, 1)` at every time for `γ = D = 1`. -/
+example (t : ℝ≥0) :
+    statP.map (fun ω => Real.exp (-(1 * t)) * ω.1 + Real.sqrt (2 * 1) *
+      wienerIntegral statB_pre (MemLp.toLp (ouKernel 1 t) (ouKernel_memLp 1 t)) ω) =
+      gaussianReal 0 (1 / 1 : ℝ).toNNReal :=
+  ouStationary_map_eq_gaussianReal statB_pre statB_meas one_pos zero_le_one statX_law
+    statX_indep t _ (MemLp.coeFn_toLp _)
+
+/-- Test 7b: the stationary covariance `e^{−|t−s|}` for `γ = D = 1`. -/
+example (s t : ℝ≥0) :
+    cov[fun ω => Real.exp (-(1 * s)) * ω.1 + Real.sqrt (2 * 1) *
+          wienerIntegral statB_pre (MemLp.toLp (ouKernel 1 s) (ouKernel_memLp 1 s)) ω,
+        fun ω => Real.exp (-(1 * t)) * ω.1 + Real.sqrt (2 * 1) *
+          wienerIntegral statB_pre (MemLp.toLp (ouKernel 1 t) (ouKernel_memLp 1 t)) ω; statP] =
+      Real.exp (-|(t : ℝ) - s|) := by
+  rw [ouStationary_covariance statB_pre statB_meas one_pos zero_le_one statX_law statX_indep s t
+    _ _ (MemLp.coeFn_toLp _) (MemLp.coeFn_toLp _)]
+  simp
+
+/-- Test 7c: at equal times the stationary variance is `D/γ = 1`. -/
+example (t : ℝ≥0) :
+    cov[fun ω => Real.exp (-(1 * t)) * ω.1 + Real.sqrt (2 * 1) *
+          wienerIntegral statB_pre (MemLp.toLp (ouKernel 1 t) (ouKernel_memLp 1 t)) ω,
+        fun ω => Real.exp (-(1 * t)) * ω.1 + Real.sqrt (2 * 1) *
+          wienerIntegral statB_pre (MemLp.toLp (ouKernel 1 t) (ouKernel_memLp 1 t)) ω; statP] =
+      1 := by
+  rw [ouStationary_covariance statB_pre statB_meas one_pos zero_le_one statX_law statX_indep t t
+    _ _ (MemLp.coeFn_toLp _) (MemLp.coeFn_toLp _)]
+  simp
+
+end Stationary
+
 end Coelestis.Nonequilibrium.Test

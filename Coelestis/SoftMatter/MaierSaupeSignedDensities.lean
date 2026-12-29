@@ -63,24 +63,11 @@ private theorem maierSaupe_signed_angular_integrable (f : ℝ → ℝ) (hf : Con
   exact (hf.integrableOn_Ioc : IntegrableOn f (Ioc (-1 : ℝ) 1) volume).smul_measure
     (show (2 : ℝ≥0∞)⁻¹ ≠ ∞ by simp)
 
-private theorem maierSaupe_signed_angularZ_positive (x : ℝ) : 0 < maierSaupeAngularZ x := by
-  have hExp : Continuous (fun u => Real.exp (x * maierSaupePolarOrder u) / 2) := by
-    unfold maierSaupePolarOrder
-    fun_prop
-  have hmin := isCompact_Icc.exists_isMinOn
-    (nonempty_Icc.mpr (by norm_num : (-1 : ℝ) ≤ 1)) hExp.continuousOn
-  obtain ⟨u, _, hu⟩ := hmin
-  have hl := intervalIntegral.integral_mono_on (μ := volume) (by norm_num : (-1 : ℝ) ≤ 1)
-    (intervalIntegrable_const (c := Real.exp (x * maierSaupePolarOrder u) / 2))
-    (hExp.intervalIntegrable (-1) 1) (fun v hv => hu hv)
-  rw [intervalIntegral.integral_const, smul_eq_mul] at hl
-  exact lt_of_lt_of_le (by positivity) hl
-
 private theorem maierSaupe_signed_gibbs_log (x u : ℝ) :
     Real.log (maierSaupeGibbsDensity x u) =
       x * maierSaupePolarOrder u - Real.log (maierSaupeAngularZ x) := by
   rw [maierSaupeGibbsDensity, Real.log_div (Real.exp_pos _).ne'
-    (maierSaupe_signed_angularZ_positive x).ne', Real.log_exp]
+    (maierSaupeAngularZ_pos x).ne', Real.log_exp]
 
 /-- Every real field gives a normalized angular Gibbs density. -/
 theorem maierSaupe_signed_gibbs_admissible (x : ℝ) :
@@ -94,8 +81,8 @@ theorem maierSaupe_signed_gibbs_admissible (x : ℝ) :
     change (∫ u, Real.exp (x * P u) / maierSaupeAngularZ x ∂μ) = 1
     rw [integral_div, maierSaupe_signed_angular_integral]
     change maierSaupeAngularZ x / maierSaupeAngularZ x = 1
-    exact div_self (maierSaupe_signed_angularZ_positive x).ne'
-  refine ⟨fun u => div_nonneg (Real.exp_pos _).le (maierSaupe_signed_angularZ_positive x).le,
+    exact div_self (maierSaupeAngularZ_pos x).ne'
+  refine ⟨fun u => div_nonneg (Real.exp_pos _).le (maierSaupeAngularZ_pos x).le,
     maierSaupe_signed_angular_integrable _ hq, hMass,
     maierSaupe_signed_angular_integrable _ (hq.mul hP), ?_⟩
   simp_rw [maierSaupe_signed_gibbs_log]
@@ -111,7 +98,7 @@ private theorem maierSaupe_signed_gibbs_bound (f : ℝ → ℝ) (hf : IsMaierSau
   obtain ⟨hf0, hfi, hfm, hP, hE⟩ := hf
   obtain ⟨_, hqi, hqm, _, _⟩ := maierSaupe_signed_gibbs_admissible x
   have hpt (u : ℝ) : x * (f u * P u) - l * f u + (f u - q u) ≤ f u * Real.log (f u) := by
-    have hq : 0 < q u := div_pos (Real.exp_pos _) (maierSaupe_signed_angularZ_positive x)
+    have hq : 0 < q u := div_pos (Real.exp_pos _) (maierSaupeAngularZ_pos x)
     rcases eq_or_lt_of_le (hf0 u) with hz | hfu
     · simp [← hz, hq.le]
     have h := mul_le_mul_of_nonneg_left (Real.self_sub_one_le_mul_log

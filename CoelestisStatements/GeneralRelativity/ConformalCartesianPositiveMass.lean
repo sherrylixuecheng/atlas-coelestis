@@ -1,4 +1,3 @@
-import Mathlib
 import CoelestisStatements.GeneralRelativity.ConformalADMBoxFlux
 
 /-! Statement mirror for GR-58. This records the assumptions and conclusion

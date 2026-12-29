@@ -4,6 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Order.Filter.AtTopBot.Field
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Coelestis.SoftMatter.FreelyJointedChain
 
 /-!
 # PS-10 · Worm-like chain (Kratky–Porod): mean-square end-to-end distance (proof)
@@ -27,7 +29,7 @@ Proof sketch:
 5. Coil limit: `⟨R²⟩ / (2PL) = 1 − P (1 − e^{−L/P}) / L`, and `P (1 − e^{−L/P}) → P` while
    `1/L → 0`.
 
-Catalogue id PS-10 (propositions PS-10.1–PS-10.6).
+Catalogue id PS-10 (propositions PS-10.1–PS-10.10).
 -/
 
 namespace Coelestis.SoftMatter
@@ -264,5 +266,184 @@ theorem wlcMeanSq_coil_limit {P : ℝ} (hP : 0 < P) :
   have hv : L * L⁻¹ = 1 := mul_inv_cancel₀ hL.ne'
   rw [wlcMeanSq_eq hP hL.le, eq_div_iff (mul_pos (mul_pos two_pos hP) hL).ne']
   linear_combination (-(2 * P ^ 2 * (1 - exp (-(L / P))))) * hv
+
+/-! ## PS-10.7–PS-10.9 · The worm-like chain as the continuum limit of the freely rotating chain
+
+Restores the derivation of the exponential tangent correlation. PS-07's freely rotating chain has
+bond correlations `⟨rᵢ · rⱼ⟩ = b² c^|i−j|` (`c = cos θ`). Let the bond length `b → 0⁺` and
+`c → 1` with `b/(1 − c) → P > 0` (fixed persistence length). Then the tangent correlation at
+contour separation `s`, `c^⌊s/b⌋`, tends to `exp(−s/P)` (PS-10.7), and PS-07.6's exact `⟨R²⟩` for
+`⌊L/b⌋` bonds tends to the Kratky–Porod value `wlcMeanSq P L` (PS-10.8 for the closed form,
+PS-10.9 for chains of random bonds obeying the correlation law). The correlation law itself
+remains a hypothesis, as in PS-07.6. Statements and proofs added by Claude Opus 5.5 medium,
+2026-12-25.
+-/
+
+section ContinuumLimit
+
+/-- Under `b → 0⁺` with `b/(1 − c) → P > 0`, eventually `0 < 1 − c` and `1 − c = b / (b/(1 − c))`;
+hence `c → 1`. -/
+private lemma continuum_c_tendsto {ι : Type*} {l : Filter ι} {P : ℝ} (hP : 0 < P)
+    (b c : ι → ℝ) (hbpos : ∀ᶠ n in l, 0 < b n) (hb : Tendsto b l (𝓝 0))
+    (hPlim : Tendsto (fun n => b n / (1 - c n)) l (𝓝 P)) :
+    (∀ᶠ n in l, 0 < 1 - c n) ∧ Tendsto c l (𝓝 1) := by
+  have hqpos : ∀ᶠ n in l, 0 < b n / (1 - c n) := hPlim.eventually (lt_mem_nhds hP)
+  have hpos : ∀ᶠ n in l, 0 < 1 - c n := by
+    filter_upwards [hqpos, hbpos] with n hq hbn
+    by_contra hneg
+    push Not at hneg
+    have : b n / (1 - c n) ≤ 0 := div_nonpos_of_nonneg_of_nonpos hbn.le hneg
+    linarith
+  refine ⟨hpos, ?_⟩
+  have h1 : Tendsto (fun n => b n / (b n / (1 - c n))) l (𝓝 (0 / P)) := hb.div hPlim hP.ne'
+  rw [zero_div] at h1
+  have h2 : Tendsto (fun n => 1 - c n) l (𝓝 0) := by
+    refine h1.congr' ?_
+    filter_upwards [hpos, hbpos] with n hn hbn
+    field_simp
+  have h3 : Tendsto (fun n => 1 - (1 - c n)) l (𝓝 (1 - 0)) := tendsto_const_nhds.sub h2
+  simpa using h3
+
+/-- `⌊s/b⌋ b → s` as `b → 0⁺` (for `s ≥ 0`). -/
+private lemma floor_mul_tendsto {ι : Type*} {l : Filter ι} {s : ℝ} (hs : 0 ≤ s)
+    (b : ι → ℝ) (hbpos : ∀ᶠ n in l, 0 < b n) (hb : Tendsto b l (𝓝 0)) :
+    Tendsto (fun n => (⌊s / b n⌋₊ : ℝ) * b n) l (𝓝 s) := by
+  have hlow : Tendsto (fun n => s - b n) l (𝓝 s) := by
+    simpa using (tendsto_const_nhds (x := s)).sub hb
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
+  · filter_upwards [hbpos] with n hbn
+    have h := Nat.lt_floor_add_one (s / b n)
+    rw [div_lt_iff₀ hbn] at h
+    linarith
+  · filter_upwards [hbpos] with n hbn
+    have h := Nat.floor_le (div_nonneg hs hbn.le)
+    rwa [le_div_iff₀ hbn] at h
+
+/-- **Tangent correlation of the worm-like chain from the freely rotating chain.** Take freely
+rotating chains with bond length `b → 0⁺` and bond-angle cosine `c` such that
+`b/(1 − c) → P > 0` (fixed persistence length). The tangent correlation `c^k` of PS-07
+(`⟨rᵢ · rⱼ⟩ = b² c^|i−j|`), at the bond separation `k = ⌊s/b⌋` corresponding to contour
+separation `s ≥ 0`, tends to `exp(−s/P)`. -/
+theorem freelyRotating_tangentCorrelation_limit {ι : Type*} {l : Filter ι} {P s : ℝ}
+    (hP : 0 < P) (hs : 0 ≤ s) (b c : ι → ℝ) (hbpos : ∀ᶠ n in l, 0 < b n)
+    (hb : Tendsto b l (𝓝 0)) (hPlim : Tendsto (fun n => b n / (1 - c n)) l (𝓝 P)) :
+    Tendsto (fun n => c n ^ ⌊s / b n⌋₊) l (𝓝 (exp (-s / P))) := by
+  obtain ⟨hpos, hc1⟩ := continuum_c_tendsto hP b c hbpos hb hPlim
+  -- slope of log at 1
+  have hslope : Tendsto (fun n => (c n - 1)⁻¹ * Real.log (c n)) l (𝓝 1) := by
+    have hd : Tendsto (slope Real.log 1) (𝓝[≠] 1) (𝓝 1) := by
+      have := (Real.hasDerivAt_log one_ne_zero)
+      rw [hasDerivAt_iff_tendsto_slope] at this
+      simpa using this
+    have hc1' : Tendsto c l (𝓝[≠] 1) := by
+      refine tendsto_nhdsWithin_iff.2 ⟨hc1, ?_⟩
+      filter_upwards [hpos] with n hn
+      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+      intro h; rw [h] at hn; simp at hn
+    refine (hd.comp hc1').congr' (Eventually.of_forall fun n => ?_)
+    simp [slope_def_field, div_eq_inv_mul]
+  have hratio : Tendsto (fun n => (c n - 1) / b n) l (𝓝 (-1 / P)) := by
+    have h : Tendsto (fun n => (-1 : ℝ) / (b n / (1 - c n))) l (𝓝 (-1 / P)) :=
+      tendsto_const_nhds.div hPlim hP.ne'
+    refine h.congr' ?_
+    filter_upwards [hpos, hbpos] with n hn hbn
+    field_simp
+    ring
+  have hexpo : Tendsto (fun n => (⌊s / b n⌋₊ : ℝ) * b n * ((c n - 1)⁻¹ * Real.log (c n)) *
+      ((c n - 1) / b n)) l (𝓝 (s * 1 * (-1 / P))) :=
+    ((floor_mul_tendsto hs b hbpos hb).mul hslope).mul hratio
+  have hexp := (Real.continuous_exp.tendsto _).comp hexpo
+  have hval : s * 1 * (-1 / P) = -s / P := by ring
+  rw [hval] at hexp
+  refine hexp.congr' ?_
+  have hcpos : ∀ᶠ n in l, 0 < c n := hc1.eventually (lt_mem_nhds one_pos)
+  filter_upwards [hpos, hbpos, hcpos] with n hn hbn hcn
+  have hc1n : c n - 1 ≠ 0 := by linarith
+  simp only [Function.comp_apply]
+  have : (⌊s / b n⌋₊ : ℝ) * b n * ((c n - 1)⁻¹ * Real.log (c n)) * ((c n - 1) / b n) =
+      (⌊s / b n⌋₊ : ℝ) * Real.log (c n) := by
+    field_simp
+  rw [this, Real.exp_natCast_mul, Real.exp_log hcn]
+
+/-- **Kratky–Porod mean-square end-to-end distance as the continuum limit of the exact
+freely rotating chain formula.** With `N = ⌊L/b⌋` bonds of length `b → 0⁺` (contour length
+`L ≥ 0`) and `b/(1 − c) → P > 0`, PS-07's exact value
+`N b² (1 + c)/(1 − c) − 2 b² c (1 − c^N)/(1 − c)²` tends to `wlcMeanSq P L`. -/
+theorem freelyRotating_meanSq_formula_limit {ι : Type*} {l : Filter ι} {P L : ℝ}
+    (hP : 0 < P) (hL : 0 ≤ L) (b c : ι → ℝ) (hbpos : ∀ᶠ n in l, 0 < b n)
+    (hb : Tendsto b l (𝓝 0)) (hPlim : Tendsto (fun n => b n / (1 - c n)) l (𝓝 P)) :
+    Tendsto (fun n => (⌊L / b n⌋₊ : ℝ) * b n ^ 2 * (1 + c n) / (1 - c n) -
+        2 * b n ^ 2 * c n * (1 - c n ^ ⌊L / b n⌋₊) / (1 - c n) ^ 2) l
+      (𝓝 (wlcMeanSq P L)) := by
+  obtain ⟨hpos, hc1⟩ := continuum_c_tendsto hP b c hbpos hb hPlim
+  have hNb := floor_mul_tendsto hL b hbpos hb
+  have hcN := freelyRotating_tangentCorrelation_limit hP hL b c hbpos hb hPlim
+  have hlim : Tendsto (fun n => (⌊L / b n⌋₊ : ℝ) * b n * (b n / (1 - c n)) * (1 + c n) -
+      2 * c n * (b n / (1 - c n)) ^ 2 * (1 - c n ^ ⌊L / b n⌋₊)) l
+      (𝓝 (L * P * (1 + 1) - 2 * 1 * P ^ 2 * (1 - exp (-L / P)))) :=
+    ((hNb.mul hPlim).mul (tendsto_const_nhds.add hc1)).sub
+      (((tendsto_const_nhds.mul hc1).mul (hPlim.pow 2)).mul (tendsto_const_nhds.sub hcN))
+  rw [wlcMeanSq_eq hP hL]
+  have hval : L * P * (1 + 1) - 2 * 1 * P ^ 2 * (1 - exp (-L / P)) =
+      2 * P * L - 2 * P ^ 2 * (1 - exp (-(L / P))) := by
+    rw [neg_div]; ring
+  rw [hval] at hlim
+  refine hlim.congr' ?_
+  filter_upwards [hpos] with n hn
+  field_simp
+
+open MeasureTheory in
+open scoped RealInnerProductSpace in
+/-- **Worm-like chain as the continuum limit of freely rotating chains.** For each `n` let a
+chain of `N = ⌊L/b⌋` bonds `rᵢ` (in any real inner product space, averages over a measure `μ`)
+satisfy, eventually, the freely rotating correlation law `⟨rᵢ · rⱼ⟩ = b² c^|i−j|` of PS-07.
+If the bond length `b → 0⁺` and `b/(1 − c) → P > 0`, then `⟨R²⟩ → 2 P L − 2 P² (1 − e^{−L/P})`,
+the Kratky–Porod value `wlcMeanSq P L` (contour length `L ≥ 0`). -/
+theorem freelyRotating_meanSq_continuum_limit {ι Ω E : Type*} [MeasurableSpace Ω]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] {l : Filter ι} {μ : Measure Ω} {P L : ℝ}
+    (hP : 0 < P) (hL : 0 ≤ L) (b c : ι → ℝ) (hbpos : ∀ᶠ n in l, 0 < b n)
+    (hb : Tendsto b l (𝓝 0)) (hPlim : Tendsto (fun n => b n / (1 - c n)) l (𝓝 P))
+    (r : ∀ n, Fin ⌊L / b n⌋₊ → Ω → E)
+    (hlaw : ∀ᶠ n in l, (∀ i j, Integrable (fun ω => ⟪r n i ω, r n j ω⟫) μ) ∧
+      ∀ i j, ∫ ω, ⟪r n i ω, r n j ω⟫ ∂μ = b n ^ 2 * c n ^ Int.natAbs ((i : ℤ) - j)) :
+    Tendsto (fun n => ∫ ω, ‖∑ i, r n i ω‖ ^ 2 ∂μ) l (𝓝 (wlcMeanSq P L)) := by
+  obtain ⟨hpos, -⟩ := continuum_c_tendsto hP b c hbpos hb hPlim
+  refine (freelyRotating_meanSq_formula_limit hP hL b c hbpos hb hPlim).congr' ?_
+  filter_upwards [hpos, hlaw] with n hn hlawn
+  rw [freelyRotating_meanSq (r n) (b n) (c n) (by linarith) hlawn.1 hlawn.2]
+
+end ContinuumLimit
+
+/-! ## PS-10.10 · The worm-like chain from the freely rotating chain model
+
+Composes PS-07.10 (the correlation law derived from fixed bond angle and free torsion) with
+PS-10.9: no correlation law is assumed. Statement and proof added by Claude Opus 5.5 medium,
+2026-12-25.
+-/
+
+open MeasureTheory in
+open scoped RealInnerProductSpace in
+/-- **Worm-like chain from the freely rotating chain model.** For each `n` let `r n` be a freely
+rotating chain (PS-07.10 model: bond length `b n`, fixed bond angle `θ n`, torsion angles uniform
+and independent of the past) on a probability space. If `b → 0⁺` and `b/(1 − cos θ) → P > 0`,
+the mean-square end-to-end distance of the first `⌊L/b⌋` bonds tends to the Kratky–Porod value
+`wlcMeanSq P L = 2 P L − 2 P² (1 − e^{−L/P})`. No correlation law is assumed. -/
+theorem wormLikeChain_of_freelyRotatingModel {ι Ω E : Type*} [MeasurableSpace Ω]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] {l : Filter ι} {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {P L : ℝ} (hP : 0 < P) (hL : 0 ≤ L) (b θ : ι → ℝ)
+    (hbpos : ∀ᶠ n in l, 0 < b n) (hb : Tendsto b l (𝓝 0))
+    (hPlim : Tendsto (fun n => b n / (1 - Real.cos (θ n))) l (𝓝 P))
+    (F : ι → ℕ → MeasurableSpace Ω) (r u v : ι → ℕ → Ω → E) (φ : ι → ℕ → Ω → ℝ)
+    (hmodel : ∀ᶠ n in l, IsFreelyRotatingChain μ (F n) (r n) (u n) (v n) (φ n) (b n) (θ n)) :
+    Tendsto (fun n => ∫ ω, ‖∑ i ∈ Finset.range ⌊L / b n⌋₊, r n i ω‖ ^ 2 ∂μ) l
+      (𝓝 (wlcMeanSq P L)) := by
+  have h := freelyRotating_meanSq_continuum_limit (μ := μ) hP hL b (fun n => Real.cos (θ n))
+    hbpos hb hPlim (fun n (i : Fin ⌊L / b n⌋₊) => r n i)
+    (hmodel.mono fun n hn => ⟨fun i j => (freelyRotating_correlation hn i j).1,
+      fun i j => (freelyRotating_correlation hn i j).2⟩)
+  refine h.congr fun n => ?_
+  congr 1
+  funext ω
+  rw [Fin.sum_univ_eq_sum_range (fun i => r n i ω)]
 
 end Coelestis.SoftMatter

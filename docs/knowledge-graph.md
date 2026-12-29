@@ -9,11 +9,11 @@ They leave Lean sources, catalogue records, proof snapshots and the website unch
 
 ## Reproduce a run
 
-From the repository root with Python 3.11 and Git, choose a **new** output directory.
+From the repository root with Python 3.11+ and Git, choose a **new** output directory.
 
 ```sh
-python3.11 scripts/kg_run.py --rev HEAD --out build/kg-run
-python3.11 -m unittest discover -s tests -p 'test_kg*.py'
+python3 scripts/kg_run.py --rev HEAD --out build/kg-run
+python3 -m unittest discover -s tests -p 'test_kg*.py'
 ```
 
 Use a commit such as `a0bcbda1` in place of HEAD for a fixed input. Preserve the
@@ -35,8 +35,8 @@ separate research script, not part of this run; see [Optional Leiden sensitivity
 ## Explore without writing back
 
 ```sh
-python3.11 scripts/kg_explore.py --rev a0bcbda1 --target NE-02.8 --known NE-02.3 --out build/kg-study
-python3.11 scripts/kg_explore.py --rev a0bcbda1 --target CG-02 --out build/kg-boundary
+python3 scripts/kg_explore.py --rev a0bcbda1 --target NE-02.8 --known NE-02.3 --out build/kg-study
+python3 scripts/kg_explore.py --rev a0bcbda1 --target CG-02 --out build/kg-boundary
 ```
 
 * **Study path** follows every explicit `depends` branch at the requested level, prerequisites first.
@@ -68,10 +68,10 @@ relations need checking and also keeps prerequisite relations that have only tea
 
 ## Evidence export
 
-Run from the repository with Python 3.11 and Git.
+Run from the repository with Python 3.11+ and Git.
 
 ```sh
-python3.11 scripts/kg_export.py --rev HEAD --out build/kg-export
+python3 scripts/kg_export.py --rev HEAD --out build/kg-export
 ```
 
 Use a commit ID in place of `HEAD` to reproduce an earlier export. The exporter resolves

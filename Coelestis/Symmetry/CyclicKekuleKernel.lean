@@ -21,7 +21,7 @@ vanishes, propagate backwards: `a (i − 1) x (i − 1) = −b (i − 1) x i = 0
 **Not covered.** The assignment of a Hückel or Möbius sign pattern to a given stereochemical course
 (suprafacial or antarafacial), overlap, and electron repulsion.
 
-Catalogue id: SY-13. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: SY-13. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -34,35 +34,28 @@ open Finset
 theorem cyclic_zero_mode_eq_zero (m : ℕ) [NeZero m] (a b x : ZMod m → ℝ)
     (hReactant : ∀ i, a i ≠ 0) (hProduct : ∏ i, a i ≠ (-1) ^ m * ∏ i, b i)
     (hZero : ∀ i, a i * x i + b i * x (i + 1) = 0) : x = 0 := by
-  have hSome : ∃ i, x i = 0 := by
-    by_contra hNone
-    push_neg at hNone
-    have hX : ∏ i, x i ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hNone i
-    have hShift : ∏ i, x (i + 1) = ∏ i, x i := Equiv.prod_comp (Equiv.addRight (1 : ZMod m)) x
-    have hMul : (∏ i, a i) * ∏ i, x i = ((-1) ^ m * ∏ i, b i) * ∏ i, x i := by
-      calc (∏ i, a i) * ∏ i, x i = ∏ i, a i * x i := by rw [Finset.prod_mul_distrib]
-        _ = ∏ i, (-1) * (b i * x (i + 1)) := by
-          refine Finset.prod_congr rfl fun i _ => ?_
-          linarith [hZero i]
-        _ = (-1) ^ m * ((∏ i, b i) * ∏ i, x (i + 1)) := by
-          rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_const,
-            Finset.card_univ, ZMod.card]
-        _ = ((-1) ^ m * ∏ i, b i) * ∏ i, x i := by rw [hShift]; ring
-    exact hProduct (mul_right_cancel₀ hX hMul)
-  obtain ⟨i₀, h0⟩ := hSome
-  have hBack : ∀ k : ℕ, x (i₀ - (k : ZMod m)) = 0 := by
-    intro k
+  classical
+  by_contra hX
+  obtain ⟨j, hj⟩ : ∃ j, x j ≠ 0 := by
+    by_contra! h
+    exact hX (funext h)
+  have hStep (i : ZMod m) (hi : x i ≠ 0) : x (i + 1) ≠ 0 := by
+    intro h
+    have hz := hZero i
+    rw [h, mul_zero, add_zero] at hz
+    exact (mul_ne_zero (hReactant i) hi) hz
+  have hNat (k : ℕ) : x (j + (k : ZMod m)) ≠ 0 := by
     induction k with
-    | zero => simpa using h0
-    | succ k ih =>
-      have h := hZero (i₀ - ((k + 1 : ℕ) : ZMod m))
-      have e : i₀ - ((k + 1 : ℕ) : ZMod m) + 1 = i₀ - (k : ZMod m) := by push_cast; ring
-      rw [e, ih, mul_zero, add_zero] at h
-      exact (mul_eq_zero.mp h).resolve_left (hReactant _)
-  funext i
-  have h := hBack (i₀ - i).val
-  rw [ZMod.natCast_zmod_val] at h
-  simpa using h
+    | zero => simpa
+    | succ k ih => simpa [Nat.cast_succ, add_assoc] using hStep _ ih
+  have hAll (i : ZMod m) : x i ≠ 0 := by
+    simpa only [ZMod.natCast_zmod_val, add_comm j (i - j), sub_add_cancel] using hNat (i - j).val
+  have hEq (i : ZMod m) : a i * x i = (-b i) * x (i + 1) := by linarith [hZero i]
+  have hProd : (∏ i, a i * x i) = ∏ i, (-b i) * x (i + 1) :=
+    Finset.prod_congr rfl fun i _ => hEq i
+  have hShift : (∏ i, x (i + 1)) = ∏ i, x i := Equiv.prod_comp (Equiv.addRight (1 : ZMod m)) x
+  simp only [Finset.prod_mul_distrib, hShift, Finset.prod_neg, Finset.card_univ, ZMod.card] at hProd
+  exact hProduct (mul_right_cancel₀ (Finset.prod_ne_zero_iff.mpr fun i _ => hAll i) hProd)
 
 /-- Aromatic (allowed) case: positive integrals and an odd number `m` of bonds in each matching
 leave no zero mode for any bond strengths. -/
@@ -70,31 +63,32 @@ theorem cyclic_huckel_no_zero_mode_of_odd (m : ℕ) [NeZero m] (hOdd : Odd m)
     (a b x : ZMod m → ℝ) (hReactant : ∀ i, 0 < a i) (hProduct : ∀ i, 0 < b i)
     (hZero : ∀ i, a i * x i + b i * x (i + 1) = 0) : x = 0 := by
   refine cyclic_zero_mode_eq_zero m a b x (fun i => (hReactant i).ne') ?_ hZero
-  have hA : 0 < ∏ i, a i := Finset.prod_pos fun i _ => hReactant i
-  have hB : 0 < ∏ i, b i := Finset.prod_pos fun i _ => hProduct i
+  have ha : 0 < ∏ i, a i := Finset.prod_pos fun i _ => hReactant i
+  have hb : 0 < ∏ i, b i := Finset.prod_pos fun i _ => hProduct i
   rw [hOdd.neg_one_pow]
-  intro h
   linarith
 
 /-- Antiaromatic case: for even `m` and equal integrals the alternating vector is a zero mode. -/
 theorem cyclic_huckel_zero_mode_of_even (n : ℕ) [NeZero n] :
     ∃ x : ZMod (2 * n) → ℝ, x ≠ 0 ∧ ∀ i, 1 * x i + 1 * x (i + 1) = 0 := by
-  haveI : NeZero (2 * n) := ⟨by have hn := NeZero.ne n; omega⟩
-  refine ⟨fun i => if i.val % 2 = 0 then 1 else -1, ?_, ?_⟩
+  letI : NeZero (2 * n) := ⟨Nat.mul_ne_zero (by decide) (NeZero.ne n)⟩
+  let x (i : ZMod (2 * n)) : ℝ := (-1) ^ i.val
+  have hn : 1 < 2 * n := by have := NeZero.ne n; omega
+  letI : Fact (1 < 2 * n) := ⟨hn⟩
+  refine ⟨x, ?_, ?_⟩
   · intro h
-    have h0 := congrFun h 0
-    simp at h0
+    have hh := congrFun h 0
+    norm_num [x] at hh
   · intro i
-    have hParity : (i + 1).val % 2 = 0 ↔ ¬ i.val % 2 = 0 := by
-      rw [ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.add_mod_mod,
-        Nat.mod_mod_of_dvd _ (dvd_mul_right 2 n)]
-      constructor <;> intro h <;> omega
-    by_cases h : i.val % 2 = 0
-    · have h' : ¬ (i + 1).val % 2 = 0 := fun hc => (hParity.mp hc) h
-      simp only [if_pos h, if_neg h']
-      norm_num
-    · have h' : (i + 1).val % 2 = 0 := hParity.mpr h
-      simp only [if_neg h, if_pos h']
-      norm_num
+    simp only [one_mul, x, ZMod.val_add, ZMod.val_one]
+    have hAll : i.val < 2 * n := ZMod.val_lt i
+    by_cases h : i.val + 1 < 2 * n
+    · rw [Nat.mod_eq_of_lt h, pow_succ]
+      ring
+    · have hEq : i.val + 1 = 2 * n := by omega
+      rw [hEq, Nat.mod_self, pow_zero]
+      have hEven : (-1 : ℝ) ^ (2 * n) = 1 := by rw [pow_mul]; norm_num
+      rw [← hEq, pow_succ] at hEven
+      linarith
 
 end Coelestis.Symmetry

@@ -2,6 +2,8 @@ import DFT.Lattice.TDDFT.Dynamics
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Tactic
 
 /-!
 # DF-15 · Two potentials, one time-dependent density
@@ -16,7 +18,7 @@ time-independent (hence analytic) potentials kept.
 Mechanism: complex conjugation combined with a sign change on one sublattice maps the evolution
 in `v` to the evolution in `-v` for nearest-neighbour hopping on a bipartite graph. Only the
 two-site instance is formalized. The continuum Runge–Gross theorem is not affected.
-Catalogue id: DF-15. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: DF-15. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -36,50 +38,41 @@ noncomputable def dimerPath (s t : ℝ) : (Fin 2 → ℝ) × (Fin 2 → ℝ) :=
   (![Real.cos (5 * t), 0],
     ![-(3 * s / 5) * Real.sin (5 * t), -(4 / 5) * Real.sin (5 * t)])
 
-private theorem dimer_field (s t : ℝ) (hs : s ^ 2 = 1) :
-    schr dimerHopping dimerOcc ![3 * s, -(3 * s)] (dimerPath s t) =
-      (![-(5 * Real.sin (5 * t)), 0], ![-(3 * s * Real.cos (5 * t)), -(4 * Real.cos (5 * t))]) := by
-  refine Prod.ext ?_ ?_
-  · funext i
-    fin_cases i
-    · simp [schr, hamN, dimerHopping, dimerOcc, dimerPath, mulVec, dotProduct,
-        Fin.sum_univ_two, diagonal_apply]
-      linear_combination (-(9 / 5) * Real.sin (5 * t)) * hs
-    · simp [schr, hamN, dimerHopping, dimerOcc, dimerPath, mulVec, dotProduct,
-        Fin.sum_univ_two, diagonal_apply] <;> ring
-  · funext i
-    fin_cases i
-    · simp [schr, hamN, dimerHopping, dimerOcc, dimerPath, mulVec, dotProduct,
-        Fin.sum_univ_two, diagonal_apply] <;> ring
-    · simp [schr, hamN, dimerHopping, dimerOcc, dimerPath, mulVec, dotProduct,
-        Fin.sum_univ_two, diagonal_apply] <;> ring
-
 /-- The explicit path solves the lattice Schrödinger equation. -/
 theorem dimerPath_hasDerivAt (s t : ℝ) (hs : s ^ 2 = 1) :
     HasDerivAt (dimerPath s)
       (schr dimerHopping dimerOcc ![3 * s, -(3 * s)] (dimerPath s t)) t := by
-  have hInner : HasDerivAt (fun x : ℝ => 5 * x) 5 t := by
-    simpa using (hasDerivAt_id t).const_mul (5 : ℝ)
-  have hSin : HasDerivAt (fun x : ℝ => Real.sin (5 * x)) (Real.cos (5 * t) * 5) t := hInner.sin
-  have hCos : HasDerivAt (fun x : ℝ => Real.cos (5 * x)) (-Real.sin (5 * t) * 5) t := hInner.cos
-  rw [dimer_field s t hs]
-  refine HasDerivAt.prodMk ?_ ?_
-  · rw [hasDerivAt_pi]
+  have hc := Real.hasDerivAt_cos (5 * t)
+  have hsine := Real.hasDerivAt_sin (5 * t)
+  have hArgument : HasDerivAt (fun x : ℝ => 5 * x) 5 t := by
+    simpa using (hasDerivAt_id' t).const_mul 5
+  have hCos : HasDerivAt (fun x => Real.cos (5 * x)) (-5 * Real.sin (5 * t)) t := by
+    convert hc.comp t hArgument using 1 <;> first | rfl | ring
+  have hSin : HasDerivAt (fun x => Real.sin (5 * x)) (5 * Real.cos (5 * t)) t := by
+    convert hsine.comp t hArgument using 1 <;> first | rfl | ring
+  have hReal : HasDerivAt (fun x => (![Real.cos (5 * x), 0] : Fin 2 → ℝ))
+      ![-5 * Real.sin (5 * t), 0] t := by
+    apply hasDerivAt_pi.mpr
     intro i
     fin_cases i
-    · change HasDerivAt (fun x : ℝ => Real.cos (5 * x)) (-(5 * Real.sin (5 * t))) t
-      exact hCos.congr_deriv (by ring)
-    · change HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 t
-      exact hasDerivAt_const t 0
-  · rw [hasDerivAt_pi]
+    · exact hCos
+    · exact hasDerivAt_const t 0
+  have hImag : HasDerivAt
+      (fun x => (![-(3 * s / 5) * Real.sin (5 * x), -(4 / 5) * Real.sin (5 * x)] : Fin 2 → ℝ))
+      ![-3 * s * Real.cos (5 * t), -4 * Real.cos (5 * t)] t := by
+    apply hasDerivAt_pi.mpr
     intro i
     fin_cases i
-    · change HasDerivAt (fun x : ℝ => -(3 * s / 5) * Real.sin (5 * x))
-        (-(3 * s * Real.cos (5 * t))) t
-      exact (hSin.const_mul (-(3 * s / 5))).congr_deriv (by ring)
-    · change HasDerivAt (fun x : ℝ => -(4 / 5 : ℝ) * Real.sin (5 * x))
-        (-(4 * Real.cos (5 * t))) t
-      exact (hSin.const_mul (-(4 / 5 : ℝ))).congr_deriv (by ring)
+    · change HasDerivAt (fun x => -(3 * s / 5) * Real.sin (5 * x)) (-3 * s * Real.cos (5 * t)) t
+      convert hSin.const_mul (-(3 * s / 5)) using 1 <;> first | rfl | ring
+    · change HasDerivAt (fun x => -(4 / 5) * Real.sin (5 * x)) (-4 * Real.cos (5 * t)) t
+      convert hSin.const_mul (-(4 / 5)) using 1 <;> first | rfl | ring
+  convert hReal.prodMk hImag using 1
+  · rfl
+  · apply Prod.ext <;> funext i <;> fin_cases i <;>
+      simp [schr, hamN, dimerPath, dimerHopping, dimerOcc, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_two, Matrix.diagonal_apply] <;>
+      ring_nf <;> simp [hs] <;> ring
 
 /-- Same initial state and same density at all times for two potentials that do not differ by
 a constant. -/
@@ -90,18 +83,17 @@ theorem td_density_does_not_determine_potential :
       (∀ t, HasDerivAt ψ' (schr dimerHopping dimerOcc v' (ψ' t)) t) ∧
       (∀ t i, tdens dimerOcc (ψ t) i = tdens dimerOcc (ψ' t) i) ∧
       ¬ ∃ c : ℝ, ∀ i, v i - v' i = c := by
-  refine ⟨![3 * 1, -(3 * 1)], ![3 * (-1), -(3 * (-1))], dimerPath 1, dimerPath (-1), ?_,
-    fun t => dimerPath_hasDerivAt 1 t (by norm_num),
-    fun t => dimerPath_hasDerivAt (-1) t (by norm_num), ?_, ?_⟩
+  refine ⟨![3 * 1, -(3 * 1)], ![3 * (-1), -(3 * (-1))], dimerPath 1, dimerPath (-1),
+    ?_, fun t => dimerPath_hasDerivAt 1 t (by norm_num), fun t => dimerPath_hasDerivAt (-1) t (by norm_num),
+    ?_, ?_⟩
   · simp [dimerPath]
   · intro t i
-    fin_cases i <;>
-      simp [tdens, Qf, Nmat, dimerOcc, dimerPath, mulVec, dotProduct, Fin.sum_univ_two,
-        diagonal_apply] <;> ring
+    fin_cases i <;> simp [tdens, Qf, Nmat, dimerOcc, dimerPath, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_two, Matrix.diagonal_apply] <;> ring
   · rintro ⟨c, hc⟩
-    have h0 := hc 0
-    have h1 := hc 1
-    norm_num at h0 h1
+    have h₀ := hc 0
+    have h₁ := hc 1
+    norm_num at h₀ h₁
     linarith
 
 end Coelestis.DFT

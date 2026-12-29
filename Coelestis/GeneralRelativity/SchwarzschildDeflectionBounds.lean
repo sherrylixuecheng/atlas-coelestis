@@ -1,6 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
 import Mathlib.Tactic
 
 /-!
@@ -16,12 +19,13 @@ Let `r₀` be the closest approach and `ε = GM/(c² r₀)`. The first integral 
 Setting: the integral is the definition; the reduction from the geodesic is explained above and is
 not formalized. Proof sketch: `1 ≤ g ≤ 3/2`, `∫ g = 2`, and
 `1 + y ≤ (1 - 2y)^{-1/2} ≤ 1 + y + 3y²` for `0 ≤ y ≤ 1/4`.
-Catalogue id: GR-03. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: GR-03. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
 
-open Real Set
+open Real Set MeasureTheory
+
 open scoped Interval
 
 namespace Coelestis.GeneralRelativity
@@ -33,123 +37,119 @@ noncomputable def deflectionProfile (χ : ℝ) : ℝ := sin χ + 1 / (1 + sin χ
 noncomputable def schwarzschildDeflection (ε : ℝ) : ℝ :=
   2 * ∫ χ in (0 : ℝ)..π / 2, (1 / √(1 - 2 * (ε * deflectionProfile χ)) - 1)
 
-private theorem inv_sqrt_bounds {y : ℝ} (hy : 0 ≤ y) (hy' : y ≤ 1 / 4) :
-    1 + y ≤ 1 / √(1 - 2 * y) ∧ 1 / √(1 - 2 * y) ≤ 1 + y + 3 * y ^ 2 := by
-  have hPos : 0 < 1 - 2 * y := by linarith
-  have hRoot : 0 < √(1 - 2 * y) := Real.sqrt_pos.mpr hPos
-  have hSq : √(1 - 2 * y) ^ 2 = 1 - 2 * y := Real.sq_sqrt hPos.le
-  constructor
-  · rw [le_div_iff₀ hRoot]
-    by_contra! hLarge
-    have hSquare : 1 < ((1 + y) * √(1 - 2 * y)) ^ 2 := by nlinarith
-    rw [mul_pow, hSq] at hSquare
-    nlinarith [pow_nonneg hy 2, pow_nonneg hy 3]
-  · rw [div_le_iff₀ hRoot]
-    by_contra! hSmall
-    have hNonneg : 0 ≤ (1 + y + 3 * y ^ 2) * √(1 - 2 * y) := by positivity
-    have hSquare : ((1 + y + 3 * y ^ 2) * √(1 - 2 * y)) ^ 2 < 1 := by nlinarith
-    rw [mul_pow, hSq] at hSquare
-    have hExpand : (1 + y + 3 * y ^ 2) ^ 2 * (1 - 2 * y) =
-        1 + y ^ 2 * (3 - 8 * y - 3 * y ^ 2 - 18 * y ^ 3) := by ring
-    have hCube : y ^ 3 ≤ (1 / 4) ^ 3 := pow_le_pow_left₀ hy hy' 3
-    have hSquareBound : y ^ 2 ≤ (1 / 4) ^ 2 := pow_le_pow_left₀ hy hy' 2
-    have hBracket : 0 ≤ 3 - 8 * y - 3 * y ^ 2 - 18 * y ^ 3 := by
-      norm_num at hCube hSquareBound
-      linarith
-    have hProduct := mul_nonneg (sq_nonneg y) hBracket
-    rw [hExpand] at hSquare
-    linarith
-
-private theorem sin_mem {χ : ℝ} (hχ : χ ∈ Icc 0 (π / 2)) : 0 ≤ sin χ ∧ sin χ ≤ 1 :=
-  ⟨sin_nonneg_of_nonneg_of_le_pi hχ.1 (by linarith [hχ.2, pi_pos]), sin_le_one χ⟩
-
-private theorem profile_bounds {χ : ℝ} (hχ : χ ∈ Icc 0 (π / 2)) :
-    1 ≤ deflectionProfile χ ∧ deflectionProfile χ ≤ 3 / 2 := by
-  obtain ⟨hLow, hHigh⟩ := sin_mem hχ
-  have hDenom : 0 < 1 + sin χ := by linarith
-  have hEq : deflectionProfile χ = (1 + sin χ + sin χ ^ 2) / (1 + sin χ) := by
-    unfold deflectionProfile
-    field_simp
-    ring
-  rw [hEq]
-  constructor
-  · rw [le_div_iff₀ hDenom]
-    nlinarith
-  · rw [div_le_iff₀ hDenom]
-    nlinarith
-
-private theorem profile_continuousOn : ContinuousOn deflectionProfile (Icc 0 (π / 2)) := by
-  apply continuous_sin.continuousOn.add
-  apply continuousOn_const.div (continuous_const.add continuous_sin).continuousOn
-  intro χ hχ
-  have := (sin_mem hχ).1
-  positivity
-
 /-- The profile integrates to two, which gives Einstein's coefficient four. -/
 theorem integral_deflectionProfile : ∫ χ in (0 : ℝ)..π / 2, deflectionProfile χ = 2 := by
-  have hOrder : (0 : ℝ) ≤ π / 2 := by positivity
-  have hDeriv (χ : ℝ) (hχ : χ ∈ uIcc 0 (π / 2)) :
-      HasDerivAt (fun x => -cos x - cos x / (1 + sin x)) (deflectionProfile χ) χ := by
-    rw [uIcc_of_le hOrder] at hχ
-    have hDenom : 1 + sin χ ≠ 0 := by linarith [(sin_mem hχ).1]
-    have h := (hasDerivAt_cos χ).fun_neg.fun_sub
-      ((hasDerivAt_cos χ).fun_div ((hasDerivAt_sin χ).const_add 1) hDenom)
-    refine h.congr_deriv ?_
-    have hQuotient : (-sin χ * (1 + sin χ) - cos χ * cos χ) / (1 + sin χ) ^ 2 =
-        -(1 / (1 + sin χ)) := by
-      have hTrig : -sin χ * (1 + sin χ) - cos χ * cos χ = -(1 + sin χ) := by
-        linear_combination -(sin_sq_add_cos_sq χ)
-      rw [hTrig]
-      field_simp
-    rw [hQuotient]
+  have hπ : (0 : ℝ) ≤ π / 2 := by positivity
+  let F (t : ℝ) := -cos t - cos t / (1 + sin t)
+  have hDeriv (t : ℝ) (ht : t ∈ uIcc 0 (π / 2)) :
+      HasDerivAt F (deflectionProfile t) t := by
+    rw [uIcc_of_le hπ] at ht
+    have hs : 0 ≤ sin t := sin_nonneg_of_nonneg_of_le_pi ht.1 (by linarith [ht.2, pi_pos])
+    have hDen : 0 < 1 + sin t := by linarith
+    have hS : HasDerivAt (fun x => 1 + sin x) (cos t) t := by
+      exact ((hasDerivAt_sin t).const_add (1 : ℝ))
+    have hC := hasDerivAt_cos t
+    convert hC.neg.sub (hC.div hS hDen.ne') using 1
     unfold deflectionProfile
-    ring
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hDeriv
-    (ContinuousOn.intervalIntegrable (by rw [uIcc_of_le hOrder]; exact profile_continuousOn))]
-  norm_num
+    field_simp [hDen.ne']
+    nlinarith [sin_sq_add_cos_sq t]
+  have hIntegral : IntervalIntegrable deflectionProfile volume 0 (π / 2) := by
+    refine ContinuousOn.intervalIntegrable ?_
+    rw [uIcc_of_le hπ]
+    unfold deflectionProfile
+    apply continuous_sin.continuousOn.add
+    apply continuousOn_const.div (continuous_const.add continuous_sin).continuousOn
+    intro t ht
+    change 1 + sin t ≠ 0
+    have hs := sin_nonneg_of_nonneg_of_le_pi ht.1 (by linarith [ht.2, pi_pos])
+    linarith
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hDeriv hIntegral]
+  norm_num [F]
 
 /-- Einstein's value `4 ε` with an explicit second-order error for the exact deflection. -/
 theorem schwarzschildDeflection_bounds {ε : ℝ} (hWeak : ε ∈ Icc (0 : ℝ) (1 / 6)) :
     4 * ε ≤ schwarzschildDeflection ε ∧ schwarzschildDeflection ε ≤ 4 * ε + 18 * ε ^ 2 := by
-  have hOrder : (0 : ℝ) ≤ π / 2 := by positivity
-  have hSmall (χ : ℝ) (hχ : χ ∈ Icc 0 (π / 2)) :
-      0 ≤ ε * deflectionProfile χ ∧ ε * deflectionProfile χ ≤ 1 / 4 := by
-    obtain ⟨hLow, hHigh⟩ := profile_bounds hχ
+  have hπ : (0 : ℝ) ≤ π / 2 := by positivity
+  have hProfile (t : ℝ) (ht : t ∈ Icc 0 (π / 2)) : 1 ≤ deflectionProfile t ∧ deflectionProfile t ≤ 3 / 2 := by
+    have hs : 0 ≤ sin t := sin_nonneg_of_nonneg_of_le_pi ht.1 (by linarith [ht.2, pi_pos])
+    have hDen : 0 < 1 + sin t := by linarith
+    have hId : deflectionProfile t = (sin t ^ 2 + sin t + 1) / (1 + sin t) := by
+      unfold deflectionProfile
+      field_simp [hDen.ne'] <;> ring
+    rw [hId]
     constructor
-    · exact mul_nonneg hWeak.1 (by linarith)
-    · nlinarith [hWeak.1, hWeak.2]
-  have hProfile : IntervalIntegrable deflectionProfile MeasureTheory.volume 0 (π / 2) :=
-    ContinuousOn.intervalIntegrable (by rw [uIcc_of_le hOrder]; exact profile_continuousOn)
-  have hIntegrand : IntervalIntegrable
-      (fun χ => 1 / √(1 - 2 * (ε * deflectionProfile χ)) - 1)
-      MeasureTheory.volume 0 (π / 2) := by
-    apply ContinuousOn.intervalIntegrable
-    rw [uIcc_of_le hOrder]
-    apply ContinuousOn.sub _ continuousOn_const
-    apply continuousOn_const.div
-    · exact (continuousOn_const.sub
-        (continuousOn_const.mul (continuousOn_const.mul profile_continuousOn))).sqrt
-    · intro χ hχ
-      have h := (hSmall χ hχ).2
-      exact (Real.sqrt_pos.mpr (by linarith)).ne'
-  have hLower : ∫ χ in (0 : ℝ)..π / 2, ε * deflectionProfile χ ≤
-      ∫ χ in (0 : ℝ)..π / 2, (1 / √(1 - 2 * (ε * deflectionProfile χ)) - 1) := by
-    apply intervalIntegral.integral_mono_on hOrder (hProfile.const_mul ε) hIntegrand
-    intro χ hχ
-    obtain ⟨h0, h1⟩ := hSmall χ hχ
-    linarith [(inv_sqrt_bounds h0 h1).1]
-  have hUpper : ∫ χ in (0 : ℝ)..π / 2, (1 / √(1 - 2 * (ε * deflectionProfile χ)) - 1) ≤
-      ∫ χ in (0 : ℝ)..π / 2, (ε + 9 / 2 * ε ^ 2) * deflectionProfile χ := by
-    apply intervalIntegral.integral_mono_on hOrder hIntegrand (hProfile.const_mul _)
-    intro χ hχ
-    obtain ⟨h0, h1⟩ := hSmall χ hχ
-    obtain ⟨hLow, hHigh⟩ := profile_bounds hχ
-    have hSquare : deflectionProfile χ ^ 2 ≤ 3 / 2 * deflectionProfile χ := by nlinarith
-    have hScaled := mul_le_mul_of_nonneg_left hSquare (sq_nonneg ε)
-    have hBound := (inv_sqrt_bounds h0 h1).2
-    nlinarith
+    · rw [le_div_iff₀ hDen]
+      nlinarith [sq_nonneg (sin t)]
+    · rw [div_le_iff₀ hDen]
+      nlinarith [mul_nonneg (sub_nonneg.mpr (sin_le_one t)) (show 0 ≤ sin t + 1 / 2 by linarith)]
+  have hScalar (y : ℝ) (hy : 0 ≤ y) (hy1 : y ≤ 1 / 4) :
+      y ≤ 1 / √(1 - 2 * y) - 1 ∧ 1 / √(1 - 2 * y) - 1 ≤ y + 3 * y ^ 2 := by
+    let s := √(1 - 2 * y)
+    have hs : 0 < s := Real.sqrt_pos.mpr (by linarith)
+    have hSq : s ^ 2 = 1 - 2 * y := Real.sq_sqrt (by linarith)
+    have hLowSq : ((1 + y) * s) ^ 2 ≤ (1 : ℝ) ^ 2 := by
+      rw [mul_pow, hSq]
+      nlinarith [mul_nonneg (sq_nonneg y) hy]
+    have hLow := (sq_le_sq₀ (by positivity) (by norm_num)).mp hLowSq
+    have hY2 : y ^ 2 ≤ (1 / 4 : ℝ) ^ 2 := by gcongr
+    have hY3 : y ^ 3 ≤ (1 / 4 : ℝ) ^ 3 := by gcongr
+    have hB : 0 ≤ 3 - 8 * y - 3 * y ^ 2 - 18 * y ^ 3 := by linarith
+    have hHighSq : (1 : ℝ) ^ 2 ≤ ((1 + y + 3 * y ^ 2) * s) ^ 2 := by
+      rw [mul_pow, hSq]
+      nlinarith only [mul_nonneg (sq_nonneg y) hB]
+    have hHigh := (sq_le_sq₀ (by norm_num) (by positivity)).mp hHighSq
+    change y ≤ 1 / s - 1 ∧ 1 / s - 1 ≤ y + 3 * y ^ 2
+    constructor
+    · have h := (le_div_iff₀ hs).mpr hLow
+      linarith
+    · have h := (div_le_iff₀ hs).mpr hHigh
+      linarith
+  let f (t : ℝ) := 1 / √(1 - 2 * (ε * deflectionProfile t)) - 1
+  let l (t : ℝ) := ε * deflectionProfile t
+  let u (t : ℝ) := (ε + 9 / 2 * ε ^ 2) * deflectionProfile t
+  have hProfileCont : ContinuousOn deflectionProfile (Icc 0 (π / 2)) := by
+    unfold deflectionProfile
+    apply continuous_sin.continuousOn.add
+    apply continuousOn_const.div (continuous_const.add continuous_sin).continuousOn
+    intro t ht
+    change 1 + sin t ≠ 0
+    have hs := sin_nonneg_of_nonneg_of_le_pi ht.1 (by linarith [ht.2, pi_pos])
+    linarith
+  have hY (t : ℝ) (ht : t ∈ Icc 0 (π / 2)) :
+      0 ≤ ε * deflectionProfile t ∧ ε * deflectionProfile t ≤ 1 / 4 := by
+    have hg := hProfile t ht
+    exact ⟨mul_nonneg hWeak.1 (by linarith), by
+      have h := mul_le_mul hWeak.2 hg.2 (show 0 ≤ deflectionProfile t by linarith) (by norm_num)
+      linarith⟩
+  have hFCont : ContinuousOn f (Icc 0 (π / 2)) := by
+    unfold f
+    refine (continuousOn_const.div ?_ ?_).sub continuousOn_const
+    · exact continuous_sqrt.comp_continuousOn
+        (continuousOn_const.sub (continuousOn_const.mul (continuousOn_const.mul hProfileCont)))
+    · intro t ht
+      exact (Real.sqrt_pos.mpr (by linarith [(hY t ht).2])).ne'
+  have hFInt : IntervalIntegrable f volume 0 (π / 2) :=
+    hFCont.intervalIntegrable_of_Icc hπ
+  have hLInt : IntervalIntegrable l volume 0 (π / 2) :=
+    (continuousOn_const.mul hProfileCont).intervalIntegrable_of_Icc hπ
+  have hUInt : IntervalIntegrable u volume 0 (π / 2) :=
+    (continuousOn_const.mul hProfileCont).intervalIntegrable_of_Icc hπ
+  have hLower := intervalIntegral.integral_mono_on hπ hLInt hFInt
+    (fun t ht => (hScalar _ (hY t ht).1 (hY t ht).2).1)
+  have hUpper := intervalIntegral.integral_mono_on hπ hFInt hUInt (fun t ht => by
+    have hg := hProfile t ht
+    have h := (hScalar _ (hY t ht).1 (hY t ht).2).2
+    have hg2 : deflectionProfile t ^ 2 ≤ 3 / 2 * deflectionProfile t := by
+      nlinarith [mul_le_mul_of_nonneg_right hg.2 (show 0 ≤ deflectionProfile t by linarith)]
+    have hTail := mul_le_mul_of_nonneg_left hg2 (sq_nonneg ε)
+    change 1 / √(1 - 2 * (ε * deflectionProfile t)) - 1 ≤ _
+    unfold u
+    nlinarith only [h, hTail])
+  unfold l at hLower
+  unfold u at hUpper
   rw [intervalIntegral.integral_const_mul, integral_deflectionProfile] at hLower hUpper
-  unfold schwarzschildDeflection
+  change 4 * ε ≤ 2 * (∫ t in (0 : ℝ)..π / 2, f t) ∧
+    2 * (∫ t in (0 : ℝ)..π / 2, f t) ≤ 4 * ε + 18 * ε ^ 2
   constructor <;> linarith
 
 end Coelestis.GeneralRelativity

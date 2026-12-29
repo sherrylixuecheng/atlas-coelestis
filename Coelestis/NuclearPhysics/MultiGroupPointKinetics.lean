@@ -1,6 +1,9 @@
 import Englib.Resources.Nuclear.PointKinetics
+
 import Mathlib.Analysis.Calculus.MeanValue
+
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
 import Mathlib.Tactic
 
 /-!
@@ -20,30 +23,16 @@ Proof sketch: for a root `ω` the combination `n + Σ λ_i C_i/(ω + λ_i)` has 
 itself. The rows of these combinations and the columns of mode vectors are biorthogonal with
 positive diagonal, so the two square matrices are inverse to each other up to that diagonal.
 
-Catalogue id: NP-15. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: NP-15. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
 
 namespace Coelestis.NuclearPhysics
 
-open Englib.Nuclear
+open Englib.Nuclear Matrix
 
 variable {ι : Type} [Fintype ι]
-
-private theorem exponential_mode_unique (ω : ℝ) (u : ℝ → ℝ)
-    (hu : ∀ t, HasDerivAt u (ω * u t) t) (t : ℝ) : u t = u 0 * Real.exp (ω * t) := by
-  have hv : ∀ s, HasDerivAt (fun y => u y * Real.exp (-(ω * y))) 0 s := by
-    intro s
-    have he : HasDerivAt (fun y => Real.exp (-(ω * y))) (Real.exp (-(ω * s)) * -(ω * 1)) s :=
-      ((hasDerivAt_id' (x := s)).const_mul ω).fun_neg.exp
-    exact ((hu s).fun_mul he).congr_deriv (by ring)
-  have hdiff : Differentiable ℝ (fun y => u y * Real.exp (-(ω * y))) :=
-    fun s => (hv s).differentiableAt
-  have hconst := is_const_of_deriv_eq_zero hdiff (fun s => (hv s).deriv) t 0
-  simp only [mul_zero, neg_zero, Real.exp_zero, mul_one] at hconst
-  rw [Real.exp_neg, mul_inv_eq_iff_eq_mul₀ (Real.exp_pos _).ne'] at hconst
-  exact hconst
 
 /-- The left mode functional evolves by a single exponential. -/
 theorem delayed_left_mode_hasDerivAt (D : Delayed ι) {ρ ω : ℝ} (hRoot : D.inhour ω = ρ)
@@ -52,49 +41,57 @@ theorem delayed_left_mode_hasDerivAt (D : Delayed ι) {ρ ω : ℝ} (hRoot : D.i
     (hC : ∀ i t, HasDerivAt (C i) (D.β i / D.Λ * n t - D.decay i * C i t) t) (t : ℝ) :
     HasDerivAt (fun s => n s + ∑ i, D.decay i / (ω + D.decay i) * C i s)
       (ω * (n t + ∑ i, D.decay i / (ω + D.decay i) * C i t)) t := by
-  have hΛ := D.Λ_pos.ne'
-  have hSum := HasDerivAt.fun_sum (u := Finset.univ)
-    (fun i _ => (hC i t).const_mul (D.decay i / (ω + D.decay i)))
-  refine ((hn t).fun_add hSum).congr_deriv ?_
-  have hTerm : ∀ i, D.decay i / (ω + D.decay i) * (D.β i / D.Λ * n t - D.decay i * C i t) =
-      (D.β i - D.β i * (ω / (ω + D.decay i))) / D.Λ * n t +
-        (ω * (D.decay i / (ω + D.decay i) * C i t) - D.decay i * C i t) := by
-    intro i
-    have h := hPole i
-    field_simp
-    ring
   have hBalance : (ρ - D.total) / D.Λ +
-      ∑ i, (D.β i - D.β i * (ω / (ω + D.decay i))) / D.Λ = ω := by
-    rw [← Finset.sum_div, Finset.sum_sub_distrib, ← hRoot]
-    unfold Delayed.inhour Delayed.total
-    field_simp
-    ring
-  simp only [hTerm]
-  rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_sub_distrib, ← Finset.mul_sum]
-  linear_combination (n t) * hBalance
+      ∑ i, (D.decay i / (ω + D.decay i)) * (D.β i / D.Λ) = ω := by
+    rw [← hRoot, Delayed.inhour, Delayed.total, add_sub_assoc, ← Finset.sum_sub_distrib,
+      add_div, mul_div_cancel_left₀ _ D.Λ_pos.ne', Finset.sum_div,
+      add_assoc, ← Finset.sum_add_distrib]
+    rw [Finset.sum_eq_zero]
+    · ring
+    · intro i hi
+      field_simp [hPole i, D.Λ_pos.ne']
+      <;> ring
+  have hSum := HasDerivAt.sum (u := Finset.univ) fun i _ =>
+    (hC i t).const_mul (D.decay i / (ω + D.decay i))
+  have hDer := (hn t).add hSum
+  rw [show (n + ∑ i, fun y => D.decay i / (ω + D.decay i) * C i y) =
+      (fun s => n s + ∑ i, D.decay i / (ω + D.decay i) * C i s) by
+    funext x
+    simp only [Pi.add_apply, Finset.sum_apply]] at hDer
+  refine hDer.congr_deriv ?_
+  calc
+    _ = ((ρ - D.total) / D.Λ) * n t +
+        ((∑ i, (D.decay i / (ω + D.decay i)) * (D.β i / D.Λ) * n t) +
+        ∑ i, ω * (D.decay i / (ω + D.decay i) * C i t)) := by
+      rw [add_assoc, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i hi
+      field_simp [hPole i, D.Λ_pos.ne']
+      <;> ring
+    _ = _ := by
+      rw [← add_assoc, ← Finset.sum_mul, ← add_mul, hBalance, mul_add, Finset.mul_sum]
 
 /-- Biorthogonality of left and right mode vectors at two distinct inhour roots. -/
 theorem delayed_modes_biorthogonal (D : Delayed ι) {ω ω' : ℝ} (hSame : D.inhour ω = D.inhour ω')
     (hNe : ω ≠ ω') (hPole : ∀ i, ω + D.decay i ≠ 0) (hPole' : ∀ i, ω' + D.decay i ≠ 0) :
     1 + ∑ i, D.decay i / (ω + D.decay i) * (D.β i / (D.Λ * (ω' + D.decay i))) = 0 := by
-  have hΛ := D.Λ_pos.ne'
-  have hTerm : ∀ i, D.β i * (ω / (ω + D.decay i)) - D.β i * (ω' / (ω' + D.decay i)) =
-      (ω - ω') * D.Λ * (D.decay i / (ω + D.decay i) * (D.β i / (D.Λ * (ω' + D.decay i)))) := by
-    intro i
-    have h := hPole i
-    have h' := hPole' i
-    field_simp
-    ring
-  have hDiff : (ω - ω') * D.Λ *
-      (1 + ∑ i, D.decay i / (ω + D.decay i) * (D.β i / (D.Λ * (ω' + D.decay i)))) = 0 := by
-    have hSum : (∑ i, D.β i * (ω / (ω + D.decay i))) - ∑ i, D.β i * (ω' / (ω' + D.decay i)) =
-        (ω - ω') * D.Λ *
-          ∑ i, D.decay i / (ω + D.decay i) * (D.β i / (D.Λ * (ω' + D.decay i))) := by
-      rw [← Finset.sum_sub_distrib, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun i _ => hTerm i
-    unfold Delayed.inhour at hSame
-    linear_combination hSame - hSum
-  exact (mul_eq_zero.mp hDiff).resolve_left (mul_ne_zero (sub_ne_zero.mpr hNe) hΛ)
+  unfold Delayed.inhour at hSame
+  have hEq : (ω - ω') * D.Λ *
+      (1 + ∑ i, D.decay i / (ω + D.decay i) * (D.β i / (D.Λ * (ω' + D.decay i)))) =
+      (D.Λ * ω + ∑ i, D.β i * (ω / (ω + D.decay i))) -
+        (D.Λ * ω' + ∑ i, D.β i * (ω' / (ω' + D.decay i))) := by
+    rw [mul_add, mul_one, Finset.mul_sum]
+    rw [show ∀ a b c d : ℝ, a + b - (c + d) = (a - c) + (b - d) by intros; ring,
+      ← Finset.sum_sub_distrib]
+    congr 1
+    · ring
+    · apply Finset.sum_congr rfl
+      intro i hi
+      field_simp [D.Λ_pos.ne', hPole i, hPole' i]
+      <;> ring
+  have hZero : _ = (0 : ℝ) := hEq.trans (sub_eq_zero.mpr hSame)
+  exact (mul_eq_zero.mp hZero).resolve_left (mul_ne_zero (sub_ne_zero.mpr hNe) D.Λ_pos.ne')
 
 /-- Every solution is a combination of the inhour modes when a full set of simple roots is given. -/
 theorem delayed_general_solution [DecidableEq ι] (D : Delayed ι) {ρ : ℝ} (ω : Option ι → ℝ)
@@ -104,78 +101,72 @@ theorem delayed_general_solution [DecidableEq ι] (D : Delayed ι) {ρ : ℝ} (�
     (hC : ∀ i t, HasDerivAt (C i) (D.β i / D.Λ * n t - D.decay i * C i t) t) :
     ∃ A : Option ι → ℝ, ∀ t, n t = ∑ a, A a * Real.exp (ω a * t) ∧
       ∀ i, C i t = ∑ a, A a * (D.β i / (D.Λ * (ω a + D.decay i))) * Real.exp (ω a * t) := by
-  let L : Matrix (Option ι) (Option ι) ℝ := Matrix.of fun a s =>
-    Option.elim s 1 (fun i => D.decay i / (ω a + D.decay i))
-  let M : Matrix (Option ι) (Option ι) ℝ := Matrix.of fun s a =>
-    Option.elim s 1 (fun i => D.β i / (D.Λ * (ω a + D.decay i)))
-  let N : Option ι → ℝ := fun a =>
-    1 + ∑ i, D.decay i / (ω a + D.decay i) * (D.β i / (D.Λ * (ω a + D.decay i)))
-  let y : ℝ → Option ι → ℝ := fun t s => Option.elim s (n t) (fun i => C i t)
-  have hN : ∀ a, N a ≠ 0 := by
-    intro a
-    have hNonneg : 0 ≤ ∑ i, D.decay i / (ω a + D.decay i) *
-        (D.β i / (D.Λ * (ω a + D.decay i))) := by
-      refine Finset.sum_nonneg fun i _ => ?_
-      have hEq : D.decay i / (ω a + D.decay i) * (D.β i / (D.Λ * (ω a + D.decay i))) =
-          D.decay i * D.β i / (D.Λ * (ω a + D.decay i) ^ 2) := by
-        rw [div_mul_div_comm]
-        congr 1
-        ring
-      rw [hEq]
-      exact div_nonneg (mul_nonneg (D.decay_pos i).le (D.β_nonneg i))
-        (mul_nonneg D.Λ_pos.le (sq_nonneg _))
-    exact (add_pos_of_pos_of_nonneg one_pos hNonneg).ne'
-  have hLM : L * M = Matrix.diagonal N := by
-    ext a b
-    rw [Matrix.mul_apply, Fintype.sum_option]
-    change 1 * 1 + ∑ i, D.decay i / (ω a + D.decay i) * (D.β i / (D.Λ * (ω b + D.decay i))) = _
-    by_cases hab : a = b
-    · subst hab
-      rw [Matrix.diagonal_apply_eq, one_mul]
-    · rw [Matrix.diagonal_apply_ne _ hab, one_mul]
+  let L : Matrix (Option ι) (Option ι) ℝ := fun a i =>
+    i.elim 1 (fun j => D.decay j / (ω a + D.decay j))
+  let R : Matrix (Option ι) (Option ι) ℝ := fun i a =>
+    i.elim 1 (fun j => D.β j / (D.Λ * (ω a + D.decay j)))
+  let g (a : Option ι) : ℝ := 1 + ∑ i, D.decay i / (ω a + D.decay i) *
+    (D.β i / (D.Λ * (ω a + D.decay i)))
+  have hg (a : Option ι) : 0 < g a := by
+    apply add_pos_of_pos_of_nonneg zero_lt_one
+    apply Finset.sum_nonneg
+    intro i hi
+    rw [show D.decay i / (ω a + D.decay i) * (D.β i / (D.Λ * (ω a + D.decay i))) =
+        D.decay i * D.β i / (D.Λ * (ω a + D.decay i)^2) by
+      field_simp [D.Λ_pos.ne', hPole a i] <;> ring]
+    exact div_nonneg (mul_nonneg (D.decay_pos i).le (D.β_nonneg i))
+      (mul_nonneg D.Λ_pos.le (sq_nonneg _))
+  have hLR : L * R = Matrix.diagonal g := by
+    apply Matrix.ext
+    intro a b
+    rw [Matrix.mul_apply]
+    simp only [Fintype.sum_option, L, R, Option.elim, one_mul]
+    by_cases h : a = b
+    · subst b
+      simp [g]
+    · rw [Matrix.diagonal_apply_ne _ h]
       exact delayed_modes_biorthogonal D ((hRoot a).trans (hRoot b).symm)
-        (fun h => hab (hInj h)) (hPole a) (hPole b)
-  have hRight : L * (M * Matrix.diagonal (fun a => (N a)⁻¹)) = 1 := by
-    rw [← Matrix.mul_assoc, hLM, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-    congr 1
+        (fun h' => h (hInj h')) (hPole a) (hPole b)
+  let W := Matrix.diagonal (fun a => (g a)⁻¹) * L
+  have hWR : W * R = 1 := by
+    dsimp [W]
+    rw [mul_assoc, hLR, Matrix.diagonal_mul_diagonal]
+    simp [inv_mul_cancel₀ (hg _).ne', Matrix.diagonal_one]
+  have hRW : R * W = 1 := mul_eq_one_comm.mp hWR
+  let state (t : ℝ) (i : Option ι) := i.elim (n t) (fun j => C j t)
+  let F (a : Option ι) (t : ℝ) := n t + ∑ i, D.decay i / (ω a + D.decay i) * C i t
+  have hMode (a : Option ι) (t : ℝ) : F a t = F a 0 * Real.exp (ω a * t) := by
+    let H (s : ℝ) := F a s * Real.exp (-(ω a * s))
+    have hH (s : ℝ) : HasDerivAt H 0 s := by
+      have hx := delayed_left_mode_hasDerivAt D (hRoot a) (hPole a) n C hn hC s
+      have hy := (((hasDerivAt_id s).const_mul (ω a)).neg).exp
+      convert hx.mul hy using 1
+      · rfl
+      · change (0 : ℝ) = _
+        simp only [id_eq]
+        ring
+    have hConst := is_const_of_deriv_eq_zero (fun s => (hH s).differentiableAt)
+      (fun s => (hH s).deriv) t 0
+    change F a t * Real.exp (-(ω a * t)) = F a 0 * Real.exp (-(ω a * 0)) at hConst
+    rw [mul_zero, neg_zero, Real.exp_zero, mul_one, Real.exp_neg, ← div_eq_mul_inv] at hConst
+    exact (div_eq_iff (Real.exp_pos _).ne').mp hConst
+  let A (a : Option ι) := F a 0 / g a
+  have hW (t : ℝ) : W *ᵥ state t = fun a => A a * Real.exp (ω a * t) := by
     funext a
-    exact mul_inv_cancel₀ (hN a)
-  have hLeft : M * Matrix.diagonal (fun a => (N a)⁻¹) * L = 1 := mul_eq_one_comm.mp hRight
-  have hMode : ∀ a t, (n t + ∑ i, D.decay i / (ω a + D.decay i) * C i t) =
-      (n 0 + ∑ i, D.decay i / (ω a + D.decay i) * C i 0) * Real.exp (ω a * t) := fun a t =>
-    exponential_mode_unique (ω a) (fun s => n s + ∑ i, D.decay i / (ω a + D.decay i) * C i s)
-      (delayed_left_mode_hasDerivAt D (hRoot a) (hPole a) n C hn hC) t
-  let A : Option ι → ℝ := fun a =>
-    (N a)⁻¹ * (n 0 + ∑ i, D.decay i / (ω a + D.decay i) * C i 0)
-  have hState : ∀ t s, y t s = ∑ a, M s a * (A a * Real.exp (ω a * t)) := by
-    intro t s
-    have hVec : Matrix.mulVec L (y t) = fun a =>
-        n t + ∑ i, D.decay i / (ω a + D.decay i) * C i t := by
-      funext a
-      change ∑ s', L a s' * y t s' = _
-      rw [Fintype.sum_option]
-      change 1 * n t + ∑ i, D.decay i / (ω a + D.decay i) * C i t = _
-      rw [one_mul]
-    have hInv : y t = Matrix.mulVec (M * Matrix.diagonal (fun a => (N a)⁻¹))
-        (Matrix.mulVec L (y t)) := by
-      rw [Matrix.mulVec_mulVec, hLeft, Matrix.one_mulVec]
-    rw [hVec] at hInv
-    have hAt := congrFun hInv s
-    rw [hAt]
-    change ∑ a, (M * Matrix.diagonal (fun a => (N a)⁻¹)) s a *
-      (n t + ∑ i, D.decay i / (ω a + D.decay i) * C i t) = _
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Matrix.mul_diagonal, hMode a t]
-    change M s a * (N a)⁻¹ * _ = M s a * ((N a)⁻¹ * _ * Real.exp (ω a * t))
+    dsimp [W]
+    rw [← Matrix.mulVec_mulVec, Matrix.mulVec_diagonal]
+    simp only [Matrix.mulVec, dotProduct, Fintype.sum_option, state, L, Option.elim, one_mul]
+    change (g a)⁻¹ * F a t = _
+    rw [hMode]
+    simp only [A, div_eq_mul_inv]
     ring
+  have hState (t : ℝ) : state t = R *ᵥ (fun a => A a * Real.exp (ω a * t)) := by
+    rw [← hW, Matrix.mulVec_mulVec, hRW, Matrix.one_mulVec]
   refine ⟨A, fun t => ⟨?_, fun i => ?_⟩⟩
-  · have h := hState t none
-    change n t = ∑ a, 1 * (A a * Real.exp (ω a * t)) at h
-    simpa only [one_mul] using h
-  · have h := hState t (some i)
-    change C i t = ∑ a, D.β i / (D.Λ * (ω a + D.decay i)) * (A a * Real.exp (ω a * t)) at h
-    rw [h]
-    exact Finset.sum_congr rfl fun a _ => by ring
+  · have h := congrFun (hState t) none
+    simpa only [state, R, Matrix.mulVec, dotProduct, Option.elim, one_mul] using h
+  · have h := congrFun (hState t) (some i)
+    simpa only [state, R, Matrix.mulVec, dotProduct, Option.elim, mul_assoc, mul_left_comm] using h
 
 /-- Two groups with the same decay constant `lam` and fraction `β`: `n = 0`,
 `C₁ = e^{-lam t}`, `C₂ = -e^{-lam t}` solves the kinetics equations at every reactivity. Every
@@ -189,11 +180,17 @@ theorem repeated_decay_silent_mode (Λ β lam ρ : ℝ) :
       (∀ t : ℝ, HasDerivAt (fun s : ℝ => -Real.exp (-lam * s))
         (β / Λ * 0 - lam * -Real.exp (-lam * t)) t) ∧
       ∀ t : ℝ, Real.exp (-lam * t) ≠ 0 := by
-  have hExp : ∀ t : ℝ, HasDerivAt (fun s : ℝ => Real.exp (-lam * s))
-      (Real.exp (-lam * t) * (-lam * 1)) t := fun t => ((hasDerivAt_id' t).const_mul (-lam)).exp
+  have dExp (t : ℝ) :
+      HasDerivAt (fun s : ℝ => Real.exp (-lam * s)) (-lam * Real.exp (-lam * t)) t := by
+    convert ((hasDerivAt_id t).const_mul (-lam)).exp using 1
+    · rfl
+    · simp only [id_eq, mul_one]
+      ring
   refine ⟨fun t => ?_, fun t => ?_, fun t => ?_, fun t => (Real.exp_pos _).ne'⟩
-  · exact (hasDerivAt_const t (0 : ℝ)).congr_deriv (by ring)
-  · exact (hExp t).congr_deriv (by ring)
-  · exact (hExp t).fun_neg.congr_deriv (by ring)
+  · simpa using hasDerivAt_const t (0 : ℝ)
+  · convert dExp t using 1
+    ring
+  · convert (dExp t).neg using 1
+    ring
 
 end Coelestis.NuclearPhysics

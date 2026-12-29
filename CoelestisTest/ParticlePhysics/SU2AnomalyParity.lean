@@ -51,4 +51,15 @@ example : (∏ i ∈ Finset.range 2, (-1 : ℤ) ^ su2QuadraticIndex (4 * i + 1))
 example : (∏ _i ∈ Finset.range 3, (-1 : ℤ) ^ su2QuadraticIndex 1) ≠ 1 := fun h =>
   absurd ((su2_doublet_sign_eq_one_iff 3).1 h) (by decide)
 
+/-! ## PP-35.5 (PP-12 restore) -/
+
+/-- Three generations: four doublets each, trivial sign. -/
+example : (∏ s ∈ (Finset.univ : Finset (Fin 3 × (Fin 3 ⊕ Fin 3 ⊕ Fin 3 ⊕ Unit ⊕ Unit))),
+    (-1 : ℤ) ^ su2QuadraticIndex (smDoubledIsospin s.2)) = 1 :=
+  (sm_generations_su2_doublet_count_sign 3).2
+
+/-- Known answer: without the lepton doublet the three quark-colour doublets give sign `−1`. -/
+example : (∏ c : Fin 3, (-1 : ℤ) ^ su2QuadraticIndex (smDoubledIsospin (Sum.inl c))) = -1 := by
+  decide
+
 end Coelestis.ParticlePhysics

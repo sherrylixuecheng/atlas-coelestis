@@ -1,4 +1,5 @@
 import Coelestis.CondensedMatter.LandauFermiLiquid
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # CD-97 · Tests for the Landau Fermi-liquid relations
@@ -111,5 +112,49 @@ example (N0 dμ : ℝ) (hdμ : dμ ≠ 0) :
     (by ring) (by ring)
     (by norm_num [landauF0, fermiSurfaceAverage])
     (by norm_num [landauF0, fermiSurfaceAverage])
+
+-- ==== appended: R-LEDGER-F (Claude Opus 5.5 medium, 2026-12-25) ====
+
+section FunkHeckeTests
+
+open Real
+open scoped InnerProductSpace
+
+private noncomputable abbrev e₁ : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1
+private noncomputable abbrev e₂ : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 1 1
+private noncomputable abbrev e₃ : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 2 1
+
+private theorem h31 : ⟪e₃, e₁⟫_ℝ = 0 := by simp [EuclideanSpace.inner_single_left]
+private theorem h32 : ⟪e₃, e₂⟫_ℝ = 0 := by simp [EuclideanSpace.inner_single_left]
+private theorem h33 : ‖e₃‖ = 1 := by simp
+
+/-- CD-97.7 known answer: for `F(x) = x`, `∫_{S²} (p̂·q) q dΩ = (4π/3) p̂` (the frame is the
+standard basis of `ℝ³`, `p̂ = e₃`). -/
+example : sphereIntegral e₁ e₂ e₃ (fun q => ⟪e₃, q⟫_ℝ • q) = (4 * π / 3) • e₃ := by
+  have h := funkHecke_first h31 h32 h33 (F := fun x => x) continuous_id
+  have hint : (∫ x in (-1 : ℝ)..1, x * x) = 2 / 3 := by
+    have e : (fun x : ℝ => x * x) = fun x => x ^ 2 := by funext x; ring
+    rw [e, integral_pow]; norm_num
+  rw [h, hint]
+  congr 1
+  ring
+
+/-- CD-97.7 known answer: an isotropic weight `F ≡ 1` gives zero net vector, `∫_{S²} q dΩ = 0`. -/
+example : sphereIntegral e₁ e₂ e₃ (fun q => (1 : ℝ) • q) = 0 := by
+  have h := funkHecke_first h31 h32 h33 (F := fun _ => 1) continuous_const
+  simp only [one_mul, integral_id] at h
+  rw [h]
+  norm_num
+
+/-- CD-97.9 non-vacuity: `m = p_F = 1`, `m* = 2`, `Fˢ(x) = 3x` satisfy the vector Galilean relation
+in `ℝ³`, and the theorem gives `m*/m = 2`. -/
+example : (2 : ℝ) / 1 = 1 + landauF1 (fun x => 3 * x) / 3 := by
+  have hvec := backflow_vector_average h31 h32 h33 (Fs := fun x => 3 * x) (by fun_prop)
+  beta_reduce at hvec
+  refine effectiveMass_vector_galilean h31 h32 h33 1 2 1 (by fun_prop) one_pos two_pos one_pos ?_
+  rw [hvec, average_three_mul_sq, smul_smul, ← add_smul]
+  norm_num
+
+end FunkHeckeTests
 
 end Coelestis.CondensedMatter.LandauFermiLiquidTest

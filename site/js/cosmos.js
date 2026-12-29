@@ -9,7 +9,7 @@ window.Cosmos=(()=>{
     case:['特例','Special case'],broader:['推广','Generalization'],
     target:['近似对象','Target'],model:['近似模型','Approximation'],equal:['等价','Equivalent']
   };
-  const {companions,titles}=OrbitData;
+  const {companions}=OrbitData;
   const indexed=new Map();
   let root,chosen;
   function families(th){
@@ -26,7 +26,7 @@ window.Cosmos=(()=>{
     }));
     for(const id of root.depends||[]){
       const entry=indexed.get(id);
-      if(entry)items.push({title:id,label:tr('前置命题','Prerequisite'),description:entry.prop.name,href:source(entry.prop),prior:true});
+      if(entry)items.push({title:id,label:tr('前置命题','Prerequisite'),description:Atlas.propositionTitle(entry.prop,tr),href:source(entry.prop),prior:true});
     }
     const current=items[chosen];
     const link=(href,text)=>`<a target="_blank" rel="noopener" href="${esc(href)}">${esc(text)} ↗</a>`;
@@ -42,7 +42,7 @@ window.Cosmos=(()=>{
       <ellipse cx="50" cy="50" rx="35" ry="37"/><ellipse cx="50" cy="50" rx="34" ry="36"/>
       <ellipse cx="50" cy="50" rx="24" ry="25"/></svg>${orbs.join('')}
       <button class="co-sun" data-to="proof"><i></i>${esc(root.id)}<small>${tr('证明网络','Proof network')}</small></button></div>
-      <footer class="co-caption" aria-live="polite"><h2 id="planet-title">${esc(tr(titles[root.id]||root.name,root.name))}</h2>
+      <footer class="co-caption" aria-live="polite"><h2 id="planet-title">${esc(Atlas.propositionTitle(root,tr))}</h2>
       <div>${current?esc(current.description):tr('选择轨道上的星体查看内容，点中央恒星追溯证明。','Select an orbiting body to read it, or the star to trace its proof.')}</div>
       <div>${link(source(root),tr('中心命题','Central proposition'))}
       ${current?' · '+link(current.href,current.label):''}

@@ -1,5 +1,4 @@
 import CoelestisStatements.Microstructure.GrooveKernelProfile
-import Mathlib
 
 /-!
 # MK-22 · Half-line mass and symmetry of the groove kernel

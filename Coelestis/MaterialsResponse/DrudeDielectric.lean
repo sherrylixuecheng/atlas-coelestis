@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Complex.Basic
+import Coelestis.MaterialsResponse.Drude
 
 /-!
 # MR-03 · Drude dielectric function, plasma edge and normal-incidence reflectivity
@@ -178,5 +179,182 @@ theorem drude_partial_reflection_above_plasma {ωp ω : ℝ} (hωp : 0 < ωp) (h
     simp at this
     linarith
   exact Complex.normSq_pos.mpr (div_ne_zero hnum hden)
+
+/-! ## MR-37 restore: `ε(ω)` derived from the Drude equation of motion
+
+Added 2026-12-25 by Claude Opus 5.5 medium. The damped equation of motion
+`m v' = −e E − m γ v` with harmonic field `E₀ e^{−iωt}` gives `σ(ω) = n e²/(m (γ − iω))`; inserted in
+`ε = 1 + iσ/(ε₀ω)` (taken as the constitutive input, not derived from Maxwell's equations here)
+with `ω_p² = n e²/(ε₀ m)` it is `drudeEpsilon ω_p γ ω`. The `γ = 1/τ` form is identified with
+MR-03's `drudeSigma`, and the plasma frequency with MR-03.11. -/
+
+private theorem gamma_sub_I_mul_ne_zero (γ : ℝ) {ω : ℝ} (hω : ω ≠ 0) :
+    (γ : ℂ) - I * ω ≠ 0 := by
+  intro h
+  have := congrArg Complex.im h
+  simp at this
+  exact hω this
+
+/-- **Damped harmonic response.** For the field `E(t) = E₀ e^{−iωt}` the ansatz
+`v(t) = v₀ e^{−iωt}` solves the Drude equation of motion `m v' = −e E(t) − m γ v` at every time
+iff `m (γ − iω) v₀ = −e E₀`. Any real `γ`, including the lossless case `γ = 0`. -/
+theorem drude_damped_ac_ansatz_iff {e m γ : ℝ} (hm : m ≠ 0) (ω : ℝ) (E₀ v₀ : ℂ) :
+    (∀ t : ℝ, HasDerivAt (fun s : ℝ => v₀ * cexp (-(I * ω * s)))
+      ((-(e * (E₀ * cexp (-(I * ω * t)))) - m * γ * (v₀ * cexp (-(I * ω * t)))) / m) t) ↔
+    (m : ℂ) * ((γ : ℂ) - I * ω) * v₀ = -(e * E₀) := by
+  have hm' : (m : ℂ) ≠ 0 := ofReal_ne_zero.mpr hm
+  have hder : ∀ t : ℝ, HasDerivAt (fun s : ℝ => v₀ * cexp (-(I * ω * s)))
+      (v₀ * (cexp (-(I * ω * t)) * (-(I * ω)))) t := by
+    intro t
+    have h1 : HasDerivAt (fun s : ℝ => -(I * ω * (s : ℂ))) (-(I * ω)) t := by
+      have := ((hasDerivAt_id (t : ℂ)).const_mul (I * ω)).neg.comp_ofReal
+      simpa using this
+    exact h1.cexp.const_mul v₀
+  constructor
+  · intro h
+    have h0 := (hder 0).unique (h 0)
+    simp only [ofReal_zero, mul_zero, neg_zero, Complex.exp_zero, mul_one, one_mul] at h0
+    field_simp at h0
+    linear_combination h0
+  · intro h t
+    convert hder t using 1
+    field_simp
+    linear_combination -h
+
+/-- **MR-37 from the equation of motion.** For `m, ε₀, ω ≠ 0` and `ω_p² = n e²/(ε₀ m)`, every
+harmonic solution `v₀ e^{−iωt}` of `m v' = −e E₀ e^{−iωt} − m γ v` carries the current amplitude
+`j₀ = −n e v₀ = σ(ω) E₀` with `σ(ω) = n e²/(m (γ − iω))`, and `ε = 1 + iσ(ω)/(ε₀ ω)` is the Drude
+dielectric function `drudeEpsilon ω_p γ ω = 1 − ω_p²/(ω² + iγω)`. -/
+theorem drude_epsilon_of_equation_of_motion {n e m γ ε₀ ωp ω : ℝ} (hm : m ≠ 0)
+    (hε₀ : ε₀ ≠ 0) (hω : ω ≠ 0) (hPlasma : ωp ^ 2 = n * e ^ 2 / (ε₀ * m)) {E₀ v₀ : ℂ}
+    (hMotion : ∀ t : ℝ, HasDerivAt (fun s : ℝ => v₀ * cexp (-(I * ω * s)))
+      ((-(e * (E₀ * cexp (-(I * ω * t)))) - m * γ * (v₀ * cexp (-(I * ω * t)))) / m) t) :
+    -((n : ℂ) * e) * v₀ = (n : ℂ) * e ^ 2 / (m * ((γ : ℂ) - I * ω)) * E₀ ∧
+      1 + I * ((n : ℂ) * e ^ 2 / (m * ((γ : ℂ) - I * ω))) / (ε₀ * ω) =
+        drudeEpsilon ωp γ ω := by
+  have hm' : (m : ℂ) ≠ 0 := ofReal_ne_zero.mpr hm
+  have hε' : (ε₀ : ℂ) ≠ 0 := ofReal_ne_zero.mpr hε₀
+  have hω' : (ω : ℂ) ≠ 0 := ofReal_ne_zero.mpr hω
+  have hD := gamma_sub_I_mul_ne_zero γ hω
+  have hv := (drude_damped_ac_ansatz_iff (γ := γ) hm ω E₀ v₀).mp hMotion
+  have hP : (ωp : ℂ) ^ 2 = n * e ^ 2 / (ε₀ * m) := by exact_mod_cast hPlasma
+  refine ⟨?_, ?_⟩
+  · rw [div_mul_eq_mul_div, eq_div_iff (mul_ne_zero hm' hD)]
+    linear_combination (-(n : ℂ) * e) * hv
+  · have hsplit : (ω : ℂ) ^ 2 + I * γ * ω = I * ω * ((γ : ℂ) - I * ω) := by
+      ring_nf; rw [I_sq]; ring
+    unfold drudeEpsilon
+    rw [hP, hsplit]
+    generalize (γ : ℂ) - I * ω = D at hD ⊢
+    field_simp
+    ring_nf
+    rw [I_sq]
+    ring
+
+/-- **Link to MR-03.** With `γ = 1/τ`, `drudeEpsilon ω_p γ ω = 1 + iσ(ω)/(ε₀ω)` for the AC Drude
+conductivity `drudeSigma` of MR-03.6. -/
+theorem drudeEpsilon_eq_drudeSigma {n e m τ ε₀ ωp ω : ℝ} (hm : m ≠ 0) (hτ : τ ≠ 0)
+    (hε₀ : ε₀ ≠ 0) (hω : ω ≠ 0) (hPlasma : ωp ^ 2 = n * e ^ 2 / (ε₀ * m)) :
+    drudeEpsilon ωp τ⁻¹ ω = 1 + I * drudeSigma n e τ m ω / (ε₀ * ω) := by
+  have hm' : (m : ℂ) ≠ 0 := ofReal_ne_zero.mpr hm
+  have hτ' : (τ : ℂ) ≠ 0 := ofReal_ne_zero.mpr hτ
+  have hε' : (ε₀ : ℂ) ≠ 0 := ofReal_ne_zero.mpr hε₀
+  have hω' : (ω : ℂ) ≠ 0 := ofReal_ne_zero.mpr hω
+  have hD : (1 : ℂ) - I * ω * τ ≠ 0 := by
+    intro h; have := congrArg Complex.re h; simp at this
+  have hP : (ωp : ℂ) ^ 2 = n * e ^ 2 / (ε₀ * m) := by exact_mod_cast hPlasma
+  have hsplit : (ω : ℂ) ^ 2 + I * ((τ⁻¹ : ℝ) : ℂ) * ω = I * ω * (1 - I * ω * τ) / τ := by
+    push_cast; field_simp; ring_nf; rw [I_sq]; ring
+  unfold drudeEpsilon drudeSigma drudeSigma0
+  rw [hP, hsplit]
+  push_cast
+  generalize (1 : ℂ) - I * ω * τ = D at hD ⊢
+  field_simp
+  ring_nf
+  rw [I_sq]
+  ring
+
+/-- **Plasma frequency from MR-03.11.** `ω Im σ(ω) → ε₀ ω_p²` as `ω → ∞`, for
+`ω_p² = n e²/(ε₀ m)`. -/
+theorem drude_omega_mul_im_tendsto_plasma {n e m τ ε₀ ωp : ℝ} (hm : m ≠ 0) (hτ : τ ≠ 0)
+    (hε₀ : ε₀ ≠ 0) (hPlasma : ωp ^ 2 = n * e ^ 2 / (ε₀ * m)) :
+    Tendsto (fun ω => ω * (drudeSigma n e τ m ω).im) atTop (𝓝 (ε₀ * ωp ^ 2)) := by
+  have h : ε₀ * ωp ^ 2 = n * e ^ 2 / m := by rw [hPlasma]; field_simp
+  rw [h]
+  exact drude_omega_mul_im_tendsto hτ hm
+
+-- ==== appended: R-POOL-4 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## MR-37.8–MR-37.10 · The Drude dielectric function derived from the equation of motion
+
+The harmonic solution of the Drude equation of motion `m v̇ = −eE − m v/τ` (MR-03.5) carries the
+current `j₀ = σ(ω) E₀` (MR-03.6). Adding the vacuum displacement current `−iωε₀E₀` of the
+Ampère–Maxwell law gives the total current `−iωε₀ ε(ω) E₀` with
+`ε(ω) = 1 + iσ(ω)/(ε₀ω) = 1 − ω_p²/(ω² + iγω)`, where `γ = 1/τ` and `ω_p² ε₀ m = n e²`. So the
+formula taken as the definition above is derived, for `ω ≠ 0`, from Drude's equation of motion;
+and the plasma frequency is the coefficient of MR-03.11: `ω Im σ(ω) → ε₀ ω_p²`.
+Version: scalar, single-carrier, `ε_∞ = 1`, as above. -/
+
+private theorem one_sub_I_mul_ne_zero' (ω τ : ℝ) : (1 : ℂ) - I * ω * τ ≠ 0 := by
+  intro h
+  have := congrArg Complex.re h
+  simp at this
+
+/-- **ε from σ.** If `ω_p² ε₀ m = n e²`, `m, τ, ε₀, ω ≠ 0`, then the Drude conductivity gives
+`1 + iσ(ω)/(ε₀ω) = 1 − ω_p²/(ω² + iω/τ)`. -/
+theorem drudeEpsilon_eq_one_add_I_mul_sigma {n e τ m ε₀ ωp ω : ℝ} (hm : m ≠ 0) (hτ : τ ≠ 0)
+    (hε₀ : ε₀ ≠ 0) (hω : ω ≠ 0) (hPlasma : ωp ^ 2 * (ε₀ * m) = n * e ^ 2) :
+    1 + I * drudeSigma n e τ m ω / ((ε₀ : ℂ) * ω) = drudeEpsilon ωp τ⁻¹ ω := by
+  have hm' : (m : ℂ) ≠ 0 := ofReal_ne_zero.mpr hm
+  have hτ' : (τ : ℂ) ≠ 0 := ofReal_ne_zero.mpr hτ
+  have hε' : (ε₀ : ℂ) ≠ 0 := ofReal_ne_zero.mpr hε₀
+  have hω' : (ω : ℂ) ≠ 0 := ofReal_ne_zero.mpr hω
+  have hD := one_sub_I_mul_ne_zero' ω τ
+  have hW : (ω : ℂ) * τ + I ≠ 0 := by
+    intro h
+    have := congrArg Complex.im h
+    simp at this
+  have hden : (ω : ℂ) ^ 2 + I * ((τ⁻¹ : ℝ) : ℂ) * ω = ω * (ω * τ + I) / τ := by
+    push_cast; field_simp
+  have hP : ((ωp : ℂ)) ^ 2 * ((ε₀ : ℂ) * m) = n * e ^ 2 := by exact_mod_cast hPlasma
+  unfold drudeEpsilon drudeSigma drudeSigma0
+  rw [hden]
+  have hIsplit : (1 : ℂ) - I * ω * τ = -I * (ω * τ + I) := by
+    ring_nf; rw [I_sq]; ring
+  rw [hIsplit]
+  push_cast
+  field_simp
+  ring_nf
+  rw [← hP]
+  ring
+
+/-- **Total current from the equation of motion.** If `v(t) = v₀ e^{−iωt}` solves the Drude
+equation `m v̇ = −e E₀ e^{−iωt} − m v/τ`, then the displacement plus conduction current amplitude
+`−iωε₀E₀ − n e v₀` equals `−iωε₀ ε(ω) E₀` with the Drude `ε` at `ω_p² ε₀ m = n e²`, `γ = 1/τ`. -/
+theorem drude_totalCurrent_of_motion {n e τ m ε₀ ωp ω : ℝ} (hm : m ≠ 0) (hτ : τ ≠ 0)
+    (hε₀ : ε₀ ≠ 0) (hω : ω ≠ 0) (hPlasma : ωp ^ 2 * (ε₀ * m) = n * e ^ 2) (E₀ v₀ : ℂ)
+    (hMotion : ∀ t : ℝ, HasDerivAt (fun s : ℝ => v₀ * cexp (-(I * ω * s)))
+      ((-(e * (E₀ * cexp (-(I * ω * t)))) - m * (v₀ * cexp (-(I * ω * t))) / τ) / m) t) :
+    -(I * ω * ε₀) * E₀ + -((n : ℂ) * e) * v₀ =
+      -(I * ω * ε₀) * (drudeEpsilon ωp τ⁻¹ ω * E₀) := by
+  have hv := (drude_ac_ansatz_iff hm hτ ω E₀ v₀).1 hMotion
+  have hj := drude_ac_current (n := n) (e := e) (τ := τ) hm ω E₀
+  rw [hv, hj, ← drudeEpsilon_eq_one_add_I_mul_sigma hm hτ hε₀ hω hPlasma]
+  have hε' : (ε₀ : ℂ) ≠ 0 := ofReal_ne_zero.mpr hε₀
+  have hω' : (ω : ℂ) ≠ 0 := ofReal_ne_zero.mpr hω
+  field_simp
+  ring_nf
+  rw [I_sq]
+  ring
+
+/-- **Plasma frequency.** With `ω_p² ε₀ m = n e²`, the high-frequency coefficient of MR-03.11 is
+`ε₀ ω_p²`: `ω Im σ(ω) → ε₀ ω_p²`. -/
+theorem drude_omega_mul_im_tendsto_plasma_product {n e τ m ε₀ ωp : ℝ} (hm : m ≠ 0) (hτ : τ ≠ 0)
+    (hPlasma : ωp ^ 2 * (ε₀ * m) = n * e ^ 2) :
+    Tendsto (fun ω => ω * (drudeSigma n e τ m ω).im) atTop (𝓝 (ε₀ * ωp ^ 2)) := by
+  have h := drude_omega_mul_im_tendsto (n := n) (e := e) hτ hm
+  have hval : n * e ^ 2 / m = ε₀ * ωp ^ 2 := by
+    rw [← hPlasma]; field_simp
+  rwa [hval] at h
 
 end Coelestis.MaterialsResponse

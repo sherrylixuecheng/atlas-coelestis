@@ -99,21 +99,6 @@ theorem lieb_mattis_spin_flip_eigen (G : SimpleGraph V) (A : Finset V) (J : V �
     rw [← h, ← Equiv.sum_comp (liebMattisFlip hr)]
     simp only [Equiv.symm_apply_apply, flip_entry]
 
-private lemma ground_le_of_eigen' (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) {r : ℕ}
-    (hr : r ≤ Fintype.card V) {u : SpinSector V r → ℝ} {a : ℝ} (hu : u ≠ 0)
-    (hEig : heisenberg G A J r *ᵥ u = a • u) :
-    groundEnergy (complexMatrix (heisenberg G A J r)) ≤ a := by
-  have := spinSector_nonempty (V := V) hr
-  obtain ⟨hbound, -⟩ := real_ground_data (heisenberg_isSymm (r := r) G A J)
-  have h := hbound u
-  have hpos : 0 < u ⬝ᵥ u := by
-    apply lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => mul_self_nonneg _)
-    exact fun h => hu (dotProduct_self_eq_zero.mp h.symm)
-  have hq : qf (heisenberg G A J r) u = a * (u ⬝ᵥ u) := by
-    simp only [qf, hEig, dotProduct_smul, smul_eq_mul]
-  rw [hq] at h
-  exact le_of_mul_le_mul_right h hpos
-
 private lemma flip_ground_le (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) (r : ℕ)
     (hr : r ≤ Fintype.card V) :
     groundEnergy (complexMatrix (heisenberg G A J (Fintype.card V - r))) ≤
@@ -121,7 +106,7 @@ private lemma flip_ground_le (G : SimpleGraph V) (A : Finset V) (J : V → V →
   have := spinSector_nonempty (V := V) hr
   obtain ⟨-, v, hv, hEig⟩ := real_ground_data (heisenberg_isSymm (r := r) G A J)
   obtain ⟨u', hu', hEig'⟩ := lieb_mattis_spin_flip_eigen G A J r hr v _ hv hEig
-  exact ground_le_of_eigen' G A J (Nat.sub_le _ _) hu' hEig'
+  exact liebMattis_ground_le_of_eigen G A J (Nat.sub_le _ _) hu' hEig'
 
 /-- **Spin-flip symmetry of ground energies.** The sectors with `r` and `N - r` down spins
 have the same ground energy. -/

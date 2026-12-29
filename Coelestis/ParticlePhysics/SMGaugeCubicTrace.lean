@@ -19,7 +19,7 @@ gravitational condition `tr X = 0` and the global `SU(2)` anomaly are separate c
 Proof sketch: `A ⊗ 1` and `1 ⊗ B` commute, so the cube expands binomially; traces of Kronecker
 products factor; `tr B³ = 0` for traceless `2 × 2` matrices.
 
-Catalogue id: PP-12. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: PP-12. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -27,6 +27,7 @@ set_option autoImplicit false
 namespace Coelestis.ParticlePhysics
 
 open Matrix
+
 open scoped Kronecker
 
 /-- `tr X³` over the fifteen left-handed Weyl fields of one generation. -/
@@ -38,84 +39,25 @@ def smGaugeCubicTrace (A : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix (Fin 2) (Fin 
     trace ((-Aᵀ + d • (1 : Matrix (Fin 3) (Fin 3) ℂ)) ^ 3) +
     trace ((B + l • (1 : Matrix (Fin 2) (Fin 2) ℂ)) ^ 3) + e ^ 3
 
-private theorem cube_add_of_commuting {R : Type*} [Ring R] (x y : R) (hComm : y * x = x * y) :
-    (x + y) ^ 3 = x * x * x + (3 : ℤ) • (x * x * y) + (3 : ℤ) • (x * y * y) + y * y * y := by
-  have hXYX : x * y * x = x * x * y := by rw [mul_assoc, hComm, ← mul_assoc]
-  have hYXX : y * x * x = x * x * y := by rw [hComm, hXYX]
-  have hYXY : y * x * y = x * y * y := by rw [hComm]
-  have hYYX : y * y * x = x * y * y := by rw [mul_assoc, hComm, ← mul_assoc, hComm]
-  calc
-    _ = x * x * x + (x * x * y + x * y * x + y * x * x) +
-        (x * y * y + y * x * y + y * y * x) + y * y * y := by noncomm_ring
-    _ = _ := by
-      rw [hXYX, hYXX, hYXY, hYYX]
-      noncomm_ring
-
-/-- Trace of the cube of a matrix shifted by a scalar. -/
-private theorem trace_cube_add_scalar {n : Type*} [Fintype n] [DecidableEq n]
-    (M : Matrix n n ℂ) (c : ℂ) :
-    trace ((M + c • (1 : Matrix n n ℂ)) ^ 3) =
-      trace (M * M * M) + 3 * c * trace (M * M) + 3 * c ^ 2 * trace M +
-        c ^ 3 * (Fintype.card n : ℂ) := by
-  rw [cube_add_of_commuting M (c • 1) (by simp)]
-  simp only [trace_add, trace_smul, Matrix.mul_smul, Matrix.smul_mul, mul_one, smul_eq_mul,
-    zsmul_eq_mul, Matrix.trace_one, Int.cast_ofNat, one_mul]
+private theorem sm_trace_add_cube {n : Type*} [Fintype n] [DecidableEq n]
+    (X Y : Matrix n n ℂ) :
+    trace ((X + Y) ^ 3) = trace (X ^ 3) + 3 * trace (X * X * Y) +
+      3 * trace (X * Y * Y) + trace (Y ^ 3) := by
+  have h₁ := Matrix.trace_mul_cycle X Y X
+  have h₂ := (Matrix.trace_mul_cycle Y X X).trans h₁
+  have h₃ := Matrix.trace_mul_cycle Y Y X
+  have h₄ := (Matrix.trace_mul_cycle Y X Y).trans h₃
+  simp only [pow_succ, pow_zero, one_mul, add_mul, mul_add, Matrix.trace_add, h₁, h₂, h₃, h₄]
   ring
 
-private theorem trace_cube_two_of_traceless (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : trace B = 0) :
-    trace (B * B * B) = 0 := by
-  rw [Matrix.trace_fin_two] at hB ⊢
-  simp only [Matrix.mul_apply, Fin.sum_univ_two]
-  linear_combination (B 0 0 ^ 2 - B 0 0 * B 1 1 + B 1 1 ^ 2 + 3 * B 0 1 * B 1 0) * hB
-
-private theorem trace_quark_doublet (A : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix (Fin 2) (Fin 2) ℂ)
-    (hA : trace A = 0) (hB : trace B = 0) :
-    let M := A ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ) + (1 : Matrix (Fin 3) (Fin 3) ℂ) ⊗ₖ B
-    trace (M * M * M) = 2 * trace (A * A * A) ∧
-      trace (M * M) = 2 * trace (A * A) + 3 * trace (B * B) ∧ trace M = 0 := by
-  intro M
-  set X := A ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ) with hX
-  set Y := (1 : Matrix (Fin 3) (Fin 3) ℂ) ⊗ₖ B with hY
-  have hXY : X * Y = A ⊗ₖ B := by rw [hX, hY, ← mul_kronecker_mul, mul_one, one_mul]
-  have hYX : Y * X = X * Y := by
-    rw [hXY, hX, hY, ← mul_kronecker_mul, mul_one, one_mul]
-  have hXX : X * X = (A * A) ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-    rw [hX, ← mul_kronecker_mul, one_mul]
-  have hYY : Y * Y = (1 : Matrix (Fin 3) (Fin 3) ℂ) ⊗ₖ (B * B) := by
-    rw [hY, ← mul_kronecker_mul, one_mul]
-  have hXXX : X * X * X = (A * A * A) ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-    rw [hXX, hX, ← mul_kronecker_mul, one_mul]
-  have hXXY : X * X * Y = (A * A) ⊗ₖ B := by
-    rw [hXX, hY, ← mul_kronecker_mul, mul_one, one_mul]
-  have hXYY : X * Y * Y = A ⊗ₖ (B * B) := by
-    rw [hXY, hY, ← mul_kronecker_mul, mul_one]
-  have hYYY : Y * Y * Y = (1 : Matrix (Fin 3) (Fin 3) ℂ) ⊗ₖ (B * B * B) := by
-    rw [hYY, hY, ← mul_kronecker_mul, one_mul]
-  refine ⟨?_, ?_, ?_⟩
-  · have hCube : M * M * M = X * X * X + (3 : ℤ) • (X * X * Y) + (3 : ℤ) • (X * Y * Y) +
-        Y * Y * Y := by
-      rw [← cube_add_of_commuting X Y hYX, pow_succ, pow_two]
-    rw [hCube]
-    simp only [trace_add, trace_smul, hXXX, hXXY, hXYY, hYYY, trace_kronecker, Matrix.trace_one,
-      hA, hB, trace_cube_two_of_traceless B hB, mul_zero, zero_mul, smul_zero, add_zero,
-      Fintype.card_fin]
-    push_cast
-    ring
-  · have hSquare : M * M = X * X + (2 : ℤ) • (X * Y) + Y * Y := by
-      calc
-        M * M = X * X + X * Y + Y * X + Y * Y := by
-          change (X + Y) * (X + Y) = _
-          noncomm_ring
-        _ = _ := by
-          rw [hYX]
-          noncomm_ring
-    rw [hSquare]
-    simp only [trace_add, trace_smul, hXX, hXY, hYY, trace_kronecker, Matrix.trace_one, hA,
-      zero_mul, smul_zero, add_zero, Fintype.card_fin]
-    push_cast
-    ring
-  · change trace (X + Y) = 0
-    rw [trace_add, hX, hY, trace_kronecker, trace_kronecker, hA, hB, zero_mul, mul_zero, add_zero]
+private theorem sm_trace_scalar_shift {n : Type*} [Fintype n] [DecidableEq n]
+    (X : Matrix n n ℂ) (q : ℂ) :
+    trace ((X + q • 1) ^ 3) = trace (X ^ 3) + 3 * q * trace (X * X) +
+      3 * q ^ 2 * trace X + (Fintype.card n : ℂ) * q ^ 3 := by
+  rw [sm_trace_add_cube]
+  simp only [pow_succ, pow_zero, one_mul, mul_smul_comm, smul_mul_assoc, mul_one,
+    Matrix.trace_smul, Matrix.trace_one, smul_eq_mul]
+  ring
 
 /-- Decomposition of the generation's cubic trace into its three charge conditions. -/
 theorem sm_gauge_cubic_trace (A : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix (Fin 2) (Fin 2) ℂ)
@@ -123,19 +65,37 @@ theorem sm_gauge_cubic_trace (A : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix (Fin 2
     smGaugeCubicTrace A B q u d l e =
       3 * trace (A * A) * (2 * q + u + d) + 3 * trace (B * B) * (3 * q + l) +
         (6 * q ^ 3 + 3 * u ^ 3 + 3 * d ^ 3 + 2 * l ^ 3 + e ^ 3) := by
-  obtain ⟨hCube, hSquare, hLinear⟩ := trace_quark_doublet A B hA hB
-  have hBarSquare : trace (-Aᵀ * -Aᵀ) = trace (A * A) := by
-    rw [neg_mul_neg, ← transpose_mul, trace_transpose]
-  have hBarCube : trace (-Aᵀ * -Aᵀ * -Aᵀ) = -trace (A * A * A) := by
-    rw [neg_mul_neg, mul_neg, trace_neg, ← transpose_mul, ← transpose_mul, trace_transpose,
-      mul_assoc]
-  have hBarLinear : trace (-Aᵀ) = 0 := by rw [trace_neg, trace_transpose, hA, neg_zero]
+  let U := A ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)
+  let V := (1 : Matrix (Fin 3) (Fin 3) ℂ) ⊗ₖ B
+  have hTraceUV : trace (U + V) = 0 := by
+    simp [U, V, Matrix.trace_add, Matrix.trace_kronecker, hA, hB]
+  have hSquareUV : trace ((U + V) * (U + V)) = 2 * trace (A * A) + 3 * trace (B * B) := by
+    simp only [add_mul, mul_add, Matrix.trace_add, U, V, ← Matrix.mul_kronecker_mul,
+      mul_one, one_mul, Matrix.trace_kronecker, Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat,
+      hA, hB, zero_mul, add_zero, zero_add]
+    ring
+  have hCubeUV : trace ((U + V) ^ 3) = 2 * trace (A ^ 3) + 3 * trace (B ^ 3) := by
+    rw [sm_trace_add_cube]
+    simp only [pow_succ, pow_zero, one_mul, U, V, ← Matrix.mul_kronecker_mul,
+      mul_one, one_mul, Matrix.trace_kronecker, Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat,
+      hA, hB, mul_zero, zero_mul, add_zero]
+    ring
+  have hNeg : trace (-Aᵀ) = 0 := by simp [Matrix.trace_transpose, hA]
+  have hNegSq : trace ((-Aᵀ) * (-Aᵀ)) = trace (A * A) := by
+    rw [neg_mul_neg, ← Matrix.transpose_mul, Matrix.trace_transpose]
+  have hNegCube : trace ((-Aᵀ) ^ 3) = -trace (A ^ 3) := by
+    rw [(by decide : Odd 3).neg_pow, ← Matrix.transpose_pow, Matrix.trace_neg, Matrix.trace_transpose]
+  have hCubeB : trace (B ^ 3) = 0 := by
+    have hDiag : B 1 1 = -B 0 0 := by
+      rw [Matrix.trace_fin_two] at hB
+      linear_combination hB
+    simp [pow_succ, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, hDiag]
+    ring
   unfold smGaugeCubicTrace
-  rw [trace_cube_add_scalar, trace_cube_add_scalar, trace_cube_add_scalar, trace_cube_add_scalar,
-    hCube, hSquare, hLinear, hBarCube, hBarSquare, hBarLinear,
-    trace_cube_two_of_traceless B hB, hB]
-  simp only [Fintype.card_prod, Fintype.card_fin]
-  push_cast
+  change trace ((U + V + q • 1) ^ 3) + trace ((-Aᵀ + u • 1) ^ 3) +
+    trace ((-Aᵀ + d • 1) ^ 3) + trace ((B + l • 1) ^ 3) + e ^ 3 = _
+  simp only [sm_trace_scalar_shift, hTraceUV, hSquareUV, hCubeUV, hNeg, hNegSq, hNegCube,
+    hCubeB, hB, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, Nat.cast_ofNat]
   ring
 
 /-- The perturbative cubic trace vanishes identically iff the three charge conditions hold. -/
@@ -146,29 +106,27 @@ theorem sm_gauge_cubic_trace_eq_zero_iff (q u d l e : ℂ) :
         6 * q ^ 3 + 3 * u ^ 3 + 3 * d ^ 3 + 2 * l ^ 3 + e ^ 3 = 0 := by
   constructor
   · intro h
-    have hTraceA : trace (!![1, 0, 0; 0, -1, 0; 0, 0, 0] : Matrix (Fin 3) (Fin 3) ℂ) = 0 := by
-      simp [Matrix.trace_fin_three]
-    have hTraceB : trace (!![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℂ) = 0 := by
-      simp [Matrix.trace_fin_two]
-    have hSquareA : trace ((!![1, 0, 0; 0, -1, 0; 0, 0, 0] : Matrix (Fin 3) (Fin 3) ℂ) *
-        !![1, 0, 0; 0, -1, 0; 0, 0, 0]) = 2 := by
-      norm_num [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-    have hSquareB : trace ((!![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℂ) * !![1, 0; 0, -1]) = 2 := by
-      norm_num [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-    have hZeroA : trace (0 : Matrix (Fin 3) (Fin 3) ℂ) = 0 := trace_zero _ _
-    have hZeroB : trace (0 : Matrix (Fin 2) (Fin 2) ℂ) = 0 := trace_zero _ _
-    have hCubic := h 0 0 hZeroA hZeroB
-    rw [sm_gauge_cubic_trace 0 0 hZeroA hZeroB, mul_zero, mul_zero, hZeroA, hZeroB] at hCubic
-    have hColor := h _ 0 hTraceA hZeroB
-    rw [sm_gauge_cubic_trace _ 0 hTraceA hZeroB, hSquareA, mul_zero, hZeroB] at hColor
-    have hWeak := h 0 _ hZeroA hTraceB
-    rw [sm_gauge_cubic_trace 0 _ hZeroA hTraceB, hSquareB, mul_zero, hZeroA] at hWeak
-    refine ⟨?_, ?_, ?_⟩
-    · linear_combination (1 / 6 : ℂ) * hColor - (1 / 6 : ℂ) * hCubic
-    · linear_combination (1 / 6 : ℂ) * hWeak - (1 / 6 : ℂ) * hCubic
-    · linear_combination hCubic
-  · rintro ⟨hColor, hWeak, hCubic⟩ A B hA hB
-    rw [sm_gauge_cubic_trace A B hA hB, hColor, hWeak, hCubic]
-    ring
+    have hConst : 6 * q ^ 3 + 3 * u ^ 3 + 3 * d ^ 3 + 2 * l ^ 3 + e ^ 3 = 0 := by
+      have h₀ := h 0 0 (by simp) (by simp)
+      simpa [sm_gauge_cubic_trace] using h₀
+    let A : Matrix (Fin 3) (Fin 3) ℂ := diagonal ![1, -1, 0]
+    let B : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![1, -1]
+    have hA : trace A = 0 := by norm_num [A, Matrix.trace_fin_three, Fin.sum_univ_three]
+    have hB : trace B = 0 := by norm_num [B, Matrix.trace_fin_two]
+    have hA₂ : trace (A * A) = 2 := by
+      norm_num [A, Matrix.diagonal_mul_diagonal, Matrix.trace_fin_three, Fin.sum_univ_three]
+    have hB₂ : trace (B * B) = 2 := by
+      norm_num [B, Matrix.diagonal_mul_diagonal, Matrix.trace_fin_two]
+    have hu := h A 0 hA (by simp)
+    have hl := h 0 B (by simp) hB
+    rw [sm_gauge_cubic_trace _ _ hA (by simp), hA₂, hConst] at hu
+    rw [sm_gauge_cubic_trace _ _ (by simp) hB, hB₂, hConst] at hl
+    simp only [zero_mul, Matrix.trace_zero, mul_zero, add_zero, zero_add] at hu hl
+    refine ⟨?_, ?_, hConst⟩
+    · linear_combination hu / 6
+    · linear_combination hl / 6
+  · rintro ⟨hQ, hL, hConst⟩ A B hA hB
+    rw [sm_gauge_cubic_trace A B hA hB, hQ, hL, hConst]
+    simp
 
 end Coelestis.ParticlePhysics

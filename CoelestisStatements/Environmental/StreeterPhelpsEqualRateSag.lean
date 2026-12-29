@@ -7,6 +7,7 @@ import Mathlib.Tactic
 Theory. Streeter-Phelps oxygen balance `D' = k L e^(-k t) - r D`.
 
 Main results.
+* `englib_deficit_initial`: the imported closed form gives the prescribed initial deficit at `t = 0`.
 * `englib_deficit_equal_rates`: at `r = k` the imported closed form evaluates to `D₀ e^(-k t)`,
   because Lean's `x / 0 = 0`; `englib_deficit_equal_rates_not_solution` shows that this is not a
   solution when `k L ≠ 0`. The hypothesis `r ≠ k` of the imported theorem is therefore needed.
@@ -18,7 +19,7 @@ Main results.
   constant rates (or some other restriction).
 
 Proof sketch. `D'(t) = k² L e^(-k t) (t_c - t)`. For the counterexample take
-`D(t) = 1 - e^(-t) (sin t + cos t)/4`, so `D' = e^(-t) sin t / 2`, and solve the balance for `r`.
+`D(t) = (7 - e^(-t) (sin t + cos t))/8`, so `D' = e^(-t) sin t / 4`, and solve the balance for `r`.
 
 Not covered: sufficient conditions on variable rates for a single sag, spatial dispersion,
 distributed sources.
@@ -39,6 +40,11 @@ noncomputable def equalRateDeficit (k L D₀ t : ℝ) : ℝ :=
 /-- Critical time for equal rates. -/
 noncomputable def equalRateCriticalTime (k L D₀ : ℝ) : ℝ :=
   1 / k - D₀ / (k * L)
+
+/-- The imported deficit at time zero is the prescribed initial deficit. -/
+theorem englib_deficit_initial (k r L D₀ : ℝ) :
+    Englib.River.deficit k r L D₀ 0 = D₀ := by
+  sorry
 
 /-- The imported formula at `r = k` drops the source term. -/
 theorem englib_deficit_equal_rates (k L D₀ t : ℝ) :

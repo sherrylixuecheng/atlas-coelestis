@@ -67,3 +67,7 @@ drop = ["PS-24"]
 [[migration]]
 reason = "Delete SS-11.3 at owner direction 2026-12-25: the only top-level dotted ID, a derived scope-closed assembly whose four conjuncts restate SS-28.1, SS-28.2, SS-34.1 and SS-34.2, which SS-11 already crosslists. No entry depended on it and no other module imported it; its Lean files (BravaisCenteringAssembly) are removed. SS-11.4 and later propositions keep their numbers."
 drop = ["SS-11.3"]
+
+[[migration]]
+reason = "Assembly pilot: point QI-125.1, .2, .4–.6 and MK-22.6 directly to their component declarations. Lean confirmed equal types in the proof and statement environments before removal of the wrappers."
+repoint = { "MK-22.6" = "Coelestis.Microstructure.groove_solution_exists", "QI-125.1" = "Coelestis.QuantumInformation.gk_zType_basis_state", "QI-125.2" = "Coelestis.QuantumInformation.gk_tableau_preparation", "QI-125.4" = "Coelestis.QuantumInformation.gk_tableau_compile", "QI-125.5" = "Coelestis.QuantumInformation.gkPathWeight_eq_two_pow", "QI-125.6" = "Coelestis.QuantumInformation.gottesmanKnill_tableauAlgorithm" }

@@ -13,7 +13,7 @@ Results: the equivalence, the nominal-mass counterexample `N₂` against `CO`, a
 monotonicity of the iron fraction, so that two compositions never share a mass fraction.
 Proof sketch: test masses supported on one element; cross-multiplication of two fractions.
 Not covered: binding-energy mass defects and isotopic variation.
-Catalogue id: FD-03. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: FD-03. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -27,8 +27,7 @@ theorem mass_conserved_for_all_masses_iff {ε : Type*} [Fintype ε] (a b : ε �
   classical
   constructor
   · intro h q
-    have hq := h (fun k => if k = q then 1 else 0)
-    simpa using hq
+    simpa using h (fun r => if r = q then 1 else 0)
   · intro h mass
     exact Finset.sum_congr rfl fun q _ => by rw [h q]
 
@@ -42,8 +41,8 @@ theorem nominal_mass_does_not_determine_elements :
     fin_cases q <;> norm_num
   · norm_num [Fin.sum_univ_three]
   · intro h
-    have h0 := congrFun h 0
-    norm_num at h0
+    have hh := congrFun h 0
+    norm_num at hh
 
 /-- Mass fraction of the metal in `M_{1-x}O`. -/
 noncomputable def metalMassFraction (massM massO x : ℝ) : ℝ :=
@@ -53,11 +52,15 @@ noncomputable def metalMassFraction (massM massO x : ℝ) : ℝ :=
 theorem metalMassFraction_strictAntiOn {massM massO : ℝ} (hM : 0 < massM) (hO : 0 < massO) :
     StrictAntiOn (metalMassFraction massM massO) (Set.Iio 1) := by
   intro x hx y hy hxy
-  have hx' : 0 < 1 - x := sub_pos.mpr hx
-  have hy' : 0 < 1 - y := sub_pos.mpr hy
+  have hx' : x < 1 := hx
+  have hy' : y < 1 := hy
+  have hX : 0 < (1 - x) * massM := mul_pos (sub_pos.mpr hx') hM
+  have hY : 0 < (1 - y) * massM := mul_pos (sub_pos.mpr hy') hM
+  have hOrder : (1 - y) * massM < (1 - x) * massM :=
+    mul_lt_mul_of_pos_right (sub_lt_sub_left hxy 1) hM
   unfold metalMassFraction
-  rw [div_lt_div_iff₀ (by positivity) (by positivity)]
-  nlinarith [mul_pos (sub_pos.mpr hxy) (mul_pos hM hO)]
+  rw [div_lt_div_iff₀ (add_pos hY hO) (add_pos hX hO)]
+  nlinarith only [mul_lt_mul_of_pos_right hOrder hO]
 
 /-- Two different compositions `M_{1-x}O` have different mass fractions, so a phase with a
 composition range violates definite proportions. -/
@@ -65,7 +68,6 @@ theorem definite_proportions_fail_on_composition_range {massM massO x y : ℝ}
     (hM : 0 < massM) (hO : 0 < massO) (hx : x < 1) (hy : y < 1) (hNe : x ≠ y) :
     metalMassFraction massM massO x ≠ metalMassFraction massM massO y := by
   intro h
-  exact hNe ((metalMassFraction_strictAntiOn hM hO).injOn (Set.mem_Iio.mpr hx)
-    (Set.mem_Iio.mpr hy) h)
+  exact hNe ((metalMassFraction_strictAntiOn hM hO).injOn hx hy h)
 
 end Coelestis.Foundations

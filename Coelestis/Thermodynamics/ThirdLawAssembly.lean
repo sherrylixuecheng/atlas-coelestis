@@ -1,6 +1,10 @@
 import Coelestis.Thermodynamics.FiniteGibbsEntropyLimit
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import TauCeti.LinearAlgebra.Matrix.Trace.Partial
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # TH-23 · Third law: Nernst's entropy-difference limit and unattainability with a finite bath
@@ -217,3 +221,234 @@ theorem thirdLaw_qualitative {κ₁ κ₂ : Type*} [Fintype κ₁] [Fintype κ�
 end
 
 end Coelestis.Thermodynamics
+
+-- ==== appended: R-POOL-5 (Claude Opus 5.5 medium, 2026-12-25) ====
+/-! Appended at registration (2026-12-25 round) from the module `Coelestis.Thermodynamics.ThirdLawFreshBaths`. -/
+section
+
+/-!
+# TH-23 · Unattainability with repeated fresh finite baths: a minimum-eigenvalue floor
+
+**Theory.** The unattainability part of the third law: a finite-dimensional system cannot be
+cooled to absolute zero (a state with an empty excited sector, i.e. a singular density matrix
+supported on the ground space) by any finite number of operations, each of which couples the
+system to a fresh finite bath by an arbitrary joint unitary and then discards the bath.
+
+**Version.** Finite system, finitely many steps, each step with its own finite bath (the bath
+dimensions and states may differ from step to step), fresh baths uncorrelated with the system,
+arbitrary joint unitaries. The quantity controlled is the minimum eigenvalue of the system's
+density matrix, expressed as the Loewner floor `ρ ≥ m • 1`. This extends TH-23.1 (one joint
+unitary, populations of the diagonal) to repeated operations and to the full spectrum.
+
+**Setting and assumptions.**
+* System index type `σ` (finite); bath of step `k` indexed by a finite type `ι k`.
+* Initial system state `ρ 0` with `ρ 0 - m₀ • 1` positive semidefinite, `m₀ ≥ 0`.
+* Bath state `γ k` of step `k` with `γ k - g k • 1` positive semidefinite, `g k ≥ 0`.
+  For a Gibbs bath (`bathGibbs β E`, `β ≥ 0`, energies `E ≤ Emax`) such a `g` is
+  `exp(-β Emax)/Z` (`bathGibbs_floor`).
+* Step map `ρ (k+1) = Tr_B (U k (ρ k ⊗ γ k) U kᴴ)` with `U k` unitary on the joint space;
+  `Tr_B` is Tau Ceti's `Matrix.partialTraceRight`.
+
+**Results.**
+* `fresh_bath_floor_step`: one step maps the floor `m` to `m · |ι| · g`.
+* `fresh_baths_floor`: after `n` steps, `ρ n ≥ (m₀ ∏_{k<n} |ι k| g k) • 1`.
+* `eigenvalues_ge_of_floor`: a Loewner floor bounds every eigenvalue of a Hermitian matrix.
+* `fresh_gibbs_baths_min_eigenvalue`: with Gibbs baths and a positive initial floor, every
+  eigenvalue of `ρ n` is at least `m₀ ∏_{k<n} |ι k| exp(-β_k Emax_k)/Z_k > 0`; in particular
+  `ρ n` is never singular, so no finite sequence of such operations reaches the ground space.
+
+**Proof sketch.** `ρ ⊗ γ - m g 1 = (ρ - m1) ⊗ (γ - g1) + g (ρ - m1) ⊗ 1 + m 1 ⊗ (γ - g1)` is a
+sum of Kronecker products of positive semidefinite matrices; unitary conjugation preserves the
+floor because `U Uᴴ = 1`; the partial trace preserves positivity and sends `1` to `|ι| • 1`.
+
+**Not covered.** Infinitely many steps (the floor tends to zero, and the quantitative rate is
+the Masanes–Oppenheim third law, TH-35); infinite-dimensional baths; correlated or reused baths;
+non-unitary (general CPTP) steps; work cost.
+
+Catalogue id TH-23 (proposed TH-23.4 to TH-23.7).
+-/
+
+set_option autoImplicit false
+
+open Matrix
+open scoped ComplexOrder Kronecker BigOperators
+
+namespace Coelestis.Thermodynamics
+
+noncomputable section
+
+/-- Gibbs state of a finite bath with energies `E` at inverse temperature `β`, diagonal in the
+energy basis. -/
+def bathGibbs {ι : Type*} [Fintype ι] [DecidableEq ι] (β : ℝ) (E : ι → ℝ) : Matrix ι ι ℂ :=
+  Matrix.diagonal fun b => ((Real.exp (-β * E b) / ∑ b', Real.exp (-β * E b') : ℝ) : ℂ)
+
+/-- The Gibbs floor `exp(-β Emax)/Z` of a bath whose energies are bounded by `Emax`. -/
+def bathGibbsFloor {ι : Type*} [Fintype ι] (β : ℝ) (E : ι → ℝ) (Emax : ℝ) : ℝ :=
+  Real.exp (-β * Emax) / ∑ b, Real.exp (-β * E b)
+
+/-- A Loewner floor `A - c • 1 ≥ 0` bounds every eigenvalue of a Hermitian matrix from below. -/
+theorem eigenvalues_ge_of_floor {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) {c : ℝ} (hFloor : (A - (c : ℂ) • (1 : Matrix n n ℂ)).PosSemidef)
+    (i : n) : c ≤ hA.eigenvalues i := by
+  have hnorm : ‖hA.eigenvectorBasis i‖ = 1 := hA.eigenvectorBasis.orthonormal.1 i
+  have hv : (star ⇑(hA.eigenvectorBasis i) ⬝ᵥ ⇑(hA.eigenvectorBasis i) : ℂ) = 1 := by
+    rw [dotProduct_comm, ← EuclideanSpace.inner_eq_star_dotProduct, inner_self_eq_norm_sq_to_K,
+      hnorm]
+    simp
+  have hq := hFloor.re_dotProduct_nonneg (⇑(hA.eigenvectorBasis i))
+  rw [sub_mulVec, dotProduct_sub, smul_mulVec, one_mulVec, dotProduct_smul, hv] at hq
+  have hre : RCLike.re (star ⇑(hA.eigenvectorBasis i) ⬝ᵥ (A *ᵥ ⇑(hA.eigenvectorBasis i)) -
+      (c : ℂ) • (1 : ℂ)) =
+      RCLike.re (star ⇑(hA.eigenvectorBasis i) ⬝ᵥ (A *ᵥ ⇑(hA.eigenvectorBasis i))) - c := by
+    simp
+  rw [hA.eigenvalues_eq i]
+  linarith
+
+/-- The Gibbs state of a bath with energies at most `Emax`, at `β ≥ 0`, lies above
+`exp(-β Emax)/Z` times the identity. -/
+theorem bathGibbs_floor {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] {β : ℝ}
+    (hβ : 0 ≤ β) (E : ι → ℝ) {Emax : ℝ} (hE : ∀ b, E b ≤ Emax) :
+    (bathGibbs β E - ((bathGibbsFloor β E Emax : ℝ) : ℂ) • (1 : Matrix ι ι ℂ)).PosSemidef := by
+  have hZ : 0 < ∑ b, Real.exp (-β * E b) :=
+    Finset.sum_pos (fun b _ => Real.exp_pos _) Finset.univ_nonempty
+  have hdiff : bathGibbs β E - ((bathGibbsFloor β E Emax : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) =
+      Matrix.diagonal fun b =>
+        ((Real.exp (-β * E b) / ∑ b', Real.exp (-β * E b') - bathGibbsFloor β E Emax : ℝ) : ℂ) := by
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      simp [bathGibbs]
+    · simp [bathGibbs, Matrix.diagonal_apply_ne _ hij, Matrix.one_apply_ne hij]
+  rw [hdiff]
+  refine PosSemidef.diagonal fun b => ?_
+  have hle : Real.exp (-β * Emax) ≤ Real.exp (-β * E b) :=
+    Real.exp_le_exp.mpr (by nlinarith [mul_nonneg hβ (sub_nonneg.mpr (hE b))])
+  have hfl : bathGibbsFloor β E Emax ≤ Real.exp (-β * E b) / ∑ b', Real.exp (-β * E b') :=
+    div_le_div_of_nonneg_right hle hZ.le
+  simp only [Pi.zero_apply]
+  exact Complex.zero_le_real.mpr (sub_nonneg.mpr hfl)
+
+/-- One step: a system above `m • 1`, a fresh bath above `g • 1`, any joint unitary, then the
+bath is traced out; the reduced system state lies above `(m · |ι| · g) • 1`. -/
+theorem fresh_bath_floor_step {σ ι : Type*} [Fintype σ] [DecidableEq σ] [Fintype ι]
+    [DecidableEq ι] {ρ : Matrix σ σ ℂ} {γ : Matrix ι ι ℂ} {m g : ℝ} (hm : 0 ≤ m) (hg : 0 ≤ g)
+    (hρ : (ρ - (m : ℂ) • (1 : Matrix σ σ ℂ)).PosSemidef)
+    (hγ : (γ - (g : ℂ) • (1 : Matrix ι ι ℂ)).PosSemidef)
+    {U : Matrix (σ × ι) (σ × ι) ℂ} (hU : U ∈ Matrix.unitaryGroup (σ × ι) ℂ) :
+    (partialTraceRight (U * (ρ ⊗ₖ γ) * Uᴴ) -
+      ((m * Fintype.card ι * g : ℝ) : ℂ) • (1 : Matrix σ σ ℂ)).PosSemidef := by
+  set P := ρ - (m : ℂ) • (1 : Matrix σ σ ℂ) with hP
+  set Q := γ - (g : ℂ) • (1 : Matrix ι ι ℂ) with hQ
+  have hρP : ρ = P + (m : ℂ) • (1 : Matrix σ σ ℂ) := by rw [hP, sub_add_cancel]
+  have hγQ : γ = Q + (g : ℂ) • (1 : Matrix ι ι ℂ) := by rw [hQ, sub_add_cancel]
+  have hm' : (0 : ℂ) ≤ (m : ℂ) := Complex.zero_le_real.mpr hm
+  have hg' : (0 : ℂ) ≤ (g : ℂ) := Complex.zero_le_real.mpr hg
+  -- the joint product state lies above `(m g) • 1`
+  have hJoint : (ρ ⊗ₖ γ - ((m * g : ℝ) : ℂ) • (1 : Matrix (σ × ι) (σ × ι) ℂ)).PosSemidef := by
+    have hsplit : ρ ⊗ₖ γ - ((m * g : ℝ) : ℂ) • (1 : Matrix (σ × ι) (σ × ι) ℂ) =
+        P ⊗ₖ Q + ((g : ℂ) • (P ⊗ₖ (1 : Matrix ι ι ℂ)) +
+          (m : ℂ) • ((1 : Matrix σ σ ℂ) ⊗ₖ Q)) := by
+      rw [hρP, hγQ]
+      simp only [add_kronecker, kronecker_add, smul_kronecker, kronecker_smul,
+        one_kronecker_one]
+      push_cast
+      module
+    rw [hsplit]
+    exact (hρ.kronecker hγ).add (((hρ.kronecker PosSemidef.one).smul hg').add
+      ((PosSemidef.one.kronecker hγ).smul hm'))
+  -- unitary conjugation keeps the floor
+  have hUU : U * Uᴴ = 1 := by
+    have h := Matrix.mem_unitaryGroup_iff.mp hU
+    rwa [star_eq_conjTranspose] at h
+  set c : ℂ := ((m * g : ℝ) : ℂ) with hc
+  have hConj : (U * (ρ ⊗ₖ γ) * Uᴴ - c • (1 : Matrix (σ × ι) (σ × ι) ℂ)).PosSemidef := by
+    have h := hJoint.mul_mul_conjTranspose_same U
+    have heq : U * (ρ ⊗ₖ γ - c • (1 : Matrix (σ × ι) (σ × ι) ℂ)) * Uᴴ =
+        U * (ρ ⊗ₖ γ) * Uᴴ - c • (1 : Matrix (σ × ι) (σ × ι) ℂ) := by
+      rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hUU]
+    rwa [heq] at h
+  -- the partial trace keeps positivity and sends `1` to `|ι| • 1`
+  have hPT := hConj.partialTraceRight
+  have hlin : partialTraceRight (U * (ρ ⊗ₖ γ) * Uᴴ - c • (1 : Matrix (σ × ι) (σ × ι) ℂ)) =
+      partialTraceRight (U * (ρ ⊗ₖ γ) * Uᴴ) -
+        c • partialTraceRight (1 : Matrix (σ × ι) (σ × ι) ℂ) := by
+    rw [sub_eq_add_neg, partialTraceRight_add, ← neg_smul, partialTraceRight_smul, neg_smul,
+      ← sub_eq_add_neg]
+  rw [hlin, partialTraceRight_one, smul_smul] at hPT
+  have hs : c * (Fintype.card ι : ℂ) = ((m * Fintype.card ι * g : ℝ) : ℂ) := by
+    rw [hc]
+    push_cast
+    ring
+  rwa [hs] at hPT
+
+/-- Repeated fresh baths: after `n` steps the system lies above
+`(m₀ ∏_{k<n} |ι k| g k) • 1`. -/
+theorem fresh_baths_floor {σ : Type*} [Fintype σ] [DecidableEq σ] (ι : ℕ → Type*)
+    [∀ k, Fintype (ι k)] [∀ k, DecidableEq (ι k)]
+    (γ : ∀ k, Matrix (ι k) (ι k) ℂ) (g : ℕ → ℝ) (hg : ∀ k, 0 ≤ g k)
+    (hγ : ∀ k, (γ k - (g k : ℂ) • (1 : Matrix (ι k) (ι k) ℂ)).PosSemidef)
+    (U : ∀ k, Matrix (σ × ι k) (σ × ι k) ℂ) (hU : ∀ k, U k ∈ Matrix.unitaryGroup (σ × ι k) ℂ)
+    (ρ : ℕ → Matrix σ σ ℂ)
+    (hStep : ∀ k, ρ (k + 1) = partialTraceRight (U k * (ρ k ⊗ₖ γ k) * (U k)ᴴ))
+    {m₀ : ℝ} (hm₀ : 0 ≤ m₀) (hρ₀ : (ρ 0 - (m₀ : ℂ) • (1 : Matrix σ σ ℂ)).PosSemidef) (n : ℕ) :
+    (ρ n - ((m₀ * ∏ k ∈ Finset.range n, ((Fintype.card (ι k) : ℝ) * g k) : ℝ) : ℂ) •
+      (1 : Matrix σ σ ℂ)).PosSemidef := by
+  induction n with
+  | zero =>
+    simp only [Finset.range_zero, Finset.prod_empty, mul_one]
+    exact hρ₀
+  | succ n ih =>
+    have hfloor : 0 ≤ m₀ * ∏ k ∈ Finset.range n, ((Fintype.card (ι k) : ℝ) * g k) :=
+      mul_nonneg hm₀ (Finset.prod_nonneg fun k _ => mul_nonneg (Nat.cast_nonneg _) (hg k))
+    have h := fresh_bath_floor_step hfloor (hg n) ih (hγ n) (hU n)
+    rw [hStep n, Finset.prod_range_succ]
+    have hs : m₀ * ((∏ k ∈ Finset.range n, ((Fintype.card (ι k) : ℝ) * g k)) *
+          ((Fintype.card (ι n) : ℝ) * g n)) =
+        m₀ * (∏ k ∈ Finset.range n, ((Fintype.card (ι k) : ℝ) * g k)) *
+          (Fintype.card (ι n) : ℝ) * g n := by
+      ring
+    rw [hs]
+    exact h
+
+/-- Unattainability with repeated fresh Gibbs baths: starting from a full-rank state with
+minimum eigenvalue at least `m₀ > 0`, after `n` operations with fresh nonempty Gibbs baths at
+inverse temperatures `β k ≥ 0` (energies at most `Emax k`) and arbitrary joint unitaries, every
+eigenvalue of the system state is at least the positive floor
+`m₀ ∏_{k<n} |ι k| exp(-β_k Emax_k)/Z_k`. -/
+theorem fresh_gibbs_baths_min_eigenvalue {σ : Type*} [Fintype σ] [DecidableEq σ]
+    (ι : ℕ → Type*) [∀ k, Fintype (ι k)] [∀ k, DecidableEq (ι k)] [∀ k, Nonempty (ι k)]
+    (β : ℕ → ℝ) (hβ : ∀ k, 0 ≤ β k) (E : ∀ k, ι k → ℝ) (Emax : ℕ → ℝ)
+    (hE : ∀ k b, E k b ≤ Emax k)
+    (U : ∀ k, Matrix (σ × ι k) (σ × ι k) ℂ) (hU : ∀ k, U k ∈ Matrix.unitaryGroup (σ × ι k) ℂ)
+    (ρ : ℕ → Matrix σ σ ℂ)
+    (hStep : ∀ k, ρ (k + 1) =
+      partialTraceRight (U k * (ρ k ⊗ₖ bathGibbs (β k) (E k)) * (U k)ᴴ))
+    {m₀ : ℝ} (hm₀ : 0 < m₀) (hρ₀ : (ρ 0 - (m₀ : ℂ) • (1 : Matrix σ σ ℂ)).PosSemidef) (n : ℕ) :
+    0 < m₀ * ∏ k ∈ Finset.range n,
+        ((Fintype.card (ι k) : ℝ) * bathGibbsFloor (β k) (E k) (Emax k)) ∧
+      ∃ hHerm : (ρ n).IsHermitian, ∀ i,
+        m₀ * ∏ k ∈ Finset.range n,
+            ((Fintype.card (ι k) : ℝ) * bathGibbsFloor (β k) (E k) (Emax k)) ≤
+          hHerm.eigenvalues i := by
+  have hfl : ∀ k, 0 < bathGibbsFloor (β k) (E k) (Emax k) := fun k =>
+    div_pos (Real.exp_pos _) (Finset.sum_pos (fun b _ => Real.exp_pos _) Finset.univ_nonempty)
+  have hpos : 0 < m₀ * ∏ k ∈ Finset.range n,
+      ((Fintype.card (ι k) : ℝ) * bathGibbsFloor (β k) (E k) (Emax k)) :=
+    mul_pos hm₀ (Finset.prod_pos fun k _ => mul_pos (Nat.cast_pos.mpr Fintype.card_pos) (hfl k))
+  have hF := fresh_baths_floor ι (fun k => bathGibbs (β k) (E k))
+    (fun k => bathGibbsFloor (β k) (E k) (Emax k)) (fun k => (hfl k).le)
+    (fun k => bathGibbs_floor (hβ k) (E k) (hE k)) U hU ρ hStep hm₀.le hρ₀ n
+  have hOne : (((m₀ * ∏ k ∈ Finset.range n,
+      ((Fintype.card (ι k) : ℝ) * bathGibbsFloor (β k) (E k) (Emax k)) : ℝ) : ℂ) •
+        (1 : Matrix σ σ ℂ)).IsHermitian :=
+    (PosSemidef.one.smul (Complex.zero_le_real.mpr hpos.le)).isHermitian
+  have hH : (ρ n).IsHermitian := by
+    have h := hF.isHermitian.add hOne
+    rwa [sub_add_cancel] at h
+  exact ⟨hpos, hH, fun i => eigenvalues_ge_of_floor hH hF i⟩
+
+end
+
+end Coelestis.Thermodynamics
+
+end

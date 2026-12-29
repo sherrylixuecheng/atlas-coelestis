@@ -31,9 +31,6 @@ private theorem exists_fourth : ∀ a b c : Fin 4, a ≠ b → a ≠ c → b ≠
     ∃ d : Fin 4, d ≠ a ∧ d ≠ b ∧ d ≠ c := by
   decide
 
-private theorem exists_avoid_two : ∀ k l : Fin 4, ∃ r : Fin 4, r ≠ k ∧ r ≠ l := by
-  decide
-
 private theorem sum_four_distinct {M : Type} [AddCommMonoid M] (f : Fin 4 → M) {a b c d : Fin 4} (hab : a ≠ b) (hac : a ≠ c)
     (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
     ∑ m, f m = f a + f b + f c + f d := by
@@ -117,7 +114,7 @@ theorem IsObtuseSuperbase.sellingMove_of_inner_eq_zero {v : Fin 4 → EuclideanS
 private theorem superbase_pair_indep (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3)))
     {w : Fin 4 → EuclideanSpace ℝ (Fin 3)} (hw : IsSuperbase (span ℤ (Set.range b)) w)
     {k l : Fin 4} (hkl : k ≠ l) (α β : ℝ) (hRel : α • w k + β • w l = 0) : α = 0 ∧ β = 0 := by
-  obtain ⟨r, hrk, hrl⟩ := exists_avoid_two k l
+  obtain ⟨r, hrk, hrl⟩ := selling_exists_avoiding k l
   obtain ⟨mk, rfl⟩ := Fin.exists_succAbove_eq hrk.symm
   obtain ⟨ml, rfl⟩ := Fin.exists_succAbove_eq hrl.symm
   have hm : mk ≠ ml := fun h => hkl (by rw [h])
@@ -144,7 +141,7 @@ theorem obtuse_superbase_not_unique_of_inner_eq_zero
       IsObtuseSuperbase (sellingMove v i j) ∧
       ∀ σ : Equiv.Perm (Fin 4), sellingMove v i j ≠ v ∘ σ ∧ sellingMove v i j ≠ -(v ∘ σ) := by
   refine ⟨hv.sellingMove hij, hObt.sellingMove_of_inner_eq_zero hv.1 hij hZero, fun σ => ?_⟩
-  obtain ⟨k, hki, hkj⟩ := exists_avoid_two i j
+  obtain ⟨k, hki, hkj⟩ := selling_exists_avoiding i j
   have hwk : sellingMove v i j k = v k + v i := sellingMove_other v hki hkj
   have key : ∀ (c : ℝ) (m : Fin 4), v k + v i ≠ c • v m := by
     intro c m h

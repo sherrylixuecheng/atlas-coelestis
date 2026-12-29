@@ -90,4 +90,23 @@ example : Real.log 2 ≤ sqGridFreeEnergy criticalCoupling ∧
     sqGridFreeEnergy criticalCoupling ≤ Real.log 2 + 2 * criticalCoupling :=
   sqGridFreeEnergy_bounds criticalCoupling_pos.le
 
+/-- At the self-dual coupling the soft mode has zero dispersion while the zone-edge
+mode has dispersion `arcosh 3`. -/
+example : onsagerDispersion criticalCoupling 0 = 0 ∧
+    onsagerDispersion criticalCoupling (1 / 2) = Real.arcosh 3 := by
+  constructor
+  · exact (onsagerDispersion_zeroMomentum_eq_zero_iff _ criticalCoupling_pos).mpr
+      sinh_two_mul_criticalCoupling
+  · rw [onsagerDispersion, sinh_two_mul_criticalCoupling,
+      show 2 * Real.pi * (1 / 2) = Real.pi by ring, Real.cos_pi]
+    norm_num
+
+/-- At twice the critical coupling the zero-momentum mode is gapped. -/
+example : onsagerDispersion (2 * criticalCoupling) 0 ≠ 0 := by
+  intro he
+  have hc := criticalCoupling_pos
+  have hs := (onsagerDispersion_zeroMomentum_eq_zero_iff _ (by positivity)).mp he
+  rw [← sinh_two_mul_criticalCoupling] at hs
+  linarith [Real.sinh_injective hs]
+
 end Coelestis.CriticalPhenomena

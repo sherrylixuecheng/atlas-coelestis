@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
 """Capture catalogue states in first-parent Git history. Run in a full checkout."""
-import io
 import json
-import subprocess
-import tarfile
+import re
 import tomllib
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-
-
-def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT)
+from check_catalog import ROOT, load
+from check_proposition_history import catalogue_files, git
 
 
 def snapshot(theories):
@@ -28,30 +22,24 @@ def same_state(edition, state):
 
 
 def main():
-    if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+    if git(ROOT, "rev-parse", "--is-shallow-repository").strip() == "true":
         raise SystemExit("A full history is needed for catalogue snapshots.")
-    revisions = git("log", "--first-parent", "--reverse", "--format=%H %cs", "--", "catalog/*.toml")
+    revisions = git(ROOT, "log", "--first-parent", "--reverse", "--format=%H %cs", "--", "catalog/*.toml")
     # The squashed root carries the original, pre-squash catalogue history.
-    root = git("rev-list", "--first-parent", "--max-parents=0", "HEAD").decode().strip()
-    editions = (json.loads(git("show", f"{root}:site/editions.json"))
-                if git("ls-tree", root, "--", "site/editions.json") else [])
-    for row in revisions.decode().splitlines():
+    root = git(ROOT, "rev-list", "--first-parent", "--max-parents=0", "HEAD").strip()
+    editions = (json.loads(git(ROOT, "show", f"{root}:site/editions.json"))
+                if git(ROOT, "ls-tree", root, "--", "site/editions.json") else [])
+    for row in revisions.splitlines():
         commit, date = row.split()
-        theories = []
-        with tarfile.open(fileobj=io.BytesIO(git("archive", commit, "catalog"))) as archive:
-            for f in archive:
-                if f.isfile() and Path(f.name).match("catalog/*.toml"):
-                    data = tomllib.loads(archive.extractfile(f).read().decode())
-                    theories.extend(data["theory"])
+        theories = [t for path, text in catalogue_files(ROOT, commit)
+                    if re.fullmatch(r"catalog/[0-9][0-9]_[^/]+\.toml", path)
+                    for t in tomllib.loads(text)["theory"]]
         state = snapshot(theories)
         if theories and (not editions or not same_state(editions[-1], state)):
             editions.append(dict(commit=commit, date=date, **state))
     # Archive past states only. The current catalogue is in sky.json and
     # cannot embed the ID of the commit that will contain this file.
-    current = snapshot(
-        t for path in (ROOT / "catalog").glob("[0-9]*.toml")
-        for t in tomllib.loads(path.read_text())["theory"]
-    )
+    current = snapshot(t for _, data in load() for t in data["theory"])
     if editions and same_state(editions[-1], current):
         editions.pop()
     (ROOT / "site/editions.json").write_text(json.dumps(editions, separators=(",", ":")))

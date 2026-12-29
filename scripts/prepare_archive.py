@@ -12,8 +12,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 CORE = [
     "LICENSE", "ROADMAP.md", "lean-toolchain", "lakefile.toml", "lake-manifest.json",
-    "Coelestis*.lean", "Coelestis/*.lean", "CoelestisTest/*.lean",
-    "CoelestisStatements/*.lean", "catalog/*.toml", "catalog/refs/*.bib",
+    "Coelestis*.lean", "Coelestis/*.lean", "CoelestisShared/*.lean", "CoelestisImports/*.lean",
+    "CoelestisTest/*.lean", "CoelestisStatements/*.lean", "catalog/*.toml", "catalog/refs/*.bib",
     "catalog/explain/*.md", "concepts/*.toml", "census/libraries.toml", "docs/imports.md",
     "vendor/*/LICENSE", "vendor/*/PORTING.md", "vendor/*/NOTICE",
     "vendor/FormalChem/vendor/openai-math-persistence/ATTRIBUTION.md",
@@ -25,7 +25,7 @@ WEB_FILES = {
     "graph.html", "css/graph.css",
     "index.html", "source.html", "nocturne.html", "spatial-3d.html", "xr-preview.html", "sky.json", "explain.json", "concepts.json",
     "js/atomic-storage.js", "js/layout.js", "js/spatial.js", "js/manuscript.js", "js/reading-notes.js", "css/reading-notes.css",
-    "editions.json", "collections.json", "anatomia.json", "formalchem.gz", "interior.gz",
+    "editions.json", "collections.json", "anatomia.json", "formalchem.gz", "sources.gz", "interior.gz",
     "assets/moon.webp", "assets/nebula.webp", "assets/galactic-dust.webp", "assets/notebook-calf.webp", "assets/notebook-leaf.webp",
     "assets/observatory.webp", "assets/bibliotheca-hall.webp",
     "fonts/pinyon.woff2", "fonts/pinyon-LICENSE.txt", "fonts/ma-shan-zheng.woff2",

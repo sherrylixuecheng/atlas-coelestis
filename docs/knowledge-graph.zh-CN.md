@@ -7,11 +7,11 @@
 <a id="reproduce-a-run"></a>
 ## 复现一次运行
 
-在仓库根目录使用 Python 3.11 和 Git，选择一个**尚不存在**的输出目录。
+在仓库根目录使用 Python 3.11+ 和 Git，选择一个**尚不存在**的输出目录。
 
 ```sh
-python3.11 scripts/kg_run.py --rev HEAD --out build/kg-run
-python3.11 -m unittest discover -s tests -p 'test_kg*.py'
+python3 scripts/kg_run.py --rev HEAD --out build/kg-run
+python3 -m unittest discover -s tests -p 'test_kg*.py'
 ```
 
 可用 `a0bcbda1` 等提交代替 HEAD 固定输入。发布结果时，同时保留分析代码版本和输入版本。只有所有请求阶段的版本与基本计数一致，才写入 `run.json`。阶段失败后应检查输出，在新目录重试。本运行核对已有导出，不重新构建 Lean，也不认证科学范围。
@@ -29,8 +29,8 @@ python3.11 -m unittest discover -s tests -p 'test_kg*.py'
 ## 探索而不回写
 
 ```sh
-python3.11 scripts/kg_explore.py --rev a0bcbda1 --target NE-02.8 --known NE-02.3 --out build/kg-study
-python3.11 scripts/kg_explore.py --rev a0bcbda1 --target CG-02 --out build/kg-boundary
+python3 scripts/kg_explore.py --rev a0bcbda1 --target NE-02.8 --known NE-02.3 --out build/kg-study
+python3 scripts/kg_explore.py --rev a0bcbda1 --target CG-02 --out build/kg-boundary
 ```
 
 * **学习路径**按请求层级遍历每条明确的 `depends` 分支，先列前提。理论用理论编号，命题用编号命题；已知节点终止所在分支的遍历，彼此独立的步骤可能相邻。空列表只表示没有登记的前提。先展示工作表，再查 JSON 证据和草稿注释。
@@ -43,10 +43,10 @@ python3.11 scripts/kg_explore.py --rev a0bcbda1 --target CG-02 --out build/kg-bo
 <a id="evidence-export"></a>
 ## 证据导出
 
-在仓库中使用 Python 3.11 和 Git：
+在仓库中使用 Python 3.11+ 和 Git：
 
 ```sh
-python3.11 scripts/kg_export.py --rev HEAD --out build/kg-export
+python3 scripts/kg_export.py --rev HEAD --out build/kg-export
 ```
 
 用提交编号代替 `HEAD` 可复现早期导出。导出器只解析一次版本，读取该提交的目录、书目、来源链接、概念、预审注释和编译引用快照。本地修改与本地 Lean 构建产物不在输入内。

@@ -1,4 +1,3 @@
-import Mathlib
 import CoelestisStatements.Electromagnetism.KirchhoffBoxRepresentation
 import CoelestisStatements.Electromagnetism.KirchhoffObliquityError
 import CoelestisStatements.Electromagnetism.Reciprocity

@@ -1,7 +1,6 @@
 import CoelestisStatements.SolidElectronic.WannierStripOverlap
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Complex.SqrtDeriv
-import Mathlib
 
 /-!
 # BS-15 · Normalization of a varying analytic Bloch section

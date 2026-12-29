@@ -1,5 +1,4 @@
 import Coelestis.Plasma.LorentzianKineticVolterra
-import Mathlib
 
 /-!
 # PL-08 · Resolvent for arbitrary free-streaming density

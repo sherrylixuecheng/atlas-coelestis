@@ -24,10 +24,23 @@ with tempfile.TemporaryDirectory() as tmp:
         ATLAS_SLOT_DIR=tmp + "/slots",
         PATH=tmp + ":/usr/bin:/bin",
     )
+    # Keep fake builds independent of the host's current memory pressure.
+    probe = root / "slot_test.py"
+    probe.write_text("""import sys, os
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]).parent))
+from slot_admission import reserve
+slot = reserve(Path(sys.argv[2]), int(sys.argv[3]), int(os.environ.get("LIMIT", "6")))
+if slot: print(slot)
+""")
+    env.update(REAL_PYTHON=sys.executable, SLOT_TEST=str(probe))
     for name in ["lake", "python3.11"]:
         stub = root / name
         stub.write_text(
             """#!/bin/sh
+if [ "$1" = -B ]; then
+  exec "$REAL_PYTHON" -B "$SLOT_TEST" "$2" "$3" "$4"
+fi
 echo "$@" >> calls
 if [ "$1" = scripts/check_proposition_review.py ]; then exit "${REVIEW_RC:-0}"; fi
 if [ "$1" = build ]; then exit "${BUILD_RC:-0}"; fi
@@ -128,6 +141,18 @@ end N
     assert not any("N.internal" in line or "N.t " in line
                    for line in output.splitlines() if line.startswith("REVIEW"))
     assert [p.read_bytes() for p in [*files, entry]] == before
+    scripts = root / "scripts"
+    scripts.mkdir()
+    (scripts / "comparator.py").write_bytes((SKILL.parents[1] / "scripts/comparator.py").read_bytes())
+    assembly = proof.parent / "Other.lean"
+    assembly.write_text("import Coelestis.D.Middle\n")
+    middle = proof.parent / "Middle.lean"
+    middle.write_text("import Coelestis.D.X\n")
+    output = run(0, *cmd, "--static").stdout
+    assert "proposition numbering · N.extra" not in output
+    assert "proposition numbering · N.awaiting_number" in output
+    middle.write_text("-- import Coelestis.D.X\n")
+    assert "proposition numbering · N.extra" in run(0, *cmd, "--static").stdout
     entry.write_text("theory = [")
     assert "numbering check unavailable" in run(0, *cmd, "--static").stdout
     entry.unlink()
@@ -191,11 +216,17 @@ end N
         "scripts/comparator.py --run DF-11",
     ]
     assert not list((root / "slots").iterdir())
-    for i in range(1, 6):
+    for i in range(1, 4):
         (root / "slots" / f"slot{i}").mkdir()
+    # Three occupied slots still leave room for one job.
+    run(0, slot, "build", "D.X", ATLAS_NO_WAIT="1")
+    for i in range(4, 7):
+        (root / "slots" / f"slot{i}").mkdir()
+    # A PID-less legacy reservation never permits a burst.
+    run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1", LIMIT="8")
     before = (root / "calls").read_text()
     run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert len(list((root / "slots").iterdir())) == 5
+    assert len(list((root / "slots").iterdir())) == 6
     run(0, *cmd, "--static")
     assert (root / "calls").read_text() == before
     # A slot whose recorded owner has exited is reclaimed; a live owner or a
@@ -204,15 +235,19 @@ end N
     live = str(os.getpid())
     dead_proc = subprocess.Popen(["true"]); dead_proc.wait()
     dead = str(dead_proc.pid)
-    for i in range(1, 6):
+    for i in range(1, 7):
         (slots / f"slot{i}" / "pid").write_text(live)
     run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert all((slots / f"slot{i}" / "pid").read_text() == live for i in range(1, 6))
+    assert all((slots / f"slot{i}" / "pid").read_text() == live for i in range(1, 7))
     (slots / "slot2" / "pid").write_text(dead)
+    run(75, slot, "build", "D.X", ATLAS_NO_WAIT="1")
+    assert sorted(p.name for p in slots.iterdir()) == ["slot1", "slot3", "slot4", "slot5", "slot6"]
+    for i in (5, 6):
+        (slots / f"slot{i}" / "pid").unlink()
+        (slots / f"slot{i}").rmdir()
     run(0, slot, "build", "D.X", ATLAS_NO_WAIT="1")
-    assert sorted(p.name for p in slots.iterdir()) == ["slot1", "slot3", "slot4", "slot5"]
     assert (root / "calls").read_text().splitlines()[-1] == "build D.X"
-    for i in (1, 3, 4, 5):
+    for i in (1, 3, 4):
         (slots / f"slot{i}" / "pid").unlink()
         (slots / f"slot{i}").rmdir()
     run(0, slot, "build", "D.X")

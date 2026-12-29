@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const context = {};
+vm.runInNewContext(fs.readFileSync(__dirname + '/../../site/js/atlas.js', 'utf8'), context);
 vm.runInNewContext(fs.readFileSync(__dirname + '/../../site/js/provenance.js', 'utf8'), context);
 const en = (_, english) => english, zh = chinese => chinese;
 const theory = {status:'proved', contribution:'derived', by:'GPT-6.2 Sol medium'};
@@ -13,7 +14,6 @@ assert.equal(context.originLabel(theory, {...source, fixed_by:'Claude Opus 5.5 m
 assert.match(context.originLabel(theory, {...source, fixed_by:'unknown'}, zh), /修正者待核/);
 assert.match(context.originLabel(theory, {...source, state:'unchanged'}, zh), /原样收录/);
 
-vm.runInNewContext(fs.readFileSync(__dirname + '/../../site/js/atlas.js', 'utf8'), context);
 const atlas = vm.runInNewContext('Atlas',context);
 const extended = {status:'imported-improved',coverage:'partial',propositions:[{id:'P.1'}]};
 assert.equal(atlas.statusLabel(extended.status,zh),'✦ 引入并拓展');
@@ -49,3 +49,24 @@ for(const tr of [en,zh]){
   assert.equal(context.proofEvidence(verified,{draft:true},tr),'');
   assert.doesNotMatch(context.proofEvidence({...theory,reviewed:'Reviewer'}, {},tr),/Linux Sandbox Verified/);
 }
+
+// Use the same browser decompressor against a real generated source archive.
+(async () => {
+  const sky = require('../../site/sky.json');
+  const source = sky.theories.find(t=>t.id==='QM-02').sources.find(s=>s.sha256);
+  assert.ok(source && !source.text);
+  let requests=0;
+  Object.assign(context, {Response, Blob, TextDecoder, DecompressionStream, fetch:async path=>{
+    assert.equal(path,'sources.gz');
+    if (++requests===1) return new Response('',{status:503});
+    return new Response(fs.readFileSync(__dirname+'/../../site/sources.gz'));
+  }});
+  assert.equal(await context.leanSourceText({text:'legacy'},en),'legacy');
+  assert.equal(requests,0);
+  await assert.rejects(context.leanSourceText(source,en), /HTTP 503/);
+  const [first,second]=await Promise.all([context.leanSourceText(source,en),context.leanSourceText(source,en)]);
+  assert.equal(first,second);
+  assert.equal(first,fs.readFileSync(__dirname+'/../../'+source.name,'utf8'));
+  await assert.rejects(context.leanSourceText({sha256:'missing'},en),/revisions differ/);
+  assert.equal(requests,2);
+})().catch(error=>{console.error(error);process.exitCode=1;});

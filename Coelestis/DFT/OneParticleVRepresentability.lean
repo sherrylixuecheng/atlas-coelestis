@@ -1,5 +1,7 @@
 import QM.Finite.GroundState
+
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic
 
 /-!
 # DF-06 · Which one-particle lattice densities are ground-state densities
@@ -20,7 +22,7 @@ vanishes is a sum of nonpositive terms equal to zero.
 The sign hypothesis cannot be dropped: `frustrated_boundary_density` gives a connected
 triangle with positive hopping entries and a ground state vanishing at one site.
 Not covered: several particles, complex hopping.
-Catalogue id: DF-06. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: DF-06. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -31,83 +33,12 @@ open QM.Finite Matrix Finset
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-private theorem qf_eq_sum (M : Matrix V V ℝ) (φ : V → ℝ) :
-    qf M φ = ∑ i, ∑ j, M i j * φ i * φ j := by
-  simp only [qf, dotProduct, mulVec, mul_sum]
-  exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
+private lemma oneParticle_qf_sum (M : Matrix V V ℝ) (φ : V → ℝ) :
+    qf M φ = ∑ i, ∑ j, M i j * (φ i * φ j) := by
+  change (∑ i, φ i * (∑ j, M i j * φ j)) = _
+  simp_rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-private theorem qf_nonneg_of_positive_null {K : Matrix V V ℝ} (hSymm : ∀ i j, K i j = K j i)
-    (hOff : ∀ i j, i ≠ j → K i j ≤ 0) {θ : V → ℝ} (hθ : ∀ i, 0 < θ i)
-    (hNull : ∀ i, ∑ j, K i j * θ j = 0) (φ : V → ℝ) : 0 ≤ qf K φ := by
-  have hRow : ∑ i, ∑ j, K i j * θ i * θ j * (φ i / θ i) ^ 2 = 0 := by
-    apply sum_eq_zero
-    intro i _
-    calc ∑ j, K i j * θ i * θ j * (φ i / θ i) ^ 2
-        = ∑ j, (θ i * (φ i / θ i) ^ 2) * (K i j * θ j) :=
-          sum_congr rfl fun j _ => by ring
-      _ = 0 := by rw [← mul_sum, hNull i, mul_zero]
-  have hCol : ∑ i, ∑ j, K i j * θ i * θ j * (φ j / θ j) ^ 2 = 0 := by
-    rw [sum_comm, ← hRow]
-    exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by rw [hSymm j i]; ring
-  have hSquares : 0 ≤ ∑ i, ∑ j, -(K i j * θ i * θ j * (φ i / θ i - φ j / θ j) ^ 2) := by
-    apply sum_nonneg
-    intro i _
-    apply sum_nonneg
-    intro j _
-    by_cases hij : i = j
-    · subst hij
-      simp
-    · have hP : 0 ≤ θ i * θ j * (φ i / θ i - φ j / θ j) ^ 2 :=
-        mul_nonneg (mul_pos (hθ i) (hθ j)).le (sq_nonneg _)
-      nlinarith [mul_nonneg (neg_nonneg.mpr (hOff i j hij)) hP]
-  have hExpand : ∑ i, ∑ j, -(K i j * θ i * θ j * (φ i / θ i - φ j / θ j) ^ 2) =
-      2 * (∑ i, ∑ j, K i j * φ i * φ j) -
-        (∑ i, ∑ j, K i j * θ i * θ j * (φ i / θ i) ^ 2) -
-        (∑ i, ∑ j, K i j * θ i * θ j * (φ j / θ j) ^ 2) := by
-    rw [mul_sum, ← sum_sub_distrib, ← sum_sub_distrib]
-    apply sum_congr rfl
-    intro i _
-    rw [mul_sum, ← sum_sub_distrib, ← sum_sub_distrib]
-    apply sum_congr rfl
-    intro j _
-    have hi := (hθ i).ne'
-    have hj := (hθ j).ne'
-    obtain ⟨x, hx⟩ : ∃ x, φ i = x * θ i := ⟨φ i / θ i, (div_mul_cancel₀ _ hi).symm⟩
-    obtain ⟨y, hy⟩ : ∃ y, φ j = y * θ j := ⟨φ j / θ j, (div_mul_cancel₀ _ hj).symm⟩
-    rw [hx, hy, mul_div_cancel_right₀ x hi, mul_div_cancel_right₀ y hj]
-    ring
-  rw [hExpand, hRow, hCol] at hSquares
-  rw [qf_eq_sum]
-  linarith
-
-private theorem abs_ground {M : Matrix V V ℝ} (hOff : ∀ i j, i ≠ j → M i j ≤ 0)
-    {ψ : V → ℝ} (hGround : IsGroundState M ψ) : IsGroundState M (fun i => |ψ i|) := by
-  obtain ⟨hNe, hMin⟩ := hGround
-  have hNorm : (fun i => |ψ i|) ⬝ᵥ (fun i => |ψ i|) = ψ ⬝ᵥ ψ := by
-    simp [dotProduct, abs_mul_abs_self]
-  have hEnergy : qf M (fun i => |ψ i|) ≤ qf M ψ := by
-    rw [qf_eq_sum, qf_eq_sum]
-    apply sum_le_sum
-    intro i _
-    apply sum_le_sum
-    intro j _
-    by_cases hij : i = j
-    · subst hij
-      rw [mul_assoc, mul_assoc, abs_mul_abs_self]
-    · have hAbs : ψ i * ψ j ≤ |ψ i| * |ψ j| := by
-        rw [← abs_mul]
-        exact le_abs_self _
-      nlinarith [mul_le_mul_of_nonneg_left hAbs (neg_nonneg.mpr (hOff i j hij))]
-  refine ⟨?_, fun φ => ?_⟩
-  · intro hZero
-    apply hNe
-    funext i
-    simpa using congrFun hZero i
-  · rw [hNorm]
-    have hφ : 0 ≤ φ ⬝ᵥ φ := by
-      simp only [dotProduct]
-      exact sum_nonneg fun i _ => mul_self_nonneg _
-    exact (mul_le_mul_of_nonneg_right hEnergy hφ).trans (hMin φ)
 
 /-- One-particle ground-state densities of a reference matrix with nonpositive off-diagonal
 entries: the density may vanish exactly on sets of sites uncoupled from its support. -/
@@ -116,107 +47,139 @@ theorem one_particle_density_representable_iff (H0 : Matrix V V ℝ) (hSymm : H0
     (hSum : ∑ i, ρ i = 1) :
     (∃ v ψ : V → ℝ, IsGroundState (H0 + diagonal v) ψ ∧ ∀ i, ψ i ^ 2 = ρ i) ↔
       ∀ i j, ρ i = 0 → ρ j ≠ 0 → H0 i j = 0 := by
+  classical
   constructor
-  · rintro ⟨v, ψ, hGround, hDens⟩ i j hi hj
-    have hOffM : ∀ a b, a ≠ b → (H0 + diagonal v) a b ≤ 0 := by
-      intro a b hab
-      rw [Matrix.add_apply, diagonal_apply_ne _ hab, add_zero]
-      exact hOff a b hab
-    have hSymmM : (H0 + diagonal v).IsSymm := hSymm.add (isSymm_diagonal v)
-    have hEig := congrFun (isGroundState_eigen hSymmM (abs_ground hOffM hGround)) i
-    have hψi : ψ i = 0 := by
-      have h := hDens i
-      rw [hi] at h
-      exact eq_zero_of_pow_eq_zero h
-    have hψj : ψ j ≠ 0 := by
+  · rintro ⟨v, ψ, hGround, hDensity⟩
+    let M := H0 + diagonal v
+    let φ (i : V) := |ψ i|
+    have hNorm : φ ⬝ᵥ φ = ψ ⬝ᵥ ψ := by
+      apply Finset.sum_congr rfl
+      intro i _
+      change |ψ i| * |ψ i| = ψ i * ψ i
+      simpa only [pow_two] using sq_abs (ψ i)
+    have hφ0 : φ ≠ 0 := by
       intro h
-      apply hj
-      rw [← hDens j, h]
-      norm_num
-    have hij : i ≠ j := fun h => hψj (h ▸ hψi)
-    have hRow : ∑ k, (H0 + diagonal v) i k * |ψ k| = 0 := by
-      simpa [mulVec, dotProduct, Pi.smul_apply, hψi] using hEig
-    have hTerm : ∀ k ∈ (univ : Finset V), (H0 + diagonal v) i k * |ψ k| ≤ 0 := by
-      intro k _
-      by_cases hik : i = k
-      · subst hik
-        simp [hψi]
-      · exact mul_nonpos_of_nonpos_of_nonneg (hOffM i k hik) (abs_nonneg _)
-    have hZero := (sum_eq_zero_iff_of_nonpos hTerm).mp hRow j (mem_univ j)
-    rw [Matrix.add_apply, diagonal_apply_ne _ hij, add_zero] at hZero
-    exact (mul_eq_zero.mp hZero).resolve_right (abs_ne_zero.mpr hψj)
-  · intro hCut
-    let θ : V → ℝ := fun i => if ρ i = 0 then 1 else Real.sqrt (ρ i)
-    let v : V → ℝ := fun i => -(∑ j, H0 i j * θ j) / θ i
-    let K : Matrix V V ℝ := H0 + diagonal v
-    have hθ : ∀ i, 0 < θ i := by
-      intro i
-      by_cases hi : ρ i = 0
-      · simp [θ, hi]
-      · simp only [θ, hi, if_false]
-        exact Real.sqrt_pos.mpr (lt_of_le_of_ne (hNonneg i) (Ne.symm hi))
-    have hApply : ∀ (φ : V → ℝ) (i : V),
-        ∑ j, K i j * φ j = (∑ j, H0 i j * φ j) + v i * φ i := by
-      intro φ i
-      have h := congrFun (add_mulVec H0 (diagonal v) φ) i
-      rw [Pi.add_apply, mulVec_diagonal] at h
-      exact h
-    have hNull : ∀ i, ∑ j, K i j * θ j = 0 := by
-      intro i
-      rw [hApply]
-      change (∑ j, H0 i j * θ j) + -(∑ j, H0 i j * θ j) / θ i * θ i = 0
-      rw [div_mul_cancel₀ _ (hθ i).ne', add_neg_cancel]
-    have hSymmK : ∀ i j, K i j = K j i := by
-      intro i j
-      exact (hSymm.add (isSymm_diagonal v)).apply j i
-    have hOffK : ∀ i j, i ≠ j → K i j ≤ 0 := by
-      intro i j hij
-      simp only [K]
-      rw [Matrix.add_apply, diagonal_apply_ne _ hij, add_zero]
-      exact hOff i j hij
-    let ψ : V → ℝ := fun i => Real.sqrt (ρ i)
-    have hKψ : K *ᵥ ψ = 0 := by
+      apply hGround.1
       funext i
-      change ∑ j, K i j * ψ j = 0
+      have := congrFun h i
+      exact abs_eq_zero.mp this
+    have hMOff (i j : V) (h : i ≠ j) : M i j ≤ 0 := by
+      simpa [M, Matrix.diagonal_apply_ne _ h] using hOff i j h
+    have hEnergy : qf M φ ≤ qf M ψ := by
+      simp only [oneParticle_qf_sum]
+      apply Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
+      by_cases h : i = j
+      · subst j
+        simpa [φ, pow_two] using
+          le_of_eq (congrArg (fun z => M i i * z) (sq_abs (ψ i)))
+      · exact mul_le_mul_of_nonpos_left
+          (by simpa [φ, abs_mul] using le_abs_self (ψ i * ψ j)) (hMOff i j h)
+    have hRayleigh (z : V → ℝ) : 0 ≤ z ⬝ᵥ z :=
+      Finset.sum_nonneg fun i _ => mul_self_nonneg _
+    have hSymM : M.IsSymm := hSymm.add (Matrix.isSymm_diagonal v)
+    have hPhi : IsGroundState M φ := by
+      refine ⟨hφ0, fun z => ?_⟩
+      rw [hNorm]
+      exact (mul_le_mul_of_nonneg_right hEnergy (hRayleigh z)).trans (hGround.2 z)
+    have hEigen := isGroundState_eigen hSymM hPhi
+    intro i j hi hj
+    have hPhiI : φ i = 0 := abs_eq_zero.mpr (sq_eq_zero_iff.mp (by rw [hDensity, hi] : ψ i ^ 2 = 0))
+    have hPhiJ : φ j ≠ 0 := by
+      intro h
+      have hzero := abs_eq_zero.mp h
+      exact hj (by rw [← hDensity, hzero]; norm_num)
+    have hEntry (k : V) : M i k * φ k ≤ 0 := by
+      by_cases hk : i = k
+      · subst k; simp [hPhiI]
+      · exact mul_nonpos_of_nonpos_of_nonneg (hMOff i k hk) (abs_nonneg _)
+    have hRow := congrFun hEigen i
+    change (∑ k, M i k * φ k) = (qf M φ / (φ ⬝ᵥ φ)) * φ i at hRow
+    rw [hPhiI, mul_zero] at hRow
+    have hZero := (Finset.sum_eq_zero_iff_of_nonpos (fun k _ => hEntry k)).mp hRow j (mem_univ j)
+    have hij : i ≠ j := by intro h; exact hj (h ▸ hi)
+    simpa [M, Matrix.diagonal_apply_ne _ hij] using (mul_eq_zero.mp hZero).resolve_right hPhiJ
+  · intro hSeparated
+    let ψ (i : V) := Real.sqrt (ρ i)
+    let θ (i : V) := if ρ i = 0 then 1 else ψ i
+    let v (i : V) := -((H0 *ᵥ θ) i) / θ i
+    let M := H0 + diagonal v
+    have hθ (i : V) : 0 < θ i := by
+      unfold θ
+      split_ifs with h
+      · exact zero_lt_one
+      · exact Real.sqrt_pos.mpr (lt_of_le_of_ne (hNonneg i) (Ne.symm h))
+    have hMOff (i j : V) (h : i ≠ j) : M i j ≤ 0 := by
+      simpa [M, Matrix.diagonal_apply_ne _ h] using hOff i j h
+    have hSymM : M.IsSymm := hSymm.add (Matrix.isSymm_diagonal v)
+    have hSymEntry (i j : V) : M i j = M j i := hSymM.apply i j |>.symm
+    have hNull (i : V) : (M *ᵥ θ) i = 0 := by
+      change ((H0 + diagonal v) *ᵥ θ) i = 0
+      rw [Matrix.add_mulVec]
+      change (H0 *ᵥ θ) i + (∑ j, diagonal v i j * θ j) = 0
+      simp [Matrix.diagonal_apply, ite_mul, v, div_mul_cancel₀ _ (hθ i).ne']
+    have hRow (i : V) : (∑ j, M i j * θ j) = 0 := hNull i
+    have hZeroOff (i j : V) (hi : ρ i = 0) (hj : ρ j ≠ 0) : M i j = 0 := by
+      have hn : i ≠ j := by intro h; exact hj (h ▸ hi)
+      simp [M, Matrix.diagonal_apply_ne _ hn, hSeparated i j hi hj]
+    have hψ (i : V) : ψ i ^ 2 = ρ i := Real.sq_sqrt (hNonneg i)
+    have hNullPsi : M *ᵥ ψ = 0 := by
+      funext i
+      change (∑ j, M i j * ψ j) = 0
       by_cases hi : ρ i = 0
-      · rw [hApply]
-        have hTerms : ∑ j, H0 i j * ψ j = 0 := by
-          apply sum_eq_zero
-          intro j _
-          by_cases hj : ρ j = 0
-          · simp [ψ, hj]
-          · rw [hCut i j hi hj, zero_mul]
-        rw [hTerms]
-        simp [ψ, hi]
-      · have hSame : ∑ j, K i j * ψ j = ∑ j, K i j * θ j := by
-          apply sum_congr rfl
-          intro j _
-          by_cases hj : ρ j = 0
-          · have hij : i ≠ j := fun h => hi (h ▸ hj)
-            have hKij : K i j = 0 := by
-              rw [hSymmK i j]
-              simp only [K]
-              rw [Matrix.add_apply, diagonal_apply_ne _ hij.symm, add_zero]
-              exact hCut j i hj hi
-            rw [hKij, zero_mul, zero_mul]
-          · simp [ψ, θ, hj]
-        rw [hSame, hNull i]
-    refine ⟨v, ψ, ⟨?_, fun φ => ?_⟩, fun i => Real.sq_sqrt (hNonneg i)⟩
-    · intro hZero
-      have hAll : ∀ i, ρ i = 0 := by
-        intro i
-        have h : Real.sqrt (ρ i) = 0 := congrFun hZero i
-        rw [← Real.sq_sqrt (hNonneg i), h]
-        norm_num
+      · apply Finset.sum_eq_zero
+        intro j _
+        by_cases hj : ρ j = 0
+        · simp [ψ, hj]
+        · rw [hZeroOff i j hi hj, zero_mul]
+      · rw [← hRow i]
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases hj : ρ j = 0
+        · rw [hSymEntry, hZeroOff j i hj hi, zero_mul, zero_mul]
+        · simp [θ, hj]
+    have hPSD (φ : V → ℝ) : 0 ≤ qf M φ := by
+      let A (i j : V) := (M i j * θ j) * (φ i ^ 2 / θ i)
+      have hBelow (i j : V) : (A i j + A j i) / 2 ≤ M i j * (φ i * φ j) := by
+        by_cases hij : i = j
+        · subst j
+          unfold A
+          field_simp [(hθ i).ne'] <;> ring_nf <;> rfl
+        · have hD : 0 < θ i * θ j := mul_pos (hθ i) (hθ j)
+          have hSquare : 0 ≤ (θ j * φ i - θ i * φ j) ^ 2 := sq_nonneg _
+          have hProd := mul_nonpos_of_nonpos_of_nonneg (hMOff i j hij) hSquare
+          unfold A
+          rw [← hSymEntry i j]
+          rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)]
+          have hScale :
+              (M i j * θ j * (φ i ^ 2 / θ i) + M i j * θ i * (φ j ^ 2 / θ j)) *
+                (θ i * θ j) =
+              M i j * (θ j ^ 2 * φ i ^ 2 + θ i ^ 2 * φ j ^ 2) := by
+            field_simp [(hθ i).ne', (hθ j).ne'] <;> ring
+          apply le_of_mul_le_mul_right _ hD
+          rw [hScale]
+          nlinarith only [hProd]
+      have hSumA (i : V) : (∑ j, A i j) = 0 := by
+        unfold A
+        rw [← Finset.sum_mul, hRow, zero_mul]
+      rw [oneParticle_qf_sum]
+      calc
+        0 = ∑ i, ∑ j, (A i j + A j i) / 2 := by
+          have hRev : (∑ i, ∑ j, A j i) = 0 := by
+            rw [Finset.sum_comm]
+            simp_rw [hSumA, Finset.sum_const_zero]
+          have hPer (i : V) : (∑ j, (A i j + A j i) / 2) = (∑ j, A j i) / 2 := by
+            rw [← Finset.sum_div, Finset.sum_add_distrib, hSumA, zero_add]
+          simp_rw [hPer]
+          rw [← Finset.sum_div, hRev, zero_div]
+        _ ≤ _ := Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hBelow i j
+    have hNonzero : ψ ≠ 0 := by
+      intro hz
+      have hAll (i : V) : ρ i = 0 := by simpa [hz] using (hψ i).symm
       simp [hAll] at hSum
-    · have hEnergy : qf K ψ = 0 := by
-        rw [qf, hKψ, dotProduct_zero]
-      have hNormψ : 0 ≤ ψ ⬝ᵥ ψ := by
-        simp only [dotProduct]
-        exact sum_nonneg fun i _ => mul_self_nonneg _
-      change qf K ψ * (φ ⬝ᵥ φ) ≤ qf K φ * (ψ ⬝ᵥ ψ)
-      rw [hEnergy, zero_mul]
-      exact mul_nonneg (qf_nonneg_of_positive_null hSymmK hOffK hθ hNull φ) hNormψ
+    refine ⟨v, ψ, ⟨hNonzero, fun φ => ?_⟩, hψ⟩
+    change qf M ψ * (φ ⬝ᵥ φ) ≤ qf M φ * (ψ ⬝ᵥ ψ)
+    simp [qf, hNullPsi]
+    exact mul_nonneg (hPSD φ) (Finset.sum_nonneg fun i _ => mul_self_nonneg _)
 
 /-- Reference matrix of a triangle with positive hopping entries. -/
 def positiveTriangle : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 1; 1, 0, 1; 1, 1, 0]
@@ -225,12 +188,14 @@ def positiveTriangle : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 1; 1, 0, 1; 1, 1, 
 support, so the sign hypothesis of the criterion is needed. -/
 theorem frustrated_boundary_density :
     IsGroundState positiveTriangle ![1, -1, 0] ∧ positiveTriangle 2 0 ≠ 0 := by
-  refine ⟨⟨?_, fun φ => ?_⟩, by norm_num [positiveTriangle]⟩
+  refine ⟨⟨?_, ?_⟩, by norm_num [positiveTriangle]⟩
   · intro h
-    have h0 := congrFun h 0
-    norm_num at h0
-  · rw [qf_eq_sum, qf_eq_sum]
-    simp [positiveTriangle, dotProduct, Fin.sum_univ_three]
-    nlinarith [sq_nonneg (φ 0 + φ 1 + φ 2)]
+    have := congrFun h (0 : Fin 3)
+    norm_num at this
+  · intro φ
+    rw [oneParticle_qf_sum, oneParticle_qf_sum]
+    simp only [dotProduct, Fin.sum_univ_three]
+    norm_num [positiveTriangle]
+    nlinarith only [sq_nonneg (φ 0 + φ 1 + φ 2)]
 
 end Coelestis.DFT

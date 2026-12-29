@@ -1,4 +1,3 @@
-import Mathlib
 import CoelestisStatements.QuantumInformation.TypicalSpectrum
 import CoelestisStatements.QuantumInformation.SchumacherSubspaceCoding
 import CoelestisStatements.QuantumInformation.SchumacherStrongConverse

@@ -18,7 +18,9 @@ class Dialog {
   fire(type, target) { this.events[type]({target}); }
 }
 const context = vm.createContext({window:{}, document:{createElement(){ return dialog = new Dialog(); },body:{append(){}}},
-  navigator:{locks:{request:(_k,_o,fn)=>Promise.resolve().then(fn)}}, localStorage:{getItem:k=>storage.get(k) ?? null,setItem:(k,v)=>storage.set(k,v)}});
+  navigator:{locks:{request:(_k,_o,fn)=>Promise.resolve().then(fn)}}, localStorage:{getItem:k=>storage.get(k) ?? null,setItem:(k,v)=>storage.set(k,v)},
+  spatialTitle:t=>t.name});
+vm.runInContext(fs.readFileSync(path.join(root,'site/js/atlas.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(root,'site/js/atomic-storage.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(root,'site/js/spatial-rooms.js'),'utf8'),context);
 (async()=>{

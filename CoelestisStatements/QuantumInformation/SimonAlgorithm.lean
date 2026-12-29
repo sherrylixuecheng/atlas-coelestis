@@ -183,4 +183,19 @@ theorem simon_recovery {n : ℕ} (s : Fin n → ZMod 2) (hs : s ≠ 0)
     (∀ i, ys i ⬝ᵥ t = 0) ↔ t = 0 ∨ t = s := by
   sorry
 
+-- BEGIN QI-22 restore (Claude Opus 5.5 medium, 2026-12-25): round-count bound
+/-- **Round count (the `O(n)` query bound).** Under Simon's promise with `s ≠ 0`, run
+`n − 1 + k` independent rounds (product distribution of one-round outcomes). With probability
+at least `1 − 2^{−k}` the outcomes `y₁, …` determine `s`: the strings `t` with `yᵢ · t = 0`
+for every `i` are exactly `0` and `s`. -/
+theorem simon_rounds_success {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype β] [DecidableEq β]
+    (f : (Fin n → ZMod 2) → β) (s : Fin n → ZMod 2) (hs : s ≠ 0)
+    (hPromise : ∀ x x', f x = f x' ↔ x' = x ∨ x' = x + s) (k : ℕ) :
+    1 - ((2 : ℝ) ^ k)⁻¹ ≤ ∑ ys : Fin (n - 1 + k) → Fin n → ZMod 2,
+      if (∀ t : Fin n → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s))
+      then ∏ i, simonProb f (ys i) else 0 := by
+  sorry
+
+-- END QI-22 restore
+
 end Coelestis.QuantumInformation

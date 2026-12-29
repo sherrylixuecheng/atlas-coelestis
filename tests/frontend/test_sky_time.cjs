@@ -16,6 +16,7 @@ const body = new Element(), host = new Element();
 let tick, cleared = 0, renders = 0;
 const context = vm.createContext({window:{},document:{body,createElement:()=>new Element()},
   setInterval:fn=>(tick=fn,1),clearInterval:()=>{tick=null;}});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../../site/js/atlas.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../../site/js/sky-time.js'),'utf8'),context);
 const nodes = [{id:'a'},{id:'b'},{id:'c'}];
 let selection='a';

@@ -1,5 +1,4 @@
 import CoelestisStatements.ContinuumMechanics.StokesSphereMomentum
-import Mathlib
 
 /-!
 # FL-06 · Cartesian incompressibility of the Stokes sphere field

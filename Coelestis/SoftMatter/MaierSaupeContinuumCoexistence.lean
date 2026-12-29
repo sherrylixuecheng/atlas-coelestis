@@ -28,7 +28,7 @@ private theorem p₂_abs_le (u : ℝ) (hu : u ∈ Icc (-1 : ℝ) 1) : |p₂ u| �
   unfold p₂
   exact abs_le.mpr ⟨by nlinarith [sq_nonneg u], by linarith⟩
 
-private theorem maierSaupeAngularZ_pos (x : ℝ) : 0 < maierSaupeAngularZ x := by
+theorem maierSaupeAngularZ_pos (x : ℝ) : 0 < maierSaupeAngularZ x := by
   have h : (∫ _u in (-1 : ℝ)..1, Real.exp (-|x|) / 2) ≤ maierSaupeAngularZ x := by
     apply intervalIntegral.integral_mono_on (by norm_num : (-1 : ℝ) ≤ 1)
       intervalIntegrable_const

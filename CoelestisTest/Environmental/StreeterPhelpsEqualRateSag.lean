@@ -11,6 +11,10 @@ namespace Coelestis.Environmental.Test
 
 open Coelestis.Environmental
 
+/-- Known answer for the imported formula at time zero with distinct rates. -/
+example : Englib.River.deficit 1 2 3 (1 / 2) 0 = 1 / 2 :=
+  englib_deficit_initial 1 2 3 (1 / 2)
+
 /-- Known answer: `k = 1`, `L = 2`, `D₀ = 1` gives `t_c = 1/2` and `D(t_c) = 2 e^(-1/2)`. -/
 example : equalRateCriticalTime 1 2 1 = 1 / 2 := by
   norm_num [equalRateCriticalTime]

@@ -6,7 +6,8 @@ Those require a source check or editorial writing pass.
 """
 from pathlib import Path
 import json
-import tomllib
+
+import check_catalog as catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "generated" / "catalog-gaps.md"
@@ -14,8 +15,7 @@ OUT = ROOT / "docs" / "generated" / "catalog-gaps.md"
 
 def load_entries():
     entries = []
-    for path in sorted((ROOT / "catalog").glob("[0-9][0-9]_*.toml")):
-        data = tomllib.loads(path.read_text())
+    for path, data in catalog.load():
         for theory in data.get("theory", []):
             entries.append((path.name, theory))
     return entries

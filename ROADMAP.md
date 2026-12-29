@@ -17,15 +17,15 @@ How do microscopic interactions give rise to the macroscopic order of matter? Ch
 | [15 Statistical mechanics](catalog/15_StatMech.toml) | Molecular ensembles / 分子系综 | Fluctuations and correlations / 涨落与关联 | Collective ordering / 集体有序 |
 | [18 Thermodynamics](catalog/18_Thermodynamics.toml) | Chemical potentials / 化学势 | Equilibrium and stability / 平衡与稳定性 | Phase coexistence / 相共存 |
 | [23 Surface science](catalog/23_Surface.toml) | Competitive adsorption / 竞争吸附 | Lateral interactions / 横向相互作用 | Surface site geometry / 表面位点几何 |
-| 49 Electronic structure of solids | Chemical bonding / 化学成键 | Bloch states / 布洛赫态 | Band gaps / 能隙 |
-| 51 Phase equilibria | Mixing free energy / 混合自由能 | Stability of fluctuations / 涨落稳定性 | Phase separation / 相分离 |
+| [49 Electronic structure of solids](catalog/49_SolidElectronic.toml) | Chemical bonding / 化学成键 | Bloch states / 布洛赫态 | Band gaps / 能隙 |
+| [51 Phase equilibria](catalog/51_PhaseTransformations.toml) | Mixing free energy / 混合自由能 | Stability of fluctuations / 涨落稳定性 | Phase separation / 相分离 |
 | [53 Polymers and soft matter](catalog/53_SoftMatter.toml) | Solvent affinity / 溶剂亲和性 | Chain statistics / 链统计 | Gelation / 凝胶化 |
 
 **A first path through all three fields · 一条贯穿三科的研究路径**
 
-从一个有限格点模型出发，如何由粒子间的微观相互作用推导出混合自由能，再判别均匀相何时失稳？沿着星图中央走一条试探性的航线：先在统计力学（15）中写明模型与系综，再于热力学（18）里考察自由能的凸性，最后走进高分子溶液模型（53），在相平衡（51）中捕捉旋节失稳的条件。从有限体系渡向宏观极限时，每一步近似与热力学极限都须单独写明。
-
 Set sail from a finite lattice model (15): ask which hypotheses yield a free energy of mixing, trace convexity and stability in thermodynamics (18), and meet the spinodal criterion (51) inside a polymer solution (53). Every passage from a finite microscopic model to a macroscopic limit must record its approximations explicitly. This is a proposed research path.
+
+从一个有限格点模型出发，如何由粒子间的微观相互作用推导出混合自由能，再判别均匀相何时失稳？沿着星图中央走一条试探性的航线：先在统计力学（15）中写明模型与系综，再于热力学（18）里考察自由能的凸性，最后走进高分子溶液模型（53），在相平衡（51）中捕捉旋节失稳的条件。从有限体系渡向宏观极限时，每一步近似与热力学极限都须单独写明。
 
 ### How to read the tables · 读表说明
 

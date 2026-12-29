@@ -5,6 +5,11 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Analysis.ODE.ExistUnique
+import PhyslibAlpha.QuantumMechanics.AngularMomentum.ClebschGordanCoefficients
 
 /-!
 # AM-30 · Optical pumping: σ⁺ light polarizes the ground sublevels
@@ -49,12 +54,17 @@ from `m = −J` upward gives every claim. Existence with relaxation uses that th
 matrix `Q − γ` is injective, hence invertible. The mean statement uses that every jump raises
 `m` (drift `≥ 1 − b k k`) while relaxation pulls `⟨m⟩` toward the uniform mean at rate `γ`.
 
-Not covered: the D1 branching ratios `1/3, 2/3` are entered as data (they are the squared
-Clebsch–Gordan coefficients `⟨½ ½; 1 0 | ½ ½⟩² = 1/3`, `⟨½ −½; 1 1 | ½ ½⟩² = 2/3`) and not
-derived from a Clebsch–Gordan library; excitation rates proportional to absorption
-Clebsch–Gordan coefficients are not imposed; excited-state populations, Zeeman and
+The D1 branching ratios `1/3, 2/3` are entered as data in `d1Branching` and identified with the
+squared Clebsch–Gordan coefficients `⟨½ ½; 1 0 | ½ ½⟩² = 1/3`, `⟨½ −½; 1 1 | ½ ½⟩² = 2/3` of
+physlib in `d1Branching_eq_cg_sq`; the time evolution `p(t) = exp(t L) p₀` and its convergence
+to the steady state with relaxation are in the last section.
+
+Not covered: in the general theorems the rates and branching ratios are hypotheses, not computed
+from Clebsch–Gordan coefficients; the dipole Wigner–Eckart step identifying branching ratios
+with squared Clebsch–Gordan coefficients is not formalized; excitation rates proportional to
+absorption Clebsch–Gordan coefficients are not imposed; excited-state populations, Zeeman and
 hyperfine coherences, hyperfine-resolved pumping, light shifts, radiation trapping, nonuniform
-relaxation and the time dependence `p(t) → p∞` are not treated.
+relaxation and convergence in time without relaxation for general `d` are not treated.
 
 Catalogue id: AM-30 (depends AM-05).
 -/
@@ -550,5 +560,404 @@ theorem d1_relax_polarization (Γp γ : ℝ) (hPump : 0 < Γp) (hRelax : 0 < γ)
   constructor
   · field_simp; ring
   · rw [div_lt_div_iff₀ (by norm_num) hDen]; linarith
+
+-- ==== appended: R-AM30 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### AM-30 restore: Clebsch–Gordan branching and convergence in time
+
+**Branching ratios.** For the D1 line `J = 1/2 → J' = 1/2` the excited sublevel `m' = +1/2`
+reached by σ⁺ light from `m = −1/2` decays to the ground sublevel `m` with the photon
+polarization `q = m' − m`. In the electric-dipole approximation the relative strength of this
+channel is the squared Clebsch–Gordan coefficient `⟨J m; 1 q | J' m'⟩²` (Wigner–Eckart theorem;
+this identification is the physical modelling step and is not formalized). With physlib's
+`cgCoefficient` (Condon–Shortley convention, `j₁ = 1/2` the ground level, `j₂ = 1` the photon)
+the two channels have `⟨½ −½; 1 1 | ½ ½⟩² = 2/3` and `⟨½ ½; 1 0 | ½ ½⟩² = 1/3`, which are the
+entries of `d1Branching` used above; every other channel vanishes by the weight rule.
+
+**Time dependence.** `rateEvolution L t p₀ = exp(t L) p₀` solves `dp/dt = L p`, and every
+solution on `t ≥ 0` equals it. For any Markov generator `Q` plus uniform relaxation `γ R`, the
+deviation from a stationary vector of the same total population contracts in `ℓ¹` at least as
+`e^{−γt}`: on vectors of total sum zero `R = −1`, and `exp(t Q)` is column-stochastic. With
+`γ > 0` every solution of the optical-pumping rate equation therefore converges to its steady
+state. On the D1 line the deviation is an exact eigenvector, with decay rate `Γp/3 + γ`.
+
+Not covered: convergence without relaxation (`γ = 0`) for general `d` (only the D1 case, by the
+explicit solution), Clebsch–Gordan branching for other `J → J'` transitions, and the dipole
+Wigner–Eckart step itself.
+-/
+
+open Filter Topology
+
+/-- Solution `p(t) = exp(t L) p₀` of the rate equation `dp/dt = L p` with initial value `p₀`
+(matrix exponential `NormedSpace.exp`). -/
+noncomputable def rateEvolution {d : ℕ} (L : Matrix (Fin d) (Fin d) ℝ) (t : ℝ)
+    (p₀ : Fin d → ℝ) : Fin d → ℝ :=
+  (NormedSpace.exp (t • L)).mulVec p₀
+
+/-! ### Clebsch–Gordan branching ratios for the D1 line -/
+
+/-- Squared norm `⟨w₁, w₁⟩ = 6` of the highest-weight vector of `J = 1/2` in `V(1) ⊗ V(2)`
+(`j₁ = 1/2`, `j₂ = 1`), in physlib's unnormalized basis. -/
+theorem d1_hwNormSq : PhyslibAlpha.Sl2.hwNormSq 1 2 1 = 6 := by
+  rw [PhyslibAlpha.Sl2.hwNormSq_eq (by norm_num) (by norm_num)]
+  norm_num [Finset.sum_range_succ, PhyslibAlpha.Sl2.cgCoeff, PhyslibAlpha.Sl2.normSq,
+    Nat.descFactorial, Nat.choose]
+
+/-- `⟨½ ½; 1 0 | ½ ½⟩² = 1/3`: the decay `m' = +1/2 → m = +1/2` (π photon, `q = 0`). -/
+theorem d1_cg_sq_dark : PhyslibAlpha.Sl2.cgCoefficient 1 2 1 0 0 1 ^ 2 = 1 / 3 := by
+  have h := PhyslibAlpha.Sl2.cgCoefficient_top (m := 1) (n := 2) (k := 1) (a := 0)
+    (by norm_num) (by norm_num) (Nat.zero_le 1)
+  rw [Nat.sub_zero] at h
+  rw [h, d1_hwNormSq, div_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity),
+    Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
+  norm_num [PhyslibAlpha.Sl2.cgCoeff, PhyslibAlpha.Sl2.normSq, Nat.descFactorial]
+
+/-- `⟨½ −½; 1 1 | ½ ½⟩² = 2/3`: the decay `m' = +1/2 → m = −1/2` (σ⁺ photon, `q = +1`). -/
+theorem d1_cg_sq_bright : PhyslibAlpha.Sl2.cgCoefficient 1 2 1 0 1 0 ^ 2 = 2 / 3 := by
+  have h := PhyslibAlpha.Sl2.cgCoefficient_top (m := 1) (n := 2) (k := 1) (a := 1)
+    (by norm_num) (by norm_num) le_rfl
+  rw [Nat.sub_self] at h
+  rw [h, d1_hwNormSq, div_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity),
+    Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
+  norm_num [PhyslibAlpha.Sl2.cgCoeff, PhyslibAlpha.Sl2.normSq, Nat.descFactorial]
+
+/-- Weight rule: `⟨½ m; 1 q | ½ ½⟩ = 0` unless `m + q = 1/2`, so `m' = +1/2` decays only to
+`m = ±1/2`. -/
+theorem d1_cg_eq_zero {a b : ℕ} (h : a + b ≠ 1) :
+    PhyslibAlpha.Sl2.cgCoefficient 1 2 1 0 a b = 0 :=
+  PhyslibAlpha.Sl2.cgCoefficient_eq_zero_of_ne (by norm_num) (by norm_num) (by norm_num)
+    (by simpa using h)
+
+/-- **D1 branching ratios from Clebsch–Gordan coefficients.** The row of `d1Branching` used by
+the pumped level is the squared Clebsch–Gordan coefficient `⟨½ m; 1 q | ½ ½⟩²` of physlib, with
+ground index `j` (`m = j − 1/2`), `a = 1 − j` and photon index `b = j` (`q = 1 − b`). -/
+theorem d1Branching_eq_cg_sq (j : Fin 2) :
+    d1Branching 0 j = PhyslibAlpha.Sl2.cgCoefficient 1 2 1 0 (1 - j.val) j.val ^ 2 := by
+  fin_cases j
+  · simp [d1Branching, d1_cg_sq_bright]
+  · simp [d1Branching, d1_cg_sq_dark]
+
+/-! ### Time evolution `p(t) = exp(t L) p₀` and convergence to the steady state -/
+
+section Dynamics
+
+open scoped Matrix.Norms.Operator
+
+variable {d : ℕ}
+
+/-- Power series of `exp(t A) v`. -/
+theorem exp_smul_mulVec_hasSum (A : Matrix (Fin d) (Fin d) ℝ) (t : ℝ) (v : Fin d → ℝ) :
+    HasSum (fun n : ℕ => ((n.factorial : ℝ)⁻¹ * t ^ n) • (A ^ n).mulVec v)
+      ((NormedSpace.exp (t • A)).mulVec v) := by
+  have h := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (t • A)
+  let g : Matrix (Fin d) (Fin d) ℝ →ₗ[ℝ] (Fin d → ℝ) :=
+    { toFun := fun M => M.mulVec v
+      map_add' := fun M N => Matrix.add_mulVec M N v
+      map_smul' := fun c M => Matrix.smul_mulVec c M v }
+  have h2 := h.map g (LinearMap.continuous_of_finiteDimensional g)
+  convert h2 using 1
+  · funext n
+    simp only [Function.comp_apply, g, LinearMap.coe_mk, AddHom.coe_mk, smul_pow,
+      Matrix.smul_mulVec, smul_smul]
+  · rfl
+
+/-- If all powers of `A` and `B` agree on `v`, so do `exp(t A)` and `exp(t B)`. -/
+theorem exp_smul_mulVec_congr {A B : Matrix (Fin d) (Fin d) ℝ} {v : Fin d → ℝ}
+    (h : ∀ n : ℕ, (A ^ n).mulVec v = (B ^ n).mulVec v) (t : ℝ) :
+    (NormedSpace.exp (t • A)).mulVec v = (NormedSpace.exp (t • B)).mulVec v := by
+  have hA := exp_smul_mulVec_hasSum A t v
+  simp_rw [h] at hA
+  exact hA.unique (exp_smul_mulVec_hasSum B t v)
+
+/-- `exp(t A) v = e^{tμ} v` for an eigenvector `A v = μ v`. -/
+theorem exp_smul_mulVec_of_eigen {A : Matrix (Fin d) (Fin d) ℝ} {v : Fin d → ℝ} {μ : ℝ}
+    (h : A.mulVec v = μ • v) (t : ℝ) :
+    (NormedSpace.exp (t • A)).mulVec v = Real.exp (t * μ) • v := by
+  have hpow : ∀ n : ℕ, (A ^ n).mulVec v = μ ^ n • v := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [pow_succ', ← Matrix.mulVec_mulVec, ih, Matrix.mulVec_smul, h, smul_smul, pow_succ]
+  have hA := exp_smul_mulVec_hasSum A t v
+  simp_rw [hpow, smul_smul] at hA
+  have hR : HasSum (fun n : ℕ => (n.factorial : ℝ)⁻¹ * t ^ n * μ ^ n) (Real.exp (t * μ)) := by
+    have := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (t * μ)
+    rw [← Real.exp_eq_exp_ℝ] at this
+    convert this using 1
+    funext n
+    rw [smul_eq_mul, mul_pow, mul_assoc]
+  exact hA.unique (hR.smul_const v)
+
+/-- `exp(s · 1) = e^s · 1`. -/
+theorem exp_smul_one (s : ℝ) :
+    NormedSpace.exp (s • (1 : Matrix (Fin d) (Fin d) ℝ)) = Real.exp s • 1 := by
+  apply Matrix.toLin'.injective
+  refine LinearMap.ext fun v => ?_
+  change (NormedSpace.exp (s • (1 : Matrix (Fin d) (Fin d) ℝ))).mulVec v =
+    (Real.exp s • (1 : Matrix (Fin d) (Fin d) ℝ)).mulVec v
+  rw [Matrix.smul_mulVec, Matrix.one_mulVec]
+  have h := exp_smul_mulVec_of_eigen (A := 1) (v := v) (μ := 1)
+    (by rw [Matrix.one_mulVec, one_smul]) s
+  rwa [mul_one] at h
+
+/-- If the columns of `Q` sum to zero, the columns of `exp(t Q)` sum to one. -/
+theorem exp_smul_colSum {Q : Matrix (Fin d) (Fin d) ℝ} (hCol : ∀ k, ∑ j, Q j k = 0) (t : ℝ)
+    (k : Fin d) : ∑ j, NormedSpace.exp (t • Q) j k = 1 := by
+  have h := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (t • Q)
+  let g : Matrix (Fin d) (Fin d) ℝ →ₗ[ℝ] ℝ :=
+    { toFun := fun M => ∑ j, M j k
+      map_add' := fun M N => by simp [Finset.sum_add_distrib]
+      map_smul' := fun c M => by simp [Finset.mul_sum] }
+  have h2 := h.map g (LinearMap.continuous_of_finiteDimensional g)
+  have hterm : ∀ n : ℕ, g (((n.factorial : ℝ)⁻¹) • (t • Q) ^ n) = if n = 0 then 1 else 0 := by
+    intro n
+    cases n with
+    | zero => simp [g, Matrix.one_apply]
+    | succ n =>
+      simp only [g, LinearMap.coe_mk, AddHom.coe_mk, Matrix.smul_apply, smul_eq_mul,
+        ← Finset.mul_sum, pow_succ', Matrix.mul_apply]
+      rw [Finset.sum_comm]
+      simp [← Finset.sum_mul, ← Finset.mul_sum, hCol]
+  have h3 : HasSum (fun n : ℕ => if n = 0 then (1 : ℝ) else 0) 1 := hasSum_ite_eq 0 1
+  simp only [Function.comp_def, hterm] at h2
+  exact h2.unique h3
+
+/-- If the off-diagonal entries of `Q` are nonnegative, `exp(t Q)` is entrywise nonnegative for
+`t ≥ 0`. -/
+theorem exp_smul_nonneg {Q : Matrix (Fin d) (Fin d) ℝ} (hOff : ∀ j k, j ≠ k → 0 ≤ Q j k)
+    {t : ℝ} (ht : 0 ≤ t) (j k : Fin d) : 0 ≤ NormedSpace.exp (t • Q) j k := by
+  set c : ℝ := ∑ i, |Q i i| with hc
+  set N : Matrix (Fin d) (Fin d) ℝ := Q + c • 1 with hNdef
+  have hN : ∀ i l, 0 ≤ N i l := by
+    intro i l
+    by_cases hil : i = l
+    · subst hil
+      have hle : |Q i i| ≤ c :=
+        Finset.single_le_sum (f := fun x => |Q x x|) (fun x _ => abs_nonneg _) (Finset.mem_univ i)
+      simp only [hNdef, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul,
+        mul_one]
+      linarith [neg_abs_le (Q i i)]
+    · simp only [hNdef, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_ne hil,
+        smul_eq_mul, mul_zero, add_zero]
+      exact hOff i l hil
+  have hpow : ∀ n : ℕ, ∀ i l, 0 ≤ ((t • N) ^ n) i l := by
+    intro n
+    induction n with
+    | zero =>
+      intro i l
+      rw [pow_zero, Matrix.one_apply]
+      split_ifs <;> norm_num
+    | succ n ih =>
+      intro i l
+      rw [pow_succ, Matrix.mul_apply]
+      exact Finset.sum_nonneg fun x _ =>
+        mul_nonneg (ih i x) (by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_nonneg ht (hN x l))
+  have hexpN : 0 ≤ NormedSpace.exp (t • N) j k := by
+    have h := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (t • N)
+    let g : Matrix (Fin d) (Fin d) ℝ →ₗ[ℝ] ℝ :=
+      { toFun := fun M => M j k
+        map_add' := fun _ _ => rfl
+        map_smul' := fun _ _ => rfl }
+    have h2 := h.map g (LinearMap.continuous_of_finiteDimensional g)
+    refine h2.nonneg fun n => ?_
+    simp only [Function.comp_apply, g, LinearMap.coe_mk]
+    exact mul_nonneg (by positivity) (hpow n j k)
+  have hsplit : t • Q = t • N + (-(t * c)) • (1 : Matrix (Fin d) (Fin d) ℝ) := by
+    rw [hNdef, smul_add, smul_smul, neg_smul, mul_comm]
+    abel
+  rw [hsplit, Matrix.exp_add_of_commute _ _ ((Commute.one_right _).smul_right _), exp_smul_one,
+    Matrix.mul_smul, Matrix.mul_one, Matrix.smul_apply, smul_eq_mul]
+  exact mul_nonneg (Real.exp_pos _).le hexpN
+
+/-- A column-stochastic matrix does not increase the `ℓ¹` norm. -/
+theorem l1_mulVec_le {P : Matrix (Fin d) (Fin d) ℝ} (hP : ∀ j k, 0 ≤ P j k)
+    (hCol : ∀ k, ∑ j, P j k = 1) (v : Fin d → ℝ) :
+    ∑ j, |P.mulVec v j| ≤ ∑ k, |v k| := by
+  calc ∑ j, |P.mulVec v j| ≤ ∑ j, ∑ k, P j k * |v k| := by
+        refine Finset.sum_le_sum fun j _ => ?_
+        simp only [Matrix.mulVec, dotProduct]
+        refine (Finset.abs_sum_le_sum_abs _ _).trans (le_of_eq ?_)
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [abs_mul, abs_of_nonneg (hP j k)]
+    _ = ∑ k, (∑ j, P j k) * |v k| := by
+        rw [Finset.sum_comm]
+        simp [Finset.sum_mul]
+    _ = ∑ k, |v k| := by simp [hCol]
+
+/-- A matrix with zero column sums maps every vector to a vector of total sum zero. -/
+theorem sum_mulVec_of_colSum {Q : Matrix (Fin d) (Fin d) ℝ} (hCol : ∀ k, ∑ j, Q j k = 0)
+    (v : Fin d → ℝ) : ∑ j, Q.mulVec v j = 0 := by
+  simp only [Matrix.mulVec, dotProduct]
+  rw [Finset.sum_comm]
+  simp [← Finset.sum_mul, hCol]
+
+/-- On vectors of total sum zero, uniform relaxation acts as `−1`, so the powers of `Q + γ R`
+agree with those of `Q − γ`. -/
+theorem relax_pow_mulVec_of_sum_zero {Q : Matrix (Fin d) (Fin d) ℝ}
+    (hCol : ∀ k, ∑ j, Q j k = 0) (γ : ℝ) {v : Fin d → ℝ} (hv : ∑ i, v i = 0) (n : ℕ) :
+    ((Q + γ • relaxGenerator d) ^ n).mulVec v = ((Q - γ • 1) ^ n).mulVec v ∧
+      ∑ i, ((Q - γ • 1) ^ n).mulVec v i = 0 := by
+  induction n with
+  | zero => simpa using hv
+  | succ n ih =>
+    obtain ⟨ih1, ih2⟩ := ih
+    set w := ((Q - γ • 1) ^ n).mulVec v
+    have hR : (relaxGenerator d).mulVec w = -w := by
+      funext j
+      rw [relaxGenerator_mulVec, ih2]
+      simp
+    refine ⟨?_, ?_⟩
+    · rw [pow_succ', pow_succ', ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, ih1]
+      change (Q + γ • relaxGenerator d).mulVec w = (Q - γ • 1).mulVec w
+      rw [Matrix.add_mulVec, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, hR,
+        Matrix.one_mulVec, smul_neg, sub_eq_add_neg]
+    · rw [pow_succ', ← Matrix.mulVec_mulVec]
+      change ∑ i, ((Q - γ • 1).mulVec w) i = 0
+      rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_sub_distrib,
+        ← Finset.mul_sum, sum_mulVec_of_colSum hCol, ih2]
+      simp
+
+/-- `exp(t (Q − γ)) v = e^{−γt} exp(t Q) v`. -/
+theorem exp_smul_sub_mulVec (Q : Matrix (Fin d) (Fin d) ℝ) (γ t : ℝ) (v : Fin d → ℝ) :
+    (NormedSpace.exp (t • (Q - γ • 1))).mulVec v =
+      Real.exp (-(γ * t)) • (NormedSpace.exp (t • Q)).mulVec v := by
+  have hsplit : t • (Q - γ • 1) = t • Q + (-(γ * t)) • (1 : Matrix (Fin d) (Fin d) ℝ) := by
+    rw [smul_sub, smul_smul, sub_eq_add_neg, neg_smul, mul_comm]
+  rw [hsplit, Matrix.exp_add_of_commute _ _ ((Commute.one_right _).smul_right _), exp_smul_one,
+    Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mulVec]
+
+/-- **Exponential contraction.** For a Markov generator `Q` (nonnegative off-diagonal entries,
+zero column sums) with uniform relaxation at rate `γ`, the solution started at `p₀` approaches a
+stationary vector `p∞` of the same total population at least as fast as `e^{−γt}` in `ℓ¹`. -/
+theorem rateEvolution_l1_contraction (Q : Matrix (Fin d) (Fin d) ℝ)
+    (hOff : ∀ j k, j ≠ k → 0 ≤ Q j k) (hCol : ∀ k, ∑ j, Q j k = 0) (γ : ℝ)
+    (p₀ pInf : Fin d → ℝ) (hStat : IsStationary (Q + γ • relaxGenerator d) pInf)
+    (hMass : ∑ i, p₀ i = ∑ i, pInf i) {t : ℝ} (ht : 0 ≤ t) :
+    ∑ j, |rateEvolution (Q + γ • relaxGenerator d) t p₀ j - pInf j| ≤
+      Real.exp (-(γ * t)) * ∑ j, |p₀ j - pInf j| := by
+  set L := Q + γ • relaxGenerator d with hL
+  have he : ∑ i, (p₀ - pInf) i = 0 := by
+    simp [Finset.sum_sub_distrib, hMass]
+  have hfix : (NormedSpace.exp (t • L)).mulVec pInf = pInf := by
+    rw [exp_smul_mulVec_of_eigen (μ := 0) (by rw [zero_smul]; exact hStat)]
+    simp
+  have hsplit : rateEvolution L t p₀ - pInf =
+      Real.exp (-(γ * t)) • (NormedSpace.exp (t • Q)).mulVec (p₀ - pInf) := by
+    rw [rateEvolution, ← exp_smul_sub_mulVec, ← exp_smul_mulVec_congr
+      (fun n => (relax_pow_mulVec_of_sum_zero hCol γ he n).1), Matrix.mulVec_sub, hfix]
+  have hP := l1_mulVec_le (exp_smul_nonneg hOff ht) (exp_smul_colSum hCol t) (p₀ - pInf)
+  calc ∑ j, |rateEvolution L t p₀ j - pInf j|
+      = ∑ j, |(rateEvolution L t p₀ - pInf) j| := rfl
+    _ = Real.exp (-(γ * t)) * ∑ j, |(NormedSpace.exp (t • Q)).mulVec (p₀ - pInf) j| := by
+        rw [hsplit, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
+    _ ≤ Real.exp (-(γ * t)) * ∑ j, |(p₀ - pInf) j| :=
+        mul_le_mul_of_nonneg_left hP (Real.exp_pos _).le
+    _ = Real.exp (-(γ * t)) * ∑ j, |p₀ j - pInf j| := rfl
+
+/-- `t ↦ exp(t L) p₀` solves `dp/dt = L p`. -/
+theorem rateEvolution_hasDerivAt (L : Matrix (Fin d) (Fin d) ℝ) (p₀ : Fin d → ℝ) (t : ℝ) :
+    HasDerivAt (fun s => rateEvolution L s p₀) (L.mulVec (rateEvolution L t p₀)) t := by
+  have h := hasDerivAt_exp_smul_const' (𝕂 := ℝ) L t
+  let g : Matrix (Fin d) (Fin d) ℝ →ₗ[ℝ] (Fin d → ℝ) :=
+    { toFun := fun M => M.mulVec p₀
+      map_add' := fun M N => Matrix.add_mulVec M N p₀
+      map_smul' := fun c M => Matrix.smul_mulVec c M p₀ }
+  have h2 := (LinearMap.toContinuousLinearMap g).hasFDerivAt.comp_hasDerivAt t h
+  have h3 : HasDerivAt (fun s => rateEvolution L s p₀)
+      ((L * NormedSpace.exp (t • L)).mulVec p₀) t := h2
+  rwa [← Matrix.mulVec_mulVec] at h3
+
+/-- `exp(0 · L) p₀ = p₀`. -/
+theorem rateEvolution_zero (L : Matrix (Fin d) (Fin d) ℝ) (p₀ : Fin d → ℝ) :
+    rateEvolution L 0 p₀ = p₀ := by
+  simp [rateEvolution]
+
+/-- Every solution of `dp/dt = L p` on `t ≥ 0` is `exp(t L) p(0)`. -/
+theorem rateEvolution_unique (L : Matrix (Fin d) (Fin d) ℝ) (p : ℝ → Fin d → ℝ)
+    (hp : ∀ t, 0 ≤ t → HasDerivAt p (L.mulVec (p t)) t) {t : ℝ} (ht : 0 ≤ t) :
+    p t = rateEvolution L t (p 0) := by
+  let F : (Fin d → ℝ) →L[ℝ] (Fin d → ℝ) := LinearMap.toContinuousLinearMap (Matrix.mulVecLin L)
+  have hLip : ∀ s ∈ Set.Ico (0 : ℝ) t,
+      LipschitzOnWith ‖F‖₊ (fun x : Fin d → ℝ => L.mulVec x) Set.univ := fun _ _ =>
+    (F.lipschitzWith).lipschitzOnWith
+  have key := ODE_solution_unique_of_mem_Icc_right (v := fun _ x => L.mulVec x)
+    (s := fun _ => Set.univ) (K := ‖F‖₊) (f := p) (g := fun s => rateEvolution L s (p 0))
+    (a := 0) (b := t) hLip
+    (fun s hs => (hp s hs.1).continuousAt.continuousWithinAt)
+    (fun s hs => (hp s hs.1).hasDerivWithinAt) (fun _ _ => Set.mem_univ _)
+    (fun s _ => (rateEvolution_hasDerivAt L (p 0) s).continuousAt.continuousWithinAt)
+    (fun s _ => (rateEvolution_hasDerivAt L (p 0) s).hasDerivWithinAt)
+    (fun _ _ => Set.mem_univ _) (rateEvolution_zero L (p 0)).symm
+  exact key ⟨ht, le_rfl⟩
+
+end Dynamics
+
+/-- **Optical pumping with relaxation: exponential approach to the steady state.** Every
+solution of the rate equation `dp/dt = (Q + γ R) p` satisfies
+`∑ |p(t) − p∞| ≤ e^{−γt} ∑ |p(0) − p∞|` for every stationary `p∞` of the same total population. -/
+theorem pumpRelax_l1_contraction {d : ℕ} (Γ : Fin d → ℝ) (b : Fin d → Fin d → ℝ) (γ : ℝ)
+    (hRate : ∀ i, 0 ≤ Γ i) (hNonneg : ∀ i j, 0 ≤ b i j) (hSum : ∀ i, ∑ j, b i j = 1)
+    (p : ℝ → Fin d → ℝ)
+    (hp : ∀ t, 0 ≤ t → HasDerivAt p ((pumpRelaxGenerator Γ b γ).mulVec (p t)) t)
+    (pInf : Fin d → ℝ) (hStat : IsStationary (pumpRelaxGenerator Γ b γ) pInf)
+    (hMass : ∑ i, p 0 i = ∑ i, pInf i) {t : ℝ} (ht : 0 ≤ t) :
+    ∑ j, |p t j - pInf j| ≤ Real.exp (-(γ * t)) * ∑ j, |p 0 j - pInf j| := by
+  rw [rateEvolution_unique _ p hp ht]
+  exact rateEvolution_l1_contraction (pumpGenerator Γ b)
+    (fun _ _ hjk => pumpGenerator_offDiag_nonneg Γ b hRate hNonneg hjk)
+    (pumpGenerator_colSum Γ b hSum) γ (p 0) pInf hStat hMass ht
+
+/-- **Convergence `p(t) → p∞`.** With relaxation `γ > 0`, every solution of the optical-pumping
+rate equation converges to the stationary vector of the same total population. -/
+theorem pumpRelax_tendsto {d : ℕ} (Γ : Fin d → ℝ) (b : Fin d → Fin d → ℝ) (γ : ℝ)
+    (hRate : ∀ i, 0 ≤ Γ i) (hNonneg : ∀ i j, 0 ≤ b i j) (hSum : ∀ i, ∑ j, b i j = 1)
+    (hRelax : 0 < γ) (p : ℝ → Fin d → ℝ)
+    (hp : ∀ t, 0 ≤ t → HasDerivAt p ((pumpRelaxGenerator Γ b γ).mulVec (p t)) t)
+    (pInf : Fin d → ℝ) (hStat : IsStationary (pumpRelaxGenerator Γ b γ) pInf)
+    (hMass : ∑ i, p 0 i = ∑ i, pInf i) :
+    Tendsto p atTop (𝓝 pInf) := by
+  set C := ∑ j, |p 0 j - pInf j|
+  have hexp : Tendsto (fun t : ℝ => Real.exp (-(γ * t)) * C) atTop (𝓝 0) := by
+    have h1 : Tendsto (fun t : ℝ => -(γ * t)) atTop atBot :=
+      tendsto_neg_atTop_atBot.comp (tendsto_id.const_mul_atTop hRelax)
+    simpa using (Real.tendsto_exp_atBot.comp h1).mul_const C
+  refine tendsto_pi_nhds.2 fun j => ?_
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hexp
+  filter_upwards [eventually_ge_atTop 0] with t ht
+  rw [Real.norm_eq_abs]
+  exact (Finset.single_le_sum (f := fun i => |p t i - pInf i|) (fun _ _ => abs_nonneg _)
+    (Finset.mem_univ j)).trans
+    (pumpRelax_l1_contraction Γ b γ hRate hNonneg hSum p hp pInf hStat hMass ht)
+
+/-- **D1 time evolution.** On the D1 line every solution relaxes to the stationary vector as a
+single exponential with rate `Γp/3 + γ`: `p(t) = p∞ + e^{−(Γp/3 + γ)t} (p₀ − p∞)`. -/
+theorem d1_evolution (Γp γ : ℝ) (p₀ pInf : Fin 2 → ℝ)
+    (hStat : IsStationary (pumpRelaxGenerator (d1PumpRate Γp) d1Branching γ) pInf)
+    (hMass : ∑ i, p₀ i = ∑ i, pInf i) (t : ℝ) :
+    rateEvolution (pumpRelaxGenerator (d1PumpRate Γp) d1Branching γ) t p₀ =
+      pInf + Real.exp (-((Γp / 3 + γ) * t)) • (p₀ - pInf) := by
+  set L := pumpRelaxGenerator (d1PumpRate Γp) d1Branching γ
+  have hMass' : p₀ 0 + p₀ 1 = pInf 0 + pInf 1 := by
+    rwa [Fin.sum_univ_two, Fin.sum_univ_two] at hMass
+  have hEig : L.mulVec (p₀ - pInf) = (-(Γp / 3 + γ)) • (p₀ - pInf) := by
+    funext j
+    rw [pumpRelaxGenerator_mulVec]
+    fin_cases j
+    · simp [Fin.sum_univ_two, d1PumpRate, d1Branching]
+      linear_combination (γ / 2) * hMass'
+    · simp [Fin.sum_univ_two, d1PumpRate, d1Branching]
+      linear_combination (γ / 2 + Γp / 3) * hMass'
+  have hfix : (NormedSpace.exp (t • L)).mulVec pInf = pInf := by
+    rw [exp_smul_mulVec_of_eigen (μ := 0) (by rw [zero_smul]; exact hStat)]
+    simp
+  have hdecomp : p₀ = pInf + (p₀ - pInf) := by abel
+  have hμ : t * -(Γp / 3 + γ) = -((Γp / 3 + γ) * t) := by ring
+  rw [rateEvolution, hdecomp, Matrix.mulVec_add, hfix, exp_smul_mulVec_of_eigen hEig, hμ,
+    add_sub_cancel_left]
 
 end Coelestis.AMOPhysics

@@ -1,3 +1,4 @@
+import CoelestisShared.Graetz.SeriesNusselt
 import CoelestisStatements.ChemicalEngineering.GraetzModeExistence
 import CoelestisStatements.ChemicalEngineering.GraetzFirstModeUnique
 import CoelestisStatements.ChemicalEngineering.GraetzNusseltEnclosure
@@ -61,15 +62,6 @@ open Set Filter MeasureTheory
 open scoped Topology Interval
 
 namespace Coelestis.ChemicalEngineering
-/-- Regular radial Graetz profile `R(r) = Y(r²; q)`, normalized by `R(0) = 1`. -/
-noncomputable def graetzMode (q r : ℝ) : ℝ := graetzSeries q (r ^ 2)
-
-/-- Radial flux `J(r) = r R'(r) = 2 Z(r²; q)` of the regular Graetz profile. -/
-noncomputable def graetzModeFlux (q r : ℝ) : ℝ := 2 * graetzSeriesFlux q (r ^ 2)
-
-/-- Radial slope `R'(r) = 2 r Y'(r²; q)` of the regular Graetz profile. -/
-noncomputable def graetzModeSlope (q r : ℝ) : ℝ := 2 * r * graetzSeriesSlope q (r ^ 2)
-
 /-- Weighted projection coefficient `∫ w f R / ∫ w R²` of an inlet profile `f` on the
 regular Graetz profile with parameter `q`. -/
 noncomputable def graetzProjCoeff (f : ℝ → ℝ) (q : ℝ) : ℝ :=
@@ -89,84 +81,10 @@ noncomputable def graetzBulkTemperature {ι : Type*} (q : ι → ℝ) (f : ℝ �
 noncomputable def graetzLocalNusselt {ι : Type*} (q : ι → ℝ) (f : ℝ → ℝ) (z : ℝ) : ℝ :=
   -2 * deriv (fun r => graetzSeriesTemperature q f r z) 1 / graetzBulkTemperature q f z
 
-theorem graetzMode_hasDerivAt (q r : ℝ) :
-    HasDerivAt (graetzMode q) (graetzModeSlope q r) r := by
-  sorry
-
-theorem graetzModeFlux_eq (q r : ℝ) : graetzModeFlux q r = r * graetzModeSlope q r := by
-  sorry
-
-theorem graetzModeFlux_hasDerivAt (q r : ℝ) :
-    HasDerivAt (graetzModeFlux q) (-q * (r * (1 - r ^ 2)) * graetzMode q r) r := by
-  sorry
-
-theorem graetzMode_continuous (q : ℝ) : Continuous (graetzMode q) := by
-  sorry
-
-theorem graetzModeFlux_continuous (q : ℝ) : Continuous (graetzModeFlux q) := by
-  sorry
-
-/-- The termwise slope series `Y'(x; q)` is continuous. -/
-theorem graetzSeriesSlope_continuous (q : ℝ) : Continuous (graetzSeriesSlope q) := by
-  sorry
-
-theorem graetzModeSlope_continuous (q : ℝ) : Continuous (graetzModeSlope q) := by
-  sorry
-
-theorem graetzRadialWeight_continuous : Continuous graetzRadialWeight := by
-  sorry
-
-theorem graetzMode_zero (q : ℝ) : graetzMode q 0 = 1 := by
-  sorry
-
-theorem graetzModeFlux_zero (q : ℝ) : graetzModeFlux q 0 = 0 := by
-  sorry
-
-theorem graetzMode_one (q : ℝ) : graetzMode q 1 = graetzSeries q 1 := by
-  sorry
-
-/-- The regular profile solves the radial equation in the first-order form used by CE-17/CE-19. -/
-theorem graetzMode_equations (q r : ℝ) (hr : r ≠ 0) :
-    HasDerivAt (graetzMode q) (graetzModeFlux q r / r) r ∧
-      HasDerivAt (graetzModeFlux q) (-q * (r * (1 - r ^ 2)) * graetzMode q r) r := by
-  sorry
-
 /-- A Graetz series eigenvalue whose profile is positive inside gives a positive first mode. -/
 theorem graetzMode_isPositiveMode (q : ℝ) (hWall : graetzSeries q 1 = 0)
     (hFirst : ∀ x ∈ Ioo (0 : ℝ) 1, 0 < graetzSeries q x) :
     IsGraetzPositiveMode q (graetzMode q) (graetzModeFlux q) := by
-  sorry
-
-/-- **Sturm comparison.** A regular radial mode that does not vanish on the axis has an
-eigenvalue at least that of a positive first mode. -/
-theorem graetz_eigenvalue_ge_first (q₀ μ : ℝ) (R₀ J₀ S K : ℝ → ℝ)
-    (hFirstMode : IsGraetzPositiveMode q₀ R₀ J₀)
-    (hS : Continuous S) (hK : Continuous K) (hK₀ : K 0 = 0) (hS₁ : S 1 = 0)
-    (hAxis : S 0 ≠ 0)
-    (hEq : ∀ r ∈ Ioo (0 : ℝ) 1, HasDerivAt S (K r / r) r ∧
-      HasDerivAt K (-μ * (r * (1 - r ^ 2)) * S r) r) :
-    q₀ ≤ μ := by
-  sorry
-
-/-- Every regular Graetz eigenvalue whose mode does not vanish on the axis exceeds `7.313`;
-in particular it is positive. -/
-theorem graetz_regular_eigenvalue_gt (μ : ℝ) (S K : ℝ → ℝ)
-    (hS : Continuous S) (hK : Continuous K) (hK₀ : K 0 = 0) (hS₁ : S 1 = 0)
-    (hAxis : S 0 ≠ 0)
-    (hEq : ∀ r ∈ Ioo (0 : ℝ) 1, HasDerivAt S (K r / r) r ∧
-      HasDerivAt K (-μ * (r * (1 - r ^ 2)) * S r) r) :
-    7313 / 1000 < μ := by
-  sorry
-
-/-- Every eigenvalue of the Graetz series (`Y(1; q) = 0`) exceeds `7.313`. -/
-theorem graetz_series_eigenvalue_gt (q : ℝ) (hWall : graetzSeries q 1 = 0) :
-    7313 / 1000 < q := by
-  sorry
-
-/-- Distinct Graetz series eigenvalues give weighted-orthogonal regular profiles. -/
-theorem graetz_mode_orthogonal (q₁ q₂ : ℝ) (hWall₁ : graetzSeries q₁ 1 = 0)
-    (hWall₂ : graetzSeries q₂ 1 = 0) (hne : q₁ ≠ q₂) :
-    (∫ r in (0 : ℝ)..1, graetzRadialWeight r * graetzMode q₁ r * graetzMode q₂ r) = 0 := by
   sorry
 
 /-- **Expansion coefficients.** If `f = ∑ cᵢ Rᵢ` on `[0,1]` with a summable uniform majorant,
@@ -178,11 +96,6 @@ theorem graetz_expansion_coeff {ι : Type*} [Countable ι] (q c B : ι → ℝ) 
     (hExp : ∀ r ∈ Icc (0 : ℝ) 1, HasSum (fun i => c i * graetzMode (q i) r) (f r)) (m : ι) :
     c m * (∫ r in (0 : ℝ)..1, graetzRadialWeight r * graetzMode (q m) r ^ 2) =
       ∫ r in (0 : ℝ)..1, graetzRadialWeight r * f r * graetzMode (q m) r := by
-  sorry
-
-/-- The weighted norm of a regular Graetz profile is positive. -/
-theorem graetz_mode_norm_pos (q : ℝ) :
-    0 < ∫ r in (0 : ℝ)..1, graetzRadialWeight r * graetzMode q r ^ 2 := by
   sorry
 
 /-- **Inlet condition of the series.** If the inlet profile has a dominated eigenfunction

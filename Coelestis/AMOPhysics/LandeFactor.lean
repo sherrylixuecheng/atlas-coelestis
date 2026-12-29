@@ -35,10 +35,12 @@ angular momentum is Physlib's `tensor`, `J_i = L_i ⊗ 1 + 1 ⊗ S_i`. Units `ħ
   `V(2j)`, every vector operator is `T = c • J` (Physlib's operator-level projection theorem) and
   the scalar is `c = ⟨T·J⟩/(j(j+1))`: `T·J = c j(j+1)`.
 
-**Not covered here.** The two parts of the projection theorem are not joined: `hProj` in
-`lande_g_of_projection` is not derived from Physlib's `IsTensorOperator.exists_eq_smul_sl2Operator`,
-because that would need an identification of the multiplet `M ⊂ V ⊗ W` with Physlib's `V(2J)` and a
-proof that the compressed `μ` is a tensor operator there. Also not covered: quantization of
+**Projection theorem joined (appended block).** `lande_g_multiplet` and `zeeman_multiplet`
+derive the projection theorem on the multiplet (`projection_theorem_multiplet`, for any vector
+operator, via `[J², T] = 2i T × J + 2T`) and so drop `hProj`; `μ` is shown to be a vector
+operator (`isVectorOp_magMoment`). The projector `π` onto `M` is assumed to commute with `J²`.
+
+**Not covered here.** Quantization of
 `J, L, S` (they are arbitrary reals subject to the hypotheses), the existence of such a multiplet,
 the anomalous moment `g_S ≈ 2.0023`, `jj` coupling, hyperfine structure, and the Paschen–Back
 regime where the field mixes multiplets.
@@ -282,6 +284,328 @@ theorem projection_theorem_scalar {n : ℕ}
       c • vectorDotJ (sl2Operator (K := ℂ) n) := by
     simp only [vectorDotJ, LinearMap.smul_apply, smul_mul_assoc, smul_sub, smul_comm c]
   rw [hlin, vectorDotJ_sl2Operator, Jsq_standard, smul_smul]
+
+-- ==== appended: R-AM01-CD02-CD03 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### The projection theorem on the multiplet (discharges `hProj`)
+
+`lande_g_multiplet` proves the conclusion of `lande_g_of_projection` without the hypothesis
+`hProj`: the projection theorem is derived on the multiplet itself from the vector-operator
+commutators `[J_a, μ_b] = i ε_{abc} μ_c`, by the commutator route (`[J², T] = 2i T × J + 2T`,
+compressed twice with a projector that commutes with `J²`), not through Physlib's `V(2J)`.
+No irreducibility of the multiplet is used. -/
+
+/-- **Vector operator.** The triple `T` is a vector operator with respect to the angular
+momentum `J`: `[J_a, T_b] = i ε_{abc} T_c`, written with indices mod 3 as `[J_a, T_a] = 0`,
+`[J_a, T_{a+1}] = i T_{a+2}` and `[J_{a+1}, T_a] = −i T_{a+2}`. -/
+def IsVectorOp {X : Type*} [AddCommGroup X] [Module ℂ X] (J T : Fin 3 → Module.End ℂ X) :
+    Prop :=
+  (∀ a, J a * T a - T a * J a = 0) ∧
+    (∀ a, J a * T (a + 1) - T (a + 1) * J a = Complex.I • T (a + 2)) ∧
+    (∀ a, J (a + 1) * T a - T a * J (a + 1) = -(Complex.I • T (a + 2)))
+
+private lemma apply_of_comm {X : Type*} [AddCommGroup X] [Module ℂ X]
+    {A B C : Module.End ℂ X} (h : A * B - B * A = C) (v : X) : A (B v) = B (A v) + C v := by
+  rw [← h, LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp]
+  abel
+
+private lemma I_smul_I_smul {X : Type*} [AddCommGroup X] [Module ℂ X] (w : X) :
+    Complex.I • Complex.I • w = -w := by
+  rw [smul_smul, Complex.I_mul_I, neg_one_smul]
+
+private lemma isVectorOp_angComp {X : Type*} [AddCommGroup X] [Module ℂ X]
+    (ρ : AngularMomentumRepresentation X) : IsVectorOp (angComp ρ) (angComp ρ) := by
+  have hxy : ρ.Jx * ρ.Jy - ρ.Jy * ρ.Jx = Complex.I • ρ.Jz := ρ.comm_xy
+  have hyz : ρ.Jy * ρ.Jz - ρ.Jz * ρ.Jy = Complex.I • ρ.Jx := ρ.comm_yz
+  have hzx : ρ.Jz * ρ.Jx - ρ.Jx * ρ.Jz = Complex.I • ρ.Jy := ρ.comm_zx
+  refine ⟨fun a => sub_self _, fun a => ?_, fun a => ?_⟩
+  · fin_cases a
+    · exact hxy
+    · exact hyz
+    · exact hzx
+  · fin_cases a
+    · show ρ.Jy * ρ.Jx - ρ.Jx * ρ.Jy = -(Complex.I • ρ.Jz)
+      rw [← hxy]; abel
+    · show ρ.Jz * ρ.Jy - ρ.Jy * ρ.Jz = -(Complex.I • ρ.Jx)
+      rw [← hyz]; abel
+    · show ρ.Jx * ρ.Jz - ρ.Jz * ρ.Jx = -(Complex.I • ρ.Jy)
+      rw [← hzx]; abel
+
+private lemma isVectorOp_add_smul {X : Type*} [AddCommGroup X] [Module ℂ X]
+    {J A B : Fin 3 → Module.End ℂ X} (α β : ℂ) (hA : IsVectorOp J A) (hB : IsVectorOp J B) :
+    IsVectorOp J (fun i => α • A i + β • B i) := by
+  obtain ⟨a0, a1, a2⟩ := hA
+  obtain ⟨b0, b1, b2⟩ := hB
+  refine ⟨fun a => ?_, fun a => ?_, fun a => ?_⟩ <;>
+    simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc]
+  · linear_combination (norm := module) α • a0 a + β • b0 a
+  · linear_combination (norm := module) α • a1 a + β • b1 a
+  · linear_combination (norm := module) α • a2 a + β • b2 a
+
+private lemma totalOp_eq (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) (i : Fin 3) :
+    totalOp ρL ρS i = (angComp ρL i).rTensor W + (angComp ρS i).lTensor V := by
+  fin_cases i <;> rfl
+
+private lemma comm_rTensor (A C : Module.End ℂ V) (B : Module.End ℂ W) :
+    (A.rTensor W + B.lTensor V) * C.rTensor W - C.rTensor W * (A.rTensor W + B.lTensor V) =
+      (A * C - C * A).rTensor W := by
+  refine TensorProduct.ext' fun x y => ?_
+  simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.add_apply,
+    LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, map_add, TensorProduct.sub_tmul]
+  abel
+
+private lemma comm_lTensor (A : Module.End ℂ V) (B D : Module.End ℂ W) :
+    (A.rTensor W + B.lTensor V) * D.lTensor V - D.lTensor V * (A.rTensor W + B.lTensor V) =
+      (B * D - D * B).lTensor V := by
+  refine TensorProduct.ext' fun x y => ?_
+  simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.add_apply,
+    LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, map_add, TensorProduct.tmul_sub]
+  abel
+
+private lemma isVectorOp_orbitalOp (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) : IsVectorOp (totalOp ρL ρS) (orbitalOp ρL W) := by
+  obtain ⟨h0, h1, h2⟩ := isVectorOp_angComp ρL
+  refine ⟨fun a => ?_, fun a => ?_, fun a => ?_⟩ <;> simp only [totalOp_eq, orbitalOp]
+  · rw [comm_rTensor, h0, LinearMap.rTensor_zero]
+  · rw [comm_rTensor, h1, LinearMap.rTensor_smul]
+  · rw [comm_rTensor, h2, LinearMap.rTensor_neg, LinearMap.rTensor_smul]
+
+private lemma isVectorOp_spinOp (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) : IsVectorOp (totalOp ρL ρS) (spinOp V ρS) := by
+  obtain ⟨h0, h1, h2⟩ := isVectorOp_angComp ρS
+  refine ⟨fun a => ?_, fun a => ?_, fun a => ?_⟩ <;> simp only [totalOp_eq, spinOp]
+  · rw [comm_lTensor, h0, LinearMap.lTensor_zero]
+  · rw [comm_lTensor, h1, LinearMap.lTensor_smul]
+  · rw [comm_lTensor, h2, LinearMap.lTensor_neg, LinearMap.lTensor_smul]
+
+/-- **The magnetic moment is a vector operator.** `μ = g_L L + g_S S` satisfies
+`[J_a, μ_b] = i ε_{abc} μ_c` for the total angular momentum `J = L + S`. -/
+theorem isVectorOp_magMoment (gL gS : ℝ) (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) :
+    IsVectorOp (totalOp ρL ρS) (magMoment gL gS ρL ρS) :=
+  isVectorOp_add_smul (gL : ℂ) (gS : ℂ) (isVectorOp_orbitalOp ρL ρS) (isVectorOp_spinOp ρL ρS)
+
+/-- Fin 3 index arithmetic for the cyclic triples `(p, p+1, p+2)`. -/
+private lemma fin3_add (p : Fin 3) :
+    p + 1 + 1 = p + 2 ∧ p + 1 + 2 = p ∧ p + 2 + 1 = p ∧ p + 2 + 2 = p + 1 := by
+  fin_cases p <;> decide
+
+private lemma vec_rules {X : Type*} [AddCommGroup X] [Module ℂ X]
+    {J T : Fin 3 → Module.End ℂ X} (hT : IsVectorOp J T) (p q r : Fin 3)
+    (hq : q = p + 1) (hr : r = p + 2) :
+    (∀ v, J p (T p v) = T p (J p v)) ∧
+      (∀ v, J q (T p v) = T p (J q v) + (-(Complex.I • T r)) v) ∧
+      (∀ v, J r (T p v) = T p (J r v) + (Complex.I • T q) v) ∧
+      (∀ v, J q (T r v) = T r (J q v) + (Complex.I • T p) v) ∧
+      (∀ v, J r (T q v) = T q (J r v) + (-(Complex.I • T p)) v) := by
+  subst hq hr
+  obtain ⟨h0, h1, h2⟩ := hT
+  obtain ⟨e3, e4, e1, e2⟩ := fin3_add p
+  have hrp := h1 (p + 2)
+  rw [e1, e2] at hrp
+  have hqr := h1 (p + 1)
+  rw [e3, e4] at hqr
+  have hrq := h2 (p + 1)
+  rw [e3, e4] at hrq
+  refine ⟨fun v => ?_, fun v => apply_of_comm (h2 p) v, fun v => apply_of_comm hrp v,
+    fun v => apply_of_comm hqr v, fun v => apply_of_comm hrq v⟩
+  rw [apply_of_comm (h0 p) v, LinearMap.zero_apply, add_zero]
+
+/-- The commutator `[J², T_p] = 2i (T × J)_p + 2 T_p` applied to a vector. -/
+private lemma cross_comm {X : Type*} [AddCommGroup X] [Module ℂ X]
+    (J T : Fin 3 → Module.End ℂ X) (p q r : Fin 3)
+    (rpp : ∀ v, J p (T p v) = T p (J p v))
+    (rqp : ∀ v, J q (T p v) = T p (J q v) + (-(Complex.I • T r)) v)
+    (rrp : ∀ v, J r (T p v) = T p (J r v) + (Complex.I • T q) v)
+    (rqr : ∀ v, J q (T r v) = T r (J q v) + (Complex.I • T p) v)
+    (rrq : ∀ v, J r (T q v) = T q (J r v) + (-(Complex.I • T p)) v) (v : X) :
+    J p (J p (T p v)) + J q (J q (T p v)) + J r (J r (T p v)) =
+      T p (J p (J p v)) + T p (J q (J q v)) + T p (J r (J r v)) +
+        (2 : ℂ) • (Complex.I • (T q (J r v) - T r (J q v)) + T p v) := by
+  simp only [rpp, rqp, rrp, rqr, rrq, LinearMap.neg_apply, LinearMap.smul_apply, map_add,
+    map_neg, map_smul, smul_add, smul_neg, I_smul_I_smul]
+  module
+
+private lemma sum3_cyc {X : Type*} [AddCommGroup X] (f : Fin 3 → X) (p q r : Fin 3)
+    (hq : q = p + 1) (hr : r = p + 2) : ∑ a, f a = f p + f q + f r := by
+  subst hq hr
+  rw [Fin.sum_univ_three]
+  fin_cases p
+  · rfl
+  · show f 0 + f 1 + f 2 = f 1 + f 2 + f 0
+    abel
+  · show f 0 + f 1 + f 2 = f 2 + f 0 + f 1
+    abel
+
+private lemma sumMul_apply {X : Type*} [AddCommGroup X] [Module ℂ X]
+    (A B : Fin 3 → Module.End ℂ X) (p q r : Fin 3) (hq : q = p + 1) (hr : r = p + 2) (v : X) :
+    (∑ a, A a * B a) v = A p (B p v) + A q (B q v) + A r (B r v) := by
+  rw [LinearMap.sum_apply]
+  simp only [mul_apply_eq_comp]
+  exact sum3_cyc (fun a => A a (B a v)) p q r hq hr
+
+/-- The compression of the double cross product: `π (T × J)_p = i π T_p` on the multiplet. -/
+private lemma star_of_cross {X : Type*} [AddCommGroup X] [Module ℂ X]
+    (J T : Fin 3 → Module.End ℂ X) (p q r : Fin 3) (M : Submodule ℂ X) (lam : ℂ)
+    (hcross : ∀ v, J p (J p (T p v)) + J q (J q (T p v)) + J r (J r (T p v)) =
+      T p (J p (J p v)) + T p (J q (J q v)) + T p (J r (J r v)) +
+        (2 : ℂ) • (Complex.I • (T q (J r v) - T r (J q v)) + T p v))
+    (hJsq : ∀ ψ ∈ M, J p (J p ψ) + J q (J q ψ) + J r (J r ψ) = lam • ψ)
+    (π : Module.End ℂ X) (hπM : ∀ v, π v ∈ M)
+    (hπJ : ∀ v, π (J p (J p v) + J q (J q v) + J r (J r v)) =
+      J p (J p (π v)) + J q (J q (π v)) + J r (J r (π v))) :
+    ∀ ψ ∈ M, π (T q (J r ψ)) - π (T r (J q ψ)) = Complex.I • π (T p ψ) := by
+  intro ψ hψ
+  have e1 := hπJ (T p ψ)
+  rw [hJsq _ (hπM _), map_add, map_add] at e1
+  have e2 := congrArg (fun w => π (T p w)) (hJsq ψ hψ)
+  simp only [map_add, map_smul] at e2
+  have h2 := congrArg π (hcross ψ)
+  simp only [map_add, map_sub, map_smul] at h2
+  have k : Complex.I • (π (T q (J r ψ)) - π (T r (J q ψ))) + π (T p ψ) = 0 := by
+    linear_combination (norm := module) (-(1 / 2 : ℂ)) • h2 + (1 / 2 : ℂ) • e1 -
+      (1 / 2 : ℂ) • e2
+  have k2 := congrArg (fun w => Complex.I • w) k
+  simp only [smul_add, smul_zero, I_smul_I_smul] at k2
+  linear_combination (norm := module) (-1 : ℂ) • k2
+
+/-- The projection step for one component `p` of the cyclic triple `(p, q, r)`. -/
+private lemma proj_triple {X : Type*} [AddCommGroup X] [Module ℂ X]
+    (J T : Fin 3 → Module.End ℂ X) (p q r : Fin 3) (M : Submodule ℂ X) (lam c : ℂ)
+    (π : Module.End ℂ X)
+    (sq : ∀ ψ ∈ M, π (T r (J p ψ)) - π (T p (J r ψ)) = Complex.I • π (T q ψ))
+    (sr : ∀ ψ ∈ M, π (T p (J q ψ)) - π (T q (J p ψ)) = Complex.I • π (T r ψ))
+    (jpq : ∀ v, J p (J q v) = J q (J p v) + (Complex.I • J r) v)
+    (jpr : ∀ v, J p (J r v) = J r (J p v) + (-(Complex.I • J q)) v)
+    (hInv : ∀ i, ∀ ψ ∈ M, J i ψ ∈ M)
+    (hJsq : ∀ ψ ∈ M, J p (J p ψ) + J q (J q ψ) + J r (J r ψ) = lam • ψ)
+    (hTJ : ∀ ψ ∈ M, T p (J p ψ) + T q (J q ψ) + T r (J r ψ) = c • ψ)
+    (hπ : ∀ ψ ∈ M, π ψ = ψ) :
+    ∀ ψ ∈ M, lam • π (T p ψ) = c • J p ψ := by
+  intro ψ hψ
+  have E2 := sq (J r ψ) (hInv r ψ hψ)
+  have E3 := sr (J q ψ) (hInv q ψ hψ)
+  have E4 := congrArg (fun w => π (T r w)) (jpr ψ)
+  simp only [map_add, map_neg, map_smul, LinearMap.neg_apply, LinearMap.smul_apply] at E4
+  have E5 := congrArg (fun w => π (T q w)) (jpq ψ)
+  simp only [map_add, map_smul, LinearMap.smul_apply] at E5
+  have e6 := congrArg (fun w => π (T p w)) (hJsq ψ hψ)
+  simp only [map_add, map_smul] at e6
+  have e7 := congrArg π (hTJ (J p ψ) (hInv p ψ hψ))
+  simp only [map_add, map_smul, hπ _ (hInv p ψ hψ)] at e7
+  linear_combination (norm := module) (-1 : ℂ) • e6 + e7 - E2 + E4 + E3 + E5
+
+/-- **Projection theorem on a multiplet.** Let `J` be an angular momentum (a vector operator for
+itself) and `T` a vector operator on a complex vector space. Let `M` be a `J`-invariant subspace
+on which `J² = Σ_a J_a J_a` acts as the scalar `λ` and `T · J = Σ_a T_a J_a` acts as the scalar
+`c`, and let `π` be a projector onto `M` (identity on `M`, range in `M`) that commutes with `J²`.
+Then the compression of `T` is proportional to `J`: `λ π T_i ψ = c J_i ψ` for `ψ ∈ M`, so for
+`λ ≠ 0`, `π T_i ψ = (⟨T · J⟩/λ) J_i ψ`. Irreducibility of `M` is not needed. -/
+theorem projection_theorem_multiplet {X : Type*} [AddCommGroup X] [Module ℂ X]
+    (J T : Fin 3 → Module.End ℂ X) (hJ : IsVectorOp J J) (hT : IsVectorOp J T)
+    (M : Submodule ℂ X) (hInv : ∀ i, ∀ ψ ∈ M, J i ψ ∈ M) (lam c : ℂ)
+    (hJsq : ∀ ψ ∈ M, (∑ a, J a * J a) ψ = lam • ψ)
+    (hTJ : ∀ ψ ∈ M, (∑ a, T a * J a) ψ = c • ψ)
+    (π : Module.End ℂ X) (hπ : ∀ ψ ∈ M, π ψ = ψ) (hπM : ∀ v, π v ∈ M)
+    (hπJ : π * (∑ a, J a * J a) = (∑ a, J a * J a) * π) :
+    ∀ i, ∀ ψ ∈ M, lam • π (T i ψ) = c • J i ψ := by
+  have star : ∀ p q r : Fin 3, q = p + 1 → r = p + 2 →
+      ∀ ψ ∈ M, π (T q (J r ψ)) - π (T r (J q ψ)) = Complex.I • π (T p ψ) := by
+    intro p q r hq hr
+    obtain ⟨rpp, rqp, rrp, rqr, rrq⟩ := vec_rules hT p q r hq hr
+    refine star_of_cross J T p q r M lam (cross_comm J T p q r rpp rqp rrp rqr rrq) ?_ π hπM ?_
+    · intro ψ hψ
+      rw [← sumMul_apply J J p q r hq hr]
+      exact hJsq ψ hψ
+    · intro v
+      have h := congrArg (fun A : Module.End ℂ X => A v) hπJ
+      simp only [mul_apply_eq_comp, sumMul_apply J J p q r hq hr] at h
+      exact h
+  intro i ψ hψ
+  obtain ⟨e3, e4, e1, e2⟩ := fin3_add i
+  have jpq : ∀ v, J i (J (i + 1) v) = J (i + 1) (J i v) + (Complex.I • J (i + 2)) v :=
+    fun v => apply_of_comm (hJ.2.1 i) v
+  have hpr := hJ.2.2 (i + 2)
+  rw [e1, e2] at hpr
+  have jpr : ∀ v, J i (J (i + 2) v) = J (i + 2) (J i v) + (-(Complex.I • J (i + 1))) v :=
+    fun v => apply_of_comm hpr v
+  refine proj_triple J T i (i + 1) (i + 2) M lam c π
+    (star (i + 1) (i + 2) i e3.symm e4.symm) (star (i + 2) i (i + 1) e1.symm e2.symm)
+    jpq jpr hInv ?_ ?_ hπ ψ hψ
+  · intro φ hφ
+    rw [← sumMul_apply J J i (i + 1) (i + 2) rfl rfl]
+    exact hJsq φ hφ
+  · intro φ hφ
+    rw [← sumMul_apply T J i (i + 1) (i + 2) rfl rfl]
+    exact hTJ φ hφ
+
+/-- **Landé `g`-factor on a multiplet (projection theorem proved).** Let `M` be a multiplet of
+the coupled space, invariant under `J`, on which `J²`, `L²`, `S²` act as `J(J+1)`, `L(L+1)`,
+`S(S+1)` with `J(J+1) ≠ 0`, and let `π` be a projector onto `M` (identity on `M`, range in `M`)
+that commutes with `J²`. Then the compression of `μ = g_L L + g_S S` to `M` is `g_J J`:
+`π μ_i ψ = g_J J_i ψ` for every `ψ ∈ M` and every component `i`. -/
+theorem lande_g_multiplet (gL gS j l s : ℝ) (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) (M : Submodule ℂ (V ⊗[ℂ] W))
+    (hJsq : ∀ ψ ∈ M, (tensor ρL ρS).Jsq ψ = ((j * (j + 1) : ℝ) : ℂ) • ψ)
+    (hLsq : ∀ ψ ∈ M, ρL.Jsq.rTensor W ψ = ((l * (l + 1) : ℝ) : ℂ) • ψ)
+    (hSsq : ∀ ψ ∈ M, ρS.Jsq.lTensor V ψ = ((s * (s + 1) : ℝ) : ℂ) • ψ)
+    (hInv : ∀ i, ∀ ψ ∈ M, totalOp ρL ρS i ψ ∈ M) (hj : j * (j + 1) ≠ 0)
+    (π : Module.End ℂ (V ⊗[ℂ] W)) (hπ : ∀ ψ ∈ M, π ψ = ψ) (hπM : ∀ v, π v ∈ M)
+    (hπJ : π * (tensor ρL ρS).Jsq = (tensor ρL ρS).Jsq * π) :
+    ∀ i, ∀ ψ ∈ M, π (magMoment gL gS ρL ρS i ψ) =
+      (landeGFactor gL gS j l s : ℂ) • totalOp ρL ρS i ψ := by
+  intro i ψ hψ
+  have hsq : ∑ a, totalOp ρL ρS a * totalOp ρL ρS a = (tensor ρL ρS).Jsq := by
+    simp [Jsq, totalOp, angComp, Fin.sum_univ_three]
+  set lam : ℂ := ((j * (j + 1) : ℝ) : ℂ) with hlam
+  set c : ℂ := ((gL : ℂ) * (lam + ((l * (l + 1) : ℝ) : ℂ) - ((s * (s + 1) : ℝ) : ℂ)) +
+      (gS : ℂ) * (lam + ((s * (s + 1) : ℝ) : ℂ) - ((l * (l + 1) : ℝ) : ℂ))) / 2 with hc
+  have hTJ : ∀ φ ∈ M, (∑ a, magMoment gL gS ρL ρS a * totalOp ρL ρS a) φ = c • φ := by
+    intro φ hφ
+    have h := congrArg (fun A : Module.End ℂ (V ⊗[ℂ] W) => A φ)
+      (magMoment_dot_total gL gS ρL ρS)
+    simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearMap.sub_apply, hJsq φ hφ,
+      hLsq φ hφ, hSsq φ hφ] at h
+    change dotTotal (magMoment gL gS ρL ρS) ρL ρS φ = c • φ
+    rw [hc]
+    linear_combination (norm := module) (1 / 2 : ℂ) • h
+  have key := projection_theorem_multiplet (totalOp ρL ρS) (magMoment gL gS ρL ρS)
+    (isVectorOp_angComp (tensor ρL ρS)) (isVectorOp_magMoment gL gS ρL ρS) M hInv lam c
+    (fun φ hφ => by rw [hsq]; exact hJsq φ hφ) hTJ π hπ hπM (by rw [hsq]; exact hπJ) i ψ hψ
+  have hj' : (j : ℂ) * ((j : ℂ) + 1) ≠ 0 := by exact_mod_cast hj
+  have hl : lam ≠ 0 := by rw [hlam]; push_cast; exact hj'
+  have hg : (landeGFactor gL gS j l s : ℂ) * lam = c := by
+    have hj0 : (j : ℂ) ≠ 0 := left_ne_zero_of_mul hj'
+    have hj1 : (j : ℂ) + 1 ≠ 0 := right_ne_zero_of_mul hj'
+    rw [hc, hlam, landeGFactor]
+    push_cast
+    field_simp
+    ring
+  calc π (magMoment gL gS ρL ρS i ψ)
+      = lam⁻¹ • (lam • π (magMoment gL gS ρL ρS i ψ)) := by
+        rw [smul_smul, inv_mul_cancel₀ hl, one_smul]
+    _ = lam⁻¹ • (c • totalOp ρL ρS i ψ) := by rw [key]
+    _ = (landeGFactor gL gS j l s : ℂ) • totalOp ρL ρS i ψ := by
+        rw [smul_smul, ← hg, mul_comm, mul_inv_cancel_right₀ hl]
+
+/-- **Zeeman matrix elements on a multiplet.** Under the hypotheses of `lande_g_multiplet`, a
+state `ψ ∈ M` with `J_z ψ = m ψ` satisfies `π μ_z ψ = g_J m ψ`, i.e. `⟨J m|μ_z|J m⟩ = g_J m`. -/
+theorem zeeman_multiplet (gL gS j l s : ℝ) (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) (M : Submodule ℂ (V ⊗[ℂ] W))
+    (hJsq : ∀ ψ ∈ M, (tensor ρL ρS).Jsq ψ = ((j * (j + 1) : ℝ) : ℂ) • ψ)
+    (hLsq : ∀ ψ ∈ M, ρL.Jsq.rTensor W ψ = ((l * (l + 1) : ℝ) : ℂ) • ψ)
+    (hSsq : ∀ ψ ∈ M, ρS.Jsq.lTensor V ψ = ((s * (s + 1) : ℝ) : ℂ) • ψ)
+    (hInv : ∀ i, ∀ ψ ∈ M, totalOp ρL ρS i ψ ∈ M) (hj : j * (j + 1) ≠ 0)
+    (π : Module.End ℂ (V ⊗[ℂ] W)) (hπ : ∀ ψ ∈ M, π ψ = ψ) (hπM : ∀ v, π v ∈ M)
+    (hπJ : π * (tensor ρL ρS).Jsq = (tensor ρL ρS).Jsq * π)
+    (m : ℝ) (ψ : V ⊗[ℂ] W) (hψM : ψ ∈ M) (hm : (tensor ρL ρS).Jz ψ = (m : ℂ) • ψ) :
+    π (magMoment gL gS ρL ρS 2 ψ) = ((landeGFactor gL gS j l s * m : ℝ) : ℂ) • ψ := by
+  rw [lande_g_multiplet gL gS j l s ρL ρS M hJsq hLsq hSsq hInv hj π hπ hπM hπJ 2 ψ hψM]
+  simp only [totalOp, angComp, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+  rw [hm, smul_smul]
+  push_cast
+  rfl
 
 end
 

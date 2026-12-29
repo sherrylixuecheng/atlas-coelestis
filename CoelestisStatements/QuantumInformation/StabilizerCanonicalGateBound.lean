@@ -1,5 +1,4 @@
 import CoelestisStatements.QuantumInformation.GottesmanKnill
-import Mathlib
 
 set_option autoImplicit false
 namespace Coelestis.QuantumInformation

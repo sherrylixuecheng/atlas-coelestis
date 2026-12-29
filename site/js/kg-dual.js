@@ -153,7 +153,7 @@
         order(a.prop.id, b.prop.id));
       const spacing = Math.min(210, 800 / Math.max(1, records.length - 1));
       records.forEach(({prop, root, parent}, i) => {
-        const title = tr(prop.zh || prop.name, prop.name) || prop.id;
+        const title = Atlas.propositionTitle(prop, tr);
         const aliases = root?.records.map(record => record.prop.id) || [];
         const notes = aliases.length > 1 ? `\n${tr('同一声明', 'Same declaration')} · ${aliases.join(', ')}` : '';
         const mappedParent = root ? root.parent : parent;

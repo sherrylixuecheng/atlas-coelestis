@@ -57,23 +57,6 @@ variable {g : GaugeGroup} {l : ℕ+}
 noncomputable def wilsonLinkSource (U : Configuration g l) : ℝ :=
   ∑ e : Site l × Axis, (U e).val.val.trace.re
 
-/-- Joint continuity of the local gauge transformation (proof-only). -/
-private theorem wilson_local_links_continuous' (v : Site l) :
-    Continuous (fun p : g.image × Configuration g l => wilsonLocalLinks v p.1 p.2) := by
-  apply continuous_pi
-  intro e
-  change Continuous (fun p : g.image × Configuration g l =>
-    wilsonLocalRotation v p.1 e.1 * p.2 e *
-      (wilsonLocalRotation v p.1 (e.1 + Pi.single e.2 1))⁻¹)
-  have hrot (x : Site l) : Continuous (fun p : g.image × Configuration g l =>
-      wilsonLocalRotation v p.1 x) := by
-    by_cases h : x = v
-    · simpa [wilsonLocalRotation, h] using
-        (continuous_fst : Continuous (Prod.fst : g.image × Configuration g l → g.image))
-    · simpa [wilsonLocalRotation, h] using
-        (continuous_const : Continuous (fun _ : g.image × Configuration g l => (1 : g.image)))
-  exact ((hrot e.1).mul ((continuous_apply e).comp continuous_snd)).mul (hrot _).inv
-
 /-- Elitzur bound under a local-variation source hypothesis. The source may be extensive:
 only its change under a gauge transformation at `v` is bounded uniformly in volume. -/
 theorem wilson_elitzur_local_source_bound (v : Site l) (ν : Measure g.image)
@@ -105,7 +88,7 @@ theorem wilson_elitzur_local_source_bound (v : Site l) (ν : Measure g.image)
     exact add_le_add hE' hS'
   have hW : Integrable W (prior g l ν) :=
     Integrable.of_bound hWM.aestronglyMeasurable B (Eventually.of_forall hWB)
-  have hRot := (wilson_local_links_continuous' (g := g) v).measurable
+  have hRot := (wilson_local_links_continuous (g := g) v).measurable
   have hJ : Integrable (fun p : g.image × Configuration g l =>
       W (wilsonLocalLinks v p.1 p.2) * A (wilsonLocalLinks v p.1 p.2)) (ν.prod (prior g l ν)) := by
     refine Integrable.of_bound (((hWM.mul hAm).comp hRot).aestronglyMeasurable)
@@ -113,7 +96,7 @@ theorem wilson_elitzur_local_source_bound (v : Site l) (ν : Measure g.image)
     rw [norm_mul, Real.norm_eq_abs (A _)]
     exact mul_le_mul (hWB _) (hAb _) (abs_nonneg _) (Real.exp_pos _).le
   have hI (U : Configuration g l) : Integrable (fun a => A (wilsonLocalLinks v a U)) ν := by
-    have hpair := (wilson_local_links_continuous' (g := g) v).comp
+    have hpair := (wilson_local_links_continuous (g := g) v).comp
       (continuous_id.prodMk continuous_const : Continuous (fun a : g.image => (a, U)))
     exact Integrable.of_bound (hAm.comp hpair.measurable).aestronglyMeasurable M
       (Eventually.of_forall fun a => by rw [Real.norm_eq_abs]; exact hAb _)

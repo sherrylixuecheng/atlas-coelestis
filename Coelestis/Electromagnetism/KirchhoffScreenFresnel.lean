@@ -1,6 +1,6 @@
-import Mathlib
 import Coelestis.Electromagnetism.KirchhoffBoxRepresentation
 import Coelestis.Electromagnetism.KirchhoffObliquityError
+import Coelestis.Electromagnetism.Reciprocity
 
 /-!
 # EL-10 · From the Kirchhoff box integral to the Fresnel kernel
@@ -238,12 +238,7 @@ theorem kirchhoff_box_screen_representation (k z : ℝ) (hz : 0 < z) (u : E3 →
 theorem integrableOn_kirchhoffIntegrand (k : ℝ) {z : ℝ} (hz : 0 < z) (U dU : ScreenPlane → ℂ)
     (x : ScreenPlane) (S : Set ScreenPlane) (hU : IntegrableOn U S) (hdU : IntegrableOn dU S) :
     IntegrableOn (kirchhoffIntegrand k z U dU x) S := by
-  unfold kirchhoffIntegrand
-  refine Integrable.sub ?_ ?_
-  · exact hU.mul_bdd (continuous_kirchhoffGreenNormalDeriv k hz x).aestronglyMeasurable
-      (Filter.Eventually.of_forall (norm_kirchhoffGreenNormalDeriv_le hz x))
-  · exact hdU.bdd_mul (continuous_kirchhoffGreen k hz x).aestronglyMeasurable
-      (Filter.Eventually.of_forall (norm_kirchhoffGreen_le hz x))
+  exact integrable_kirchhoffIntegrand_of_measure k hz U dU x hU hdU
 
 /-- Kirchhoff's boundary values (data `U`, `dU` on the aperture `A`, zero on the rest of a
 larger screen `S ⊇ A`) give the same field as integrating over the aperture alone. -/

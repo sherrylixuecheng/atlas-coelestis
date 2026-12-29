@@ -1,4 +1,4 @@
-import Mathlib
+import CoelestisShared.SchwartzSeminorm
 
 /-!
 # Gaussian wave packets as differentiable paths in Schwartz space (QD-13)
@@ -147,6 +147,26 @@ private lemma gaussExp_hasDerivAt (α w : ℂ) (x : ℝ) :
   convert h using 1
   ring
 
+lemma gauss_hasDerivAt (c α w : ℂ) (y : ℝ) :
+    HasDerivAt (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))
+      ((w - 2 * α * y) * (c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))) y := by
+  have h1 : HasDerivAt (fun y : ℝ => (y : ℂ) ^ 2) (2 * (y : ℂ)) y := by
+    simpa using (hasDerivAt_pow 2 (y : ℂ)).comp_ofReal
+  have h2 : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 y := (hasDerivAt_id (y : ℂ)).comp_ofReal
+  have hin := (h1.const_mul (-α)).add (h2.const_mul w)
+  exact (hin.cexp.const_mul c).congr_deriv (by simp only [Pi.add_apply]; ring)
+
+lemma gauss_deriv2 (c α w : ℂ) (z : ℝ) :
+    deriv (deriv (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))) z =
+      ((w - 2 * α * z) ^ 2 - 2 * α) * (c * Complex.exp (-α * (z : ℂ) ^ 2 + w * z)) := by
+  have hD : deriv (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y)) =
+      fun y : ℝ => (w - 2 * α * y) * (c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y)) :=
+    funext fun y => (gauss_hasDerivAt c α w y).deriv
+  rw [hD]
+  have hl : HasDerivAt (fun y : ℝ => w - 2 * α * (y : ℂ)) (-(2 * α)) z := by
+    simpa using (((hasDerivAt_id (z : ℂ)).comp_ofReal).const_mul (2 * α)).const_sub w
+  exact ((hl.mul (gauss_hasDerivAt c α w z)).deriv).trans (by ring)
+
 /-- The polynomial `q' + (w - 2αX) q` with `(q e)' = (gstep q) e`. -/
 private noncomputable def gstep (α w : ℂ) (q : ℂ[X]) : ℂ[X] :=
   derivative q + (C w - C (2 * α) * X) * q
@@ -287,20 +307,11 @@ private lemma SD.smul {k n : ℕ} {Ψ : ℝ → 𝓢(ℝ, ℂ)} {Ψ' : 𝓢(ℝ,
         rw [map_smul_eq_mul, map_smul_eq_mul, map_smul_eq_mul]
     _ ≤ ε * |s - t| := by linarith
 
-private lemma seminorm_succ_le (k n : ℕ) (f : 𝓢(ℝ, ℂ)) :
-    SchwartzMap.seminorm ℂ k (n + 1) f ≤ SchwartzMap.seminorm ℂ k n (derivCLM ℂ ℂ f) := by
-  refine seminorm_le_bound ℂ k (n + 1) f (apply_nonneg _ _) fun x => ?_
-  have h := le_seminorm ℂ k n (derivCLM ℂ ℂ f) x
-  have hfun : ((derivCLM ℂ ℂ f : 𝓢(ℝ, ℂ)) : ℝ → ℂ) = deriv f :=
-    funext fun y => by simp [derivCLM_apply]
-  rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, hfun, ← iteratedDeriv_succ'] at h
-  rwa [norm_iteratedFDeriv_eq_norm_iteratedDeriv]
-
 private lemma SD.shift {k n : ℕ} {Ψ : ℝ → 𝓢(ℝ, ℂ)} {Ψ' : 𝓢(ℝ, ℂ)} {t : ℝ}
     (h : SD k n (fun s => derivCLM ℂ ℂ (Ψ s)) (derivCLM ℂ ℂ Ψ') t) : SD k (n + 1) Ψ Ψ' t := by
   intro ε hε
   filter_upwards [h ε hε] with s hs
-  refine (seminorm_succ_le k n _).trans ?_
+  refine (schwartz_seminorm_succ_le k n _).trans ?_
   simpa only [map_sub, map_smul] using hs
 
 private lemma tendsto_of_SD {Ψ : ℝ → 𝓢(ℝ, ℂ)} {Ψ' : 𝓢(ℝ, ℂ)} {t : ℝ}

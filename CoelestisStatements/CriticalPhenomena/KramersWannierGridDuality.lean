@@ -1,3 +1,4 @@
+import CoelestisShared.CriticalPhenomena.KramersWannierGrid
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fintype.Option
@@ -6,7 +7,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.SpecialFunctions.Arcosh
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import CoelestisStatements.CriticalPhenomena.KramersWannier
+import CoelestisStatements.CriticalPhenomena.IsingJointLimit
 
 /-!
 # Kramers–Wannier duality on the finite square grid (CP-04)
@@ -52,10 +56,15 @@ including the outer one).
    coupling `K_c`, then `K_c = K_c*`, i.e. `sinh 2K_c = 1`, `K_c = ½ log(1 + √2)`. The versions
    with an assumed limit (`hLim`) are kept alongside the unconditional ones.
 
-**Not covered.** The existence of a phase transition, i.e. of any point where `f` is not `C^k`,
-and the uniqueness of such a point are not proved (hypothesis `hSing` of the last step; this is
-the classical Kramers–Wannier argument). Fields, anisotropic couplings and other lattices are not
-treated; the limit is taken along square boxes.
+6. With the Onsager integral or the finite-width transfer spectrum as input, the pressure
+   fails to be `C²` exactly at the self-dual point. Away from this point the dispersion is
+   smooth on the compact momentum interval. At the point, the excess over the smooth log
+   term has a local minimum. A quadratic upper bound there would contradict a logarithmic
+   lower bound from the low-momentum modes.
+
+**Scope.** The classical Kramers–Wannier argument uses `hSing` for arbitrary `k`. The separate
+Onsager argument for `k = 2` still requires the finite-width spectral identity. Fields,
+anisotropic couplings and other lattices are outside the scope.
 
 Catalogue id: CP-04. Written by Claude Opus 5.5 medium.
 -/
@@ -66,36 +75,8 @@ open Finset Filter Topology
 
 namespace Coelestis.CriticalPhenomena
 
-/-- The Ising spin `(−1)^x ∈ {1, −1}` of a `ZMod 2` variable. -/
-def kwSpin (x : ZMod 2) : ℝ := if x = 0 then 1 else -1
-
 variable {V E F : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
   [Fintype F] [DecidableEq F]
-
-/-- Degree of `v` in the edge set `A`; each edge `e` joins `src e` and `tgt e`. -/
-def edgeDegree (src tgt : E → V) (A : Finset E) (v : V) : ℕ :=
-  (A.filter fun e => src e = v).card + (A.filter fun e => tgt e = v).card
-
-/-- An even edge set (even subgraph): every vertex has even degree. -/
-def IsEvenEdgeSet (src tgt : E → V) (A : Finset E) : Prop :=
-  ∀ v, Even (edgeDegree src tgt A v)
-
-/-- Evenness of an edge set is decidable. -/
-instance decidablePredIsEvenEdgeSet (src tgt : E → V) :
-    DecidablePred (IsEvenEdgeSet src tgt) := fun A => by
-  unfold IsEvenEdgeSet; infer_instance
-
-/-- The even subgraphs of the multigraph `(V, E, src, tgt)`. -/
-def evenEdgeSets (src tgt : E → V) : Finset (Finset E) :=
-  (univ : Finset E).powerset.filter (IsEvenEdgeSet src tgt)
-
-/-- Zero-field Ising partition function `Σ_σ exp(K Σ_e σ_{src e} σ_{tgt e})`. -/
-noncomputable def multigraphIsingPartition (src tgt : E → V) (K : ℝ) : ℝ :=
-  ∑ σ : V → ZMod 2, Real.exp (K * ∑ e, kwSpin (σ (src e)) * kwSpin (σ (tgt e)))
-
-/-- Edges whose two ends carry different spins. -/
-def disagreeEdges (src tgt : E → V) (σ : V → ZMod 2) : Finset E :=
-  univ.filter fun e => σ (src e) ≠ σ (tgt e)
 
 /-- **High-temperature expansion** on any finite multigraph. -/
 theorem multigraphIsingPartition_highTemperature (src tgt : E → V) (K : ℝ) :
@@ -142,39 +123,6 @@ theorem multigraphIsingPartition_duality_of_bijection (src tgt : E → V) (fa fb
 section Grid
 
 variable (m n : ℕ)
-
-/-- Vertices `(i, j)`, `0 ≤ i ≤ m`, `0 ≤ j ≤ n`, of the square grid. -/
-abbrev SqGridVertex := Fin (m + 1) × Fin (n + 1)
-/-- Horizontal edges `(i, j)–(i+1, j)` (left summand) and vertical edges `(i, j)–(i, j+1)`. -/
-abbrev SqGridEdge := (Fin m × Fin (n + 1)) ⊕ (Fin (m + 1) × Fin n)
-/-- Faces of the grid: unit squares `some (i, j)` with lower-left corner `(i, j)`, and the
-outer face `none`. -/
-abbrev SqGridFace := Option (Fin m × Fin n)
-
-/-- Left or lower endpoint of a grid edge. -/
-def sqGridSrc : SqGridEdge m n → SqGridVertex m n
-  | .inl p => (p.1.castSucc, p.2)
-  | .inr p => (p.1, p.2.castSucc)
-
-/-- Right or upper endpoint of a grid edge. -/
-def sqGridTgt : SqGridEdge m n → SqGridVertex m n
-  | .inl p => (p.1.succ, p.2)
-  | .inr p => (p.1, p.2.succ)
-
-/-- The face whose upper-right corner is the vertex `(x, y)`; `none` is the outer face. -/
-def sqFaceAt : ℕ → ℕ → SqGridFace m n
-  | x + 1, y + 1 => if h : x < m ∧ y < n then some (⟨x, h.1⟩, ⟨y, h.2⟩) else none
-  | _, _ => none
-
-/-- Face below a horizontal edge, or to the left of a vertical edge. -/
-def sqGridFaceA : SqGridEdge m n → SqGridFace m n
-  | .inl p => sqFaceAt m n ((p.1 : ℕ) + 1) p.2
-  | .inr p => sqFaceAt m n p.1 ((p.2 : ℕ) + 1)
-
-/-- Face above a horizontal edge, or to the right of a vertical edge. -/
-def sqGridFaceB : SqGridEdge m n → SqGridFace m n
-  | .inl p => sqFaceAt m n ((p.1 : ℕ) + 1) ((p.2 : ℕ) + 1)
-  | .inr p => sqFaceAt m n ((p.1 : ℕ) + 1) ((p.2 : ℕ) + 1)
 
 variable {m n}
 
@@ -276,14 +224,13 @@ theorem sqGrid_unique_singularity_eq_criticalCoupling (f : ℝ → ℝ) {k : Wit
 
 /-! ### Existence of the thermodynamic limit -/
 
-/-- Free energy per site of the square grids: the limit of `log Z_{N×N}(K) / (N+1)²`
-(its existence is `sqGrid_tendsto_freeEnergy`). -/
-noncomputable def sqGridFreeEnergy (K : ℝ) : ℝ :=
-  limUnder atTop (fun N : ℕ =>
-    Real.log (multigraphIsingPartition (sqGridSrc N N) (sqGridTgt N N) K) / ((N : ℝ) + 1) ^ 2)
-
 /-- **Existence of the thermodynamic limit.** For every real coupling the per-site free energy
 of the free-boundary `(N+1) × (N+1)` grids converges, to `sqGridFreeEnergy K`. -/
+theorem abs_log_torus_sub_grid (N : ℕ) (K : ℝ) :
+    |Real.log (isingTorusPartition N N K) -
+      Real.log (multigraphIsingPartition (sqGridSrc N N) (sqGridTgt N N) K)| ≤
+      2 * ((N : ℝ) + 1) * |K| := by sorry
+
 theorem sqGrid_tendsto_freeEnergy (K : ℝ) :
     Tendsto (fun N : ℕ =>
       Real.log (multigraphIsingPartition (sqGridSrc N N) (sqGridTgt N N) K) / ((N : ℝ) + 1) ^ 2)
@@ -319,6 +266,33 @@ theorem sqGridFreeEnergy_kramersWannier {K : ℝ} (hK : 0 < K) :
 theorem sqGridFreeEnergy_unique_singularity_eq_criticalCoupling {k : WithTop ℕ∞} {Kc : ℝ}
     (hKc : 0 < Kc) (hSing : ∀ K, 0 < K → (¬ ContDiffAt ℝ k sqGridFreeEnergy K ↔ K = Kc)) :
     Kc = criticalCoupling ∧ Real.sinh (2 * Kc) = 1 := by
+  sorry
+
+/-- With the Onsager integral identified with the square-grid pressure, the unique positive
+failure of twice continuous differentiability occurs at the self-dual coupling. The integral
+identification is the remaining spectral input. -/
+theorem sqGridFreeEnergy_onsager_critical_iff
+    (hOnsager : ∀ K : ℝ, 0 < K →
+      sqGridFreeEnergy K = Real.log (2 * Real.sinh (2 * K)) / 2 +
+        (1 / 2 : ℝ) * (∫ t in (0 : ℝ)..1,
+          Real.arcosh (Real.sinh (2 * K) + 1 / Real.sinh (2 * K) - Real.cos (2 * Real.pi * t))))
+    {K : ℝ} (hK : 0 < K) :
+    (¬ ContDiffAt ℝ 2 sqGridFreeEnergy K) ↔ K = criticalCoupling := by
+  sorry
+
+open scoped Matrix
+
+/-- A finite-width formula for the positive transfer eigenvalue suffices to locate the
+unique positive failure of `C²` of the free-boundary square-grid pressure. -/
+theorem sqGridFreeEnergy_critical_of_transferSpectrum
+    (hspec : ∀ (K : ℝ), 0 < K → ∀ (w : ℕ) (r : ℝ)
+      (v : (Fin (w + 1) → Bool) → ℝ), 0 < r → (∀ i, 0 < v i) →
+      isingTorusTransfer w K *ᵥ v = r • v →
+      Real.log r = ((w : ℝ) + 1) / 2 * Real.log (2 * Real.sinh (2 * K)) +
+        (1 / 2 : ℝ) * ∑ j ∈ Finset.range (w + 1),
+          onsagerDispersion K (((j : ℝ) + 1 / 2) / ((w : ℝ) + 1)))
+    {K : ℝ} (hK : 0 < K) :
+    (¬ ContDiffAt ℝ 2 sqGridFreeEnergy K) ↔ K = criticalCoupling := by
   sorry
 
 end Coelestis.CriticalPhenomena

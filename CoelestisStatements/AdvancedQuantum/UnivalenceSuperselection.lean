@@ -1,4 +1,5 @@
 import QFT.Wightman.Framework.Axioms
+import Math.Lorentz.Polar.PrincipalSquareRoot
 
 /-!
 # QA-06 · Univalence selection rule for mixed field content

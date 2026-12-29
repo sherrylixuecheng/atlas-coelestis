@@ -1,14 +1,15 @@
 # Documentation · 文档索引
 
-Choose a doorway according to what you want to do. · 从你的目的出发，选择一扇门。
+[Setup · 环境配置](setup.md) · [Contributing · 参与共建](../CONTRIBUTING.md) · [Linux verification gaps · 沙箱待验清单](linux-comparator-receipts.md)
 
 | I want to… / 我想…… | Read / 阅读 |
 |---|---|
 | Understand the project's purpose / 了解项目愿景 | [Vision](vision.md#english) · [项目愿景](vision.md#chinese), [Roadmap · 研究方向](../ROADMAP.md) |
-| Explore the website / 使用网站 | [User manual](guides/user-manual.md), [中文用户手册](guides/user-manual.zh-CN.md), [Site guide · 网站说明](../site/README.md) |
-| Contribute / 参与共建 | [Contributing guide](../CONTRIBUTING.md), [中文共建指南](guides/CONTRIBUTING.zh-CN.md), [Proof tasks and counterexamples · 证明与反例交接](zhilong-claude-handoff.md), [Imported results and counterexamples · 导入覆盖与反例](zhilong-partial-counterexamples.md), [Repository rules · 仓库规则](../AGENTS.md) |
+| Explore the website / 使用网站 | [Hands-on tutorial (EN)](guides/tutorial.md) · [动手教程 (中文)](guides/tutorial.zh-CN.md), [User manual](guides/user-manual.md) · [中文用户手册](guides/user-manual.zh-CN.md), [Site guide · 网站说明](../site/README.md) |
+| Contribute / 参与共建 | [Contributing guide](../CONTRIBUTING.md), [中文共建指南](guides/CONTRIBUTING.zh-CN.md), [Repository rules · 仓库规则](../AGENTS.md) |
+| Coordinate proofs / 协调证明工作 | [Local backlog · 本地证明队列](local-proof-backlog.md) |
 | Formalize a physical claim / 形式化物质科学命题 | [atlas-lean Agent Skill · 双语手册](../skills/atlas-lean/README.md) · [SKILL.md · 技能指令](../skills/atlas-lean/SKILL.md) |
-| Audit an existing proof / 复查已有证明 | [atlas-lean-maintenance · 双语手册](../skills/atlas-lean-maintenance/README.md) |
+| Audit an existing proof / 复查已有证明 | [atlas-lean-maintenance · 双语手册](../skills/atlas-lean-maintenance/README.md) · [Scientific review notes · 科学核对笔记](science-audit/) |
 | Explore the knowledge graph / 探索知识图谱 | [Knowledge graph](knowledge-graph.md) · [知识图谱](knowledge-graph.zh-CN.md) |
 | Survey scientific literature / 调研科学文献 | [Search and citation tracing · 检索与引文追踪](../literature/README.md), [Admission criteria · 命题准入标准](../literature/README.md#admission-criteria) |
 | Set up and validate / 配置与验证 | [Setup and checks · 环境与检查](setup.md) |

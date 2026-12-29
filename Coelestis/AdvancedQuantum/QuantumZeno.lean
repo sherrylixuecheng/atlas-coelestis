@@ -2,6 +2,9 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Integral.Layercake
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Hilbert6.Spectral.Stone.Exponential
 
 /-!
 # QA-14 · Quantum Zeno effect under frequent projective measurement (proof)
@@ -18,6 +21,20 @@ and gives real part `∑ w_k cos(s(λ_k − E)) ≥ 1 − (ΔH)² s²/2` from `c
 (or noting that the bound is negative) gives `|a|² ≥ 1 − (ΔH)² s²`. For `x_N = |a(t/N)|² ∈ [0, 1]`,
 Bernoulli's inequality gives `x_N^N ≥ 1 + N(x_N − 1) ≥ 1 − (ΔH)² t²/N`, and the squeeze theorem
 gives `x_N^N → 1`. The identity with `(P U)^N ψ` follows from `P U ψ = a ψ` by induction.
+
+**Unbounded Hamiltonians** (section `Unbounded`). For self-adjoint `A` and `ψ ∈ D(A)`, the orbit
+`r ↦ e^{irA}ψ` has derivative `i e^{irA} Aψ` (vendored `hilbert6`: the Stone generator of
+`expUnitary` is `A`). The phase-corrected orbit `w(r) = e^{−irE} e^{irA}ψ`, `E = Re⟨ψ, Aψ⟩`, has
+derivative of norm `‖(A − E)ψ‖ = ΔA`, so the mean value inequality gives `‖w(r) − ψ‖ ≤ ΔA |r|`.
+For unit `ψ, χ`, `Re⟨ψ, χ⟩ = 1 − ‖χ − ψ‖²/2`, hence `|⟨ψ, χ⟩|² ≥ (1 − δ²/2)² ≥ 1 − δ²`; this is the
+short-time bound, and the Zeno limit follows by the same Bernoulli squeeze.
+
+**Projections under spectral decay** (section `ZenoSubspace`). With `μ_ψ` the spectral
+distribution of `ψ ∈ ran P`, `‖ψ‖² − Re⟨ψ, e^{irA}ψ⟩ = ∫ (1 − cos rλ) dμ_ψ ≤ 2r² ∫ min(|λ|, 1/|r|)² dμ_ψ`.
+The tail `μ_ψ(|λ| ≥ Λ) ≤ ‖P E(|λ| ≥ Λ) P‖ ‖ψ‖² ≤ ε‖ψ‖²/Λ` (for `Λ ≥ R`) and the layer-cake formula
+give `∫ min(|λ|, Λ)² dμ_ψ ≤ 2‖ψ‖²(R² + εΛ)`, so one step loses at most `c = 4(r²R² + ε|r|)`:
+`‖P e^{irA} ψ‖² ≥ (1 − 2c)‖ψ‖²`. Iterating `N` times with `r = −t/N` and Bernoulli's inequality gives
+`q_N ≥ (1 − 8t²R²/N − 8ε|t|)‖ψ‖²`, and `ε` is arbitrary.
 -/
 
 open Matrix Complex Filter Topology
@@ -51,6 +68,58 @@ time `t`: `p_N(t) = |⟨ψ, e^{−iHt/N} ψ⟩|^{2N}`. -/
 noncomputable def zenoSurvivalProbability {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)
     (ψ : Fin n → ℂ) (t : ℝ) (N : ℕ) : ℝ :=
   Complex.normSq (survivalAmplitude H ψ (t / N)) ^ N
+
+section Unbounded
+
+open scoped InnerProductSpace
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : H →ₗ.[ℂ] H}
+
+/-- Evolution `e^{−isA}` of a self-adjoint (possibly unbounded) Hamiltonian `A`, the unitary
+`Hilbert6.Spectral.Stone.expUnitary hA (−s) = ∫ e^{−isλ} dE_A(λ)`. -/
+noncomputable def unboundedPropagator (hA : IsSelfAdjoint A) (s : ℝ) : H ≃ₗᵢ[ℂ] H :=
+  Hilbert6.Spectral.Stone.expUnitary hA (-s)
+
+/-- Rank-one projector `P x = ⟨ψ, x⟩ ψ` onto a unit vector `ψ`. -/
+noncomputable def unboundedProjector (ψ x : H) : H :=
+  ⟪ψ, x⟫_ℂ • ψ
+
+/-- Survival amplitude `⟨ψ, e^{−isA} ψ⟩`. -/
+noncomputable def unboundedSurvivalAmplitude (hA : IsSelfAdjoint A) (ψ : H) (s : ℝ) : ℂ :=
+  ⟪ψ, unboundedPropagator hA s ψ⟫_ℂ
+
+/-- Mean energy `Re ⟨ψ, Aψ⟩` of a vector in the domain of `A`. -/
+noncomputable def unboundedEnergyMean (A : H →ₗ.[ℂ] H) (ψ : A.domain) : ℝ :=
+  (⟪(ψ : H), A ψ⟫_ℂ).re
+
+/-- Energy variance `(ΔA)² = ‖Aψ‖² − ⟨ψ, Aψ⟩²` of a vector in the domain of `A`. -/
+noncomputable def unboundedEnergyVariance (A : H →ₗ.[ℂ] H) (ψ : A.domain) : ℝ :=
+  ‖A ψ‖ ^ 2 - unboundedEnergyMean A ψ ^ 2
+
+/-- Survival probability after `N` equally spaced projective measurements onto `ψ` during total
+time `t`: `p_N(t) = |⟨ψ, e^{−iAt/N} ψ⟩|^{2N}`. -/
+noncomputable def unboundedZenoSurvivalProbability (hA : IsSelfAdjoint A) (ψ : H) (t : ℝ)
+    (N : ℕ) : ℝ :=
+  Complex.normSq (unboundedSurvivalAmplitude hA ψ (t / N)) ^ N
+
+end Unbounded
+
+section ZenoSubspace
+
+open MeasureTheory Set
+open scoped InnerProductSpace ENNReal
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : H →ₗ.[ℂ] H}
+
+/-- Survival probability in the subspace `ran P`: the squared norm of `(P e^{−iAt/N} P)^N ψ`,
+the probability that all `N` measurements of `P` at times `t/N, …, t` find the system in `ran P`. -/
+noncomputable def zenoSubspaceSurvivalProbability (hA : IsSelfAdjoint A) (P : H →L[ℂ] H)
+    (ψ : H) (t : ℝ) (N : ℕ) : ℝ :=
+  ‖(fun x => P (unboundedPropagator hA (t / N) (P x)))^[N] ψ‖ ^ 2
+
+end ZenoSubspace
 
 /-! ### Spectral reduction -/
 
@@ -302,5 +371,576 @@ theorem tendsto_zenoSurvivalProbability {n : ℕ} {H : Matrix (Fin n) (Fin n) �
     have := (tendsto_const_div_atTop_nhds_zero_nat (V * t ^ 2)).const_sub 1
     simpa using this
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlim tendsto_const_nhds hlow hup
+
+-- ==== appended: R-QA14-NE34 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### Unbounded self-adjoint Hamiltonians (Misra–Sudarshan setting)
+
+A complex Hilbert space `H`, a self-adjoint, possibly unbounded Hamiltonian `A : H →ₗ.[ℂ] H`,
+the evolution `e^{−isA}` given by the spectral theorem (`Hilbert6.Spectral.Stone.expUnitary`,
+vendored `hilbert6`), and a unit vector `ψ` in the domain of `A`. The energy variance
+`(ΔA)² = ‖Aψ‖² − ⟨ψ, Aψ⟩²` is then finite and the same three results hold. -/
+
+section Unbounded
+
+open scoped InnerProductSpace
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : H →ₗ.[ℂ] H}
+
+/-- Orbits through `D(A)` are differentiable: `d/dr e^{irA}ψ = i e^{irA} Aψ`. -/
+private lemma unbounded_orbit_hasDerivAt (hA : IsSelfAdjoint A) (ψ : A.domain) (r : ℝ) :
+    HasDerivAt (fun s : ℝ => Hilbert6.Spectral.Stone.expUnitary hA s (ψ : H))
+      (Complex.I • Hilbert6.Spectral.Stone.expUnitary hA r (A ψ)) r := by
+  obtain ⟨hdom, hgen⟩ := (Hilbert6.Spectral.Stone.exists_generator_eq_iff
+    (Hilbert6.Spectral.Stone.expUnitary hA) (ψ : H) (A ψ)).2
+    (Hilbert6.Spectral.Stone.tendsto_generatorQuotient_expUnitary hA ψ)
+  have key := (Hilbert6.Spectral.Stone.isOneParameterUnitaryGroup_expUnitary hA).hasDerivAt_orbit
+    ⟨(ψ : H), hdom⟩ r
+  rw [hgen] at key
+  exact key
+
+private lemma norm_exp_I_mul_real (x : ℝ) : ‖Complex.exp (Complex.I * (x : ℂ))‖ = 1 :=
+  Complex.norm_exp_I_mul_ofReal x
+
+/-- Phase-corrected orbit: `‖e^{−irE} e^{irA}ψ − ψ‖ ≤ ‖(A − E)ψ‖ |r|` with `E` the mean energy. -/
+private lemma unbounded_phase_orbit_dist (hA : IsSelfAdjoint A) (ψ : A.domain) (r : ℝ) :
+    ‖Complex.exp (Complex.I * ((-(r * unboundedEnergyMean A ψ) : ℝ) : ℂ)) •
+        Hilbert6.Spectral.Stone.expUnitary hA r (ψ : H) - (ψ : H)‖ ≤
+      ‖A ψ - ((unboundedEnergyMean A ψ : ℝ) : ℂ) • (ψ : H)‖ * |r| := by
+  set E := unboundedEnergyMean A ψ
+  set U := Hilbert6.Spectral.Stone.expUnitary hA
+  set c : ℝ → ℂ := fun s => Complex.exp (Complex.I * ((-(s * E) : ℝ) : ℂ)) with hc
+  set w : ℝ → H := fun s => c s • U s (ψ : H) with hw
+  have hcd : ∀ s, HasDerivAt c (c s * (Complex.I * ((-E : ℝ) : ℂ))) s := by
+    intro s
+    have h1 : HasDerivAt (fun s : ℝ => ((-(s * E) : ℝ) : ℂ)) ((-(1 * E) : ℝ) : ℂ) s :=
+      ((hasDerivAt_id' s).mul_const E).neg.ofReal_comp
+    convert (h1.const_mul Complex.I).cexp using 1
+    simp [hc]
+  have hwd : ∀ s, HasDerivAt w ((c s * Complex.I) • U s (A ψ - (E : ℂ) • (ψ : H))) s := by
+    intro s
+    convert (hcd s).smul (unbounded_orbit_hasDerivAt hA ψ s) using 1
+    rw [map_sub, map_smul]
+    push_cast
+    module
+  have hbound : ∀ s, ‖(c s * Complex.I) • U s (A ψ - (E : ℂ) • (ψ : H))‖ ≤
+      ‖A ψ - (E : ℂ) • (ψ : H)‖ := by
+    intro s
+    rw [norm_smul, LinearIsometryEquiv.norm_map, norm_mul, Complex.norm_I, hc,
+      norm_exp_I_mul_real, one_mul, one_mul]
+  have hmvt := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (f := w)
+    (fun s _ => (hwd s).hasDerivWithinAt) (fun s _ => hbound s) convex_univ
+    (Set.mem_univ 0) (Set.mem_univ r)
+  have hw0 : w 0 = (ψ : H) := by
+    simp only [hw, hc]
+    simp only [zero_mul, neg_zero, Complex.ofReal_zero, mul_zero, Complex.exp_zero, one_smul]
+    exact (Hilbert6.Spectral.Stone.isOneParameterUnitaryGroup_expUnitary hA).map_zero _
+  rw [hw0, sub_zero, Real.norm_eq_abs] at hmvt
+  exact hmvt
+
+omit [CompleteSpace H] in
+/-- `‖(A − E)ψ‖² = (ΔA)²` for a unit vector. -/
+private lemma unbounded_norm_sub_mean_sq (ψ : A.domain) (hψ : ‖(ψ : H)‖ = 1) :
+    ‖A ψ - ((unboundedEnergyMean A ψ : ℝ) : ℂ) • (ψ : H)‖ ^ 2 = unboundedEnergyVariance A ψ := by
+  set E := unboundedEnergyMean A ψ with hE
+  have hre : RCLike.re ⟪A ψ, ((E : ℝ) : ℂ) • (ψ : H)⟫_ℂ = E * E := by
+    rw [inner_smul_right, RCLike.re_to_complex, Complex.re_ofReal_mul, ← RCLike.re_to_complex,
+      inner_re_symm, RCLike.re_to_complex]
+    rfl
+  rw [norm_sub_sq (𝕜 := ℂ), hre, norm_smul, hψ, mul_one, Complex.norm_real, Real.norm_eq_abs,
+    sq_abs, unboundedEnergyVariance, ← hE]
+  ring
+
+omit [CompleteSpace H] in
+/-- For unit vectors `ψ, χ`, `|⟨ψ, χ⟩|² ≥ 1 − ‖χ − ψ‖²`. -/
+private lemma normSq_inner_ge_of_unit {ψ χ : H} (hψ : ‖ψ‖ = 1) (hχ : ‖χ‖ = 1) :
+    1 - ‖χ - ψ‖ ^ 2 ≤ Complex.normSq ⟪ψ, χ⟫_ℂ := by
+  have hsq := norm_sub_sq (𝕜 := ℂ) χ ψ
+  rw [hψ, hχ, inner_re_symm, RCLike.re_to_complex] at hsq
+  have hre := Complex.re_sq_le_normSq ⟪ψ, χ⟫_ℂ
+  set z := ⟪ψ, χ⟫_ℂ
+  have hz : z.re = 1 - ‖χ - ψ‖ ^ 2 / 2 := by linarith
+  rw [hz] at hre
+  nlinarith [sq_nonneg (‖χ - ψ‖ ^ 2)]
+
+private lemma unboundedSurvivalProbability_le_one (hA : IsSelfAdjoint A) {ψ : H}
+    (hψ : ‖ψ‖ = 1) (s : ℝ) :
+    Complex.normSq (unboundedSurvivalAmplitude hA ψ s) ≤ 1 := by
+  rw [Complex.normSq_eq_norm_sq]
+  have h := norm_inner_le_norm (𝕜 := ℂ) ψ (unboundedPropagator hA s ψ)
+  rw [LinearIsometryEquiv.norm_map, hψ, one_mul] at h
+  exact pow_le_one₀ (norm_nonneg _) h
+
+/-- Algebraic identity: `p_N(t)` is the squared norm of `(P e^{−iAt/N})^N ψ`, the Lüders
+probability that all `N` measurements return `ψ`. -/
+theorem unboundedZenoSurvivalProbability_eq_measured (hA : IsSelfAdjoint A) {ψ : H}
+    (hψ : ‖ψ‖ = 1) (t : ℝ) (N : ℕ) :
+    ‖(fun x => unboundedProjector ψ (unboundedPropagator hA (t / N) x))^[N] ψ‖ ^ 2 =
+      unboundedZenoSurvivalProbability hA ψ t N := by
+  set a := unboundedSurvivalAmplitude hA ψ (t / N) with ha
+  have hpow : ∀ m : ℕ,
+      (fun x => unboundedProjector ψ (unboundedPropagator hA (t / N) x))^[m] ψ = a ^ m • ψ := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+        rw [Function.iterate_succ_apply', ih, map_smul, unboundedProjector, inner_smul_right,
+          pow_succ]
+        rfl
+  rw [hpow, norm_smul, hψ, mul_one, norm_pow, unboundedZenoSurvivalProbability,
+    Complex.normSq_eq_norm_sq, ← pow_mul, ← pow_mul, mul_comm]
+
+/-- **Short-time quadratic decay** for a self-adjoint Hamiltonian and `ψ ∈ D(A)`:
+`|⟨ψ, e^{−iAs} ψ⟩|² ≥ 1 − (ΔA)² s²`. -/
+theorem one_sub_unboundedEnergyVariance_mul_sq_le (hA : IsSelfAdjoint A) (ψ : A.domain)
+    (hψ : ‖(ψ : H)‖ = 1) (s : ℝ) :
+    1 - unboundedEnergyVariance A ψ * s ^ 2 ≤
+      Complex.normSq (unboundedSurvivalAmplitude hA (ψ : H) s) := by
+  set E := unboundedEnergyMean A ψ
+  set c : ℂ := Complex.exp (Complex.I * ((-(-s * E) : ℝ) : ℂ)) with hc
+  set χ : H := c • Hilbert6.Spectral.Stone.expUnitary hA (-s) (ψ : H) with hχ
+  have hcn : ‖c‖ = 1 := norm_exp_I_mul_real _
+  have hdist : ‖χ - (ψ : H)‖ ≤ ‖A ψ - (E : ℂ) • (ψ : H)‖ * |-s| :=
+    unbounded_phase_orbit_dist hA ψ (-s)
+  have hσ := unbounded_norm_sub_mean_sq ψ hψ
+  have hχn : ‖χ‖ = 1 := by
+    rw [hχ, norm_smul, hcn, LinearIsometryEquiv.norm_map, hψ, one_mul]
+  have hamp : Complex.normSq ⟪(ψ : H), χ⟫_ℂ =
+      Complex.normSq (unboundedSurvivalAmplitude hA (ψ : H) s) := by
+    rw [hχ, inner_smul_right, Complex.normSq_mul, Complex.normSq_eq_norm_sq c, hcn, one_pow,
+      one_mul]
+    rfl
+  have hδ : ‖χ - (ψ : H)‖ ^ 2 ≤ unboundedEnergyVariance A ψ * s ^ 2 := by
+    rw [abs_neg] at hdist
+    rw [← hσ]
+    have h0 : 0 ≤ ‖χ - (ψ : H)‖ := norm_nonneg _
+    calc ‖χ - (ψ : H)‖ ^ 2 ≤ (‖A ψ - (E : ℂ) • (ψ : H)‖ * |s|) ^ 2 :=
+          pow_le_pow_left₀ h0 hdist 2
+      _ = ‖A ψ - (E : ℂ) • (ψ : H)‖ ^ 2 * s ^ 2 := by rw [mul_pow, sq_abs]
+  have := normSq_inner_ge_of_unit hψ hχn
+  rw [hamp] at this
+  linarith
+
+/-- **Quantum Zeno effect** (Misra–Sudarshan) for a self-adjoint, possibly unbounded
+Hamiltonian and an initial state in its domain: `p_N(t) → 1` as `N → ∞`. -/
+theorem tendsto_unboundedZenoSurvivalProbability (hA : IsSelfAdjoint A) (ψ : A.domain)
+    (hψ : ‖(ψ : H)‖ = 1) (t : ℝ) :
+    Tendsto (fun N : ℕ => unboundedZenoSurvivalProbability hA (ψ : H) t N) atTop (𝓝 1) := by
+  set V := unboundedEnergyVariance A ψ
+  have hlow : ∀ N : ℕ, 1 - V * t ^ 2 / N ≤ unboundedZenoSurvivalProbability hA (ψ : H) t N := by
+    intro N
+    set x := Complex.normSq (unboundedSurvivalAmplitude hA (ψ : H) (t / N))
+    have hx := one_sub_unboundedEnergyVariance_mul_sq_le hA ψ hψ (t / N)
+    have hx0 : 0 ≤ x := Complex.normSq_nonneg _
+    have hbern := one_add_mul_le_pow (a := x - 1) (by linarith) N
+    rw [add_sub_cancel] at hbern
+    have hN : (N : ℝ) * (t / N) ^ 2 = t ^ 2 / N := by
+      rcases Nat.eq_zero_or_pos N with hN0 | hNpos
+      · simp [hN0]
+      · have : (N : ℝ) ≠ 0 := by positivity
+        field_simp
+    have hmul : (N : ℝ) * (-(V * (t / N) ^ 2)) ≤ N * (x - 1) :=
+      mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg N)
+    have heq : 1 - V * t ^ 2 / N = 1 + N * (-(V * (t / N) ^ 2)) := by
+      rw [mul_neg, ← mul_assoc, mul_comm (N : ℝ) V, mul_assoc, hN]
+      ring
+    rw [heq]
+    unfold unboundedZenoSurvivalProbability
+    linarith
+  have hup : ∀ N : ℕ, unboundedZenoSurvivalProbability hA (ψ : H) t N ≤ 1 := fun N =>
+    pow_le_one₀ (Complex.normSq_nonneg _) (unboundedSurvivalProbability_le_one hA hψ _)
+  have hlim : Tendsto (fun N : ℕ => 1 - V * t ^ 2 / N) atTop (𝓝 1) := by
+    have := (tendsto_const_div_atTop_nhds_zero_nat (V * t ^ 2)).const_sub 1
+    simpa using this
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlim tendsto_const_nhds hlow hup
+
+end Unbounded
+
+
+/-! ### Finite-rank and general projections: Zeno limit under spectral decay
+
+Facchi and Ligabò (2010), Theorem 2: for a self-adjoint `H` and an orthogonal projection `P`, the
+spectral decay `P E_H((−Λ, Λ)ᶜ) P = o(1/Λ)` as `Λ → ∞` gives the Zeno limit
+`‖(P e^{−iHt/N} P)^N ψ‖² → ‖ψ‖²` for every `ψ ∈ ran P`. -/
+
+section ZenoSubspace
+
+open MeasureTheory Set
+open scoped InnerProductSpace ENNReal
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : H →ₗ.[ℂ] H}
+/-- Layer-cake bound: `∫ min(|λ|, Λ)² dν ≤ 2 m (R² + ε Λ)` if `ν(|λ| ≥ r) ≤ ε m / r` for `r ≥ R`,
+where `m = ν(ℝ)`. -/
+private lemma integral_min_abs_sq_le (ν : Measure ℝ) [IsFiniteMeasure ν] {R ε Λ : ℝ}
+    (hR : 0 < R) (hε : 0 ≤ ε) (hRΛ : R ≤ Λ)
+    (htail : ∀ r, R ≤ r → (ν {x | r ≤ |x|}).toReal ≤ ε * (ν univ).toReal / r) :
+    ∫ x, min |x| Λ ^ 2 ∂ν ≤ 2 * (ν univ).toReal * (R ^ 2 + ε * Λ) := by
+  set m := (ν univ).toReal with hm
+  have hm0 : 0 ≤ m := ENNReal.toReal_nonneg
+  have hΛ : 0 < Λ := hR.trans_le hRΛ
+  set f : ℝ → ℝ := fun x => min |x| Λ with hf
+  have hfm : Measurable f := (continuous_abs.min continuous_const).measurable
+  have hf0 : ∀ x, 0 ≤ f x := fun x => le_min (abs_nonneg x) hΛ.le
+  have hG : ∀ x, ∫ t in (0 : ℝ)..f x, 2 * t = f x ^ 2 := by
+    intro x
+    rw [intervalIntegral.integral_const_mul, integral_id]
+    ring
+  have hlayer := lintegral_comp_eq_lintegral_meas_le_mul ν (g := fun t => 2 * t)
+    (Filter.Eventually.of_forall hf0) hfm.aemeasurable
+    (fun t _ => (continuous_const.mul continuous_id).intervalIntegrable 0 t)
+    (by
+      filter_upwards [ae_restrict_mem measurableSet_Ioi] with t (ht : 0 < t)
+      positivity)
+  simp only [hG] at hlayer
+  -- the pointwise bound on the tail integrand
+  set b : ℝ → ℝ≥0∞ := fun t =>
+    (Ioc 0 R).indicator (fun _ => ENNReal.ofReal (2 * R * m)) t +
+      (Ioc R Λ).indicator (fun _ => ENNReal.ofReal (2 * ε * m)) t with hb
+  have hbm : Measurable b :=
+    (measurable_const.indicator measurableSet_Ioc).add
+      (measurable_const.indicator measurableSet_Ioc)
+  have hpt : ∀ t ∈ Ioi (0 : ℝ),
+      ν {a | t ≤ f a} * ENNReal.ofReal (2 * t) ≤ b t := by
+    intro t (ht : 0 < t)
+    rcases le_or_gt t R with htR | hRt
+    · have h1 : ν {a | t ≤ f a} ≤ ENNReal.ofReal m := by
+        rw [hm, ENNReal.ofReal_toReal (measure_ne_top ν univ)]
+        exact measure_mono (subset_univ _)
+      have h2 : b t ≥ ENNReal.ofReal (2 * R * m) := by
+        simp only [hb, indicator_of_mem (show t ∈ Ioc 0 R from ⟨ht, htR⟩)]
+        exact le_self_add
+      calc ν {a | t ≤ f a} * ENNReal.ofReal (2 * t)
+          ≤ ENNReal.ofReal m * ENNReal.ofReal (2 * R) :=
+            mul_le_mul' h1 (ENNReal.ofReal_le_ofReal (by linarith))
+        _ = ENNReal.ofReal (2 * R * m) := by
+            rw [← ENNReal.ofReal_mul hm0]; ring_nf
+        _ ≤ b t := h2
+    · rcases le_or_gt t Λ with htΛ | hΛt
+      · have hsub : {a | t ≤ f a} ⊆ {x : ℝ | t ≤ |x|} := fun a (ha : t ≤ f a) =>
+          show t ≤ |a| from le_trans ha (min_le_left _ _)
+        have h1 : ν {a | t ≤ f a} ≤ ENNReal.ofReal (ε * m / t) := by
+          refine (measure_mono hsub).trans ?_
+          rw [← ENNReal.ofReal_toReal (measure_ne_top ν _)]
+          exact ENNReal.ofReal_le_ofReal (htail t hRt.le)
+        have h2 : b t ≥ ENNReal.ofReal (2 * ε * m) := by
+          simp only [hb, indicator_of_mem (show t ∈ Ioc R Λ from ⟨hRt, htΛ⟩)]
+          exact le_add_self
+        calc ν {a | t ≤ f a} * ENNReal.ofReal (2 * t)
+            ≤ ENNReal.ofReal (ε * m / t) * ENNReal.ofReal (2 * t) := mul_le_mul' h1 le_rfl
+          _ = ENNReal.ofReal (2 * ε * m) := by
+              rw [← ENNReal.ofReal_mul (by positivity)]
+              congr 1
+              field_simp
+          _ ≤ b t := h2
+      · have hempty : {a | t ≤ f a} = ∅ := by
+          ext a
+          simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_le]
+          exact (min_le_right _ _).trans_lt hΛt
+        rw [hempty, measure_empty, zero_mul]
+        exact zero_le
+  have hint : ∫⁻ t in Ioi (0 : ℝ), ν {a | t ≤ f a} * ENNReal.ofReal (2 * t) ≤
+      ENNReal.ofReal (2 * m * (R ^ 2 + ε * Λ)) := by
+    refine (setLIntegral_mono hbm hpt).trans ((setLIntegral_le_lintegral _ _).trans ?_)
+    rw [hb, lintegral_add_left (measurable_const.indicator measurableSet_Ioc),
+      lintegral_indicator_const measurableSet_Ioc, lintegral_indicator_const measurableSet_Ioc,
+      Real.volume_Ioc, Real.volume_Ioc, ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity)
+        (mul_nonneg (by positivity) (by linarith))]
+    apply ENNReal.ofReal_le_ofReal
+    nlinarith [mul_nonneg (mul_nonneg hε hm0) hR.le]
+  rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall fun x => by positivity)
+    ((hfm.pow_const 2).aestronglyMeasurable)]
+  refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
+  rw [hlayer]
+  exact hint
+
+/-- `1 − cos(sλ) ≤ 2 s² min(|λ|, 1/|s|)²`. -/
+private lemma one_sub_cos_le_min_sq {s : ℝ} (hs : s ≠ 0) (x : ℝ) :
+    1 - Real.cos (s * x) ≤ 2 * s ^ 2 * min |x| (1 / |s|) ^ 2 := by
+  have hs' : 0 < |s| := abs_pos.2 hs
+  rcases le_total |x| (1 / |s|) with hx | hx
+  · rw [min_eq_left hx, sq_abs]
+    have := Real.one_sub_sq_div_two_le_cos (x := s * x)
+    nlinarith [sq_nonneg (s * x)]
+  · rw [min_eq_right hx, div_pow, one_pow, sq_abs]
+    have hs2 : s ^ 2 ≠ 0 := pow_ne_zero 2 hs
+    have h2 : 2 * s ^ 2 * (1 / s ^ 2) = 2 := by field_simp
+    rw [h2]
+    linarith [Real.neg_one_le_cos (s * x)]
+
+/-- The spectral distribution `μ_ψ(S) = ⟨ψ, E_A(S) ψ⟩` of `ψ` for the self-adjoint `A`. -/
+private noncomputable abbrev specDist (hA : IsSelfAdjoint A) (ψ : H) : Measure ℝ :=
+  (Hilbert6.Spectral.Unbounded.spectralMeasure hA).assoc ψ
+
+private lemma specDist_univ (hA : IsSelfAdjoint A) (ψ : H) :
+    (specDist hA ψ univ).toReal = ‖ψ‖ ^ 2 := by
+  rw [specDist, Hilbert6.Spectral.ProjectionValuedMeasure.assoc_apply _ _ MeasurableSet.univ,
+    Hilbert6.Spectral.ProjectionValuedMeasure.apply_univ]
+  change (⟪ψ, ψ⟫_ℂ).re = _
+  rw [← RCLike.re_to_complex, inner_self_eq_norm_sq]
+
+/-- `Re ⟨ψ, e^{irA} ψ⟩ = ∫ cos(rλ) dμ_ψ`. -/
+private lemma re_inner_expUnitary (hA : IsSelfAdjoint A) (ψ : H) (r : ℝ) :
+    (⟪ψ, Hilbert6.Spectral.Stone.expUnitary hA r ψ⟫_ℂ).re =
+      ∫ x, Real.cos (r * x) ∂(specDist hA ψ) := by
+  rw [Hilbert6.Spectral.Stone.expUnitary_apply,
+    Hilbert6.Spectral.ProjectionValuedMeasure.inner_integral _
+      (Hilbert6.Spectral.Stone.expFun_mem_bddMeasurable r)]
+  have hint : Integrable (Hilbert6.Spectral.Stone.expFun r) (specDist hA ψ) := by
+    refine Integrable.of_bound (Hilbert6.Spectral.Stone.expFun_mem_bddMeasurable r).1.aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun x => ?_)
+    rw [Hilbert6.Spectral.Stone.expFun, Complex.norm_exp_I_mul_ofReal]
+  rw [← RCLike.re_to_complex, ← integral_re hint]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+  simp only [Hilbert6.Spectral.Stone.expFun, RCLike.re_to_complex]
+  rw [mul_comm Complex.I, Complex.exp_ofReal_mul_I_re]
+
+/-- For `ψ ∈ ran P` (`Pψ = ψ`), the tail mass `μ_ψ(|λ| ≥ Λ)` is at most `‖P E(|λ| ≥ Λ) P‖ ‖ψ‖²`. -/
+private lemma specDist_tail_le (hA : IsSelfAdjoint A) {P : H →L[ℂ] H} (hP : IsStarProjection P)
+    {ψ : H} (hψ : P ψ = ψ) (Λ : ℝ) :
+    (specDist hA ψ {x | Λ ≤ |x|}).toReal ≤
+      ‖P * Hilbert6.Spectral.Unbounded.spectralMeasure hA {x : ℝ | Λ ≤ |x|} * P‖ * ‖ψ‖ ^ 2 := by
+  set E := Hilbert6.Spectral.Unbounded.spectralMeasure hA {x : ℝ | Λ ≤ |x|}
+  have hmeas : MeasurableSet {x : ℝ | Λ ≤ |x|} :=
+    (isClosed_le continuous_const continuous_abs).measurableSet
+  have hPψ : P ψ = ψ := hψ
+  have hsymm := hP.isSelfAdjoint.isSymmetric
+  have heq : ⟪ψ, E ψ⟫_ℂ = ⟪ψ, (P * E * P) ψ⟫_ℂ := by
+    have hPEP : (P * E * P) ψ = P (E (P ψ)) := rfl
+    have h := hsymm ψ (E ψ)
+    simp only [ContinuousLinearMap.coe_coe] at h
+    rw [hPEP, hPψ, ← h, hPψ]
+  rw [specDist, Hilbert6.Spectral.ProjectionValuedMeasure.assoc_apply _ _ hmeas, heq]
+  calc (⟪ψ, (P * E * P) ψ⟫_ℂ).re ≤ ‖⟪ψ, (P * E * P) ψ⟫_ℂ‖ := Complex.re_le_norm _
+    _ ≤ ‖ψ‖ * ‖(P * E * P) ψ‖ := norm_inner_le_norm _ _
+    _ ≤ ‖ψ‖ * (‖P * E * P‖ * ‖ψ‖) :=
+        mul_le_mul_of_nonneg_left ((P * E * P).le_opNorm ψ) (norm_nonneg _)
+    _ = ‖P * E * P‖ * ‖ψ‖ ^ 2 := by ring
+
+/-- One measurement step: if `‖P E(|λ| ≥ Λ) P‖ ≤ ε/Λ` for `Λ ≥ R`, then for `ψ ∈ ran P` and
+`0 < |r| ≤ 1/R`, `‖P e^{irA} ψ‖² ≥ (1 − 2c) ‖ψ‖²` with `c = 4(r²R² + ε|r|)`. -/
+private lemma norm_sq_proj_expUnitary_ge (hA : IsSelfAdjoint A) {P : H →L[ℂ] H}
+    (hP : IsStarProjection P) {R ε : ℝ} (hR : 0 < R) (hε : 0 ≤ ε)
+    (hdec : ∀ Λ, R ≤ Λ →
+      ‖P * Hilbert6.Spectral.Unbounded.spectralMeasure hA {x : ℝ | Λ ≤ |x|} * P‖ ≤ ε / Λ)
+    {ψ : H} (hψ : P ψ = ψ) {r : ℝ} (hr0 : r ≠ 0) (hrR : |r| ≤ 1 / R) :
+    (1 - 2 * (4 * (r ^ 2 * R ^ 2 + ε * |r|))) * ‖ψ‖ ^ 2 ≤
+      ‖P (Hilbert6.Spectral.Stone.expUnitary hA r ψ)‖ ^ 2 := by
+  set ν := specDist hA ψ
+  set m := ‖ψ‖ ^ 2 with hm
+  set c := 4 * (r ^ 2 * R ^ 2 + ε * |r|) with hc
+  set U := Hilbert6.Spectral.Stone.expUnitary hA r
+  have hr : 0 < |r| := abs_pos.2 hr0
+  have hνm : (ν univ).toReal = m := specDist_univ hA ψ
+  have hΛ : R ≤ 1 / |r| := by
+    rw [le_div_iff₀ hr]; rw [le_div_iff₀ hR] at hrR; linarith
+  have htail : ∀ t, R ≤ t → (ν {x | t ≤ |x|}).toReal ≤ ε * (ν univ).toReal / t := by
+    intro t ht
+    have ht0 : 0 < t := hR.trans_le ht
+    refine (specDist_tail_le hA hP hψ t).trans ?_
+    rw [hνm, mul_div_right_comm]
+    exact mul_le_mul_of_nonneg_right (hdec t ht) (sq_nonneg _)
+  have hmin := integral_min_abs_sq_le ν hR hε hΛ htail
+  rw [hνm] at hmin
+  -- `m − Re⟨ψ, Uψ⟩ = ∫ (1 − cos rλ) dν ≤ c m`
+  have hcosint : Integrable (fun x => Real.cos (r * x)) ν :=
+    Integrable.of_bound (by fun_prop : Continuous fun x => Real.cos (r * x)).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall fun x => by
+        rw [Real.norm_eq_abs]; exact Real.abs_cos_le_one _)
+  have hminint : Integrable (fun x => min |x| (1 / |r|) ^ 2) ν :=
+    Integrable.of_bound (by fun_prop : Continuous fun x : ℝ => min |x| (1 / |r|) ^ 2).aestronglyMeasurable
+      ((1 / |r|) ^ 2) (Filter.Eventually.of_forall fun x => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+        exact pow_le_pow_left₀ (le_min (abs_nonneg _) (by positivity)) (min_le_right _ _) 2)
+  have hD : ∫ x, (1 - Real.cos (r * x)) ∂ν ≤ c * m := by
+    calc ∫ x, (1 - Real.cos (r * x)) ∂ν ≤ ∫ x, 2 * r ^ 2 * min |x| (1 / |r|) ^ 2 ∂ν :=
+          integral_mono ((integrable_const 1).sub hcosint) (hminint.const_mul _)
+            (fun x => one_sub_cos_le_min_sq hr0 x)
+      _ = 2 * r ^ 2 * ∫ x, min |x| (1 / |r|) ^ 2 ∂ν := integral_const_mul _ _
+      _ ≤ 2 * r ^ 2 * (2 * m * (R ^ 2 + ε * (1 / |r|))) :=
+          mul_le_mul_of_nonneg_left hmin (by positivity)
+      _ = c * m := by
+          rw [hc]; field_simp
+          rw [← sq_abs r]; ring
+  have hsplit : ∫ x, (1 - Real.cos (r * x)) ∂ν = m - (⟪ψ, U ψ⟫_ℂ).re := by
+    rw [integral_sub (integrable_const 1) hcosint, integral_const, re_inner_expUnitary,
+      smul_eq_mul, mul_one, measureReal_def, hνm]
+  have hre : (1 - c) * m ≤ (⟪ψ, U ψ⟫_ℂ).re := by nlinarith
+  -- `Re⟨ψ, Uψ⟩ ≤ ‖ψ‖ ‖P U ψ‖`
+  have hPψ : P ψ = ψ := hψ
+  have hupper : (⟪ψ, U ψ⟫_ℂ).re ≤ ‖ψ‖ * ‖P (U ψ)‖ := by
+    have h1 : ⟪ψ, U ψ⟫_ℂ = ⟪ψ, P (U ψ)⟫_ℂ := by
+      have h := hP.isSelfAdjoint.isSymmetric ψ (U ψ)
+      simp only [ContinuousLinearMap.coe_coe] at h
+      rw [← h, hPψ]
+    rw [h1]
+    exact (Complex.re_le_norm _).trans (norm_inner_le_norm _ _)
+  have hn0 : 0 ≤ ‖ψ‖ := norm_nonneg _
+  have hp0 : 0 ≤ ‖P (U ψ)‖ := norm_nonneg _
+  rcases le_or_gt c 1 with hc1 | hc1
+  · have hsq : ((1 - c) * m) ^ 2 ≤ (‖ψ‖ * ‖P (U ψ)‖) ^ 2 :=
+      pow_le_pow_left₀ (mul_nonneg (by linarith) (by positivity)) (hre.trans hupper) 2
+    rcases eq_or_lt_of_le hn0 with h0 | hpos
+    · rw [hm, ← h0]; simp
+    · have hm0 : 0 < m := by positivity
+      rw [mul_pow, mul_pow, ← hm] at hsq
+      have : (1 - c) ^ 2 * m ≤ ‖P (U ψ)‖ ^ 2 := by
+        have h2 : (1 - c) ^ 2 * m * m ≤ ‖P (U ψ)‖ ^ 2 * m := by nlinarith
+        exact le_of_mul_le_mul_right h2 hm0
+      nlinarith [sq_nonneg c]
+  · have : (1 - 2 * c) * m ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
+    exact this.trans (sq_nonneg _)
+
+private lemma proj_proj {P : H →L[ℂ] H} (hP : IsStarProjection P) (y : H) : P (P y) = P y := by
+  rw [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.mul_def, hP.isIdempotentElem.eq]
+
+private lemma norm_proj_le {P : H →L[ℂ] H} (hP : IsStarProjection P) (y : H) : ‖P y‖ ≤ ‖y‖ :=
+  (P.le_opNorm y).trans (mul_le_of_le_one_left (norm_nonneg _) (IsStarProjection.norm_le P hP))
+
+/-- The orbit of `x ↦ P V (P x)` from `ψ ∈ ran P` (`V` an isometry) stays in `ran P` and its norm
+does not increase. -/
+private lemma zeno_iterate_mem_le {P : H →L[ℂ] H} (hP : IsStarProjection P) (V : H ≃ₗᵢ[ℂ] H)
+    {ψ : H} (hψ : P ψ = ψ) (n : ℕ) :
+    P ((fun x => P (V (P x)))^[n] ψ) = (fun x => P (V (P x)))^[n] ψ ∧
+      ‖(fun x => P (V (P x)))^[n] ψ‖ ≤ ‖ψ‖ := by
+  induction n with
+  | zero => simpa using hψ
+  | succ n ih =>
+      obtain ⟨hfix, hle⟩ := ih
+      rw [Function.iterate_succ_apply']
+      refine ⟨proj_proj hP _, ?_⟩
+      calc ‖P (V (P ((fun x => P (V (P x)))^[n] ψ)))‖
+          ≤ ‖V (P ((fun x => P (V (P x)))^[n] ψ))‖ := norm_proj_le hP _
+        _ = ‖P ((fun x => P (V (P x)))^[n] ψ)‖ := V.norm_map _
+        _ ≤ ‖(fun x => P (V (P x)))^[n] ψ‖ := norm_proj_le hP _
+        _ ≤ ‖ψ‖ := hle
+
+/-- A one-step bound `‖P V φ‖² ≥ k ‖φ‖²` on `ran P` iterates to `k^n ‖ψ‖²`. -/
+private lemma zeno_iterate_lower {P : H →L[ℂ] H} (hP : IsStarProjection P) (V : H ≃ₗᵢ[ℂ] H)
+    {ψ : H} (hψ : P ψ = ψ) {k : ℝ} (hk : 0 ≤ k)
+    (hstep : ∀ φ, P φ = φ → k * ‖φ‖ ^ 2 ≤ ‖P (V φ)‖ ^ 2) (n : ℕ) :
+    k ^ n * ‖ψ‖ ^ 2 ≤ ‖(fun x => P (V (P x)))^[n] ψ‖ ^ 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      have hfix := (zeno_iterate_mem_le hP V hψ n).1
+      rw [Function.iterate_succ_apply', hfix, pow_succ]
+      calc k ^ n * k * ‖ψ‖ ^ 2 = k * (k ^ n * ‖ψ‖ ^ 2) := by ring
+        _ ≤ k * ‖(fun x => P (V (P x)))^[n] ψ‖ ^ 2 := mul_le_mul_of_nonneg_left ih hk
+        _ ≤ ‖P (V ((fun x => P (V (P x)))^[n] ψ))‖ ^ 2 := hstep _ hfix
+
+/-- For every `δ ∈ (0, 1]`, eventually `q_N ≥ (1 − δ) ‖ψ‖²`. -/
+private lemma zenoSubspace_eventually_ge (hA : IsSelfAdjoint A) {P : H →L[ℂ] H}
+    (hP : IsStarProjection P)
+    (hdecay : Tendsto (fun Λ : ℝ =>
+      Λ * ‖P * Hilbert6.Spectral.Unbounded.spectralMeasure hA {x : ℝ | Λ ≤ |x|} * P‖)
+      atTop (𝓝 0))
+    {ψ : H} (hψ : P ψ = ψ) {t : ℝ} (ht : t ≠ 0) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) :
+    ∀ᶠ N : ℕ in atTop, (1 - δ) * ‖ψ‖ ^ 2 ≤ zenoSubspaceSurvivalProbability hA P ψ t N := by
+  have hta : 0 < |t| := abs_pos.2 ht
+  set ε := δ / (32 * |t|) with hε
+  have hε0 : 0 < ε := by positivity
+  obtain ⟨R0, hR0⟩ := Filter.eventually_atTop.1
+    ((hdecay.eventually (gt_mem_nhds hε0)).and (eventually_gt_atTop 0))
+  set R := max R0 1 with hRdef
+  have hR : 0 < R := lt_of_lt_of_le one_pos (le_max_right _ _)
+  have hdec : ∀ Λ, R ≤ Λ →
+      ‖P * Hilbert6.Spectral.Unbounded.spectralMeasure hA {x : ℝ | Λ ≤ |x|} * P‖ ≤ ε / Λ := by
+    intro Λ hΛ
+    obtain ⟨h1, h2⟩ := hR0 Λ ((le_max_left _ _).trans hΛ)
+    rw [le_div_iff₀ h2, mul_comm]
+    exact h1.le
+  set K := t ^ 2 * R ^ 2 with hK
+  obtain ⟨N0, hN0⟩ := exists_nat_gt (max 1 (max (|t| * R) (16 * K / δ)))
+  refine Filter.eventually_atTop.2 ⟨N0, fun N hN => ?_⟩
+  have hn : (N0 : ℝ) ≤ N := by exact_mod_cast hN
+  set n : ℝ := (N : ℝ) with hndef
+  have hn1 : 1 < n := lt_of_le_of_lt (le_max_left _ _) (hN0.trans_le hn)
+  have hn0 : 0 < n := one_pos.trans hn1
+  have hntR : |t| * R < n :=
+    lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) (hN0.trans_le hn)
+  have hnK : 16 * K / δ < n :=
+    lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (hN0.trans_le hn)
+  set r : ℝ := -(t / n) with hr
+  have hr0 : r ≠ 0 := by rw [hr]; exact neg_ne_zero.2 (div_ne_zero ht hn0.ne')
+  have hrabs : |r| = |t| / n := by rw [hr, abs_neg, abs_div, abs_of_pos hn0]
+  have hrR : |r| ≤ 1 / R := by
+    rw [hrabs, div_le_div_iff₀ hn0 hR]; linarith
+  set c := 4 * (r ^ 2 * R ^ 2 + ε * |r|) with hc
+  have hNc : n * (2 * c) = 8 * K / n + δ / 4 := by
+    rw [hc, ← sq_abs r, hrabs, hε, hK]
+    field_simp
+    rw [← sq_abs t]
+    ring
+  have hKn : 8 * K / n ≤ δ / 2 := by
+    rw [div_le_iff₀ hn0]
+    rw [div_lt_iff₀ hδ0] at hnK
+    nlinarith
+  have h2c : 2 * c ≤ δ := by
+    have : n * (2 * c) ≤ δ := by linarith
+    have hc0 : 0 ≤ 2 * c := by rw [hc]; positivity
+    nlinarith
+  have hk : 0 ≤ 1 - 2 * c := by linarith
+  have hstep : ∀ φ, P φ = φ → (1 - 2 * c) * ‖φ‖ ^ 2 ≤
+      ‖P (unboundedPropagator hA (t / N) φ)‖ ^ 2 := fun φ hφ =>
+    norm_sq_proj_expUnitary_ge hA hP hR hε0.le hdec hφ hr0 hrR
+  have hlow := zeno_iterate_lower hP (unboundedPropagator hA (t / N)) hψ hk hstep N
+  have hbern := one_add_mul_le_pow (a := -(2 * c)) (by linarith) N
+  rw [← sub_eq_add_neg] at hbern
+  have hmul : 1 - δ ≤ 1 + (N : ℝ) * -(2 * c) := by
+    rw [mul_neg, ← hndef]; linarith
+  calc (1 - δ) * ‖ψ‖ ^ 2 ≤ (1 - 2 * c) ^ N * ‖ψ‖ ^ 2 :=
+        mul_le_mul_of_nonneg_right (hmul.trans hbern)
+          (sq_nonneg _)
+    _ ≤ zenoSubspaceSurvivalProbability hA P ψ t N := hlow
+
+/-- **Quantum Zeno effect for a projection under spectral decay** (Facchi–Ligabò 2010, Theorem 2,
+condition (i) ⇒ (iii), for pure initial states). For a self-adjoint Hamiltonian `A` and an
+orthogonal projection `P` with `P E_A(|λ| ≥ Λ) P = o(1/Λ)` as `Λ → ∞`, every `ψ ∈ ran P` satisfies
+`‖(P e^{−iAt/N} P)^N ψ‖² → ‖ψ‖²` as `N → ∞`. -/
+theorem tendsto_zenoSubspaceSurvivalProbability (hA : IsSelfAdjoint A) {P : H →L[ℂ] H}
+    (hP : IsStarProjection P)
+    (hdecay : Tendsto (fun Λ : ℝ =>
+      Λ * ‖P * Hilbert6.Spectral.Unbounded.spectralMeasure hA {x : ℝ | Λ ≤ |x|} * P‖)
+      atTop (𝓝 0))
+    {ψ : H} (hψ : P ψ = ψ) (t : ℝ) :
+    Tendsto (fun N : ℕ => zenoSubspaceSurvivalProbability hA P ψ t N) atTop (𝓝 (‖ψ‖ ^ 2)) := by
+  have hup : ∀ N : ℕ, zenoSubspaceSurvivalProbability hA P ψ t N ≤ ‖ψ‖ ^ 2 := fun N =>
+    pow_le_pow_left₀ (norm_nonneg _) (zeno_iterate_mem_le hP _ hψ N).2 2
+  rcases eq_or_ne t 0 with rfl | ht
+  · -- no evolution: every iterate is `ψ`
+    have hconst : ∀ N : ℕ, zenoSubspaceSurvivalProbability hA P ψ 0 N = ‖ψ‖ ^ 2 := by
+      intro N
+      have hid : ∀ x, unboundedPropagator hA (0 / N) x = x := fun x => by
+        rw [zero_div, unboundedPropagator, neg_zero]
+        exact (Hilbert6.Spectral.Stone.isOneParameterUnitaryGroup_expUnitary hA).map_zero x
+      have hit : ∀ n : ℕ, (fun x => P (unboundedPropagator hA (0 / N) (P x)))^[n] ψ = ψ := by
+        intro n
+        induction n with
+        | zero => rfl
+        | succ n ih => rw [Function.iterate_succ_apply', ih, hid, hψ, hψ]
+      rw [zenoSubspaceSurvivalProbability, hit]
+    simp only [hconst]
+    exact tendsto_const_nhds
+  refine tendsto_order.2 ⟨fun a ha => ?_, fun b hb =>
+    Filter.Eventually.of_forall fun N => (hup N).trans_lt hb⟩
+  rcases (sq_nonneg ‖ψ‖).eq_or_lt with h0 | hpos
+  · exact Filter.Eventually.of_forall fun N => ha.trans_le (by
+      rw [← h0]; exact sq_nonneg _)
+  · set m := ‖ψ‖ ^ 2
+    set δ := min 1 ((m - a) / (2 * m)) with hδ
+    have hδ0 : 0 < δ := lt_min one_pos (div_pos (by linarith) (by linarith))
+    have hδ1 : δ ≤ 1 := min_le_left _ _
+    filter_upwards [zenoSubspace_eventually_ge hA hP hdecay hψ ht hδ0 hδ1] with N hN
+    have : δ * m ≤ (m - a) / 2 := by
+      have h := min_le_right 1 ((m - a) / (2 * m))
+      rw [← hδ] at h
+      calc δ * m ≤ (m - a) / (2 * m) * m := mul_le_mul_of_nonneg_right h hpos.le
+        _ = (m - a) / 2 := by field_simp
+    linarith
+
+end ZenoSubspace
 
 end Coelestis.AdvancedQuantum

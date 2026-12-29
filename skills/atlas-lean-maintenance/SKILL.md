@@ -12,11 +12,12 @@ Work from the user's Atlas checkout. Read its AGENTS.md and check Git status, cu
 For a library-wide review, run the bundled Python 3.11 helper from the repository root. Use the installed script's absolute path if the checkout lacks this skill.
 
 ```sh
-python3.11 -B skills/atlas-lean-maintenance/scripts/audit.py --rev HEAD
-python3.11 -B skills/atlas-lean-maintenance/scripts/audit.py --worktree
+python3 scripts/audit_module_mapping.py
+python3 -B skills/atlas-lean-maintenance/scripts/audit.py --rev HEAD
+python3 -B skills/atlas-lean-maintenance/scripts/audit.py --worktree
 ```
 
-The first command pins a commit. The second observes live files, including new catalogue files. Report them separately. For a requested release use its exact revision. Use --top N to vary the shortlist. Exit 2 for a snapshot mismatch means the graph cannot support current counts. Inspect changed declarations first. Do not regenerate a snapshot or substitute release counts for live ones. Matching roots cannot detect a changed proof body with the same name. Check the relevant Git diff and snapshot provenance before relying on an edge.
+`audit_module_mapping.py` lists tracked `Coelestis/` modules lacking a catalogue anchor and separates support modules transitively imported by a catalogued entry from unreferenced orphans (pass `--worktree` to include untracked drafts). The `audit.py --rev HEAD` command pins a commit; `--worktree` observes live files, including new catalogue files. Report them separately. For a requested release use its exact revision. Use --top N to vary the shortlist. Exit 2 for a snapshot mismatch means the graph cannot support current counts. Inspect changed declarations first. Do not regenerate a snapshot or substitute release counts for live ones. Matching roots cannot detect a changed proof body with the same name. Check the relevant Git diff and snapshot provenance before relying on an edge.
 
 ## Online Lean formalization audit
 
@@ -45,22 +46,42 @@ regardless of caller count. Propose deletion only after proving coverage and che
 that no direct, indirect, test or attribute dependencies remain. Record evidence and
 uncertainty; never automatically change visibility, numbering or source.
 
+## Audit numbering and scientific coverage
+
+For each parent, map the source's named claims and equation numbers to the actual Lean
+declarations. Identify the best lead theorem, missing claims, and families that share a
+scientific result. Report the number of active IDs separately from distinct covered claims.
+For each family, distinguish source results, standard proof steps, formalization support,
+local extensions or corrections, and contradictions. Absence from the cited source alone
+cannot establish research novelty. Check the source's parameter restrictions and label
+derived variants by the equations and assumptions they actually use.
+
+Propose retention, relabeling, crosslisting or retirement per ID, with the surviving ID
+or precise reason and inbound references. Compare hypotheses and conclusions before calling
+a special case redundant. Keep audits read-only and require approval for migrations or
+retirement. See [numbering and scientific coverage](../../docs/numbering.md#numbering-and-scientific-coverage).
+
 ## Deliver the review
 
 For each finding give revision, ID, source location, actual claim, supporting passage or missing evidence, impact, confidence and next check. State the population and sample examined. Give an expert a precise question they can decide. Use P0 for demonstrated scientific misstatements or invalid evidence, P1 for unresolved scope, reuse and dependency questions, P2 for maintainability improvements. Label a stale graph as a data issue. Keep reports in chat unless a file is requested, then prefer ignored build/ for working notes.
 
 For authorized repairs, consult skills/atlas-lean/SKILL.md in the checkout and follow its writer, build-slot and verification rules. Preserve IDs and statement contracts. Escalate ambiguous mathematics for clarification. Recheck only the relevant evidence and distinguish completed checks from deferred ones. No commit, publication or toolchain migration is implied.
 
-## Retire entries · 退役
+## Stalled proofs and retirement · 证明卡住与退役
+
+Before searching for a counterexample, [confirm the exact claim and its evidence](../atlas-lean/reference/scientific-scope.md).
+For a stalled assembly, trace the definitions and conventions across the join. Record whether
+the source theorem applies, needs a translation or leaves a specific implication unresolved.
+Then follow [Atlas Lean](../atlas-lean/SKILL.md#when-a-proof-will-not-close--先核实命题再检验边界)
+to test that implication. A failed proof attempt alone never justifies narrowing or retirement.
 
 Retire only with owner approval and after checking inbound links (depends, crosslist,
-extensions, theory relations, Lean importers, site and concept references). First search the
-literature and look for a mathematical or experimental counterexample (atlas-lean, "When a proof
-will not close"), and record any counterexample in the entry's `note`. A false statement
+extensions, theory relations, Lean importers, site and concept references). Report the exact
+claim refuted and the witness. Update the entry's `note` only when authorized. A false statement
 with a counterexample is `disputed` or corrected as the owner decides (narrowing is not the
 default); a hollow one is retired or demoted.
-- An empty or wrong entry that nothing relates to: retire through a migration `drop` and remove
-  its Lean files (back them up in build/ first).
+- An unreferenced entry with zero scientific content can use `drop` during curation after
+  approval. Use a tombstone for a substantive claim, including a superseded or incorrect one.
 - A named canonical theory whose proof is hollow: demote to `status = "todo"`, turn its
   propositions into tombstones and say in the note what a real proof must derive. Retire it only
   if another entry duplicates it or an upgraded entry covers it.

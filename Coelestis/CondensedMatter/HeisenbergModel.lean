@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Nat.Choose.Basic
 
 /-!
 # CD-01 · Heisenberg exchange model (proof)
@@ -234,3 +236,148 @@ theorem heisenberg_expect_ge {N : ℕ} (J : ℝ) (E : Finset (Fin N × Fin N))
   nlinarith [hsum]
 
 end Coelestis.CondensedMatter
+
+-- ==== appended: R-POOL-5 (Claude Opus 5.5 medium, 2026-12-25) ====
+/-! Appended at registration (2026-12-25 round) from the module `Coelestis.CondensedMatter.HeisenbergLoweringNorm`. -/
+section
+
+/-!
+# CD-01 · Lowered ferromagnetic states of the Heisenberg model are nonzero
+
+**Theory.** In the spin-½ Heisenberg ferromagnet the fully polarized state `|↑…↑⟩` and its
+total-spin lowerings `(S_tot⁻)ᵏ |↑…↑⟩` form the ferromagnetic ground multiplet. CD-01.5 shows that
+every lowered state satisfies the eigenvalue equation; this module shows they are genuine
+eigenvectors for `k ≤ N` by computing them exactly:
+`(S_tot⁻)ᵏ |↑…↑⟩ = k! Σ_{s with k down spins} |s⟩`, so
+`‖(S_tot⁻)ᵏ |↑…↑⟩‖² = (k!)² C(N, k) = k! · N!/(N − k)!`, which is positive for `k ≤ N` and zero
+for `k > N`.
+
+**Setting and assumptions.** `N` spin-½ sites, state space `(Fin N → Fin 2) → ℂ` with basis
+configurations (`0` = up, `1` = down), `ħ = 1`, `S_tot⁻ = S_tot^x − i S_tot^y` as in
+`CondensedMatter.HeisenbergModel`; `N!/(N − k)!` is written `N.descFactorial k`. The norm is the
+Euclidean norm `Σ_s |ψ(s)|²` in the configuration basis. For the eigenvector statement the edge
+set has no self-loops (as in CD-01.5).
+
+**Proof sketch.** `S_tot⁻` acts by `(S⁻ψ)(s) = Σ_{i : s_i = ↓} ψ(s with s_i := ↑)`. By induction,
+`(S⁻)ᵏ|↑…↑⟩(s) = k!` if `s` has exactly `k` down spins and `0` otherwise: flipping a down spin
+of a configuration with `d` down spins leaves `d − 1`, and there are `d` such sites, so the sum
+is `d · [d − 1 = k] k! = [d = k + 1] (k + 1)!`. Configurations are in bijection with their sets
+of down sites, so there are `C(N, k)` with `k` down spins, and `k! · C(N, k) = N!/(N − k)!`.
+
+**Not covered.** `S_tot² = (N/2)(N/2 + 1)` on the multiplet, uniqueness of the ferromagnetic
+ground multiplet on connected graphs, spin `> ½`, and the antiferromagnet.
+
+Catalogue id CD-01 (proposed CD-01.8–CD-01.11). Written by Claude Opus 5.5 medium.
+-/
+
+namespace Coelestis.CondensedMatter
+
+open Function Finset
+
+/-- `S_tot⁻` flips one down spin back up: `(S⁻ψ)(s) = Σ_{i : s_i = ↓} ψ(s with s_i := ↑)`. -/
+private theorem totalLowering_apply' {N : ℕ} (ψ : Config N → ℂ) (s : Config N) :
+    totalLowering ψ s = ∑ i, if s i = 1 then ψ (update s i 0) else 0 := by
+  simp only [totalLowering, totalSpin, spinOp, LinearMap.sub_apply, LinearMap.smul_apply,
+    LinearMap.sum_apply, Finset.sum_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  show (∑ b, spinHalf 0 (s i) b * ψ (update s i b)) -
+      Complex.I * ∑ b, spinHalf 1 (s i) b * ψ (update s i b) = _
+  generalize s i = x
+  fin_cases x
+  · simp [Fin.sum_univ_two, spinHalf]
+    linear_combination (ψ (update s i 1) / 2) * Complex.I_sq
+  · simp [Fin.sum_univ_two, spinHalf]
+    linear_combination (-(ψ (update s i 0) / 2)) * Complex.I_sq
+
+private theorem fin_two_cases (x : Fin 2) : x = 0 ∨ x = 1 :=
+  (Fin.exists_fin_two (p := fun j => x = j)).mp ⟨x, rfl⟩
+
+theorem totalLowering_pow_polarized_apply {N : ℕ} (k : ℕ) (s : Config N) :
+    (totalLowering ^ k) (polarized (N := N)) s =
+      if (univ.filter fun i => s i = 1).card = k then (k.factorial : ℂ) else 0 := by
+  induction k generalizing s with
+  | zero =>
+    simp only [pow_zero, one_apply_eq_self, polarized, Nat.factorial_zero, Nat.cast_one]
+    have hiff : (univ.filter fun i => s i = 1).card = 0 ↔ s = fun _ => 0 := by
+      rw [card_eq_zero, filter_eq_empty_iff]
+      constructor
+      · intro h; funext i
+        exact (fin_two_cases (s i)).resolve_right (h (mem_univ i))
+      · rintro rfl i _; simp
+    by_cases hs : s = fun _ => 0
+    · subst hs; simp
+    · rw [Pi.single_apply, if_neg hs, if_neg (mt hiff.mp hs)]
+  | succ k ih =>
+    rw [pow_succ', mul_apply_eq_comp, totalLowering_apply']
+    simp only [ih]
+    rw [← Finset.sum_filter]
+    have hcongr : ∀ i ∈ univ.filter (fun i => s i = 1),
+        (if (univ.filter fun j => update s i 0 j = 1).card = k then (k.factorial : ℂ) else 0) =
+          if (univ.filter fun j => s j = 1).card - 1 = k then (k.factorial : ℂ) else 0 := by
+      intro i hi
+      have herase : (univ.filter fun j => update s i 0 j = 1) =
+          (univ.filter fun j => s j = 1).erase i := by
+        ext j
+        by_cases hji : j = i
+        · subst hji; simp
+        · simp [Function.update_apply, hji]
+      rw [herase, card_erase_of_mem hi]
+    rw [sum_congr rfl hcongr, sum_const, nsmul_eq_mul]
+    by_cases h1 : (univ.filter fun i => s i = 1).card = k + 1
+    · rw [if_pos (by omega), if_pos h1, h1, Nat.factorial_succ]
+      push_cast; ring
+    · rw [if_neg h1]
+      by_cases h0 : (univ.filter fun i => s i = 1).card = 0
+      · rw [h0]; simp
+      · rw [if_neg (by omega)]; simp
+
+theorem totalLowering_pow_polarized_normSq {N : ℕ} (k : ℕ) :
+    ∑ s : Config N, ‖(totalLowering ^ k) (polarized (N := N)) s‖ ^ 2 =
+      ((k.factorial * N.descFactorial k : ℕ) : ℝ) := by
+  have hterm : ∀ s : Config N, ‖(totalLowering ^ k) (polarized (N := N)) s‖ ^ 2 =
+      if (univ.filter fun i => s i = 1).card = k then ((k.factorial : ℝ) ^ 2) else 0 := by
+    intro s
+    rw [totalLowering_pow_polarized_apply]
+    split_ifs <;> simp
+  simp_rw [hterm]
+  rw [← Finset.sum_filter, sum_const, nsmul_eq_mul]
+  have hcard : (univ.filter fun s : Config N => (univ.filter fun i => s i = 1).card = k).card =
+      N.choose k := by
+    have hchoose : N.choose k = (powersetCard k (univ : Finset (Fin N))).card := by simp
+    rw [hchoose]
+    let e : Config N ≃ Finset (Fin N) :=
+      { toFun := fun s => univ.filter fun i => s i = 1
+        invFun := fun t i => if i ∈ t then 1 else 0
+        left_inv := fun s => by
+          funext i
+          rcases fin_two_cases (s i) with h | h <;> simp [h]
+        right_inv := fun t => by
+          ext i
+          by_cases hi : i ∈ t <;> simp [hi] }
+    exact card_equiv e fun s => by simp [e]
+  rw [hcard, Nat.descFactorial_eq_factorial_mul_choose]
+  push_cast; ring
+
+theorem totalLowering_pow_polarized_ne_zero {N k : ℕ} (hk : k ≤ N) :
+    (totalLowering ^ k) (polarized (N := N)) ≠ 0 := by
+  intro h0
+  have hsum := totalLowering_pow_polarized_normSq (N := N) k
+  rw [h0] at hsum
+  have hzero : ((k.factorial * N.descFactorial k : ℕ) : ℝ) = 0 := by
+    rw [← hsum]; simp
+  have hpos : 0 < k.factorial * N.descFactorial k :=
+    Nat.mul_pos k.factorial_pos
+      (Nat.pos_of_ne_zero fun h => absurd (Nat.descFactorial_eq_zero_iff_lt.mp h) (not_lt.mpr hk))
+  exact hpos.ne' (by exact_mod_cast hzero)
+
+theorem heisenberg_lowering_pow_polarized_eigenvector {N : ℕ} (J : ℝ)
+    (E : Finset (Fin N × Fin N)) (hE : ∀ e ∈ E, e.1 ≠ e.2) {k : ℕ} (hk : k ≤ N) :
+    (totalLowering ^ k) (polarized (N := N)) ≠ 0 ∧
+      heisenberg J E ((totalLowering ^ k) polarized) =
+        ((-(J * E.card / 4) : ℝ) : ℂ) • (totalLowering ^ k) polarized :=
+  ⟨totalLowering_pow_polarized_ne_zero hk, heisenberg_lowering_pow_polarized J E hE k⟩
+
+end Coelestis.CondensedMatter
+
+end

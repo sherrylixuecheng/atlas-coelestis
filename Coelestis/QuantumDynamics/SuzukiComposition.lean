@@ -16,7 +16,7 @@ therefore not available.
 
 Only the coefficient equations are proved here. The order increase for exponentials is a
 separate Taylor argument. Catalogue id: QD-08.
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -26,37 +26,38 @@ namespace Coelestis.QuantumDynamics
 /-- Real coefficients of the five-stage composition, for odd degree at least three. -/
 theorem suzuki_coefficients (m : ℕ) (hOdd : Odd m) (hm : 3 ≤ m) :
     ∃ p q : ℝ, 0 < p ∧ q < 0 ∧ 4 * p + q = 1 ∧ 4 * p ^ m + q ^ m = 0 := by
-  have hm0 : m ≠ 0 := by omega
-  let c : ℝ := (4 : ℝ) ^ ((m : ℝ)⁻¹)
-  have hcPos : 0 < c := Real.rpow_pos_of_pos (by norm_num) _
-  have hcPow : c ^ m = 4 := Real.rpow_inv_natCast_pow (by norm_num) hm0
-  have hcLt : c < 4 := by
-    by_contra hNot
-    have hGe : (4 : ℝ) ≤ c := not_lt.mp hNot
-    have h1 : (4 : ℝ) ^ m ≤ c ^ m := pow_le_pow_left₀ (by norm_num) hGe m
-    have h2 : (4 : ℝ) ^ 3 ≤ (4 : ℝ) ^ m := pow_le_pow_right₀ (by norm_num) hm
-    rw [hcPow] at h1
-    norm_num at h2
-    linarith
-  have hDen : 0 < 4 - c := by linarith
-  have hpPos : 0 < 1 / (4 - c) := one_div_pos.mpr hDen
-  refine ⟨1 / (4 - c), -(c * (1 / (4 - c))), hpPos, ?_, ?_, ?_⟩
-  · exact neg_lt_zero.mpr (mul_pos hcPos hpPos)
-  · have hCancel : (4 - c) * (1 / (4 - c)) = 1 := mul_one_div_cancel hDen.ne'
-    linear_combination hCancel
-  · rw [hOdd.neg_pow, mul_pow, hcPow]
-    ring
+  let r : ℝ := (4 : ℝ) ^ ((m : ℝ)⁻¹)
+  have hmReal : (3 : ℝ) ≤ m := by exact_mod_cast hm
+  have hmNonzero : (m : ℝ) ≠ 0 := by linarith
+  have hrPos : 0 < r := Real.rpow_pos_of_pos (by norm_num) _
+  have hrLt : r < 4 := by
+    have hExponent : (m : ℝ)⁻¹ < 1 :=
+      inv_lt_one_of_one_lt₀ (by linarith)
+    simpa only [Real.rpow_one] using
+      Real.rpow_lt_rpow_of_exponent_lt (by norm_num : (1 : ℝ) < 4) hExponent
+  have hrPow : r ^ m = 4 := by
+    dsimp [r]
+    rw [← Real.rpow_mul_natCast (by norm_num), inv_mul_cancel₀ hmNonzero, Real.rpow_one]
+  let p : ℝ := (4 - r)⁻¹
+  have hp : 0 < p := inv_pos.mpr (sub_pos.mpr hrLt)
+  refine ⟨p, -(r * p), hp, neg_neg_of_pos (mul_pos hrPos hp), ?_, ?_⟩
+  · calc
+      4 * p + -(r * p) = (4 - r) * p := by ring
+      _ = 1 := mul_inv_cancel₀ (sub_ne_zero.mpr hrLt.ne')
+  · rw [hOdd.neg_pow, mul_pow, hrPow, add_neg_cancel]
 
 /-- Weights summing to one with vanishing odd power sum contain a negative weight. -/
 theorem odd_power_sum_zero_has_negative {ι : Type*} [Fintype ι] (p : ι → ℝ) (m : ℕ)
     (hSum : ∑ j, p j = 1) (hPower : ∑ j, p j ^ m = 0) : ∃ j, p j < 0 := by
-  by_contra hNone
-  have hNonneg : ∀ j, 0 ≤ p j := fun j => not_lt.mp fun h => hNone ⟨j, h⟩
-  have hZero : ∀ j ∈ (Finset.univ : Finset ι), p j ^ m = 0 :=
-    (Finset.sum_eq_zero_iff_of_nonneg fun j _ => pow_nonneg (hNonneg j) m).mp hPower
-  have hAll : ∑ j, p j = 0 :=
-    Finset.sum_eq_zero fun j hj => eq_zero_of_pow_eq_zero (hZero j hj)
-  rw [hAll] at hSum
-  norm_num at hSum
+  by_contra! hNonneg
+  have hAll : ∀ j, p j = 0 := by
+    intro j
+    by_contra hNonzero
+    have hPos : 0 < p j := lt_of_le_of_ne (hNonneg j) (Ne.symm hNonzero)
+    have hLe : p j ^ m ≤ ∑ i, p i ^ m :=
+      Finset.single_le_sum (fun i _ => pow_nonneg (hNonneg i) _) (Finset.mem_univ j)
+    rw [hPower] at hLe
+    exact (not_lt_of_ge hLe) (pow_pos hPos m)
+  simp [hAll] at hSum
 
 end Coelestis.QuantumDynamics

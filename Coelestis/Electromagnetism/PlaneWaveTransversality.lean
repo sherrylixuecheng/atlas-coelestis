@@ -23,7 +23,7 @@ Proof sketch. A constant equals its value at the given phase or its limit. `k ×
 
 Not covered: waves in media, superpositions, regularity below differentiability.
 
-Catalogue id: EL-06. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: EL-06. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -37,7 +37,7 @@ theorem plane_wave_transverse_of_zero_datum {n : ℕ} (k : Fin n → ℝ)
     (E : Fin n → ℝ → ℝ) (hE : ∀ i, Differentiable ℝ (E i))
     (hGauss : ∀ z : ℝ, (∑ i, deriv (fun t : ℝ => E i (z + k i * t)) 0) = 0)
     (z₀ : ℝ) (hDatum : (∑ i, k i * E i z₀) = 0) (z : ℝ) : (∑ i, k i * E i z) = 0 := by
-  rw [plane_wave_longitudinal_constant k E hE hGauss z z₀, hDatum]
+  exact (plane_wave_longitudinal_constant k E hE hGauss z z₀).trans hDatum
 
 /-- Decay of the longitudinal component along the phase makes the wave transverse. -/
 theorem plane_wave_transverse_of_decay {n : ℕ} (k : Fin n → ℝ)
@@ -45,10 +45,11 @@ theorem plane_wave_transverse_of_decay {n : ℕ} (k : Fin n → ℝ)
     (hGauss : ∀ z : ℝ, (∑ i, deriv (fun t : ℝ => E i (z + k i * t)) 0) = 0)
     (hDecay : Tendsto (fun z => ∑ i, k i * E i z) atTop (𝓝 0)) (z : ℝ) :
     (∑ i, k i * E i z) = 0 := by
-  have hFun : (fun s => ∑ i, k i * E i s) = fun _ => ∑ i, k i * E i z :=
-    funext fun s => plane_wave_longitudinal_constant k E hE hGauss s z
-  rw [hFun] at hDecay
-  exact tendsto_nhds_unique tendsto_const_nhds hDecay
+  have hConstant (t : ℝ) : (∑ i, k i * E i t) = ∑ i, k i * E i z :=
+    plane_wave_longitudinal_constant k E hE hGauss t z
+  have hValue : Tendsto (fun t => ∑ i, k i * E i t) atTop (𝓝 (∑ i, k i * E i z)) :=
+    tendsto_const_nhds.congr' (Eventually.of_forall fun t => (hConstant t).symm)
+  exact tendsto_nhds_unique hValue hDecay
 
 /-- **The zero datum cannot be dropped.** The uniform field `E = k` satisfies Gauss's law at every
 phase and has nonzero longitudinal component. -/
@@ -57,34 +58,28 @@ theorem plane_wave_uniform_longitudinal_field {n : ℕ} (k : Fin n → ℝ) (hk 
     (∀ i, Differentiable ℝ (E i)) ∧
       (∀ z : ℝ, (∑ i, deriv (fun t : ℝ => E i (z + k i * t)) 0) = 0) ∧
       ∀ z, (∑ i, k i * E i z) ≠ 0 := by
-  intro E
-  refine ⟨fun i => differentiable_const (k i), fun z => ?_, fun z hZero => hk ?_⟩
-  · have hTerm (i : Fin n) : deriv (fun t : ℝ => E i (z + k i * t)) 0 = 0 := by
-      change deriv (fun _ : ℝ => k i) 0 = 0
-      simp
-    simp only [hTerm, sum_const_zero]
-  · change (∑ i, k i * k i) = 0 at hZero
-    have hEach := (sum_eq_zero_iff_of_nonneg fun i _ => mul_self_nonneg (k i)).mp hZero
-    funext i
-    exact mul_self_eq_zero.mp (hEach i (mem_univ i))
+  dsimp only
+  refine ⟨fun _ => differentiable_const _, ?_, ?_⟩
+  · intro _
+    simp
+  · intro _
+    exact fun h => hk (dotProduct_self_eq_zero.mp h)
 
 /-- **Dispersion relation.** `e` and `b` are the phase derivatives of the electric and magnetic
 profiles at one phase; `hFaraday`, `hAmpere`, `hGauss` are Maxwell's vacuum equations there. -/
 theorem plane_wave_dispersion (k e b : Fin 3 → ℝ) (ω c : ℝ) (hc : c ≠ 0) (he : e ≠ 0)
     (hGauss : k ⬝ᵥ e = 0) (hFaraday : crossProduct k e = ω • b)
     (hAmpere : crossProduct k b = (-(ω / c ^ 2)) • e) : ω ^ 2 = c ^ 2 * (k ⬝ᵥ k) := by
-  have hDouble : crossProduct k (crossProduct k e) = -((k ⬝ᵥ k) • e) := by
-    rw [cross_cross_eq_smul_sub_smul', hGauss, zero_smul, zero_sub]
-  have hCurl : crossProduct k (crossProduct k e) = (ω * -(ω / c ^ 2)) • e := by
-    rw [hFaraday, map_smul, hAmpere, smul_smul]
+  have hCross := congrArg (crossProduct k) hFaraday
+  rw [cross_cross_eq_smul_sub_smul', hGauss, zero_smul, zero_sub, map_smul,
+    hAmpere, smul_smul] at hCross
   obtain ⟨i, hi⟩ := Function.ne_iff.mp he
-  have hi' : e i ≠ 0 := hi
-  have hComponent := congrFun (hDouble.symm.trans hCurl) i
+  have hComponent := congrFun hCross i
   simp only [Pi.neg_apply, Pi.smul_apply, smul_eq_mul] at hComponent
-  have hRatio : k ⬝ᵥ k = ω * (ω / c ^ 2) := by
-    apply mul_right_cancel₀ hi'
-    linarith
-  rw [hRatio]
-  field_simp
+  have hi' : e i ≠ 0 := hi
+  have hScalar : -(k ⬝ᵥ k) = ω * -(ω / c ^ 2) :=
+    mul_right_cancel₀ hi' (by simpa only [neg_mul] using hComponent)
+  field_simp [hc] at hScalar
+  nlinarith only [hScalar]
 
 end Coelestis.Electromagnetism

@@ -1,4 +1,5 @@
 import Coelestis.Astrophysics.IsotropyTwoCentres
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # AC-09 · Tests

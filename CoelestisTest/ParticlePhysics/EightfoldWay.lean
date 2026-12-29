@@ -11,6 +11,10 @@ import Coelestis.ParticlePhysics.EightfoldWay
    `U [v]_ε Uᵀ` is `-i`, the first component of `Ū v`.
 4. **Known answer (baryon states)**: the flavour tensor `uuu` (the `Δ⁺⁺`) lies in the decuplet, and
    the mixed-antisymmetric proton-type tensor `(ud - du) u` lies in `M_A`.
+5. **Irreducibility is not vacuous**: the line through `uuu` is a non-zero proper subspace of the
+   decuplet, so by `flavourDecuplet_irreducible` some `U ∈ SU(3)` moves `uuu` off that line.
+6. **Known answer (octet isomorphisms)**: `Φ` sends the matrix unit `E₀₂` to `(ud - du) u`, and `Ψ`
+   sends `(ud - du) u` to the mixed-symmetric proton-type tensor `(ud + du) u - 2 uud`.
 -/
 
 namespace Coelestis.ParticlePhysics.Test
@@ -89,5 +93,47 @@ example : tensorMA ∈ flavourMixedA := by
 
 /-- Test 4: `(ud - du) u` is not zero, so `M_A` is not trivially satisfied. -/
 example : tensorMA 0 1 0 = 1 := by simp [tensorMA]
+
+-- ==== appended: R-PP03 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+private theorem tensorUUU_mem : tensorUUU ∈ flavourDecuplet := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [tensorUUU]
+
+private theorem tensorUUU_ne_zero : tensorUUU ≠ 0 := fun h => by
+  simpa [tensorUUU] using congrFun (congrFun (congrFun h 0) 0) 0
+
+/-- Test 5: the line through `uuu` is not `SU(3)`-invariant. -/
+example : ¬ ∀ U ∈ specialUnitaryGroup (Fin 3) ℂ, ∀ T ∈ Submodule.span ℂ {tensorUUU},
+    flavourBaryonAct U T ∈ Submodule.span ℂ {tensorUUU} := by
+  intro hinv
+  have hle : Submodule.span ℂ {tensorUUU} ≤ flavourDecuplet := by
+    rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact tensorUUU_mem
+  rcases flavourDecuplet_irreducible.2 _ hle hinv with h | h
+  · rw [Submodule.span_singleton_eq_bot] at h
+    exact tensorUUU_ne_zero h
+  · have h1 := finrank_span_singleton (K := ℂ) tensorUUU_ne_zero
+    rw [h, finrank_flavourDecuplet] at h1
+    exact absurd h1 (by norm_num)
+
+/-- The mixed-symmetric tensor `(ud + du) u - 2 uud`. -/
+private def tensorMS : FlavourTensor3 := fun i j k =>
+  (if (i = 0 ∧ j = 1 ∧ k = 0) ∨ (i = 1 ∧ j = 0 ∧ k = 0) then 1 else 0) -
+    (if i = 0 ∧ j = 0 ∧ k = 1 then 2 else 0)
+
+/-- Test 6: `Φ (E₀₂) = (ud - du) u`. -/
+example : flavourOctetToMixedA (Matrix.of fun i j => if i = 0 ∧ j = 2 then 1 else 0) =
+    tensorMA := by
+  funext a b k
+  fin_cases a <;> fin_cases b <;> fin_cases k <;>
+    simp [flavourOctetToMixedA, flavourEpsMat, tensorMA]
+
+/-- Test 6: `Ψ ((ud - du) u) = (ud + du) u - 2 uud`. -/
+example : flavourMixedAToMixedS tensorMA = tensorMS := by
+  funext a b k
+  fin_cases a <;> fin_cases b <;> fin_cases k <;>
+    simp [flavourMixedAToMixedS, tensorMA, tensorMS]
+  norm_num
 
 end Coelestis.ParticlePhysics.Test

@@ -36,13 +36,6 @@ def LatticeIsometry (L : Submodule ℤ (EuclideanSpace ℝ (Fin 3))) : Type :=
   {f : EuclideanSpace ℝ (Fin 3) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3) //
     (∀ x ∈ L, f x ∈ L) ∧ ∀ y ∈ L, ∃ x ∈ L, f x = y}
 
-private theorem inner_self_eq_neg_sum_erase' {v : Fin 4 → EuclideanSpace ℝ (Fin 3)}
-    (hSum : ∑ i, v i = 0) (i : Fin 4) :
-    ⟪v i, v i⟫ = -∑ j ∈ Finset.univ.erase i, ⟪v i, v j⟫ := by
-  have hRow : ∑ j, ⟪v i, v j⟫ = 0 := by rw [← inner_sum, hSum, inner_zero_right]
-  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)] at hRow
-  linarith
-
 /-- **Superbases with equal Selling parameters are related by a lattice isometry.** If `v` and
 `w` are superbases of `L` with `⟪wᵢ, wⱼ⟫ = ⟪vᵢ, vⱼ⟫` for `i ≠ j`, there is a linear isometry `f`
 of `ℝ³` with `f vᵢ = wᵢ` that maps `L` onto `L`. -/
@@ -59,7 +52,7 @@ theorem superbase_gram_linearIsometry
     intro i j
     by_cases hij : i = j
     · subst hij
-      rw [inner_self_eq_neg_sum_erase' hw.1 i, inner_self_eq_neg_sum_erase' hv.1 i]
+      rw [selling_inner_self_eq_neg_sum_erase hw.1 i, selling_inner_self_eq_neg_sum_erase hv.1 i]
       congr 1
       exact Finset.sum_congr rfl fun j hj => hGramOff i j (Finset.ne_of_mem_erase hj).symm
     · exact hGramOff i j hij

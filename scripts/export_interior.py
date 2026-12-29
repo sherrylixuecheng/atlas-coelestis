@@ -107,7 +107,10 @@ def proposition_entries():
                         raise ValueError(f"{prop['id']}: {path} is outside the source folders of {repo}")
                     module = ".".join(path.relative_to(folder).with_suffix("").parts)
                 else:
-                    module = f"Coelestis.{theory['module']}"
+                    path, _ = catalog.local_declaration(theory, prop["lean"], "Coelestis")
+                    if path is None:
+                        raise ValueError(f"{prop['id']}: cannot resolve {prop['lean']} in the proof closure")
+                    module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
                 yield prop["id"], module, prop["lean"]
 
 

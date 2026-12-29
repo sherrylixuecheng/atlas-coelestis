@@ -8,10 +8,17 @@ import subprocess
 import tomllib
 
 import check_catalog as catalog
-from vendor_declaration_census import linked_files
+from vendor_declaration_census import linked_files, scan_file
 from check_site_data import js_object, remote_choices, remote_path
 
 ROOT = catalog.ROOT
+
+# Standalone mathematical foundations documented in docs/imports.md. Only the
+# named module from its own admission can justify retaining its dependencies.
+FOUNDATIONS = {
+    "MarkovProcess.lean": "MarkovProcess.Main",
+    "GibbsMeasure_SharpCriticalTemperature.lean": "GibbsMeasure.Model.SharpCriticalTemperature",
+}
 
 
 def closure(graph, roots):
@@ -69,7 +76,28 @@ def site_files():
     return files
 
 
-def audit(report=None):
+def lake_review(path, modules, graph, targets_only, selected):
+    """Show what each candidate would pull in and who still imports it."""
+    users = {m: set() for m in targets_only}
+    for parent in targets_only:
+        for dep in graph[parent] & targets_only:
+            users[dep].add(parent)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, delimiter="\t")
+        writer.writerow(["module", "file", "target", "direct_users", "additional_modules",
+                         "public_theorems_and_lemmas"])
+        for m in sorted(targets_only):
+            file = modules[m]
+            rel = file.relative_to(ROOT)
+            names = [f"{d['name']}#L{d['line']}" for d in scan_file(file, rel.parts[1])
+                     if not d["private"] and d["kind"] in ("theorem", "lemma")]
+            extra = closure(graph, [m]) & targets_only
+            writer.writerow([m, rel, "direct" if m in selected else "transitive",
+                             " ".join(sorted(users[m])), len(extra), " ".join(names)])
+
+
+def audit(report=None, review=None):
     targets = tomllib.loads((ROOT / "lakefile.toml").read_text())["lean_lib"]
     modules = inventory(targets)
     local = sorted(ROOT.glob("Coelestis*.lean"))
@@ -109,12 +137,17 @@ def audit(report=None):
         direct.update(batch)
         redundant.update(cuts)
     built = closure(graph, direct | local_imports)
-    import_only = built - required
-    targets_only = closure(graph, target_modules(modules, targets)) - required - built
+    foundations = {module for name, module in FOUNDATIONS.items()
+                   if module in parsed.get(ROOT / "CoelestisImports/Admissions" / name, ())}
+    infrastructure = closure(graph, foundations) - required
+    import_only = built - required - infrastructure
+    selected = target_modules(modules, targets)
+    targets_only = closure(graph, selected) - required - built
     orphan = modules.keys() - required - built - targets_only
     print(f"{len(modules)} vendor modules, {len(anchors)} catalogue anchors, "
           f"{len(required)} in catalogue/local/site closure, {len(targets_only)} Lake-only, "
-          f"{len(import_only)} import-only, {len(orphan)} unreferenced, {len(redundant)} redundant direct imports")
+          f"{len(infrastructure)} standalone foundations, {len(import_only)} import-only, "
+          f"{len(orphan)} unreferenced, {len(redundant)} redundant direct imports")
     if report:
         report.parent.mkdir(parents=True, exist_ok=True)
         with report.open("w", newline="", encoding="utf-8") as stream:
@@ -122,10 +155,13 @@ def audit(report=None):
             writer.writerow(["module", "file", "usage", "import_root"])
             for m, file in sorted(modules.items()):
                 usage = ("catalogue" if m in anchors else "local" if m in local_imports
-                         else "site" if m in references else "dependency" if m in required else "import-only" if m in built
+                         else "site" if m in references else "dependency" if m in required
+                         else "foundation" if m in infrastructure else "import-only" if m in built
                          else "lake-only" if m in targets_only else "unreferenced")
                 root_role = "redundant" if m in redundant else "direct" if m in direct else ""
                 writer.writerow([m, file.relative_to(ROOT), usage, root_role])
+    if review:
+        lake_review(review, modules, graph, targets_only, selected)
     if redundant or orphan or import_only:
         raise ValueError("Check duplicate imports, unnecessary roots or unreferenced files. "
                          "Use --report build/vendor-imports.tsv for details.")
@@ -134,7 +170,11 @@ def audit(report=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--lake-review", type=Path, help="TSV of Lake-only candidates and dependencies")
+    args = parser.parse_args()
+    if args.report and args.lake_review and args.report.resolve() == args.lake_review.resolve():
+        parser.error("choose different paths for the inventory and the review")
     try:
-        audit(parser.parse_args().report)
+        audit(args.report, args.lake_review)
     except ValueError as error:
         raise SystemExit(str(error))

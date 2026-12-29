@@ -4,9 +4,8 @@ from pathlib import Path
 import csv
 import gzip
 import json
-import tomllib
 
-from check_catalog import check_explanations
+from check_catalog import check_explanations, libraries as library_records, load
 from export_concepts import load_concepts
 from graph import LINKS, fully_covered
 from survey.merge_screen import repo_key
@@ -231,7 +230,7 @@ def source_rows(entries, libs):
 
 
 def library_rows(entries):
-    libs = tomllib.loads((ROOT / "census/libraries.toml").read_text(encoding="utf-8"))["library"]
+    libs = library_records()
     supplied = {source.partition(":")[0] for t in entries if t["status"] in KINDS
                 for source in t.get("from", [])}
     indexed = {repo_key(lib["repo"]) for lib in libs if lib["id"] in supplied}
@@ -315,7 +314,7 @@ def libraries(entries):
                for lib, plan, counts, n in rows])
         stages = ("，" if zh else ", ").join(f"{label} {n}" for label, n in zip(t["stages"], queue))
         description = ("按编号科学命题数排名的前 20 个来源" if zh else "Top 20 sources by numbered scientific propositions")
-        urls = {lib["id"]: lib["repo"] for lib in tomllib.loads((ROOT / "census" / "libraries.toml").read_text(encoding="utf-8"))["library"]}
+        urls = {lib["id"]: lib["repo"] for lib in library_records()}
         for lib, _, _, _ in rows:
             table = table.replace(f"| {lib} |", f"| [{lib}]({urls[lib]}) |")
         replace_block(ROOT / name, "library-shelf",
@@ -323,7 +322,7 @@ def libraries(entries):
 
 
 def main():
-    catalogs = [(p, tomllib.loads(p.read_text(encoding="utf-8"))) for p in (ROOT / "catalog").glob("*.toml")]
+    catalogs = load()
     entries = [t for _, c in catalogs for t in c["theory"]]
     errors, explanations, checked = check_explanations(catalogs)
     if errors:

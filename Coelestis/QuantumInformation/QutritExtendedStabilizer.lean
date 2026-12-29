@@ -15,7 +15,7 @@ two coordinates after complex conjugation is an additional antiunitary symmetry.
 The correspondence between complex Clifford matrices and affine maps of `(ZMod 3)²`, needed for the
 upper bounds three and six, is in the note.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -37,60 +37,61 @@ noncomputable def qutritLevelPhase (l : ℂ) : Matrix (Fin 3) (Fin 3) ℂ := dia
 theorem overlap_cubes_separate_iff {z : ℂ} (hUnit : z * star z = 1) :
     ((-1 / 2 : ℂ) ^ 3 ≠ (-star z / 2) ^ 3 ∧ (-1 / 2 : ℂ) ^ 3 ≠ (-z / 2) ^ 3 ∧
       (-star z / 2) ^ 3 ≠ (-z / 2) ^ 3) ↔ z ^ 6 ≠ 1 := by
-  have hCube : z ^ 3 * star z ^ 3 = 1 := by rw [← mul_pow, hUnit, one_pow]
+  have scaling (a b : ℂ) : (-a / 2) ^ 3 = (-b / 2) ^ 3 ↔ a ^ 3 = b ^ 3 := by
+    constructor
+    · intro h
+      linear_combination -8 * h
+    · intro h
+      linear_combination -h / 8
+  have hPair : z ^ 3 * star z ^ 3 = 1 := by rw [← mul_pow, hUnit, one_pow]
+  have hz : z ^ 3 ≠ 0 := by
+    intro h
+    rw [h, zero_mul] at hPair
+    exact zero_ne_one hPair
+  have hDouble : z ^ 6 = z ^ 3 * z ^ 3 := by ring
+  simp only [ne_eq, scaling, one_pow, hDouble]
   constructor
-  · rintro ⟨-, -, h⟩ hSix
-    apply h
-    have hEq : star z ^ 3 = z ^ 3 := by
-      linear_combination (-(star z ^ 3)) * hSix + z ^ 3 * hCube
-    linear_combination (-1 / 8 : ℂ) * hEq
-  · intro hSix
-    refine ⟨fun h => hSix ?_, fun h => hSix ?_, fun h => hSix ?_⟩
-    · have hOne : star z ^ 3 = 1 := by linear_combination (8 : ℂ) * h
-      have hz : z ^ 3 = 1 := by rwa [hOne, mul_one] at hCube
-      linear_combination (z ^ 3 + 1) * hz
-    · have hz : z ^ 3 = 1 := by linear_combination (8 : ℂ) * h
-      linear_combination (z ^ 3 + 1) * hz
-    · have hEq : z ^ 3 = star z ^ 3 := by linear_combination (8 : ℂ) * h
-      linear_combination z ^ 3 * hEq + hCube
+  · rintro ⟨_, _, hDistinct⟩ hSquare
+    apply hDistinct
+    exact mul_left_cancel₀ hz (hPair.trans hSquare.symm)
+  · intro hSquare
+    refine ⟨?_, ?_, fun h => hSquare (by simpa only [h] using hPair)⟩
+    · intro h
+      rw [← h, mul_one] at hPair
+      exact hSquare (by rw [hPair, mul_one])
+    · intro h
+      exact hSquare (by rw [← h, mul_one])
 
 /-- A level phase fixes the vector. -/
 theorem qutritLevelPhase_fixes (l z : ℂ) :
     qutritLevelPhase l *ᵥ qutritPhaseVector z = qutritPhaseVector z := by
-  ext i
-  fin_cases i <;> simp [qutritLevelPhase, qutritPhaseVector, Matrix.mulVec_diagonal]
+  funext i
+  fin_cases i <;>
+    simp [qutritLevelPhase, qutritPhaseVector, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_three, Matrix.diagonal_apply]
 
 /-- For `l³ = 1` the level phase conjugates the shift to a scalar times shift times clock power. -/
 theorem qutritLevelPhase_conj_shift {l : ℂ} (hCube : l ^ 3 = 1) :
     qutritLevelPhase l * qutritShift * qutritLevelPhase (l ^ 2) =
       l ^ 2 • (qutritShift * diagonal ![1, l, l ^ 2]) := by
-  have hFour : l ^ 2 * l ^ 2 = l := by linear_combination l * hCube
-  have hThree : l ^ 2 * l = 1 := by linear_combination hCube
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [qutritLevelPhase, qutritShift, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.diagonal_apply, hFour, hThree]
+    simp [qutritLevelPhase, qutritShift, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_three,
+      Matrix.diagonal_apply, Matrix.smul_apply, smul_eq_mul] <;>
+    first | exact hCube.symm | linear_combination hCube | linear_combination -l * hCube
 
 /-- Conjugation followed by exchanging the last two coordinates fixes the ray. -/
 theorem qutrit_antiunitary_symmetry {z : ℂ} (hUnit : z * star z = 1) :
     (fun i => star (qutritPhaseVector z (![0, 2, 1] i))) = (-star z) • qutritPhaseVector z := by
-  have hUnit' : star z * z = 1 := by rw [mul_comm, hUnit]
-  ext i
-  fin_cases i <;> simp [qutritPhaseVector]
-  simpa using hUnit'.symm
+  funext i
+  fin_cases i <;> simp [qutritPhaseVector, smul_eq_mul]
+  exact (by simpa [mul_comm] using hUnit.symm : 1 = (starRingEnd ℂ) z * z)
 
 /-- The rational phase of the catalogue vector has `z⁶ ≠ 1`. -/
 theorem threeFourFive_sixth_power_ne_one : (((3 : ℂ) + 4 * Complex.I) / 5) ^ 6 ≠ 1 := by
   intro h
-  have hPow : ((3 : ℂ) + 4 * Complex.I) ^ 6 = 11753 - 10296 * Complex.I := by
-    have hSq : ((3 : ℂ) + 4 * Complex.I) ^ 2 = -7 + 24 * Complex.I := by
-      linear_combination (16 : ℂ) * Complex.I_sq
-    calc ((3 : ℂ) + 4 * Complex.I) ^ 6 = (((3 : ℂ) + 4 * Complex.I) ^ 2) ^ 3 := by ring
-      _ = (-7 + 24 * Complex.I) ^ 3 := by rw [hSq]
-      _ = 11753 - 10296 * Complex.I := by
-          linear_combination (13824 * Complex.I - 12096) * Complex.I_sq
-  rw [div_pow, hPow, div_eq_one_iff_eq (by norm_num)] at h
-  have hIm := congrArg Complex.im h
-  norm_num at hIm
+  have hRe := congrArg Complex.re h
+  norm_num [pow_succ, Complex.div_re, Complex.div_im, Complex.normSq_apply, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im] at hRe
 
 end Coelestis.QuantumInformation

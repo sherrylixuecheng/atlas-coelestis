@@ -110,6 +110,27 @@ def lmFlipSector {n : ℕ} (hn : n ≤ ∑ x, (d x - 1)) :
   left_inv c := Subtype.ext (lm_flip_flip c.1)
   right_inv c := Subtype.ext (lm_flip_flip c.1)
 
+/-- Form of `lm_flip_sector_eigen` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_flip_sector_eigen {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHF : ∀ c c', H (lmFlip d c) (lmFlip d c') = H c c') {n : ℕ}
+    (hn : n ≤ ∑ x, (d x - 1)) (u : LMSector d n → ℝ) (a : ℝ) (hu : u ≠ 0)
+    (hE : lmSecOf H n *ᵥ u = a • u) :
+    ∃ u' : LMSector d (∑ x, (d x - 1) - n) → ℝ, u' ≠ 0 ∧
+      lmSecOf H (∑ x, (d x - 1) - n) *ᵥ u' = a • u' := by
+  let e := lmFlipSector (d := d) hn
+  refine ⟨fun c => u (e.symm c), fun h => hu (funext fun c => ?_), funext fun c => ?_⟩
+  · have := congrFun h (e c)
+    simpa using this
+  · have hent : ∀ b, lmSecOf H (∑ x, (d x - 1) - n) c (e b) =
+        lmSecOf H n (e.symm c) b := by
+      intro b
+      simp only [lmSecOf, e, lmFlipSector, Equiv.coe_fn_mk, Equiv.coe_fn_symm_mk]
+      rw [← hHF (lmFlip d c.1) b.1, lm_flip_flip]
+    have h := congrFun hE (e.symm c)
+    simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] at h ⊢
+    rw [← h, ← e.sum_comp]
+    refine sum_congr rfl fun b _ => ?_
+    rw [hent, Equiv.symm_apply_apply]
+
 /-- **Spin flip carries sector eigenvectors to sector eigenvectors.** For every graph,
 sublattice and real exchange, an eigenvector of the sector with `n` lowerings gives an
 eigenvector, with the same eigenvalue, of the sector with `N - n` lowerings. -/
@@ -118,44 +139,39 @@ theorem lm_flip_sector_eigen (G : SimpleGraph V) (A : Finset V) (J : V → V →
     (hE : lmSectorHam (d := d) G A J n *ᵥ u = a • u) :
     ∃ u' : LMSector d (∑ x, (d x - 1) - n) → ℝ, u' ≠ 0 ∧
       lmSectorHam (d := d) G A J (∑ x, (d x - 1) - n) *ᵥ u' = a • u' := by
-  let e := lmFlipSector (d := d) hn
-  refine ⟨fun c => u (e.symm c), fun h => hu (funext fun c => ?_), funext fun c => ?_⟩
-  · have := congrFun h (e c)
-    simpa using this
-  · have hent : ∀ b, lmSectorHam (d := d) G A J (∑ x, (d x - 1) - n) c (e b) =
-        lmSectorHam (d := d) G A J n (e.symm c) b := by
-      intro b
-      simp only [lmSectorHam, e, lmFlipSector, Equiv.coe_fn_mk, Equiv.coe_fn_symm_mk]
-      rw [← lm_heisenberg_flip G A J (lmFlip d c.1) b.1, lm_flip_flip]
-    have h := congrFun hE (e.symm c)
-    simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] at h ⊢
-    rw [← h, ← e.sum_comp]
-    refine sum_congr rfl fun b _ => ?_
-    rw [hent, Equiv.symm_apply_apply]
+  exact lm_gen_flip_sector_eigen (lm_heisenberg_flip G A J) hn u a hu hE
 
-private lemma sector_ground_le (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) {n : ℕ}
+private lemma sector_ground_le {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) {n : ℕ}
     {u : LMSector d n → ℝ} {a : ℝ} (hu : u ≠ 0)
-    (hE : lmSectorHam (d := d) G A J n *ᵥ u = a • u) : lmGround (d := d) G A J n ≤ a := by
+    (hE : lmSecOf H n *ᵥ u = a • u) : lmGroundOf H n ≤ a := by
   obtain ⟨c0, hc0⟩ : ∃ c, u c ≠ 0 := by
     by_contra h; push_neg at h; exact hu (funext h)
   have : Nonempty (LMSector d n) := ⟨c0⟩
-  obtain ⟨hbound, -⟩ := real_ground_data (lm_sectorHam_isSymm (d := d) G A J n)
+  obtain ⟨hbound, -⟩ := real_ground_data ((lm_gen_sec_symm hHS n))
   have h := hbound u
   have hpos : 0 < u ⬝ᵥ u := by
     apply lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => mul_self_nonneg _)
     exact fun h => hu (dotProduct_self_eq_zero.mp h.symm)
-  have hq : qf (lmSectorHam (d := d) G A J n) u = a * (u ⬝ᵥ u) := by
+  have hq : qf (lmSecOf H n) u = a * (u ⬝ᵥ u) := by
     simp only [qf, hE, dotProduct_smul, smul_eq_mul]
   rw [hq] at h
   exact le_of_mul_le_mul_right h hpos
 
-private lemma flip_ground_le (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ)
+private lemma flip_ground_le {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHF : ∀ c c', H (lmFlip d c) (lmFlip d c') = H c c')
     (hd : ∀ x, 1 ≤ d x) {n : ℕ} (hn : n ≤ ∑ x, (d x - 1)) :
-    lmGround (d := d) G A J (∑ x, (d x - 1) - n) ≤ lmGround (d := d) G A J n := by
+    lmGroundOf H (∑ x, (d x - 1) - n) ≤ lmGroundOf H n := by
   have := lm_sector_nonempty hd hn
-  obtain ⟨-, v, hv, hE⟩ := real_ground_data (lm_sectorHam_isSymm (d := d) G A J n)
-  obtain ⟨u', hu', hE'⟩ := lm_flip_sector_eigen G A J hn v _ hv hE
-  exact sector_ground_le G A J hu' hE'
+  obtain ⟨-, v, hv, hE⟩ := real_ground_data ((lm_gen_sec_symm hHS n))
+  obtain ⟨u', hu', hE'⟩ := lm_gen_flip_sector_eigen hHF hn v _ hv hE
+  exact sector_ground_le hHS hu' hE'
+
+/-- Form of `lm_flip_ground_energy` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_flip_ground_energy {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHF : ∀ c c', H (lmFlip d c) (lmFlip d c') = H c c')
+    (hd : ∀ x, 1 ≤ d x) {n : ℕ} (hn : n ≤ ∑ x, (d x - 1)) :
+    lmGroundOf H (∑ x, (d x - 1) - n) = lmGroundOf H n := by
+  apply le_antisymm (flip_ground_le hHS hHF hd hn)
+  have h := flip_ground_le hHS hHF hd (Nat.sub_le (∑ x, (d x - 1)) n)
+  rwa [show ∑ x, (d x - 1) - (∑ x, (d x - 1) - n) = n by omega] at h
 
 /-- **Spin-flip symmetry of sector ground energies for spin S.** For every graph, sublattice
 and real exchange, and site dimensions `d x ≥ 1`, the sectors with `n` and `N - n` lowerings
@@ -163,9 +179,20 @@ and real exchange, and site dimensions `d x ≥ 1`, the sectors with `n` and `N 
 theorem lm_flip_ground_energy (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ)
     (hd : ∀ x, 1 ≤ d x) {n : ℕ} (hn : n ≤ ∑ x, (d x - 1)) :
     lmGround (d := d) G A J (∑ x, (d x - 1) - n) = lmGround (d := d) G A J n := by
-  apply le_antisymm (flip_ground_le G A J hd hn)
-  have h := flip_ground_le G A J hd (Nat.sub_le (∑ x, (d x - 1)) n)
-  rwa [show ∑ x, (d x - 1) - (∑ x, (d x - 1) - n) = n by omega] at h
+  exact lm_gen_flip_ground_energy (lm_heisenberg_isSymm G A J) (lm_heisenberg_flip G A J) hd hn
+
+/-- Form of `lm_spin_s_global_ground_two_sided` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_two_sided (A : Finset V) {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H) (hHM : LMMarshall A H) (hHF : ∀ c c', H (lmFlip d c) (lmFlip d c') = H c c') (hd : ∀ x, 2 ≤ d x) :
+    let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
+    ∀ n : ℕ, n ≤ ∑ x, (d x - 1) → (n < ns ∨ ∑ x, (d x - 1) - ns < n) →
+      ∀ (u : LMSector d n → ℝ) (a : ℝ), u ≠ 0 →
+        lmSecOf H n *ᵥ u = a • u → lmGroundOf H ns < a := by
+  intro ns n hn hside u a hu hE
+  obtain ⟨-, hstrict⟩ := lm_gen_global_ground A hHS hHP hHZ hHM hd
+  rcases hside with hlt | hgt
+  · exact hstrict n hlt u a hu hE
+  · obtain ⟨u', hu', hE'⟩ := lm_gen_flip_sector_eigen hHF hn u a hu hE
+    exact hstrict _ (by omega) u' a hu' hE'
 
 /-- **Two-sided Lieb–Mattis bound for spin S.** Under the Lieb–Mattis hypotheses, every
 eigenvalue of every magnetization sector with `|S^z| > |S_A - S_B|`, that is `n < n*` or
@@ -177,12 +204,9 @@ theorem lm_spin_s_global_ground_two_sided (G : SimpleGraph V) (hG : G.Connected)
     ∀ n : ℕ, n ≤ ∑ x, (d x - 1) → (n < ns ∨ ∑ x, (d x - 1) - ns < n) →
       ∀ (u : LMSector d n → ℝ) (a : ℝ), u ≠ 0 →
         lmSectorHam (d := d) G A J n *ᵥ u = a • u → lmGround (d := d) G A J ns < a := by
-  intro ns n hn hside u a hu hE
-  obtain ⟨-, hstrict⟩ := lm_spin_s_global_ground G hG A hAB J hJ hd
-  rcases hside with hlt | hgt
-  · exact hstrict n hlt u a hu hE
-  · obtain ⟨u', hu', hE'⟩ := lm_flip_sector_eigen G A J hn u a hu hE
-    exact hstrict _ (by omega) u' a hu' hE'
+  exact lm_gen_two_sided A (lm_heisenberg_isSymm G A J) (lm_heisenberg_commute_plus G A J)
+    (lm_heisenberg_commute_z G A J) (lm_heisenberg_marshall G hG A hAB J hJ hd)
+    (lm_heisenberg_flip G A J) hd
 
 end
 

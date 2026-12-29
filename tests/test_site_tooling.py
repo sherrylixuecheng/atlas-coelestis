@@ -1,6 +1,7 @@
 """Regression checks for empty library charts and missing star-map inputs."""
 from contextlib import redirect_stdout
 import gzip
+import hashlib
 from io import StringIO
 import json
 from pathlib import Path
@@ -81,6 +82,37 @@ class SiteDataTest(unittest.TestCase):
         self.enterContext(patch.object(check_site_data, "lake_packages", return_value={
             "mathlib": {"name": "mathlib", "url": "example.org/mathlib", "rev": "abc"},
         }))
+
+    def test_stale_local_source_archive_is_rejected(self):
+        (self.js / "concordance.js").write_text(
+            'const concordancePins = {\n};\nconst concordance = {\n};\n'
+        )
+        (self.site / "sky.json").write_text(json.dumps({
+            "theories": [{"id": "QM-01", "sources": [{"sha256": "0" * 64}]}]
+        }))
+        (self.site / "sources.gz").write_bytes(gzip.compress(json.dumps({"0" * 64: "changed"}).encode()))
+        with self.assertRaisesRegex(SystemExit, "sources.gz and sky.json differ"):
+            check_site_data.main()
+
+    def test_consistent_archive_with_changed_local_source_is_rejected(self):
+        (self.js / "concordance.js").write_text(
+            'const concordancePins = {\n};\nconst concordance = {\n};\n'
+        )
+        name = "Main.lean"
+        text = "theorem test : True := trivial\n"
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        (self.root / name).write_text(text + "\n")
+        (self.site / "sky.json").write_text(json.dumps({
+            "theories": [{"id": "QM-01", "status": "proved", "sources": [
+                {"name": name, "line": 1, "sha256": digest}
+            ]}]
+        }))
+        (self.site / "sources.gz").write_bytes(gzip.compress(json.dumps({digest: text}).encode()))
+        output = StringIO()
+        with redirect_stdout(output), self.assertRaises(SystemExit) as failure:
+            check_site_data.main()
+        self.assertEqual(failure.exception.code, 1)
+        self.assertIn("Main.lean: local source differs", output.getvalue())
 
     def test_missing_pin_and_quoted_file_report_their_sources(self):
         pins = {"TestLib": ["example.org/TestLib", "abc"], "Unknown": ["example.org/Unknown", "abc"]}

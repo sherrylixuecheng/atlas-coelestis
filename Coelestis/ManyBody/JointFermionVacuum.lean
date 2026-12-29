@@ -16,7 +16,7 @@ Not covered: the identification with Fock space (unitary equivalence). The finit
 family is essential; with infinitely many modes the filled state has no such vacuum.
 Catalogue id MB-02.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -30,17 +30,19 @@ theorem exists_joint_vacuum {K V ι : Type*} [Ring K] [AddCommGroup V] [Module K
     ∃ w : V, w ≠ 0 ∧ ∀ i ∈ s, a i w = 0 := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨v, hv, fun i hi => absurd hi (Finset.notMem_empty i)⟩
-  | insert i s _ ih =>
-      obtain ⟨w, hw, hs⟩ := ih
-      by_cases h : a i w = 0
-      · refine ⟨w, hw, fun j hj => ?_⟩
+  | empty => exact ⟨v, hv, by simp⟩
+  | @insert i s _ ih =>
+      obtain ⟨w, hw, hPrevious⟩ := ih
+      by_cases hKill : a i w = 0
+      · refine ⟨w, hw, ?_⟩
+        intro j hj
         rcases Finset.mem_insert.mp hj with rfl | hj
-        · exact h
-        · exact hs j hj
-      · refine ⟨a i w, h, fun j hj => ?_⟩
+        · exact hKill
+        · exact hPrevious j hj
+      · refine ⟨a i w, hKill, ?_⟩
+        intro j hj
         rcases Finset.mem_insert.mp hj with rfl | hj
-        · exact hSquare _ w
-        · rw [hAnti, hs j hj, map_zero, neg_zero]
+        · exact hSquare j w
+        · rw [hAnti j i w, hPrevious j hj, map_zero, neg_zero]
 
 end Coelestis.ManyBody

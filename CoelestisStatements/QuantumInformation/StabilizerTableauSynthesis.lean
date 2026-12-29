@@ -1,6 +1,5 @@
 import CoelestisStatements.QuantumInformation.StabilizerSinglePauliReduction
 import CoelestisStatements.QuantumInformation.GottesmanKnill
-import Mathlib
 
 /-!
 # QI-137 · Finite stabilizer tableau synthesis and reduction (toward QI-125)

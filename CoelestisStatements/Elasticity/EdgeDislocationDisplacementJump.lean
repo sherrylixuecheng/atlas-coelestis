@@ -35,4 +35,33 @@ theorem edge_displacement_burgers_jump (b ν x : ℝ) (hx : x < 0) (hν : ν < 1
       ContinuousAt (edgeDisplacementY b ν x) 0 := by
   sorry
 
+/-! ## Single-cut Volterra displacement (EA-20, EA-55) -/
+
+open Filter
+open scoped Topology
+
+/-- Polar angle of (x, y): the principal argument in (−π, π], with its single
+branch cut on the negative x-axis, where it takes the value π. -/
+noncomputable def edgeAngle (x y : ℝ) : ℝ :=
+  Complex.arg ((x : ℂ) + (y : ℂ) * Complex.I)
+
+/-- Horizontal component of the Volterra edge displacement, cut on the negative x-axis. -/
+noncomputable def edgeDisplacementX_singleCut (b ν x y : ℝ) : ℝ :=
+  b / (2 * Real.pi) * (edgeAngle x y + x * y / (2 * (1 - ν) * (x ^ 2 + y ^ 2)))
+
+/-- The upper trace minus the lower trace equals (b,0). -/
+theorem edge_displacement_burgers_jump_singleCut (b ν x : ℝ) (hx : x < 0) (hν : ν < 1) :
+    Tendsto (edgeDisplacementX_singleCut b ν x) (𝓝[>] 0) (𝓝 (b / 2)) ∧
+      Tendsto (edgeDisplacementX_singleCut b ν x) (𝓝[<] 0) (𝓝 (-b / 2)) ∧
+      ContinuousAt (edgeDisplacementY b ν x) 0 := by
+  sorry
+
+/-- Off the cut (0 < x or y ≠ 0) both displacement components are jointly
+continuous; in particular the displacement has no jump across the positive x-axis. -/
+theorem edge_displacement_continuousAt_off_cut (b ν x y : ℝ) (hν : ν < 1)
+    (hcut : 0 < x ∨ y ≠ 0) :
+    ContinuousAt (fun p : ℝ × ℝ => edgeDisplacementX_singleCut b ν p.1 p.2) (x, y) ∧
+      ContinuousAt (fun p : ℝ × ℝ => edgeDisplacementY b ν p.1 p.2) (x, y) := by
+  sorry
+
 end Coelestis.Elasticity

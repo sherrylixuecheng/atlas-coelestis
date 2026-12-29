@@ -27,7 +27,7 @@ Proof sketch. Chain rule; `L'(a, b, Y'(a, b)) - p(Y'(a, b)) = L'(a, b, 0)`.
 Not covered: existence of `Y` (invertibility of the cyclic Hessian; see CM-60 for the quadratic
 case), dependence on time, reduction by nonabelian groups.
 
-Catalogue id: CM-24. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: CM-24. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -50,23 +50,21 @@ theorem routhian_hasFDerivAt (L : E × E × F → ℝ) (L' : E × E × F →L[�
     (hMomentum : ∀ w : F, L' (0, 0, w) = p w) :
     HasFDerivAt (generalRouthian L p Y)
       (L'.comp ((fst ℝ E E).prod ((snd ℝ E E).prod (0 : E × E →L[ℝ] F)))) r := by
-  have hState : HasFDerivAt (fun s : E × E => (s.1, s.2, Y s))
-      ((fst ℝ E E).prod ((snd ℝ E E).prod Y')) r :=
-    hasFDerivAt_fst.prodMk (hasFDerivAt_snd.prodMk hY)
-  have hFirst : HasFDerivAt (fun s : E × E => L (s.1, s.2, Y s))
-      (L'.comp ((fst ℝ E E).prod ((snd ℝ E E).prod Y'))) r :=
-    HasFDerivAt.comp (g := L) (f := fun s : E × E => (s.1, s.2, Y s)) r hL hState
-  have hSecond : HasFDerivAt (fun s : E × E => p (Y s)) (p.comp Y') r :=
-    HasFDerivAt.comp (g := p) (f := Y) r p.hasFDerivAt hY
-  refine (hFirst.sub hSecond).congr_fderiv ?_
-  refine ContinuousLinearMap.ext fun a => ?_
-  have hSplit : L' (a.1, a.2, Y' a) = L' (a.1, a.2, 0) + L' (0, 0, Y' a) := by
-    rw [← map_add]
-    congr 1
-    simp
-  change L' (a.1, a.2, Y' a) - p (Y' a) = L' (a.1, a.2, 0)
-  rw [hSplit, hMomentum]
-  ring
+  have hMap := (fst ℝ E E).hasFDerivAt.prodMk ((snd ℝ E E).hasFDerivAt.prodMk hY)
+  have hComp := hL.comp r hMap
+  have hCost := p.hasFDerivAt.comp r hY
+  have hLinear :
+      L'.comp ((fst ℝ E E).prod ((snd ℝ E E).prod Y')) - p.comp Y' =
+        L'.comp ((fst ℝ E E).prod ((snd ℝ E E).prod (0 : E × E →L[ℝ] F))) := by
+    apply ContinuousLinearMap.ext
+    intro w
+    change L' (w.1, w.2, Y' w) - p (Y' w) = L' (w.1, w.2, 0)
+    have hSplit : L' (w.1, w.2, Y' w) = L' (w.1, w.2, 0) + p (Y' w) := by
+      rw [← hMomentum (Y' w), ← map_add]
+      simp
+    rw [hSplit, add_sub_cancel_right]
+  rw [← hLinear]
+  exact hComp.sub hCost
 
 /-- **Reduced equations.** Along any curve `(q, v)`, the noncyclic Euler-Lagrange equation of `L`
 at the reconstructed cyclic velocity is the Euler-Lagrange equation of the Routhian. -/
@@ -80,19 +78,23 @@ theorem routh_euler_lagrange_iff (L : E × E × F → ℝ) (dL : E × E × F →
       ∀ t, HasDerivAt
         (fun τ => (fderiv ℝ (generalRouthian L p Y) (q τ, v τ)).comp (inr ℝ E E))
         ((fderiv ℝ (generalRouthian L p Y) (q t, v t)).comp (inl ℝ E E)) t := by
-  have hDeriv (r : E × E) := (routhian_hasFDerivAt L (dL (r.1, r.2, Y r)) p Y (dY r) r
-    (hL _) (hY r) (hMomentum r)).fderiv
-  have hVelocity (τ : ℝ) : (fderiv ℝ (generalRouthian L p Y) (q τ, v τ)).comp (inr ℝ E E) =
-      (dL (q τ, v τ, Y (q τ, v τ))).comp ((inr ℝ E (E × F)).comp (inl ℝ E F)) := by
-    rw [hDeriv]
-    refine ContinuousLinearMap.ext fun a => ?_
+  have hR (r : E × E) :
+      fderiv ℝ (generalRouthian L p Y) r =
+        (dL (r.1, r.2, Y r)).comp (fst ℝ E E |>.prod ((snd ℝ E E).prod (0 : E × E →L[ℝ] F))) :=
+    (routhian_hasFDerivAt L _ p Y _ r (hL _) (hY _) (hMomentum r)).fderiv
+  have hQ (r : E × E) :
+      (fderiv ℝ (generalRouthian L p Y) r).comp (inl ℝ E E) =
+        (dL (r.1, r.2, Y r)).comp (inl ℝ E (E × F)) := by
+    rw [hR]
+    ext w
     rfl
-  have hPosition (τ : ℝ) : (fderiv ℝ (generalRouthian L p Y) (q τ, v τ)).comp (inl ℝ E E) =
-      (dL (q τ, v τ, Y (q τ, v τ))).comp (inl ℝ E (E × F)) := by
-    rw [hDeriv]
-    refine ContinuousLinearMap.ext fun a => ?_
+  have hV (r : E × E) :
+      (fderiv ℝ (generalRouthian L p Y) r).comp (inr ℝ E E) =
+        (dL (r.1, r.2, Y r)).comp ((inr ℝ E (E × F)).comp (inl ℝ E F)) := by
+    rw [hR]
+    ext w
     rfl
-  simp only [hVelocity, hPosition]
+  simp only [hQ, hV]
 
 /-- **The term `-p(Y)` cannot be omitted.** For the free unit-mass particle in polar coordinates,
 `L = v²/2 + q² w²/2`, at `q = 1`, `w = 1` (so `p = 1`, `Y(q) = 1/q²`): the true radial force is
@@ -101,20 +103,13 @@ theorem restricted_lagrangian_wrong_force :
     HasDerivAt (fun q : ℝ => 1 / 2 * q ^ 2 * 1 ^ 2) 1 1 ∧
       HasDerivAt (fun q : ℝ => 1 / 2 * q ^ 2 * ((q ^ 2)⁻¹) ^ 2 - 1 * (q ^ 2)⁻¹) 1 1 ∧
       HasDerivAt (fun q : ℝ => 1 / 2 * q ^ 2 * ((q ^ 2)⁻¹) ^ 2) (-1) 1 := by
-  have hSq : HasDerivAt (fun q : ℝ => q ^ 2) 2 1 := by
-    simpa using hasDerivAt_pow 2 (1 : ℝ)
-  have hInv : HasDerivAt (fun q : ℝ => (q ^ 2)⁻¹) (-2) 1 :=
-    (hSq.fun_inv (by norm_num)).congr_deriv (by norm_num)
-  have hInvSq : HasDerivAt (fun q : ℝ => ((q ^ 2)⁻¹) ^ 2) (-4) 1 := by
-    have h := hInv.fun_mul hInv
-    have hFun : (fun q : ℝ => ((q ^ 2)⁻¹) ^ 2) = fun q => (q ^ 2)⁻¹ * (q ^ 2)⁻¹ :=
-      funext fun q => sq _
-    rw [hFun]
-    exact h.congr_deriv (by norm_num)
-  have hRestricted : HasDerivAt (fun q : ℝ => 1 / 2 * q ^ 2 * ((q ^ 2)⁻¹) ^ 2) (-1) 1 :=
-    ((hSq.const_mul (1 / 2)).fun_mul hInvSq).congr_deriv (by norm_num)
-  refine ⟨?_, ?_, hRestricted⟩
-  · exact ((hSq.const_mul (1 / 2)).mul_const (1 ^ 2)).congr_deriv (by norm_num)
-  · exact (hRestricted.fun_sub (hInv.const_mul 1)).congr_deriv (by norm_num)
+  have hSquare := hasDerivAt_pow 2 (1 : ℝ)
+  have hInv : HasDerivAt (fun q : ℝ => (q ^ 2)⁻¹) (-2) 1 := by
+    convert hSquare.inv (by norm_num : (1 : ℝ) ^ 2 ≠ 0) using 1 <;> norm_num
+  have hPart := (hSquare.const_mul (1 / 2)).mul (hInv.pow 2)
+  refine ⟨?_, ?_, ?_⟩
+  · convert (hSquare.const_mul (1 / 2)).mul_const (1 ^ 2 : ℝ) using 1 <;> norm_num
+  · convert hPart.sub (hInv.const_mul 1) using 1 <;> norm_num
+  · convert hPart using 1 <;> norm_num
 
 end Coelestis.ClassicalMechanics

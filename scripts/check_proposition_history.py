@@ -15,6 +15,8 @@ that a previously implicit source resolves to the same file. Names, reviews and
 prerequisites may change; list order does not matter.
 Retire a mapping with {id="QM-02.1", retired=true, note="reason"};
 keep the tombstone unless an explicit curation migration releases the number.
+A curation migration may `repoint` a local proposition to another declaration
+when only the declaration name changes (same statement, e.g. a wrapper removed).
 After freeze, neither renumbering nor reuse is allowed.
 When a whole theory is merged away, its entry moves to catalog/retired/theories.toml
 with tombstones for its propositions.
@@ -137,7 +139,7 @@ def theory_index(files):
 
 
 def migrate(before, after, base, current):
-    """Apply each simultaneous ID permutation to the comparison baseline only."""
+    """Apply each migration to the comparison baseline only."""
     old_stage, history = numbering(before)
     stage, log = numbering(after)
     if (old_stage and not stage) or (old_stage == "frozen" and stage != "frozen"):
@@ -147,20 +149,35 @@ def migrate(before, after, base, current):
     if not before:  # initial push has no previous snapshot
         return base
     previous, present = theory_index(before), theory_index(after)
-    moved_theories, released = set(), set()
+    moved_theories, released, repointed = set(), set(), set()
     for record in log[len(history):]:
         if old_stage == "frozen" or stage != "curation":
             raise ValueError("numbering is frozen")
-        if (not isinstance(record, dict) or record.keys() - {"reason", "moves", "reuse", "drop"}
+        if (not isinstance(record, dict) or record.keys() - {"reason", "moves", "reuse", "drop", "repoint"}
                 or not isinstance(record.get("reason"), str) or not record["reason"].strip()):
             raise ValueError("each migration needs a reason")
         moves, reuse = record.get("moves", {}), record.get("reuse", [])
-        drop = record.get("drop", [])
+        drop, repoint = record.get("drop", []), record.get("repoint", {})
         if (not isinstance(moves, dict) or not isinstance(reuse, list) or not isinstance(drop, list)
-                or not (moves or reuse or drop)
+                or not isinstance(repoint, dict)
+                or not (moves or reuse or drop or repoint)
                 or not all(isinstance(x, str) for x in [*moves.values(), *reuse, *drop])
                 or len(set(reuse)) != len(reuse) or len(set(drop)) != len(drop)):
-            raise ValueError("invalid migration moves, reuse or drop list")
+            raise ValueError("invalid migration moves, reuse, drop or repoint")
+        occupied = {prop.lean for prop in base.values() if not prop.retired} if repoint else set()
+        for pid, lean in repoint.items():  # same ID and statement, new local declaration name
+            prop = base.get(pid)
+            if prop is None or prop.retired or prop.source is not None:
+                raise ValueError(f"{pid}: repoint requires an active local proposition")
+            if not isinstance(lean, str) or not lean.strip() or lean == prop.lean:
+                raise ValueError(f"{pid}: repoint requires a new declaration name")
+            if lean in occupied:
+                raise ValueError(f"{pid}: repoint target {lean!r} already belongs to another ID")
+            if pid in moves or prop.parent in moves or pid in drop or prop.parent in drop:
+                raise ValueError(f"{pid}: repoint must preserve the ID and parent in this batch")
+            occupied.add(lean)
+            repointed.add(lean)
+            base[pid] = replace(prop, lean=lean)
         for key in drop:  # delete outright, tombstones included; the ID becomes free
             if "." in key and key not in previous:  # a proposition (theory IDs may also be dotted)
                 if key not in base:
@@ -201,6 +218,14 @@ def migrate(before, after, base, current):
                 raise ValueError(f"{pid}: invalid or occupied proposition destination {target}")
             remapped[target] = replace(prop, parent=target.rpartition(".")[0])
         base = remapped
+    if repointed:
+        seen = set()
+        for pid, prop in current.items():
+            if prop.retired or prop.lean not in repointed:
+                continue
+            if prop.lean in seen:
+                raise ValueError(f"{pid}: repoint target {prop.lean!r} also belongs to another ID")
+            seen.add(prop.lean)
     for key in released:
         if "." in key:
             if key not in current or current[key].retired:

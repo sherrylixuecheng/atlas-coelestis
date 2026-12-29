@@ -22,6 +22,7 @@ set_option autoImplicit false
 namespace Coelestis.Kinetics
 
 open CyclicDualPhos.Q5 CyclicDualPhos.Q5.Physical
+open CyclicDualPhos.Q5.Fraction
 
 /-- The order condition implies the strict small-load condition at every positive load. -/
 theorem branching_load_of_order (c₁ c₂ q J S : ℝ) (hFirst : 0 < c₁) (hFraction : 0 < q)

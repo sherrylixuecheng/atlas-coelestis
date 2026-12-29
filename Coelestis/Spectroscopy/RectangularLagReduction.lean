@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.Spectroscopy.StationaryPeriodogram
 import Coelestis.Spectroscopy.DipoleWindowLimit
 

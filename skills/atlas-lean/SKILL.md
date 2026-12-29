@@ -54,10 +54,11 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
   author attribution, pre-review notes, ratings or snapshots.
 
 ## Hard limits
-- **Builds only through `"$S/lean_slot.sh"`** (`lean <file>` or `build <Module> …`). Five slots limit cooperating invocations, not Lake worker threads. Each slot records its owner's PID; the runner itself reclaims a slot whose recorded process has exited. Never delete a slot by hand. Never run a bare whole-project `lake build`, `scripts/check.sh`,
+- Slot requests are admitted in arrival order among tasks eligible for the available slot. A background-only request does not hold up a free foreground slot, and `ATLAS_NO_WAIT=1` does not join the waiting list or bypass it.
+- **Builds only through `"$S/lean_slot.sh"`** (`lean <file>` or `build <Module> …`). The shared runner limits cooperating invocations, not Lake threads. Use one shared pool at `/tmp/atlas-slots`, with a cap of 5 jobs (3 under critical memory pressure). Foreground jobs try slots 1–4 first and can borrow idle slot 5 when there is no live background lease or pending reservation. An ordered background batch can hold its lease across successive verifier calls. A new reservation waits for any current slot occupant to finish. Existing cache-pool reservations count toward the same cap until their owners exit naturally. Do not bypass the shared directory. Each slot records its owner's PID; the runner itself reclaims a slot whose recorded process has exited. Never delete a slot by hand. Never run a bare whole-project `lake build`, `scripts/check.sh`,
   or the exporters (`export_sky.py`, `export_interior`, `export_anatomia`, `readme_progress`,
   `build_census.py`, `source_licenses.py`); the owner regenerates those.
-- No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` in `Coelestis/` or `CoelestisTest/`.
+- No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` in `Coelestis/`, `CoelestisShared/` or `CoelestisTest/`.
   Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 - Assembly, scope-closed and parent modules (`Assembly`, `ScopeClosed`, `Parent` in the file name) need no
   test file of their own; a definitions-only module passes when statement and proof match and a test exists.
@@ -79,7 +80,9 @@ For library-wide maintenance, proof reuse, dependency analysis or expert review 
    for the owner's chosen version (and any "Reading fixed by the project owner").
    Prefer an existing licensed result. Search exact declaration names and theorem shapes. Record the repository URL, pinned commit or tag, license, exact declaration, hypotheses, conclusion and proof status. Match quantifiers, domains, dimensions and physical assumptions before reuse. For a library-wide audit, inspect every `proved-partial` entry and prioritize owner-selected entries such as QI-125 and SS-11. For ports follow `scripts/survey/ADMISSION.md`, select just
    the required import closure, preserve source and licence, log edits in PORTING.md and fixes.toml.
-2. **Fix the scope** with [scientific scope](reference/scientific-scope.md). Write the statement first.
+2. **Confirm the claim before seeking counterexamples.** Follow [scientific scope](reference/scientific-scope.md)
+   before writing, assigning a proof or assembling a parent. State the exact version, its positive
+   evidence and any missing implication. Write the statement before the proof.
 3. **Write three files** per [module template](reference/module-template.md). In build-enabled work,
    build imported drafts first. Report the first failing dependency with file, line and diagnostic.
 4. **Prove** using the practices below. Run the routine import and split review below
@@ -160,6 +163,18 @@ Search existing local, vendored and Mathlib results for reuse and deduplicate fi
   Never automatically change visibility, numbering or declarations based on counts.
   Report proposed changes for authorization and verify authorized edits.
 
+## Number public results and report scientific coverage
+
+Use one active proposition ID per public result at registration. A public support lemma
+may need an ID for traceability. Label its role in the existing title or note and count it
+as a support result. Use `crosslist` when another parent uses the same declaration.
+Choose the parent's lead theorem by fidelity to its original scientific claim, and check
+for missing source claims independently of the number of declarations. Before adding a
+specialization, show what it adds beyond the existing proof, such as a new regime,
+weaker hypotheses or an independently useful formula. Cite an equation as stated only
+within its source scope. For a derived form, name the source equations and added assumptions.
+See [numbering and scientific coverage](../../docs/numbering.md#numbering-and-scientific-coverage).
+
 ## Reviewing imports and merging modules · 先查实际依赖
 
 For import cleanup use the [dependency audit](reference/imports.md). Distinguish an import
@@ -211,23 +226,40 @@ prints its findings as `REVIEW · comparator contract` notices. The lint is text
   hidden in definitions. `autoImplicit` is off.
 - **Assembly modules** (one file gathering results spread over drafts so an entry can name one `module`):
   expose only scientifically relevant results with hypotheses intact. Combine them only when
-  the combined conclusion is meaningful. Distinguish wrappers from new implications. `check_catalog.py` requires every `lean` name to be declared in the `module` file.
+  the combined conclusion is meaningful. Use the assembly as the comparator root and list existing
+  results directly in `lean`. Each full name must resolve to one public theorem or lemma in the root
+  or its transitive same-tree imports, at matching relative paths in `Coelestis/` and `CoelestisStatements/`.
+  Exclude `CoelestisShared/`. Avoid wrappers that only restate an imported result. Before replacing a
+  numbered wrapper, check type equality in Lean and record the change with `repoint` as described in
+  `docs/numbering.md`.
 
-## When a proof will not close · 证不出来时先查文献、找反例
-- **Search the literature first.** Before calling it a gap, look for a published proof, a
-  known regime of validity and documented failures: the source paper, later papers and reviews,
-  and vendored or upstream Lean. Every source goes in through an API record (`.bib` with doi,
-  eprint or isbn), never from memory.
+## When a proof will not close · 先核实命题，再检验边界
+
+- **Recheck the positive argument first.** Follow [scientific scope](reference/scientific-scope.md).
+  Locate the source theorem, errata, matching formal proof or independent derivation. Compare each
+  premise and the conclusion with the exact target. Cite the passage or declaration actually checked.
+  Use API-backed bibliography records for catalogue references. A stalled tactic says nothing
+  about truth. If the proof applies, reuse it or supply the missing translation.
+- **Identify what remains in doubt.** Distinguish the original claim, a stronger generalization,
+  an auxiliary lemma and the implication connecting two modules. For a supported claim, test
+  the limits of its assumptions. If support is incomplete, label the claim unresolved and target
+  the specific doubtful step. Resolve ambiguous readings with the owner before choosing one.
 - **Then look for a counterexample, mathematical or experimental.** Try small finite instances,
   degenerate and boundary parameters (zero, one, equal masses, empty or singleton index sets) and
   an exact rational or numerical check. Also look for measured data that contradict the claim
   (for empirical rules, the exceptions reported in the literature). Experimental data count only
   with a `.bib` record and the table or figure they come from.
-- **Record every counterexample in the catalogue entry.** Write it into the entry's `note`
+- **Check the witness against the exact statement.** Verify every hypothesis and show which
+  conclusion fails. Prefer an exact calculation or a Lean witness for a mathematical claim.
+  A floating-point discrepancy is a lead to check. A witness that violates an existing hypothesis
+  can illustrate its role or refute a stronger variant.
+- **Report the exact refuted claim.** In read-only or draft work, use the handoff. When catalogue
+  edits are authorized, write confirmed counterexamples into the entry's `note`
   (theory or proposition): the claim it refutes, the counterexample, whether it is mathematical
   or experimental, and its source (Lean declaration, or bib key with table or figure). Where
   feasible put a mathematical counterexample in Lean (a `¬` theorem or a test).
-- **Counterexample found: the statement is false as written.** Do not prove around it. Report it
+- **Only a witness against the exact statement refutes it.** A failed bridge or stronger variant
+  leaves the original theorem intact. Report a genuine refutation
   with the smallest correction; the owner decides between `status = "disputed"` with a note, a
   corrected statement (new review), or retirement.
 - **Do not narrow by default.** The owner does not prefer narrowing. A narrower statement is

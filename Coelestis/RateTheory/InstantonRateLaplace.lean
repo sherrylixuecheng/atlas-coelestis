@@ -88,7 +88,7 @@ theorem tendsto_sub_div_sq_of_critical (f f' : ℝ → ℝ) (x₀ f₂ : ℝ)
     ring
 
 /-- Local quadratic lower bound at a nondegenerate critical point. -/
-private theorem exists_quadratic_lower_bound (f f' : ℝ → ℝ) (x₀ f₂ : ℝ)
+theorem exists_quadratic_lower_bound (f f' : ℝ → ℝ) (x₀ f₂ : ℝ)
     (hfDeriv : ∀ x, HasDerivAt f (f' x) x) (hf'Deriv : HasDerivAt f' f₂ x₀)
     (hCrit : f' x₀ = 0) (hCurv : 0 < f₂) :
     ∃ δ > 0, ∀ h, |h| < δ → f₂ / 4 * h ^ 2 ≤ f (x₀ + h) - f x₀ := by
@@ -106,7 +106,7 @@ private theorem exists_quadratic_lower_bound (f f' : ℝ → ℝ) (x₀ f₂ : �
     exact hLt.le
 
 /-- `e^{−η/ħ} / √ħ → 0` as `ħ → 0⁺`. -/
-private theorem tendsto_exp_neg_div_div_sqrt (η : ℝ) (hη : 0 < η) :
+theorem tendsto_exp_neg_div_div_sqrt (η : ℝ) (hη : 0 < η) :
     Tendsto (fun ħ : ℝ => Real.exp (-η / ħ) / Real.sqrt ħ) (𝓝[>] 0) (𝓝 0) := by
   have hBase := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (1 / 2) η hη).comp
     tendsto_inv_nhdsGT_zero

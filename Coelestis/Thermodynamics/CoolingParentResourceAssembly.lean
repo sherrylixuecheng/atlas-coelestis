@@ -11,7 +11,7 @@ assembled as two explicit components.  Their hypotheses remain separate: the
 first is a linear-access model, while the second is a bistochastic joint
 transition model.  This does not claim the general quantitative third law.
 Human route: Masanes--Oppenheim (2017),
-https://doi.org/10.1103/PhysRevX.7.031019.
+https://doi.org/10.1038/ncomms14538.
 -/
 
 set_option autoImplicit false
@@ -253,28 +253,6 @@ theorem cooling_parent_joint_time_work_unattainability
   apply tendsto_atTop_mono' (𝓝[>] (0 : ℝ)) ?_ hSum
   filter_upwards [hTimeFloor, hWorkFloor] with T hT hW
   linarith
-
-/-! A dynamic ladder version of the bridge.  The ladder may change with the
-temperature parameter, while the two admissibility floors are still imposed
-on the same family of protocols. -/
-theorem cooling_parent_dynamic_ladder_time_work_unattainability
-    {ι : Type*} [Fintype ι] [Nonempty ι]
-    {β Δ rate : ℝ} (hβ : 0 < β) (hΔ : 0 < Δ) (hr : 0 < rate)
-    (coolingTime work : ℝ → ℝ)
-    (hTimeFloor : ∀ᶠ T in 𝓝[>] (0 : ℝ),
-      (Δ / T - β * Δ) / (β * rate) ≤ coolingTime T)
-    (hWorkFloor : ∀ᶠ T in 𝓝[>] (0 : ℝ),
-      (Δ / T - Real.log (1 + Real.exp (β * Δ))) / β ≤ work T)
-    (U : ℝ → Matrix (Bool × ι) (Bool × ι) ℂ)
-    (e : Bool × ι → ℤ) (n : ℤ)
-    (hu : ∀ T, U T ∈ Matrix.unitaryGroup (Bool × ι) ℂ) :
-    Tendsto (fun T => coolingTime T + work T) (𝓝[>] (0 : ℝ)) atTop := by
-  have hMarginal (T : ℝ) (y x : Bool × ι) :
-      (∑' m : ℤ, Complex.normSq (coolingLadder e (U T) y m x n)) =
-        Complex.normSq ((U T) y x) :=
-    cooling_ladder_marginal e (U T) y x n
-  exact cooling_parent_joint_time_work_unattainability hβ hΔ hr coolingTime work
-    hTimeFloor hWorkFloor
 
 end
 end Coelestis.Thermodynamics

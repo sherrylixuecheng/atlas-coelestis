@@ -27,8 +27,6 @@ class CheckScriptTest(unittest.TestCase):
             "    def test_current(self): self.assertNotIn('STALE_SNAPSHOT', os.environ)\n"
         )
         shutil.copyfile(SCRIPT, scripts / "check.sh")
-        queue_checker = Path(__file__).resolve().parents[1] / "scripts" / "check_proof_queue.py"
-        shutil.copyfile(queue_checker, scripts / "check_proof_queue.py")
         for name in ("check_catalog", "check_proposition_review", "sandbox_receipts", "export_sky",
                      "check_site_data", "check_snapshots", "readme_progress", "check_vendor_imports"):
             (scripts / f"{name}.py").write_text("")

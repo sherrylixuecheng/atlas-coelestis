@@ -402,4 +402,149 @@ theorem ouWiener_covariance_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measu
 
 end Process
 
+-- ==== appended: R-GR09-GR20-NE07 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## NE-07.18–NE-07.19 · The stationary Ornstein–Uhlenbeck process
+
+With a random initial value `X₀ ~ N(0, D/γ)` independent of the driving noise, the
+variation-of-constants solution `x(t) = e^{−γt} X₀ + √(2D) J₁(k_t)` has the stationary law
+`N(0, D/γ)` at every time and the covariance `(D/γ) e^{−γ|t−s|}`, which depends only on the lag.
+Independence from the noise `B` passes to every Wiener integral because `J₁(f)` is an `L²` limit
+of finite combinations of the `B t`, and the functions measurable with respect to `σ(B)` form a
+closed subspace of `L²(P)`. -/
+
+section Stationary
+
+open scoped NNReal InnerProductSpace
+open ProbabilityTheory StochasticCalculus
+
+private lemma wienerIntegral_aestronglyMeasurable_noise {Ω : Type*} [MeasurableSpace Ω]
+    {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P)
+    (hBmeas : ∀ t, Measurable (B t)) (F : Lp ℝ 2 nonnegativeLebesgueMeasure) :
+    AEStronglyMeasurable[MeasurableSpace.comap (fun ω t => B t ω) inferInstance]
+      (wienerIntegral hB F) P := by
+  have hΦ : Measurable (fun ω t => B t ω) := Measurable.of_eval hBmeas
+  have hm : MeasurableSpace.comap (fun ω t => B t ω) inferInstance ≤ ‹MeasurableSpace Ω› :=
+    measurable_iff_comap_le.1 hΦ
+  have hBt : ∀ t, brownianLp hB t ∈
+      lpMeas ℝ ℝ (MeasurableSpace.comap (fun ω t => B t ω) inferInstance) 2 P := by
+    intro t
+    rw [mem_lpMeas_iff_aestronglyMeasurable]
+    have hmeas : Measurable[MeasurableSpace.comap (fun ω t => B t ω) inferInstance] (B t) :=
+      (measurable_pi_apply t).comp (comap_measurable (fun ω t => B t ω))
+    exact hmeas.stronglyMeasurable.aestronglyMeasurable.congr (coeFn_brownianLp hB t).symm
+  have hclosed : IsClosed {f : Lp ℝ 2 nonnegativeLebesgueMeasure |
+      wienerIntegral hB f ∈ {g : Lp ℝ 2 P |
+        AEStronglyMeasurable[MeasurableSpace.comap (fun ω t => B t ω) inferInstance] g P}} :=
+    (isClosed_aestronglyMeasurable hm).preimage (wienerIntegral hB).continuous
+  refine denseRange_stepToLp.induction_on (p := fun f =>
+    wienerIntegral hB f ∈ {g : Lp ℝ 2 P |
+      AEStronglyMeasurable[MeasurableSpace.comap (fun ω t => B t ω) inferInstance] g P}) F
+    hclosed ?_
+  intro v
+  simp only [Set.mem_setOf_eq, wienerIntegral_stepToLp]
+  rw [← mem_lpMeas_iff_aestronglyMeasurable (𝕜 := ℝ), stepToRandom,
+    Finsupp.linearCombination_apply]
+  exact Submodule.finsuppSum_mem _ _ _ _ fun t _ => Submodule.smul_mem _ _ (hBt t)
+
+/-- An initial value independent of the noise `B` is independent of every Wiener integral. -/
+private lemma indepFun_wienerIntegral {Ω : Type*} [MeasurableSpace Ω]
+    {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P)
+    (hBmeas : ∀ t, Measurable (B t)) {X₀ : Ω → ℝ}
+    (hIndep : IndepFun X₀ (fun ω t => B t ω) P) (F : Lp ℝ 2 nonnegativeLebesgueMeasure) :
+    IndepFun X₀ (wienerIntegral hB F) P := by
+  have hY := wienerIntegral_aestronglyMeasurable_noise hB hBmeas F
+  have hY'm : Measurable[MeasurableSpace.comap (fun ω t => B t ω) inferInstance] (hY.mk _) :=
+    hY.stronglyMeasurable_mk.measurable
+  have hI : Indep (MeasurableSpace.comap X₀ inferInstance)
+      (MeasurableSpace.comap (fun ω t => B t ω) inferInstance) P := hIndep
+  have h1 : IndepFun X₀ (hY.mk _) P :=
+    indep_of_indep_of_le_right hI (measurable_iff_comap_le.1 hY'm)
+  exact h1.congr (ae_eq_refl _) hY.ae_eq_mk.symm
+
+/-- **NE-07.18 · Stationary law.** If the initial value `X₀ ~ N(0, D/γ)` is independent of the
+noise `B`, then `x(t) = e^{−γt} X₀ + √(2D) J₁(k_t)` has law `N(0, D/γ)` for every `t ≥ 0`. -/
+theorem ouStationary_map_eq_gaussianReal {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) (hBmeas : ∀ t, Measurable (B t))
+    {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D) {X₀ : Ω → ℝ}
+    (hX₀ : HasLaw X₀ (gaussianReal 0 (D / γ).toNNReal) P)
+    (hIndep : IndepFun X₀ (fun ω t => B t ω) P) (t : ℝ≥0)
+    (F : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    P.map (fun ω => Real.exp (-(γ * t)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB F ω) =
+      gaussianReal 0 (D / γ).toNNReal := by
+  set c := Real.exp (-(γ * t))
+  have hJm : Measurable (wienerIntegral hB F) := (Lp.stronglyMeasurable _).measurable
+  have hlaw1 := HasLaw.fun_comp (Y := fun x => c * x)
+      ⟨(measurable_const_mul c).aemeasurable, gaussianReal_map_const_mul c⟩ hX₀
+  have hlaw2 : HasLaw (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω)
+      (gaussianReal 0 (D / γ * (1 - Real.exp (-(2 * γ * t)))).toNNReal) P :=
+    ⟨((measurable_const_mul _).comp hJm).aemeasurable,
+      ouWiener_map_eq_gaussianReal hB hγ hD t F hF⟩
+  have hind : IndepFun (fun ω => c * X₀ ω)
+      (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω) P :=
+    (indepFun_wienerIntegral hB hBmeas hIndep F).comp (measurable_const_mul c)
+      (measurable_const_mul _)
+  have h := gaussianReal_add_gaussianReal_of_indepFun hind hlaw1 hlaw2
+  rw [show (fun ω => c * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB F ω) =
+    (fun ω => c * X₀ ω) + (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω) from rfl, h]
+  have hq : 0 ≤ D / γ := div_nonneg hD hγ.le
+  have he : Real.exp (-(2 * γ * t)) = c ^ 2 := by
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
+  have h1 : 0 ≤ 1 - Real.exp (-(2 * γ * t)) := by
+    rw [sub_nonneg, Real.exp_le_one_iff]
+    have : (0 : ℝ) ≤ 2 * γ * t := by positivity
+    linarith
+  congr 1
+  · ring
+  · apply NNReal.eq
+    simp only [NNReal.coe_add, NNReal.coe_mul, NNReal.coe_mk]
+    rw [Real.coe_toNNReal _ hq, Real.coe_toNNReal _ (mul_nonneg hq h1), he]
+    ring
+
+/-- **NE-07.19 · Stationary covariance.** Under the same hypotheses,
+`Cov(x(s), x(t)) = (D/γ) e^{−γ|t−s|}`, a function of the lag only. -/
+theorem ouStationary_covariance {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) (hBmeas : ∀ t, Measurable (B t))
+    {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D) {X₀ : Ω → ℝ}
+    (hX₀ : HasLaw X₀ (gaussianReal 0 (D / γ).toNNReal) P)
+    (hIndep : IndepFun X₀ (fun ω t => B t ω) P) (s t : ℝ≥0)
+    (F G : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ s)
+    (hG : G =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    cov[fun ω => Real.exp (-(γ * s)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB F ω,
+        fun ω => Real.exp (-(γ * t)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB G ω; P] =
+      D / γ * Real.exp (-(γ * |(t : ℝ) - s|)) := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  have hX₂ : MemLp X₀ 2 P := hX₀.memLp (memLp_id_gaussianReal' 2 (by simp))
+  have hJ : ∀ H : Lp ℝ 2 nonnegativeLebesgueMeasure,
+      MemLp (fun ω => Real.sqrt (2 * D) * wienerIntegral hB H ω) 2 P :=
+    fun H => (Lp.memLp (wienerIntegral hB H)).const_mul (Real.sqrt (2 * D))
+  have hXs : ∀ a : ℝ, MemLp (fun ω => a * X₀ ω) 2 P := fun a => hX₂.const_mul a
+  have hzero : ∀ (a : ℝ) (H : Lp ℝ 2 nonnegativeLebesgueMeasure),
+      cov[fun ω => a * X₀ ω, fun ω => Real.sqrt (2 * D) * wienerIntegral hB H ω; P] = 0 := by
+    intro a H
+    exact ((indepFun_wienerIntegral hB hBmeas hIndep H).comp (measurable_const_mul a)
+      (measurable_const_mul _)).covariance_eq_zero (hXs a) (hJ H)
+  have hvar : cov[X₀, X₀; P] = D / γ := by
+    rw [covariance_self hX₀.aemeasurable, hX₀.variance_eq, variance_id_gaussianReal,
+      Real.coe_toNNReal _ (div_nonneg hD hγ.le)]
+  rw [show (fun ω => Real.exp (-(γ * s)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB F ω) =
+      (fun ω => Real.exp (-(γ * s)) * X₀ ω) +
+        (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω) from rfl,
+    show (fun ω => Real.exp (-(γ * t)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB G ω) =
+      (fun ω => Real.exp (-(γ * t)) * X₀ ω) +
+        (fun ω => Real.sqrt (2 * D) * wienerIntegral hB G ω) from rfl,
+    covariance_add_left (hXs _) (hJ F) ((hXs _).add (hJ G)),
+    covariance_add_right (hXs _) (hXs _) (hJ G), covariance_add_right (hJ F) (hXs _) (hJ G),
+    hzero, covariance_comm (fun ω => Real.sqrt (2 * D) * wienerIntegral hB F ω), hzero,
+    ouWiener_covariance hB hγ hD s t F G hF hG, covariance_const_mul_left,
+    covariance_const_mul_right, hvar]
+  have hexp : Real.exp (-(γ * s)) * Real.exp (-(γ * t)) = Real.exp (-(γ * ((s : ℝ) + t))) := by
+    rw [← Real.exp_add]; congr 1; ring
+  rw [← hexp]
+  ring
+
+end Stationary
+
 end Coelestis.Nonequilibrium

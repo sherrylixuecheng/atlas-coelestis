@@ -1,6 +1,9 @@
 import Physlib.Mathematics.SpecialFunctions.EllipticIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
 
 /-!
@@ -23,10 +26,11 @@ and `u(T)` is a positive multiple of `2π`.
 Not covered here: uniqueness of the motion (physlib `equationOfMotion_unique`), rotations
 (`k > 1`), the separatrix (CM-42), the transfer to physlib's `EuclideanSpace` lift.
 
-Catalogue id: CM-17. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: CM-17. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
+set_option maxHeartbeats 900000
 
 namespace Coelestis.ClassicalMechanics
 
@@ -40,98 +44,6 @@ noncomputable def pendulumClockRate (k φ : ℝ) : ℝ :=
 noncomputable def pendulumClock (k φ : ℝ) : ℝ :=
   ∫ ψ in (0 : ℝ)..φ, pendulumClockRate k ψ
 
-private lemma modulus_sq_lt_one {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) : k ^ 2 < 1 := by
-  nlinarith
-
-private lemma clockRadicand_pos {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (φ : ℝ) :
-    0 < 1 - k ^ 2 * Real.sin φ ^ 2 :=
-  Real.completeEllipticK_radicand_pos (modulus_sq_lt_one hk0 hk1) φ
-
-private lemma clockRate_eq_inv_sqrt {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (φ : ℝ) :
-    pendulumClockRate k φ = (Real.sqrt (1 - k ^ 2 * Real.sin φ ^ 2))⁻¹ := by
-  unfold pendulumClockRate
-  rw [Real.rpow_neg (clockRadicand_pos hk0 hk1 φ).le, Real.sqrt_eq_rpow]
-
-private lemma clockRate_continuous {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) :
-    Continuous (pendulumClockRate k) :=
-  Real.continuous_completeEllipticK_integrand (modulus_sq_lt_one hk0 hk1)
-
-private lemma one_le_clockRate {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (φ : ℝ) :
-    1 ≤ pendulumClockRate k φ := by
-  unfold pendulumClockRate
-  refine Real.one_le_rpow_of_pos_of_le_one_of_nonpos (clockRadicand_pos hk0 hk1 φ) ?_
-    (by norm_num)
-  have := mul_nonneg (sq_nonneg k) (sq_nonneg (Real.sin φ))
-  linarith
-
-private lemma clock_hasDerivAt {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (φ : ℝ) :
-    HasDerivAt (pendulumClock k) (pendulumClockRate k φ) φ := by
-  have hc := clockRate_continuous hk0 hk1
-  exact intervalIntegral.integral_hasDerivAt_right (hc.intervalIntegrable _ _)
-    hc.stronglyMeasurable.stronglyMeasurableAtFilter hc.continuousAt
-
-private lemma clock_zero (k : ℝ) : pendulumClock k 0 = 0 := by
-  simp [pendulumClock]
-
-private lemma clock_strictMono {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) :
-    StrictMono (pendulumClock k) :=
-  strictMono_of_deriv_pos fun φ => by
-    rw [(clock_hasDerivAt hk0 hk1 φ).deriv]
-    exact zero_lt_one.trans_le (one_le_clockRate hk0 hk1 φ)
-
-private lemma clock_surjective {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) :
-    Function.Surjective (pendulumClock k) := by
-  have hSlope : Monotone (fun φ => pendulumClock k φ - φ) := by
-    have hd (φ : ℝ) : HasDerivAt (fun s => pendulumClock k s - s) (pendulumClockRate k φ - 1) φ :=
-      (clock_hasDerivAt hk0 hk1 φ).fun_sub (hasDerivAt_id' φ)
-    exact monotone_of_deriv_nonneg (fun φ => (hd φ).differentiableAt) fun φ => by
-      rw [(hd φ).deriv]
-      linarith [one_le_clockRate hk0 hk1 φ]
-  have hCont : Continuous (pendulumClock k) :=
-    continuous_iff_continuousAt.2 fun φ => (clock_hasDerivAt hk0 hk1 φ).continuousAt
-  intro y
-  have hl := hSlope (show -|y| ≤ 0 from neg_nonpos.mpr (abs_nonneg y))
-  have hr := hSlope (show (0 : ℝ) ≤ |y| from abs_nonneg y)
-  dsimp only at hl hr
-  rw [clock_zero] at hl hr
-  exact intermediate_value_univ (-|y|) |y| hCont
-    ⟨by linarith [neg_abs_le y], by linarith [le_abs_self y]⟩
-
-private lemma clockRate_periodic (k : ℝ) : Function.Periodic (pendulumClockRate k) Real.pi := by
-  intro φ
-  simp only [pendulumClockRate, Real.sin_add_pi, neg_sq]
-
-private lemma clock_half_turn {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) :
-    ∫ ψ in (0 : ℝ)..Real.pi, pendulumClockRate k ψ = 2 * Real.completeEllipticK (k ^ 2) := by
-  have hc := clockRate_continuous hk0 hk1
-  have hSplit := intervalIntegral.integral_add_adjacent_intervals
-    (hc.intervalIntegrable (μ := volume) 0 (Real.pi / 2))
-    (hc.intervalIntegrable (μ := volume) (Real.pi / 2) Real.pi)
-  have hReflect : ∫ ψ in (Real.pi / 2)..Real.pi, pendulumClockRate k ψ =
-      ∫ ψ in (0 : ℝ)..(Real.pi / 2), pendulumClockRate k ψ := by
-    have h := intervalIntegral.integral_comp_sub_left
-      (a := 0) (b := Real.pi / 2) (pendulumClockRate k) Real.pi
-    have hSym (ψ : ℝ) : pendulumClockRate k (Real.pi - ψ) = pendulumClockRate k ψ := by
-      simp only [pendulumClockRate, Real.sin_pi_sub]
-    simp only [hSym, sub_zero] at h
-    rw [show Real.pi - Real.pi / 2 = Real.pi / 2 by ring] at h
-    exact h.symm
-  have hK : ∫ ψ in (0 : ℝ)..(Real.pi / 2), pendulumClockRate k ψ =
-      Real.completeEllipticK (k ^ 2) := rfl
-  rw [← hSplit, hReflect, hK]
-  ring
-
-private lemma clock_add_pi {k : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (φ : ℝ) :
-    pendulumClock k (φ + Real.pi) = pendulumClock k φ + 2 * Real.completeEllipticK (k ^ 2) := by
-  have hc := clockRate_continuous hk0 hk1
-  have hSplit := intervalIntegral.integral_add_adjacent_intervals
-    (hc.intervalIntegrable (μ := volume) 0 φ)
-    (hc.intervalIntegrable (μ := volume) φ (φ + Real.pi))
-  have hShift := (clockRate_periodic k).intervalIntegral_add_eq φ 0
-  rw [zero_add, clock_half_turn hk0 hk1] at hShift
-  unfold pendulumClock
-  rw [← hSplit, hShift]
-
 /-- **Exact libration period.** The motion through the bottom with angular velocity `2 k ω`
 exists for all time, turns at `2 arcsin k` after `K(k²)/ω`, and has least period `4 K(k²)/ω`. -/
 theorem pendulum_libration_exact_period {ω k : ℝ} (hω : 0 < ω) (hk0 : 0 < k) (hk1 : k < 1) :
@@ -143,122 +55,178 @@ theorem pendulum_libration_exact_period {ω k : ℝ} (hω : 0 < ω) (hk0 : 0 < k
       v (Real.completeEllipticK (k ^ 2) / ω) = 0 ∧
       IsLeast {T : ℝ | 0 < T ∧ ∀ t, θ (t + T) = θ t}
         (4 * Real.completeEllipticK (k ^ 2) / ω) := by
-  set K := Real.completeEllipticK (k ^ 2) with hKdef
-  let e : ℝ ≃o ℝ := StrictMono.orderIsoOfSurjective (pendulumClock k)
-    (clock_strictMono hk0 hk1) (clock_surjective hk0 hk1)
-  have hInverse (x : ℝ) : pendulumClock k (e.symm x) = x := e.apply_symm_apply x
-  have hInverseLeft (φ : ℝ) : e.symm (pendulumClock k φ) = φ := e.symm_apply_apply φ
-  let u : ℝ → ℝ := fun t => e.symm (ω * t)
-  let s : ℝ → ℝ := fun t => Real.sqrt (1 - k ^ 2 * Real.sin (u t) ^ 2)
-  have hs (t : ℝ) : 0 < s t := Real.sqrt_pos.mpr (clockRadicand_pos hk0 hk1 (u t))
-  have hu (t : ℝ) : HasDerivAt u (ω * s t) t := by
-    have hOuter : HasDerivAt (fun x => e.symm x) (pendulumClockRate k (e.symm (ω * t)))⁻¹
-        (ω * t) :=
-      (clock_hasDerivAt hk0 hk1 (e.symm (ω * t))).of_local_left_inverse
-        e.symm.continuous.continuousAt
-        (zero_lt_one.trans_le (one_le_clockRate hk0 hk1 _)).ne'
-        (Eventually.of_forall hInverse)
-    have hInner : HasDerivAt (fun r : ℝ => ω * r) (ω * 1) t := (hasDerivAt_id' t).const_mul ω
-    have hComp := hOuter.comp t hInner
-    refine hComp.congr_deriv ?_
-    rw [clockRate_eq_inv_sqrt hk0 hk1, inv_inv]
-    change s t * (ω * 1) = ω * s t
-    ring
-  have hu0 : u 0 = 0 := by
-    change e.symm (ω * 0) = 0
-    rw [mul_zero]
-    have h := hInverseLeft 0
-    rwa [clock_zero] at h
-  have huMono : StrictMono u := by
-    intro a b hab
-    exact e.symm.strictMono (mul_lt_mul_of_pos_left hab hω)
-  -- one full turn of the phase
-  have huTurn (t : ℝ) : u (t + 4 * K / ω) = u t + 2 * Real.pi := by
-    have hClock : pendulumClock k (u t + 2 * Real.pi) = ω * (t + 4 * K / ω) := by
-      rw [show u t + 2 * Real.pi = u t + Real.pi + Real.pi by ring, clock_add_pi hk0 hk1,
-        clock_add_pi hk0 hk1]
-      change pendulumClock k (e.symm (ω * t)) + 2 * K + 2 * K = _
-      have hCancel : ω * (4 * K / ω) = 4 * K := mul_div_cancel₀ _ hω.ne'
-      rw [hInverse, mul_add, hCancel]
-      ring
-    change e.symm (ω * (t + 4 * K / ω)) = _
-    rw [← hClock, hInverseLeft]
-  have huQuarter : u (K / ω) = Real.pi / 2 := by
-    have hClock : pendulumClock k (Real.pi / 2) = K := rfl
-    change e.symm (ω * (K / ω)) = _
-    rw [mul_div_cancel₀ K hω.ne', ← hClock, hInverseLeft]
-  -- half-angle identities
-  have hxLow (t : ℝ) : -1 < k * Real.sin (u t) := by
-    have := mul_le_mul_of_nonneg_left (Real.neg_one_le_sin (u t)) hk0.le
+  let rad (φ : ℝ) := 1 - k ^ 2 * Real.sin φ ^ 2
+  let R (φ : ℝ) := pendulumClockRate k φ
+  let F (φ : ℝ) := pendulumClock k φ
+  let K := Real.completeEllipticK (k ^ 2)
+  have hk2 : k ^ 2 < 1 := by nlinarith [mul_pos (sub_pos.mpr hk1) (show 0 < 1 + k by linarith)]
+  have hRad (φ : ℝ) : 0 < rad φ := Real.completeEllipticK_radicand_pos hk2 φ
+  have hRadLe (φ : ℝ) : rad φ ≤ 1 := by
+    dsimp [rad]
+    nlinarith only [mul_nonneg (sq_nonneg k) (sq_nonneg (Real.sin φ))]
+  have hR (φ : ℝ) : R φ = (Real.sqrt (rad φ))⁻¹ := by
+    change rad φ ^ (-(1 / 2 : ℝ)) = _
+    rw [Real.rpow_neg (hRad φ).le, Real.sqrt_eq_rpow]
+  have hR1 (φ : ℝ) : 1 ≤ R φ := by
+    rw [hR, ← one_div, le_div_iff₀ (Real.sqrt_pos.mpr (hRad φ)), one_mul]
+    exact Real.sqrt_le_one.mpr (hRadLe φ)
+  have hRC : Continuous R := Real.continuous_completeEllipticK_integrand hk2
+  have hRI (a b : ℝ) : IntervalIntegrable R MeasureTheory.volume a b :=
+    hRC.intervalIntegrable a b
+  have hFD (φ : ℝ) : HasDerivAt F (R φ) φ :=
+    intervalIntegral.integral_hasDerivAt_right (hRI _ _)
+      hRC.aestronglyMeasurable.stronglyMeasurableAtFilter hRC.continuousAt
+  have hFC : Continuous F := continuous_iff_continuousAt.mpr fun φ => (hFD φ).continuousAt
+  have hF0 : F 0 = 0 := by simp [F, pendulumClock]
+  have hFStep (a b : ℝ) (hab : a ≤ b) : b - a ≤ F b - F a := by
+    have hJoin := intervalIntegral.integral_add_adjacent_intervals
+      (hRI 0 a) (hRI a b)
+    have hOne : IntervalIntegrable (fun _ : ℝ => (1 : ℝ)) MeasureTheory.volume a b :=
+      continuous_const.intervalIntegrable a b
+    have hInt := intervalIntegral.integral_mono_on hab hOne
+      (hRI a b) (fun φ _ => hR1 φ)
+    rw [intervalIntegral.integral_const, smul_eq_mul, mul_one] at hInt
+    change F a + (∫ φ in a..b, R φ) = F b at hJoin
     linarith
-  have hxHigh (t : ℝ) : k * Real.sin (u t) < 1 := by
-    have := mul_le_mul_of_nonneg_left (Real.sin_le_one (u t)) hk0.le
-    linarith
-  have hsForm (t : ℝ) : Real.sqrt (1 - (k * Real.sin (u t)) ^ 2) = s t := by
-    rw [mul_pow]
-  let θ : ℝ → ℝ := fun t => 2 * Real.arcsin (k * Real.sin (u t))
-  let v : ℝ → ℝ := fun t => 2 * k * ω * Real.cos (u t)
-  have hSinθ (t : ℝ) : Real.sin (θ t) = 2 * (k * Real.sin (u t)) * s t := by
-    change Real.sin (2 * Real.arcsin (k * Real.sin (u t))) = _
-    rw [Real.sin_two_mul, Real.sin_arcsin (hxLow t).le (hxHigh t).le, Real.cos_arcsin, hsForm]
+  have hStrict : StrictMono F := fun a b hab => by linarith [hFStep a b hab.le]
+  have hTop : Tendsto F atTop atTop := by
+    refine tendsto_atTop.2 fun a => ?_
+    filter_upwards [eventually_ge_atTop (max a 0)] with b hb
+    have h := hFStep 0 b ((le_max_right a 0).trans hb)
+    rw [hF0] at h
+    linarith [le_max_left a 0]
+  have hBot : Tendsto F atBot atBot := by
+    refine tendsto_atBot.2 fun a => ?_
+    filter_upwards [eventually_le_atBot (min a 0)] with b hb
+    have h := hFStep b 0 (hb.trans (min_le_right a 0))
+    rw [hF0] at h
+    linarith [min_le_left a 0]
+  let e : ℝ ≃o ℝ := OrderIso.ofSurjective (OrderEmbedding.ofStrictMono F hStrict) (hFC.surjective hTop hBot)
+  have hE (p : ℝ) : F (e.symm p) = p := by
+    change e (e.symm p) = p
+    exact e.apply_symm_apply _
+  let u (t : ℝ) := e.symm (ω * t)
+  have hClock (t : ℝ) : F (u t) = ω * t := hE _
+  have hu0 : u 0 = 0 := hStrict.injective (by rw [hClock, hF0, mul_zero])
+  have hu (t : ℝ) : HasDerivAt u (ω * Real.sqrt (rad (u t))) t := by
+    have hInv := HasDerivAt.of_local_left_inverse e.symm.continuous.continuousAt
+      (hFD (u t)) ((zero_lt_one.trans_le (hR1 (u t))).ne') (Eventually.of_forall hE)
+    have hd := hInv.comp t ((hasDerivAt_id t).const_mul ω)
+    change HasDerivAt (e.symm ∘ fun s => ω * s) (ω * Real.sqrt (rad (u t))) t
+    simpa only [hR, inv_inv, mul_comm, mul_one] using hd
+  let θ (t : ℝ) := 2 * Real.arcsin (k * Real.sin (u t))
+  let v (t : ℝ) := 2 * k * ω * Real.cos (u t)
+  have hArg (t : ℝ) : -1 < k * Real.sin (u t) ∧ k * Real.sin (u t) < 1 := by
+    have hl := mul_le_mul_of_nonneg_left (Real.neg_one_le_sin (u t)) hk0.le
+    have hr := mul_le_mul_of_nonneg_left (Real.sin_le_one (u t)) hk0.le
+    constructor <;> linarith
+  have hRadEq (φ : ℝ) : 1 - (k * Real.sin φ) ^ 2 = rad φ := by dsimp [rad]; ring
   have hθ (t : ℝ) : HasDerivAt θ (v t) t := by
-    have hSin : HasDerivAt (fun r => k * Real.sin (u r)) (k * (Real.cos (u t) * (ω * s t))) t :=
-      ((hu t).sin).const_mul k
-    have hArc := ((Real.hasDerivAt_arcsin (hxLow t).ne' (hxHigh t).ne).comp t hSin).const_mul 2
-    refine hArc.congr_deriv ?_
-    rw [hsForm]
-    have hst := (hs t).ne'
-    change 2 * (1 / s t * (k * (Real.cos (u t) * (ω * s t)))) = 2 * k * ω * Real.cos (u t)
-    have hUnit : s t * (s t)⁻¹ = 1 := mul_inv_cancel₀ hst
-    linear_combination (2 * k * ω * Real.cos (u t)) * hUnit
+    have hsin := ((Real.hasDerivAt_sin (u t)).comp t (hu t)).const_mul k
+    have h := ((Real.hasDerivAt_arcsin (ne_of_gt (hArg t).1) (hArg t).2.ne).comp t hsin).const_mul 2
+    convert h using 1
+    · rfl
+    · rw [hRadEq]
+      unfold v
+      field_simp [(Real.sqrt_pos.mpr (hRad (u t))).ne'] <;> ring
   have hv (t : ℝ) : HasDerivAt v (-(ω ^ 2 * Real.sin (θ t))) t := by
-    refine (((hu t).cos).const_mul (2 * k * ω)).congr_deriv ?_
-    rw [hSinθ]
-    ring
-  refine ⟨θ, v, hθ, hv, ?_, ?_, ?_, ?_, ?_⟩
-  · change 2 * Real.arcsin (k * Real.sin (u 0)) = 0
-    rw [hu0, Real.sin_zero, mul_zero, Real.arcsin_zero, mul_zero]
-  · change 2 * k * ω * Real.cos (u 0) = _
-    rw [hu0, Real.cos_zero, mul_one]
-  · change 2 * Real.arcsin (k * Real.sin (u (K / ω))) = _
-    rw [huQuarter, Real.sin_pi_div_two, mul_one]
-  · change 2 * k * ω * Real.cos (u (K / ω)) = 0
-    rw [huQuarter, Real.cos_pi_div_two, mul_zero]
-  · constructor
-    · have hKpos : 0 < 4 * K / ω := by
-        have h := huMono.lt_iff_lt (a := 0) (b := 0 + 4 * K / ω)
-        rw [huTurn 0] at h
-        have := h.mp (by linarith [Real.pi_pos])
-        linarith
-      refine ⟨hKpos, fun t => ?_⟩
-      change 2 * Real.arcsin (k * Real.sin (u (t + 4 * K / ω))) = _
-      rw [huTurn, Real.sin_add_two_pi]
-    · rintro T ⟨hT, hPeriod⟩
-      have hvPeriod : v (0 + T) = v 0 := by
-        have hShift : HasDerivAt (fun t => θ (t + T)) (v (0 + T) * 1) 0 :=
-          (hθ (0 + T)).comp (0 : ℝ) ((hasDerivAt_id' (0 : ℝ)).add_const T)
-        have hSame : (fun t => θ (t + T)) = θ := funext hPeriod
-        rw [hSame, mul_one] at hShift
-        exact hShift.unique (hθ 0)
-      have hCos : Real.cos (u T) = 1 := by
-        change 2 * k * ω * Real.cos (u (0 + T)) = 2 * k * ω * Real.cos (u 0) at hvPeriod
-        rw [zero_add, hu0, Real.cos_zero] at hvPeriod
-        have hne : 2 * k * ω ≠ 0 := by positivity
-        exact mul_left_cancel₀ hne hvPeriod
-      obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff (u T)).mp hCos
-      have huPos : 0 < u T := by
-        have h := huMono hT
-        rwa [hu0] at h
-      have hnPos : 0 < n := by
-        by_contra hNot
-        have hnReal : (n : ℝ) ≤ 0 := by exact_mod_cast not_lt.mp hNot
-        have := mul_nonpos_of_nonpos_of_nonneg hnReal Real.two_pi_pos.le
-        linarith
-      have hnOne : (1 : ℝ) ≤ n := by exact_mod_cast hnPos
-      have hTurnLe : u (0 + 4 * K / ω) ≤ u T := by
-        rw [huTurn 0, hu0, ← hn]
-        nlinarith [mul_nonneg (sub_nonneg.mpr hnOne) Real.two_pi_pos.le]
-      have h := huMono.le_iff_le.mp hTurnLe
-      linarith
+    convert ((Real.hasDerivAt_cos (u t)).comp t (hu t)).const_mul (2 * k * ω) using 1
+    · rfl
+    · unfold θ
+      rw [Real.sin_two_mul, Real.sin_arcsin (hArg t).1.le (hArg t).2.le, Real.cos_arcsin, hRadEq]
+      ring
+  have hQuarter : F (Real.pi / 2) = K := rfl
+  have hK : 0 < K := Real.completeEllipticK_pos hk2
+  have huQuarter : u (K / ω) = Real.pi / 2 := by
+    apply hStrict.injective
+    rw [hClock, hQuarter]
+    field_simp [hω.ne']
+  have hPerPi : Function.Periodic R Real.pi := by
+    intro φ
+    dsimp [R, pendulumClockRate]
+    rw [Real.sin_add_pi, neg_sq]
+  have hPer : Function.Periodic R (2 * Real.pi) := by
+    intro φ
+    dsimp [R, pendulumClockRate]
+    rw [Real.sin_add_two_pi]
+  have hHalf : (∫ φ in Real.pi / 2..Real.pi, R φ) = K := by
+    have hReflection (φ : ℝ) : R (Real.pi - φ) = R φ := by
+      dsimp [R, pendulumClockRate]
+      rw [Real.sin_pi_sub]
+    have h := intervalIntegral.integral_comp_sub_left
+      (a := Real.pi / 2) (b := Real.pi) R Real.pi
+    simp_rw [hReflection, sub_self, show Real.pi - Real.pi / 2 = Real.pi / 2 by ring] at h
+    exact h
+  have hPi : F Real.pi = 2 * K := by
+    have h := intervalIntegral.integral_add_adjacent_intervals
+      (hRI 0 (Real.pi / 2)) (hRI (Real.pi / 2) Real.pi)
+    change F (Real.pi / 2) + (∫ φ in Real.pi / 2..Real.pi, R φ) = F Real.pi at h
+    linarith
+  have hPeriodClock : F (2 * Real.pi) = 4 * K := by
+    have h := hPerPi.intervalIntegral_add_eq_add 0 Real.pi (fun a b => hRI a b)
+    rw [zero_add, ← two_mul] at h
+    change F (2 * Real.pi) = F Real.pi + F Real.pi at h
+    linarith
+  have hAdd (φ : ℝ) : F (φ + 2 * Real.pi) = F φ + 4 * K := by
+    have h := hPer.intervalIntegral_add_eq_add 0 φ (fun a b => hRI a b)
+    rw [zero_add] at h
+    change F (φ + 2 * Real.pi) = F φ + F (2 * Real.pi) at h
+    rw [hPeriodClock] at h
+    exact h
+  let T := 4 * K / ω
+  have hT0 : 0 < T := by dsimp [T]; positivity
+  have hAdvance (t : ℝ) : u (t + T) = u t + 2 * Real.pi := by
+    apply hStrict.injective
+    rw [hClock, hAdd, hClock]
+    dsimp [T]
+    field_simp [hω.ne'] <;> ring
+  refine ⟨θ, v, hθ, hv, ?_, ?_, ?_, ?_, ⟨⟨hT0, ?_⟩, ?_⟩⟩
+  · simp [θ, hu0]
+  · simp [v, hu0]
+  · change θ (K / ω) = _
+    simp [θ, huQuarter]
+  · change v (K / ω) = _
+    simp [v, huQuarter]
+  · intro t
+    change θ (t + T) = θ t
+    simp [θ, hAdvance t, Real.sin_add_two_pi]
+  · intro t ht
+    by_contra! hShort
+    have hPhase0 : 0 < u t := by
+      apply hStrict.lt_iff_lt.mp
+      rw [hF0, hClock]
+      exact mul_pos hω ht.1
+    have hPhase1 : u t < 2 * Real.pi := by
+      apply hStrict.lt_iff_lt.mp
+      rw [hClock, hPeriodClock]
+      change t < 4 * K / ω at hShort
+      have hm := (lt_div_iff₀ hω).mp hShort
+      nlinarith only [hm]
+    have hSin : Real.sin (u t) = 0 := by
+      have hAngle := ht.2 0
+      simp only [zero_add, θ, hu0, Real.sin_zero, mul_zero, Real.arcsin_zero] at hAngle
+      have hAsin : Real.arcsin (k * Real.sin (u t)) = Real.arcsin 0 := by
+        rw [Real.arcsin_zero]; linarith
+      have hZero := Real.strictMonoOn_arcsin.injOn
+        (show k * Real.sin (u t) ∈ Icc (-1 : ℝ) 1 from ⟨(hArg t).1.le, (hArg t).2.le⟩)
+        (show (0 : ℝ) ∈ Icc (-1 : ℝ) 1 by norm_num) hAsin
+      exact (mul_eq_zero.mp hZero).resolve_left hk0.ne'
+    have hPhase : u t = Real.pi := by
+      by_contra hne
+      rcases lt_or_gt_of_ne hne with hlt | hgt
+      · exact (Real.sin_pos_of_pos_of_lt_pi hPhase0 hlt).ne' hSin
+      · have hp := Real.sin_pos_of_pos_of_lt_pi (sub_pos.mpr hgt)
+          (show u t - Real.pi < Real.pi by linarith)
+        rw [Real.sin_sub_pi, hSin, neg_zero] at hp
+        exact lt_irrefl _ hp
+    have hV : v t = v 0 := by
+      have hShift := (hθ (0 + t)).comp 0 ((hasDerivAt_id (0 : ℝ)).add_const t)
+      have hEq : (fun s => θ (s + t)) = θ := funext ht.2
+      change HasDerivAt (fun s => θ (s + t)) (v (0 + t) * 1) 0 at hShift
+      rw [hEq, zero_add, mul_one] at hShift
+      exact hShift.unique (hθ 0)
+    simp only [v, hPhase, hu0, Real.cos_pi, Real.cos_zero, mul_neg, mul_one] at hV
+    have hPositive : 0 < 2 * k * ω := by positivity
+    linarith
 
 end Coelestis.ClassicalMechanics

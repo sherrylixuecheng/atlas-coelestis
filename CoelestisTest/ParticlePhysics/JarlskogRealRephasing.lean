@@ -52,3 +52,43 @@ example : jarlskogQuartet Vcp = -I ∧ (jarlskogQuartet Vcp).im ≠ 0 := by
   exact ⟨h, by rw [h]; simp⟩
 
 end Coelestis.ParticlePhysics.JarlskogTest
+
+/-! ## PP-47.5–PP-47.9 (PP-06 restore) -/
+
+namespace Coelestis.ParticlePhysics.JarlskogStandParamTest
+
+open Coelestis.ParticlePhysics Complex CKMMatrix
+
+private theorem hS : Real.sin (Real.pi / 4) ≠ 0 := by rw [Real.sin_pi_div_four]; positivity
+private theorem hC : Real.cos (Real.pi / 4) ≠ 0 := by rw [Real.cos_pi_div_four]; positivity
+
+/-- Known answer: all angles `π/4`, `δ₁₃ = π/2` give `Im J = (√2/2)⁷ = √2/16`. -/
+example : (Invariant.jarlskogℂCKM
+    (standParam (Real.pi / 4) (Real.pi / 4) (Real.pi / 4) (Real.pi / 2))).im = √2 / 16 := by
+  rw [jarlskogℂCKM_standParam_im, Real.sin_pi_div_four, Real.cos_pi_div_four,
+    Real.sin_pi_div_two]
+  have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h7 : √2 ^ 7 = 8 * √2 := by
+    rw [show √2 ^ 7 = (√2 ^ 2) ^ 3 * √2 by ring, h2]; norm_num
+  linear_combination (1 / 128 : ℝ) * h7
+
+/-- Non-vacuity: the hypotheses hold together at angles `π/4`, `δ₁₃ = π/2`, so this matrix
+has no real rephasing. -/
+example : ¬ ∀ i j,
+    ((standParam (Real.pi / 4) (Real.pi / 4) (Real.pi / 4) (Real.pi / 2)).1 i j).im = 0 :=
+  standParam_not_equiv_real _ _ _ _ hS hC hS hC hS hC (by rw [Real.sin_pi_div_two]; norm_num)
+    _ (Setoid.refl _)
+
+/-- Known answer: `δ₁₃ = π` is removable (`sin π = 0`). -/
+example : ∃ U : CKMMatrix,
+    standParam (Real.pi / 4) (Real.pi / 4) (Real.pi / 4) Real.pi ≈ U ∧
+      ∀ i j, (U.1 i j).im = 0 :=
+  (standParam_equiv_real_iff _ _ _ _ hS hC hS hC hS hC).2 Real.sin_pi
+
+/-- `δ₁₃ = π/2` is not rephasing-equivalent to the `δ₁₃ = 0` parametrization. -/
+example : ¬ standParam (Real.pi / 4) (Real.pi / 4) (Real.pi / 4) (Real.pi / 2) ≈
+    standParam (Real.pi / 4) (Real.pi / 4) (Real.pi / 4) 0 :=
+  standParam_not_equiv_of_sin _ _ _ _ _ _ _ _ hS hC hS hC hS hC
+    (by rw [Real.sin_pi_div_two]; norm_num) Real.sin_zero
+
+end Coelestis.ParticlePhysics.JarlskogStandParamTest

@@ -168,16 +168,6 @@ theorem maierSaupe_angularZ_neg_lt (x : ℝ) (hx : 0 < x) :
   rw [← (hSum (-x)).tsum_eq, ← (hSum x).tsum_eq]
   exact Summable.tsum_lt_tsum hle hs (hSum (-x)).summable (hSum x).summable
 
-private theorem maierSaupe_angularZ_pos_of_field (x : ℝ) : 0 < maierSaupeAngularZ x := by
-  let f := fun u : ℝ => Real.exp (x * polarP₂ u) / 2
-  have hf : Continuous f := by unfold f polarP₂; fun_prop
-  obtain ⟨u, _, hu⟩ := isCompact_Icc.exists_isMinOn
-    (nonempty_Icc.mpr (by norm_num : (-1 : ℝ) ≤ 1)) hf.continuousOn
-  have h := intervalIntegral.integral_mono_on (by norm_num : (-1 : ℝ) ≤ 1)
-    (intervalIntegrable_const (μ := volume) (c := f u)) (hf.intervalIntegrable (-1) 1) (fun v hv => hu hv)
-  rw [intervalIntegral.integral_const, smul_eq_mul] at h
-  exact lt_of_lt_of_le (by dsimp [f]; positivity) h
-
 /-- Every negative field has strictly higher free energy than its positive reflection. -/
 theorem maierSaupe_oblate_field_energy_gt (b x : ℝ) (hx : x < 0) :
     b * (-x) ^ 2 - Real.log (maierSaupeAngularZ (-x)) <
@@ -185,7 +175,7 @@ theorem maierSaupe_oblate_field_energy_gt (b x : ℝ) (hx : x < 0) :
   have h := maierSaupe_angularZ_neg_lt (-x) (neg_pos.mpr hx)
   rw [neg_neg] at h
   rw [neg_sq]
-  exact sub_lt_sub_left (Real.log_lt_log (maierSaupe_angularZ_pos_of_field x) h) _
+  exact sub_lt_sub_left (Real.log_lt_log (maierSaupeAngularZ_pos x) h) _
 
 /-- Coexistence is global over signed uniaxial fields, and no negative field minimizes there. -/
 theorem maierSaupe_signed_uniaxial_coexistence :

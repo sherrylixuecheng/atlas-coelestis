@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # GR-20 · Gravitational redshift in a static spacetime and the Shapiro time delay
@@ -49,10 +51,11 @@ sides. GR-20.6: `log(x + √(x² + b²))` is an antiderivative of `1/√(x² + b
 equation and light bending; the Killing-vector formulation of staticity (we use adapted
 coordinates directly); moving emitters or receivers (Doppler terms); the exact (all-orders)
 Shapiro delay, the conversion of coordinate time to the proper time of the Earth clock, and the
-second-order corrections; the derivation of the linearised metric from the Schwarzschild solution;
-the Pound–Rebka and radar-echo experiments themselves.
+second-order corrections; the identification of the isotropic chart of GR-20.8 with the
+Schwarzschild manifold of GR-07 (only the metric coefficients are transformed); the bending of the
+ray in GR-20.11–GR-20.13 (the ray is taken straight); the Pound–Rebka and radar-echo experiments themselves.
 
-Catalogue: GR-20.1–GR-20.7.
+Catalogue: GR-20.1–GR-20.13.
 -/
 
 namespace Coelestis.GeneralRelativity
@@ -313,5 +316,290 @@ theorem shapiro_delay (M b r₁ r₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b) (hb₁ :
   refine mul_le_mul_of_nonneg_left ?_ (by linarith)
   exact (abs_add_le _ _).trans
     (add_le_add (log_half_add_bound b r₁ hb hb₁) (log_half_add_bound b r₂ hb hb₂))
+
+-- ==== appended: R-GR09-GR20-NE07 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## GR-20.8–GR-20.12 · Weak-field metric derived from Schwarzschild in isotropic coordinates -/
+
+/-- Areal (Schwarzschild) radius `r = ρ (1 + M/(2ρ))²` of the isotropic radius `ρ`. -/
+noncomputable def isotropicArealRadius (M ρ : ℝ) : ℝ := ρ * (1 + M / (2 * ρ)) ^ 2
+
+/-- Lapse factor `−g_tt = ((1 − M/(2ρ))/(1 + M/(2ρ)))²` of the Schwarzschild metric in isotropic
+coordinates. -/
+noncomputable def isotropicLapse (M ρ : ℝ) : ℝ := ((1 - M / (2 * ρ)) / (1 + M / (2 * ρ))) ^ 2
+
+/-- Conformal factor `(1 + M/(2ρ))⁴` of the spatial metric of Schwarzschild in isotropic
+coordinates, `(1 + M/(2ρ))⁴ |dx|²`. -/
+noncomputable def isotropicConformal (M ρ : ℝ) : ℝ := (1 + M / (2 * ρ)) ^ 4
+
+/-- Light-cone speed `dt/dl = √((1 + M/(2ρ))⁴ / ((1 − M/(2ρ))/(1 + M/(2ρ)))²)` of the
+Schwarzschild metric in isotropic coordinates (coordinate time per unit Euclidean length). -/
+noncomputable def isotropicSpeed (M ρ : ℝ) : ℝ := √(isotropicConformal M ρ / isotropicLapse M ρ)
+
+/-- **GR-20.8.** Schwarzschild in isotropic coordinates. With `r(ρ) = ρ (1 + M/(2ρ))²`, `ρ > 0`,
+`M ≥ 0`: `1 − 2M/r = ((1 − M/(2ρ))/(1 + M/(2ρ)))²`, `dr/dρ = (1 − M/(2ρ))(1 + M/(2ρ))`,
+`(dr/dρ)² = (1 + M/(2ρ))⁴ (1 − 2M/r)` and `r² = (1 + M/(2ρ))⁴ ρ²`. Hence
+`−(1 − 2M/r) dt² + dr²/(1 − 2M/r) + r² dΩ²` becomes
+`−((1 − M/(2ρ))/(1 + M/(2ρ)))² dt² + (1 + M/(2ρ))⁴ (dρ² + ρ² dΩ²)`. -/
+theorem isotropic_schwarzschild (M ρ : ℝ) (hM : 0 ≤ M) (hρ : 0 < ρ) :
+    1 - 2 * M / isotropicArealRadius M ρ = isotropicLapse M ρ ∧
+      HasDerivAt (isotropicArealRadius M) ((1 - M / (2 * ρ)) * (1 + M / (2 * ρ))) ρ ∧
+      ((1 - M / (2 * ρ)) * (1 + M / (2 * ρ))) ^ 2 =
+        isotropicConformal M ρ * (1 - 2 * M / isotropicArealRadius M ρ) ∧
+      isotropicArealRadius M ρ ^ 2 = isotropicConformal M ρ * ρ ^ 2 := by
+  have hu : 0 < 1 + M / (2 * ρ) := by positivity
+  have hr : 0 < isotropicArealRadius M ρ := by unfold isotropicArealRadius; positivity
+  have h1 : 1 - 2 * M / isotropicArealRadius M ρ = isotropicLapse M ρ := by
+    unfold isotropicArealRadius isotropicLapse
+    field_simp
+    ring
+  refine ⟨h1, ?_, ?_, ?_⟩
+  · have h := (hasDerivAt_id' ρ).mul (((hasDerivAt_const ρ (1 : ℝ)).add
+      ((hasDerivAt_const ρ M).div ((hasDerivAt_id' ρ).const_mul 2) (by positivity))).pow 2)
+    unfold isotropicArealRadius
+    convert h using 1
+    simp only [Pi.add_apply, Pi.div_apply, Pi.pow_apply, Nat.cast_ofNat]
+    have hρ0 : ρ ≠ 0 := hρ.ne'
+    norm_num
+    field_simp
+    ring
+  · rw [h1]
+    unfold isotropicConformal isotropicLapse
+    field_simp
+  · unfold isotropicArealRadius isotropicConformal
+    ring
+
+/-- **GR-20.9.** The isotropic Schwarzschild coefficients agree with the weak-field metric
+`−(1 − 2M/ρ) dt² + (1 + 2M/ρ)|dx|²` up to `3M²/ρ²` when `0 ≤ M` and `4M ≤ ρ`:
+`0 ≤ −g_tt − (1 − 2M/ρ) ≤ 3M²/ρ²` and `0 ≤ (1 + M/(2ρ))⁴ − (1 + 2M/ρ) ≤ 3M²/ρ²`. -/
+theorem isotropic_weakField_bounds (M ρ : ℝ) (hM : 0 ≤ M) (hρ : 0 < ρ) (hFar : 4 * M ≤ ρ) :
+    (0 ≤ isotropicLapse M ρ - (1 - 2 * M / ρ) ∧
+      isotropicLapse M ρ - (1 - 2 * M / ρ) ≤ 3 * M ^ 2 / ρ ^ 2) ∧
+    (0 ≤ isotropicConformal M ρ - (1 + 2 * M / ρ) ∧
+      isotropicConformal M ρ - (1 + 2 * M / ρ) ≤ 3 * M ^ 2 / ρ ^ 2) := by
+  set u := M / (2 * ρ) with hu
+  have hu0 : 0 ≤ u := by positivity
+  have hu1 : u ≤ 1 / 8 := by rw [hu, div_le_iff₀ (by positivity)]; linarith
+  have h2 : 2 * M / ρ = 4 * u := by rw [hu]; field_simp; ring
+  have h3 : 3 * M ^ 2 / ρ ^ 2 = 12 * u ^ 2 := by rw [hu]; field_simp; ring
+  have hpos : 0 < 1 + u := by linarith
+  have hlapse : isotropicLapse M ρ - (1 - 4 * u) = (8 * u ^ 2 + 4 * u ^ 3) / (1 + u) ^ 2 := by
+    unfold isotropicLapse
+    rw [← hu]
+    field_simp
+    ring
+  unfold isotropicConformal
+  rw [h2, h3, ← hu, hlapse]
+  refine ⟨⟨by positivity, ?_⟩, ⟨by nlinarith [pow_nonneg hu0 3, pow_nonneg hu0 4], ?_⟩⟩
+  · rw [div_le_iff₀ (by positivity)]
+    nlinarith [pow_nonneg hu0 3, pow_nonneg hu0 4, mul_nonneg hu0 hu0]
+  · nlinarith [pow_nonneg hu0 3, pow_nonneg hu0 4, mul_nonneg hu0 hu0]
+
+private lemma isotropicSpeed_eq (M ρ : ℝ) (hM : 0 ≤ M) (hρ : 0 < ρ) (hFar : 4 * M ≤ ρ) :
+    isotropicSpeed M ρ = (1 + M / (2 * ρ)) ^ 3 / (1 - M / (2 * ρ)) := by
+  set u := M / (2 * ρ) with hu
+  have hu0 : 0 ≤ u := by positivity
+  have hu1 : u ≤ 1 / 8 := by rw [hu, div_le_iff₀ (by positivity)]; linarith
+  have hd : 0 < 1 - u := by linarith
+  have hp : 0 < 1 + u := by linarith
+  unfold isotropicSpeed isotropicConformal isotropicLapse
+  rw [← hu]
+  have : (1 + u) ^ 4 / ((1 - u) / (1 + u)) ^ 2 = ((1 + u) ^ 3 / (1 - u)) ^ 2 := by
+    field_simp
+  rw [this, Real.sqrt_sq (by positivity)]
+
+/-- **GR-20.10.** Light-cone speed of Schwarzschild in isotropic coordinates:
+`dt/dl = (1 + M/(2ρ))³/(1 − M/(2ρ))`, which equals the weak-field `1 + 2M/ρ` up to `3M²/ρ²` for
+`0 ≤ M`, `4M ≤ ρ`. -/
+theorem isotropicSpeed_firstOrder (M ρ : ℝ) (hM : 0 ≤ M) (hρ : 0 < ρ) (hFar : 4 * M ≤ ρ) :
+    isotropicSpeed M ρ = (1 + M / (2 * ρ)) ^ 3 / (1 - M / (2 * ρ)) ∧
+      0 ≤ isotropicSpeed M ρ - (1 + 2 * M / ρ) ∧
+      isotropicSpeed M ρ - (1 + 2 * M / ρ) ≤ 3 * M ^ 2 / ρ ^ 2 := by
+  rw [isotropicSpeed_eq M ρ hM hρ hFar]
+  refine ⟨rfl, ?_⟩
+  set u := M / (2 * ρ) with hu
+  have hu0 : 0 ≤ u := by positivity
+  have hu1 : u ≤ 1 / 8 := by rw [hu, div_le_iff₀ (by positivity)]; linarith
+  have h2 : 2 * M / ρ = 4 * u := by rw [hu]; field_simp; ring
+  have h3 : 3 * M ^ 2 / ρ ^ 2 = 12 * u ^ 2 := by rw [hu]; field_simp; ring
+  have hd : 0 < 1 - u := by linarith
+  have hdiff : (1 + u) ^ 3 / (1 - u) - (1 + 4 * u) = (7 * u ^ 2 + u ^ 3) / (1 - u) := by
+    field_simp
+    ring
+  rw [h2, h3, hdiff]
+  refine ⟨by positivity, ?_⟩
+  rw [div_le_iff₀ hd]
+  nlinarith [pow_nonneg hu0 3, mul_nonneg hu0 hu0]
+
+/-- One-way coordinate travel time along the straight line at impact parameter `b`, from
+`x = −x₁` to `x = x₂`, in the Schwarzschild metric in isotropic coordinates (mass at the origin,
+isotropic distance `√(x² + b²)`): `∫ (dt/dl) dx`. -/
+noncomputable def shapiroOneWayIsotropic (M b x₁ x₂ : ℝ) : ℝ :=
+  ∫ x in (-x₁)..x₂, isotropicSpeed M √(x ^ 2 + b ^ 2)
+
+/-- Round-trip excess over the flat time `2 (x₁ + x₂)` in the isotropic Schwarzschild metric. -/
+noncomputable def shapiroExcessIsotropic (M b x₁ x₂ : ℝ) : ℝ :=
+  2 * (shapiroOneWayIsotropic M b x₁ x₂ - (x₁ + x₂))
+
+private lemma isoSqrt_pos (x b : ℝ) (hb : 0 < b) : 0 < √(x ^ 2 + b ^ 2) :=
+  Real.sqrt_pos.2 (by positivity)
+
+private lemma isoSqrt_ge (x b : ℝ) (hb : 0 < b) : b ≤ √(x ^ 2 + b ^ 2) := by
+  calc b = √(b ^ 2) := (Real.sqrt_sq hb.le).symm
+    _ ≤ √(x ^ 2 + b ^ 2) := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg x])
+
+private lemma isoSpeed_continuousOn (M b : ℝ) (hM : 0 ≤ M) (hb : 0 < b) (hFar : 4 * M ≤ b)
+    (s : Set ℝ) :
+    ContinuousOn (fun x => isotropicSpeed M √(x ^ 2 + b ^ 2)) s := by
+  have heq : (fun x => isotropicSpeed M √(x ^ 2 + b ^ 2)) = fun x =>
+      (1 + M / (2 * √(x ^ 2 + b ^ 2))) ^ 3 / (1 - M / (2 * √(x ^ 2 + b ^ 2))) := by
+    funext x
+    exact isotropicSpeed_eq M _ hM (isoSqrt_pos x b hb) (hFar.trans (isoSqrt_ge x b hb))
+  rw [heq]
+  have hs : Continuous fun x : ℝ => √(x ^ 2 + b ^ 2) := by fun_prop
+  refine Continuous.continuousOn (Continuous.div ?_ ?_ ?_)
+  · exact (continuous_const.add (continuous_const.div (continuous_const.mul hs)
+      (fun x => (mul_pos two_pos (isoSqrt_pos x b hb)).ne'))).pow 3
+  · exact continuous_const.sub (continuous_const.div (continuous_const.mul hs)
+      (fun x => (mul_pos two_pos (isoSqrt_pos x b hb)).ne'))
+  · intro x
+    have hρ := isoSqrt_pos x b hb
+    have hge := isoSqrt_ge x b hb
+    have : M / (2 * √(x ^ 2 + b ^ 2)) ≤ 1 / 8 := by
+      rw [div_le_iff₀ (by positivity)]; linarith
+    have hpos : 0 < 1 - M / (2 * √(x ^ 2 + b ^ 2)) := by linarith
+    exact hpos.ne'
+
+private lemma integral_inv_sq_add_le (b x₁ x₂ : ℝ) (hb : 0 < b) :
+    ∫ x in (-x₁)..x₂, 1 / (x ^ 2 + b ^ 2) ≤ π / b := by
+  have hderiv : ∀ x ∈ Set.uIcc (-x₁) x₂,
+      HasDerivAt (fun x => Real.arctan (x / b) / b) (1 / (x ^ 2 + b ^ 2)) x := by
+    intro x _
+    have h : HasDerivAt (fun x => Real.arctan (x / b) / b)
+        (1 / (1 + (x / b) ^ 2) * (1 / b) / b) x :=
+      (((hasDerivAt_id' x).div_const b).arctan).div_const b
+    convert h using 1
+    field_simp
+    ring
+  have hcont : ContinuousOn (fun x : ℝ => 1 / (x ^ 2 + b ^ 2)) (Set.uIcc (-x₁) x₂) :=
+    (Continuous.div continuous_const (by fun_prop : Continuous fun x : ℝ => x ^ 2 + b ^ 2)
+      (fun x => by positivity)).continuousOn
+  rw [integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable, ← sub_div,
+    div_le_div_iff_of_pos_right hb]
+  linarith [Real.arctan_lt_pi_div_two (x₂ / b), Real.neg_pi_div_two_lt_arctan (-x₁ / b)]
+
+/-- **GR-20.11.** The exact straight-line travel time in Schwarzschild (isotropic coordinates)
+exceeds the first-order weak-field time `shapiroOneWay` by at least `0` and at most `3π M²/b`,
+for `0 ≤ M`, `4M ≤ b` and `−x₁ ≤ x₂`. -/
+theorem shapiroOneWayIsotropic_firstOrder (M b x₁ x₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b)
+    (hFar : 4 * M ≤ b) (hx : -x₁ ≤ x₂) :
+    0 ≤ shapiroOneWayIsotropic M b x₁ x₂ - shapiroOneWay M b x₁ x₂ ∧
+      shapiroOneWayIsotropic M b x₁ x₂ - shapiroOneWay M b x₁ x₂ ≤ 3 * π * M ^ 2 / b := by
+  have hiso : IntervalIntegrable (fun x => isotropicSpeed M √(x ^ 2 + b ^ 2)) volume (-x₁) x₂ :=
+    (isoSpeed_continuousOn M b hM hb hFar _).intervalIntegrable
+  have hfirst : IntervalIntegrable (fun x : ℝ => 1 + 2 * M / √(x ^ 2 + b ^ 2)) volume (-x₁) x₂ :=
+    (continuous_const.add (Continuous.div continuous_const
+      (by fun_prop : Continuous fun x : ℝ => √(x ^ 2 + b ^ 2))
+      (fun x => (isoSqrt_pos x b hb).ne'))).continuousOn.intervalIntegrable
+  have hdiff : shapiroOneWayIsotropic M b x₁ x₂ - shapiroOneWay M b x₁ x₂ =
+      ∫ x in (-x₁)..x₂, (isotropicSpeed M √(x ^ 2 + b ^ 2) - (1 + 2 * M / √(x ^ 2 + b ^ 2))) := by
+    unfold shapiroOneWayIsotropic shapiroOneWay
+    rw [integral_sub hiso hfirst]
+  have hpt : ∀ x, 0 ≤ isotropicSpeed M √(x ^ 2 + b ^ 2) - (1 + 2 * M / √(x ^ 2 + b ^ 2)) ∧
+      isotropicSpeed M √(x ^ 2 + b ^ 2) - (1 + 2 * M / √(x ^ 2 + b ^ 2)) ≤
+        3 * M ^ 2 * (1 / (x ^ 2 + b ^ 2)) := by
+    intro x
+    have h := isotropicSpeed_firstOrder M _ hM (isoSqrt_pos x b hb)
+      (hFar.trans (isoSqrt_ge x b hb))
+    have hsq : √(x ^ 2 + b ^ 2) ^ 2 = x ^ 2 + b ^ 2 := Real.sq_sqrt (by positivity)
+    rw [hsq] at h
+    refine ⟨h.2.1, h.2.2.trans (le_of_eq ?_)⟩
+    ring
+  rw [hdiff]
+  constructor
+  · exact intervalIntegral.integral_nonneg hx (fun x _ => (hpt x).1)
+  · have hbound : IntervalIntegrable (fun x : ℝ => 3 * M ^ 2 * (1 / (x ^ 2 + b ^ 2))) volume
+        (-x₁) x₂ :=
+      (continuous_const.mul (Continuous.div continuous_const
+        (by fun_prop : Continuous fun x : ℝ => x ^ 2 + b ^ 2)
+        (fun x => by positivity))).continuousOn.intervalIntegrable
+    calc ∫ x in (-x₁)..x₂, (isotropicSpeed M √(x ^ 2 + b ^ 2) - (1 + 2 * M / √(x ^ 2 + b ^ 2)))
+        ≤ ∫ x in (-x₁)..x₂, 3 * M ^ 2 * (1 / (x ^ 2 + b ^ 2)) :=
+          intervalIntegral.integral_mono_on hx (hiso.sub hfirst) hbound (fun x _ => (hpt x).2)
+      _ = 3 * M ^ 2 * ∫ x in (-x₁)..x₂, 1 / (x ^ 2 + b ^ 2) := integral_const_mul _ _
+      _ ≤ 3 * M ^ 2 * (π / b) :=
+          mul_le_mul_of_nonneg_left (integral_inv_sq_add_le b x₁ x₂ hb) (by positivity)
+      _ = 3 * π * M ^ 2 / b := by ring
+
+/-- **GR-20.12.** Shapiro round-trip delay in the Schwarzschild metric (isotropic coordinates,
+undeflected straight ray). Emitter and reflector at isotropic distances `r₁, r₂ ≥ b` with
+`0 ≤ M`, `4M ≤ b`: `|Δt_excess − 4M ln(4 r₁ r₂/b²)| ≤ 4M b² (1/r₁² + 1/r₂²) + 6π M²/b`. -/
+theorem shapiro_delay_schwarzschild (M b r₁ r₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b)
+    (hFar : 4 * M ≤ b) (hb₁ : b ≤ r₁) (hb₂ : b ≤ r₂) :
+    |shapiroExcessIsotropic M b (√(r₁ ^ 2 - b ^ 2)) (√(r₂ ^ 2 - b ^ 2)) -
+        4 * M * Real.log (4 * r₁ * r₂ / b ^ 2)| ≤
+      4 * M * (b ^ 2 / r₁ ^ 2 + b ^ 2 / r₂ ^ 2) + 6 * π * M ^ 2 / b := by
+  have hx : -√(r₁ ^ 2 - b ^ 2) ≤ √(r₂ ^ 2 - b ^ 2) := by
+    have := Real.sqrt_nonneg (r₁ ^ 2 - b ^ 2)
+    have := Real.sqrt_nonneg (r₂ ^ 2 - b ^ 2)
+    linarith
+  have h1 := shapiroOneWayIsotropic_firstOrder M b _ _ hM hb hFar hx
+  have h2 := shapiro_delay M b r₁ r₂ hM hb hb₁ hb₂
+  have hsplit : shapiroExcessIsotropic M b (√(r₁ ^ 2 - b ^ 2)) (√(r₂ ^ 2 - b ^ 2)) =
+      shapiroExcess M b (√(r₁ ^ 2 - b ^ 2)) (√(r₂ ^ 2 - b ^ 2)) +
+        2 * (shapiroOneWayIsotropic M b (√(r₁ ^ 2 - b ^ 2)) (√(r₂ ^ 2 - b ^ 2)) -
+          shapiroOneWay M b (√(r₁ ^ 2 - b ^ 2)) (√(r₂ ^ 2 - b ^ 2))) := by
+    unfold shapiroExcessIsotropic shapiroExcess
+    ring
+  have hπ : 0 ≤ 6 * π * M ^ 2 / b := by positivity
+  rw [hsplit]
+  rw [abs_le] at h2 ⊢
+  have e : 6 * π * M ^ 2 / b = 2 * (3 * π * M ^ 2 / b) := by ring
+  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
+/-- **GR-20.13.** Coordinate travel time of light along the straight line in the isotropic
+Schwarzschild metric. In the plane `(x, y)` with metric
+`−((1 − M/(2ρ))/(1 + M/(2ρ)))² dt² + (1 + M/(2ρ))⁴ (dx² + dy²)`, `ρ = √(x² + y²)`, a
+future-directed null curve whose spatial path is `λ ↦ (−x₁ + λ(x₁ + x₂), b)`, `λ ∈ [0, 1]`, has
+coordinate travel time `shapiroOneWayIsotropic M b x₁ x₂` (composition with GR-20.1). -/
+theorem isotropic_null_travelTime (M b x₁ x₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b) (hFar : 4 * M ≤ b)
+    (t t' : ℝ → ℝ)
+    (hDeriv : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt t (t' s) s)
+    (hIntegrable : IntervalIntegrable t' volume 0 1)
+    (hNull : ∀ s ∈ Set.Icc (0 : ℝ) 1,
+      -isotropicLapse M √((-x₁ + s * (x₁ + x₂)) ^ 2 + b ^ 2) * t' s ^ 2 +
+        isotropicConformal M √((-x₁ + s * (x₁ + x₂)) ^ 2 + b ^ 2) * (x₁ + x₂) ^ 2 = 0)
+    (hFuture : ∀ s ∈ Set.Icc (0 : ℝ) 1, 0 ≤ t' s) (hx : 0 ≤ x₁ + x₂) :
+    t 1 - t 0 = shapiroOneWayIsotropic M b x₁ x₂ := by
+  set L := x₁ + x₂ with hL
+  have hlapse : ∀ ρ, 0 < ρ → 4 * M ≤ ρ → 0 < isotropicLapse M ρ := by
+    intro ρ hρ hρM
+    have h := (isotropic_weakField_bounds M ρ hM hρ hρM).1.1
+    have : 2 * M / ρ ≤ 1 / 2 := by rw [div_le_iff₀ hρ]; linarith
+    linarith
+  have hT := static_null_travelTime (E := ℝ × ℝ)
+    (fun p => -isotropicLapse M √(p.1 ^ 2 + p.2 ^ 2))
+    (fun p v => isotropicConformal M √(p.1 ^ 2 + p.2 ^ 2) * (v.1 ^ 2 + v.2 ^ 2))
+    (fun s => (-x₁ + s * L, b)) (fun _ => (L, 0)) t t'
+    (fun s _ => by
+      have := hlapse _ (isoSqrt_pos (-x₁ + s * L) b hb)
+        (hFar.trans (isoSqrt_ge (-x₁ + s * L) b hb))
+      simpa using this)
+    hDeriv hIntegrable (fun s hs => by simpa using hNull s hs) hFuture
+  rw [hT]
+  have hint : ∀ s : ℝ, √(isotropicConformal M √((-x₁ + s * L) ^ 2 + b ^ 2) * (L ^ 2 + 0 ^ 2) /
+      -(-isotropicLapse M √((-x₁ + s * L) ^ 2 + b ^ 2))) =
+      L * isotropicSpeed M √((L * s + -x₁) ^ 2 + b ^ 2) := by
+    intro s
+    rw [neg_neg, show (L ^ 2 + 0 ^ 2 : ℝ) = L ^ 2 by ring, mul_comm _ (L ^ 2), mul_div_assoc,
+      Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hx, isotropicSpeed,
+      show -x₁ + s * L = L * s + -x₁ by ring]
+  simp only [hint]
+  rw [intervalIntegral.integral_const_mul]
+  have hsub := intervalIntegral.mul_integral_comp_mul_add (a := 0) (b := 1)
+    (f := fun y => isotropicSpeed M √(y ^ 2 + b ^ 2)) L (-x₁)
+  rw [hsub]
+  unfold shapiroOneWayIsotropic
+  congr 1 <;> ring
 
 end Coelestis.GeneralRelativity

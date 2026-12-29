@@ -114,37 +114,22 @@ class MonitorTests(unittest.TestCase):
             result = monitor.run(gh, baseline, root / "state.json", root / "out.json")
             self.assertEqual([e["repository"] for e in result["events"]], ["null/library"])
 
-    def test_search_cap_aborts_without_writing_state_or_output(self):
-        class Capped(FakeGitHub):
-            def search_repositories(self, query):
-                raise monitor.GitHubError("search query exceeds GitHub 1,000-result cap")
-
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            baseline = self.fixture(root)
-            state, output = root / "state.json", root / "out.json"
-            state.write_text('{"schema":1,"repositories":{}}', encoding="utf-8")
-            output.write_text("previous", encoding="utf-8")
-            with self.assertRaises(monitor.GitHubError):
-                monitor.run(Capped([], {}), baseline, state, output)
-            self.assertEqual(state.read_text(), '{"schema":1,"repositories":{}}')
-            self.assertEqual(output.read_text(), "previous")
-
-    def test_api_failure_does_not_replace_state_or_output(self):
-        class Broken(FakeGitHub):
-            def search_repositories(self, query):
-                raise monitor.GitHubError("network down")
-
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            baseline = self.fixture(root)
-            state, output = root / "state.json", root / "out.json"
-            state.write_text('{"schema":1,"repositories":{}}', encoding="utf-8")
-            output.write_text("previous", encoding="utf-8")
-            with self.assertRaises(monitor.GitHubError):
-                monitor.run(Broken([], {}), baseline, state, output)
-            self.assertEqual(state.read_text(), '{"schema":1,"repositories":{}}')
-            self.assertEqual(output.read_text(), "previous")
+    def test_search_failures_preserve_state_and_output(self):
+        for message, response in (
+            ("1,000-result cap", SimpleNamespace(returncode=0, stdout='{"total_count":1001,"items":[]}')),
+            ("network down", SimpleNamespace(returncode=1, stderr="network down")),
+        ):
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                baseline = self.fixture(root)
+                state, output = root / "state.json", root / "out.json"
+                state.write_text('{"schema":1,"repositories":{}}', encoding="utf-8")
+                output.write_text("previous", encoding="utf-8")
+                with patch.object(monitor.subprocess, "run", return_value=response):
+                    with self.assertRaisesRegex(monitor.GitHubError, message):
+                        monitor.run(monitor.GitHub(), baseline, state, output)
+                self.assertEqual(state.read_text(), '{"schema":1,"repositories":{}}')
+                self.assertEqual(output.read_text(), "previous")
 
     def test_invalid_state_fails_closed(self):
         with tempfile.TemporaryDirectory() as td:

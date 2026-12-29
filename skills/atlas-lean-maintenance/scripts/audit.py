@@ -33,6 +33,9 @@ def audit(groups, graph, version, top):
             if tid in theories:
                 raise ValueError(f"duplicate theory {tid}")
             theories[tid] = theory
+            status = theory["status"]
+            has_proof = (status == "proved" or status.startswith("imported")
+                         or (status == "proved-partial" and "module" in theory))
             for p in theory.get("propositions", []):
                 if p.get("retired"):
                     continue
@@ -41,7 +44,7 @@ def audit(groups, graph, version, top):
                     raise ValueError(f"duplicate proposition {pid}")
                 props[pid] = p
                 directions[pid] = group["direction"]
-                if (theory["status"] == "proved" or theory["status"].startswith("imported")) and p.get("kind") != "statement":
+                if has_proof and p.get("kind") != "statement":
                     roots[pid] = p["lean"]
     if not theories:
         raise ValueError("empty catalogue")

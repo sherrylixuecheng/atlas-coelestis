@@ -1,6 +1,9 @@
 import Stoodfast.Fields.Nuclear.AlphaDecay
+
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
 import Mathlib.Tactic
 
 /-!
@@ -24,7 +27,7 @@ Proof sketch: `−b B(r/b)` is an antiderivative of the integrand on the open in
 `φ = arcsin √x` the deficit is `φ + sin φ cos φ`; two functions of `φ` with derivatives
 `2 cos φ (1 − cos φ)` and `2 cos² φ (1 − cos φ)` give the bounds.
 
-Catalogue id: NP-02. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: NP-02. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -33,121 +36,127 @@ namespace Coelestis.NuclearPhysics
 
 open Stoodfast.Fields.Nuclear.AlphaDecay Set MeasureTheory
 
-private theorem nonneg_of_deriv_nonneg {f f' : ℝ → ℝ} {y : ℝ} (hy : 0 ≤ y) (h₀ : f 0 = 0)
-    (hf : ∀ t, HasDerivAt f (f' t) t) (hf' : ∀ t ∈ Ioo 0 y, 0 ≤ f' t) : 0 ≤ f y := by
-  have hMono : MonotoneOn f (Icc 0 y) := by
-    refine monotoneOn_of_deriv_nonneg (convex_Icc 0 y)
-      (fun t _ => (hf t).continuousAt.continuousWithinAt)
-      (fun t _ => (hf t).differentiableAt.differentiableWithinAt) (fun t ht => ?_)
-    rw [interior_Icc] at ht
-    rw [(hf t).deriv]
-    exact hf' t ht
-  have h := hMono (left_mem_Icc.mpr hy) (right_mem_Icc.mpr hy) hy
-  rwa [h₀] at h
+private lemma gamowDeficit_hasDerivAt {s : ℝ} (h0 : -1 < s) (h1 : s < 1) :
+    HasDerivAt (fun u => Real.arcsin u + u * Real.sqrt (1 - u ^ 2))
+      (2 * Real.sqrt (1 - s ^ 2)) s := by
+  have hs : 0 < 1 - s ^ 2 := by nlinarith [mul_pos (by linarith : 0 < 1 - s) (by linarith : 0 < 1 + s)]
+  have hSqrt : 0 < Real.sqrt (1 - s ^ 2) := Real.sqrt_pos.mpr hs
+  have hd := ((hasDerivAt_const s (1 : ℝ)).sub ((hasDerivAt_id s).pow 2)).sqrt hs.ne'
+  convert (Real.hasDerivAt_arcsin (ne_of_gt h0) h1.ne).add ((hasDerivAt_id s).mul hd) using 1
+  · rfl
+  · simp only [id_eq, Nat.cast_ofNat, Pi.sub_apply, Pi.pow_apply, Nat.reduceSub, pow_one, mul_one]
+    field_simp [hSqrt.ne']
+    nlinarith only [Real.sq_sqrt hs.le,
+      congrArg (fun t : ℝ => t * Real.sqrt (1 - s ^ 2)) (Real.sq_sqrt hs.le)]
+
+private lemma gamowDeficit_eq {x : ℝ} (hx : 0 ≤ x) :
+    Real.pi / 2 - bracket x = Real.arcsin (Real.sqrt x) +
+      Real.sqrt x * Real.sqrt (1 - (Real.sqrt x) ^ 2) := by
+  rw [Real.sq_sqrt hx, ← Real.sqrt_mul hx]
+  unfold bracket Real.arccos
+  ring
+
 
 /-- Cubic remainder bounds for the deficit of the Gamow bracket on the whole unit interval. -/
 theorem gamow_bracket_cubic_bounds {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1) :
     2 * Real.sqrt x - 2 / 3 * (x * Real.sqrt x) ≤ Real.pi / 2 - bracket x ∧
       Real.pi / 2 - bracket x ≤ 2 * Real.sqrt x := by
-  have hy0 : 0 ≤ Real.sqrt x := Real.sqrt_nonneg x
-  have hy1 : Real.sqrt x ≤ 1 := Real.sqrt_le_iff.mpr ⟨by norm_num, by linarith⟩
-  have hySq : Real.sqrt x ^ 2 = x := Real.sq_sqrt hx
-  set φ := Real.arcsin (Real.sqrt x) with hφ
-  have hφ0 : 0 ≤ φ := Real.arcsin_nonneg.mpr hy0
-  have hφ1 : φ ≤ Real.pi / 2 := Real.arcsin_le_pi_div_two _
-  have hSin : Real.sin φ = Real.sqrt x := Real.sin_arcsin (by linarith) hy1
-  have hCos : Real.cos φ = Real.sqrt (1 - x) := by rw [hφ, Real.cos_arcsin, hySq]
-  have hDeficit : Real.pi / 2 - bracket x = φ + Real.sin φ * Real.cos φ := by
-    unfold bracket
-    rw [Real.arccos_eq_pi_div_two_sub_arcsin, Real.sqrt_mul hx, hSin, hCos]
-    ring
-  have hCosRange : ∀ t ∈ Ioo 0 φ, 0 ≤ Real.cos t := fun t ht =>
-    Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [ht.1, Real.pi_pos])
-      (by linarith [ht.2])
-  have hUpper : 0 ≤ 2 * Real.sin φ - (φ + Real.sin φ * Real.cos φ) := by
-    refine nonneg_of_deriv_nonneg
-      (f := fun t => 2 * Real.sin t - (t + Real.sin t * Real.cos t))
-      (f' := fun t => 2 * Real.cos t * (1 - Real.cos t)) hφ0 (by simp) (fun t => ?_)
-      (fun t ht => ?_)
-    · have h := ((Real.hasDerivAt_sin t).const_mul 2).fun_sub
-        ((hasDerivAt_id' t).fun_add ((Real.hasDerivAt_sin t).fun_mul (Real.hasDerivAt_cos t)))
-      refine h.congr_deriv ?_
-      linear_combination Real.sin_sq_add_cos_sq t
-    · exact mul_nonneg (mul_nonneg (by norm_num) (hCosRange t ht))
-        (sub_nonneg.mpr (Real.cos_le_one t))
-  have hLower : 0 ≤ (φ + Real.sin φ * Real.cos φ) -
-      (2 * Real.sin φ - 2 / 3 * Real.sin φ ^ 3) := by
-    refine nonneg_of_deriv_nonneg
-      (f := fun t => (t + Real.sin t * Real.cos t) - (2 * Real.sin t - 2 / 3 * Real.sin t ^ 3))
-      (f' := fun t => 2 * Real.cos t ^ 2 * (1 - Real.cos t)) hφ0 (by simp) (fun t => ?_)
-      (fun t _ => ?_)
-    · have h := ((hasDerivAt_id' t).fun_add
-        ((Real.hasDerivAt_sin t).fun_mul (Real.hasDerivAt_cos t))).fun_sub
-        (((Real.hasDerivAt_sin t).const_mul 2).fun_sub
-          (((Real.hasDerivAt_sin t).fun_pow 3).const_mul (2 / 3)))
-      refine h.congr_deriv ?_
-      simp only [Nat.cast_ofNat, Nat.reduceSub]
-      linear_combination (2 * Real.cos t - 1) * Real.sin_sq_add_cos_sq t
-    · exact mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg _))
-        (sub_nonneg.mpr (Real.cos_le_one t))
-  have hCube : Real.sin φ ^ 3 = x * Real.sqrt x := by
-    rw [hSin, pow_succ, hySq]
-  rw [hDeficit]
-  rw [hCube] at hLower
-  rw [hSin] at hUpper hLower ⊢
-  exact ⟨by linarith, by linarith⟩
+  let s := Real.sqrt x
+  have hs0 : 0 ≤ s := Real.sqrt_nonneg _
+  have hs1 : s ≤ 1 := Real.sqrt_le_one.mpr hx'
+  let F (u : ℝ) := Real.arcsin u + u * Real.sqrt (1 - u ^ 2)
+  have hF : Continuous F := by unfold F; fun_prop
+  have hD (u : ℝ) (hu : u ∈ Ioo 0 1) :
+      HasDerivAt F (2 * Real.sqrt (1 - u ^ 2)) u :=
+    gamowDeficit_hasDerivAt (by linarith [hu.1]) hu.2
+  have hSqrt (u : ℝ) (hu : u ∈ Ioo 0 1) :
+      1 - u ^ 2 ≤ Real.sqrt (1 - u ^ 2) ∧ Real.sqrt (1 - u ^ 2) ≤ 1 := by
+    have hu0 : 0 ≤ 1 - u ^ 2 := by
+      have h1 : 0 ≤ 1 - u := by linarith [hu.2]
+      have h2 : 0 ≤ 1 + u := by linarith [hu.1]
+      nlinarith [mul_nonneg h1 h2]
+    refine ⟨?_, Real.sqrt_le_one.mpr (by linarith [sq_nonneg u])⟩
+    have h : (1 - u ^ 2) ^ 2 ≤ 1 - u ^ 2 := by
+      nlinarith [mul_nonneg hu0 (sq_nonneg u)]
+    simpa [Real.sqrt_sq_eq_abs, abs_of_nonneg hu0] using Real.sqrt_le_sqrt h
+  have hLowD (u : ℝ) (hu : u ∈ Ioo 0 1) :
+      HasDerivAt (fun z => F z - (2 * z - 2 / 3 * z ^ 3))
+        (2 * Real.sqrt (1 - u ^ 2) - (2 - 2 * u ^ 2)) u := by
+    convert (hD u hu).sub (((hasDerivAt_id u).const_mul (2 : ℝ)).sub
+      (((hasDerivAt_id u).pow 3).const_mul (2 / 3 : ℝ))) using 1
+    · rfl
+    · simp only [id_eq, Nat.cast_ofNat, Nat.reduceSub, mul_one]
+      ring
+  have hUpperD (u : ℝ) (hu : u ∈ Ioo 0 1) :
+      HasDerivAt (fun z => 2 * z - F z) (2 - 2 * Real.sqrt (1 - u ^ 2)) u := by
+    change HasDerivAt ((fun z : ℝ => 2 * z) - F) _ u
+    simpa only [id_eq, mul_one] using ((hasDerivAt_id u).const_mul (2 : ℝ)).sub (hD u hu)
+  have hLow : MonotoneOn (fun z => F z - (2 * z - 2 / 3 * z ^ 3)) (Icc 0 1) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Icc _ _) (Continuous.continuousOn (by fun_prop))
+    · rw [interior_Icc]
+      exact fun u hu => (hLowD u hu).differentiableAt.differentiableWithinAt
+    · rw [interior_Icc]
+      intro u hu
+      rw [(hLowD u hu).deriv]
+      linarith [(hSqrt u hu).1]
+  have hUpper : MonotoneOn (fun z => 2 * z - F z) (Icc 0 1) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Icc _ _) (Continuous.continuousOn (by fun_prop))
+    · rw [interior_Icc]
+      exact fun u hu => (hUpperD u hu).differentiableAt.differentiableWithinAt
+    · rw [interior_Icc]
+      intro u hu
+      rw [(hUpperD u hu).deriv]
+      linarith [(hSqrt u hu).2]
+  have hF0 : F 0 = 0 := by simp [F]
+  have hlo := hLow (show (0 : ℝ) ∈ Icc 0 1 from ⟨le_rfl, zero_le_one⟩) ⟨hs0, hs1⟩ hs0
+  have hhi := hUpper (show (0 : ℝ) ∈ Icc 0 1 from ⟨le_rfl, zero_le_one⟩) ⟨hs0, hs1⟩ hs0
+  have hSq : s ^ 2 = x := Real.sq_sqrt hx
+  rw [gamowDeficit_eq hx]
+  change 2 * s - 2 / 3 * (x * s) ≤ F s ∧ F s ≤ 2 * s
+  have hCube : s ^ 3 = x * s := by rw [pow_succ, hSq]
+  norm_num [hF0, hCube] at hlo hhi
+  constructor <;> linarith
 
 /-- The Coulomb-barrier action integral from the nuclear radius to the turning point. -/
 theorem gamow_barrier_integral {R b : ℝ} (hR : 0 < R) (hRb : R ≤ b) :
     (∫ r in R..b, Real.sqrt (b / r - 1)) = b * bracket (R / b) := by
   have hb : 0 < b := hR.trans_le hRb
-  have hCont : ContinuousOn (fun r : ℝ => Real.sqrt (b / r - 1)) (Icc R b) := by
-    refine Real.continuous_sqrt.comp_continuousOn (ContinuousOn.sub ?_ continuousOn_const)
-    exact continuousOn_const.div continuousOn_id (fun r hr => (hR.trans_le hr.1).ne')
-  have hAnti : ContinuousOn (fun r : ℝ => -(b * bracket (r / b))) (Icc R b) :=
-    ((continuous_const.mul (bracket_continuous.comp (continuous_id.div_const b))).neg).continuousOn
-  have hDer : ∀ r ∈ Ioo R b,
-      HasDerivAt (fun r : ℝ => -(b * bracket (r / b))) (Real.sqrt (b / r - 1)) r := by
-    intro r hr
-    have hr0 : 0 < r := hR.trans hr.1
-    set x := r / b with hx
-    have hx0 : 0 < x := div_pos hr0 hb
-    have hx1 : x < 1 := (div_lt_one hb).mpr hr.2
-    set p := Real.sqrt x with hp
-    set q := Real.sqrt (1 - x) with hq
-    have hp0 : 0 < p := Real.sqrt_pos.mpr hx0
-    have hq0 : 0 < q := Real.sqrt_pos.mpr (by linarith)
-    have hp2 : p ^ 2 = x := Real.sq_sqrt hx0.le
-    have hq2 : q ^ 2 = 1 - x := Real.sq_sqrt (by linarith)
-    have hp1 : p < 1 := by nlinarith
-    have hInner : HasDerivAt (fun y : ℝ => y * (1 - y)) (1 - 2 * x) x := by
-      have h := (hasDerivAt_id' x).fun_mul ((hasDerivAt_id' x).const_sub 1)
-      exact h.congr_deriv (by ring)
-    have hProd : Real.sqrt (x * (1 - x)) = p * q := Real.sqrt_mul hx0.le (1 - x)
-    have hRoot := hInner.sqrt (mul_pos hx0 (by linarith)).ne'
-    have hArc := (Real.hasDerivAt_arccos (x := p) (show (-1 : ℝ) < p by linarith).ne' hp1.ne).comp x
-      (Real.hasDerivAt_sqrt hx0.ne')
-    have hBracket : HasDerivAt bracket (-(q / p)) x := by
-      have h := hArc.sub hRoot
-      refine HasDerivAt.congr_deriv (f := bracket) h ?_
-      rw [hProd, hp2, ← hq, ← hp]
-      field_simp
-      nlinarith [hp2, hq2]
-    have hScale : HasDerivAt (fun s : ℝ => s / b) (1 / b) r := (hasDerivAt_id' r).div_const b
-    have hTotal := ((hBracket.comp r hScale).const_mul b).fun_neg
-    refine HasDerivAt.congr_deriv (f := fun r : ℝ => -(b * bracket (r / b))) hTotal ?_
-    have hValue : Real.sqrt (b / r - 1) = q / p := by
-      have hArg : b / r - 1 = (1 - x) / x := by
-        rw [hx]
-        field_simp
-      rw [hArg, Real.sqrt_div (show (0 : ℝ) ≤ 1 - x by linarith), ← hq, ← hp]
-    rw [hValue]
-    have hbNe := hb.ne'
-    field_simp <;> ring
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hRb hAnti hDer
-    (hCont.intervalIntegrable_of_Icc hRb)]
-  have hOne : bracket 1 = 0 := by simp [bracket]
-  rw [div_self hb.ne', hOne]
+  let F (r : ℝ) := b * (Real.arcsin (Real.sqrt (r / b)) +
+      Real.sqrt (r / b) * Real.sqrt (1 - (Real.sqrt (r / b)) ^ 2))
+  have hCont : Continuous F := by unfold F; fun_prop
+  have hDeriv (r : ℝ) (hr : r ∈ Ioo R b) :
+      HasDerivAt F (Real.sqrt (b / r - 1)) r := by
+    have hr0 := hR.trans hr.1
+    have hRatio : 0 < r / b := div_pos hr0 hb
+    have hRatio1 : r / b < 1 := (div_lt_one hb).mpr hr.2
+    let s := Real.sqrt (r / b)
+    have hs0 : 0 < s := Real.sqrt_pos.mpr hRatio
+    have hs1 : s < 1 := by
+      apply (sq_lt_sq₀ hs0.le zero_le_one).mp
+      simpa [s, Real.sq_sqrt hRatio.le] using hRatio1
+    have hSqrt := ((hasDerivAt_id r).div_const b).sqrt hRatio.ne'
+    have hd := ((gamowDeficit_hasDerivAt (s := s) (by linarith) hs1).comp r hSqrt).const_mul b
+    convert hd using 1
+    · rfl
+    · change Real.sqrt (b / r - 1) =
+        b * (2 * Real.sqrt (1 - s ^ 2) * ((1 / b) / (2 * s)))
+      rw [show s ^ 2 = r / b from Real.sq_sqrt hRatio.le]
+      have hRat : b / r - 1 = (1 - r / b) / (r / b) := by
+        field_simp [hb.ne', hr0.ne'] <;> ring
+      rw [hRat, Real.sqrt_div (sub_nonneg.mpr hRatio1.le)]
+      change Real.sqrt (1 - r / b) / s = _
+      field_simp [hb.ne', hs0.ne'] <;> ring
+  have hIntegrable : IntervalIntegrable (fun r => Real.sqrt (b / r - 1)) volume R b := by
+    apply ContinuousOn.intervalIntegrable_of_Icc hRb
+    exact Real.continuous_sqrt.comp_continuousOn
+      ((continuousOn_const.div continuous_id.continuousOn
+        (fun r (hr : r ∈ Icc R b) => (hR.trans_le hr.1).ne')).sub continuousOn_const)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hRb hCont.continuousOn hDeriv hIntegrable]
+  have hF1 : F b = b * (Real.pi / 2) := by simp [F, hb.ne']
+  have hF0 : F R = b * (Real.pi / 2 - bracket (R / b)) := by
+    dsimp [F]
+    rw [gamowDeficit_eq (div_nonneg hR.le hb.le)]
+  rw [hF1, hF0]
   ring
 
 /-- Dimensionless prefactor `(2 √(2 μ Q) / ħ) b` of the Gamow exponent, in the upstream form. -/
@@ -164,35 +173,28 @@ theorem log_halfLife_bounds {nu mu Q hbar Zd e eps0 R G x : ℝ} (hnu : 0 < nu)
       Real.log (halfLife nu mu Q hbar Zd e eps0 R) ≤
         Real.log (Real.log 2 / nu) + G * (Real.pi / 2) - 2 * (G * Real.sqrt x) +
           G * (2 / 3 * (x * Real.sqrt x)) := by
-  have hPre : Real.log 2 / nu ≠ 0 := (div_pos (Real.log_pos one_lt_two) hnu).ne'
-  have hLog : Real.log (halfLife nu mu Q hbar Zd e eps0 R) =
-      Real.log (Real.log 2 / nu) + G * bracket x := by
+  have hBase : 0 < Real.log 2 / nu := div_pos (Real.log_pos (by norm_num)) hnu
+  have hHalf : halfLife nu mu Q hbar Zd e eps0 R =
+      (Real.log 2 / nu) * Real.exp (G * bracket x) := by
     rw [hPrefactor, hRatio]
-    change Real.log (Real.log 2 / nu * Real.exp (gamowPrefactor mu Q hbar Zd e eps0 *
-      bracket (2 * Real.pi * eps0 * Q * R / (Zd * e ^ 2)))) = _
-    rw [Real.log_mul hPre (Real.exp_pos _).ne', Real.log_exp]
-  obtain ⟨hLow, hHigh⟩ := gamow_bracket_cubic_bounds hx hx'
-  have hLow' := mul_le_mul_of_nonneg_left hLow hG
-  have hHigh' := mul_le_mul_of_nonneg_left hHigh hG
-  rw [hLog]
+    rfl
+  rw [hHalf, Real.log_mul hBase.ne' (Real.exp_pos _).ne', Real.log_exp]
+  obtain ⟨hLower, hUpper⟩ := gamow_bracket_cubic_bounds hx hx'
   constructor
-  · nlinarith [hHigh']
-  · nlinarith [hLow']
+  · nlinarith only [mul_le_mul_of_nonneg_left hUpper hG]
+  · nlinarith only [mul_le_mul_of_nonneg_left hLower hG]
 
 /-- The leading term is proportional to `Z_d / √Q`, with a coefficient free of `Q` and `R`. -/
 theorem gamow_leading_exponent {mu Q hbar eps0 : ℝ} (Zd e : ℝ) (hmu : 0 < mu) (hQ : 0 < Q)
     (hhbar : 0 < hbar) (heps : 0 < eps0) :
     gamowPrefactor mu Q hbar Zd e eps0 * (Real.pi / 2) =
       Real.sqrt (2 * mu) * e ^ 2 / (2 * eps0 * hbar) * (Zd / Real.sqrt Q) := by
-  have hRoot : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  have hSq : Real.sqrt Q * Real.sqrt Q = Q := Real.mul_self_sqrt hQ.le
-  have hSplit : Real.sqrt (2 * mu * Q) = Real.sqrt (2 * mu) * Real.sqrt Q :=
-    Real.sqrt_mul (by positivity) Q
+  have hS : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hSq : Real.sqrt Q ^ 2 = Q := Real.sq_sqrt hQ.le
   unfold gamowPrefactor
-  rw [hSplit]
-  have hπ := Real.pi_ne_zero
-  rw [show 2 * Real.pi * eps0 * Q = 2 * Real.pi * eps0 * (Real.sqrt Q * Real.sqrt Q) by rw [hSq]]
-  field_simp <;> ring
+  rw [Real.sqrt_mul (show 0 ≤ 2 * mu by positivity)]
+  field_simp [hS.ne', hhbar.ne', heps.ne', hQ.ne', Real.pi_ne_zero]
+  nlinarith [congrArg (fun α : ℝ => α * Zd * e ^ 2) hSq]
 
 /-- The next term does not depend on the decay energy `Q`. -/
 theorem gamow_radius_exponent {mu Q hbar Zd e eps0 R : ℝ} (hmu : 0 < mu) (hQ : 0 < Q)
@@ -200,29 +202,21 @@ theorem gamow_radius_exponent {mu Q hbar Zd e eps0 R : ℝ} (hmu : 0 < mu) (hQ :
     gamowPrefactor mu Q hbar Zd e eps0 *
         Real.sqrt (2 * Real.pi * eps0 * Q * R / (Zd * e ^ 2)) =
       2 / hbar * Real.sqrt (mu * Zd * e ^ 2 * R / (Real.pi * eps0)) := by
-  have hπ := Real.pi_pos
-  have heSq : 0 < e ^ 2 := by positivity
-  set k := 2 * Real.pi * eps0 * Q / (Zd * e ^ 2) with hk
-  have hkPos : 0 < k := by positivity
-  have hMerge : Real.sqrt (2 * mu * Q) * Real.sqrt (2 * Real.pi * eps0 * Q * R / (Zd * e ^ 2)) =
-      k * Real.sqrt (mu * Zd * e ^ 2 * R / (Real.pi * eps0)) := by
-    rw [← Real.sqrt_mul (show (0 : ℝ) ≤ 2 * mu * Q by positivity)]
-    rw [show 2 * mu * Q * (2 * Real.pi * eps0 * Q * R / (Zd * e ^ 2)) =
-      k ^ 2 * (mu * Zd * e ^ 2 * R / (Real.pi * eps0)) by
-        rw [hk]
-        field_simp <;> ring]
-    rw [Real.sqrt_mul (sq_nonneg k), Real.sqrt_sq hkPos.le]
-  have hPrefactor : gamowPrefactor mu Q hbar Zd e eps0 =
-      2 / hbar * Real.sqrt (2 * mu * Q) / k := by
-    unfold gamowPrefactor
-    rw [hk]
-    field_simp <;> ring
-  rw [hPrefactor]
-  calc
-    _ = 2 / hbar * (Real.sqrt (2 * mu * Q) *
-        Real.sqrt (2 * Real.pi * eps0 * Q * R / (Zd * e ^ 2))) / k := by ring
-    _ = 2 / hbar * (k * Real.sqrt (mu * Zd * e ^ 2 * R / (Real.pi * eps0))) / k := by rw [hMerge]
-    _ = _ := by
-      field_simp <;> ring
+  have he2 : 0 < e ^ 2 := sq_pos_of_ne_zero he
+  have hDen : 0 < 2 * Real.pi * eps0 * Q := by positivity
+  have hRatio : 0 ≤ 2 * Real.pi * eps0 * Q * R / (Zd * e ^ 2) := by positivity
+  have hPref : 0 ≤ Real.sqrt (2 * mu * Q) * (Zd * e ^ 2 / (2 * Real.pi * eps0 * Q)) := by positivity
+  have hSq :
+      (Real.sqrt (2 * mu * Q) * (Zd * e ^ 2 / (2 * Real.pi * eps0 * Q)) *
+        Real.sqrt (2 * Real.pi * eps0 * Q * R / (Zd * e ^ 2))) ^ 2 =
+        (Real.sqrt (mu * Zd * e ^ 2 * R / (Real.pi * eps0))) ^ 2 := by
+    simp only [mul_pow]
+    rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * mu * Q), Real.sq_sqrt hRatio,
+      Real.sq_sqrt (by positivity : 0 ≤ mu * Zd * e ^ 2 * R / (Real.pi * eps0))]
+    field_simp [hQ.ne', heps.ne', hZd.ne', he, Real.pi_ne_zero] <;> ring
+  have hCore := (sq_eq_sq₀ (mul_nonneg hPref (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)).mp hSq
+  unfold gamowPrefactor
+  rw [← hCore]
+  ring
 
 end Coelestis.NuclearPhysics

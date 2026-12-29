@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import LeanCondensedMatter.Models.KronigPenney
 
 /-!
 # Kronig–Penney band condition below the barrier top and the delta-barrier limit (CD-03)
@@ -217,5 +218,270 @@ theorem kpBelowBarrier_delta_limit_fixed_strength {α a P : ℝ} (hWell : 0 < a)
     linear_combination (-(2 * P / a)) * (mul_inv_cancel₀ hb0)
   exact kpBelowBarrier_delta_limit α a P (fun b => Real.sqrt (2 * P / (a * b) - α ^ 2))
     (fun b => b) hPos hWidth hStrength
+
+-- ==== appended: R-POOL-2 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+## CD-03 restore: transfer matrices from the Schrödinger equation and gap opening
+
+Above the barrier top (the imported parent's regime, `V0 < E`), a solution of
+`ψ'' = -q² ψ` on an interval of width `w` carries `(ψ, ψ')` across it by the
+imported `regionTransfer q w` (ODE uniqueness through the conserved quantity
+`u'² + q² u²` of the difference from the explicit sin/cos solution). Chaining
+the well and the barrier, every `C¹` solution of the piecewise-constant
+time-independent Schrödinger equation `-(ħ²/2m) ψ'' + V ψ = E ψ` across one
+cell is carried by the imported `oneCellTransfer`.
+
+Gap opening: let `θ_w = q_w w` and `θ_b = q_b b` be the well and barrier phases.
+For `V0 > 0` the closed-form discriminant at `θ_w + θ_b = nπ` equals
+`(-1)ⁿ (1 + (κ - 1) sin² θ_w)` with `κ = (q_b/q_w + q_w/q_b)/2 > 1`. So the energy
+is forbidden unless `sin θ_w = 0` (both regions hold whole half-wavelengths;
+there the gap closes). For every `n` above the threshold phase such an energy
+above the barrier exists.
+-/
+
+open Matrix
+
+open QuantumTheory.Models.KronigPenney in
+/-- **Transfer matrix from the ODE.** If `ψ` is differentiable with derivative
+`ψ'` on `[x₀, x₀ + w]`, `ψ'` is continuous there and `ψ'' = -q² ψ` inside, then
+`(ψ, ψ')` at `x₀ + w` is `regionTransfer q w` applied to `(ψ, ψ')` at `x₀`. -/
+theorem kp_regionTransfer_of_ode {q w x₀ : ℝ} (hq : q ≠ 0) (hw : 0 < w)
+    {ψ ψ' : ℝ → ℝ} (hψ : ∀ x ∈ Set.Icc x₀ (x₀ + w), HasDerivAt ψ (ψ' x) x)
+    (hψ'c : ContinuousOn ψ' (Set.Icc x₀ (x₀ + w)))
+    (hode : ∀ x ∈ Set.Ioo x₀ (x₀ + w), HasDerivAt ψ' (-q ^ 2 * ψ x) x) :
+    ![ψ (x₀ + w), ψ' (x₀ + w)] = regionTransfer q w *ᵥ ![ψ x₀, ψ' x₀] := by
+  set A := ψ x₀
+  set B := ψ' x₀
+  let φ : ℝ → ℝ := fun x => A * Real.cos (q * (x - x₀)) + B * Real.sin (q * (x - x₀)) / q
+  let φ' : ℝ → ℝ := fun x => -(A * q * Real.sin (q * (x - x₀))) + B * Real.cos (q * (x - x₀))
+  have hφ : ∀ x, HasDerivAt φ (φ' x) x := by
+    intro x
+    have hlin : HasDerivAt (fun x => q * (x - x₀)) q x := by
+      simpa using ((hasDerivAt_id x).sub_const x₀).const_mul q
+    have h := ((hlin.cos.const_mul A).add ((hlin.sin.const_mul B).div_const q))
+    convert h using 1
+    simp only [φ']
+    field_simp
+  have hφ' : ∀ x, HasDerivAt φ' (-q ^ 2 * φ x) x := by
+    intro x
+    have hlin : HasDerivAt (fun x => q * (x - x₀)) q x := by
+      simpa using ((hasDerivAt_id x).sub_const x₀).const_mul q
+    have h := ((hlin.sin.const_mul (A * q)).neg.add (hlin.cos.const_mul B))
+    convert h using 1
+    simp only [φ]
+    field_simp
+    ring
+  let F : ℝ → ℝ := fun x => (ψ' x - φ' x) ^ 2 + q ^ 2 * (ψ x - φ x) ^ 2
+  have hFc : ContinuousOn F (Set.Icc x₀ (x₀ + w)) := by
+    have hψc : ContinuousOn ψ (Set.Icc x₀ (x₀ + w)) :=
+      fun x hx => (hψ x hx).continuousAt.continuousWithinAt
+    have hφc : Continuous φ := continuous_iff_continuousAt.mpr fun x => (hφ x).continuousAt
+    have hφ'c : Continuous φ' := continuous_iff_continuousAt.mpr fun x => (hφ' x).continuousAt
+    exact ((hψ'c.sub hφ'c.continuousOn).pow 2).add
+      (continuousOn_const.mul ((hψc.sub hφc.continuousOn).pow 2))
+  have hFd : ∀ x ∈ Set.Ioo x₀ (x₀ + w), HasDerivAt F 0 x := by
+    intro x hx
+    have h1 := ((hode x hx).sub (hφ' x)).pow 2
+    have h2 := (((hψ x (Set.Ioo_subset_Icc_self hx)).sub (hφ x)).pow 2).const_mul (q ^ 2)
+    convert h1.add h2 using 1
+    simp only [Nat.cast_ofNat, Pi.sub_apply]
+    ring
+  have hF0 : F x₀ = 0 := by simp [F, φ, φ', A, B]
+  obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope F (fun _ => 0) (by linarith : x₀ < x₀ + w)
+    hFc hFd
+  have hFw : F (x₀ + w) = 0 := by
+    rw [hF0] at hslope
+    have hw' : (x₀ + w - x₀) ≠ 0 := by linarith
+    field_simp at hslope
+    linarith
+  have hq2 : 0 < q ^ 2 := by positivity
+  have hu : ψ (x₀ + w) - φ (x₀ + w) = 0 := by
+    have : (ψ (x₀ + w) - φ (x₀ + w)) ^ 2 = 0 := by
+      have := sq_nonneg (ψ' (x₀ + w) - φ' (x₀ + w))
+      have h3 := sq_nonneg (ψ (x₀ + w) - φ (x₀ + w))
+      simp only [F] at hFw
+      nlinarith
+    exact pow_eq_zero_iff (two_ne_zero) |>.mp this
+  have hv : ψ' (x₀ + w) - φ' (x₀ + w) = 0 := by
+    have : (ψ' (x₀ + w) - φ' (x₀ + w)) ^ 2 = 0 := by
+      simp only [F] at hFw
+      rw [hu] at hFw
+      linarith
+    exact pow_eq_zero_iff (two_ne_zero) |>.mp this
+  ext i
+  fin_cases i
+  · simp [regionTransfer, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp only [φ] at hu
+    rw [show x₀ + w - x₀ = w by ring] at hu
+    linear_combination hu
+  · simp [regionTransfer, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp only [φ'] at hv
+    rw [show x₀ + w - x₀ = w by ring] at hv
+    linear_combination hv
+
+open QuantumTheory.Models.KronigPenney in
+/-- The squared local wave number is `2m(E - V)/ħ²` above the potential. -/
+theorem kp_waveNumber_sq (params : Parameters) (hregular : params.IsRegular) {V E : ℝ}
+    (hVE : V < E) :
+    waveNumber params V E ^ 2 = 2 * params.particleMass * (E - V) / params.hbar ^ 2 := by
+  rw [waveNumber, div_pow, Real.sq_sqrt]
+  exact (mul_pos (mul_pos two_pos hregular.particleMass_pos) (sub_pos.mpr hVE)).le
+
+open QuantumTheory.Models.KronigPenney in
+/-- **One-cell transfer matrix from the Schrödinger equation.** On the cell
+`[0, a]` (well `[0, w]` at potential `0`, barrier `[w, a]` at `V0`, energy `E`
+in the imported domain above the barrier), let `ψ` be `C¹` with derivative
+`ψ'` and satisfy `-(ħ²/2m) ψ'' + V ψ = E ψ` inside each region. Then
+`(ψ(a), ψ'(a))` is the imported `oneCellTransfer` applied to `(ψ(0), ψ'(0))`. -/
+theorem kp_oneCellTransfer_of_schrodinger (params : Parameters) (hregular : params.IsRegular)
+    {E : ℝ} (hE : inEnergyDomain params E) {ψ ψ' : ℝ → ℝ}
+    (hψ : ∀ x ∈ Set.Icc 0 params.period, HasDerivAt ψ (ψ' x) x)
+    (hψ'c : ContinuousOn ψ' (Set.Icc 0 params.period))
+    (hwell : ∀ x ∈ Set.Ioo 0 params.wellWidth, ∃ ψ'' : ℝ, HasDerivAt ψ' ψ'' x ∧
+      -(params.hbar ^ 2 / (2 * params.particleMass)) * ψ'' + 0 * ψ x = E * ψ x)
+    (hbarrier : ∀ x ∈ Set.Ioo params.wellWidth params.period, ∃ ψ'' : ℝ, HasDerivAt ψ' ψ'' x ∧
+      -(params.hbar ^ 2 / (2 * params.particleMass)) * ψ'' + params.barrierHeight * ψ x =
+        E * ψ x) :
+    ![ψ params.period, ψ' params.period] = oneCellTransfer params E *ᵥ ![ψ 0, ψ' 0] := by
+  have hm := hregular.particleMass_pos
+  have hh := hregular.hbar_pos
+  have hw := hregular.wellWidth_pos
+  have hb := hregular.barrierWidth_pos
+  have hsum := hregular.widths_sum
+  have hVE : params.barrierHeight < E := lt_of_lt_of_le hregular.barrier_below_energyMin hE.1
+  have h0E : 0 < E := lt_of_le_of_lt hregular.barrierHeight_nonneg hVE
+  have hcoef : ∀ (V ψ'' y : ℝ), V < E →
+      -(params.hbar ^ 2 / (2 * params.particleMass)) * ψ'' + V * y = E * y →
+      ψ'' = -(waveNumber params V E) ^ 2 * y := by
+    intro V ψ'' y hV h
+    rw [kp_waveNumber_sq params hregular hV]
+    field_simp at h ⊢
+    linarith
+  have hsub1 : Set.Icc 0 (0 + params.wellWidth) ⊆ Set.Icc 0 params.period := by
+    intro x hx; constructor <;> [exact hx.1; linarith [hx.2]]
+  have hsub2 : Set.Icc params.wellWidth (params.wellWidth + params.barrierWidth) ⊆
+      Set.Icc 0 params.period := by
+    intro x hx; constructor <;> [linarith [hx.1]; linarith [hx.2]]
+  have step1 := kp_regionTransfer_of_ode (q := wellWaveNumber params E) (x₀ := 0)
+    (wellWaveNumber_ne_zero params hregular hE) hw (fun x hx => hψ x (hsub1 hx))
+    (hψ'c.mono hsub1) (by
+      intro x hx
+      rw [zero_add] at hx
+      obtain ⟨ψ'', hd, hs⟩ := hwell x hx
+      rwa [hcoef 0 ψ'' (ψ x) h0E hs] at hd)
+  have step2 := kp_regionTransfer_of_ode (q := barrierWaveNumber params E)
+    (x₀ := params.wellWidth) (barrierWaveNumber_ne_zero params hregular hE) hb
+    (fun x hx => hψ x (hsub2 hx)) (hψ'c.mono hsub2) (by
+      intro x hx
+      rw [hsum] at hx
+      obtain ⟨ψ'', hd, hs⟩ := hbarrier x hx
+      rwa [hcoef params.barrierHeight ψ'' (ψ x) hVE hs] at hd)
+  rw [zero_add] at step1
+  rw [hsum] at step2
+  rw [step2, step1, oneCellTransfer, barrierTransfer, wellTransfer, Matrix.mulVec_mulVec]
+
+open QuantumTheory.Models.KronigPenney in
+/-- **Gap opening at phase `nπ`.** For a positive barrier, at an energy of the
+imported domain whose total phase `q_w w + q_b b` is `nπ`, the discriminant is
+`(-1)ⁿ (1 + (κ - 1) sin²(q_w w))` with `κ - 1 = (q_w - q_b)²/(2 q_w q_b) > 0`. So
+the energy lies in a forbidden gap unless `sin(q_w w) = 0`. -/
+theorem kp_gap_at_phase (params : Parameters) (hregular : params.IsRegular)
+    (hV0 : 0 < params.barrierHeight) {E : ℝ} (hE : inEnergyDomain params E) (n : ℕ)
+    (hphase : wellWaveNumber params E * params.wellWidth +
+      barrierWaveNumber params E * params.barrierWidth = n * Real.pi) :
+    discriminant params E = (-1) ^ n * (1 + (wellWaveNumber params E -
+        barrierWaveNumber params E) ^ 2 / (2 * wellWaveNumber params E *
+        barrierWaveNumber params E) * Real.sin (wellWaveNumber params E * params.wellWidth) ^ 2) ∧
+      (Real.sin (wellWaveNumber params E * params.wellWidth) ≠ 0 →
+        ForbiddenGapEnergy params E) := by
+  have hVE : params.barrierHeight < E := lt_of_lt_of_le hregular.barrier_below_energyMin hE.1
+  set qw := wellWaveNumber params E with hqw
+  set qb := barrierWaveNumber params E with hqb
+  have hqw0 : 0 < qw := by
+    have hne := wellWaveNumber_ne_zero params hregular hE
+    have : 0 ≤ qw := div_nonneg (Real.sqrt_nonneg _) hregular.hbar_pos.le
+    exact lt_of_le_of_ne this (Ne.symm hne)
+  have hqb0 : 0 < qb := by
+    have hne := barrierWaveNumber_ne_zero params hregular hE
+    have : 0 ≤ qb := div_nonneg (Real.sqrt_nonneg _) hregular.hbar_pos.le
+    exact lt_of_le_of_ne this (Ne.symm hne)
+  have hlt : qb < qw := by
+    have h1 := kp_waveNumber_sq params hregular (V := 0) (E := E) (by linarith)
+    have h2 := kp_waveNumber_sq params hregular (V := params.barrierHeight) hVE
+    have hsq : qb ^ 2 < qw ^ 2 := by
+      change barrierWaveNumber params E ^ 2 < wellWaveNumber params E ^ 2
+      rw [barrierWaveNumber, wellWaveNumber, barrierPotential, wellPotential, h1, h2]
+      apply div_lt_div_of_pos_right _ (pow_pos hregular.hbar_pos 2)
+      nlinarith [hregular.particleMass_pos]
+    nlinarith
+  set θ := qw * params.wellWidth with hθ
+  have hb : qb * params.barrierWidth = n * Real.pi - θ := by linarith
+  have hD : discriminant params E = (-1) ^ n * (1 + (qw - qb) ^ 2 / (2 * qw * qb) *
+      Real.sin θ ^ 2) := by
+    rw [discriminant_eq_closedForm params hregular hE, ← hqw, ← hqb, hb, Real.cos_sub,
+      Real.sin_sub, Real.cos_nat_mul_pi, Real.sin_nat_mul_pi]
+    field_simp
+    rw [← hθ]
+    linear_combination (2 * qw * qb * (-1) ^ n) * Real.sin_sq_add_cos_sq θ
+  refine ⟨hD, fun hs => ⟨hE, ?_⟩⟩
+  rw [hD, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
+  have hpos : 0 < (qw - qb) ^ 2 / (2 * qw * qb) * Real.sin θ ^ 2 := by
+    apply mul_pos
+    · exact div_pos (by nlinarith) (mul_pos (mul_pos two_pos hqw0) hqb0)
+    · exact lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hs))
+  rw [abs_of_pos (by linarith)]
+  linarith
+
+open QuantumTheory.Models.KronigPenney in
+/-- **Every phase multiple is reached.** For a positive barrier, every `nπ`
+above the threshold phase `√(2m V0)/ħ · w` is the total phase `q_w w + q_b b`
+of some energy above the barrier top. -/
+theorem kp_exists_energy_phase (params : Parameters) (hregular : params.IsRegular) (n : ℕ)
+    (hn : wellWaveNumber params params.barrierHeight * params.wellWidth < n * Real.pi) :
+    ∃ E, params.barrierHeight < E ∧ wellWaveNumber params E * params.wellWidth +
+      barrierWaveNumber params E * params.barrierWidth = n * Real.pi := by
+  have hm := hregular.particleMass_pos
+  have hh := hregular.hbar_pos
+  have hw := hregular.wellWidth_pos
+  have hb := hregular.barrierWidth_pos
+  have hV := hregular.barrierHeight_nonneg
+  let f : ℝ → ℝ := fun E => wellWaveNumber params E * params.wellWidth +
+    barrierWaveNumber params E * params.barrierWidth
+  have hf : Continuous f := by
+    simp only [f, wellWaveNumber, barrierWaveNumber, waveNumber]
+    fun_prop
+  have hf0 : f params.barrierHeight < n * Real.pi := by
+    simp [f, barrierWaveNumber, waveNumber, barrierPotential] at hn ⊢
+    exact hn
+  set K := (n * Real.pi * params.hbar / params.wellWidth) ^ 2 / (2 * params.particleMass)
+  have hK : 0 ≤ K := by positivity
+  set E₁ := params.barrierHeight + K + 1
+  have hf1 : n * Real.pi ≤ f E₁ := by
+    have hwq : n * Real.pi ≤ wellWaveNumber params E₁ * params.wellWidth := by
+      rw [wellWaveNumber, waveNumber, wellPotential, sub_zero]
+      have h2K : 2 * params.particleMass * K =
+          (n * Real.pi * params.hbar / params.wellWidth) ^ 2 := by
+        simp only [K]; field_simp
+      have hs : n * Real.pi * params.hbar / params.wellWidth ≤
+          Real.sqrt (2 * params.particleMass * E₁) := by
+        apply Real.le_sqrt_of_sq_le
+        rw [← h2K]
+        simp only [E₁]
+        nlinarith
+      calc (n : ℝ) * Real.pi
+          = (n * Real.pi * params.hbar / params.wellWidth) / params.hbar * params.wellWidth := by
+            field_simp
+        _ ≤ Real.sqrt (2 * params.particleMass * E₁) / params.hbar * params.wellWidth := by
+            gcongr
+    have hbq : 0 ≤ barrierWaveNumber params E₁ * params.barrierWidth :=
+      mul_nonneg (div_nonneg (Real.sqrt_nonneg _) hh.le) hb.le
+    simp only [f]
+    linarith
+  have hle : params.barrierHeight ≤ E₁ := by simp only [E₁]; linarith
+  obtain ⟨E, hEI, hfE⟩ := intermediate_value_Icc hle hf.continuousOn ⟨hf0.le, hf1⟩
+  refine ⟨E, lt_of_le_of_ne hEI.1 ?_, hfE⟩
+  rintro rfl
+  exact absurd hfE hf0.ne
 
 end Coelestis.CondensedMatter

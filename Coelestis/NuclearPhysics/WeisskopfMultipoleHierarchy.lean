@@ -1,4 +1,5 @@
 import Mathlib.Data.Nat.Factorial.DoubleFactorial
+
 import Mathlib.Tactic
 
 /-!
@@ -15,7 +16,7 @@ nuclear charge current, magnetic multipoles, angular statistical factors, measur
 Proof sketch: the ratio is `[ℓ(ℓ+2)/(ℓ+1)²] [(ℓ+3)/(ℓ+4)]² x²/(2ℓ+3)²`, the two brackets are at
 most one and `2ℓ+3 ≥ 5`.
 
-Catalogue id: NP-11. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: NP-11. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -34,67 +35,64 @@ theorem weisskopf_electric_ratio {ℓ : ℕ} (hℓ : 1 ≤ ℓ) (x : ℝ) :
     weisskopfElectricReduced (ℓ + 1) x =
       ((ℓ : ℝ) * ((ℓ : ℝ) + 2) / ((ℓ : ℝ) + 1) ^ 2 * (((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4)) ^ 2 *
         (x ^ 2 / (2 * (ℓ : ℝ) + 3) ^ 2)) * weisskopfElectricReduced ℓ x := by
-  have hℓ' : (0 : ℝ) < ℓ := by exact_mod_cast hℓ
-  have hFactorial : (((2 * (ℓ + 1) + 1)‼ : ℕ) : ℝ) =
-      (2 * (ℓ : ℝ) + 3) * (((2 * ℓ + 1)‼ : ℕ) : ℝ) := by
-    rw [show 2 * (ℓ + 1) + 1 = 2 * ℓ + 1 + 2 by ring, Nat.doubleFactorial_add_two]
-    push_cast
-    ring
-  have hPos : (0 : ℝ) < (((2 * ℓ + 1)‼ : ℕ) : ℝ) := by
+  have hℓ0 : (0 : ℝ) < (ℓ : ℝ) := by exact_mod_cast (show 0 < ℓ by omega)
+  have hFactorial : (0 : ℝ) < (((2 * ℓ + 1)‼ : ℕ) : ℝ) := by
     exact_mod_cast Nat.doubleFactorial_pos (2 * ℓ + 1)
-  have hPow : x ^ (2 * (ℓ + 1)) = x ^ 2 * x ^ (2 * ℓ) := by
-    rw [← pow_add]
-    congr 1
-    ring
+  have hPowIndex : 2 * (ℓ + 1) = 2 * ℓ + 2 := by omega
   unfold weisskopfElectricReduced
-  rw [hFactorial, hPow]
-  generalize (((2 * ℓ + 1)‼ : ℕ) : ℝ) = F at hPos ⊢
-  generalize x ^ (2 * ℓ) = X
+  rw [show 2 * (ℓ + 1) + 1 = (2 * ℓ + 1) + 2 by omega, Nat.doubleFactorial_add_two, hPowIndex,
+    pow_add]
   push_cast
-  have h₁ : (ℓ : ℝ) + 1 + 1 = (ℓ : ℝ) + 2 := by ring
-  have h₃ : (ℓ : ℝ) + 1 + 3 = (ℓ : ℝ) + 4 := by ring
-  rw [h₁, h₃]
-  field_simp
+  field_simp <;> ring
 
 /-- Each additional unit of multipole order costs at least a factor `x² / 25`. -/
 theorem weisskopf_electric_step {ℓ : ℕ} (hℓ : 1 ≤ ℓ) (x : ℝ) :
     weisskopfElectricReduced (ℓ + 1) x ≤ x ^ 2 / 25 * weisskopfElectricReduced ℓ x := by
-  have hℓ' : (1 : ℝ) ≤ ℓ := by exact_mod_cast hℓ
-  have hNonneg : 0 ≤ weisskopfElectricReduced ℓ x := by
+  have hℓR : (1 : ℝ) ≤ ℓ := by exact_mod_cast hℓ
+  have hℓ0 : (0 : ℝ) < ℓ := zero_lt_one.trans_le hℓR
+  have hA0 : 0 ≤ (ℓ : ℝ) * ((ℓ : ℝ) + 2) / ((ℓ : ℝ) + 1) ^ 2 := by positivity
+  have hA1 : (ℓ : ℝ) * ((ℓ : ℝ) + 2) / ((ℓ : ℝ) + 1) ^ 2 ≤ 1 := by
+    apply (div_le_one (by positivity)).mpr
+    nlinarith
+  have hB0 : 0 ≤ ((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4) := by positivity
+  have hB1 : ((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4) ≤ 1 := by
+    apply (div_le_one (by positivity)).mpr
+    linarith
+  have hAB : (ℓ : ℝ) * ((ℓ : ℝ) + 2) / ((ℓ : ℝ) + 1) ^ 2 *
+      (((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4)) ^ 2 ≤ 1 := by
+    have hBsq : (((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4)) ^ 2 ≤ (1 : ℝ) ^ 2 := by gcongr
+    simpa using mul_le_mul hA1 hBsq (sq_nonneg _) zero_le_one
+  have hDen : (25 : ℝ) ≤ (2 * (ℓ : ℝ) + 3) ^ 2 := by
+    have h : (5 : ℝ) ≤ 2 * (ℓ : ℝ) + 3 := by linarith
+    calc
+      25 = (5 : ℝ) ^ 2 := by norm_num
+      _ ≤ _ := by gcongr
+  have hRate : 0 ≤ weisskopfElectricReduced ℓ x := by
     unfold weisskopfElectricReduced
     rw [pow_mul]
     positivity
-  rw [weisskopf_electric_ratio hℓ x]
-  refine mul_le_mul_of_nonneg_right ?_ hNonneg
-  have hA : (ℓ : ℝ) * ((ℓ : ℝ) + 2) / ((ℓ : ℝ) + 1) ^ 2 ≤ 1 := by
-    rw [div_le_one (by positivity)]
-    nlinarith
-  have hB : (((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4)) ^ 2 ≤ 1 := by
-    have h : ((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4) ≤ 1 := by
-      rw [div_le_one (by positivity)]
-      linarith
-    exact pow_le_one₀ (by positivity) h
-  have hC : x ^ 2 / (2 * (ℓ : ℝ) + 3) ^ 2 ≤ x ^ 2 / 25 :=
-    div_le_div_of_nonneg_left (sq_nonneg x) (by norm_num) (by nlinarith)
-  have hAB : (ℓ : ℝ) * ((ℓ : ℝ) + 2) / ((ℓ : ℝ) + 1) ^ 2 *
-      (((ℓ : ℝ) + 3) / ((ℓ : ℝ) + 4)) ^ 2 ≤ 1 :=
-    mul_le_one₀ hA (sq_nonneg _) hB
+  rw [weisskopf_electric_ratio hℓ]
+  apply mul_le_mul_of_nonneg_right _ hRate
   calc
     _ ≤ 1 * (x ^ 2 / (2 * (ℓ : ℝ) + 3) ^ 2) :=
       mul_le_mul_of_nonneg_right hAB (by positivity)
-    _ ≤ x ^ 2 / 25 := by rw [one_mul]; exact hC
+    _ ≤ _ := by
+      rw [one_mul]
+      exact div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num) hDen
 
 /-- Geometric suppression of all higher electric multipoles. -/
 theorem weisskopf_electric_hierarchy {ℓ : ℕ} (hℓ : 1 ≤ ℓ) (x : ℝ) (n : ℕ) :
     weisskopfElectricReduced (ℓ + n) x ≤ (x ^ 2 / 25) ^ n * weisskopfElectricReduced ℓ x := by
+  let q : ℝ := x ^ 2 / 25
+  have hq : 0 ≤ q := by dsimp [q]; positivity
+  change weisskopfElectricReduced (ℓ + n) x ≤ q ^ n * weisskopfElectricReduced ℓ x
   induction n with
   | zero => simp
   | succ n ih =>
     calc
-      _ ≤ x ^ 2 / 25 * weisskopfElectricReduced (ℓ + n) x :=
-        weisskopf_electric_step (hℓ.trans (Nat.le_add_right ℓ n)) x
-      _ ≤ x ^ 2 / 25 * ((x ^ 2 / 25) ^ n * weisskopfElectricReduced ℓ x) :=
-        mul_le_mul_of_nonneg_left ih (by positivity)
+      weisskopfElectricReduced (ℓ + (n + 1)) x ≤ q * weisskopfElectricReduced (ℓ + n) x :=
+        weisskopf_electric_step (show 1 ≤ ℓ + n by omega) x
+      _ ≤ q * (q ^ n * weisskopfElectricReduced ℓ x) := mul_le_mul_of_nonneg_left ih hq
       _ = _ := by rw [pow_succ]; ring
 
 end Coelestis.NuclearPhysics

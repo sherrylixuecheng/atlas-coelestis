@@ -1,180 +1,185 @@
-# Proof provenance and releases
+# Proof provenance, fidelity and releases · 证明来源、忠实度与发布
 
-证明来源与发布
+[中文](#zh) · [English](#en)
 
-A star records a theory in a specified setting. It may contain several [individually numbered propositions](proposition-candidates/). Its status describes coverage. Its Lean files can have different histories. A local wrapper and the upstream result it calls belong on the same page, with separate credits. The formalization status (how much is covered), the contribution type (what this project did) and the file comparison (whether a file was changed) are recorded separately. The authors of the historical literature, the authors of the Lean code and the curators of the star map are also credited separately.
+<a id="en"></a>
 
-每颗星记录特定设定下的一项理论，可以包含多个[独立编号命题](proposition-candidates/)。状态描述覆盖程度，Lean 文件可能有不同历史。本地包装及其调用的上游结果应在同一页分别署名。形式化状态、贡献类型和文件是否改动分别记录；历史文献作者、Lean 代码作者与星图编者也分别署名。
+Every star in Atlas Coelestis records a physical-science theory in an explicit mathematical setting and may index several [individually numbered propositions](proposition-candidates/). Because a local wrapper, an upstream formalization, a porting fix and the original scientific paper can all meet on the same folio, Atlas separates **four verification axes** and **four attribution roles** rather than collapsing trust into a single badge.
+
+<a id="four-verification-axes"></a>
+## Four orthogonal verification axes
+
+None of the four signals below implies any of the others:
+
+| Axis | Catalogue / export fields | Question answered |
+|---|---|---|
+| **1. Scope coverage** | `status`, `coverage` | How much of the entry's stated model scope currently has a Lean proof (`proved`, `imported`, `imported-improved`, `proved-partial`, `todo`, etc.)? |
+| **2. Statement fidelity** | `fidelity`, `note` | How closely does the written Lean theorem match the named physical theory, rather than a narrowed special case or an assumed intermediate step? |
+| **3. Machine verification** | `module`, `lean`, `sandbox` (`catalog/verification/linux.json`) | Does the proof elaborate under the pinned Lean kernel without `sorry` or custom axioms, and match its `CoelestisStatements/` contract under sandboxed `lake comparator`? |
+| **4. Human scientific review** | `reviewed` (`"<name> YYYY-MM-DD"`) | Has a domain specialist independently checked the Lean definitions, hypotheses and conclusion against the cited scientific literature? |
+
+### Statement fidelity (`fidelity`)
+
+Setting `fidelity` never changes `status`: a proof can be machine-verified (`status = "proved"`) while formalizing a narrower regime or taking a physical step as an explicit hypothesis. Conversely, `fidelity = "faithful"` may stand alongside `coverage = "partial"` when an entry faithfully formalizes the exact sub-claim stated in its title while the broader parent scope remains open.
+
+| `fidelity` value | Meaning |
+|---|---|
+| `faithful` | The formal hypotheses and conclusion match the named theory in its stated setting without unlabelled narrowing or assumed key steps. |
+| `labelled-version` | Formalizes a narrower model or regime explicitly named in the entry title; unless a counterexample justifies the restriction, the owed general theorem is stated in `note`. |
+| `narrowed-unlabelled` | The formal statement restricts dimension, regularity or regime more narrowly than the entry title announces. |
+| `key-step-assumed` | An essential analytical or physical derivation step is supplied as an explicit theorem hypothesis rather than derived. |
+| `conclusion-in-definition` | The target physical relation is baked into a local definition so the theorem reduces to unfolding or routine algebra. |
+| `vacuous` | Hypotheses are mutually contradictory or satisfied only by degenerate trivial objects. |
+| `mismatch` | The Lean declaration proves a mathematically valid claim different from the named physical theory. |
+| `uncertain` | Correspondence with the primary literature awaits closer audit. |
+
+If a statement is suspected of misrepresenting the physical theory in an unresolved way, set `status = "disputed"` and explain the discrepancy in `note`.
 
 <a id="drafts"></a>
-## Proof progress
+## Proof progress and pending states
 
-证明进度
+- `todo` — Targets awaiting a local draft or upstream import. It makes no claim about whether the scientific problem itself is open.
+- `port-pending` — Copied upstream files awaiting Atlas verification. Each `port_sources` anchor names a vendored `library:Module#theorem`; once verified, audit scope before moving anchors into `from` and assigning an admitted status.
+- `proof-written` — Unverified local drafts listed in `draft_modules` (each with matching statement, proof and test files). Presence of all three files does not certify compilation, comparator acceptance or scientific scope.
+- `proved-partial` — Points via `crosslist` to at least one numbered result owned by another `proved` entry, or owns its own assembly `module` and `lean` (owner decision 2026-12-24), covering only the listed special cases or intermediate steps. Both local and imported partial entries may also list unverified `draft_modules`. When a module mixes admitted propositions with pending work, inspect verification per declaration rather than per file.
 
-- `todo` covers targets still awaiting a local draft or import. It says nothing about whether a problem is open in science.
-- `port-pending` records copied upstream files awaiting Atlas verification. Each `port_sources` anchor identifies a vendored `library:Module#theorem`. After verification, review the scope before moving the anchors into `from` and choosing an admitted status.
-- `proof-written` lists the specific files in `draft_modules`. Each module needs a statement, proof source and test file. A draft may cover a restricted case. Read its hypotheses before using it. File checks cannot certify a build or a comparator run: even when all three source files exist, the build, comparator and admission record still need checking.
-- `proved-partial` points through `crosslist` to at least one numbered result owned by another `proved` entry, or owns its own assembly `module` and `lean` (owner decision 2026-12-24), and covers only the special cases or intermediate results listed there. Only link a result after checking its scientific relevance. Related work alone does not establish coverage. Both local and imported partial entries can list additional unverified work in `draft_modules`. A module can also contain declarations already admitted under separate proposition IDs alongside work that is still pending; check each declaration and its verification record rather than treating the whole file as either admitted or unverified. These references do not change the admitted scope.
-- All four statuses count as pending in the README. None satisfies a full prerequisite. Credit stays on the proof owner. Human review is separate.
+All four statuses count as **pending** in the README summary, satisfy no full prerequisite edge, keep authorship credit on the owning proof entry, and remain distinct from `reviewed`.
 
-- `todo`：尚待本地草稿或导入，不表示科学上是否为开放问题。
-- `port-pending`：已复制上游文件，等待 Atlas 验证。每个 `port_sources` 锚点定位第三方 `library:Module#theorem`；验证后先审核范围，再移入 `from` 并选择准入状态。
-- `proof-written`：`draft_modules` 列出具体文件；每个模块需有声明、证明源码和测试。草稿可仅覆盖受限情形，使用前阅读假设。三个文件齐全也不能证明构建、比较器和准入记录已通过。
-- `proved-partial`：通过 `crosslist` 指向其他 `proved` 条目拥有的至少一项编号结果，或自身拥有汇编模块（`module` 与 `lean`，所有者 2026-12-24 决定），仅覆盖所列特例或中间结果。先核实科学相关性再连线，相关工作本身不表示覆盖。本地及导入的部分覆盖条目均可在 `draft_modules` 列出额外未验证工作。同一模块可混有已准入命题和待办声明，应逐声明核对验证记录；这些引用不改变准入范围。
-- 四种状态在首页均计为待办，均不满足完整先决条件。署名留在证明所有者条目，人工审核另行记录。
+## Attribution roles and citation roles
 
-## Citation roles
+Atlas separates four distinct contributors on every folio:
 
-引用角色
+1. **Scientific literature (`ref`, `ref_roles`)** — Verified bibliographic keys in `catalog/refs/`. [Seven citation roles](../literature/README.md) (`original`, `proof`, `model`, `derivation`, `conjecture`, `background`, `formalization`) explain why an entry or specific proposition cites a work. A citation role never substitutes for `from`, `by` or `reviewed`.
+2. **Upstream Lean libraries (`from`)** — Original open-source formalizations imported or required under their own licences and pinned commits.
+3. **Porting compatibility fixes (`fixed_by`)** — Exact `vendor/`-relative file paths mapped in [`catalog/ports/fixes.toml`](../catalog/ports/fixes.toml) and documented in `vendor/<lib>/PORTING.md`. Where a file is known to have been modified during porting without a confirmed fixer record, it is credited to `Claude Opus 5.5 medium` (owner direction 2026-12-23). A compatibility edit elsewhere in a file does not imply that every theorem in that file changed.
+4. **Local proof authorship (`by`, `contribution`)** — `by` records the local proof writer on entries that own a local proof (`Claude Opus 5.5 medium` or `GPT-6.2 Sol medium` for new proofs; historical records retain accurate legacy labels until a verified replacement lands; historical `Claude Opus 5.5` credits use `medium` by project convention). Queue claims, re-verification runs and human reviews never alter `by`.
 
-[Seven citation roles](../literature/README.md) distinguish original statements, proofs, models, derivations, conjectures, background and formalizations. A role belongs to a theory–work link, optionally narrowed to numbered propositions, so the same work can play different roles for different theories. The role explains why the entry cites the work. For a publication of formalization results, also record the Lean source in `from` or the local author in `by`. Source code attribution and human review remain independent: a role does not replace `reviewed`.
+| Local proof field | Meaning |
+|---|---|
+| `status = "proved"` | Owns a local proof declaration in `Coelestis/` (including wrappers around upstream theorems). |
+| `contribution = "direct"` | Proved directly in Atlas, with no claim of historical mathematical priority. |
+| `contribution = "derived"` | Derives a further scientific corollary or extension from earlier formalizations. |
+| `contribution = "wrapper"` | Adapts definitions, interfaces or notation around an existing upstream proof (retain `from`). |
+| `contribution = "prior-project"` | Carries over a proof from earlier project work. |
 
-[七种引用角色](../literature/README.md)区分原始陈述、证明、模型、推导、猜想、背景和形式化。角色属于理论与文献之间的连线，可进一步限定子命题；同一文献可对不同理论承担不同角色，用于解释引用理由。发表形式化结果时，还应在 `from` 记录 Lean 来源或在 `by` 记录本地作者。源码署名与人工审核独立，引用角色不能替代 `reviewed`。
+Examples of combined provenance:
+- **[QM-02](../Coelestis/QuantumFoundations/Variational.lean)** (`contribution = "wrapper"`) proves agreement between two ground-state energy definitions while importing the variational bound and attainment (`rayleigh_ge_groundEnergy`, `groundEnergy_attained`) from [FormalChem](../vendor/FormalChem/ChemPaperLib/QuantumChemistry/VariationalPrinciple.lean).
+- **EM-02** (from `MAS_QAS` project E task T4, previously held at `fa55326`) is provisionally indexed pending human statement review and sandboxed comparator verification.
+- **FermionicLean / LocalityLean** dependency adaptations (`GPT-6.1 Sol medium` and `GPT-6 Luna high`) are recorded as porting fixes while all selected theorems keep their upstream authorship.
 
 <a id="extensions"></a>
-## ✦ Imported & extended
+## ✦ Imported & extended (`imported-improved` and `imported-statement-extended`)
 
-导入与扩展
-
-A port can make an existing proof compile; port fixes are recorded with `fixed_by`. A scientific extension adds a conclusion that can be checked on its own. In [PL-02](../catalog/45_Plasma.toml), Stoodfast supplies the linear electrolyte response and planar screening result. [PL-24](../Coelestis/Plasma/DebyeYukawa.lean) connects the response to the three-dimensional Yukawa potential and proves radial uniqueness with prescribed flux and decay. This still leaves the nonlinear problem open within Atlas.
-
-移植使已有证明能编译，用 `fixed_by` 记录兼容性修复；科学扩展增加可独立检查的结论。[PL-02](../catalog/45_Plasma.toml) 中 Stoodfast 提供线性电解质响应和平面屏蔽，[PL-24](../Coelestis/Plasma/DebyeYukawa.lean) 将响应连接到三维 Yukawa 势，并在指定通量与衰减下证明径向唯一性。Atlas 内的非线性问题仍未解决。
+Whereas a porting fix (`fixed_by`) merely adapts existing code to compile on the pinned toolchain, a **scientific extension** adds an independently checkable mathematical or physical conclusion. For instance, in [PL-02](../catalog/45_Plasma.toml), `stoodfast-lean` supplies the linearized electrolyte response and planar screening length, while local entry [PL-24](../Coelestis/Plasma/DebyeYukawa.lean) connects that response to the 3D Yukawa potential and proves radial uniqueness under prescribed flux and decay (leaving the nonlinear Poisson–Boltzmann regime open).
 
 | Field | Rule |
 |---|---|
-| `status = "imported-improved"` | Retain `from` and active upstream proofs, keeping the original library, version and numbering. |
-| `coverage` | `partial` or `full` for the combined stated scope, judged against the scope the original entry states. Human review is recorded separately. |
-| `extensions` | A nonempty, distinct subset of `crosslist` identifying active `direct` or `derived` Atlas proofs. Select only substantive added proofs; ordinary links, compatibility fixes and wrappers do not count. |
-| `by` | Credit the local proof on its owning `proved` entry. The model credit does not replace the upstream authors. |
+| `status = "imported-improved"` | Retains `from` and active upstream proofs with original library, commit pin and proposition IDs intact. |
+| `status = "imported-statement-extended"` | Retains upstream `Prop` statements (`from`) alongside separately owned local proofs in `extensions`; does not claim the upstream conjecture itself is proved (`coverage = "partial"` unless full stated scope is proved). |
+| `coverage` | `"partial"` or `"full"` judged against the combined scope stated by the parent entry; independent of `reviewed`. |
+| `extensions` | Nonempty deduplicated subset of `crosslist` naming active `direct` or `derived` local proposition IDs (compatibility fixes, ordinary graph links and `wrapper` entries do not qualify). |
+| `by` | Recorded on the owning `proved` entry of each extension, never overwriting upstream authors on the imported parent. |
 
-字段规则：`status = "imported-improved"` 保留 `from` 与有效上游证明，保留原库、版本和编号。`coverage` 按原条目的陈述范围判断联合结果为 `partial` 或 `full`，人工审核另记。`extensions` 是 `crosslist` 的非空且无重复子集，只标识有效的 `direct` 或 `derived` Atlas 实质新增证明，普通连线、兼容性修复和包装不计。`by` 在所属 `proved` 条目署名本地证明作者，模型署名不替代上游作者。
+Each extension proposition ID is counted once globally even when cross-listed by multiple parents, and creates no implicit prerequisite edge.
 
-An extension is counted once under its own proposition ID, even when several entries cite it. It creates no implicit prerequisite edge. The README counts extended imports within all imports and reports distinct extension IDs separately.
+## File comparison against upstream pins
 
-扩展按自己的命题编号只计一次，即使多个条目引用；它不自动产生先决条件边。首页将扩展导入计入全部导入，同时另报不同扩展编号数。
-
-## Statements with local extensions
-
-带本地扩展的上游声明
-
-`imported-statement-extended` retains the upstream declarations and their sources.
-Its `extensions` identify separately owned local proofs of additional results.
-The category does not establish the upstream conjecture. Record `coverage` as
-`partial` unless the stated scope has actually been proved. The local owner
-records its model in `by` and is checked by the comparator.
-
-`imported-statement-extended` 保留上游声明与来源，`extensions` 标识由独立条目拥有的本地新增证明。此类别不证明上游猜想；除非已证明完整陈述范围，否则 `coverage` 应为 `partial`。本地所有者在 `by` 记录模型并接受比较器检查。
-
-## Local declarations
-
-本地声明
-
-The folio credits each source separately: local proofs, upstream libraries and port fixes.
-
-详情页分别署名本地证明、上游库和移植修复。表中示例依次是 GPT-6.2 Sol medium 本地证明、从 lean_dft 导入，以及从 PhotoLean 导入并由 Claude Opus 5.5 medium 修复。
-
-| Example | Credit |
-|---|---|
-| Local declaration | Proved by GPT-6.2 Sol medium |
-| Upstream source | Imported from lean_dft |
-| Ported file | Imported from PhotoLean and fixed by Claude Opus 5.5 medium |
-
-Proof authors are restricted to Claude Opus 5.5 medium and GPT-6.2 Sol medium. Other models may contribute non-proof code. Existing proof records outside this policy remain accurately attributed until an independent replacement passes verification.
-
-证明作者限 Claude Opus 5.5 medium 和 GPT-6.2 Sol medium，其他模型可贡献非证明代码。不符合现行模型政策的既有记录保留准确署名，直到独立替换证明通过验证。
-
-`by` identifies the local proof author. Historical Claude Opus 5.5 credits use the project's “medium” label by convention. Older records do not always preserve the effort setting. [Port credits](../catalog/ports/fixes.toml) map exact vendor-relative paths to `fixed_by`; a file known to be changed whose fixing model cannot be confirmed is credited to `Claude Opus 5.5 medium` (owner direction 2026-12-23). Check each library's PORTING.md for what changed. A fix may affect only compatibility elsewhere in that file, so a changed file does not mean every theorem in it was modified. An absent credit does not establish byte identity. Claims, re-verification and human review do not change authorship credit.
-
-`by` 标识本地证明作者。历史 Claude Opus 5.5 记录按项目惯例使用 medium 标签，较旧记录并不总保留实际推理强度。[移植署名](../catalog/ports/fixes.toml) 用相对 vendor 的准确路径映射 `fixed_by`；已知有修改但无法确认修复模型时记为 `Claude Opus 5.5 medium`（项目负责人 2026-12-23 决定）。修改内容见各库 PORTING.md。兼容性修复可能只影响文件其他部分，文件改动不表示每条定理都被修改；缺少署名也不证明字节一致。认领、复验与人工审核不改变作者署名。
-
-| Catalogue field | Meaning |
-|---|---|
-| `status = "proved"` | A local proof declaration, including wrappers. It may call the same result already proved upstream. |
-| `contribution = "direct"` | A direct proof developed here, without a claim to mathematical priority. |
-| `derived` | Derives a further result from earlier formalizations. |
-| `wrapper` | Restates or adapts an existing proof, converting definitions, interfaces or wording. |
-| `prior-project` | Carries over a proof from earlier work. |
-
-目录字段说明：`status = "proved"` 是本地证明声明（包括包装），可以调用上游已证明的同一结果。`contribution = "direct"` 是本项目开发的直接证明，不主张数学优先权；`derived` 从已有形式化推导新结果；`wrapper` 通过定义、接口或表述转换重述或适配既有证明；`prior-project` 沿用早期项目证明。
-
-Record the attribution in `by` and the upstream entry in `from` where applicable. Missing contribution metadata is displayed as unclassified. Imported coverage can be complete for the stated scope, partial, or statement-only. A repository link alone conveys no evidence of a local build.
-
-在 `by` 记录署名，适用时在 `from` 记录上游条目。缺少贡献元数据时显示为未分类。导入对陈述范围可为完整、部分或仅声明。仓库链接本身不提供本地构建证据。
-
-- [QM-02](../Coelestis/QuantumFoundations/Variational.lean) proves that two definitions of ground energy agree. The variational bound and attainment come from [FormalChem](../vendor/FormalChem/ChemPaperLib/QuantumChemistry/VariationalPrinciple.lean), specifically `rayleigh_ge_groundEnergy` and `groundEnergy_attained`.
-- EM-02's proof, from MAS_QAS project E task T4, was previously held back (git `fa55326`) and has since been provisionally reinstated. Statement review and the sandboxed comparator remain pending.
-
-[QM-02](../Coelestis/QuantumFoundations/Variational.lean) 证明两种基态能定义相同；变分界及取到最小值来自 [FormalChem](../vendor/FormalChem/ChemPaperLib/QuantumChemistry/VariationalPrinciple.lean) 的 `rayleigh_ge_groundEnergy` 和 `groundEnergy_attained`。EM-02 来自 MAS_QAS 项目 E 的 T4，曾暂缓（git `fa55326`），现已暂时恢复；声明审核和沙箱比较器仍待完成。
-
-Port credits are separate from local proof authorship. GPT-6.1 Sol medium adapted FermionicLean dependencies and GPT-6 Luna high adapted LocalityLean dependencies. The selected theorems retain their upstream attribution.
-
-移植署名独立于本地证明作者。GPT-6.1 Sol medium 适配 FermionicLean 依赖，GPT-6 Luna high 适配 LocalityLean 依赖；所选定理保留上游署名。
-
-## File comparison
-
-文件比较
-
-The reader shows a local copy and the pinned upstream link where both exist. The upstream [FormalChem tree](https://api.github.com/repos/FormalChem/FormalChem/git/trees/6a2891c97fc0e9b5d9a153b64e7c3cad4e5c516d?recursive=1) supplies the Git blob IDs in [formalchem-blobs.json](generated/formalchem-blobs.json). The exporter checks each local Lean file against its path and exact bytes. When updating the pin, refresh the manifest from the complete, untruncated tree and review [porting notes](../vendor/FormalChem/PORTING.md). The reader lists each file separately for a multi-file source.
-
-两者均存在时，阅读器展示本地副本及固定上游链接。[FormalChem 树](https://api.github.com/repos/FormalChem/FormalChem/git/trees/6a2891c97fc0e9b5d9a153b64e7c3cad4e5c516d?recursive=1) 提供 [formalchem-blobs.json](generated/formalchem-blobs.json) 的 Git blob ID；导出器核对各本地 Lean 文件的路径和精确字节。升级固定版本时，从完整未截断的树刷新清单并审核[移植说明](../vendor/FormalChem/PORTING.md)。多文件来源逐文件展示。
-
-“Unchanged copy” means only that the local Lean file is byte-identical to the pinned upstream content. A directory source in which any file changed is marked “Locally modified”, and the state of each file can be viewed in the listing. A file that could not be compared is marked as pending. Libraries with only an upstream link (such as lean_dft) do not count as locally archived. See [import notes](imports.md).
-
-“Unchanged copy” 仅表示本地 Lean 文件与固定上游内容字节相同。目录来源只要一个文件改变就标为 “Locally modified”，可在清单逐文件查看；无法比较则标待核。仅有上游链接的库（如 lean_dft）不计为本地归档。见[导入说明](imports.md)。
-
-## Suggested Zenodo release
-
-建议的 Zenodo 发布流程
-
-1. Freeze a reviewed revision. Include the Lean sources, reviewed statements, tests, catalogue and bibliography, scripts, `lean-toolchain`, Lake configuration and `lake-manifest.json`. Record the exact commit and which checks passed.
-2. Keep vendored code under its original path, with its licences, notices, citations and modification history. Include the file comparison manifest. List link-only dependencies by repository and commit. Do not count third-party proofs as new results of this project.
-3. Regenerate the star map and source reader together. Include the map as a companion to the Lean sources. The browser bundle alone cannot rebuild the project. Before release, recheck the build, statement tests and comparator in a clean environment, and record dependencies that still need network access.
-4. Use [Zenodo versions](https://help.zenodo.org/docs/deposit/manage-versions/) for successive snapshots. Cite the specific version DOI with the theorem ID, Lean declaration and source path. Publish later updates as new versions.
-
-`scripts/build_pages.sh` permits local previews from a worktree with concurrent
-edits. Set `ATLAS_RELEASE_SNAPSHOT=1` for a release build. It then requires a
-clean worktree and no untracked files before creating output. `scripts/prepare_archive.py`
-always archives source files from `HEAD`; a site directory supplied with
-`--site` remains explicitly `unverified` unless its correspondence is reviewed.
-A successful local preview therefore does not identify the preview as the
-committed release snapshot.
-
-建议 Zenodo 发布步骤：
-
-1. 冻结经审核修订，包含 Lean 源码、已审核声明、测试、目录与文献、脚本、`lean-toolchain`、Lake 配置及 `lake-manifest.json`，记录准确提交和实际通过的检查。
-2. 第三方代码保留原路径、许可证、声明、引用及修改历史，包含文件比较清单；仅链接依赖列出仓库与提交，不将第三方证明计为本项目新结果。
-3. 同时重新生成星图与源码阅读器，把星图作为 Lean 源码附件；浏览器包本身不能重建项目。发布前在干净环境复核构建、声明测试和比较器，记录仍需联网的依赖。
-4. 连续快照使用 [Zenodo 版本](https://help.zenodo.org/docs/deposit/manage-versions/)，引用具体版本 DOI 及理论编号、Lean 声明和源码路径，后续更新发布为新版本。
+When both a vendored copy and an upstream pin exist, the reader displays both and compares exact bytes:
+- **FormalChem** file hashes are checked against Git blob IDs in [`formalchem-blobs.json`](generated/formalchem-blobs.json) from the pinned [FormalChem Git tree](https://api.github.com/repos/FormalChem/FormalChem/git/trees/6a2891c97fc0e9b5d9a153b64e7c3cad4e5c516d?recursive=1). Refresh from the complete untruncated tree and audit [`vendor/FormalChem/PORTING.md`](../vendor/FormalChem/PORTING.md) whenever bumping the pin.
+- **“Unchanged copy”** means solely that the local `.lean` file is byte-identical to the pinned upstream blob. A directory source in which any file changed is labelled **“Locally modified”**, with per-file status shown in the listing. Libraries fetched via Lake rather than copied into `vendor/` (such as `Mathlib`), or external-only links, are not counted as locally archived `vendor/` copies; see [import notes](imports.md).
 
 ## Linux sandbox receipts
 
-Linux 沙箱回执
+The versioned ledger [`catalog/verification/linux.json`](../catalog/verification/linux.json) binds each verified theory ID to the exact declarations, transitive source hashes and Lake configuration checked by `lake comparator` inside a Linux `bubblewrap` sandbox. Keep raw runner receipts privately under `build/verification/` and import only from trusted Linux runners:
 
-The versioned [verification ledger](../catalog/verification/linux.json) associates
-each theory ID with the exact Lean modules and declarations checked by Lake.
-Keep the original JSON receipts in private storage under `build/verification/`.
-Only import receipts collected from trusted Linux runners. A checksum links
-the public record to the original bytes, but cannot authenticate a runner.
+```sh
+python3 scripts/sandbox_receipts.py --bundle project.tar.gz accepted-receipt.json
+python3 scripts/export_sky.py
+```
 
-版本化[验证台账](../catalog/verification/linux.json) 将理论编号关联到 Lake 检查的精确模块与声明。原始 JSON 回执保存在私有 `build/verification/`。仅导入可信 Linux runner 的回执；校验值可连接公开记录与原始字节，但不能认证 runner。
+Running `python3 scripts/sandbox_receipts.py` without arguments validates the committed ledger offline without invoking Lean (also run by lightweight checks). The public ledger stores bundle/receipt SHA-256 digests, transitive source and Lake config hashes (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`), permitted axioms (`propext`, `Quot.sound`, `Classical.choice`), declaration names, UTC timestamp and kernel verdict, omitting private runner paths and logs. Any edit to a proof, statement, target list, transitive dependency or Lake configuration invalidates the match until re-verified. Sandbox receipts certify kernel and statement-contract equivalence, never human scientific review.
 
-Run `python3 scripts/sandbox_receipts.py <accepted-receipt.json> ...` with the
-selected receipts. Then run `python3 scripts/export_sky.py` and include the
-ledger and regenerated site data with the proofs in Git. Running the importer
-without arguments checks the ledger offline. The lightweight checks also run
-this validation. Neither operation runs Lean.
+## Suggested Zenodo release workflow
 
-用选定回执运行 `python3 scripts/sandbox_receipts.py <accepted-receipt.json> ...`，再运行 `python3 scripts/export_sky.py`，将台账、重生成网站数据和证明一并纳入 Git。无参数运行导入器只做离线台账检查，轻量检查也执行该验证；两者都不运行 Lean。
+1. **Freeze a reviewed commit** containing Lean trees, statements, tests, catalogue, bibliography, scripts, `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`, recording exact checks passed.
+2. **Preserve third-party rights**: keep `vendor/` paths, licences, notices, `PORTING.md` histories and file-comparison manifests intact, and list Lake-required dependencies by repository and commit without counting upstream proofs as Atlas-authored results.
+3. **Verify the release** with a clean build, tests and sandboxed comparator. For a clean site snapshot set `ATLAS_RELEASE_SNAPSHOT=1` when running `scripts/build_pages.sh`. Follow the [archive checklist](archive.md) to verify the attachment against the commit.
+4. **Version via Zenodo**: publish successive snapshots under [Zenodo version DOIs](https://help.zenodo.org/docs/deposit/manage-versions/) and cite the specific version DOI together with the catalogue ID, Lean declaration and source path.
 
-The public record retains the input bundle and receipt hashes, direct source
-and configuration hashes, permitted axioms, declaration names, UTC timestamp,
-sandbox flag, comparator steps and default kernel verdict. It omits build logs,
-account information and job paths. A changed proof, statement, target list,
-toolchain, `lake-manifest.json` or `lakefile.toml` invalidates the match. The
-Lakefile is part of the comparator input because it defines the target and
-imports. A change to a transitive dependency
-requires a new run to claim verification of the new bundle. This historical
-record does not confer human scientific review or replace the CI admission gate.
+---
 
+<a id="zh"></a>
 
-公开记录保留输入包及回执哈希、直接源码与配置哈希、允许公理、声明名、UTC 时间、沙箱标志、比较器步骤及默认内核结论；省略构建日志、账户信息和任务路径。证明、声明、目标列表、工具链、`lake-manifest.json` 或 `lakefile.toml` 改变后匹配失效。Lakefile 属于比较器输入，因为它定义目标和导入。传递依赖改变后，若要声称新输入包已验证必须重跑。历史记录不代表人工科学审核，也不替代 CI 准入门槛。
+## 中文说明：证明来源、忠实度与发布
+
+天穹图谱中的每颗星对应特定数学设定下的一条物质科学理论，其下可包含多个[独立编号的子命题](proposition-candidates/)。由于同一页手稿可能同时汇聚原始科学论文、上游开源 Lean 库、移植兼容性修复与本库证明，我们将**四条核验维度**与**四类署名角色**严格正交分离，避免用单一标签掩盖证据边界。
+
+### 四条正交核验维度
+
+以下四项信号彼此独立，任一项均不能自动推出其余三项：
+
+| 维度 | 目录 / 导出字段 | 回答的核心问题 |
+|---|---|---|
+| **1. 范围覆盖度** | `status`、`coverage` | 条目所声明的模型范围内，目前有多少已有 Lean 证明（`proved`、`imported`、`imported-improved`、`proved-partial`、`todo` 等）？ |
+| **2. 陈述忠实度** | `fidelity`、`note` | 写下的 Lean 定理究竟完整刻画了所命名的物理理论，还是收窄到了特定子模型、或把关键物理步骤留作了前提？ |
+| **3. 机器内核核验** | `module`、`lean`、`sandbox`（`catalog/verification/linux.json`） | 证明是否在固定版本 Lean 内核下无 `sorry`、无自定义公理通过编译，并在 Linux 沙箱中通过 `lake comparator` 双树契约比对？ |
+| **4. 专家科学审阅** | `reviewed`（`"<姓名> YYYY-MM-DD"`） | 领域学者是否已对照原始科学文献，独立核实了定义、物理假设、适用域与结论？ |
+
+#### 陈述忠实度（`fidelity`）分级
+
+设置 `fidelity` 不会改变 `status`：一条 `status = "proved"` 的定理完全可能只证明了命名特例或假设了中间步骤；反之，当子条目忠实证明了标题写明的局部命题、而父理论整体范围尚未闭合时，`fidelity = "faithful"` 也可与 `coverage = "partial"` 并存。
+
+| `fidelity` 取值 | 含义 |
+|---|---|
+| `faithful` | 形式化假设与结论在所声明设定下完整对应目标理论，无未标明的范围收窄或跳步假设。 |
+| `labelled-version` | 证明了标题已明确标出的受限模型或特例；除非已有反例证明一般情形不成立，否则仍在 `note` 中写明尚待补齐的一般定理。 |
+| `narrowed-unlabelled` | 形式化陈述在维数、正则性或物理区间上窄于条目标题所宣称的范围。 |
+| `key-step-assumed` | 关键物理或分析推导步骤被直接作为定理显式前提输入，尚未从更基础条件推出。 |
+| `conclusion-in-definition` | 待证核心物理关系被预先写进了局部定义，使定理退化为展开定义或简单代数化简。 |
+| `vacuous` | 假设之间相互矛盾，或仅被平凡退化对象满足。 |
+| `mismatch` | Lean 声明本身数学正确，但所证内容与命名的物理理论并非一事。 |
+| `uncertain` | 与原始文献的精确对应关系仍待深入核查。 |
+
+若怀疑某条形式化陈述偏离了物理理论原意且尚未厘清，应设为 `status = "disputed"` 并在 `note` 中写明原因。
+
+### 证明进度与待完成状态
+
+- `todo`：尚待本地草稿或上游导入，不代表该问题在科学界是否仍属未解问题。
+- `port-pending`：上游源码已拷入仓库但尚待本库核验；`port_sources` 逐一锚定 `library:Module#theorem`，核验范围后再迁入 `from` 并赋予正式准入状态。
+- `proof-written`：`draft_modules` 中列出的本地待验草稿（含陈述、证明与测试三套文件）；三套源码齐全并不代表已通过编译、比较器或范围审核。
+- `proved-partial`：通过 `crosslist` 指向其他 `proved` 条目名下的至少一条已编号结果，或自身拥有组装模块 `module` 与 `lean`（负责人 2026-12-24 决定），仅覆盖所列特例或中间步骤。本地与导入的部分覆盖条目均可在 `draft_modules` 附列未验证草稿；同一文件混有已准入命题与待验声明时，须按声明逐条核对。
+
+以上四种状态在首页统计中均归入**待完成（Pending）**，不构成完整前置满足，署名留在实际拥有证明的条目上，并与 `reviewed` 独立维护。
+
+### 四类署名角色与引文角色
+
+每页手稿严格区分四类贡献来源：
+
+1. **科学文献（`ref`、`ref_roles`）**：指向 `catalog/refs/` 中经核验的文献键。[七种引用角色](../literature/README.md#引用角色)（`original`、`proof`、`model`、`derivation`、`conjecture`、`background`、`formalization`）说明该条目或子命题为何引用该文献；引用角色不能替代 `from`、`by` 或 `reviewed`。
+2. **上游开源 Lean 库（`from`）**：保留原项目许可证、作者署名与固定提交号。
+3. **移植兼容性修复（`fixed_by`）**：在 [`catalog/ports/fixes.toml`](../catalog/ports/fixes.toml) 中按相对 `vendor/` 的精确路径登记修复模型，并在对应 `vendor/<lib>/PORTING.md` 说明改动内容。已知有移植修改但无法确认修复模型的文件统一记为 `Claude Opus 5.5 medium`（负责人 2026-12-23 决定）。文件内他处的兼容性调整不代表其中每条定理均被改动。
+4. **本地证明作者与贡献类别（`by`、`contribution`）**：`by` 仅用于拥有本库证明的条目（新证明限 `Claude Opus 5.5 medium` 或 `GPT-6.2 Sol medium`；既有历史记录保留原署名直至独立重写通过核验；早期 `Claude Opus 5.5` 记录按惯例统一标为 `medium`）。任务认领、复验运行与人工审阅均不改变 `by`。
+
+| 本地证明字段 | 含义 |
+|---|---|
+| `status = "proved"` | 在 `Coelestis/` 中拥有本库证明声明（含对上游结果的接口封装）。 |
+| `contribution = "direct"` | 在本库直接写出的证明，不主张数学史上的优先权。 |
+| `contribution = "derived"` | 基于已有形式化结果进一步推出的科学推论或扩展。 |
+| `contribution = "wrapper"` | 对已有上游证明做定义、接口或记号转换（同时保留 `from`）。 |
+| `contribution = "prior-project"` | 沿用早期关联项目已完成的证明。 |
+
+### ✦ 引入并拓展（`imported-improved` 与 `imported-statement-extended`）
+
+移植修复（`fixed_by`）仅解决工具链兼容编译；**科学拓展**则在此基础上新增可独立核验的物理或数学结论。例如 [PL-02](../catalog/45_Plasma.toml) 由 `stoodfast-lean` 提供线性电解质响应与平面屏蔽长度，本库条目 [PL-24](../Coelestis/Plasma/DebyeYukawa.lean) 进一步将该响应连接至三维 Yukawa 势并证明给定通量与衰减条件下的径向唯一性（非线性 Poisson–Boltzmann 情形仍留待后续）。
+
+- `status = "imported-improved"`：保留上游 `from`、库名、固定版本与原命题编号不变；`coverage` 按合并后对父条目目标范围的覆盖度标为 `"partial"` 或 `"full"`；`extensions` 必须是 `crosslist` 的非空无重子集，仅收录 `direct` 或 `derived` 实质新增证明（兼容性修复、普通连线与 `wrapper` 不计）；`by` 留在各扩展所属的 `proved` 条目上，绝不覆盖上游作者署名。
+- `status = "imported-statement-extended"`：保留上游仅陈述的 `Prop` 定义及来源，`extensions` 指向独立拥有的本地补充证明；不代表上游原猜想本身已被证明（未覆盖全部目标范围时 `coverage` 记为 `"partial"`）。
+
+### 上游文件字节比对
+
+同时存在本地 `vendor/` 副本与上游固定链接时，阅读器逐文件做精确字节比对（FormalChem 对照 [`formalchem-blobs.json`](generated/formalchem-blobs.json) 中的 Git blob ID；升级版本时须从完整未截断 Git 树刷新清单并复核 [`vendor/FormalChem/PORTING.md`](../vendor/FormalChem/PORTING.md)）。`Unchanged copy`（原样收录）仅表示本地文件与固定上游字节完全一致；目录来源中只要任一文件有改动即标为 `Locally modified`，可在文件列表逐一查看。通过 Lake 依赖拉取而未拷入 `vendor/` 的库（如 `Mathlib`）或纯外部链接不计入本地 `vendor/` 归档；详见[引入说明](imports.md)。
+
+### Linux 沙箱回执与 Zenodo 发布建议
+
+- **Linux 沙箱回执**。按[导入步骤](#linux-sandbox-receipts)提供可信回执及匹配的冻结包，再导出星图。无参数运行 `python3 scripts/sandbox_receipts.py` 可离线核对[台账](../catalog/verification/linux.json)。声明、证明、传递依赖或 Lake 配置变化后须重新核验。人工科学审阅单独记录。
+- **Zenodo 发布**。冻结已审核提交，保留第三方署名、许可、移植记录和比对清单。在干净环境复核构建、测试与沙箱结果。正式构建站点时设置 `ATLAS_RELEASE_SNAPSHOT=1`，按[归档清单](archive.md)核对附件。按 [Zenodo 版本机制](https://help.zenodo.org/docs/deposit/manage-versions/) 逐版发布，引用具体版本 DOI。

@@ -60,57 +60,6 @@ open MeasureTheory SchwartzMap ComplexConjugate Filter Topology Polynomial
 
 /-! ### Gaussian functions and the Schrödinger operator -/
 
-private lemma gauss_hasDerivAt (c α w : ℂ) (y : ℝ) :
-    HasDerivAt (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))
-      ((w - 2 * α * y) * (c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))) y := by
-  have h1 : HasDerivAt (fun y : ℝ => (y : ℂ) ^ 2) (2 * (y : ℂ)) y := by
-    simpa using (hasDerivAt_pow 2 (y : ℂ)).comp_ofReal
-  have h2 : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 y := (hasDerivAt_id (y : ℂ)).comp_ofReal
-  have hin := (h1.const_mul (-α)).add (h2.const_mul w)
-  exact (hin.cexp.const_mul c).congr_deriv (by simp only [Pi.add_apply]; ring)
-
-private lemma gauss_deriv2 (c α w : ℂ) (z : ℝ) :
-    deriv (deriv (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))) z =
-      ((w - 2 * α * z) ^ 2 - 2 * α) * (c * Complex.exp (-α * (z : ℂ) ^ 2 + w * z)) := by
-  have hD : deriv (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y)) =
-      fun y : ℝ => (w - 2 * α * y) * (c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y)) :=
-    funext fun y => (gauss_hasDerivAt c α w y).deriv
-  rw [hD]
-  have hl : HasDerivAt (fun y : ℝ => w - 2 * α * (y : ℂ)) (-(2 * α)) z := by
-    simpa using (((hasDerivAt_id (z : ℂ)).comp_ofReal).const_mul (2 * α)).const_sub w
-  exact ((hl.mul (gauss_hasDerivAt c α w z)).deriv).trans (by ring)
-
-private lemma momOpS_sq_apply (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
-    (momOpS 1 ^ 2) φ z = -deriv (deriv (φ : ℝ → ℂ)) z := by
-  rw [pow_two]
-  change momOpS 1 (momOpS 1 φ) z = _
-  have hfun : (momOpS 1 φ : ℝ → ℂ) = fun y => -(Complex.I * ((1 : ℝ) : ℂ)) * deriv (φ : ℝ → ℂ) y :=
-    funext fun y => momOpS_apply 1 φ y
-  rw [momOpS_apply, hfun, deriv_const_mul_field']
-  push_cast
-  ring_nf
-  rw [Complex.I_sq]
-  ring
-
-private lemma ham_osc_apply (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
-    schrodingerHam 1 1 (C (1 / 2 : ℝ) * X ^ 2) φ z =
-      (1 / 2 : ℂ) * (momOpS 1 ^ 2) φ z + (1 / 2 : ℂ) * ((z : ℂ) ^ 2 * φ z) := by
-  have hV : Polynomial.aeval posOpS ((C (1 / 2 : ℝ) * X ^ 2).map (algebraMap ℝ ℂ)) =
-      (1 / 2 : ℂ) • posOpS ^ 2 := by
-    simp only [Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow, Polynomial.map_X,
-      map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X, Algebra.algebraMap_eq_smul_one,
-      smul_mul_assoc, one_mul]
-    congr 1
-    simp
-  have hX2 : (posOpS ^ 2) φ z = (z : ℂ) ^ 2 * φ z := by
-    rw [pow_two]
-    change posOpS (posOpS φ) z = _
-    rw [posOpS_apply, posOpS_apply]; ring
-  rw [schrodingerHam, hV, add_apply, add_apply, smul_apply, smul_apply, smul_apply, smul_apply, hX2]
-  simp only [smul_eq_mul]
-  push_cast
-  ring
-
 private lemma ham_free_apply (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
     schrodingerHam 1 1 0 φ z = (1 / 2 : ℂ) * (momOpS 1 ^ 2) φ z := by
   rw [schrodingerHam, Polynomial.map_zero, map_zero, add_zero]

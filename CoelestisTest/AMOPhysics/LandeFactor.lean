@@ -67,4 +67,40 @@ example : ∃ c : ℂ, sl2Operator (K := ℂ) 2 = c • sl2Operator 2 ∧
     vectorDotJ (sl2Operator (K := ℂ) 2) = (c * (((2 : ℕ) : ℂ) / 2 * (((2 : ℕ) : ℂ) / 2 + 1))) • 1 :=
   projection_theorem_scalar isTensorOperator_sl2Operator
 
+
+-- ==== appended: R-AM01-CD02-CD03 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-- Test 4 (non-vacuity of `lande_g_multiplet`): for spin ½ coupled to spin 0, `M = ⊤` and
+`π = 1` satisfy every hypothesis, including the projector conditions `π v ∈ M` and
+`π J² = J² π`, so the compression of `μ` is `g_J J` with no projection hypothesis. -/
+private theorem lande_multiplet_witness (gL gS : ℝ) (i : Fin 3) (ψ : StandardSl2Module ℂ 1 ⊗[ℂ] ℂ) :
+    magMoment gL gS (standard 1) spinZero i ψ =
+      (landeGFactor gL gS (1 / 2) (1 / 2) 0 : ℂ) • totalOp (standard 1) spinZero i ψ := by
+  have hL : (standard 1).Jsq = (((1 / 2) * ((1 / 2) + 1) : ℝ) : ℂ) • 1 := by
+    rw [Jsq_standard]; norm_num
+  have hdot : dot (standard 1) spinZero = 0 := by
+    simp [dot, spinZero]
+  have h := lande_g_multiplet gL gS (1 / 2) (1 / 2) 0 (standard 1) spinZero ⊤
+    (fun ψ _ => by
+      rw [Jsq_tensor, hdot, spinZero_Jsq, hL]
+      simp [Module.End.one_eq_id, LinearMap.rTensor_id])
+    (fun ψ _ => by rw [hL]; simp [Module.End.one_eq_id, LinearMap.rTensor_id])
+    (fun ψ _ => by rw [spinZero_Jsq]; simp)
+    (fun _ _ _ => Submodule.mem_top) (by norm_num) 1 (fun _ _ => rfl)
+    (fun _ => Submodule.mem_top) (by rw [one_mul, mul_one]) i ψ Submodule.mem_top
+  simpa using h
+
+/-- Test 5 (known answer): with `g_L = 1`, `g_S = 2` the witness gives `g_J = 1` (`S = 0`), so
+`μ_z ψ = J_z ψ` on the coupled space. -/
+example (ψ : StandardSl2Module ℂ 1 ⊗[ℂ] ℂ) :
+    magMoment 1 2 (standard 1) spinZero 2 ψ = totalOp (standard 1) spinZero 2 ψ := by
+  rw [lande_multiplet_witness 1 2 2 ψ,
+    show landeGFactor 1 2 (1 / 2) (1 / 2) 0 = 1 by norm_num [landeGFactor]]
+  simp
+
+/-- Test 6: `μ = g_L L + g_S S` is a vector operator for `J = L + S` (here spin ½ ⊗ spin 0). -/
+example (gL gS : ℝ) :
+    IsVectorOp (totalOp (standard 1) spinZero) (magMoment gL gS (standard 1) spinZero) :=
+  isVectorOp_magMoment gL gS (standard 1) spinZero
+
 end Coelestis.AMOPhysics.Test

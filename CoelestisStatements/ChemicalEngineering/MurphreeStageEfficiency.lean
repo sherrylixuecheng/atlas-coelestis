@@ -1,4 +1,5 @@
 import CoelestisStatements.ChemicalEngineering.FenskeKremserStages
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Murphree stages and the binary minimum reflux ratio (CE-03)

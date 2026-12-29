@@ -24,7 +24,7 @@ noncomputable def wilsonSourcedExpectation (ν : Measure g.image) (β t : ℝ)
   (∫ U, Real.exp (-β * wilsonEnergy U + t * S U) * A U ∂prior g l ν) /
     (∫ U, Real.exp (-β * wilsonEnergy U + t * S U) ∂prior g l ν)
 
-private theorem wilson_local_links_continuous (v : Site l) :
+theorem wilson_local_links_continuous (v : Site l) :
     Continuous (fun p : g.image × Configuration g l => wilsonLocalLinks v p.1 p.2) := by
   apply continuous_pi
   intro e

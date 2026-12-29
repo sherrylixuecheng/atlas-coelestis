@@ -9,7 +9,7 @@ library whose plan in census/libraries.toml is vendored, require or porting, opt
 FormalChem ids are checked against vendor/FormalChem/formalization.yaml (or --formalchem): each must exist and the registry entries no catalogue imports are
 listed.  Exits non-zero on any error.
 
-Active propositions record `id`, `name` and `lean`, with optional `kind`, `source`, `file`, `reviewed` and
+Active propositions record `id`, `name` and `lean`, with optional `name_zh`, `role`, `kind`, `source`, `file`, `reviewed` and
 `depends`. `file` specifies an exact file within a directory-backed source, relative to its library
 root. Each review and prerequisite list applies only to its own proposition. A retired proposition
 keeps its id with `retired = true` and a `note`. Use a theory-level `crosslist` of active
@@ -23,6 +23,7 @@ import sys
 import tomllib
 from collections import Counter
 from datetime import date
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
 import graph
@@ -37,7 +38,7 @@ FIDELITY = {"faithful", "labelled-version", "narrowed-unlabelled", "key-step-ass
 REQUIRED = {"id", "name", "who", "year", "setting", "status"}
 OPTIONAL = {"port_sources", "draft_modules", "coverage", "extensions", "crosslist", "propositions", "contribution", "from", "depends", "generalizes", "approximates", "equivalent", "note", "ref", "ref_roles", "module", "lean", "reviewed", "by", "fidelity"}
 PROPOSITION_REQUIRED = {"id", "name", "lean"}
-PROPOSITION_OPTIONAL = {"kind", "source", "file", "reviewed", "depends"}
+PROPOSITION_OPTIONAL = {"kind", "source", "file", "reviewed", "depends", "role", "name_zh"}
 # A `proved` entry names its module (`QuantumFoundations.Variational`) and theorems (`lean`). The statement
 # is CoelestisStatements/<module>.lean, the proof Coelestis/<module>.lean, with the same theorem names;
 # `lake comparator` (scripts/comparator.py) checks that the proofs prove exactly the statements.
@@ -311,7 +312,7 @@ def upstream_path(library, path):
 
 def imported_libraries():
     """library id -> source folders to look for modules in (vendor/<id>, .lake/packages/<package>)."""
-    libs = tomllib.loads((ROOT / "census" / "libraries.toml").read_text())["library"]
+    libs = libraries()
     packages = lake_packages()
     return {l["id"]: [ROOT / "vendor" / l["id"],
                       ROOT / ".lake" / "packages" / packages.get(l["id"].lower(), {"name": l["id"]})["name"]]
@@ -334,9 +335,13 @@ def module_exists(folders, module):
     return any((d / rel).with_suffix(".lean").is_file() or (d / rel).is_dir() for d in folders)
 
 
+# Attributes and modifiers that may precede a Lean declaration keyword.
+DECL_PREFIX = r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|nonrec|unsafe|partial|noncomputable)\s+)*"
+
+
 def declaration_line(file, decl):
     """Line (from 1) where `file` declares the theorem or lemma `decl`, or None."""
-    pattern = re.compile(rf"^(?:(?:public|private|protected|nonrec)\s+)*(?:theorem|lemma)\s+{re.escape(decl)}(?:\s|$)")
+    pattern = re.compile(DECL_PREFIX + rf"(?:theorem|lemma)\s+{re.escape(decl)}(?:\s|$)")
     return next((i for i, row in enumerate(file.read_text().splitlines(), 1) if pattern.match(row)), None)
 
 
@@ -355,9 +360,14 @@ def formalchem_registry(path=ROOT / "vendor" / "FormalChem" / "formalization.yam
     return dict(re.findall(r"^  - id: (\S+)\n(?:    .*\n)*?    path: (\S+)", path.read_text(), re.M))
 
 
-def load():
-    files = sorted((ROOT / "catalog").glob("[0-9][0-9]_*.toml"))
-    return [(f, tomllib.loads(f.read_text())) for f in files]
+def load(root=ROOT):
+    files = sorted((root / "catalog").glob("[0-9][0-9]_*.toml"))
+    return [(f, tomllib.loads(f.read_text(encoding="utf-8"))) for f in files]
+
+
+def libraries(root=ROOT):
+    """The [[library]] records of census/libraries.toml."""
+    return tomllib.loads((root / "census" / "libraries.toml").read_text(encoding="utf-8"))["library"]
 
 
 def retired_ids(path=ROOT / "catalog" / "retired" / "theories.toml"):
@@ -428,8 +438,48 @@ def owns_local_proof(t):
     return t.get("status") == "proved" or (t.get("status") == "proved-partial" and "module" in t)
 
 
+@lru_cache(maxsize=4096)
+def _local_index(path, modified, size):
+    """Index each source once per file revision."""
+    from comparator import declarations
+    index = {}
+    for name, line, private in declarations(path):
+        if not private:
+            index.setdefault(name, []).append(line)
+    return index
+
+
+def _declaring_file(theory, lean, tree):
+    from comparator import imported_files
+    folder = ROOT / tree
+    module = folder / (theory["module"].replace(".", "/") + ".lean")
+    if not module.is_file():
+        return None, None
+    try:
+        files = imported_files(module, folder)
+    except ValueError:
+        return None, None
+    matches = []
+    for path in [module, *files]:
+        stat = path.stat()
+        index = _local_index(path, stat.st_mtime_ns, stat.st_size)
+        matches.extend((path, line) for line in index.get(lean.removeprefix("_root_."), []))
+    return matches[0] if len(matches) == 1 else (None, None)
+
+
+def local_declaration(theory, lean, tree):
+    """Resolve a unique public declaration in the module's same-tree import closure."""
+    path, line = _declaring_file(theory, lean, tree)
+    if path and owns_local_proof(theory):
+        other = "CoelestisStatements" if tree == "Coelestis" else "Coelestis"
+        twin, _ = _declaring_file(theory, lean, other)
+        if twin != ROOT / other / path.relative_to(ROOT / tree):
+            return None, None
+    return path, line
+
+
 def check_proved(where, t):
-    """The statement and proof files exist and both declare every listed theorem."""
+    """Both trees expose each listed theorem from matching source files."""
     errors = []
     if not t.get("module") or not t.get("lean"):
         return [f"{where}: a proved entry needs `module` and `lean`"]
@@ -439,8 +489,8 @@ def check_proved(where, t):
             errors.append(f"{where}: missing {path.relative_to(ROOT)}")
             continue
         for name in t["lean"]:
-            if proposition_declaration_line(path, name) is None:
-                errors.append(f"{where}: {path.relative_to(ROOT)} declares no theorem {name}")
+            if local_declaration(t, name, lib)[0] is None:
+                errors.append(f"{where}: {path.relative_to(ROOT)} has no unique matching public theorem {name} in its import closure")
     return errors
 
 
@@ -500,7 +550,7 @@ def proposition_declaration_line(file, lean, anchor=None, *, kind="theorem"):
     if kind == "statement":
         pattern = re.compile(r"^\s*def\s+" + names + r"\s*:\s*Prop\s*:=")
     elif kind == "theorem":
-        pattern = re.compile(r"^\s*(?:(?:public|private|protected|nonrec)\s+)*(?:theorem|lemma)\s+"
+        pattern = re.compile(DECL_PREFIX + r"(?:theorem|lemma)\s+"
                              + names + r"(?=\s|[:({\[⦃]|$)")
     else:
         return None
@@ -546,7 +596,7 @@ def check_proposition_source(theory, prop, where, sources, registry):
             return [f"{where}: a local proposition needs a module and a proved, proved-partial or stated theory"]
         lib = "Coelestis" if owns_local_proof(theory) else "CoelestisStatements"
         path = ROOT / lib / (theory["module"].replace(".", "/") + ".lean")
-        if not path.is_file() or proposition_declaration_line(path, lean) is None:
+        if local_declaration(theory, lean, lib)[0] is None:
             return [f"{where}: {lean} not found in {path.relative_to(ROOT)}"]
         return []
     if not isinstance(src, str) or src not in theory.get("from", []):
@@ -585,6 +635,10 @@ def check_propositions(theory, where, sources, registry):
             errors.append(f"{loc}: missing proposition fields {sorted(missing)}")
         if extra := prop.keys() - PROPOSITION_REQUIRED - PROPOSITION_OPTIONAL:
             errors.append(f"{loc}: unknown proposition fields {sorted(extra)}")
+        if "role" in prop and prop["role"] not in ("step", "support"):
+            errors.append(f"{loc}: role must be step or support")
+        if "name_zh" in prop and (not isinstance(prop["name_zh"], str) or not prop["name_zh"].strip()):
+            errors.append(f"{loc}: name_zh must be a nonempty string")
         if "reviewed" in prop and not valid_proposition_review(prop["reviewed"]):
             errors.append(f'{loc}: reviewed must be "<name> YYYY-MM-DD"')
         name, lean = prop.get("name"), prop.get("lean")
@@ -842,6 +896,18 @@ def check_explanations(catalogs, folder=EXPLAIN):
     return errors, count, reviewed
 
 
+def verified_count(proved, ledger):
+    import comparator
+    import sandbox_receipts
+
+    if not ledger.is_file():
+        return 0
+    records = json.loads(ledger.read_text())["verified"]
+    read = sandbox_receipts.tree_reader()
+    return sum(sandbox_receipts.matches(records[t["id"]], comparator.theory_config(t), read)
+               for t in proved if t["id"] in records and t.get("module") and t.get("lean"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--formalchem", type=Path, help="FormalChem formalization.yaml (default: the vendored copy)")
@@ -881,15 +947,9 @@ def main():
     reviewed_imported = sum(bool(t.get("reviewed")) for _, _, t, _ in entries if str(t.get("status", "")).startswith("imported"))
     print(f"Human statement reviews: {reviewed_theories}/{len(entries)} theories "
           f"({reviewed_local} proved, {reviewed_imported} imported).")
-    ledger = ROOT / "catalog/verification/linux.json"
-    linux_verified = set()
-    if ledger.is_file():
-        try:
-            linux_verified = set(json.loads(ledger.read_text()).get("verified", {}))
-        except (json.JSONDecodeError, AttributeError, TypeError):
-            linux_verified = set()
-    proved_ids = {t["id"] for _, _, t, _ in entries if t.get("status") == "proved"}
-    print(f"Linux sandbox comparator receipts: {len(proved_ids & linux_verified)}/{len(proved_ids)} proved entries; "
+    proved = [t for _, _, t, _ in entries if t.get("status") == "proved"]
+    count = verified_count(proved, ROOT / "catalog/verification/linux.json")
+    print(f"Linux sandbox comparator receipts: {count}/{len(proved)} proved entries; "
           "this receipt is separate from local status and human review.")
     if registry is not None:
         used = {s.partition(":")[2].partition("#")[0] for _, _, t, _ in entries for s in t.get("from", []) if s.startswith("FormalChem:")}

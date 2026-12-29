@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.Electromagnetism.RadiationFluxCancellation
 import Coelestis.Electromagnetism.KirchhoffBoxRepresentation
 

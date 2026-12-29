@@ -7,7 +7,7 @@ import CoelestisStatements.Thermodynamics.CoolingWorkLadder
 
 The linear-access time floor and joint resource bound remain separate explicit
 models.  Human route: Masanes--Oppenheim (2017),
-https://doi.org/10.1103/PhysRevX.7.031019.
+https://doi.org/10.1038/ncomms14538.
 -/
 
 set_option autoImplicit false
@@ -160,20 +160,6 @@ theorem cooling_parent_joint_time_work_unattainability
     (hWorkFloor : ∀ᶠ T in 𝓝[>] (0 : ℝ),
       (Δ / T - Real.log (1 + Real.exp (β * Δ))) / β ≤ work T) :
     Tendsto (fun T : ℝ => coolingTime T + work T) (𝓝[>] (0 : ℝ)) atTop := by
-  sorry
-
-theorem cooling_parent_dynamic_ladder_time_work_unattainability
-    {ι : Type*} [Fintype ι] [Nonempty ι]
-    {β Δ rate : ℝ} (hβ : 0 < β) (hΔ : 0 < Δ) (hr : 0 < rate)
-    (coolingTime work : ℝ → ℝ)
-    (hTimeFloor : ∀ᶠ T in 𝓝[>] (0 : ℝ),
-      (Δ / T - β * Δ) / (β * rate) ≤ coolingTime T)
-    (hWorkFloor : ∀ᶠ T in 𝓝[>] (0 : ℝ),
-      (Δ / T - Real.log (1 + Real.exp (β * Δ))) / β ≤ work T)
-    (U : ℝ → Matrix (Bool × ι) (Bool × ι) ℂ)
-    (e : Bool × ι → ℤ) (n : ℤ)
-    (hu : ∀ T, U T ∈ Matrix.unitaryGroup (Bool × ι) ℂ) :
-    Tendsto (fun T => coolingTime T + work T) (𝓝[>] (0 : ℝ)) atTop := by
   sorry
 
 theorem cooling_parent_explicit_work_floor {N : ℕ}

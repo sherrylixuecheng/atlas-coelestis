@@ -17,7 +17,7 @@ Proof idea: take the forward-tube extension provided by the spectrum condition a
 from distributional PCT to PCT on the tube, then return to real Jost points through the extended
 tube. All four steps are vendored lemmas.
 
-Catalogue id QF-06. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id QF-06. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -30,21 +30,21 @@ open QFT MeasureTheory
 theorem weakLocality_of_wightmanPCT_of_spectrumCondition {ι : Type*} [Fintype ι] [DecidableEq ι]
     (R : HolomorphicLorentzRep ι) (W : WightmanFamily ι) {η : ℂ} (hSpectrum : SpectrumCondition W)
     (hCov : PoincareCovariant R W) (hPCT : WightmanPCT η R W) : WeakLocality η W := by
-  obtain ⟨E, hTubeCov, -⟩ := exists_tube_extension_of_spectrumCondition R W hSpectrum hCov
-  exact weakLocality_of_tubePCT R W E hTubeCov (tubePCT_of_wightmanPCT R W E hTubeCov hPCT)
+  obtain ⟨E, hCovE, _⟩ := exists_tube_extension_of_spectrumCondition R W hSpectrum hCov
+  exact QFT.weakLocality_of_tubePCT R W E hCovE (tubePCT_of_wightmanPCT R W E hCovE hPCT)
 
 /-- **QF-06 · Jost's equivalence under the ordinary spectrum condition.** -/
 theorem wightmanPCT_iff_weakLocality_of_spectrumCondition {ι : Type*} [Fintype ι] [DecidableEq ι]
     (R : HolomorphicLorentzRep ι) (W : WightmanFamily ι) {η : ℂ} (hSpectrum : SpectrumCondition W)
-    (hCov : PoincareCovariant R W) : WightmanPCT η R W ↔ WeakLocality η W :=
-  ⟨weakLocality_of_wightmanPCT_of_spectrumCondition R W hSpectrum hCov,
+    (hCov : PoincareCovariant R W) : WightmanPCT η R W ↔ WeakLocality η W := by
+  exact ⟨weakLocality_of_wightmanPCT_of_spectrumCondition R W hSpectrum hCov,
     wightman_pct_of_spectrumCondition R W hSpectrum hCov⟩
 
 /-- **QF-06 · What the zero-momentum condition allows.** Each distribution is a constant multiple
 of integration. -/
 theorem wightman_constant_of_zeroMomentum {ι : Type*} (W : WightmanFamily ι)
     (hZero : ZeroMomentumSpectrumCondition W) (n : ℕ) (α : Fin n → ι) :
-    ∃ c : ℂ, ∀ f : SchwartzMap (Fin n → Fin 4 → ℝ) ℂ, W n α f = c * ∫ x, f x :=
-  ⟨vladimirov_H W n α 0, fun f => W_n_eq_vladimirov_H_zero_mul_integral hZero n α f⟩
+    ∃ c : ℂ, ∀ f : SchwartzMap (Fin n → Fin 4 → ℝ) ℂ, W n α f = c * ∫ x, f x := by
+  exact ⟨vladimirov_H W n α 0, W_n_eq_vladimirov_H_zero_mul_integral hZero n α⟩
 
 end Coelestis.QuantumFieldTheory

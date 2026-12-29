@@ -2,6 +2,12 @@ import CoelestisShared.Physlib.Relativity
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Basic.Complex.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Complex.CoveringMap
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # PP-08 · Higgs mechanism: gauge-boson mass in the abelian Higgs model (statement)
@@ -30,11 +36,21 @@ abelian potential is defined here on `ℂ` with Mathlib's `Complex.normSq`; phys
 `StandardModel.HiggsField.Potential` is for the SU(2) doublet field on space-time and does not fit
 a single complex scalar.
 
-**Not covered here.** The gauge transformation that brings a general `φ = ρ e^{iθ}/√2` to
-unitary gauge (and the existence of that gauge where `φ ≠ 0`), the Goldstone mode `θ` being
-"eaten" as the longitudinal polarization of `A_μ`, the Maxwell term and the field equations,
-fields as functions on space-time (derivatives are given numbers), the non-abelian case and
-electroweak theory (PP-09), and quantization or radiative corrections.
+**Field-level additions (appended block below).** On space-time `ℝ^{1,3}` (fields are functions,
+derivatives are Fréchet derivatives along the coordinate axes): a nowhere-zero `C^n` (`n ≥ 1`)
+complex field has a global `C^n` polar form `φ = e^{iθ} ρ/√2`, and the gauge transformation
+`φ ↦ e^{−iθ}φ`, `A_μ ↦ A_μ − ∂_μθ/e` brings it to unitary gauge `φ' = (v + h)/√2`, `h = ρ − v`,
+leaving `|D φ|²` unchanged. With the Maxwell term `−¼ F_{μν}F^{μν}` added, the partial derivatives
+of the Lagrangian density are `∂L/∂(∂_μA_ν) = −F^{μν}` and, in unitary gauge,
+`∂L/∂A_ν = e²(v + h)² A^ν`, so the Euler–Lagrange equation of `A` is
+`∂_μF^{μν} + e²(v + h)² A^ν = 0`; about the vacuum `h = 0` it is the Proca equation
+`∂_μF^{μν} + m_A² A^ν = 0`, `m_A = |e v|` (Higgs 1964, eq. (4), there in the variable
+`B_μ = A_μ − (eφ₀)⁻¹∂_μ(Δφ₁)`, the linearized unitary-gauge potential).
+
+**Not covered here.** The Goldstone mode `θ` being "eaten" as the longitudinal polarization of
+`A_μ` (counting of degrees of freedom), the Lorenz condition `∂_νA^ν = 0` and the wave equation
+`(□ + m_A²)A^ν = 0` that follow from the Proca equation, the field equation of `h`, the
+non-abelian case and electroweak theory (PP-09), and quantization or radiative corrections.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/ParticlePhysics/AbelianHiggs.lean` under the same names.
@@ -138,6 +154,140 @@ vanishes at `h = 0` and the second derivative there is `m_h² = 2 λ v²`. -/
 theorem higgsPotential_deriv_at_vacuum (lam v : ℝ) :
     deriv (fun h => higgsPotential lam v (unitaryField v h)) 0 = 0 ∧
       deriv (deriv (fun h => higgsPotential lam v (unitaryField v h))) 0 = higgsMassSq lam v := by
+  sorry
+
+-- ==== appended: R-PP08 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-- Partial derivative `∂_μ f (x)` of a differentiable field on space-time `ℝ^{1,3}` (Cartesian
+coordinates `x^μ`, components indexed by `Fin 1 ⊕ Fin 3`). -/
+noncomputable def spacetimePartial {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : (Fin 1 ⊕ Fin 3 → ℝ) → F) (x : Fin 1 ⊕ Fin 3 → ℝ) (μ : Fin 1 ⊕ Fin 3) : F :=
+  fderiv ℝ f x (Pi.single μ 1)
+
+/-- Field strength `F_{μν} = ∂_μ A_ν − ∂_ν A_μ` from the derivatives `dA μ ν = ∂_μ A_ν`. -/
+def fieldStrength (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ) (μ ν : Fin 1 ⊕ Fin 3) : ℝ :=
+  dA μ ν - dA ν μ
+
+/-- Field strength with raised indices `F^{μν} = η^{μα} η^{νβ} F_{αβ}`. -/
+noncomputable def raisedFieldStrength (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ)
+    (μ ν : Fin 1 ⊕ Fin 3) : ℝ :=
+  ∑ α, ∑ β, η μ α * η ν β * fieldStrength dA α β
+
+/-- Gauge potential with raised index `A^ν = η^{νβ} A_β`. -/
+noncomputable def raiseIndex (A : Fin 1 ⊕ Fin 3 → ℝ) (ν : Fin 1 ⊕ Fin 3) : ℝ :=
+  ∑ β, η ν β * A β
+
+/-- The Maxwell term `−¼ F_{μν} F^{μν}`. -/
+noncomputable def maxwellTerm (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ) : ℝ :=
+  -(1 / 4) * ∑ μ, ∑ ν, fieldStrength dA μ ν * raisedFieldStrength dA μ ν
+
+/-- The abelian Higgs Lagrangian density `−¼ F_{μν}F^{μν} + |D φ|² − V(φ)` as a function of the
+values of `φ`, `∂_μ φ`, `A_μ` and `∂_μ A_ν` at a point. -/
+noncomputable def abelianHiggsLagrangian (e lam v : ℝ) (φ : ℂ) (dφ : Fin 1 ⊕ Fin 3 → ℂ)
+    (A : Fin 1 ⊕ Fin 3 → ℝ) (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ) : ℝ :=
+  maxwellTerm dA + (kineticTerm e φ dφ A).re - higgsPotential lam v φ
+
+/-- `∂L/∂A_ν`: partial derivative of the Lagrangian density in the value `A_ν`. -/
+noncomputable def lagrangianPartialA (e lam v : ℝ) (φ : ℂ) (dφ : Fin 1 ⊕ Fin 3 → ℂ)
+    (A : Fin 1 ⊕ Fin 3 → ℝ) (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ) (ν : Fin 1 ⊕ Fin 3) : ℝ :=
+  deriv (fun s => abelianHiggsLagrangian e lam v φ dφ (Function.update A ν s) dA) (A ν)
+
+/-- `∂L/∂(∂_μ A_ν)`: partial derivative of the Lagrangian density in the value `∂_μ A_ν`. -/
+noncomputable def lagrangianPartialDA (e lam v : ℝ) (φ : ℂ) (dφ : Fin 1 ⊕ Fin 3 → ℂ)
+    (A : Fin 1 ⊕ Fin 3 → ℝ) (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ) (μ ν : Fin 1 ⊕ Fin 3) : ℝ :=
+  deriv (fun s => abelianHiggsLagrangian e lam v φ dφ A
+    (Function.update dA μ (Function.update (dA μ) ν s))) (dA μ ν)
+
+/-- The space-time derivative field `x ↦ (∂_μ A_ν)(x)` of a gauge potential. -/
+noncomputable def gaugeGradient (A : (Fin 1 ⊕ Fin 3 → ℝ) → Fin 1 ⊕ Fin 3 → ℝ)
+    (x : Fin 1 ⊕ Fin 3 → ℝ) (μ ν : Fin 1 ⊕ Fin 3) : ℝ :=
+  spacetimePartial (fun y => A y ν) x μ
+
+/-- The Euler–Lagrange equation for `A_ν` of the abelian Higgs model in unitary gauge,
+`∂_μ (∂L/∂(∂_μ A_ν)) = ∂L/∂A_ν`, for a real Higgs field `h` (`φ = (v + h)/√2`) and a gauge
+potential `A` on space-time. -/
+def gaugeFieldEulerLagrange (e lam v : ℝ) (h : (Fin 1 ⊕ Fin 3 → ℝ) → ℝ)
+    (A : (Fin 1 ⊕ Fin 3 → ℝ) → Fin 1 ⊕ Fin 3 → ℝ) : Prop :=
+  ∀ x ν, ∑ μ, spacetimePartial (fun y => lagrangianPartialDA e lam v (unitaryField v (h y))
+      (unitaryFieldDeriv (spacetimePartial h y)) (A y) (gaugeGradient A y) μ ν) x μ =
+    lagrangianPartialA e lam v (unitaryField v (h x)) (unitaryFieldDeriv (spacetimePartial h x))
+      (A x) (gaugeGradient A x) ν
+
+/-- The Proca equation `∂_μ F^{μν} + m² A^ν = 0` for a vector field of mass `m`. -/
+def procaEquation (m : ℝ) (A : (Fin 1 ⊕ Fin 3 → ℝ) → Fin 1 ⊕ Fin 3 → ℝ) : Prop :=
+  ∀ x ν, ∑ μ, spacetimePartial (fun y => raisedFieldStrength (gaugeGradient A y) μ ν) x μ +
+    m ^ 2 * raiseIndex (A x) ν = 0
+
+/-! ### Gauge covariance and the unitary gauge -/
+
+/-- **Gauge covariance of `|D φ|²`.** Under `φ = e^{iθ} ψ` (so `∂_μ φ = e^{iθ}(∂_μ ψ + i ∂_μθ ψ)`)
+the kinetic term of `φ` with potential `A` equals that of `ψ` with `A_μ − ∂_μ θ / e`. -/
+theorem kineticTerm_gauge {e : ℝ} (he : e ≠ 0) (θ : ℝ) (dθ : Fin 1 ⊕ Fin 3 → ℝ) (ψ : ℂ)
+    (dψ : Fin 1 ⊕ Fin 3 → ℂ) (A : Fin 1 ⊕ Fin 3 → ℝ) :
+    kineticTerm e (Complex.exp (θ * Complex.I) * ψ)
+        (fun μ => Complex.exp (θ * Complex.I) * (dψ μ + Complex.I * dθ μ * ψ)) A =
+      kineticTerm e ψ dψ (fun μ => A μ - dθ μ / e) := by
+  sorry
+
+/-- **Existence of the unitary gauge.** A nowhere-zero `C^n` (`n ≥ 1`) complex field on space-time
+has a global smooth polar form `φ = e^{iθ} ρ/√2` with `C^n` real `ρ > 0` and `θ`. The gauge
+transformation `φ ↦ e^{−iθ} φ`, `A_μ ↦ A_μ − ∂_μθ/e` brings it to unitary gauge
+`φ' = (v + h)/√2` with `h = ρ − v`, and leaves `|D φ|²` unchanged. -/
+theorem exists_unitaryGauge {n : WithTop ℕ∞} (hn : n ≠ 0) {e : ℝ} (he : e ≠ 0) (v : ℝ)
+    {φ : (Fin 1 ⊕ Fin 3 → ℝ) → ℂ} (hφ : ContDiff ℝ n φ) (hφ0 : ∀ x, φ x ≠ 0)
+    (A : (Fin 1 ⊕ Fin 3 → ℝ) → Fin 1 ⊕ Fin 3 → ℝ) :
+    ∃ ρ θ : (Fin 1 ⊕ Fin 3 → ℝ) → ℝ, ContDiff ℝ n ρ ∧ ContDiff ℝ n θ ∧ (∀ x, 0 < ρ x) ∧
+      (∀ x, φ x = Complex.exp (θ x * Complex.I) * unitaryField v (ρ x - v)) ∧
+      ∀ x, kineticTerm e (φ x) (spacetimePartial φ x) (A x) =
+        kineticTerm e (unitaryField v (ρ x - v)) (unitaryFieldDeriv (spacetimePartial ρ x))
+          (fun μ => A x μ - spacetimePartial θ x μ / e) := by
+  sorry
+
+/-- **Kinetic term of a nowhere-zero field in unitary gauge.** With `ρ`, `θ` from
+`exists_unitaryGauge`, `h = ρ − v` and `A'_μ = A_μ − ∂_μθ/e`,
+`|D φ|² = ½ (∂h)·(∂h) + ½ e² (v + h)² A'·A'`. -/
+theorem kineticTerm_eq_unitary_of_ne_zero {n : WithTop ℕ∞} (hn : n ≠ 0) {e : ℝ} (he : e ≠ 0)
+    (v : ℝ) {φ : (Fin 1 ⊕ Fin 3 → ℝ) → ℂ} (hφ : ContDiff ℝ n φ) (hφ0 : ∀ x, φ x ≠ 0)
+    (A : (Fin 1 ⊕ Fin 3 → ℝ) → Fin 1 ⊕ Fin 3 → ℝ) :
+    ∃ h θ : (Fin 1 ⊕ Fin 3 → ℝ) → ℝ, ContDiff ℝ n h ∧ ContDiff ℝ n θ ∧
+      (∀ x, φ x = Complex.exp (θ x * Complex.I) * unitaryField v (h x)) ∧
+      ∀ x, kineticTerm e (φ x) (spacetimePartial φ x) (A x) =
+        ((1 / 2 * minkowskiDot (spacetimePartial h x) (spacetimePartial h x) +
+          1 / 2 * e ^ 2 * (v + h x) ^ 2 * minkowskiDot (fun μ => A x μ - spacetimePartial θ x μ / e)
+            (fun μ => A x μ - spacetimePartial θ x μ / e) : ℝ) : ℂ) := by
+  sorry
+
+/-! ### The gauge-field equation and the Proca equation -/
+
+/-- **Canonical momentum of the gauge field.** `∂L/∂(∂_μ A_ν) = −F^{μν}` (only the Maxwell term
+depends on `∂A`). -/
+theorem lagrangianPartialDA_eq (e lam v : ℝ) (φ : ℂ) (dφ : Fin 1 ⊕ Fin 3 → ℂ)
+    (A : Fin 1 ⊕ Fin 3 → ℝ) (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ) (μ ν : Fin 1 ⊕ Fin 3) :
+    lagrangianPartialDA e lam v φ dφ A dA μ ν = -raisedFieldStrength dA μ ν := by
+  sorry
+
+/-- **Current of the Higgs field in unitary gauge.** `∂L/∂A_ν = e² (v + h)² A^ν`; at the vacuum
+`h = 0` this is `m_A² A^ν` with `m_A = |e v|`. -/
+theorem lagrangianPartialA_unitary (e lam v h : ℝ) (dh A : Fin 1 ⊕ Fin 3 → ℝ)
+    (dA : Fin 1 ⊕ Fin 3 → Fin 1 ⊕ Fin 3 → ℝ) (ν : Fin 1 ⊕ Fin 3) :
+    lagrangianPartialA e lam v (unitaryField v h) (unitaryFieldDeriv dh) A dA ν =
+      e ^ 2 * (v + h) ^ 2 * raiseIndex A ν := by
+  sorry
+
+/-- **Field equation of the gauge field.** In unitary gauge the Euler–Lagrange equation for `A_ν`
+is `∂_μ F^{μν} + e² (v + h)² A^ν = 0`. -/
+theorem gaugeFieldEulerLagrange_iff (e lam v : ℝ) (h : (Fin 1 ⊕ Fin 3 → ℝ) → ℝ)
+    (A : (Fin 1 ⊕ Fin 3 → ℝ) → Fin 1 ⊕ Fin 3 → ℝ) :
+    gaugeFieldEulerLagrange e lam v h A ↔
+      ∀ x ν, ∑ μ, spacetimePartial (fun y => raisedFieldStrength (gaugeGradient A y) μ ν) x μ +
+        e ^ 2 * (v + h x) ^ 2 * raiseIndex (A x) ν = 0 := by
+  sorry
+
+/-- **Proca equation at the vacuum.** About the vacuum `h = 0` the gauge-field equation of the
+abelian Higgs model is the Proca equation `∂_μ F^{μν} + m_A² A^ν = 0` with `m_A = |e v|`. -/
+theorem gaugeFieldEulerLagrange_vacuum_iff_proca (e lam v : ℝ)
+    (A : (Fin 1 ⊕ Fin 3 → ℝ) → Fin 1 ⊕ Fin 3 → ℝ) :
+    gaugeFieldEulerLagrange e lam v (fun _ => 0) A ↔ procaEquation (gaugeBosonMass e v) A := by
   sorry
 
 end Coelestis.ParticlePhysics

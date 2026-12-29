@@ -87,7 +87,7 @@ The pinned Mathlib has `Real.sinh_add` and `Real.cosh_add` but no addition formu
 formulae `tanh a + tanh b = sinh (a + b) / (cosh a * cosh b)` and
 `1 + tanh a * tanh b = cosh (a + b) / (cosh a * cosh b)`, and the right-hand denominator is
 positive, so dividing cancels `cosh a * cosh b` and leaves `tanh (a + b)`. -/
-theorem tanh_add (a b : ℝ) :
+theorem tanh_add_tauCeti (a b : ℝ) :
     tanh (a + b) = (tanh a + tanh b) / (1 + tanh a * tanh b) := by
   have ha : cosh a ≠ 0 := (cosh_pos a).ne'
   have hb : cosh b ≠ 0 := (cosh_pos b).ne'
@@ -132,7 +132,7 @@ theorem tanh_lt_tanh_iff {a b : ℝ} : tanh a < tanh b ↔ a < b :=
   tanh_strictMono.lt_iff_lt
 
 /-- The hyperbolic tangent is nonnegative on the nonnegative reals. -/
-theorem tanh_nonneg {x : ℝ} (hx : 0 ≤ x) : 0 ≤ tanh x := by
+theorem tanh_nonneg_tauCeti {x : ℝ} (hx : 0 ≤ x) : 0 ≤ tanh x := by
   simpa only [tanh_zero] using tanh_strictMono.monotone hx
 
 /-- The hyperbolic tangent is negative exactly on the negative reals. -/
@@ -213,7 +213,7 @@ theorem one_add_tanh (x : ℝ) : 1 + tanh x = exp x / cosh x := by
   field_simp
 
 /-- `1 - tanh x = exp (-x) / cosh x`, since `cosh x - sinh x = exp (-x)`. -/
-theorem one_sub_tanh (x : ℝ) : 1 - tanh x = exp (-x) / cosh x := by
+theorem one_sub_tanh_tauCeti (x : ℝ) : 1 - tanh x = exp (-x) / cosh x := by
   have := (cosh_pos x).ne'
   rw [tanh_eq_sinh_div_cosh, ← cosh_sub_sinh]
   field_simp

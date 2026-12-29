@@ -74,13 +74,13 @@ lemma wignerAffine_upper (a b : ℝ) (hb : b ≠ 0) :
 noncomputable def wignerAffS (a b : ℝ) (hb : b ≠ 0) (ψ : 𝓢(ℝ, ℂ)) : 𝓢(ℝ, ℂ) :=
   compCLM ℂ (g := fun y : ℝ => a + b * y) (by fun_prop) (wignerAffine_upper a b hb) ψ
 
-private lemma affS_apply (a b : ℝ) (hb : b ≠ 0) (ψ : 𝓢(ℝ, ℂ)) (y : ℝ) :
+lemma wignerAffS_apply (a b : ℝ) (hb : b ≠ 0) (ψ : 𝓢(ℝ, ℂ)) (y : ℝ) :
     wignerAffS a b hb ψ y = ψ (a + b * y) := rfl
 
 noncomputable def wignerConjS (ψ : 𝓢(ℝ, ℂ)) : 𝓢(ℝ, ℂ) :=
   postcompCLM (𝕜 := ℝ) (Complex.conjCLE : ℂ →L[ℝ] ℂ) ψ
 
-private lemma conjS_apply (ψ : 𝓢(ℝ, ℂ)) (y : ℝ) : wignerConjS ψ y = conj (ψ y) := rfl
+lemma wignerConjS_apply (ψ : 𝓢(ℝ, ℂ)) (y : ℝ) : wignerConjS ψ y = conj (ψ y) := rfl
 
 /-- The correlation `y ↦ wignerCorr ψ x y` as a Schwartz function. -/
 noncomputable def wignerCorrS (ψ : 𝓢(ℝ, ℂ)) (x : ℝ) : 𝓢(ℝ, ℂ) :=
@@ -88,8 +88,8 @@ noncomputable def wignerCorrS (ψ : 𝓢(ℝ, ℂ)) (x : ℝ) : 𝓢(ℝ, ℂ) :
     (wignerAffS x (-1 / 2) (by norm_num) ψ)
 
 theorem wignerCorrS_apply (ψ : 𝓢(ℝ, ℂ)) (x y : ℝ) : wignerCorrS ψ x y = wignerCorr ψ x y := by
-  simp only [wignerCorrS, pairing_apply_apply, ContinuousLinearMap.mul_apply', conjS_apply,
-    affS_apply, wignerCorr]
+  simp only [wignerCorrS, pairing_apply_apply, ContinuousLinearMap.mul_apply', wignerConjS_apply,
+    wignerAffS_apply, wignerCorr]
   congr 3 <;> ring
 
 theorem wigner_eq_fourierInv (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (x p : ℝ) :
@@ -192,7 +192,7 @@ private lemma integrable_posKernel (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (p : ℝ) :
       (hCont.comp (Continuous.prodMk continuous_id continuous_const)).aestronglyMeasurable
       (Filter.Eventually.of_forall fun z => le_of_eq ?_)
     simp only [posKernel, norm_mul, Complex.norm_conj, norm_phase, mul_one,
-      affS_apply]
+      wignerAffS_apply]
     ring_nf
   · have hEq : (fun u => ∫ z, ‖posKernel ħ ψ p z u‖) =
         fun u => ‖ψ u‖ * ((1 / 2 : ℝ) * ∫ v, ‖ψ v‖) := by
@@ -303,7 +303,7 @@ theorem momOpS_apply (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (x : ℝ) :
     momOpS ħ ψ x = -(Complex.I * ħ) * deriv (ψ : ℝ → ℂ) x := by
   simp [momOpS, derivCLM_apply]
 
-private lemma fourier_momOpS (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (ξ : ℝ) :
+lemma fourier_momOpS (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (ξ : ℝ) :
     𝓕 (momOpS ħ ψ) ξ = ((2 * Real.pi * ħ * ξ : ℝ) : ℂ) * 𝓕 ψ ξ := by
   have hD : derivCLM ℂ ℂ ψ = ∂_{(1 : ℝ)} ψ := by
     ext x
@@ -319,7 +319,7 @@ private lemma fourier_momOpS (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (ξ : ℝ) :
   rw [Complex.real_smul]
   ring
 
-private lemma fourier_momOpS_pow (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (b : ℕ) (ξ : ℝ) :
+lemma fourier_momOpS_pow (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (b : ℕ) (ξ : ℝ) :
     𝓕 ((momOpS ħ ^ b) ψ) ξ = ((2 * Real.pi * ħ * ξ : ℝ) : ℂ) ^ b * 𝓕 ψ ξ := by
   induction b with
   | zero => simp

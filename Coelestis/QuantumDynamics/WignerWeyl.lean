@@ -70,19 +70,6 @@ section CCR
 
 variable {A : Type*} [Ring A] [Algebra ℂ A]
 
-private lemma ccr_sum_range_choose_succ {M : Type*} [AddCommGroup M] [Module ℂ M] (u : ℕ → M)
-    (n : ℕ) :
-    ∑ k ∈ range (n + 1 + 1), ((n + 1).choose k : ℂ) • u k =
-      ∑ k ∈ range (n + 1), (n.choose k : ℂ) • u k +
-        ∑ k ∈ range (n + 1), (n.choose k : ℂ) • u (k + 1) := by
-  simp only [Nat.cast_smul_eq_nsmul]
-  rw [sum_range_succ' _ (n + 1)]
-  simp only [Nat.choose_succ_succ, add_smul, sum_add_distrib, Nat.choose_zero_right, one_smul]
-  rw [sum_range_succ' (fun k => n.choose k • u k) n,
-    sum_range_succ (fun k => n.choose (k + 1) • u (k + 1)) n]
-  simp only [Nat.choose_succ_self, zero_smul, add_zero, Nat.choose_zero_right, one_smul]
-  abel
-
 omit [Algebra ℂ A] in
 private lemma ccr_ring_sandwich (x y P z : A) (hy : Commute x y) (hz : Commute x z) :
     x * (y * P * z) - y * P * z * x = y * (x * P - P * x) * z := by
@@ -136,7 +123,7 @@ omit hCCR in
 private lemma ccrWeylSum_succ_left (a b : ℕ) :
     ccrWeylSum X P (a + 1) b = ccrWeylSum X P a b * X + X * ccrWeylSum X P a b := by
   unfold ccrWeylSum
-  rw [ccr_sum_range_choose_succ (fun k => X ^ k * P ^ b * X ^ (a + 1 - k)) a, sum_mul, mul_sum]
+  rw [sum_range_choose_succ_complex (fun k => X ^ k * P ^ b * X ^ (a + 1 - k)) a, sum_mul, mul_sum]
   have hA : ∀ k ∈ range (a + 1),
       (a.choose k : ℂ) • (X ^ k * P ^ b * X ^ (a + 1 - k)) =
       (a.choose k : ℂ) • (X ^ k * P ^ b * X ^ (a - k)) * X := by
@@ -251,7 +238,7 @@ theorem weylQuant_eq_ccrWeylQuant (ħ : ℝ) : weylQuant ħ = ccrWeylQuant posOp
 
 open MeasureTheory SchwartzMap FourierTransform ComplexConjugate LineDeriv
 
-private lemma clm_pow_succ_apply (T : 𝓢(ℝ, ℂ) →L[ℂ] 𝓢(ℝ, ℂ)) (j : ℕ) (φ : 𝓢(ℝ, ℂ)) :
+lemma Wigner.clm_pow_succ_apply (T : 𝓢(ℝ, ℂ) →L[ℂ] 𝓢(ℝ, ℂ)) (j : ℕ) (φ : 𝓢(ℝ, ℂ)) :
     (T ^ (j + 1)) φ = T ((T ^ j) φ) := by
   rw [pow_succ']; rfl
 
@@ -271,7 +258,7 @@ private lemma posOpS_pow_apply (k : ℕ) (ψ : 𝓢(ℝ, ℂ)) (x : ℝ) :
     (posOpS ^ k) ψ x = (x : ℂ) ^ k * ψ x := by
   induction k with
   | zero => simp
-  | succ k ih => rw [clm_pow_succ_apply, posOpS_apply, ih, pow_succ]; ring
+  | succ k ih => rw [Wigner.clm_pow_succ_apply, posOpS_apply, ih, pow_succ]; ring
 
 /-- **Canonical commutation relation on Schwartz space:** `[x̂, p̂] = iħ`. -/
 theorem posOpS_momOpS_commutator (ħ : ℝ) :
@@ -295,40 +282,48 @@ theorem posOpS_momOpS_commutator (ħ : ℝ) :
 noncomputable def schrodingerHam (ħ m : ℝ) (V : Polynomial ℝ) : 𝓢(ℝ, ℂ) →L[ℂ] 𝓢(ℝ, ℂ) :=
   ((2 * m : ℝ) : ℂ)⁻¹ • momOpS ħ ^ 2 + Polynomial.aeval posOpS (V.map (algebraMap ℝ ℂ))
 
-private lemma affine_upper' (a b : ℝ) (hb : b ≠ 0) :
-    ∃ (k : ℕ) (C : ℝ), ∀ y : ℝ, ‖y‖ ≤ C * (1 + ‖a + b * y‖) ^ k := by
-  refine ⟨1, (1 + |a|) / |b|, fun y => ?_⟩
-  have hb' : 0 < |b| := abs_pos.mpr hb
-  simp only [Real.norm_eq_abs, pow_one]
-  rw [div_mul_eq_mul_div, le_div_iff₀ hb']
-  have hTri : |b * y| ≤ |a + b * y| + |a| := by
-    have := abs_sub (a + b * y) a
-    simpa using this
-  rw [abs_mul] at hTri
-  nlinarith [abs_nonneg a, abs_nonneg (a + b * y), abs_nonneg y, abs_nonneg b]
+lemma momOpS_sq_apply (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
+    (momOpS 1 ^ 2) φ z = -deriv (deriv (φ : ℝ → ℂ)) z := by
+  rw [pow_two]
+  change momOpS 1 (momOpS 1 φ) z = _
+  have hfun : (momOpS 1 φ : ℝ → ℂ) = fun y => -(Complex.I * ((1 : ℝ) : ℂ)) * deriv (φ : ℝ → ℂ) y :=
+    funext fun y => momOpS_apply 1 φ y
+  rw [momOpS_apply, hfun, deriv_const_mul_field']
+  push_cast
+  ring_nf
+  rw [Complex.I_sq]
+  ring
 
-private noncomputable def affS' (a b : ℝ) (hb : b ≠ 0) (ψ : 𝓢(ℝ, ℂ)) : 𝓢(ℝ, ℂ) :=
-  compCLM ℂ (g := fun y : ℝ => a + b * y) (by fun_prop) (affine_upper' a b hb) ψ
+lemma ham_osc_apply (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
+    schrodingerHam 1 1 (Polynomial.C (1 / 2 : ℝ) * Polynomial.X ^ 2) φ z =
+      (1 / 2 : ℂ) * (momOpS 1 ^ 2) φ z + (1 / 2 : ℂ) * ((z : ℂ) ^ 2 * φ z) := by
+  have hV : Polynomial.aeval posOpS ((Polynomial.C (1 / 2 : ℝ) * Polynomial.X ^ 2).map (algebraMap ℝ ℂ)) =
+      (1 / 2 : ℂ) • posOpS ^ 2 := by
+    simp only [Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow, Polynomial.map_X,
+      map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X, Algebra.algebraMap_eq_smul_one,
+      smul_mul_assoc, one_mul]
+    congr 1
+    simp
+  have hX2 : (posOpS ^ 2) φ z = (z : ℂ) ^ 2 * φ z := by
+    rw [pow_two]
+    change posOpS (posOpS φ) z = _
+    rw [posOpS_apply, posOpS_apply]; ring
+  rw [schrodingerHam, hV, add_apply, add_apply, smul_apply, smul_apply, smul_apply, smul_apply, hX2]
+  simp only [smul_eq_mul]
+  push_cast
+  ring
 
-private lemma affS'_apply (a b : ℝ) (hb : b ≠ 0) (ψ : 𝓢(ℝ, ℂ)) (y : ℝ) :
-    affS' a b hb ψ y = ψ (a + b * y) := rfl
-
-private noncomputable def conjS' (ψ : 𝓢(ℝ, ℂ)) : 𝓢(ℝ, ℂ) :=
-  postcompCLM (𝕜 := ℝ) (Complex.conjCLE : ℂ →L[ℝ] ℂ) ψ
-
-private lemma conjS'_apply (ψ : 𝓢(ℝ, ℂ)) (y : ℝ) : conjS' ψ y = conj (ψ y) := rfl
-
-private noncomputable def mulS (u v : 𝓢(ℝ, ℂ)) : 𝓢(ℝ, ℂ) :=
+noncomputable def Wigner.mulS (u v : 𝓢(ℝ, ℂ)) : 𝓢(ℝ, ℂ) :=
   pairing (ContinuousLinearMap.mul ℂ ℂ) u v
 
-private lemma mulS_apply (u v : 𝓢(ℝ, ℂ)) (y : ℝ) : mulS u v y = u y * v y := by
-  simp [mulS, pairing_apply_apply]
+lemma Wigner.mulS_apply (u v : 𝓢(ℝ, ℂ)) (y : ℝ) : Wigner.mulS u v y = u y * v y := by
+  simp [Wigner.mulS, pairing_apply_apply]
 
 private lemma integrable_conj_mul (φ χ : 𝓢(ℝ, ℂ)) : Integrable (fun x => conj (φ x) * χ x) := by
-  have hEq : (fun x => conj (φ x) * χ x) = ⇑(mulS (conjS' φ) χ) :=
-    funext fun x => by rw [mulS_apply, conjS'_apply]
+  have hEq : (fun x => conj (φ x) * χ x) = ⇑(Wigner.mulS (wignerConjS φ) χ) :=
+    funext fun x => by rw [Wigner.mulS_apply, wignerConjS_apply]
   rw [hEq]
-  exact (mulS (conjS' φ) χ).integrable
+  exact (Wigner.mulS (wignerConjS φ) χ).integrable
 
 private lemma hasDerivAt_affine (a b y : ℝ) (ψ : 𝓢(ℝ, ℂ)) :
     HasDerivAt (fun y => ψ (a + b * y)) ((b : ℂ) * deriv (ψ : ℝ → ℂ) (a + b * y)) y := by
@@ -339,69 +334,69 @@ private lemma hasDerivAt_affine (a b y : ℝ) (ψ : 𝓢(ℝ, ℂ)) :
   exact h
 
 private lemma momOpS_neg_affS (ħ a b : ℝ) (hb : b ≠ 0) (φ : 𝓢(ℝ, ℂ)) :
-    momOpS (-ħ) (affS' a b hb φ) = ((-b : ℝ) : ℂ) • affS' a b hb (momOpS ħ φ) := by
+    momOpS (-ħ) (wignerAffS a b hb φ) = ((-b : ℝ) : ℂ) • wignerAffS a b hb (momOpS ħ φ) := by
   ext y
-  have hFun : (affS' a b hb φ : ℝ → ℂ) = fun y => φ (a + b * y) := funext (affS'_apply a b hb φ)
-  rw [momOpS_apply, smul_apply, affS'_apply, momOpS_apply, hFun,
+  have hFun : (wignerAffS a b hb φ : ℝ → ℂ) = fun y => φ (a + b * y) := funext (wignerAffS_apply a b hb φ)
+  rw [momOpS_apply, smul_apply, wignerAffS_apply, momOpS_apply, hFun,
     (hasDerivAt_affine a b y φ).deriv, smul_eq_mul]
   push_cast
   ring
 
 private lemma momOpS_neg_conj_affS (ħ a b : ℝ) (hb : b ≠ 0) (φ : 𝓢(ℝ, ℂ)) :
-    momOpS (-ħ) (conjS' (affS' a b hb φ)) = (b : ℂ) • conjS' (affS' a b hb (momOpS ħ φ)) := by
+    momOpS (-ħ) (wignerConjS (wignerAffS a b hb φ)) = (b : ℂ) • wignerConjS (wignerAffS a b hb (momOpS ħ φ)) := by
   ext y
-  have hFun : (conjS' (affS' a b hb φ) : ℝ → ℂ) = fun y => star (φ (a + b * y)) := rfl
+  have hFun : (wignerConjS (wignerAffS a b hb φ) : ℝ → ℂ) = fun y => star (φ (a + b * y)) := rfl
   have hD := (hasDerivAt_affine a b y φ).star
-  rw [momOpS_apply, smul_apply, conjS'_apply, affS'_apply, momOpS_apply, hFun,
+  rw [momOpS_apply, smul_apply, wignerConjS_apply, wignerAffS_apply, momOpS_apply, hFun,
     hD.deriv, smul_eq_mul]
   simp only [Complex.star_def, map_mul, map_neg, Complex.conj_I, Complex.conj_ofReal]
   push_cast
   ring
 
-private lemma momOpS_neg_pow_affS (ħ a b : ℝ) (hb : b ≠ 0) (j : ℕ) (φ : 𝓢(ℝ, ℂ)) :
-    (momOpS (-ħ) ^ j) (affS' a b hb φ) =
-      (((-b : ℝ) : ℂ) ^ j) • affS' a b hb ((momOpS ħ ^ j) φ) := by
+lemma Wigner.momOpS_neg_pow_affS (ħ a b : ℝ) (hb : b ≠ 0) (j : ℕ) (φ : 𝓢(ℝ, ℂ)) :
+    (momOpS (-ħ) ^ j) (wignerAffS a b hb φ) =
+      (((-b : ℝ) : ℂ) ^ j) • wignerAffS a b hb ((momOpS ħ ^ j) φ) := by
   induction j with
   | zero => simp
   | succ j ih =>
-    rw [clm_pow_succ_apply, ih, map_smul, momOpS_neg_affS, smul_smul, ← clm_pow_succ_apply,
+    rw [Wigner.clm_pow_succ_apply, ih, map_smul, momOpS_neg_affS, smul_smul, ← Wigner.clm_pow_succ_apply,
       ← pow_succ]
 
-private lemma momOpS_neg_pow_conj_affS (ħ a b : ℝ) (hb : b ≠ 0) (j : ℕ) (φ : 𝓢(ℝ, ℂ)) :
-    (momOpS (-ħ) ^ j) (conjS' (affS' a b hb φ)) =
-      ((b : ℂ) ^ j) • conjS' (affS' a b hb ((momOpS ħ ^ j) φ)) := by
+lemma Wigner.momOpS_neg_pow_conj_affS (ħ a b : ℝ) (hb : b ≠ 0) (j : ℕ) (φ : 𝓢(ℝ, ℂ)) :
+    (momOpS (-ħ) ^ j) (wignerConjS (wignerAffS a b hb φ)) =
+      ((b : ℂ) ^ j) • wignerConjS (wignerAffS a b hb ((momOpS ħ ^ j) φ)) := by
   induction j with
   | zero => simp
   | succ j ih =>
-    rw [clm_pow_succ_apply, ih, map_smul, momOpS_neg_conj_affS, smul_smul, ← clm_pow_succ_apply,
+    rw [Wigner.clm_pow_succ_apply, ih, map_smul, momOpS_neg_conj_affS, smul_smul, ← Wigner.clm_pow_succ_apply,
       ← pow_succ]
 
 private lemma momOpS_mulS (ħ : ℝ) (u v : 𝓢(ℝ, ℂ)) :
-    momOpS ħ (mulS u v) = mulS (momOpS ħ u) v + mulS u (momOpS ħ v) := by
+    momOpS ħ (Wigner.mulS u v) = Wigner.mulS (momOpS ħ u) v + Wigner.mulS u (momOpS ħ v) := by
   ext y
-  have hFun : (mulS u v : ℝ → ℂ) = fun y => u y * v y := funext (mulS_apply u v)
+  have hFun : (Wigner.mulS u v : ℝ → ℂ) = fun y => u y * v y := funext (Wigner.mulS_apply u v)
   have h : HasDerivAt (fun y => u y * v y)
       (deriv (u : ℝ → ℂ) y * v y + u y * deriv (v : ℝ → ℂ) y) y :=
     (u.differentiableAt (x := y)).hasDerivAt.mul (v.differentiableAt (x := y)).hasDerivAt
-  rw [add_apply, mulS_apply, mulS_apply, momOpS_apply, momOpS_apply, momOpS_apply, hFun, h.deriv]
+  rw [add_apply, Wigner.mulS_apply, Wigner.mulS_apply, momOpS_apply, momOpS_apply, momOpS_apply, hFun, h.deriv]
   ring
 
-private lemma momOpS_pow_mulS (ħ : ℝ) (b : ℕ) (u v : 𝓢(ℝ, ℂ)) :
-    (momOpS ħ ^ b) (mulS u v) =
-      ∑ j ∈ range (b + 1), (b.choose j : ℂ) • mulS ((momOpS ħ ^ j) u) ((momOpS ħ ^ (b - j)) v) := by
+lemma Wigner.momOpS_pow_mulS (ħ : ℝ) (b : ℕ) (u v : 𝓢(ℝ, ℂ)) :
+    (momOpS ħ ^ b) (Wigner.mulS u v) =
+      ∑ j ∈ range (b + 1), (b.choose j : ℂ) • Wigner.mulS ((momOpS ħ ^ j) u) ((momOpS ħ ^ (b - j)) v) := by
   induction b with
   | zero => simp
   | succ b ih =>
-    rw [clm_pow_succ_apply, ih, map_sum]
+    rw [Wigner.clm_pow_succ_apply, ih, map_sum]
     simp_rw [map_smul, momOpS_mulS, smul_add]
-    rw [sum_add_distrib, ccr_sum_range_choose_succ (fun j => mulS ((momOpS ħ ^ j) u)
+    rw [sum_add_distrib, sum_range_choose_succ_complex (fun j => Wigner.mulS ((momOpS ħ ^ j) u)
       ((momOpS ħ ^ (b + 1 - j)) v)) b, add_comm]
     congr 1
     · refine sum_congr rfl fun j hj => ?_
       have hj' : j ≤ b := Nat.lt_succ_iff.mp (mem_range.mp hj)
-      rw [← clm_pow_succ_apply, show b + 1 - j = b - j + 1 by omega]
+      rw [← Wigner.clm_pow_succ_apply, show b + 1 - j = b - j + 1 by omega]
     · refine sum_congr rfl fun j _ => ?_
-      rw [← clm_pow_succ_apply, show b + 1 - (j + 1) = b - j by omega]
+      rw [← Wigner.clm_pow_succ_apply, show b + 1 - (j + 1) = b - j by omega]
 
 private lemma fourierInv_momOpS_neg (ħ : ℝ) (g : 𝓢(ℝ, ℂ)) (ξ : ℝ) :
     𝓕⁻ (momOpS (-ħ) g) ξ = ((2 * Real.pi * ħ * ξ : ℝ) : ℂ) * 𝓕⁻ g ξ := by
@@ -424,7 +419,7 @@ private lemma fourierInv_momOpS_neg_pow (ħ : ℝ) (g : 𝓢(ℝ, ℂ)) (b : ℕ
   induction b with
   | zero => simp
   | succ b ih =>
-    rw [clm_pow_succ_apply, fourierInv_momOpS_neg, ih, pow_succ']
+    rw [Wigner.clm_pow_succ_apply, fourierInv_momOpS_neg, ih, pow_succ']
     ring
 
 private lemma integral_fourierInv (h : 𝓢(ℝ, ℂ)) : ∫ ξ, 𝓕⁻ h ξ = h 0 := by
@@ -447,11 +442,11 @@ private lemma integral_pow_mul_fourierInv (ħ : ℝ) (hħ : 0 < ħ) (g : 𝓢(�
     abs_of_pos hc, integral_fourierInv, Complex.real_smul, ← mul_assoc,
     inv_mul_cancel₀ (by exact_mod_cast hc.ne'), one_mul]
 
-private lemma wignerCorrS_eq_mulS (ψ : 𝓢(ℝ, ℂ)) (x : ℝ) :
+lemma Wigner.wignerCorrS_eq_mulS (ψ : 𝓢(ℝ, ℂ)) (x : ℝ) :
     wignerCorrS ψ x =
-      mulS (conjS' (affS' x (1 / 2) (by norm_num) ψ)) (affS' x (-(1 / 2)) (by norm_num) ψ) := by
+      Wigner.mulS (wignerConjS (wignerAffS x (1 / 2) (by norm_num) ψ)) (wignerAffS x (-(1 / 2)) (by norm_num) ψ) := by
   ext y
-  rw [wignerCorrS_apply, mulS_apply, conjS'_apply, affS'_apply, affS'_apply, wignerCorr]
+  rw [wignerCorrS_apply, Wigner.mulS_apply, wignerConjS_apply, wignerAffS_apply, wignerAffS_apply, wignerCorr]
   congr 3 <;> ring
 
 /-- **Momentum moments of the Wigner function at fixed `x`.**
@@ -461,12 +456,12 @@ theorem integral_momentum_pow_mul_wigner_at (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢
       ((2 : ℂ) ^ b)⁻¹ * ∑ j ∈ range (b + 1),
         (b.choose j : ℂ) * (conj ((momOpS ħ ^ j) ψ x) * (momOpS ħ ^ (b - j)) ψ x) := by
   simp_rw [wigner_eq_fourierInv ħ]
-  rw [integral_pow_mul_fourierInv ħ hħ, wignerCorrS_eq_mulS, momOpS_pow_mulS, sum_apply,
+  rw [integral_pow_mul_fourierInv ħ hħ, Wigner.wignerCorrS_eq_mulS, Wigner.momOpS_pow_mulS, sum_apply,
     mul_sum]
   refine sum_congr rfl fun j hj => ?_
   have hj' : j ≤ b := Nat.lt_succ_iff.mp (mem_range.mp hj)
-  rw [smul_apply, mulS_apply, momOpS_neg_pow_conj_affS, momOpS_neg_pow_affS,
-    smul_apply, smul_apply, conjS'_apply, affS'_apply, affS'_apply]
+  rw [smul_apply, Wigner.mulS_apply, Wigner.momOpS_neg_pow_conj_affS, Wigner.momOpS_neg_pow_affS,
+    smul_apply, smul_apply, wignerConjS_apply, wignerAffS_apply, wignerAffS_apply]
   simp only [mul_zero, add_zero, smul_eq_mul]
   have hPow : ((1 / 2 : ℝ) : ℂ) ^ j * ((-(-(1 / 2)) : ℝ) : ℂ) ^ (b - j) = ((2 : ℂ) ^ b)⁻¹ := by
     rw [neg_neg, ← pow_add, Nat.add_sub_cancel' hj']
@@ -474,30 +469,6 @@ theorem integral_momentum_pow_mul_wigner_at (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢
     rw [one_div, inv_pow]
   linear_combination ((b.choose j : ℂ) * (conj ((momOpS ħ ^ j) ψ x) *
     (momOpS ħ ^ (b - j)) ψ x)) * hPow
-
-private lemma fourier_momOpS' (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (ξ : ℝ) :
-    𝓕 (momOpS ħ ψ) ξ = ((2 * Real.pi * ħ * ξ : ℝ) : ℂ) * 𝓕 ψ ξ := by
-  have hD : derivCLM ℂ ℂ ψ = ∂_{(1 : ℝ)} ψ := by
-    ext x
-    rw [derivCLM_apply, lineDerivOp_apply_eq_fderiv, fderiv_apply_one_eq_deriv]
-  have hS : momOpS ħ ψ = (-(Complex.I * ħ)) • ∂_{(1 : ℝ)} ψ := by
-    rw [← hD]; rfl
-  rw [hS, FourierTransform.fourier_smul, fourier_lineDerivOp_eq]
-  simp
-  ring_nf
-  simp [Complex.I_sq]
-  ring_nf
-  rw [smulLeftCLM_apply_apply (by fun_prop)]
-  rw [Complex.real_smul]
-  ring
-
-private lemma fourier_momOpS_pow' (ħ : ℝ) (ψ : 𝓢(ℝ, ℂ)) (b : ℕ) (ξ : ℝ) :
-    𝓕 ((momOpS ħ ^ b) ψ) ξ = ((2 * Real.pi * ħ * ξ : ℝ) : ℂ) ^ b * 𝓕 ψ ξ := by
-  induction b with
-  | zero => simp
-  | succ b ih =>
-    rw [clm_pow_succ_apply, fourier_momOpS', ih, pow_succ']
-    ring
 
 /-- `p̂` is symmetric on Schwartz space: `⟨p̂φ, χ⟩ = ⟨φ, p̂χ⟩` (via Plancherel). -/
 private lemma integral_conj_momOpS_mul (ħ : ℝ) (φ χ : 𝓢(ℝ, ℂ)) :
@@ -510,7 +481,7 @@ private lemma integral_conj_momOpS_mul (ħ : ℝ) (φ χ : 𝓢(ℝ, ℂ)) :
     _ = ∫ ξ, 𝓕 (momOpS ħ χ) ξ * conj (𝓕 φ ξ) := by
         rw [← h1]
         congr 1; funext ξ
-        rw [fourier_momOpS', fourier_momOpS', map_mul, Complex.conj_ofReal]
+        rw [fourier_momOpS, fourier_momOpS, map_mul, Complex.conj_ofReal]
         ring
     _ = ∫ x, conj (φ x) * momOpS ħ χ x := by
         rw [h2]; congr 1; funext x; ring
@@ -520,7 +491,7 @@ private lemma integral_conj_momOpS_pow_mul (ħ : ℝ) (j : ℕ) (φ χ : 𝓢(�
   induction j generalizing χ with
   | zero => simp
   | succ j ih =>
-    rw [clm_pow_succ_apply, integral_conj_momOpS_mul, ih, ← clm_pow_succ_apply']
+    rw [Wigner.clm_pow_succ_apply, integral_conj_momOpS_mul, ih, ← clm_pow_succ_apply']
 
 /-- Pointwise formula for the `p`-integral of a monomial symbol against `W`. -/
 private lemma integral_mono_mul_wigner_at (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(ℝ, ℂ)) (a b : ℕ) (x : ℝ) :
@@ -533,7 +504,7 @@ private lemma integral_mono_mul_wigner_at (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(�
   rw [posOpS_pow_apply]
   ring
 
-private lemma pow_mul_wigner_eq (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(ℝ, ℂ)) (b : ℕ) (x p : ℝ) :
+lemma Wigner.pow_mul_wigner_eq (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(ℝ, ℂ)) (b : ℕ) (x p : ℝ) :
     (p : ℂ) ^ b * wigner ħ ψ x p = ((2 * Real.pi * ħ : ℝ) : ℂ)⁻¹ *
       𝓕⁻ ((momOpS (-ħ) ^ b) (wignerCorrS ψ x)) (p / (2 * Real.pi * ħ)) := by
   have hc : 0 < 2 * Real.pi * ħ := by positivity
@@ -543,7 +514,7 @@ private lemma pow_mul_wigner_eq (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(ℝ, ℂ)) 
 private lemma integrable_mono_mul_wigner (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(ℝ, ℂ)) (a b : ℕ) (x : ℝ) :
     Integrable (fun p : ℝ => (x : ℂ) ^ a * (p : ℂ) ^ b * wigner ħ ψ x p) := by
   have hc : (2 * Real.pi * ħ) ≠ 0 := by positivity
-  simp_rw [mul_assoc, pow_mul_wigner_eq ħ hħ ψ b x]
+  simp_rw [mul_assoc, Wigner.pow_mul_wigner_eq ħ hħ ψ b x]
   exact (((𝓕⁻ ((momOpS (-ħ) ^ b) (wignerCorrS ψ x))).integrable.comp_div hc).const_mul _).const_mul _
 
 private lemma integrable_integral_mono_mul_wigner (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(ℝ, ℂ)) (a b : ℕ) :
@@ -597,7 +568,7 @@ private lemma ccrWeylQuant_monomial {A : Type*} [Ring A] [Algebra ℂ A] (X P : 
     rw [hBasis, MvPolynomial.smul_monomial, smul_eq_mul, mul_one]
   rw [hMono, map_smul, ccrWeylQuant, Module.Basis.constr_basis]
 
-private lemma eval_monomial_two (s : Fin 2 →₀ ℕ) (r : ℂ) (x p : ℝ) :
+lemma Wigner.eval_monomial_two (s : Fin 2 →₀ ℕ) (r : ℂ) (x p : ℝ) :
     MvPolynomial.eval ![(x : ℂ), (p : ℂ)] (MvPolynomial.monomial s r) =
       r * ((x : ℂ) ^ s 0 * (p : ℂ) ^ s 1) := by
   rw [MvPolynomial.eval_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero _), Fin.prod_univ_two]
@@ -616,7 +587,7 @@ theorem integral_symbol_mul_wigner (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(ℝ, ℂ
         ∫ x, conj (ψ x) * ccrWeylQuant posOpS (momOpS ħ) f ψ x from hGood.2.2
   induction f using MvPolynomial.induction_on' with
   | monomial s r =>
-    simp_rw [eval_monomial_two, ccrWeylQuant_monomial, mul_assoc r]
+    simp_rw [Wigner.eval_monomial_two, ccrWeylQuant_monomial, mul_assoc r]
     refine ⟨fun x => ?_, ?_, ?_⟩
     · exact (integrable_mono_mul_wigner ħ hħ ψ (s 0) (s 1) x).const_mul r
     · simp_rw [integral_const_mul]
@@ -652,7 +623,7 @@ private lemma pow_mul_integral_wigner_eq (ħ : ℝ) (hħ : 0 < ħ) (ψ : 𝓢(�
     (p : ℂ) ^ n * ∫ x, wigner ħ ψ x p = ((2 * Real.pi * ħ : ℝ) : ℂ)⁻¹ *
       (conj (𝓕 ψ (p / (2 * Real.pi * ħ))) * 𝓕 ((momOpS ħ ^ n) ψ) (p / (2 * Real.pi * ħ))) := by
   have hc : 0 < 2 * Real.pi * ħ := by positivity
-  rw [integral_wigner_position, fourier_momOpS_pow', mul_div_cancel₀ _ hc.ne', ← fourier_coe]
+  rw [integral_wigner_position, fourier_momOpS_pow, mul_div_cancel₀ _ hc.ne', ← fourier_coe]
   push_cast
   rw [← Complex.mul_conj']
   ring
@@ -697,11 +668,11 @@ open Filter Topology Polynomial
 
 /-- The correlation product `y ↦ conj φ(x + y/2) χ(x - y/2)` of two states. -/
 private noncomputable def corrPair (x : ℝ) (φ χ : 𝓢(ℝ, ℂ)) : 𝓢(ℝ, ℂ) :=
-  mulS (conjS' (affS' x (1 / 2) (by norm_num) φ)) (affS' x (-(1 / 2)) (by norm_num) χ)
+  Wigner.mulS (wignerConjS (wignerAffS x (1 / 2) (by norm_num) φ)) (wignerAffS x (-(1 / 2)) (by norm_num) χ)
 
 private lemma corrPair_apply (x : ℝ) (φ χ : 𝓢(ℝ, ℂ)) (y : ℝ) :
     corrPair x φ χ y = conj (φ (x + 1 / 2 * y)) * χ (x + -(1 / 2) * y) := by
-  rw [corrPair, mulS_apply, conjS'_apply, affS'_apply, affS'_apply]
+  rw [corrPair, Wigner.mulS_apply, wignerConjS_apply, wignerAffS_apply, wignerAffS_apply]
 
 /-- The phase `y ↦ e^{ipy/ħ}`. -/
 private noncomputable def phaseFn (ħ p : ℝ) (y : ℝ) : ℂ :=
@@ -733,10 +704,10 @@ private lemma integral_mul_phaseFn (ħ p : ℝ) (G : 𝓢(ℝ, ℂ)) :
   field_simp
 
 private noncomputable def affCLM (a b : ℝ) (hb : b ≠ 0) : 𝓢(ℝ, ℂ) →L[ℂ] 𝓢(ℝ, ℂ) :=
-  compCLM ℂ (g := fun y : ℝ => a + b * y) (by fun_prop) (affine_upper' a b hb)
+  compCLM ℂ (g := fun y : ℝ => a + b * y) (by fun_prop) (wignerAffine_upper a b hb)
 
 private lemma affCLM_apply (a b : ℝ) (hb : b ≠ 0) (φ : 𝓢(ℝ, ℂ)) :
-    affCLM a b hb φ = affS' a b hb φ := rfl
+    affCLM a b hb φ = wignerAffS a b hb φ := rfl
 
 private noncomputable def wignerL (x : ℝ) : 𝓢(ℝ, ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure ℝ) :=
   (toLpCLM ℂ ℂ 2 volume).comp (affCLM x (1 / 2) (by norm_num))
@@ -751,11 +722,11 @@ private lemma inner_wignerL_wignerR (ħ x p : ℝ) (φ χ : 𝓢(ℝ, ℂ)) :
   simp only [wignerL, wignerR, ContinuousLinearMap.comp_apply, toLpCLM_apply, inner_toL2_toL2_eq]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
   simp only [RCLike.inner_apply, smulLeftCLM_apply_apply (phaseFn_temperate ħ p), affCLM_apply,
-    corrPair_apply, affS'_apply, smul_eq_mul]
+    corrPair_apply, wignerAffS_apply, smul_eq_mul]
   ring
 
 private lemma wignerCorrS_eq_corrPair (ψ : 𝓢(ℝ, ℂ)) (x : ℝ) :
-    wignerCorrS ψ x = corrPair x ψ ψ := wignerCorrS_eq_mulS ψ x
+    wignerCorrS ψ x = corrPair x ψ ψ := Wigner.wignerCorrS_eq_mulS ψ x
 
 private lemma wigner_eq_inner (ħ x p : ℝ) (φ : 𝓢(ℝ, ℂ)) :
     wigner ħ φ x p =
@@ -967,7 +938,7 @@ private lemma momMul_pow_apply (ħ : ℝ) (k : ℕ) (g : 𝓢(ℝ, ℂ)) (y : �
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [clm_pow_succ_apply, smul_apply, smul_apply, posOpS_apply, ih,
+    rw [Wigner.clm_pow_succ_apply, smul_apply, smul_apply, posOpS_apply, ih,
       smul_eq_mul, pow_succ]
     ring
 
@@ -1002,28 +973,28 @@ private lemma schrodingerHam_apply (ħ m : ℝ) (V : Polynomial ℝ) (φ : 𝓢(
   ring
 
 private lemma derivCLM_affS (a b : ℝ) (hb : b ≠ 0) (φ : 𝓢(ℝ, ℂ)) :
-    derivCLM ℂ ℂ (affS' a b hb φ) = (b : ℂ) • affS' a b hb (derivCLM ℂ ℂ φ) := by
+    derivCLM ℂ ℂ (wignerAffS a b hb φ) = (b : ℂ) • wignerAffS a b hb (derivCLM ℂ ℂ φ) := by
   ext y
-  have hFun : (affS' a b hb φ : ℝ → ℂ) = fun y => φ (a + b * y) := funext (affS'_apply a b hb φ)
-  rw [derivCLM_apply, smul_apply, affS'_apply, derivCLM_apply, hFun,
+  have hFun : (wignerAffS a b hb φ : ℝ → ℂ) = fun y => φ (a + b * y) := funext (wignerAffS_apply a b hb φ)
+  rw [derivCLM_apply, smul_apply, wignerAffS_apply, derivCLM_apply, hFun,
     (hasDerivAt_affine a b y φ).deriv, smul_eq_mul]
 
 private lemma derivCLM_conj_affS (a b : ℝ) (hb : b ≠ 0) (φ : 𝓢(ℝ, ℂ)) :
-    derivCLM ℂ ℂ (conjS' (affS' a b hb φ)) = (b : ℂ) • conjS' (affS' a b hb (derivCLM ℂ ℂ φ)) := by
+    derivCLM ℂ ℂ (wignerConjS (wignerAffS a b hb φ)) = (b : ℂ) • wignerConjS (wignerAffS a b hb (derivCLM ℂ ℂ φ)) := by
   ext y
-  have hFun : (conjS' (affS' a b hb φ) : ℝ → ℂ) = fun y => star (φ (a + b * y)) := rfl
-  rw [derivCLM_apply, smul_apply, conjS'_apply, affS'_apply, derivCLM_apply, hFun,
+  have hFun : (wignerConjS (wignerAffS a b hb φ) : ℝ → ℂ) = fun y => star (φ (a + b * y)) := rfl
+  rw [derivCLM_apply, smul_apply, wignerConjS_apply, wignerAffS_apply, derivCLM_apply, hFun,
     (hasDerivAt_affine a b y φ).star.deriv, smul_eq_mul]
   simp only [Complex.star_def, map_mul, Complex.conj_ofReal]
 
 private lemma derivCLM_mulS (u v : 𝓢(ℝ, ℂ)) :
-    derivCLM ℂ ℂ (mulS u v) = mulS (derivCLM ℂ ℂ u) v + mulS u (derivCLM ℂ ℂ v) := by
+    derivCLM ℂ ℂ (Wigner.mulS u v) = Wigner.mulS (derivCLM ℂ ℂ u) v + Wigner.mulS u (derivCLM ℂ ℂ v) := by
   ext y
-  have hFun : (mulS u v : ℝ → ℂ) = fun y => u y * v y := funext (mulS_apply u v)
+  have hFun : (Wigner.mulS u v : ℝ → ℂ) = fun y => u y * v y := funext (Wigner.mulS_apply u v)
   have h : HasDerivAt (fun y => u y * v y)
       (deriv (u : ℝ → ℂ) y * v y + u y * deriv (v : ℝ → ℂ) y) y :=
     (u.differentiableAt (x := y)).hasDerivAt.mul (v.differentiableAt (x := y)).hasDerivAt
-  rw [add_apply, mulS_apply, mulS_apply, derivCLM_apply, derivCLM_apply, derivCLM_apply, hFun,
+  rw [add_apply, Wigner.mulS_apply, Wigner.mulS_apply, derivCLM_apply, derivCLM_apply, derivCLM_apply, hFun,
     h.deriv]
 
 private lemma sum_range_two_mul (f : ℕ → ℝ) (n : ℕ) :
@@ -1096,7 +1067,7 @@ private lemma moyal_correlation_identity (ħ m : ℝ) (hħ : ħ ≠ 0) (hm : m �
   simp only [corrPair, smul_apply, map_add, derivCLM_mulS, derivCLM_affS,
     derivCLM_conj_affS]
   ext y
-  simp only [add_apply, smul_apply, mulS_apply, conjS'_apply, affS'_apply, sum_apply, smul_eq_mul,
+  simp only [add_apply, smul_apply, Wigner.mulS_apply, wignerConjS_apply, wignerAffS_apply, sum_apply, smul_eq_mul,
     momMul_pow_apply]
   simp_rw [← mul_assoc]
   rw [← sum_mul, ← sum_mul]

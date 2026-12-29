@@ -72,4 +72,59 @@ example (ρ U a pInf : ℝ) (ha : 0 < a) (p : ℂ → ℝ)
   rw [cylinder_pressure_force ha p hBern]
   simp
 
+-- ==== appended: R-LEDGER-F (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-- Test 4 (FL-12.12, non-vacuity and known answer): the circulating cylinder `|z| = a` as a body
+contour `γ = circleMap 0 a` on `[0, 2π]` satisfies every hypothesis of `blasius_contour` with the
+Bernoulli pressure; the theorem and FL-12.2 then give the pressure force `F_x + i F_y = −i ρ U Γ`,
+the value of FL-12.4. -/
+example (ρ U a Γ pInf : ℝ) (ha : 0 < a) :
+    pressureForceOnContour (fun z => pInf + ρ / 2 * (U ^ 2 - ‖cylinderW U a Γ z‖ ^ 2))
+      (circleMap 0 a) (fun θ => circleMap 0 a θ * I) 0 (2 * π) = -(I * (ρ * U * Γ)) := by
+  have hnorm : ∀ θ : ℝ, ‖circleMap 0 a θ‖ = a := fun θ => by simp [abs_of_pos ha]
+  have hWc : Continuous fun θ => cylinderW U a Γ (circleMap 0 a θ) :=
+    (cylinder_differentiableOn ha).continuousOn.comp_continuous (continuous_circleMap 0 a)
+      fun θ => by simp [hnorm θ]
+  have hdc : Continuous fun θ => circleMap 0 a θ * I := by fun_prop
+  rw [blasius_contour (s := ∅) (U := U) (pInf := pInf) (W := cylinderW U a Γ)
+    (by positivity) Set.countable_empty (by simp [circleMap])
+    (continuous_circleMap 0 a).continuousOn
+    (fun θ _ => (hasDerivAt_circleMap 0 a θ)) (hdc.intervalIntegrable _ _)
+    ((((hWc.pow 2).mul hdc)).intervalIntegrable _ _) ?_ (fun _ _ => rfl)]
+  · have hint : (∫ θ in (0 : ℝ)..2 * π,
+        cylinderW U a Γ (circleMap 0 a θ) ^ 2 * (circleMap 0 a θ * I)) =
+        ∮ z in C(0, a), cylinderW U a Γ z ^ 2 := by
+      rw [circleIntegral]
+      refine intervalIntegral.integral_congr fun θ _ => ?_
+      simp only [deriv_circleMap, smul_eq_mul]
+      ring
+    have h : blasiusContourForce ρ (cylinderW U a Γ) (circleMap 0 a)
+        (fun θ => circleMap 0 a θ * I) 0 (2 * π) = blasiusForce ρ (cylinderW U a Γ) a := by
+      rw [blasiusContourForce, blasiusForce, hint]
+    have hc : (starRingEnd ℂ) (I * ((ρ : ℂ) * U * Γ)) = -(I * ((ρ : ℂ) * U * Γ)) := by
+      rw [map_mul, Complex.conj_I, map_mul, map_mul, Complex.conj_ofReal, Complex.conj_ofReal,
+        Complex.conj_ofReal, neg_mul]
+    rw [h, cylinder_kutta_joukowski ha]
+    exact hc
+  · intro θ _
+    have hw := cylinder_noPenetration (U := U) (Γ := Γ) ha (hnorm θ)
+    have hre : (cylinderW U a Γ (circleMap 0 a θ) * circleMap 0 a θ).re = 0 := by
+      have := congrArg Complex.re hw
+      simp only [Complex.neg_re, Complex.conj_re] at this
+      linarith
+    have : cylinderW U a Γ (circleMap 0 a θ) * (circleMap 0 a θ * I) =
+        (cylinderW U a Γ (circleMap 0 a θ) * circleMap 0 a θ) * I := by ring
+    rw [this, Complex.mul_im, Complex.I_re, Complex.I_im, hre]
+    ring
+
+/-- Test 5 (FL-12.12, known answer for the definition): a uniform pressure exerts no force on a
+closed contour, here the circle. -/
+example (c a : ℝ) :
+    pressureForceOnContour (fun _ => c) (circleMap 0 a) (fun θ => deriv (circleMap 0 a) θ)
+      0 (2 * π) = 0 := by
+  have h1 : (∮ z in C(0, a), (z - 0) ^ (0 : ℤ)) = 0 :=
+    circleIntegral.integral_sub_zpow_of_ne (by norm_num) 0 0 a
+  simp only [circleIntegral, zpow_zero, smul_eq_mul, mul_one] at h1
+  simp only [pressureForceOnContour, intervalIntegral.integral_const_mul, h1, mul_zero]
+
 end Coelestis.ContinuumMechanics.Test

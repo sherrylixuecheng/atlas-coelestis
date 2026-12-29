@@ -1,8 +1,11 @@
 /.lake/
+/.claude/
+/.code-review-graph/
 __pycache__/
 .DS_Store
 /build/
 /comparator/
+/docs/paper/
 /docs/proof-queue.local.md
 /docs/proposition-review/
 /literature/reviews/

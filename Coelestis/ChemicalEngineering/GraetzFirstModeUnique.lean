@@ -1,4 +1,4 @@
-import Mathlib
+import CoelestisShared.Graetz.FirstModeUnique
 import Coelestis.ChemicalEngineering.GraetzModeExistence
 
 /-!
@@ -38,13 +38,6 @@ open Set
 
 namespace Coelestis.ChemicalEngineering
 
-/-- A positive first Graetz mode with eigenvalue `q`, profile `R` and flux `J = r R'`,
-in exactly the form produced by `graetz_positive_mode_exists`. -/
-def IsGraetzPositiveMode (q : ℝ) (R J : ℝ → ℝ) : Prop :=
-  Continuous R ∧ Continuous J ∧ J 0 = 0 ∧ R 1 = 0 ∧ (∀ r ∈ Ioo (0 : ℝ) 1, 0 < R r) ∧
-    ∀ r ∈ Ioo (0 : ℝ) 1, HasDerivAt R (J r / r) r ∧
-      HasDerivAt J (-q * (r * (1 - r ^ 2)) * R r) r
-
 /-- Lagrange identity: for two solutions of the radial Graetz equation on `(0,1)`,
 `(R₁ J₂ − R₂ J₁)' = (q₁ − q₂) r (1 − r²) R₁ R₂`. -/
 theorem graetz_lagrange_identity (q₁ q₂ r : ℝ) (R₁ J₁ R₂ J₂ : ℝ → ℝ)
@@ -53,10 +46,8 @@ theorem graetz_lagrange_identity (q₁ q₂ r : ℝ) (R₁ J₁ R₂ J₂ : ℝ 
     (hR₂ : HasDerivAt R₂ (J₂ r / r) r)
     (hJ₂ : HasDerivAt J₂ (-q₂ * (r * (1 - r ^ 2)) * R₂ r) r) :
     HasDerivAt (fun x => R₁ x * J₂ x - R₂ x * J₁ x)
-      ((q₁ - q₂) * (r * (1 - r ^ 2) * R₁ r * R₂ r)) r := by
-  have h := (hR₁.mul hJ₂).sub (hR₂.mul hJ₁)
-  convert h using 1
-  ring
+      ((q₁ - q₂) * (r * (1 - r ^ 2) * R₁ r * R₂ r)) r :=
+  graetz_lagrange_identity_shared q₁ q₂ r R₁ J₁ R₂ J₂ hR₁ hJ₁ hR₂ hJ₂
 
 /-- Integrated Lagrange identity for two Graetz modes:
 `(q₁ − q₂) ∫₀¹ r (1 − r²) R₁ R₂ dr = 0`. -/

@@ -22,7 +22,7 @@ Not covered: the matrix entries themselves are quoted in the module text and are
 Yang's bound over all states is not proved.
 Catalogue id MB-18.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -42,11 +42,9 @@ noncomputable def etaOffPairOccupation (L m : ℕ) : ℝ :=
 /-- The staggered occupation is the diagonal entry plus `L - 1` coherences. -/
 theorem etaPairOccupation_eq_diag_add {L : ℕ} (hL : 2 ≤ L) (m : ℕ) :
     etaPairOccupation L m = (m : ℝ) / L + ((L : ℝ) - 1) * etaPairCoherence L m := by
-  have h2 : (2 : ℝ) ≤ L := by exact_mod_cast hL
-  have h0 : (L : ℝ) ≠ 0 := by linarith
-  have h1 : (L : ℝ) - 1 ≠ 0 := by linarith
+  have hLr : (2 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
   unfold etaPairOccupation etaPairCoherence
-  field_simp
+  field_simp [show (L : ℝ) ≠ 0 by linarith, show (L : ℝ) - 1 ≠ 0 by linarith]
   ring
 
 /-- The quadratic form of the on-site pair block is bounded by the staggered occupation. -/
@@ -55,17 +53,20 @@ theorem eta_pair_block_le {L m : ℕ} (hL : 2 ≤ L) (hm : m ≤ L) (s x : Fin L
     ((m : ℝ) / L - etaPairCoherence L m) * ∑ i, x i ^ 2 +
       etaPairCoherence L m * (∑ i, s i * x i) ^ 2 ≤
         etaPairOccupation L m * ∑ i, x i ^ 2 := by
-  have h2 : (2 : ℝ) ≤ L := by exact_mod_cast hL
-  have hmL : (m : ℝ) ≤ L := by exact_mod_cast hm
-  have hg : 0 ≤ etaPairCoherence L m :=
-    div_nonneg (mul_nonneg (Nat.cast_nonneg m) (sub_nonneg.mpr hmL))
+  have hM : (m : ℝ) ≤ L := by exact_mod_cast hm
+  have hLr : (2 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
+  have hG : 0 ≤ etaPairCoherence L m := by
+    unfold etaPairCoherence
+    exact div_nonneg (mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr hM))
       (mul_nonneg (by linarith) (by linarith))
-  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ s x
-  have hcount : ∑ i, s i ^ 2 = (L : ℝ) := by simp [hs]
-  rw [hcount] at hcs
-  have hmul := mul_le_mul_of_nonneg_left hcs hg
-  rw [etaPairOccupation_eq_diag_add hL m]
-  nlinarith [hmul]
+  have hCS := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ s x
+  simp only [hs, Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, mul_one] at hCS
+  have hBound := mul_le_mul_of_nonneg_left hCS hG
+  rw [etaPairOccupation_eq_diag_add hL]
+  linarith only [hBound, show
+    ((m : ℝ) / L - etaPairCoherence L m) * (∑ i, x i ^ 2) +
+      etaPairCoherence L m * ((L : ℝ) * ∑ i, x i ^ 2) =
+        ((m : ℝ) / L + ((L : ℝ) - 1) * etaPairCoherence L m) * ∑ i, x i ^ 2 by ring]
 
 /-- The bound is attained on the staggered vector. -/
 theorem eta_pair_block_staggered {L : ℕ} (m : ℕ) (hL : 2 ≤ L) (s : Fin L → ℝ)
@@ -73,28 +74,23 @@ theorem eta_pair_block_staggered {L : ℕ} (m : ℕ) (hL : 2 ≤ L) (s : Fin L �
     ((m : ℝ) / L - etaPairCoherence L m) * ∑ i, s i ^ 2 +
       etaPairCoherence L m * (∑ i, s i * s i) ^ 2 =
         etaPairOccupation L m * ∑ i, s i ^ 2 := by
-  have hcount : ∑ i, s i ^ 2 = (L : ℝ) := by simp [hs]
-  have hcount' : ∑ i, s i * s i = (L : ℝ) := by
-    rw [← hcount]
-    exact Finset.sum_congr rfl fun i _ => (sq (s i)).symm
-  rw [hcount, hcount', etaPairOccupation_eq_diag_add hL m]
+  rw [etaPairOccupation_eq_diag_add hL]
+  simp only [← pow_two, hs, Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, mul_one]
   ring
 
 /-- Every other pair occupation is at most the staggered one. -/
 theorem eta_off_pair_le {L m : ℕ} (hL : 2 ≤ L) (hm : m ≤ L) :
     etaOffPairOccupation L m ≤ etaPairOccupation L m := by
-  have h2 : (2 : ℝ) ≤ L := by exact_mod_cast hL
-  have hmL : (m : ℝ) ≤ L := by exact_mod_cast hm
-  have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-  have h0 : (L : ℝ) ≠ 0 := by linarith
-  have h1 : (L : ℝ) - 1 ≠ 0 := by linarith
-  have hdiff : etaPairOccupation L m - etaOffPairOccupation L m =
-      (m : ℝ) * ((L : ℝ) - m) / ((L : ℝ) - 1) := by
-    unfold etaPairOccupation etaOffPairOccupation
-    field_simp
+  have hLr : (2 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
+  have hM : (m : ℝ) ≤ L := by exact_mod_cast hm
+  have hDenom : 0 < (L : ℝ) * ((L : ℝ) - 1) := mul_pos (by linarith) (by linarith)
+  unfold etaOffPairOccupation etaPairOccupation
+  apply (div_le_iff₀ hDenom).mpr
+  have hDiff : (m : ℝ) * ((L : ℝ) - m + 1) / L * (L * ((L : ℝ) - 1)) -
+      (m : ℝ) * ((m : ℝ) - 1) = (m : ℝ) * (L : ℝ) * ((L : ℝ) - m) := by
+    field_simp [show (L : ℝ) ≠ 0 by linarith]
     ring
-  have hnn : 0 ≤ (m : ℝ) * ((L : ℝ) - m) / ((L : ℝ) - 1) :=
-    div_nonneg (mul_nonneg hm0 (sub_nonneg.mpr hmL)) (by linarith)
+  have hNonneg : 0 ≤ (m : ℝ) * (L : ℝ) * ((L : ℝ) - m) := by positivity
   linarith
 
 end Coelestis.ManyBody

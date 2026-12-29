@@ -35,10 +35,12 @@ angular momentum is Physlib's `tensor`, `J_i = L_i ⊗ 1 + 1 ⊗ S_i`. Units `ħ
   `V(2j)`, every vector operator is `T = c • J` (Physlib's operator-level projection theorem) and
   the scalar is `c = ⟨T·J⟩/(j(j+1))`: `T·J = c j(j+1)`.
 
-**Not covered here.** The two parts of the projection theorem are not joined: `hProj` in
-`lande_g_of_projection` is not derived from Physlib's `IsTensorOperator.exists_eq_smul_sl2Operator`,
-because that would need an identification of the multiplet `M ⊂ V ⊗ W` with Physlib's `V(2J)` and a
-proof that the compressed `μ` is a tensor operator there. Also not covered: quantization of
+**Projection theorem joined (appended block).** `lande_g_multiplet` and `zeeman_multiplet`
+derive the projection theorem on the multiplet (`projection_theorem_multiplet`, for any vector
+operator, via `[J², T] = 2i T × J + 2T`) and so drop `hProj`; `μ` is shown to be a vector
+operator (`isVectorOp_magMoment`). The projector `π` onto `M` is assumed to commute with `J²`.
+
+**Not covered here.** Quantization of
 `J, L, S` (they are arbitrary reals subject to the hypotheses), the existence of such a multiplet,
 the anomalous moment `g_S ≈ 2.0023`, `jj` coupling, hyperfine structure, and the Paschen–Back
 regime where the field mixes multiplets.
@@ -202,6 +204,79 @@ theorem projection_theorem_scalar {n : ℕ}
     (hT : IsTensorOperator T) :
     ∃ c : ℂ, T = c • sl2Operator n ∧
       vectorDotJ T = (c * ((n : ℂ) / 2 * ((n : ℂ) / 2 + 1))) • 1 := by
+  sorry
+
+-- ==== appended: R-AM01-CD02-CD03 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### The projection theorem on the multiplet (discharges `hProj`)
+
+`lande_g_multiplet` proves the conclusion of `lande_g_of_projection` without the hypothesis
+`hProj`: the projection theorem is derived on the multiplet itself from the vector-operator
+commutators `[J_a, μ_b] = i ε_{abc} μ_c`, by the commutator route (`[J², T] = 2i T × J + 2T`,
+compressed twice with a projector that commutes with `J²`), not through Physlib's `V(2J)`.
+No irreducibility of the multiplet is used. -/
+
+/-- **Vector operator.** The triple `T` is a vector operator with respect to the angular
+momentum `J`: `[J_a, T_b] = i ε_{abc} T_c`, written with indices mod 3 as `[J_a, T_a] = 0`,
+`[J_a, T_{a+1}] = i T_{a+2}` and `[J_{a+1}, T_a] = −i T_{a+2}`. -/
+def IsVectorOp {X : Type*} [AddCommGroup X] [Module ℂ X] (J T : Fin 3 → Module.End ℂ X) :
+    Prop :=
+  (∀ a, J a * T a - T a * J a = 0) ∧
+    (∀ a, J a * T (a + 1) - T (a + 1) * J a = Complex.I • T (a + 2)) ∧
+    (∀ a, J (a + 1) * T a - T a * J (a + 1) = -(Complex.I • T (a + 2)))
+
+/-- **The magnetic moment is a vector operator.** `μ = g_L L + g_S S` satisfies
+`[J_a, μ_b] = i ε_{abc} μ_c` for the total angular momentum `J = L + S`. -/
+theorem isVectorOp_magMoment (gL gS : ℝ) (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) :
+    IsVectorOp (totalOp ρL ρS) (magMoment gL gS ρL ρS) := by
+  sorry
+
+/-- **Projection theorem on a multiplet.** Let `J` be an angular momentum (a vector operator for
+itself) and `T` a vector operator on a complex vector space. Let `M` be a `J`-invariant subspace
+on which `J² = Σ_a J_a J_a` acts as the scalar `λ` and `T · J = Σ_a T_a J_a` acts as the scalar
+`c`, and let `π` be a projector onto `M` (identity on `M`, range in `M`) that commutes with `J²`.
+Then the compression of `T` is proportional to `J`: `λ π T_i ψ = c J_i ψ` for `ψ ∈ M`, so for
+`λ ≠ 0`, `π T_i ψ = (⟨T · J⟩/λ) J_i ψ`. Irreducibility of `M` is not needed. -/
+theorem projection_theorem_multiplet {X : Type*} [AddCommGroup X] [Module ℂ X]
+    (J T : Fin 3 → Module.End ℂ X) (hJ : IsVectorOp J J) (hT : IsVectorOp J T)
+    (M : Submodule ℂ X) (hInv : ∀ i, ∀ ψ ∈ M, J i ψ ∈ M) (lam c : ℂ)
+    (hJsq : ∀ ψ ∈ M, (∑ a, J a * J a) ψ = lam • ψ)
+    (hTJ : ∀ ψ ∈ M, (∑ a, T a * J a) ψ = c • ψ)
+    (π : Module.End ℂ X) (hπ : ∀ ψ ∈ M, π ψ = ψ) (hπM : ∀ v, π v ∈ M)
+    (hπJ : π * (∑ a, J a * J a) = (∑ a, J a * J a) * π) :
+    ∀ i, ∀ ψ ∈ M, lam • π (T i ψ) = c • J i ψ := by
+  sorry
+
+/-- **Landé `g`-factor on a multiplet (projection theorem proved).** Let `M` be a multiplet of
+the coupled space, invariant under `J`, on which `J²`, `L²`, `S²` act as `J(J+1)`, `L(L+1)`,
+`S(S+1)` with `J(J+1) ≠ 0`, and let `π` be a projector onto `M` (identity on `M`, range in `M`)
+that commutes with `J²`. Then the compression of `μ = g_L L + g_S S` to `M` is `g_J J`:
+`π μ_i ψ = g_J J_i ψ` for every `ψ ∈ M` and every component `i`. -/
+theorem lande_g_multiplet (gL gS j l s : ℝ) (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) (M : Submodule ℂ (V ⊗[ℂ] W))
+    (hJsq : ∀ ψ ∈ M, (tensor ρL ρS).Jsq ψ = ((j * (j + 1) : ℝ) : ℂ) • ψ)
+    (hLsq : ∀ ψ ∈ M, ρL.Jsq.rTensor W ψ = ((l * (l + 1) : ℝ) : ℂ) • ψ)
+    (hSsq : ∀ ψ ∈ M, ρS.Jsq.lTensor V ψ = ((s * (s + 1) : ℝ) : ℂ) • ψ)
+    (hInv : ∀ i, ∀ ψ ∈ M, totalOp ρL ρS i ψ ∈ M) (hj : j * (j + 1) ≠ 0)
+    (π : Module.End ℂ (V ⊗[ℂ] W)) (hπ : ∀ ψ ∈ M, π ψ = ψ) (hπM : ∀ v, π v ∈ M)
+    (hπJ : π * (tensor ρL ρS).Jsq = (tensor ρL ρS).Jsq * π) :
+    ∀ i, ∀ ψ ∈ M, π (magMoment gL gS ρL ρS i ψ) =
+      (landeGFactor gL gS j l s : ℂ) • totalOp ρL ρS i ψ := by
+  sorry
+
+/-- **Zeeman matrix elements on a multiplet.** Under the hypotheses of `lande_g_multiplet`, a
+state `ψ ∈ M` with `J_z ψ = m ψ` satisfies `π μ_z ψ = g_J m ψ`, i.e. `⟨J m|μ_z|J m⟩ = g_J m`. -/
+theorem zeeman_multiplet (gL gS j l s : ℝ) (ρL : AngularMomentumRepresentation V)
+    (ρS : AngularMomentumRepresentation W) (M : Submodule ℂ (V ⊗[ℂ] W))
+    (hJsq : ∀ ψ ∈ M, (tensor ρL ρS).Jsq ψ = ((j * (j + 1) : ℝ) : ℂ) • ψ)
+    (hLsq : ∀ ψ ∈ M, ρL.Jsq.rTensor W ψ = ((l * (l + 1) : ℝ) : ℂ) • ψ)
+    (hSsq : ∀ ψ ∈ M, ρS.Jsq.lTensor V ψ = ((s * (s + 1) : ℝ) : ℂ) • ψ)
+    (hInv : ∀ i, ∀ ψ ∈ M, totalOp ρL ρS i ψ ∈ M) (hj : j * (j + 1) ≠ 0)
+    (π : Module.End ℂ (V ⊗[ℂ] W)) (hπ : ∀ ψ ∈ M, π ψ = ψ) (hπM : ∀ v, π v ∈ M)
+    (hπJ : π * (tensor ρL ρS).Jsq = (tensor ρL ρS).Jsq * π)
+    (m : ℝ) (ψ : V ⊗[ℂ] W) (hψM : ψ ∈ M) (hm : (tensor ρL ρS).Jz ψ = (m : ℂ) • ψ) :
+    π (magMoment gL gS ρL ρS 2 ψ) = ((landeGFactor gL gS j l s * m : ℝ) : ℂ) • ψ := by
   sorry
 
 end

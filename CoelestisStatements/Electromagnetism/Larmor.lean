@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.CrossProduct
+import CoelestisStatements.Electromagnetism.LienardWiechert
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
@@ -36,8 +37,13 @@ definition here, `larmorField`), as in the textbook step from the Liénard–Wie
 formula; everything after it is derived. The flux formula with `sin² θ` needs `a ≠ 0` (otherwise the
 angle is meaningless); the total power holds for every `a`.
 
-**Not covered here.** Derivation of `E_rad` and `B_rad` from Maxwell's equations or from the
-Liénard–Wiechert potentials (EL-14), the velocity (near/Coulomb) field and the `1/r²` terms,
+**Derivation of `E_rad` (appended section).** At an event whose retarded velocity is zero, the
+field `E = −∇Φ − ∂ₜA` of the Liénard–Wiechert potentials of EL-14 is the Coulomb field plus exactly
+`larmorField` evaluated at the retarded distance, direction and acceleration
+(`lw_electricField_eq_coulomb_add_radiation`).
+
+**Not covered here.** Derivation of `E_rad` and `B_rad` from Maxwell's equations, `B_rad` from the
+Liénard–Wiechert potentials, the field at nonzero retarded velocity, the `1/r²` terms in the flux,
 retardation (`a` is evaluated at the retarded time, which here is just a parameter), relativistic
 corrections (Liénard's generalization, EL-14), time averaging for periodic motion, radiation
 reaction (Abraham–Lorentz), and the quantum (spontaneous emission) analogue.
@@ -45,7 +51,7 @@ reaction (Abraham–Lorentz), and the quantum (spontaneous emission) analogue.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Electromagnetism/Larmor.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements. Catalogue id EL-13 (propositions
-EL-13.1 – EL-13.5).
+EL-13.1 – EL-13.6).
 -/
 
 namespace Coelestis.Electromagnetism
@@ -122,5 +128,50 @@ theorem larmor_power {q ε₀ c r : ℝ} (hε₀ : 0 < ε₀) (hc : 0 < c) (hr :
     (a : EuclideanSpace ℝ (Fin 3)) :
     larmorPower q ε₀ c r a = q ^ 2 * ‖a‖ ^ 2 / (6 * π * ε₀ * c ^ 3) := by
   sorry
+
+
+-- ==== appended: R-EL13 (Claude Opus 5.5 medium, 2026-12-26) ====
+
+/-! ### The radiation field from the Liénard–Wiechert potentials
+
+Version: trajectory `z` with a global Lipschitz bound `k < c`; observation event `(x, t)` with
+retarded time `τ = lwRetardedTime z x c t` (EL-14) and `x ≠ z τ`; `z` differentiable and its
+derivative `ż` differentiable at `τ` (twice differentiable at the retarded time only); retarded
+velocity `ż(τ) = 0`, the instantaneous-rest form of the slowly-moving setting of Larmor's formula.
+The field is `E = −∇Φ − ∂ₜA` with `Φ = lwScalarField`, `A = lwVectorField` (SI units,
+`μ₀ = 1/(ε₀ c²)`), the spatial derivatives taken along the coordinate axes. The conclusion splits
+`E` into the Coulomb field `q n / (4π ε₀ R²)` and the radiation field
+`q/(4π ε₀ c² R) n × (n × a) = larmorField q ε₀ c R n a`, the only part falling off as `1/R`, with
+`R = ‖x − z τ‖`, `n = (x − z τ)/R`, `a = z̈(τ)`. Not covered: the field at nonzero retarded
+velocity (Liénard's general field with the factor `κ⁻³`), the magnetic field `B = ∇ × A`. -/
+
+section FromLienardWiechert
+
+open scoped NNReal
+
+/-- The electric field `E = −∇Φ − ∂ₜA` of the Liénard–Wiechert potentials (EL-14) at the event
+`(x, t)`, component by component, with `∂ᵢ` the derivative along the `i`-th coordinate axis. -/
+noncomputable def lwElectricField (z : ℝ → EuclideanSpace ℝ (Fin 3))
+    (x : EuclideanSpace ℝ (Fin 3)) (c ε₀ q t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+  WithLp.toLp 2 fun i =>
+    -deriv (fun h : ℝ => lwScalarField z (x + h • EuclideanSpace.single i 1) c ε₀ q t) 0 -
+      deriv (fun s : ℝ => lwVectorField z x c ε₀ q s i) t
+
+/-- **The radiation field from the Liénard–Wiechert potentials.** For a trajectory with Lipschitz
+bound `k < c`, an observer `x ≠ z τ` at the retarded time `τ = t_r(x, t)`, `z` and `ż`
+differentiable at `τ`, and zero velocity at `τ`, the field `E = −∇Φ − ∂ₜA` is the Coulomb field
+`q n / (4π ε₀ R²)` plus the radiation field `larmorField q ε₀ c R n a = q/(4π ε₀ c² R) n × (n × a)`,
+where `R = ‖x − z τ‖` is the retarded distance, `n = (x − z τ)/R` and `a = z̈(τ)`. -/
+theorem lw_electricField_eq_coulomb_add_radiation {z : ℝ → EuclideanSpace ℝ (Fin 3)}
+    {x : EuclideanSpace ℝ (Fin 3)} {c ε₀ t τ : ℝ} {k : ℝ≥0} (q : ℝ) (hc : 0 < c)
+    (hε₀ : 0 < ε₀) (hk : (k : ℝ) < c) (hz : LipschitzWith k z)
+    (hτ : lwRetardedTime z x c t = τ) (hx : x ≠ z τ) (hd : DifferentiableAt ℝ z τ)
+    (hd2 : DifferentiableAt ℝ (deriv z) τ) (hv : deriv z τ = 0) :
+    lwElectricField z x c ε₀ q t =
+      (q / (4 * π * ε₀ * ‖x - z τ‖ ^ 2)) • (‖x - z τ‖⁻¹ • (x - z τ)) +
+        larmorField q ε₀ c ‖x - z τ‖ (‖x - z τ‖⁻¹ • (x - z τ)) (deriv (deriv z) τ) := by
+  sorry
+
+end FromLienardWiechert
 
 end Coelestis.Electromagnetism

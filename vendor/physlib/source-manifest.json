@@ -957,9 +957,6 @@
   "Physlib/QuantumMechanics/Operators/EssentiallySelfAdjoint.lean": {
    "upstream_blob": "b54a135f6831c9435a04ece87161ed7f0dd6f79e"
   },
-  "Physlib/QuantumMechanics/Operators/Examples.lean": {
-   "upstream_blob": "de26ec44ca60513d5d35971bbc0a3e851c104497"
-  },
   "Physlib/QuantumMechanics/Operators/OneDimension/Commutation.lean": {
    "upstream_blob": "4b146601f9215f1fc3d13c42f525cc17d2b9b460"
   },

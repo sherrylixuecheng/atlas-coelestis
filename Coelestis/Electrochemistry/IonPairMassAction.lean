@@ -1,8 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic
 
 /-!
@@ -23,7 +23,7 @@ intermediate value theorem at `t = 0, 2, 4, 6` with `2.718 < e < 2.719`.
 
 **Not covered.** Validity of the limiting law at these concentrations. The accompanying note
 proves the sharp threshold `K ≤ 43.10…` for uniqueness at every `c`; it is not in this file.
-Catalogue id: EC-13 (extension). Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: EC-13 (extension). Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -36,76 +36,61 @@ open Set
 theorem bjerrum_integral_substitution {L a : ℝ} (hL : 0 < L) (ha : 0 < a) :
     ∫ r in a..L / 2, r ^ 2 * Real.exp (L / r) =
       L ^ 3 * ∫ y in (2 : ℝ)..L / a, Real.exp y / y ^ 4 := by
-  have hLa : 0 < L / a := div_pos hL ha
-  have hPos : ∀ y ∈ uIcc (2 : ℝ) (L / a), 0 < y := by
-    intro y hy
-    exact lt_of_lt_of_le (lt_min two_pos hLa) hy.1
-  have hDeriv : ∀ y ∈ uIcc (2 : ℝ) (L / a), HasDerivAt (fun y => L / y) (-L / y ^ 2) y := by
-    intro y hy
-    have h := (hasDerivAt_inv (hPos y hy).ne').const_mul L
-    have hFun : (fun y : ℝ => L / y) = fun y => L * y⁻¹ := by
-      funext y
-      rw [div_eq_mul_inv]
-    rw [hFun]
-    exact h.congr_deriv (by ring)
-  have hCont : ContinuousOn (fun y : ℝ => -L / y ^ 2) (uIcc 2 (L / a)) := by
-    intro y hy
-    exact (continuousAt_const.div (continuousAt_id.pow 2)
-      (pow_ne_zero 2 (hPos y hy).ne')).continuousWithinAt
-  have hg : ContinuousOn (fun r : ℝ => r ^ 2 * Real.exp (L / r))
-      ((fun y : ℝ => L / y) '' uIcc 2 (L / a)) := by
-    rintro r ⟨y, hy, rfl⟩
-    have hr : L / y ≠ 0 := (div_pos hL (hPos y hy)).ne'
-    exact ((continuousAt_id.pow 2).mul
-      (continuousAt_const.div continuousAt_id hr).rexp).continuousWithinAt
-  have h := intervalIntegral.integral_comp_mul_deriv' hDeriv hCont hg
-  have hEnd : L / (L / a) = a := by
-    field_simp
-  rw [hEnd] at h
-  have hInt : ∫ y in (2 : ℝ)..L / a,
-      ((fun r : ℝ => r ^ 2 * Real.exp (L / r)) ∘ fun y : ℝ => L / y) y * (-L / y ^ 2) =
-      ∫ y in (2 : ℝ)..L / a, -(L ^ 3) * (Real.exp y / y ^ 4) := by
-    apply intervalIntegral.integral_congr
-    intro y hy
-    have hy0 : y ≠ 0 := (hPos y hy).ne'
-    have hBack : L / (L / y) = y := by
-      field_simp
-    show (L / y) ^ 2 * Real.exp (L / (L / y)) * (-L / y ^ 2) = -(L ^ 3) * (Real.exp y / y ^ 4)
-    rw [hBack]
-    field_simp
-  rw [hInt, intervalIntegral.integral_const_mul] at h
-  rw [intervalIntegral.integral_symm, ← h]
-  ring
+  let f (y : ℝ) := L / y
+  let df (y : ℝ) := -(L / y ^ 2)
+  let g (r : ℝ) := r ^ 2 * Real.exp (L / r)
+  have hY {y : ℝ} (hy : y ∈ uIcc (2 : ℝ) (L / a)) : 0 < y := by
+    have hEdge : 0 < min (2 : ℝ) (L / a) := lt_min (by norm_num) (div_pos hL ha)
+    exact hEdge.trans_le hy.1
+  have hDeriv (y : ℝ) (hy : y ∈ uIcc (2 : ℝ) (L / a)) : HasDerivAt f (df y) y := by
+    have hd := (hasDerivAt_const y L).div (hasDerivAt_id y) (hY hy).ne'
+    convert hd using 1
+    all_goals first | rfl | (simp only [df, id_eq]; ring)
+  have hCont : ContinuousOn df (uIcc (2 : ℝ) (L / a)) :=
+    (continuousOn_const.div (continuous_id.pow 2).continuousOn
+      fun y hy => pow_ne_zero 2 (hY hy).ne').neg
+  have hImg {r : ℝ} (hr : r ∈ f '' uIcc (2 : ℝ) (L / a)) : r ≠ 0 := by
+    obtain ⟨y, hy, rfl⟩ := hr
+    exact (div_pos hL (hY hy)).ne'
+  have hg : ContinuousOn g (f '' uIcc (2 : ℝ) (L / a)) :=
+    (continuous_id.pow 2).continuousOn.mul
+      (Real.continuous_exp.comp_continuousOn
+        ((continuousOn_const (c := L)).div continuousOn_id fun _ hr => hImg hr))
+  have hSub := intervalIntegral.integral_comp_mul_deriv' hDeriv hCont hg
+  have hF : f (L / a) = a := by dsimp [f]; field_simp
+  rw [show f 2 = L / 2 by rfl, hF, intervalIntegral.integral_symm a (L / 2)] at hSub
+  have hIntegrand (y : ℝ) (hy : y ∈ uIcc (2 : ℝ) (L / a)) :
+      (g ∘ f) y * df y = -(L ^ 3 * (Real.exp y / y ^ 4)) := by
+    dsimp [f, df, g]
+    rw [show L / (L / y) = y by field_simp [(hY hy).ne', hL.ne']]
+    field_simp [(hY hy).ne']
+    <;> ring
+  rw [intervalIntegral.integral_congr hIntegrand, intervalIntegral.integral_neg,
+    intervalIntegral.integral_const_mul] at hSub
+  exact neg_inj.mp hSub.symm
 
 /-- Ideal mass action has exactly one free fraction in `(0, 1)`. -/
 theorem ionPair_freeFraction_unique {K c : ℝ} (hK : 0 < K) (hc : 0 < c) :
     ∃! α : ℝ, 0 < α ∧ α < 1 ∧ 1 - α = K * c * α ^ 2 := by
-  have hb : 0 < K * c := mul_pos hK hc
-  have hRad : 0 ≤ 1 + 4 * (K * c) := by positivity
-  have hs2 := Real.sq_sqrt hRad
-  have hs : 1 < √(1 + 4 * (K * c)) := by
-    rw [Real.lt_sqrt zero_le_one]
-    linarith
-  set s := √(1 + 4 * (K * c)) with hsDef
-  refine ⟨2 / (1 + s), ⟨by positivity, ?_, ?_⟩, ?_⟩
-  · rw [div_lt_one (by linarith)]
-    linarith
-  · have hne : 1 + s ≠ 0 := by linarith
-    have hKc : K * c = (s ^ 2 - 1) / 4 := by linarith
-    rw [hKc]
-    field_simp
-    ring
-  · rintro β ⟨hβ, hβ1, hEq⟩
-    have hne : 1 + s ≠ 0 := by linarith
-    have hKc : K * c = (s ^ 2 - 1) / 4 := by linarith
-    rw [hKc] at hEq
-    have hFac : (β * (1 + s) - 2) * (β * (s - 1) + 2) = 0 := by nlinarith
-    have hSecond : β * (s - 1) + 2 ≠ 0 := by
-      have : 0 < β * (s - 1) := mul_pos hβ (by linarith)
-      linarith
-    have hFirst : β * (1 + s) - 2 = 0 := (mul_eq_zero.mp hFac).resolve_right hSecond
-    rw [eq_div_iff hne]
-    linarith
+  let f (x : ℝ) := x + K * c * x ^ 2
+  have hf : Continuous f := by dsimp [f]; fun_prop
+  have h0 : f 0 < 1 := by norm_num [f]
+  have h1 : 1 < f 1 := by
+    dsimp [f]
+    linarith [mul_pos hK hc]
+  obtain ⟨x, hx, hEq⟩ := intermediate_value_Icc (by norm_num : (0 : ℝ) ≤ 1)
+    hf.continuousOn ⟨h0.le, h1.le⟩
+  have hx0 : 0 < x := hx.1.lt_of_ne (fun h => by rw [← h] at hEq; exact h0.ne hEq)
+  have hx1 : x < 1 := hx.2.lt_of_ne (fun h => by rw [h] at hEq; exact h1.ne hEq.symm)
+  have hMono : StrictMonoOn f (Ici 0) := by
+    intro u hu v hv huv
+    have hp := mul_nonneg (mul_pos hK hc).le
+      (mul_nonneg (show 0 ≤ v - u by linarith) (add_nonneg hu hv))
+    dsimp [f]
+    nlinarith
+  refine ⟨x, ⟨hx0, hx1, by dsimp [f] at hEq; linarith⟩, ?_⟩
+  intro y hy
+  exact hMono.injOn hy.1.le hx0.le ((show f y = 1 by dsimp [f]; linarith [hy.2.2]).trans hEq.symm)
 
 /-- With Debye–Hückel limiting-law activities the mass-action equation can have three free
 concentrations `x = t²` below the analytical concentration `30`. -/
@@ -114,70 +99,70 @@ theorem ionPair_limitingLaw_three_solutions :
       100 * t₁ ^ 4 * Real.exp (-2 * t₁) + t₁ ^ 2 = 30 ∧
       100 * t₂ ^ 4 * Real.exp (-2 * t₂) + t₂ ^ 2 = 30 ∧
       100 * t₃ ^ 4 * Real.exp (-2 * t₃) + t₃ ^ 2 = 30 := by
-  let f : ℝ → ℝ := fun t => 100 * t ^ 4 * Real.exp (-2 * t) + t ^ 2
-  have hf : Continuous f := by
-    show Continuous fun t : ℝ => 100 * t ^ 4 * Real.exp (-2 * t) + t ^ 2
-    fun_prop
-  have hLow := Real.exp_one_gt_d9
-  have hHigh := Real.exp_one_lt_d9
-  have hPow : ∀ n : ℕ, Real.exp (n : ℝ) = Real.exp 1 ^ n := by
-    intro n
-    rw [← Real.exp_natCast_mul, mul_one]
-  have hf0 : f 0 < 30 := by
-    show 100 * (0 : ℝ) ^ 4 * Real.exp (-2 * 0) + 0 ^ 2 < 30
-    norm_num
-  have hf2 : 30 < f 2 := by
-    have hE : Real.exp (-2 * 2) * Real.exp 1 ^ 4 = 1 := by
-      rw [← hPow 4, ← Real.exp_add]
-      norm_num
-    have hB : Real.exp 1 ^ 4 < 60 := by
-      calc Real.exp 1 ^ 4 ≤ (2.7182818286 : ℝ) ^ 4 :=
-            pow_le_pow_left₀ (Real.exp_pos 1).le hHigh.le 4
-        _ < 60 := by norm_num
-    have hP := Real.exp_pos (-2 * 2 : ℝ)
-    have hQ : 1 < Real.exp (-2 * 2) * 60 := by nlinarith
-    show 30 < 100 * (2 : ℝ) ^ 4 * Real.exp (-2 * 2) + 2 ^ 2
-    nlinarith
-  have hf4 : f 4 < 30 := by
-    have hE : Real.exp (-2 * 4) * Real.exp 1 ^ 8 = 1 := by
-      rw [← hPow 8, ← Real.exp_add]
-      norm_num
-    have hB : 2500 < Real.exp 1 ^ 8 := by
-      calc (2500 : ℝ) < (2.7182818283 : ℝ) ^ 8 := by norm_num
-        _ ≤ Real.exp 1 ^ 8 := pow_le_pow_left₀ (by norm_num) hLow.le 8
-    have hP := Real.exp_pos (-2 * 4 : ℝ)
-    have hQ : Real.exp (-2 * 4) * 2500 < 1 := by nlinarith
-    show 100 * (4 : ℝ) ^ 4 * Real.exp (-2 * 4) + 4 ^ 2 < 30
-    nlinarith
-  have hf6 : 30 < f 6 := by
-    have hP := Real.exp_pos (-2 * 6 : ℝ)
-    show 30 < 100 * (6 : ℝ) ^ 4 * Real.exp (-2 * 6) + 6 ^ 2
-    nlinarith
-  obtain ⟨t₁, ht₁, he₁⟩ := intermediate_value_Icc (show (0 : ℝ) ≤ 2 by norm_num)
-    hf.continuousOn (show (30 : ℝ) ∈ Icc (f 0) (f 2) from ⟨hf0.le, hf2.le⟩)
-  obtain ⟨t₂, ht₂, he₂⟩ := intermediate_value_Icc' (show (2 : ℝ) ≤ 4 by norm_num)
-    hf.continuousOn (show (30 : ℝ) ∈ Icc (f 4) (f 2) from ⟨hf4.le, hf2.le⟩)
-  obtain ⟨t₃, ht₃, he₃⟩ := intermediate_value_Icc (show (4 : ℝ) ≤ 6 by norm_num)
-    hf.continuousOn (show (30 : ℝ) ∈ Icc (f 4) (f 6) from ⟨hf4.le, hf6.le⟩)
-  have h0 : t₁ ≠ 0 := by
-    intro h
-    rw [h] at he₁
-    linarith
-  have h12 : t₁ ≠ 2 := by
-    intro h
-    rw [h] at he₁
-    linarith
-  have h24 : t₂ ≠ 4 := by
-    intro h
-    rw [h] at he₂
-    linarith
-  have hPos₁ : 0 < t₁ := lt_of_le_of_ne ht₁.1 (Ne.symm h0)
-  have hLt₁ : t₁ < 2 := lt_of_le_of_ne ht₁.2 h12
-  have hLt₂ : t₂ < 4 := lt_of_le_of_ne ht₂.2 h24
-  have hPos₃ : 0 < t₃ := by linarith [ht₃.1]
-  have hTerm : 0 < 100 * t₃ ^ 4 * Real.exp (-2 * t₃) := by positivity
-  have he₃' : 100 * t₃ ^ 4 * Real.exp (-2 * t₃) + t₃ ^ 2 = 30 := he₃
-  exact ⟨t₁, t₂, t₃, hPos₁, by linarith [ht₂.1], by linarith [ht₃.1], by linarith,
-    he₁, he₂, he₃⟩
+  let f (t : ℝ) := 100 * t ^ 4 * Real.exp (-2 * t) + t ^ 2
+  let s : ℝ := Real.sqrt 30
+  have hf : Continuous f := by dsimp [f]; fun_prop
+  have h0 : f 0 < 30 := by norm_num [f]
+  have hPos : 0 < Real.exp 1 := Real.exp_pos _
+  have heLo : (27 / 10 : ℝ) < Real.exp 1 := by
+    linarith only [Real.exp_one_gt_d9]
+  have heHi : Real.exp 1 < (11 / 4 : ℝ) := by
+    linarith only [Real.exp_one_lt_d9]
+  have h2 : 30 < f 2 := by
+    have hp : Real.exp (1 : ℝ) ^ 4 < (11 / 4 : ℝ) ^ 4 :=
+      pow_lt_pow_left₀ heHi hPos.le (by decide)
+    have hRewrite : Real.exp (4 : ℝ) = Real.exp 1 ^ 4 := by
+      simpa using (Real.exp_natCast_mul 4 1)
+    dsimp [f]
+    norm_num only [show (-2 : ℝ) * 2 = -4 by norm_num, Real.exp_neg, hRewrite]
+    have hDen : 0 < Real.exp (1 : ℝ) ^ 4 := pow_pos hPos _
+    rw [show (1600 : ℝ) * (Real.exp 1 ^ 4)⁻¹ = 1600 / Real.exp 1 ^ 4 by norm_num [div_eq_mul_inv]]
+    have hTerm : (26 : ℝ) < 1600 / Real.exp 1 ^ 4 := (lt_div_iff₀ hDen).2 (by nlinarith)
+    norm_num at *
+    linarith only [hTerm]
+  have h4 : f 4 < 30 := by
+    have hp : (27 / 10 : ℝ) ^ 8 < Real.exp (1 : ℝ) ^ 8 :=
+      pow_lt_pow_left₀ heLo (by norm_num) (by decide)
+    have hRewrite : Real.exp (8 : ℝ) = Real.exp 1 ^ 8 := by
+      simpa using (Real.exp_natCast_mul 8 1)
+    dsimp [f]
+    norm_num only [show (-2 : ℝ) * 4 = -8 by norm_num, Real.exp_neg, hRewrite]
+    have hDen : 0 < Real.exp (1 : ℝ) ^ 8 := pow_pos hPos _
+    rw [show (25600 : ℝ) * (Real.exp 1 ^ 8)⁻¹ = 25600 / Real.exp 1 ^ 8 by norm_num [div_eq_mul_inv]]
+    have hTerm : (25600 : ℝ) / Real.exp 1 ^ 8 < 14 := (div_lt_iff₀ hDen).2 (by nlinarith)
+    norm_num at *
+    linarith only [hTerm]
+  have hs2 : s ^ 2 = 30 := Real.sq_sqrt (by norm_num)
+  have hs4 : 4 < s := by
+    have hs : 0 ≤ s := Real.sqrt_nonneg _
+    by_contra! h
+    nlinarith [mul_nonneg hs (show 0 ≤ 4 - s by linarith)]
+  have hs : 30 < f s := by
+    dsimp [f]
+    rw [hs2]
+    have hp : 0 < s ^ 4 := pow_pos (by linarith) _
+    linarith [mul_pos (mul_pos (by norm_num : (0 : ℝ) < 100) hp) (Real.exp_pos (-2 * s))]
+  have rootBetween {a b : ℝ} (hab : a ≤ b)
+      (ha : f a < 30 ∧ 30 < f b ∨ 30 < f a ∧ f b < 30) :
+      ∃ t : ℝ, a < t ∧ t < b ∧ f t = 30 := by
+    have hr : (30 : ℝ) ∈ f '' Icc a b := by
+      rcases ha with ha | ha
+      · exact intermediate_value_Icc hab hf.continuousOn ⟨ha.1.le, ha.2.le⟩
+      · exact intermediate_value_Icc' hab hf.continuousOn ⟨ha.2.le, ha.1.le⟩
+    obtain ⟨t, ht, heq⟩ := hr
+    refine ⟨t, ht.1.lt_of_ne ?_, ht.2.lt_of_ne ?_, heq⟩
+    · rintro rfl
+      rcases ha with ha | ha
+      · exact ha.1.ne heq
+      · exact ha.1.ne heq.symm
+    · rintro rfl
+      rcases ha with ha | ha
+      · exact ha.2.ne heq.symm
+      · exact ha.2.ne heq
+  obtain ⟨t₁, h01, h12, he1⟩ := rootBetween (by norm_num : (0 : ℝ) ≤ 2) (Or.inl ⟨h0, h2⟩)
+  obtain ⟨t₂, h22, h24, he2⟩ := rootBetween (by norm_num : (2 : ℝ) ≤ 4) (Or.inr ⟨h2, h4⟩)
+  obtain ⟨t₃, h43, h3s, he3⟩ := rootBetween hs4.le (Or.inl ⟨h4, hs⟩)
+  exact ⟨t₁, t₂, t₃, h01, h12.trans h22, h24.trans h43,
+    (pow_lt_pow_left₀ h3s (by linarith) (by decide : (2 : ℕ) ≠ 0)).trans_eq hs2, he1, he2, he3⟩
 
 end Coelestis.Electrochemistry

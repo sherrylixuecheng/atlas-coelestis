@@ -17,7 +17,7 @@ Results: surface flux, radial equation, reaction potential, charging integral, e
 to the limiting law, and the mean-activity charge factor.
 Proof sketch: differentiate the profile, evaluate at the surface, integrate a linear function.
 Not covered: nonlinear response, ion pairing, solvent structure.
-Catalogue id: TH-14. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: TH-14. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -34,26 +34,23 @@ theorem finiteIonPotential_hasDerivAt (Q ε κ a : ℝ) {r : ℝ} (hr : r ≠ 0)
     HasDerivAt (finiteIonPotential Q ε κ a)
       (-(Q * Real.exp (κ * a) / (4 * Real.pi * ε * (1 + κ * a)) * Real.exp (-(κ * r)) *
         (1 + κ * r) / r ^ 2)) r := by
-  have hLin : HasDerivAt (fun s : ℝ => -(κ * s)) (-κ) r := by
-    simpa using ((hasDerivAt_id' r).const_mul κ).fun_neg
-  have hNum := hLin.exp.const_mul (Q * Real.exp (κ * a) / (4 * Real.pi * ε * (1 + κ * a)))
-  refine (hNum.fun_div (hasDerivAt_id' r) hr).congr_deriv ?_
-  field_simp <;> ring
+  let K := Q * Real.exp (κ * a) / (4 * Real.pi * ε * (1 + κ * a))
+  have hExp : HasDerivAt (fun s : ℝ => Real.exp (-(κ * s))) (Real.exp (-(κ * r)) * -κ) r := by
+    simpa using (((hasDerivAt_id r).const_mul κ).neg.exp)
+  change HasDerivAt (fun s => K * Real.exp (-(κ * s)) / s)
+    (-(K * Real.exp (-(κ * r)) * (1 + κ * r) / r ^ 2)) r
+  convert (hExp.const_mul K).div (hasDerivAt_id r) hr using 1
+  · rfl
+  · simp only [id]
+    field_simp [hr]
+    <;> ring
 
 /-- Gauss's law at the ion surface fixes the normalization. -/
 theorem finiteIonPotential_surface_flux {Q ε κ a : ℝ} (hε : 0 < ε) (hκ : 0 ≤ κ) (ha : 0 < a) :
     ε * (-(4 * Real.pi * a ^ 2) * deriv (finiteIonPotential Q ε κ a) a) = Q := by
-  rw [(finiteIonPotential_hasDerivAt Q ε κ a ha.ne').deriv]
-  have hOne : 1 + κ * a ≠ 0 := by positivity
-  have hPi := Real.pi_pos.ne'
-  have hExp : Real.exp (κ * a) * Real.exp (-(κ * a)) = 1 := by
-    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  calc
-    _ = Q * (Real.exp (κ * a) * Real.exp (-(κ * a))) := by
-      have hε' := hε.ne'
-      have ha' := ha.ne'
-      field_simp
-    _ = Q := by rw [hExp, mul_one]
+  rw [(finiteIonPotential_hasDerivAt Q ε κ a ha.ne').deriv, Real.exp_neg]
+  have h : 0 < 1 + κ * a := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hκ ha.le)
+  field_simp [h.ne', hε.ne', ha.ne', Real.pi_ne_zero, (Real.exp_pos (κ * a)).ne'] <;> ring
 
 /-- The reduced profile `u = r ψ` satisfies `u'' = κ² u` for `r > 0`. -/
 theorem finiteIonPotential_radial_equation (Q ε κ a : ℝ) {r : ℝ} (hr : 0 < r) :
@@ -61,34 +58,22 @@ theorem finiteIonPotential_radial_equation (Q ε κ a : ℝ) {r : ℝ} (hr : 0 <
         (-κ * (r * finiteIonPotential Q ε κ a r)) r ∧
       HasDerivAt (fun s => -κ * (s * finiteIonPotential Q ε κ a s))
         (κ ^ 2 * (r * finiteIonPotential Q ε κ a r)) r := by
-  have hFirst : HasDerivAt (fun s => s * finiteIonPotential Q ε κ a s)
+  have h : HasDerivAt (fun s => s * finiteIonPotential Q ε κ a s)
       (-κ * (r * finiteIonPotential Q ε κ a r)) r := by
-    refine ((hasDerivAt_id' r).fun_mul
-      (finiteIonPotential_hasDerivAt Q ε κ a hr.ne')).congr_deriv ?_
-    have hr' := hr.ne'
-    simp only [finiteIonPotential]
-    generalize Q * Real.exp (κ * a) / (4 * Real.pi * ε * (1 + κ * a)) = A
-    field_simp <;> ring
-  exact ⟨hFirst, (hFirst.const_mul (-κ)).congr_deriv (by ring)⟩
+    convert (hasDerivAt_id r).mul (finiteIonPotential_hasDerivAt Q ε κ a hr.ne') using 1
+    · rfl
+    · unfold finiteIonPotential
+      simp only [id]
+      field_simp [hr.ne'] <;> ring
+  exact ⟨h, by convert h.const_mul (-κ) using 1 <;> ring⟩
 
 /-- Potential of the ionic atmosphere at the ion surface. -/
 theorem finiteIonPotential_reaction {Q ε κ a : ℝ} (hε : 0 < ε) (hκ : 0 ≤ κ) (ha : 0 < a) :
     finiteIonPotential Q ε κ a a - Q / (4 * Real.pi * ε * a) =
       -(κ / (4 * Real.pi * ε * (1 + κ * a))) * Q := by
-  have hOne : 1 + κ * a ≠ 0 := by positivity
-  have hPi := Real.pi_pos.ne'
-  have hε' := hε.ne'
-  have ha' := ha.ne'
-  have hExp : Real.exp (κ * a) * Real.exp (-(κ * a)) = 1 := by
-    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  have hValue : finiteIonPotential Q ε κ a a = Q / (4 * Real.pi * ε * (1 + κ * a)) / a := by
-    unfold finiteIonPotential
-    calc
-      _ = Q * (Real.exp (κ * a) * Real.exp (-(κ * a))) /
-          (4 * Real.pi * ε * (1 + κ * a)) / a := by ring
-      _ = _ := by rw [hExp, mul_one]
-  rw [hValue]
-  field_simp <;> ring
+  rw [finiteIonPotential, Real.exp_neg]
+  have h : 0 < 1 + κ * a := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hκ ha.le)
+  field_simp [h.ne', hε.ne', ha.ne', Real.pi_ne_zero, (Real.exp_pos (κ * a)).ne'] <;> ring
 
 /-- Charging the finite ion gives the extended Debye–Hückel activity coefficient. -/
 theorem extended_debye_huckel_of_charging {eps0 epsR kB T NA e I a : ℝ} (Z : ℝ)
@@ -97,44 +82,44 @@ theorem extended_debye_huckel_of_charging {eps0 epsR kB T NA e I a : ℝ} (Z : �
       (finiteIonPotential q (eps0 * epsR) (kappa eps0 epsR kB T NA e I) a a -
         q / (4 * Real.pi * (eps0 * epsR) * a))) / (kB * T) =
       Real.log (gammaDH (Z ^ 2) e NA I eps0 epsR kB T a) := by
-  have hκ : 0 ≤ kappa eps0 epsR kB T NA e I := Real.sqrt_nonneg _
-  have hGamma : gammaDH (Z ^ 2) e NA I eps0 epsR kB T a =
-      Real.exp (-(Z ^ 2) * e ^ 2 * kappa eps0 epsR kB T NA e I /
-        (8 * Real.pi * eps0 * epsR * kB * T *
-          (1 + a * kappa eps0 epsR kB T NA e I))) := rfl
-  rw [hGamma, Real.log_exp]
-  simp only [finiteIonPotential_reaction (mul_pos h0 hR) hκ ha]
-  rw [intervalIntegral.integral_const_mul, integral_id]
-  generalize hκDef : kappa eps0 epsR kB T NA e I = κ at hκ ⊢
-  have hOne : 1 + κ * a ≠ 0 := by positivity
-  have hOne' : 1 + a * κ ≠ 0 := by positivity
-  have hPi := Real.pi_pos.ne'
-  have h0' := h0.ne'
-  have hR' := hR.ne'
-  have hk' := hk.ne'
-  have hT' := hT.ne'
-  rw [div_eq_div_iff (mul_ne_zero hk' hT') (by positivity)]
-  field_simp <;> ring
+  let K := kappa eps0 epsR kB T NA e I
+  have hK : 0 ≤ K := Real.sqrt_nonneg _
+  have hE : 0 < eps0 * epsR := mul_pos h0 hR
+  have hReac (q : ℝ) :
+      finiteIonPotential q (eps0 * epsR) K a a - q / (4 * Real.pi * (eps0 * epsR) * a) =
+        -(K / (4 * Real.pi * (eps0 * epsR) * (1 + K * a))) * q :=
+    finiteIonPotential_reaction hE hK ha
+  change (∫ q in (0 : ℝ)..(Z * e),
+    finiteIonPotential q (eps0 * epsR) K a a - q / (4 * Real.pi * (eps0 * epsR) * a)) /
+    (kB * T) = _
+  simp_rw [hReac]
+  rw [intervalIntegral.integral_const_mul, integral_id, gammaDH, Real.log_exp]
+  have hDen : 0 < 1 + K * a := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hK ha.le)
+  change -(K / (4 * Real.pi * (eps0 * epsR) * (1 + K * a))) *
+      (((Z * e) ^ 2 - 0 ^ 2) / 2) / (kB * T) =
+      -Z ^ 2 * e ^ 2 * K / (8 * Real.pi * eps0 * epsR * kB * T * (1 + a * K))
+  rw [mul_comm a K]
+  field_simp [hDen.ne', h0.ne', hR.ne', hk.ne', hT.ne', Real.pi_ne_zero] <;> ring
 
 /-- Explicit error of the limiting law: with `C κ` the limiting value of `-log γ`, the finite
 radius changes it by at most the relative amount `κ a`. -/
 theorem extended_debye_huckel_error {C κ a : ℝ} (hC : 0 ≤ C) (hκ : 0 ≤ κ) (ha : 0 ≤ a) :
     0 ≤ C * κ - C * κ / (1 + κ * a) ∧
       C * κ - C * κ / (1 + κ * a) ≤ C * κ * (κ * a) := by
-  have hka : 0 ≤ κ * a := mul_nonneg hκ ha
-  have hOne : 0 < 1 + κ * a := by linarith
-  have hCκ : 0 ≤ C * κ := mul_nonneg hC hκ
-  have hEq : C * κ - C * κ / (1 + κ * a) = C * κ * (κ * a) / (1 + κ * a) := by
-    field_simp <;> ring
-  rw [hEq]
-  exact ⟨div_nonneg (mul_nonneg hCκ hka) hOne.le,
-    div_le_self (mul_nonneg hCκ hka) (by linarith)⟩
+  have hζ : 0 ≤ κ * a := mul_nonneg hκ ha
+  have hDen : 0 < 1 + κ * a := by linarith
+  have hPos := mul_nonneg (mul_nonneg hC hκ) hζ
+  constructor
+  · rw [sub_nonneg, div_le_iff₀ hDen]
+    nlinarith only [hPos]
+  · rw [sub_le_iff_le_add, ← sub_le_iff_le_add', le_div_iff₀ hDen]
+    nlinarith only [mul_nonneg (mul_nonneg hC hκ) (sq_nonneg (κ * a))]
 
 /-- Electroneutrality of the salt turns the mean of the squared charges into `-z₊ z₋`. -/
 theorem mean_activity_charge_factor {nuP nuM zP zM : ℝ} (hSum : nuP + nuM ≠ 0)
     (hNeutral : nuP * zP + nuM * zM = 0) :
     (nuP * zP ^ 2 + nuM * zM ^ 2) / (nuP + nuM) = -(zP * zM) := by
-  rw [div_eq_iff hSum]
+  apply (div_eq_iff hSum).mpr
   linear_combination (zP + zM) * hNeutral
 
 end Coelestis.Thermodynamics

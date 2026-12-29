@@ -1,22 +1,45 @@
-# Catalogue numbering
+# Catalogue numbering · 目录编号规则
 
-目录编号
+[中文](#zh) · [English](#en)
 
-The `stage` in [numbering.toml](../catalog/retired/numbering.toml) controls renumbering. Cite the catalogue revision with IDs. Use [crosslist](knowledge-graph.md#one-declaration-several-scientific-contexts) for a declaration shared between fields.
+<a id="en"></a>
 
-[numbering.toml](../catalog/retired/numbering.toml) 的 `stage` 控制重新编号。引用编号时应同时注明目录修订版本。跨领域共用同一声明时使用 [crosslist](knowledge-graph.md#one-declaration-several-scientific-contexts)。
+The `stage` field in [`catalog/retired/numbering.toml`](../catalog/retired/numbering.toml) governs identifier stability. Always cite the catalogue Git revision alongside theory or proposition IDs. When a single Lean declaration serves multiple scientific contexts, share it via [`crosslist`](knowledge-graph.md#one-declaration-several-scientific-contexts) rather than minting duplicate proposition IDs.
 
-During `curation`, append one migration batch per simultaneous change. Update inbound references in the same change. Ordinary additions to previously unused numbers need no migration. After the project owner explicitly freezes the catalogue, change the stage to `frozen` in a separate revision. New IDs remain possible, but existing numbers cannot be reassigned.
+- **During `stage = "curation"`**: Simultaneous renumbering or slot-reuse edits must record an append-only `[[migration]]` batch in `numbering.toml` and update all inbound references in the same commit. Ordinary additions using previously unused numbers need no migration entry.
+- **At the explicit freeze (`stage = "frozen"`)**: Set `stage = "frozen"` in a dedicated commit after the final migration passes CI. Thereafter new IDs may still be added, but existing IDs are permanent, tombstones are retained forever, and curation is never reopened.
 
-在 `curation` 阶段，每组同时生效的更改追加一个迁移批次，并在同次修改中更新指向它们的引用。使用从未用过的编号普通新增条目无需迁移。项目负责人明确冻结目录后，另用一次修订将阶段设为 `frozen`。此后仍可新增编号，但不得重新分配既有编号。
+## Numbering and scientific coverage
 
-## Migration during curation
+A proposition ID makes a public declaration traceable. Register public support results
+with their role in the existing title or note. For coverage, count distinct scientific
+claims within the parent's stated scope and report the number of active IDs separately.
+Standard derivation steps and formalization infrastructure can be counted as support.
 
-整理阶段的迁移
+Use `role="step"` for an intermediate derivation and `role="support"` for a result
+that implements the formal model. The manuscript folds these groups separately.
+Search by ID or declaration opens the corresponding group. Omitting `role` leaves
+the entry visible without assigning scientific significance. Neither role changes
+the ID, proof status, verification targets or dependencies. An optional `name_zh`
+gives the Chinese title and must match the same statement as `name`.
 
-Append a batch to the numbering file and edit the catalogue in the same revision. This hypothetical example moves a proposition to a retired slot.
+Choose the lead result by how closely it matches the named theory and record source
+claims still missing. For instance, a parameterized consequence of several equations
+should cite those equations and its added hypotheses. Reserve a quoted equation number
+for the parameter range and setting stated in the source.
 
-在同一修订中向编号文件追加批次并修改目录。下列假设示例把一个命题移入已退役的编号槽。
+Use the existing ID and `crosslist` when the same declaration serves another parent.
+For different declarations, verify that a proposed survivor actually implies the other
+claim under its assumptions, including model, units and parameter range. Keep special
+cases with independent scientific or downstream value. Record local extensions and
+corrections explicitly. A result missing from one cited paper still needs a literature
+check before any claim of research novelty. Retire a substantive redundant ID only with
+owner approval after checking inbound references. Keep a tombstone with the reason and
+the surviving ID, when one exists. Use `repoint` only under the type-equality rule below.
+
+## Migration operations during curation
+
+Append one `[[migration]]` block in the same revision as the catalogue edit:
 
 ```toml
 [[migration]]
@@ -25,17 +48,72 @@ reuse = ["XX-01.1"]
 moves = { "XX-01.2" = "XX-01.1" }
 ```
 
-- Moves take effect simultaneously, including swaps. Moving a theory preserves proposition suffixes unless a full destination is given. Preserve declarations, sources, files and kinds. Rename the theory separately.
-- List retired slots in `reuse` and remove their old tombstones. Preserve child tombstones unless explicitly reused. Omit `moves` when filling a retired slot with new material.
-- Check links, dependencies, citations, explanations, source locations, tests and exports. Never transfer a review signature to different content. The checker cannot update prose.
-- To delete an entry outright, with no tombstone, list it in `drop`, for example `drop = ["XX-07"]`. Dropping a theory removes its propositions too, tombstones included; `drop` also removes a retired tombstone, and the dropped ID is free for reuse in the same batch. Use it only for content with no scientific value, such as a statement that concludes `True`.
-- Keep batches append-only. Freeze separately after the last migration passes CI. Once frozen, retain tombstones permanently and never reopen curation.
+| Key | Purpose and invariants |
+|---|---|
+| `moves` | Renames active theory or proposition IDs simultaneously (swaps are allowed). Moving a theory preserves child `.N` suffixes unless full destination IDs are specified; declarations, sources, files and kinds stay unchanged (rename titles separately). Omit `moves` when filling a retired slot with brand-new material. |
+| `reuse` | Lists retired tombstone IDs being refilled in this batch and removes their old tombstones (child tombstones not listed in `reuse` must be kept). |
+| `drop` | Deletes an ID outright with no tombstone (`drop = ["XX-07"]` removes the theory and all its propositions/tombstones; `drop` on a retired tombstone frees that ID for immediate reuse). Reserved strictly for entries with zero scientific content (e.g., a placeholder concluding `True`). |
+| `repoint` | Points an active local proposition ID at a different Lean declaration with an **identical type** (e.g., deleting an assembly wrapper via `repoint = {"XX-07.3" = "Coelestis.Dir.original_name"}`). ID, parent, kind, source and file stay fixed, and the target declaration must not belong to another ID. Verify type equality in Lean first; any statement change requires a new ID. |
 
-迁移同时生效，包括编号交换。迁移理论时保留子命题后缀，除非给出完整目标编号；保留声明、来源、文件和种类，理论改名单独处理。在 `reuse` 中列出复用的退役槽并删除旧墓碑；未明确复用的子编号墓碑必须保留。用新内容填退役槽时可省略 `moves`。核对链接、依赖、引用、说明、源码位置、测试和导出；不得把审核签名转移到不同内容，检查器不能更新正文。要彻底删除条目且不留墓碑，在 `drop` 中列出，例如 `drop = ["XX-07"]`；删除理论会一并删除其命题（含墓碑）；`drop` 也可删除已退役的墓碑；被删编号在同一批次中即可复用，仅用于没有科学内容的条目，例如结论为 `True` 的陈述。批次只能追加；最后一次迁移通过 CI 后单独冻结，此后永久保留墓碑，不再重开整理阶段。
+In every migration commit, update all inbound links (`depends`, `crosslist`, `extensions`, `ref_roles`, `catalog/explain/`, `concepts/*.toml`, Lean docstrings, and hand-written site mappings in `site/js/`) and never carry a `reviewed` signature across changed content.
 
-## Checks
+## Verification commands
 
-检查
+```sh
+python3 scripts/check_proposition_history.py --base HEAD
+python3 scripts/check_catalog.py
+python3 -m unittest discover -s tests -p 'test_proposition_history.py'
+```
+
+---
+
+<a id="zh"></a>
+
+## 中文说明：目录编号规则
+
+[`catalog/retired/numbering.toml`](../catalog/retired/numbering.toml) 中的 `stage` 字段控制编号迁移策略。在论文或外部文档中引用编号时，请同时注明仓库提交版本。同一条 Lean 声明出现在多个科学语境时，请使用 [`crosslist`](knowledge-graph.zh-CN.md#one-declaration-several-scientific-contexts)，不要为同一声明重复分配多个有效子命题编号。
+
+- **整理阶段（`stage = "curation"`）**：每组同时生效的改号、填补退役空槽或声明重指向，必须在同一次提交中向 `numbering.toml` 追加一个 `[[migration]]` 批次并同步更新全仓引用。使用全新编号的常规新增无需登记迁移。
+- **冻结阶段（`stage = "frozen"`）**：最后一次迁移通过 CI 后，由项目负责人用单独一次提交将 `stage` 设为 `"frozen"`。冻结后仍可新增编号，但既有编号永久固定、墓碑记录永久保留，且不再重开整理阶段。
+
+### 编号与科学覆盖
+
+子命题 ID 用于追溯公开声明。公开辅助结果也可登记，在现有标题或备注中写明用途。
+统计母条目的覆盖时，按其科学范围内不同的结论计数，并另报有效编号数。标准推导步骤与形式化基础设施计入辅助结果。
+
+中间推导标为 `role="step"`，实现形式化模型所需的辅助结果标为 `role="support"`。
+手稿分别折叠这两组，按编号或声明名检索可以直接展开目标所在组。未标注的条目默认展开，
+不据此判断科学价值。分组不改变编号、证明状态、验证目标或依赖关系。
+可选的中文标题 `name_zh` 应与英文标题 `name` 对应同一条声明。
+
+按对原科学命题的忠实程度选主定理，列出原文中仍缺的结论。由多个公式和附加假设推导出的变体，注明实际使用的公式和假设。
+直接引用某个式号时，核对原文的参数范围和设定。
+
+同一声明服务于多个母条目时沿用原 ID，通过 `crosslist` 关联。不同声明拟去重时，先确认保留项在被替换项的假设下能推出后者，核对模型、量纲和参数。
+保留有独立科学价值或下游用途的特例，明确标注本库的扩展和勘误。单篇论文未写过的结论仍需查阅其他文献才能主张科研新颖性。
+实质重复项经负责人批准并核对入站引用后方可退役，留下墓碑、原因和可用的保留编号。`repoint` 须满足下文的类型一致条件。
+
+### 整理阶段的四类迁移操作
+
+在修改目录的同一修订中向 `numbering.toml` 末尾追加批次（只增不改）：
+
+```toml
+[[migration]]
+reason = "将第二个子命题移入已退役的第一个编号槽"
+reuse = ["XX-01.1"]
+moves = { "XX-01.2" = "XX-01.1" }
+```
+
+| 字段 | 用途与约束 |
+|---|---|
+| `moves` | 同时迁移理论或子命题编号（支持直接互换）。迁移理论编号时默认保留子命题 `.N` 后缀（除非显式写出完整目标编号），其声明、来源、文件与类型须保持不变，标题改名另行处理。若用全新内容填补退役空槽，可省略 `moves`。 |
+| `reuse` | 列出本批次重新启用的已退役编号并移除旧墓碑；未被显式列入 `reuse` 的子编号墓碑必须保留。 |
+| `drop` | 彻底移除编号且不留墓碑（`drop = ["XX-07"]` 会一并移除其下全部子命题与墓碑；也可对既有墓碑执行 `drop` 并在同批次复用）。**仅限无实质科学内容的废条目**（如结论为 `True` 的空壳陈述）。 |
+| `repoint` | 将未退役的本库子命题改指另一条**类型严格相同**的 Lean 声明（例如删除组装模块中的包装定理后写 `repoint = {"XX-07.3" = "Coelestis.Dir.original_name"}`）。编号、父理论、种类、来源与文件保持不变，且目标声明不得已归属其他编号。重指向前必须在 Lean 中核实类型一致；凡陈述有变动仍须分配新编号。 |
+
+每次迁移须同步更新全仓引用（目录关系、`depends`、`crosslist`、`extensions`、`ref_roles`、`catalog/explain/`、`concepts/*.toml`、双树 Lean 文档注释及 `site/js/` 手写映射），严禁将 `reviewed` 审核签名转移到不同内容上。
+
+### 核查命令
 
 ```sh
 python3 scripts/check_proposition_history.py --base HEAD

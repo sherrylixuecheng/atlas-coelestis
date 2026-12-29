@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.Microstructure.KohnOttoAveragedCoarsening
 
 /-!
@@ -84,11 +83,11 @@ private theorem continuous_torusProj : Continuous (torusProj (d := d)) := by
   unfold torusProj; fun_prop
 
 omit [Fintype d] in
-private theorem torusProj_add (x y : d → ℝ) : torusProj (x + y) = torusProj x + torusProj y := by
+theorem torusProj_add (x y : d → ℝ) : torusProj (x + y) = torusProj x + torusProj y := by
   funext i; simp [torusProj]
 
 omit [Fintype d] in
-private theorem torusProj_surj : Function.Surjective (torusProj (d := d)) := by
+theorem torusProj_surj : Function.Surjective (torusProj (d := d)) := by
   intro y
   refine ⟨fun i => Classical.choose (QuotientAddGroup.mk_surjective (y i)), ?_⟩
   funext i
@@ -205,7 +204,7 @@ private theorem parseval_real (u v : UnitAddTorus d → ℝ) (hu : Continuous u)
   rw [h1, h2]
   simp [cplx]
 
-private theorem parseval_sq (u : UnitAddTorus d → ℝ) (hu : Continuous u) :
+theorem KohnOtto.parseval_sq (u : UnitAddTorus d → ℝ) (hu : Continuous u) :
     HasSum (fun k => ‖mFourierCoeff (fun y => (u y : ℂ)) k‖ ^ 2) (∫ y, u y ^ 2) := by
   have h := hasSum_sq_mFourierCoeff ((cplx u hu).toLp 2 volume ℂ)
   simp only [mFourierCoeff_toLp] at h
@@ -222,19 +221,19 @@ def boxSet (ℓ : ℝ) : Set (d → ℝ) := Set.univ.pi fun _ => Icc (-ℓ) ℓ
 private theorem boxSet_finite (ℓ : ℝ) : IsFiniteMeasure ((volume : Measure (d → ℝ)).restrict (boxSet ℓ)) :=
   isFiniteMeasure_restrict.2 (isCompact_univ_pi (fun _ => isCompact_Icc)).measure_lt_top.ne
 
-private theorem mFourier_add_pt (k : d → ℤ) (a b : UnitAddTorus d) :
+theorem mFourier_add_pt (k : d → ℤ) (a b : UnitAddTorus d) :
     mFourier k (a + b) = mFourier k a * mFourier k b := by
   simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ => ?_
   simp only [AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
 
-private theorem mFourier_neg_neg (k : d → ℤ) (c : UnitAddTorus d) :
+theorem mFourier_neg_neg (k : d → ℤ) (c : UnitAddTorus d) :
     mFourier (-k) (-c) = mFourier k c := by
   simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply]
   refine Finset.prod_congr rfl fun i _ => ?_
   simp only [AddCircle.fourier_apply, neg_smul_neg]
 
-private theorem mFourierCoeff_translate (w : UnitAddTorus d → ℝ) (k : d → ℤ) (c : UnitAddTorus d) :
+theorem mFourierCoeff_translate (w : UnitAddTorus d → ℝ) (k : d → ℤ) (c : UnitAddTorus d) :
     ∫ y, mFourier (-k) y * (w (y + c) : ℂ) =
       mFourier k c * mFourierCoeff (fun y => (w y : ℂ)) k := by
   have h := integral_add_right_eq_self (μ := (volume : Measure (UnitAddTorus d)))
@@ -245,7 +244,7 @@ private theorem mFourierCoeff_translate (w : UnitAddTorus d → ℝ) (k : d → 
   simp only [sub_eq_add_neg, mFourier_add_pt, mFourier_neg_neg, smul_eq_mul]
   ring
 
-private theorem mFourier_norm_le (k : d → ℤ) (y : UnitAddTorus d) : ‖mFourier k y‖ ≤ 1 := by
+theorem mFourier_norm_le (k : d → ℤ) (y : UnitAddTorus d) : ‖mFourier k y‖ ≤ 1 := by
   have := (mFourier k).norm_coe_le_norm y
   rwa [mFourier_norm] at this
 
@@ -514,7 +513,7 @@ theorem mollifier_L1 (w : UnitAddTorus d → ℝ) (Γ : UnitAddTorus d → d →
     _ = ℓ * ∑ j, ∫ y, |Γ y j| := by
         rw [setIntegral_const, hvol, smul_eq_mul, ← mul_assoc, hcvol, one_mul]
 
-private theorem one_le_sum_sq_of_ne_zero {k : d → ℤ} (hk : k ≠ 0) : 1 ≤ ∑ j, ((k j : ℝ)) ^ 2 := by
+theorem KohnOtto.one_le_sum_sq_of_ne_zero {k : d → ℤ} (hk : k ≠ 0) : 1 ≤ ∑ j, ((k j : ℝ)) ^ 2 := by
   classical
   obtain ⟨j, hj⟩ : ∃ j, k j ≠ 0 := by
     by_contra h; exact hk (funext fun j => by_contra fun hj => h ⟨j, hj⟩)
@@ -569,10 +568,10 @@ theorem mollifier_pairing (u w : UnitAddTorus d → ℝ) (hu : Continuous u) (hw
     intro k
     by_cases hk : k = 0
     · simp [ha, hk, hU0]
-    · have := one_le_sum_sq_of_ne_zero hk
+    · have := KohnOtto.one_le_sum_sq_of_ne_zero hk
       exact div_le_self (sq_nonneg _) (by nlinarith)
-  have hsU := (parseval_sq u hu).summable
-  have hsW := (parseval_sq w hw).summable
+  have hsU := (KohnOtto.parseval_sq u hu).summable
+  have hsW := (KohnOtto.parseval_sq w hw).summable
   have hsa : Summable a := Summable.of_nonneg_of_le ha0 hale hsU
   have hsb : Summable b := (hsa.mul_left _).add (hsW.mul_left _)
   have hterm : ∀ k, ‖f k‖ ≤ b k := by
@@ -581,7 +580,7 @@ theorem mollifier_pairing (u w : UnitAddTorus d → ℝ) (hu : Continuous u) (hw
       simp only [hb]; have := ha0 k; positivity
     by_cases hk : k = 0
     · rw [hf]; simp only [hk, hU0, map_zero, zero_mul, norm_zero]; rw [← hk]; exact hb0
-    · have hq := one_le_sum_sq_of_ne_zero hk
+    · have hq := KohnOtto.one_le_sum_sq_of_ne_zero hk
       set Q : ℝ := 4 * Real.pi ^ 2 * ∑ j, ((k j : ℝ)) ^ 2 with hQ
       have hQpos : 0 < Q := mul_pos (by positivity) (by linarith)
       have hmult : Q * ‖M k‖ ^ 2 ≤ n / ℓ ^ 2 := multiplier_bound k hℓ
@@ -615,7 +614,7 @@ theorem mollifier_pairing (u w : UnitAddTorus d → ℝ) (hu : Continuous u) (hw
       _ = 1 / 4 := by simp
   have hL2 : torusHMinusOneNorm u ^ 2 = ∑' k, a k := by
     rw [torusHMinusOneNorm, Real.sq_sqrt (tsum_nonneg ha0)]
-  have hsumW : ∑' k, ‖Wc k‖ ^ 2 = ∫ y, w y ^ 2 := (parseval_sq w hw).tsum_eq
+  have hsumW : ∑' k, ‖Wc k‖ ^ 2 = ∫ y, w y ^ 2 := (KohnOtto.parseval_sq w hw).tsum_eq
   calc ∫ y, u y * wl y = (∑' k, f k).re := hreal
     _ ≤ ‖∑' k, f k‖ := Complex.re_le_norm _
     _ ≤ ∑' k, ‖f k‖ := norm_tsum_le_tsum_norm hsf

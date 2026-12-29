@@ -1,6 +1,5 @@
 import CoelestisStatements.Nonequilibrium.StationaryJumpUncertainty
 import CoelestisStatements.Nonequilibrium.ParallelWalkUncertainty
-import Mathlib
 
 /-!
 # NE-16 scoped assembly

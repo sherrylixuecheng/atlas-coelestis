@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
 set_option autoImplicit false
 
@@ -304,6 +305,88 @@ theorem cylinder_pressure_force {ρ U a Γ pInf : ℝ} (ha : 0 < a) (p : ℂ →
     intervalIntegral.integral_const_mul, hz0, intervalIntegral.intervalIntegral_conj,
     intervalIntegral.integral_const_mul, hcirc']
   simp only [map_mul, Complex.conj_I, map_ofNat, Complex.conj_ofReal]
+  ring
+
+-- ==== appended: R-LEDGER-F (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## FL-12.12–FL-12.13 · Blasius' theorem on a general body contour
+
+The body surface is a closed curve `γ : [a, b] → ℂ`, `γ a = γ b`, traversed counterclockwise, with
+derivative `γ'` off a countable set (piecewise `C¹` bodies with corners are allowed). The outward
+normal times arc length is `n ds = −i γ'(t) dt`, so the pressure force `−∮ p n ds` is the complex
+number `F_x + i F_y = ∫_a^b i p(γ t) γ'(t) dt` (`pressureForceOnContour`). Bernoulli's law
+`p = p∞ + (ρ/2)(U² − |W|²)` holds on the surface and the surface is a streamline,
+`Im (W(γ t) γ'(t)) = 0` (no flow through the body). Then `|W|² γ' = conj (W² γ')` pointwise and
+`∫ γ' = γ b − γ a = 0`, so `F_x − i F_y = (i ρ / 2) ∮_γ W² dz` (`blasius_contour`): Blasius'
+theorem. No holomorphy of `W` is used. The deformation of `∮_γ` to a circle `|z| = R` enclosing the
+body (Cauchy's theorem on the region between) is not covered here; for a body whose surface is
+itself a circle `|z| = R` the Blasius integral is `blasiusForce ρ W R` and FL-12.2 applies.
+-/
+
+/-- The pressure force `F_x + i F_y = −∮ p n ds = ∫_a^b i p(γ t) γ'(t) dt` on a body whose surface
+is the counterclockwise closed curve `γ` on `[a, b]` with derivative `γ'` (`n ds = −i γ' dt`). -/
+noncomputable def pressureForceOnContour (p : ℂ → ℝ) (γ γ' : ℝ → ℂ) (a b : ℝ) : ℂ :=
+  ∫ t in a..b, I * (p (γ t) : ℂ) * γ' t
+
+/-- The Blasius integral `(i ρ / 2) ∮_γ W(z)² dz = (i ρ / 2) ∫_a^b W(γ t)² γ'(t) dt` along the body
+contour `γ`. -/
+noncomputable def blasiusContourForce (ρ : ℝ) (W : ℂ → ℂ) (γ γ' : ℝ → ℂ) (a b : ℝ) : ℂ :=
+  I * ρ / 2 * ∫ t in a..b, W (γ t) ^ 2 * γ' t
+
+/-- FL-12.13 · On a streamline, `Im (w d) = 0`, the identity `|w|² d = conj (w² d)`. -/
+lemma normSq_mul_eq_conj_of_im_eq_zero {w d : ℂ} (hIm : (w * d).im = 0) :
+    ((‖w‖ : ℂ) ^ 2) * d = conj (w ^ 2 * d) := by
+  have hreal : conj (w * d) = w * d := Complex.conj_eq_iff_im.mpr hIm
+  have hsq : conj (w ^ 2 * d) = conj w * conj (w * d) := by
+    simp only [map_mul, map_pow]; ring
+  rw [hsq, hreal, ← Complex.mul_conj']
+  ring
+
+/-- **FL-12.12 · Blasius' theorem on a general contour.** For a closed counterclockwise body contour
+`γ` on `[a, b]` (continuous, with derivative `γ'` off a countable set `s`, `γ'` integrable), a
+velocity `W` with `W(γ t)² γ'(t)` integrable, no flow through the surface and Bernoulli's law on it,
+the pressure force `F_x + i F_y` is the conjugate of the Blasius integral: `F_x − i F_y =
+(i ρ / 2) ∮_γ W² dz`. -/
+theorem blasius_contour {ρ U pInf a b : ℝ} {W : ℂ → ℂ} {p : ℂ → ℝ} {γ γ' : ℝ → ℂ} {s : Set ℝ}
+    (hab : a ≤ b) (hs : s.Countable) (hClosed : γ a = γ b) (hγc : ContinuousOn γ (Set.Icc a b))
+    (hγd : ∀ t ∈ Set.Ioo a b \ s, HasDerivAt γ (γ' t) t)
+    (hγi : IntervalIntegrable γ' volume a b)
+    (hWi : IntervalIntegrable (fun t => W (γ t) ^ 2 * γ' t) volume a b)
+    (hStream : ∀ t ∈ Set.Ioo a b \ s, (W (γ t) * γ' t).im = 0)
+    (hBern : ∀ t ∈ Set.Icc a b, p (γ t) = pInf + ρ / 2 * (U ^ 2 - ‖W (γ t)‖ ^ 2)) :
+    pressureForceOnContour p γ γ' a b = conj (blasiusContourForce ρ W γ γ' a b) := by
+  have hpt : ∀ t ∈ Set.Ioo a b \ s, I * (p (γ t) : ℂ) * γ' t =
+      I * ((pInf + ρ / 2 * U ^ 2 : ℝ) : ℂ) * γ' t -
+        (I * ρ / 2) * conj (W (γ t) ^ 2 * γ' t) := by
+    intro t ht
+    rw [← normSq_mul_eq_conj_of_im_eq_zero (hStream t ht),
+      hBern t (Set.Ioo_subset_Icc_self ht.1)]
+    push_cast
+    ring
+  have hae : ∀ᵐ t ∂volume, t ∈ Set.uIoc a b → I * (p (γ t) : ℂ) * γ' t =
+      I * ((pInf + ρ / 2 * U ^ 2 : ℝ) : ℂ) * γ' t -
+        (I * ρ / 2) * conj (W (γ t) ^ 2 * γ' t) := by
+    filter_upwards [(hs.insert b).ae_notMem volume] with t ht hmem
+    rw [Set.uIoc_of_le hab] at hmem
+    refine hpt t ⟨⟨hmem.1, lt_of_le_of_ne hmem.2 ?_⟩, ?_⟩
+    · exact fun h => ht (by rw [h]; exact Set.mem_insert b s)
+    · exact fun h => ht (Set.mem_insert_of_mem _ h)
+  have hFTC : ∫ t in a..b, γ' t = γ b - γ a :=
+    integral_eq_of_hasDerivAt_off_countable_of_le γ γ' hab hs hγc hγd hγi
+  have hi1 : IntervalIntegrable (fun t => I * ((pInf + ρ / 2 * U ^ 2 : ℝ) : ℂ) * γ' t)
+      volume a b := hγi.const_mul _
+  have hi2 : IntervalIntegrable (fun t => (I * ρ / 2) * conj (W (γ t) ^ 2 * γ' t))
+      volume a b := by
+    have : IntervalIntegrable (fun t => conj (W (γ t) ^ 2 * γ' t)) volume a b := by
+      refine ⟨?_, ?_⟩
+      · exact (Complex.conjCLE : ℂ ≃L[ℝ] ℂ).toContinuousLinearMap.integrable_comp hWi.1
+      · exact (Complex.conjCLE : ℂ ≃L[ℝ] ℂ).toContinuousLinearMap.integrable_comp hWi.2
+    exact this.const_mul _
+  rw [pressureForceOnContour, intervalIntegral.integral_congr_ae hae,
+    intervalIntegral.integral_sub hi1 hi2, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul, hFTC, hClosed, sub_self, mul_zero, zero_sub,
+    intervalIntegral.intervalIntegral_conj, blasiusContourForce]
+  simp only [map_mul, map_div₀, Complex.conj_I, Complex.conj_ofReal, map_ofNat]
   ring
 
 end Coelestis.ContinuumMechanics

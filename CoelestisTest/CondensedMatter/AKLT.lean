@@ -73,3 +73,25 @@ example : akltBondOp (0 : Fin 2) (finRotate 2 0) spinTwoProj (akltState 2) = 0 :
   akltBondOp_akltState le_rfl 0
 
 end Coelestis.CondensedMatter.AKLTTest
+
+-- ==== appended: R-CD10-CD13 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+namespace Coelestis.CondensedMatter.AKLTTest
+
+open Coelestis.CondensedMatter
+
+/-- Non-vacuity of the uniqueness theorem: on the three-site ring the valence-bond-solid state
+itself satisfies the hypothesis `⟨ψ, H ψ⟩ = 0`. -/
+example : ∃ c : ℂ, akltState 3 = c • akltState 3 :=
+  akltState_unique le_rfl _ (by simp [akltHam_akltState (by norm_num : 2 ≤ 3)])
+
+/-- Known answer: the fully polarised state `|+1, +1, +1⟩` (total spin 3) is not annihilated by
+the three-site AKLT Hamiltonian, since the valence-bond-solid amplitude
+`Tr((A^{+1})³)` of that configuration vanishes. -/
+example : akltHam 3 (Pi.single (fun _ => 0) 1) ≠ 0 := by
+  intro h
+  obtain ⟨c, hc⟩ := (akltHam_eq_zero_iff le_rfl _).mp h
+  have h0 := congrFun hc fun _ => 0
+  simp [akltState, List.ofFn_succ, akltA, Matrix.trace_fin_two] at h0
+
+end Coelestis.CondensedMatter.AKLTTest

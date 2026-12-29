@@ -23,7 +23,7 @@ For the example take ideal ions H⁺, K⁺, Cl⁻ with mobilities `3 : 1 : 1`, `
 
 **Not covered.** A transport model that selects the profile. A species with `z i = 0` contributes
 zero here through the convention `x / 0 = 0`.
-Catalogue id: EC-14 (extension). Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: EC-14 (extension). Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -41,26 +41,35 @@ theorem junction_voltage_of_zero_current {ι : Type*} [Fintype ι] (q x₁ x₂ 
     (hInt : IntervalIntegrable (fun x => ∑ i, κ i x / (∑ j, κ j x) * (du i x / z i))
       volume x₁ x₂) :
     φ x₂ - φ x₁ = -q * ∫ x in x₁..x₂, ∑ i, κ i x / (∑ j, κ j x) * (du i x / z i) := by
-  have hLocal : ∀ x ∈ uIcc x₁ x₂,
-      dφ x = -q * ∑ i, κ i x / (∑ j, κ j x) * (du i x / z i) := by
-    intro x hx
-    have hS := (hκ x hx).ne'
-    have h1 : (∑ i, κ i x) * dφ x + q * ∑ i, κ i x * (du i x / z i) = 0 := by
-      rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib, ← hCurrent x hx]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      ring
-    have h2 : ∑ i, κ i x / (∑ j, κ j x) * (du i x / z i) =
-        (∑ i, κ i x * (du i x / z i)) / ∑ j, κ j x := by
-      rw [Finset.sum_div]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      ring
-    rw [h2, ← mul_div_assoc, eq_div_iff hS]
-    linarith
-  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (f := φ)
-    (f' := fun x => -q * ∑ i, κ i x / (∑ j, κ j x) * (du i x / z i))
-    (fun x hx => (hφ x hx).congr_deriv (hLocal x hx)) (hInt.const_mul (-q))
-  rw [intervalIntegral.integral_const_mul] at h
-  exact h.symm
+  let f (x : ℝ) := ∑ i, κ i x / (∑ j, κ j x) * (du i x / z i)
+  have hGrad (x : ℝ) (hx : x ∈ uIcc x₁ x₂) : dφ x = -q * f x := by
+    have hBalance := hCurrent x hx
+    have hPos := hκ x hx
+    let total := ∑ j, κ j x
+    apply mul_right_cancel₀ (show total ≠ 0 from hPos.ne')
+    have hTerm (i : ι) :
+        -q * (κ i x / total * (du i x / z i) * total) =
+          -(κ i x * (q / z i * du i x)) := by
+      calc
+        _ = -(q * κ i x * (du i x / z i) * (total⁻¹ * total)) := by
+          simp only [div_eq_mul_inv]
+          ring
+        _ = _ := by
+          rw [inv_mul_cancel₀ (show total ≠ 0 from hPos.ne'), mul_one]
+          simp only [div_eq_mul_inv]
+          ring
+    simp_rw [mul_add] at hBalance
+    rw [Finset.sum_add_distrib, ← Finset.sum_mul] at hBalance
+    change dφ x * total = -q * (∑ i, κ i x / total * (du i x / z i)) * total
+    have hSum : -q * (∑ i, κ i x / total * (du i x / z i)) * total =
+        -(∑ i, κ i x * (q / z i * du i x)) := by
+      rw [mul_assoc (-q), Finset.sum_mul, Finset.mul_sum, ← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl (fun i _ => hTerm i)
+    rw [hSum]
+    linarith only [hBalance, show total * dφ x = dφ x * total from mul_comm _ _]
+  rw [← intervalIntegral.integral_const_mul]
+  exact (intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun x hx => (hφ x hx).congr_deriv (hGrad x hx)) (hInt.const_mul _)).symm
 
 /-- Terminal voltage with electrodes reversible to ion `j`. -/
 theorem cell_emf_of_zero_current {ι : Type*} [Fintype ι] (q x₁ x₂ : ℝ) (z : ι → ℝ)
@@ -93,51 +102,63 @@ theorem junction_profile_dependence :
         threeIonCurrent (1 + x) (kA x) 1 (dkA x) (dφA x) = 0 ∧
         threeIonCurrent (1 + x) (kB x) 1 (dkB x) (dφB x) = 0) ∧
       kA 0 = kB 0 ∧ kA 1 = kB 1 ∧ φA 1 - φA 0 ≠ φB 1 - φB 0 := by
-  refine ⟨fun x => 2 - x, fun x => 20 / (5 - x) - 2 * (1 + x), fun _ => -1,
-    fun x => 20 / (5 - x) ^ 2 - 2, fun x => -Real.log (4 + x),
-    fun x => -(x / 4 - x ^ 2 / 40), fun x => -(1 / (4 + x)), fun x => -(1 / 4 - x / 20),
-    ?_, ?_, ?_, ?_⟩
+  let kA (x : ℝ) := 2 - x
+  let kB (x : ℝ) := 20 / (5 - x) - 2 * (1 + x)
+  let φA (x : ℝ) := -Real.log (4 + x)
+  let φB (x : ℝ) := -(x / 4 - x ^ 2 / 40)
+  let dA (x : ℝ) := -(4 + x)⁻¹
+  let dB (x : ℝ) := -(5 - x) / 20
+  let dkB (x : ℝ) := 20 / (5 - x) ^ 2 - 2
+  have hA (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : HasDerivAt φA (dA x) x := by
+    have hLin := (hasDerivAt_id' x).const_add 4
+    have h := (hLin.log (by linarith [hx.1] : 4 + x ≠ 0)).neg
+    convert h using 1 <;> first | rfl | simp [one_div, dA, add_comm]
+  have hB (x : ℝ) : HasDerivAt φB (dB x) x := by
+    convert (((hasDerivAt_id' x).div_const 4).sub ((hasDerivAt_pow 2 x).div_const 40)).neg using 1
+    dsimp [dB]
+    ring
+  refine ⟨kA, kB, fun _ => -1, dkB, φA, φB, dA, dB, ?_, ?_, ?_, ?_⟩
   · intro x hx
-    obtain ⟨hx0, hx1⟩ := hx
-    have h5 : 0 < 5 - x := by linarith
-    have h4 : 0 < 4 + x := by linarith
-    have h5' : 5 - x ≠ 0 := h5.ne'
-    have h4' : 4 + x ≠ 0 := h4.ne'
-    refine ⟨sub_pos.mpr (by linarith), ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · have h : 2 * (1 + x) < 20 / (5 - x) := by
-        rw [lt_div_iff₀ h5]
-        nlinarith
-      exact sub_pos.mpr h
-    · exact ((hasDerivAt_id' x).const_sub 2)
-    · have h1 : HasDerivAt (fun y : ℝ => 5 - y) (-1) x := (hasDerivAt_id' x).const_sub 5
-      have h2 : HasDerivAt (fun y : ℝ => 20 / (5 - y)) (20 / (5 - x) ^ 2) x :=
-        ((hasDerivAt_const x (20 : ℝ)).div h1 h5.ne').congr_deriv (by ring)
-      have h3 : HasDerivAt (fun y : ℝ => 2 * (1 + y)) 2 x :=
-        (((hasDerivAt_id' x).const_add 1).const_mul 2).congr_deriv (by ring)
-      exact h2.sub h3
-    · have h1 : HasDerivAt (fun y : ℝ => 4 + y) 1 x := (hasDerivAt_id' x).const_add 4
-      exact (h1.log h4.ne').neg
-    · have h1 : HasDerivAt (fun y : ℝ => y / 4 - y ^ 2 / 40) (1 / 4 - x / 20) x :=
-        (((hasDerivAt_id' x).div_const 4).sub ((hasDerivAt_pow 2 x).div_const 40)).congr_deriv
-          (by first | (norm_num; ring1) | norm_num | (push_cast; ring1))
-      exact h1.neg
-    · simp only [threeIonCurrent]
-      field_simp
+    have hDen : 0 < 5 - x := by linarith [hx.2]
+    refine ⟨by dsimp [kA]; linarith [hx.2], ?_, ?_, ?_, hA x hx, hB x, ?_, ?_⟩
+    · dsimp [kB]
+      apply sub_pos.mpr
+      exact (lt_div_iff₀ hDen).mpr (by nlinarith [hx.1, hx.2, sq_nonneg x])
+    · convert (hasDerivAt_const x (2 : ℝ)).sub (hasDerivAt_id' x) using 1 <;> norm_num
+    · have hInv := ((hasDerivAt_const x (20 : ℝ)).div
+        ((hasDerivAt_const x (5 : ℝ)).sub (hasDerivAt_id' x)) hDen.ne')
+      have hLin := ((hasDerivAt_id' x).const_add 1).const_mul 2
+      convert hInv.sub hLin using 1
+      dsimp [dkB]
       ring
-    · simp only [threeIonCurrent]
-      field_simp
+    · unfold threeIonCurrent
+      dsimp [kA, dA]
+      field_simp [show 4 + x ≠ 0 by linarith [hx.1]]
       ring
-  · norm_num
-  · norm_num
-  · intro hEq
-    have hLog : Real.log 5 - Real.log 4 = 9 / 40 := by
-      norm_num at hEq
-      linarith
-    rw [← Real.log_div (by norm_num) (by norm_num)] at hLog
-    have hExp : Real.exp (9 / 40) = 5 / 4 := by
-      rw [← hLog, Real.exp_log (by norm_num)]
-    have hQuad := Real.quadratic_le_exp_of_nonneg (show (0 : ℝ) ≤ 9 / 40 by norm_num)
-    rw [hExp] at hQuad
-    norm_num at hQuad
+    · unfold threeIonCurrent
+      dsimp [kB, dB]
+      field_simp [hDen.ne']
+      ring
+  · norm_num [kA, kB]
+  · norm_num [kA, kB]
+  · let Δ (x : ℝ) := φA x - φB x
+    have hIncreasing : StrictMonoOn Δ (Icc (0 : ℝ) 1) := by
+      apply strictMonoOn_of_deriv_pos (convex_Icc _ _)
+      · exact fun x hx => ((hA x hx).sub (hB x)).continuousAt.continuousWithinAt
+      · intro x hx
+        rw [interior_Icc] at hx
+        change 0 < deriv (φA - φB) x
+        rw [((hA x ⟨hx.1.le, hx.2.le⟩).sub (hB x)).deriv]
+        have hDiff : dA x - dB x = x * (1 - x) / (20 * (4 + x)) := by
+          dsimp [dA, dB]
+          field_simp [show 4 + x ≠ 0 by linarith [hx.1]]
+          ring
+        rw [hDiff]
+        exact div_pos (mul_pos hx.1 (sub_pos.mpr hx.2)) (by nlinarith [hx.1])
+    have h := hIncreasing (show (0 : ℝ) ∈ Icc 0 1 by norm_num)
+      (show (1 : ℝ) ∈ Icc 0 1 by norm_num) zero_lt_one
+    dsimp [Δ] at h
+    intro heq
+    linarith
 
 end Coelestis.Electrochemistry

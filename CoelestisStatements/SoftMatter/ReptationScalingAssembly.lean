@@ -1,5 +1,4 @@
 import CoelestisStatements.SoftMatter.ReptationExitTime
-import Mathlib
 
 /-! Statement assembled from the human proof route: de Gennes 1971, DOI 10.1063/1.1675789, with Doi–Edwards 1978. Remaining physical derivations are explicit assumptions. -/
 

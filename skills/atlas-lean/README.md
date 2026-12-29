@@ -49,12 +49,12 @@ result or a measured compilation bottleneck persists after local simplification.
 
 ## 在本地试用 · Try it locally
 
-在仓库根目录运行以下命令。需要 Python 3.11。静态检查读取陈述、证明和测试，不启动 Lean。
-From the repository root, use Python 3.11 to inspect the three files without starting Lean.
+在仓库根目录运行以下命令。需要 Python 3.11+。静态检查读取陈述、证明和测试，不启动 Lean。
+From the repository root, use Python 3.11+ to inspect the three files without starting Lean.
 
 ```sh
 S=skills/atlas-lean/scripts
-python3.11 -B "$S/verify_module.py" --static QuantumFoundations/Variational
+python3 -B "$S/verify_module.py" --static QuantumFoundations/Variational
 ```
 
 应能看到上面两条声明和未编译提示。静态检查只能发现部分文本差异与禁用写法。

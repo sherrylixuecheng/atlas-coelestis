@@ -14,12 +14,6 @@ import admit  # noqa: E402
 
 
 class ImportTests(unittest.TestCase):
-    def test_replay_unchanged_source(self):
-        r, lib = admit.load_recipe(SURVEY / "ising.toml")
-        files = admit.collect(r, lib, ROOT / "vendor" / lib["id"])
-        self.assertEqual(admit.proposal(r, lib, files), {})
-        self.assertEqual([p["line"] for p in r["proposition"]], [546, 440])
-
     def test_reject_unknown_pin_before_fetch(self):
         with tempfile.TemporaryDirectory() as d:
             recipe = Path(d) / "input.toml"
@@ -45,12 +39,14 @@ class ImportTests(unittest.TestCase):
                     admit.collect(r, lib, tree)
 
     def test_pinned_physical_imports(self):
-        for name in ("blasius", "chemlib-wyman", "leanpf", "hubbard", "zeroone-crnt", "fracture", "leansolid", "formalchem-pde"):
-            with self.subTest(recipe=name):
-                r, lib = admit.load_recipe(SURVEY / (name + ".toml"))
+        for recipe in sorted(SURVEY.glob("*.toml")):
+            with self.subTest(recipe=recipe.name):
+                r, lib = admit.load_recipe(recipe)
                 self.assertEqual(lib["plan"], "vendored")
                 files = admit.collect(r, lib, ROOT / "vendor" / lib["id"])
                 self.assertEqual(admit.proposal(r, lib, files), {})
+                if recipe.name == "ising.toml":
+                    self.assertEqual([p["line"] for p in r["proposition"]], [546, 440])
 
     def new_recipe(self, tree):
         recipe = tree / "new.toml"

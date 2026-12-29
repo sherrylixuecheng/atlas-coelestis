@@ -90,4 +90,38 @@ example :
     sympForm (⟨![1, 0], ![0, 0]⟩ : SympVec (Fp 2) 2) ⟨![0, 0], ![1, 0]⟩ = 1 := by
   decide
 
+-- ==== appended: R-QI22-QI63-QA32 (Claude Opus 5.5 medium, 2026-12-25) ==== QI-63
+
+/-- The general shortening theorems at `n = 23`, `d = 10` give the upstream QI-63.2–QI-63.4. -/
+example : (¬ ∃ H23 : Fin (1 * (23 - 1)) → SympVec (Fp 2) 23,
+      IsPureStabilizerCode (Fp 2) (Fp 2) 23 1 9 H23 ∧ IsTypeIIBinary H23) →
+    ¬ ∃ H24 : Fin (1 * (24 - 0)) → SympVec (Fp 2) 24,
+      IsStabilizerCode (Fp 2) (Fp 2) 24 0 10 H24 ∧ IsTypeIIBinary H24 :=
+  typeII_shortening_nonexistence_pure (n := 23) (d := 10) (by norm_num)
+
+example : (¬ ∃ H23 : Fin (1 * (23 - 1)) → SympVec (Fp 2) 23,
+      IsStabilizerCode (Fp 2) (Fp 2) 23 1 9 H23 ∧ IsTypeIIBinary H23) →
+    ¬ ∃ H24 : Fin (1 * (24 - 0)) → SympVec (Fp 2) 24,
+      IsStabilizerCode (Fp 2) (Fp 2) 24 0 10 H24 ∧ IsTypeIIBinary H24 :=
+  typeII_shortening_nonexistence (n := 23) (d := 10) (by norm_num)
+
+example : (¬ ∃ H23 : Fin (1 * (23 - 1)) → SympVec (Fp 2) 23,
+      IsExactStabilizerCode (Fp 2) (Fp 2) 23 1 9 H23 ∧
+      IsPureStabilizerCode (Fp 2) (Fp 2) 23 1 9 H23 ∧ IsTypeIIBinary H23) →
+    ¬ ∃ H24 : Fin (1 * (24 - 0)) → SympVec (Fp 2) 24,
+      IsExactStabilizerCode (Fp 2) (Fp 2) 24 0 10 H24 ∧ IsTypeIIBinary H24 :=
+  typeII_shortening_nonexistence_exact (n := 23) (d := 10) (by norm_num)
+
+/-- The Bell state is an exact Type II `[[2,0,2]]` state (`XX` is a weight-two nonzero dual
+vector), so the exact-distance theorem forces a pure exact Type II `[[1,1,1]]` code. -/
+example : ∃ H' : Fin (1 * (1 - 1)) → SympVec (Fp 2) 1,
+    IsExactStabilizerCode (Fp 2) (Fp 2) 1 1 (2 - 1) H' ∧
+    IsPureStabilizerCode (Fp 2) (Fp 2) 1 1 (2 - 1) H' ∧ IsTypeIIBinary H' := by
+  by_contra hNo
+  refine typeII_shortening_nonexistence_exact (n := 1) (d := 2) le_rfl hNo
+    ⟨bell, ⟨bell_code, ⟨bell 0, ?_, by decide⟩⟩, bell_typeII⟩
+  unfold IsNontrivialLogical
+  simp only [↓reduceIte]
+  exact ⟨by unfold stabDual; decide, by decide⟩
+
 end CoelestisTest.QuantumInformation.TypeIIGeneralShortening

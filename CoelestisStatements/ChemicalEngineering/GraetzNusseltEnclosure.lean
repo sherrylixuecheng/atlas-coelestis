@@ -1,3 +1,4 @@
+import CoelestisShared.Graetz.NusseltEnclosure
 import CoelestisStatements.ChemicalEngineering.GraetzSturmOrthogonality
 
 /-!

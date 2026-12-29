@@ -68,6 +68,13 @@ Hold that grain to a beam of X-rays. Wherever the scattered waves conspire in ph
 
 **Atlas Coelestis** connects theories in the physical sciences to their sources and available proofs in **Lean 4**. Each star marks a theory. Follow a numbered proposition back to the people who formalized it, examine the assumptions behind the argument, and ask what still holds when one of them changes.
 
+| At a glance | Where to look |
+|---|---|
+| **Browse without installing Lean** | Open [atlas-coelestis.stream](https://atlas-coelestis.stream/?lang=en) or run `python3 scripts/serve_site.py --port 8731`. Follow the [hands-on tutorial](docs/guides/tutorial.md) or consult the [user manual](docs/guides/user-manual.md). |
+| **Two distinct graphs** | Curated scientific relations (`depends`, `generalizes`, `approximates`, `equivalent` in `catalog/`) are kept separate from compiled Lean proof-term references ([knowledge graph](docs/knowledge-graph.md)). |
+| **Three-tree Lean contract** | Formal statements (`CoelestisStatements/`), non-vacuity and known-answer tests (`CoelestisTest/`), and machine-checked proofs (`Coelestis/`, `CoelestisShared/`), compared via `lake comparator`. |
+| **Four independent trust signals** | Proof coverage (`status`), statement match (`fidelity`, e.g. `faithful`, `labelled-version`, `key-step-assumed`), Linux sandbox verification, and human expert review (`reviewed`) are tracked separately ([provenance](docs/provenance.md)). |
+
 **Watch the film in English** · 2:08
 
 https://github.com/user-attachments/assets/42113894-72ce-466a-8983-57c789737b8e
@@ -98,14 +105,14 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 <!-- database-summary -->
 
-**55 research directions · 2265 entries · 1428 catalogue links**<br>
-**1563** local proofs (including 3 wrapped from upstream), **622** imported entries and **80** pending. With 492 fully covered imports, [**2055 entries have Lean proofs for their stated scope**](#evidence).<br>
-[**9770 numbered propositions**](docs/proposition-candidates/) across **2190 entries**. Independent human reviews recorded for 0.<br>
-✦ **172 imported entries extended** with **488 Atlas propositions**. Both figures are included above.
+**55 research directions · 2674 entries · 1985 catalogue links**<br>
+**1982** local proofs (including 3 wrapped from upstream), **619** imported entries and **73** pending. With 510 fully covered imports, [**2492 entries have Lean proofs for their stated scope**](#evidence).<br>
+[**11595 numbered propositions**](docs/proposition-candidates/) across **2621 entries**. Independent human reviews recorded for 0.<br>
+✦ **175 imported entries extended** with **568 Atlas propositions**. Both figures are included above.
 
 <!-- /database-summary -->
 
-The figures above are a generated snapshot and may lag ongoing catalogue edits.
+The figures above are a generated snapshot and may lag ongoing catalogue edits. Entries with numbered propositions (`2190`) include both full-scope proofs (`2055`) and entries with partial local or upstream coverage; statement scope and faithfulness are rated independently in `fidelity` (see [provenance](docs/provenance.md#four-verification-axes)).
 
 > **Formalization and expert review**
 >
@@ -295,7 +302,7 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 <!-- catalogue-counts -->
 
-![Catalogue 2265, Local 1563, Imported 622, Pending 80, Full coverage 492, Partial coverage 130, Statement only 0](docs/assets/progress-en.svg?v=2265-1563-622-80-492-130-0)
+![Catalogue 2674, Local 1982, Imported 619, Pending 73, Full coverage 510, Partial coverage 109, Statement only 0](docs/assets/progress-en.svg?v=2674-1982-619-73-510-109-0)
 
 **Recorded human reviews** · 0 local statements · 0 numbered propositions.
 
@@ -304,25 +311,25 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 
 | Catalogue | Local | Imported | Pending |
 |:---:|:---:|:---:|:---:|
-| **2265** | **1563** | **622** | **80** |
+| **2674** | **1982** | **619** | **73** |
 
 | Imported entries | Count |
 |---|---:|
-| Full coverage | 492 |
-| Partial coverage | 130 |
+| Full coverage | 510 |
+| Partial coverage | 109 |
 | Statement only | 0 |
 
-Pending entries include 0 awaiting work, 0 with source ports pending verification, 0 with drafts pending verification, 80 with partial local proofs, 0 with local statements only and 0 disputed entries.
+Pending entries include 0 awaiting work, 0 with source ports pending verification, 2 with drafts pending verification, 71 with partial local proofs, 0 with local statements only and 0 disputed entries.
 
 Of these imports, **7** have upstream statements and local extensions, counted by coverage above.
 
-Each catalogue ID counts once. Local `proved` entries name **7448 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Each catalogue ID counts once. Local `proved` entries name **8913 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
-The catalogue cites **1614 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **488 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
+The catalogue cites **1635 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **488 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **9765 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **11590 theorems or lemmas** and **5 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **9765 distinct numbered Lean declarations** and **5710 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **10070 distinct numbered Lean declarations** and **5969 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **15 concepts**, of which **0** have an independent review record.
 
 </details>
 
@@ -349,7 +356,7 @@ In the [solid-state catalogue](catalog/48_SolidState.toml#L10-L13), the edge fro
 
 Each imported source retains its library credit. Where a file needed a local fix, [the porting credits](catalog/ports/fixes.toml) identify the model when known. A compatibility edit can leave the mathematical result unchanged.
 
-Lean’s kernel guarantees that a proof establishes the formal statement as written. A local build and an unsandboxed comparator run are development checks. Linux sandbox admission requires the sandboxed comparator gate, and whether the statement faithfully captures the physical theory requires the original literature and a recorded human review in `reviewed`.
+Lean’s kernel guarantees that a proof establishes the formal statement as written. Independently of `status`, the optional `fidelity` field records whether that statement captures the full named theory (`faithful`), a narrower named regime (`labelled-version`), or an intermediate step assuming a physical input (`key-step-assumed`). A local build and an unsandboxed comparator run are development checks. Linux sandbox admission requires the sandboxed comparator gate, and whether the statement faithfully captures the physical theory requires the original literature and a recorded human review in `reviewed`.
 
 The last three dials add up to the catalogue total. Local proofs include wrappers and earlier work. An entry credited to a local proof stays in that category even when it cites upstream work. The bar divides imported entries by coverage. Human review is recorded separately in `reviewed`. Run `bash scripts/check.sh` to refresh both editions. See [provenance](docs/provenance.md), the [survey](docs/generated/census.md) and the [library list](docs/generated/libraries.md).
 
@@ -376,32 +383,32 @@ Each active proposition ID counts once toward its recorded source. The table sep
 
 <!-- library-shelf -->
 
-**[GitHub survey](census/survey/screen-merged.csv)** · found 1916, indexed 257, unindexed 1659, of those marked review 3
+**[GitHub survey](census/survey/screen-merged.csv)** · found 1916, indexed 256, unindexed 1660, of those marked review 3
 
-![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-257-1659-3-1385)
+![Top 20 sources by numbered scientific propositions](docs/assets/libraries-en.svg?v=1916-256-1660-3-1413)
 
 | Source | How | Propositions | theorems / lemmas | statements only | Fields |
 |:--|:--|--:|--:|--:|--:|
-| [FormalChem](https://github.com/FormalChem/FormalChem) | local files | **323** | 318 | 5 | 23 |
-| [physlib](https://github.com/leanprover-community/physlib) | local files | **273** | 273 | 0 | 18 |
-| [lean_dft](https://github.com/hyllios/lean_dft) | local files | **268** | 268 | 0 | 15 |
+| [FormalChem](https://github.com/FormalChem/FormalChem) | local files | **331** | 326 | 5 | 23 |
+| [physlib](https://github.com/leanprover-community/physlib) | local files | **274** | 274 | 0 | 18 |
+| [lean_dft](https://github.com/hyllios/lean_dft) | local files | **267** | 267 | 0 | 15 |
 | [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | local files | **136** | 136 | 0 | 20 |
 | [fqchem](https://github.com/the-matter-lab/fqchem) | local files | **48** | 48 | 0 | 11 |
-| [Lightlike](https://github.com/LightLikeProject/lightlike) | local files | **44** | 44 | 0 | 3 |
+| [Lightlike](https://github.com/LightLikeProject/lightlike) | local files | **45** | 45 | 0 | 3 |
 | [crnt-lean](https://github.com/marpaia/crnt-lean) | local files | **41** | 41 | 0 | 2 |
 | [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | local files | **36** | 36 | 0 | 11 |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | local files | **32** | 32 | 0 | 6 |
+| [GravBootstrap](https://github.com/tin0d0/grav-smatrix-bootstrap-lean) | local files | **24** | 24 | 0 | 1 |
 | [CutCellSymmetry](https://github.com/Fastaxx/cutcell-symmetry-lean) | local files | **23** | 23 | 0 | 1 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | local files | **23** | 23 | 0 | 1 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | local files | **20** | 20 | 0 | 4 |
 | [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | local files | **20** | 20 | 0 | 5 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | local files | **19** | 19 | 0 | 2 |
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | local files | **17** | 17 | 0 | 1 |
 | [Englib](https://github.com/englib-community/Englib) | local files | **16** | 16 | 0 | 4 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | local files | **15** | 15 | 0 | 2 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | local files | **13** | 13 | 0 | 3 |
 | [LeanSolid](https://github.com/AI4Solid/LeanSolid) | local files | **13** | 13 | 0 | 1 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | **13** | 13 | 0 | 5 |
-| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | local files | **12** | 12 | 0 | 2 |
 
 <!-- /library-shelf -->
 
@@ -477,16 +484,16 @@ Read the [contributing guide](CONTRIBUTING.md) or browse the [documentation inde
 <details>
 <summary>Set up Lean, build the project and check the catalogue</summary>
 
-The project uses Lean and Mathlib `v4.37.0-rc2` and Python 3.11 or later. See [setup](docs/setup.md) for prerequisites.
+The project uses Lean and Mathlib `v4.37.0-rc2` and Python 3.11 or later. Allow **76–90 GiB** of free disk space for a full `.lake/` build cache. See [setup](docs/setup.md) for prerequisites.
 
 ```bash
 lake exe cache get
-lake build
+lake build && lake build CoelestisShared
 python3 scripts/check_catalog.py
 python3 scripts/graph.py ready
 ```
 
-The first Lean build can take considerable time. [contribution guide](CONTRIBUTING.md) describes statement review, proof admission and the checks for each kind of change. The [import notes](docs/imports.md) document third-party work and its licences.
+The first Lean build can take considerable time. The [contribution guide](CONTRIBUTING.md) describes statement review, proof admission and the checks for each kind of change. The [import notes](docs/imports.md) document third-party work and its licences.
 
 </details>
 

@@ -120,18 +120,6 @@ private theorem sellingComb_sub (v : Fin 4 → EuclideanSpace ℝ (Fin 3)) (x y 
 
 /-! ### Class minima modulo `2L` -/
 
-private theorem sq_le_sq_of_two_dvd' {d d' : ℤ} (hPar : 2 ∣ d - d') (hd' : d' ^ 2 ≤ 1) :
-    d' ^ 2 ≤ d ^ 2 := by
-  have hRange : -1 ≤ d' ∧ d' ≤ 1 := by constructor <;> nlinarith
-  rcases hRange with ⟨hLo, hHi⟩
-  have hCases : d' = -1 ∨ d' = 0 ∨ d' = 1 := by omega
-  rcases hCases with rfl | rfl | rfl
-  · have : d ≤ -1 ∨ 1 ≤ d := by omega
-    rcases this with h | h <;> nlinarith
-  · nlinarith
-  · have : d ≤ -1 ∨ 1 ≤ d := by omega
-    rcases this with h | h <;> nlinarith
-
 /-- **Class minima.** Let `v` and `w` be obtuse superbases of the same lattice and let `e` be
 `w`-coordinates with all differences in `{0, ±1}` (for example a `0/1` vector, i.e. a sum of some
 `w k`). Then every `v`-coordinate vector `y` of the same lattice vector has differences `0` or `±1`
@@ -184,7 +172,7 @@ theorem coordDiff_sq_le_of_sellingComb_eq {L : Submodule ℤ (EuclideanSpace ℝ
       sellingParam v m * ((coordDiff z m : ℝ) * coordDiff z m) := fun m => by
     rw [← mul_sub]
     refine mul_nonneg (sellingParam_nonneg hObt m) ?_
-    have h := sq_le_sq_of_two_dvd' (hParV m) (hzSq m)
+    have h := selling_sq_le_sq_of_two_dvd (hParV m) (hzSq m)
     have : ((coordDiff z m ^ 2 : ℤ) : ℝ) ≤ ((coordDiff y m ^ 2 : ℤ) : ℝ) := by exact_mod_cast h
     push_cast at this
     nlinarith

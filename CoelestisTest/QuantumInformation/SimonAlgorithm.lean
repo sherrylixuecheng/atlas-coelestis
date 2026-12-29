@@ -70,4 +70,15 @@ example (t : Fin 2 → ZMod 2) (ht : t ≠ 0) (hOrth : (![1, 1] : Fin 2 → ZMod
   have h := (simon_recovery s₀ s₀_ne_zero _ hInd (fun _ => by decide) t).mp (fun _ => hOrth)
   exact h.resolve_left ht
 
+-- BEGIN QI-22 restore tests (Claude Opus 5.5 medium, 2026-12-25)
+
+/-- Round count with the witness `n = 2`, `s = 11`: `n − 1 + 3 = 4` rounds determine `s` with
+probability at least `1 − 2^{−3} = 7/8`. -/
+example : (7 / 8 : ℝ) ≤ ∑ ys : Fin (2 - 1 + 3) → Fin 2 → ZMod 2,
+    if (∀ t : Fin 2 → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s₀))
+    then ∏ i, simonProb f₀ (ys i) else 0 := by
+  refine le_trans ?_ (simon_rounds_success f₀ s₀ s₀_ne_zero f₀_promise 3)
+  norm_num
+-- END QI-22 restore tests
+
 end Coelestis.QuantumInformation.Test

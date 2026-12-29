@@ -1,4 +1,4 @@
-import Mathlib
+import CoelestisShared.Graetz.ModeExistence
 
 /-!
 # CE-16 · Existence of the positive first Graetz mode (part of CE-10)
@@ -40,12 +40,6 @@ set_option autoImplicit false
 open Set Nat
 
 namespace Coelestis.ChemicalEngineering
-
-/-- Coefficients of the Graetz series `R = ∑ a_j r^(2j)`. -/
-noncomputable def graetzCoeff (q : ℝ) : ℕ → ℝ
-  | 0 => 1
-  | 1 => -q / 4
-  | (n + 2) => -q * (graetzCoeff q (n + 1) - graetzCoeff q n) / (4 * ((n : ℝ) + 2) ^ 2)
 
 theorem graetzCoeff_bound (q c : ℝ) (hc : 1 ≤ c) (hq : |q| ≤ 4 * c) (n : ℕ) :
     |graetzCoeff q n| ≤ c ^ n / (n ! : ℝ) := by
@@ -91,16 +85,6 @@ theorem graetzCoeff_bound' (q : ℝ) (n : ℕ) :
 theorem graetzCoeff_mul_bound (q : ℝ) (n : ℕ) :
     |(n : ℝ) * graetzCoeff q n| ≤ (2 * (1 + |q|)) ^ n / (n ! : ℝ) := by
   sorry
-
-/-- The Graetz series `Y(x) = ∑ a_j x^j`, so that `R(r) = Y(r²)`. -/
-noncomputable def graetzSeries (q x : ℝ) : ℝ := ∑' j, graetzCoeff q j * x ^ j
-
-/-- The flux series `Z(x) = ∑ j a_j x^j = x Y'(x)`. -/
-noncomputable def graetzSeriesFlux (q x : ℝ) : ℝ := ∑' j : ℕ, ((j : ℝ) * graetzCoeff q j) * x ^ j
-
-/-- The termwise derivative `Y'(x) = ∑ j a_j x^(j-1)`. -/
-noncomputable def graetzSeriesSlope (q x : ℝ) : ℝ :=
-  ∑' j : ℕ, (j : ℝ) * graetzCoeff q j * x ^ (j - 1)
 
 theorem graetzSeries_hasDerivAt (q x : ℝ) :
     HasDerivAt (graetzSeries q) (graetzSeriesSlope q x) x := by

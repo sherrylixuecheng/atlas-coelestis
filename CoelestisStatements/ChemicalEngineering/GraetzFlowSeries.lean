@@ -1,3 +1,4 @@
+import CoelestisShared.Graetz.FlowSeries
 import CoelestisStatements.ChemicalEngineering.GraetzInletLimit
 import CoelestisStatements.ChemicalEngineering.GraetzFullSpectrumNusselt
 import CoelestisStatements.ChemicalEngineering.GraetzSeriesPDE
@@ -83,30 +84,6 @@ theorem graetz_full_spectrum_solves_pde (f : ℝ → ℝ) (hf : Continuous f) (z
   sorry
 
 /-! ### The series is the `L²` flow -/
-
-/-- The Graetz eigenvalues form a countable set. -/
-instance graetzIndex_countable : Countable GraetzIndex := by
-  have h : {q : ℝ | graetzSeries q 1 = 0} = ⋃ n : ℕ, {q | graetzSeries q 1 = 0 ∧ q ≤ n} := by
-    ext q
-    simp only [mem_ofPred_eq, mem_iUnion]
-    constructor
-    · intro hq
-      obtain ⟨n, hn⟩ := exists_nat_ge q
-      exact ⟨n, hq, hn⟩
-    · rintro ⟨n, hq, -⟩
-      exact hq
-  have hc : {q : ℝ | graetzSeries q 1 = 0}.Countable := by
-    rw [h]
-    exact Set.countable_iUnion fun n => (graetz_eigenvalues_le_finite n).countable
-  exact hc.to_subtype
-
-theorem graetzInletFun_memLp (f : ℝ → ℝ) (hf : Continuous f) :
-    MemLp (fun r => Real.sqrt (graetzRadialWeight r) * f r) 2 vol01 := by
-  sorry
-
-/-- The inlet profile `√w · f` in `L²(0,1)`. -/
-noncomputable def graetzInletVec (f : ℝ → ℝ) (hf : Continuous f) : HL :=
-  (graetzInletFun_memLp f hf).toLp
 
 theorem graetzSeriesVec_memLp (f : ℝ → ℝ) (hf : Continuous f) {z : ℝ} (hz : 0 < z) :
     MemLp (fun r => Real.sqrt (graetzRadialWeight r) *

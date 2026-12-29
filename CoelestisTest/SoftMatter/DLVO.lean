@@ -70,4 +70,49 @@ example : ∃ D > 0, 0 < dlvoPotential (48 * π) (2 * exp 2) 1 D :=
 example : ∃ D₀ > 0, ∀ D ≥ D₀, dlvoPotential (48 * π) 1 1 D < 0 :=
   dlvoPotential_neg_of_large 1 (by positivity) one_pos
 
+-- ==== appended: R-PS09 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! Tests for PS-09.10–PS-09.13.
+1. **Hypotheses can hold together:** `κ = 1`, `g = 1/2`, `x = 0` satisfy those of PS-09.10/11;
+   the bound there reads `|2 log 3 − 2| ≤ 2`.
+2. **Known answers:** `ψ_far(0) = 4g`; `Z = 64·1·(1/2)²/2 = 8` for `nkT = 1`, `g = 1/2`, `κ = 2`,
+   so `weakOverlapEnergy 1 2 (1/2) 0 = 8`; for `g = 0` the EC-24 profile vanishes identically.
+-/
+
+/-- Non-vacuity: the hypotheses of PS-09.10 hold at `κ = 1`, `g = 1/2`, `x = 0`, and the bound
+specializes to `|ψ(0) − 2| ≤ 2`. -/
+private theorem farField_bound_witness :
+    |Coelestis.Electrochemistry.planarPBPotential 1 (1 / 2) 0 - 2| ≤ 2 := by
+  have h := planarPB_farField_bound (κ := 1) (g := 1 / 2) (x := 0) one_pos
+    (by rw [abs_of_pos (by norm_num)]; norm_num) le_rfl
+  have hf : gouyChapmanFarField 1 (1 / 2) 0 = 2 := by unfold gouyChapmanFarField; norm_num
+  rw [hf] at h
+  have hr : 4 * (1 / 2 : ℝ) ^ 2 * exp (-(2 * 1 * 0)) / (1 - |(1 / 2 : ℝ)|) = 2 := by
+    rw [abs_of_pos (by norm_num)]; norm_num
+  rwa [hr] at h
+
+/-- Known answer: the far field at the wall is `4g`. -/
+private theorem farField_zero (κ g : ℝ) : gouyChapmanFarField κ g 0 = 4 * g := by
+  unfold gouyChapmanFarField; simp
+
+/-- Known answer: `Z = 8` for `nkT = 1`, `κ = 2`, `g = 1/2`. -/
+private theorem prefactor_example : weakOverlapPrefactor 1 2 (1 / 2) = 8 := by
+  unfold weakOverlapPrefactor; norm_num
+
+/-- Known answer: the weak-overlap energy at contact (`D = 0`) equals `Z = 8`. -/
+private theorem weakOverlapEnergy_example : weakOverlapEnergy 1 2 (1 / 2) 0 = 8 := by
+  rw [weakOverlapEnergy_eq 1 (1 / 2) 0 two_pos, prefactor_example]; simp
+
+/-- Known answer: for `g = 0` the EC-24 profile is identically zero (uncharged wall). -/
+private theorem planarPB_zero_wall (κ x : ℝ) :
+    Coelestis.Electrochemistry.planarPBPotential κ 0 x = 0 := by
+  simp [Coelestis.Electrochemistry.planarPBPotential]
+
+/-- Known answer: with `C₆ = 0` and `g = 0` both energies vanish, so the composed DLVO potential is
+zero at `D = 1`. -/
+private theorem composed_zero_example :
+    Coelestis.Intermolecular.halfSpaceEnergyPerArea 0 1 1 1 + weakOverlapEnergy 1 1 0 1 = 0 := by
+  rw [← dlvoPotential_eq_halfSpace_add_weakOverlap 0 1 1 1 0 one_pos one_pos]
+  simp [dlvoPotential, Coelestis.Intermolecular.hamakerConstant, weakOverlapPrefactor]
+
 end Coelestis.SoftMatter.DLVOTest

@@ -25,7 +25,6 @@ example (x : ZMod 2 → ℝ)
     (h : ∀ i, (if i = 0 then (-1 : ℝ) else 1) * x i + 1 * x (i + 1) = 0) : x = 0 := by
   refine cyclic_zero_mode_eq_zero 2 (fun i => if i = 0 then (-1 : ℝ) else 1) (fun _ => 1) x ?_ ?_ h
   · intro i
-    dsimp only
     split_ifs <;> norm_num
   · have hProd : ∏ i : ZMod 2, (if i = 0 then (-1 : ℝ) else 1) = -1 := by
       rw [Finset.prod_ite_eq' Finset.univ (0 : ZMod 2) (fun _ => (-1 : ℝ))]

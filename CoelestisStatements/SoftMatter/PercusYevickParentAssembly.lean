@@ -1,6 +1,5 @@
 import CoelestisStatements.SoftMatter.PercusYevickBaxterCore
 import CoelestisStatements.SoftMatter.PercusYevickCompressibility
-import Mathlib
 set_option autoImplicit false
 namespace Coelestis.SoftMatter
 open MeasureTheory

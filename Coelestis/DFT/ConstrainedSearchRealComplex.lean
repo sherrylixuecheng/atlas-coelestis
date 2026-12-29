@@ -20,7 +20,7 @@ functional defined with complex trial states without an extra argument.
 Setting: finite lattice, one particle. Nothing is claimed about the continuum functionals.
 Proof sketch: the quadratic form is `|Σψ|² - Σ|ψ|²`. For real amplitudes of equal modulus the
 sum of three signs is at least one in absolute value. The cube roots of unity sum to zero.
-Catalogue id: DF-04. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: DF-04. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -40,8 +40,9 @@ noncomputable def frustratedEnergy (ψ : Fin 3 → ℂ) : ℝ :=
 theorem frustratedEnergy_eq (ψ : Fin 3 → ℂ) :
     frustratedEnergy ψ = Complex.normSq (ψ 0 + ψ 1 + ψ 2) -
       (Complex.normSq (ψ 0) + Complex.normSq (ψ 1) + Complex.normSq (ψ 2)) := by
-  simp [frustratedEnergy, frustratedTriangle, dotProduct, mulVec, Fin.sum_univ_three,
-    Complex.normSq_apply]
+  simp [frustratedEnergy, frustratedTriangle, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
+    Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.star_def,
+    Complex.conj_re, Complex.conj_im]
   ring
 
 /-- Every normalized complex state has energy at least `-1`. -/
@@ -54,16 +55,16 @@ theorem frustratedEnergy_ge (ψ : Fin 3 → ℂ)
 /-- Real amplitudes with uniform density have energy at least `-2/3`. -/
 theorem real_uniform_energy_ge (φ : Fin 3 → ℝ) (hDens : ∀ i, φ i ^ 2 = 1 / 3) :
     -(2 / 3 : ℝ) ≤ frustratedEnergy (fun i => (φ i : ℂ)) := by
-  have hForm : frustratedEnergy (fun i => (φ i : ℂ)) =
-      (φ 0 + φ 1 + φ 2) ^ 2 - (φ 0 ^ 2 + φ 1 ^ 2 + φ 2 ^ 2) := by
-    rw [frustratedEnergy_eq]
-    simp only [← Complex.ofReal_add, Complex.normSq_ofReal]
-    ring
-  have h0 := hDens 0
-  have h1 : φ 1 = φ 0 ∨ φ 1 = -φ 0 := sq_eq_sq_iff_eq_or_eq_neg.mp ((hDens 1).trans h0.symm)
-  have h2 : φ 2 = φ 0 ∨ φ 2 = -φ 0 := sq_eq_sq_iff_eq_or_eq_neg.mp ((hDens 2).trans h0.symm)
-  rw [hForm]
-  rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> rw [h1, h2] <;> nlinarith [h0]
+  let a := Real.sqrt (1 / 3 : ℝ)
+  have ha : a ^ 2 = (1 / 3 : ℝ) := Real.sq_sqrt (by norm_num)
+  have hChoice (i : Fin 3) : φ i = a ∨ φ i = -a := by
+    have hProd : (φ i - a) * (φ i + a) = 0 := by linear_combination hDens i - ha
+    exact (mul_eq_zero.mp hProd).imp sub_eq_zero.mp eq_neg_of_add_eq_zero_left
+  rw [frustratedEnergy_eq]
+  simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
+    zero_add, mul_zero, add_zero]
+  rcases hChoice 0 with h₀ | h₀ <;> rcases hChoice 1 with h₁ | h₁ <;> rcases hChoice 2 with h₂ | h₂ <;>
+    rw [h₀, h₁, h₂] <;> nlinarith only [ha]
 
 /-- The value `-2/3` is attained by a real state and `-1` by a complex state, both of
 uniform density `1/3`. -/
@@ -71,20 +72,22 @@ theorem real_complex_search_gap :
     (∃ φ : Fin 3 → ℝ, (∀ i, φ i ^ 2 = 1 / 3) ∧
       frustratedEnergy (fun i => (φ i : ℂ)) = -(2 / 3)) ∧
     ∃ ψ : Fin 3 → ℂ, (∀ i, Complex.normSq (ψ i) = 1 / 3) ∧ frustratedEnergy ψ = -1 := by
-  have hs : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  let a := Real.sqrt (1 / 3 : ℝ)
+  have ha : a ^ 2 = (1 / 3 : ℝ) := Real.sq_sqrt (by norm_num)
   constructor
-  · refine ⟨![Real.sqrt 3 / 3, Real.sqrt 3 / 3, -(Real.sqrt 3 / 3)], ?_, ?_⟩
+  · refine ⟨![a, a, -a], ?_, ?_⟩
     · intro i
-      fin_cases i <;> simp <;> nlinarith [hs]
+      fin_cases i <;> simpa using ha
     · rw [frustratedEnergy_eq]
-      simp [Complex.normSq_apply]
-      nlinarith [hs]
-  · refine ⟨![⟨Real.sqrt 3 / 3, 0⟩, ⟨-(Real.sqrt 3 / 6), 1 / 2⟩,
-      ⟨-(Real.sqrt 3 / 6), -(1 / 2)⟩], ?_, ?_⟩
-    · intro i
-      fin_cases i <;> simp [Complex.normSq_apply] <;> nlinarith [hs]
-    · rw [frustratedEnergy_eq]
-      simp [Complex.normSq_apply]
-      nlinarith [hs]
+      simp [Complex.normSq_apply, Complex.add_re, Complex.add_im]
+      nlinarith only [ha]
+  · let ψ : Fin 3 → ℂ := ![(a : ℂ), ⟨-a / 2, 1 / 2⟩, ⟨-a / 2, -(1 / 2)⟩]
+    have hDens (i : Fin 3) : Complex.normSq (ψ i) = 1 / 3 := by
+      fin_cases i <;> simp [ψ, Complex.normSq_apply] <;> nlinarith only [ha]
+    have hSum : ψ 0 + ψ 1 + ψ 2 = 0 := by
+      apply Complex.ext <;> simp [ψ, Complex.add_re, Complex.add_im] <;> ring
+    refine ⟨ψ, hDens, ?_⟩
+    rw [frustratedEnergy_eq, hSum, hDens 0, hDens 1, hDens 2]
+    norm_num
 
 end Coelestis.DFT

@@ -30,17 +30,17 @@ noncomputable def haldaneTextureCurvature (X Y Z : P₂ → ℝ) (k : P₂) : �
     (haldanePartial (1, 0) X k) (haldanePartial (1, 0) Y k) (haldanePartial (1, 0) Z k)
     (haldanePartial (0, 1) X k) (haldanePartial (0, 1) Y k) (haldanePartial (0, 1) Z k)).re
 
-private theorem haldane_axis_derivative (f : P₂ → ℝ) (k : P₂)
+theorem haldane_axis_derivative (f : P₂ → ℝ) (k : P₂)
     (hf : DifferentiableAt ℝ f k) :
     HasDerivAt (fun t => f (t, k.2)) (haldanePartial (1, 0) f k) k.1 ∧
     HasDerivAt (fun t => f (k.1, t)) (haldanePartial (0, 1) f k) k.2 := by
   sorry
 
-private theorem haldane_partial_smooth (v : P₂) (f : P₂ → ℝ) (hf : ContDiff ℝ 2 f) :
+theorem haldane_partial_smooth (v : P₂) (f : P₂ → ℝ) (hf : ContDiff ℝ 2 f) :
     ContDiff ℝ 1 (haldanePartial v f) := by
   sorry
 
-private theorem haldane_partial_mixed (v w : P₂) (f : P₂ → ℝ) (k : P₂)
+theorem haldane_partial_mixed (v w : P₂) (f : P₂ → ℝ) (k : P₂)
     (hf : ContDiff ℝ 2 f) :
     haldanePartial v (haldanePartial w f) k = haldanePartial w (haldanePartial v f) k := by
   sorry
@@ -58,7 +58,7 @@ private theorem haldane_chart_actual_curl (X Y Z : P₂ → ℝ)
       haldanePartial (0, 1) (haldaneChartPotential (1, 0) X Y Z) k := by
   sorry
 
-private theorem haldane_partial_periodic (v d : P₂) (f : P₂ → ℝ) (h : Function.Periodic f d) :
+theorem haldane_partial_periodic (v d : P₂) (f : P₂ → ℝ) (h : Function.Periodic f d) :
     Function.Periodic (haldanePartial v f) d := by
   sorry
 

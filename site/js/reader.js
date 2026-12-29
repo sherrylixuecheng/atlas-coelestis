@@ -91,10 +91,10 @@ async function load(){
   const s=th.sources[index];
   if(!s)throw new Error(tr('未找到源码条目','Source entry not found')+' · '+index);
   const state=k=>originLabels[k][zh?0:1];
-  if(s.text){
+  if(s.text || s.sha256){
     info.textContent=originLabel(th,s,tr);
     info.insertAdjacentHTML("beforeend",proofEvidence(th,s,tr));
-    return showFile(th.id,s.name,s.text,s.line);
+    return showFile(th.id,s.name,await leanSourceText(s,tr),s.line);
   }
   const original=document.createElement('a');
   original.href=s.url;

@@ -13,6 +13,9 @@ import Coelestis.AMOPhysics.OpticalEquivalence
 4. **Known answer, Fock states**: `g⁽²⁾(0) = 0` for `|1⟩` and `½` for `|2⟩`.
 5. **The vacuum is classical** (why `n ≥ 1` is needed in `fockState_no_classical_P`): the
    photon-number distribution of `|0⟩` is that of `P = δ₀`.
+6.–9. **Density-operator form** (appended): the ladder matrix elements `⟨2|a†a|2⟩ = 2` and
+   `⟨0|a|1⟩ = 1`; for `P = δ_α` the hypotheses of `pRepMatrix_normalMoment` hold and give
+   `⟨a†a²⟩ = ᾱα²`; the diagonal of the P-represented matrix is AM-12's Poisson weight.
 -/
 
 namespace Coelestis.AMOPhysics.Test
@@ -79,5 +82,42 @@ example (m : ℕ) : pRepProb (Measure.dirac 0) m = numberDist (fockState 0) m :=
   rcases m with _ | m
   · simp
   · simp
+
+-- ==== appended: R-QA09-CP45-AM13 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+open BosonicLean.Fock BosonicLean.Fock.FormalFock in
+/-- Test 6 (known answer, ladder matrix element): `⟨2| a† a |2⟩ = 2`, the photon number of `|2⟩`. -/
+example : normalOrderedElem 1 1 2 2 = 2 := by
+  have h21 : Finsupp.single () 2 - Finsupp.single () 1 = Finsupp.single () 1 := by
+    rw [← Finsupp.single_tsub]
+  have h11 : Finsupp.single () 1 + Finsupp.single () 1 = Finsupp.single () 2 := by
+    rw [← Finsupp.single_add]
+  unfold normalOrderedElem fockState
+  rw [pow_one, pow_one, mul_apply_eq_comp, coeff_create]
+  simp only [Finsupp.single_eq_same, h21, coeff_annihilate, h11, coeff_single, ite_true,
+    smul_eq_mul, mul_one, Nat.ofNat_pos]
+  rw [show (1 : ℕ) + 1 = 2 from rfl, sqrtC_mul_self]
+  norm_num
+
+open BosonicLean.Fock BosonicLean.Fock.FormalFock in
+/-- Test 7 (known answer, off-diagonal element): `⟨0| a |1⟩ = 1`. -/
+example : normalOrderedElem 0 1 0 1 = 1 := by
+  unfold normalOrderedElem fockState
+  rw [pow_zero, pow_one, one_mul, coeff_annihilate]
+  simp [sqrtC]
+
+/-- Test 8 (hypotheses hold together, known answer): for the coherent state `|α⟩` (`P = δ_α`),
+`∫|β|^{k+l} dP` is finite and the theorem gives `⟨a† a²⟩ = ᾱ α²`. -/
+example (α : ℂ) :
+    HasSum (fun n : ℕ => ∑' m : ℕ, pRepMatrix (Measure.dirac α) n m * normalOrderedElem 1 2 m n)
+      (starRingEnd ℂ α * α ^ 2) := by
+  have h := pRepMatrix_normalMoment (Measure.dirac α) 1 2 (integrable_dirac eNorm_lt_top)
+  rw [integral_dirac, pow_one] at h
+  exact h
+
+/-- Test 9 (known answer, diagonal): the density matrix of `P = δ_α` has diagonal
+`⟨n|ρ|n⟩ = |⟨n|α⟩|²`, AM-12's Poisson weight. -/
+example (α : ℂ) (n : ℕ) : pRepMatrix (Measure.dirac α) n n = (photonProb α n : ℂ) := by
+  rw [pRepMatrix_diag, pRepProb_dirac]
 
 end Coelestis.AMOPhysics.Test

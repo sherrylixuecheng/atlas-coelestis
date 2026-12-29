@@ -11,7 +11,7 @@ changes if and only if `m = 0`.
 
 Proof idea: evaluate at `A = 0`, `χ(x) = x`.
 
-Catalogue id QF-18. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id QF-18. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -24,11 +24,10 @@ theorem proca_mass_gauge_invariant_iff (m : ℝ) :
       m ^ 2 * (A x + deriv χ x) ^ 2 = m ^ 2 * A x ^ 2) ↔ m = 0 := by
   constructor
   · intro h
-    have h0 := h (fun _ => 0) id contDiff_const contDiff_id 0
-    rw [deriv_id] at h0
-    norm_num at h0
-    exact h0
-  · rintro rfl A χ _ _ x
-    ring
+    have hm := h (fun _ => 0) id contDiff_const contDiff_id 0
+    have hZero : m ^ 2 = 0 := by simpa using hm
+    exact sq_eq_zero_iff.mp hZero
+  · rintro rfl
+    simp
 
 end Coelestis.QuantumFieldTheory

@@ -15,7 +15,7 @@ a coordinate rectangle, including at points where `r_u` or `r_v` vanishes (horiz
 Setting: the three equations are hypotheses; their derivation from the Ricci tensor and the
 Killing field `(r_v ∂_u - r_u ∂_v)/F` are not formalized here.
 Proof sketch: the `u`-derivative of `m` is `r_u/2 + r_u (r_u r_v + r r_uv)/F = 0`.
-Catalogue id: GR-10. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: GR-10. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -35,17 +35,25 @@ theorem doubleNullMass_hasDerivAt {r ru rv F : ℝ → ℝ} {F' ruv x : ℝ} (hF
     (hF' : HasDerivAt F F' x)
     (hCross : r x * ruv + ru x * rv x = -(F x / 2)) :
     HasDerivAt (fun s => doubleNullMass (r s) (ru s) (rv s) (F s)) 0 x := by
-  have hQuotient := (((hru.const_mul 2).fun_mul hrv).fun_div hF' hF).const_add 1
-  have h : HasDerivAt (fun s => doubleNullMass (r s) (ru s) (rv s) (F s)) _ x :=
-    (hr.div_const 2).fun_mul hQuotient
-  refine h.congr_deriv ?_
-  have hFactor : ru x / 2 * (1 + 2 * ru x * rv x / F x) +
-      r x / 2 * (((2 * (F' / F x * ru x) * rv x + 2 * ru x * ruv) * F x -
-        2 * ru x * rv x * F') / F x ^ 2) =
-      ru x / F x * (r x * ruv + ru x * rv x + F x / 2) := by
-    field_simp
-    ring
-  exact hFactor.trans (by rw [hCross]; ring)
+  have hFirst := hr.div_const 2
+  have hRatio := ((hru.const_mul 2).mul hrv).div hF' hF
+  have hBracket : HasDerivAt (fun s => 1 + 2 * ru s * rv s / F s)
+      (2 * ru x * ruv / F x) x := by
+    convert (hasDerivAt_const x (1 : ℝ)).add hRatio using 1
+    simp only [Pi.mul_apply, zero_add]
+    field_simp [hF] <;> ring
+  have hSlope :
+      (ru x / 2) * (1 + 2 * ru x * rv x / F x) +
+        (r x / 2) * (2 * ru x * ruv / F x) = 0 := by
+    calc
+      _ = (ru x / F x) * (r x * ruv + ru x * rv x + F x / 2) := by
+        field_simp [hF] <;> ring
+      _ = 0 := by rw [hCross]; ring
+  have hh := hFirst.mul hBracket
+  change HasDerivAt (fun s => doubleNullMass (r s) (ru s) (rv s) (F s))
+    ((ru x / 2) * (1 + 2 * ru x * rv x / F x) +
+      (r x / 2) * (2 * ru x * ruv / F x)) x at hh
+  rwa [hSlope] at hh
 
 /-- In a double-null vacuum chart the mass is one constant on the whole rectangle. -/
 theorem doubleNullMass_constant {r ru rv ruv F Fu Fv : ℝ → ℝ → ℝ} {u₀ u₁ v₀ v₁ : ℝ}
@@ -66,37 +74,33 @@ theorem doubleNullMass_constant {r ru rv ruv F Fu Fv : ℝ → ℝ → ℝ} {u�
       doubleNullMass (r u v) (ru u v) (rv u v) (F u v) =
         doubleNullMass (r u₀ v₀) (ru u₀ v₀) (rv u₀ v₀) (F u₀ v₀) := by
   intro u hu v hv
-  have hu₀ : u₀ ∈ Icc u₀ u₁ := ⟨le_rfl, hu.1.trans hu.2⟩
-  have hAlongU (s : ℝ) (hs : s ∈ Icc u₀ u₁) :
-      HasDerivAt (fun x => doubleNullMass (r x v) (ru x v) (rv x v) (F x v)) 0 s :=
-    doubleNullMass_hasDerivAt (r := fun x => r x v) (ru := fun x => ru x v)
-      (rv := fun x => rv x v) (F := fun x => F x v) (hF s hs v hv) (hrU s hs v hv)
-      (hVacuumUU s hs v hv) (hMixedU s hs v hv) (hFu s hs v hv) (hVacuumUV s hs v hv)
-  have hAlongV (s : ℝ) (hs : s ∈ Icc v₀ v₁) :
-      HasDerivAt (fun x => doubleNullMass (r u₀ x) (ru u₀ x) (rv u₀ x) (F u₀ x)) 0 s := by
-    have h := doubleNullMass_hasDerivAt (r := fun x => r u₀ x) (ru := fun x => rv u₀ x)
-      (rv := fun x => ru u₀ x) (F := fun x => F u₀ x) (hF u₀ hu₀ s hs) (hrV u₀ hu₀ s hs)
-      (hVacuumVV u₀ hu₀ s hs) (hMixedV u₀ hu₀ s hs) (hFv u₀ hu₀ s hs)
-      (by linarith [hVacuumUV u₀ hu₀ s hs])
-    have hSwap : (fun x => doubleNullMass (r u₀ x) (rv u₀ x) (ru u₀ x) (F u₀ x)) =
-        fun x => doubleNullMass (r u₀ x) (ru u₀ x) (rv u₀ x) (F u₀ x) := by
-      funext x
-      unfold doubleNullMass
-      ring
-    rwa [hSwap] at h
-  have h₁ := constant_of_has_deriv_right_zero
-    (fun s hs => (hAlongU s hs).continuousAt.continuousWithinAt)
-    (fun s hs => (hAlongU s ⟨hs.1, hs.2.le⟩).hasDerivWithinAt) u hu
-  have h₂ := constant_of_has_deriv_right_zero
-    (fun s hs => (hAlongV s hs).continuousAt.continuousWithinAt)
-    (fun s hs => (hAlongV s ⟨hs.1, hs.2.le⟩).hasDerivWithinAt) v hv
-  exact h₁.trans h₂
+  have hU₀ : u₀ ∈ Icc u₀ u₁ := ⟨le_rfl, hu.1.trans hu.2⟩
+  have hV₀ : v₀ ∈ Icc v₀ v₁ := ⟨le_rfl, hv.1.trans hv.2⟩
+  have hU (s : ℝ) (hs : s ∈ Icc u₀ u₁) : HasDerivAt
+      (fun s => doubleNullMass (r s v) (ru s v) (rv s v) (F s v)) 0 s :=
+    doubleNullMass_hasDerivAt (hF s hs v hv) (hrU s hs v hv) (hVacuumUU s hs v hv)
+      (hMixedU s hs v hv) (hFu s hs v hv) (hVacuumUV s hs v hv)
+  have hV (s : ℝ) (hs : s ∈ Icc v₀ v₁) : HasDerivAt
+      (fun s => doubleNullMass (r u₀ s) (ru u₀ s) (rv u₀ s) (F u₀ s)) 0 s := by
+    have hd := doubleNullMass_hasDerivAt (hF u₀ hU₀ s hs) (hrV u₀ hU₀ s hs)
+      (hVacuumVV u₀ hU₀ s hs) (hMixedV u₀ hU₀ s hs) (hFv u₀ hU₀ s hs)
+      (by simpa [mul_comm (rv u₀ s) (ru u₀ s)] using hVacuumUV u₀ hU₀ s hs)
+    convert hd using 1
+    funext t
+    unfold doubleNullMass
+    ring
+  have hStepU := (convex_Icc u₀ u₁).norm_image_sub_le_of_norm_hasDerivWithin_le
+    (fun s hs => (hU s hs).hasDerivWithinAt) (fun _ _ => le_of_eq (norm_zero (E := ℝ))) hU₀ hu
+  have hStepV := (convex_Icc v₀ v₁).norm_image_sub_le_of_norm_hasDerivWithin_le
+    (fun s hs => (hV s hs).hasDerivWithinAt) (fun _ _ => le_of_eq (norm_zero (E := ℝ))) hV₀ hv
+  simp only [zero_mul, norm_le_zero_iff, sub_eq_zero] at hStepU hStepV
+  exact hStepU.trans hStepV
 
 /-- The mass function gives `|∇r|² = -2 r_u r_v / F = 1 - 2 m / r`. -/
 theorem gradient_norm_eq_lapse {r ru rv F : ℝ} (hr : r ≠ 0) :
     -2 * ru * rv / F = 1 - 2 * doubleNullMass r ru rv F / r := by
   unfold doubleNullMass
-  field_simp
+  field_simp [hr]
   ring
 
 end Coelestis.GeneralRelativity

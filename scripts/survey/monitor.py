@@ -28,7 +28,6 @@ class GitHub:
         return json.loads(proc.stdout)
 
     def search_repositories(self, query):
-        total = None
         page = 1
         while True:
             data = self.get("/search/repositories", {"q": query, "per_page": 100, "page": page})
@@ -132,18 +131,17 @@ def run(client, baseline, state_path, output_path):
     state = load_state(state_path)
     previous = state["repositories"]
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    observed = {}
     events = []
     # Split discovery into the reviewed baseline query terms: GitHub caps each
     # search query at 1,000 results. Do not write state if any query is capped.
-    found = {}
+    found = set()
     for term in terms:
         query = f'{term} language:Lean fork:false is:public archived:false'
         for repo in client.search_repositories(query):
             name = repo.get("full_name", "").lower()
             if name and name != "sherrylixuecheng/atlas-coelestis" and not repo.get("private") and not repo.get("fork") and not repo.get("archived"):
-                found[name] = repo
-    names = sorted(known_names | {n for n in found if n not in candidate_names})
+                found.add(name)
+    names = sorted(known_names | (found - candidate_names))
     releases = dict(client.latest_releases(names))
     observed = dict(previous)
     for name in names:

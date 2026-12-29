@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # CD-97 · Landau Fermi-liquid relations in three dimensions: `m*/m`, compressibility, spin susceptibility
@@ -70,9 +71,10 @@ equations decouples the density and spin channels. Dividing by the probes and by
 values, `N(0)/N₀(0) = m*/m` and the effective-mass relation give the ratios.
 
 **Not covered.** The derivation of `hGalilean` from Galilean invariance and the Landau functional
-(momentum-current identity, integration by parts, Fermi-surface delta function, projection of the
-backflow vector `⟨Fˢ p̂'⟩ = ⟨Fˢ cos θ⟩ p̂` on the sphere); the reduction of the sphere average to
-`x = cos θ`; existence of quasiparticles and of the Landau functional; convergence of the
+(momentum-current identity, integration by parts, Fermi-surface delta function), that is, of the
+vector relation that CD-97.9 below takes as hypothesis (the projection of the backflow vector
+`⟨Fˢ p̂'⟩ = ⟨Fˢ cos θ⟩ p̂` and the reduction to `x = cos θ` are CD-97.7–CD-97.8, in spherical
+coordinates about `p̂`; frame independence of `dΩ` is not shown); existence of quasiparticles and of the Landau functional; convergence of the
 Legendre expansion and the `l ≥ 2` parameters; the Fermi-liquid specific heat; finite temperature;
 charged (Coulomb) liquids; spin–orbit coupling; the two-dimensional relations; the general
 Pomeranchuk criteria `1 + F_l/(2l+1) > 0` beyond the consequences above.
@@ -232,5 +234,125 @@ theorem susceptibility_ratio (m mstar pF ħ N0 μB H dμ dnUp dnDown dεUp dεDo
   rw [hχ, hDOS, ← hMass, ← hRatio,
     div_right_comm (μB ^ 2 * fermiDOS mstar pF ħ) (1 + landauF0 Fa),
     mul_div_mul_left _ _ (pow_ne_zero 2 hμB)]
+
+-- ==== appended: R-LEDGER-F (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## CD-97.7–CD-97.9 · Funk–Hecke reduction of the backflow vector
+
+Version: the Fermi sphere is parametrized by spherical coordinates `(θ, φ) ∈ [0, π] × [0, 2π]`
+about the polar axis `e₃ = p̂`, with `e₁, e₂` completing the frame
+(`q = sin θ cos φ e₁ + sin θ sin φ e₂ + cos θ e₃`, `sphericalPoint`) and solid-angle element
+`dΩ = sin θ dθ dφ` (`sphereIntegral`). Only `⟪e₃, e₁⟫ = ⟪e₃, e₂⟫ = 0` and `‖e₃‖ = 1` are used.
+
+* CD-97.7 `funkHecke_first`: for continuous `F`, `∫_{S²} F(p̂·q) q dΩ(q) = 2π (∫_{-1}^{1} F(x) x dx) p̂`
+  (Funk–Hecke for the first Legendre polynomial).
+* CD-97.8 `backflow_vector_average`: the Fermi-surface average of the backflow vector is
+  `(1/4π) ∫ Fˢ(p̂·q) q dΩ = ⟨Fˢ(x) x⟩ p̂`.
+* CD-97.9 `effectiveMass_vector_galilean`: Landau's Galilean relation in vector form on the Fermi
+  surface, `(p_F/m) p̂ = (p_F/m*) p̂ + (p_F/m*) ⟨Fˢ(p̂·p̂') p̂'⟩`, gives `m*/m = 1 + F₁ˢ/3`.
+
+Not covered: that the sphere integral does not depend on the frame (rotation invariance of `dΩ`),
+and the derivation of the vector relation itself from Galilean invariance of the Landau functional.
+-/
+
+section FunkHecke
+
+open Real
+open scoped InnerProductSpace
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+
+/-- The unit vector with polar angle `θ` and azimuth `φ` in the frame `(e₁, e₂, e₃)`. -/
+noncomputable def sphericalPoint (e₁ e₂ e₃ : V) (θ φ : ℝ) : V :=
+  (sin θ * cos φ) • e₁ + (sin θ * sin φ) • e₂ + cos θ • e₃
+
+/-- The integral over the unit sphere with polar axis `e₃` and `dΩ = sin θ dθ dφ`:
+`∫_0^π ∫_0^{2π} G(q(θ, φ)) sin θ dφ dθ`. -/
+noncomputable def sphereIntegral (e₁ e₂ e₃ : V) (G : V → V) : V :=
+  ∫ θ in (0 : ℝ)..π, ∫ φ in (0 : ℝ)..2 * π, sin θ • G (sphericalPoint e₁ e₂ e₃ θ φ)
+
+omit [CompleteSpace V] in
+lemma inner_sphericalPoint {e₁ e₂ e₃ : V} (h31 : ⟪e₃, e₁⟫_ℝ = 0) (h32 : ⟪e₃, e₂⟫_ℝ = 0)
+    (h33 : ‖e₃‖ = 1) (θ φ : ℝ) : ⟪e₃, sphericalPoint e₁ e₂ e₃ θ φ⟫_ℝ = cos θ := by
+  simp only [sphericalPoint, inner_add_right, inner_smul_right, h31, h32,
+    real_inner_self_eq_norm_sq, h33]
+  ring
+
+/-- The azimuthal integral: only the polar component survives. -/
+lemma azimuthal_integral (e₁ e₂ e₃ : V) (a b : ℝ) :
+    ∫ φ in (0 : ℝ)..2 * π, ((a * cos φ) • e₁ + (a * sin φ) • e₂ + b • e₃) =
+      (2 * π * b) • e₃ := by
+  have hc1 : Continuous fun φ : ℝ => (a * cos φ) • e₁ := by fun_prop
+  have hc2 : Continuous fun φ : ℝ => (a * sin φ) • e₂ := by fun_prop
+  rw [intervalIntegral.integral_add (f := fun φ => (a * cos φ) • e₁ + (a * sin φ) • e₂)
+      (g := fun _ => b • e₃) ((hc1.add hc2).intervalIntegrable _ _)
+      (continuous_const.intervalIntegrable _ _),
+    intervalIntegral.integral_add (f := fun φ => (a * cos φ) • e₁) (g := fun φ => (a * sin φ) • e₂)
+      (hc1.intervalIntegrable _ _) (hc2.intervalIntegrable _ _),
+    intervalIntegral.integral_smul_const, intervalIntegral.integral_smul_const,
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, integral_cos,
+    integral_sin, intervalIntegral.integral_const]
+  simp [smul_smul]
+
+/-- **CD-97.7 · Funk–Hecke reduction for the first Legendre polynomial.** For continuous `F` and
+a frame with `e₃ ⊥ e₁, e₂` and `‖e₃‖ = 1`,
+`∫_{S²} F(e₃·q) q dΩ(q) = 2π (∫_{-1}^{1} F(x) x dx) e₃`. -/
+theorem funkHecke_first {e₁ e₂ e₃ : V} (h31 : ⟪e₃, e₁⟫_ℝ = 0) (h32 : ⟪e₃, e₂⟫_ℝ = 0)
+    (h33 : ‖e₃‖ = 1) {F : ℝ → ℝ} (hF : Continuous F) :
+    sphereIntegral e₁ e₂ e₃ (fun q => F ⟪e₃, q⟫_ℝ • q) =
+      (2 * π * ∫ x in (-1 : ℝ)..1, F x * x) • e₃ := by
+  have hpt : ∀ θ φ : ℝ, sin θ • (F ⟪e₃, sphericalPoint e₁ e₂ e₃ θ φ⟫_ℝ •
+      sphericalPoint e₁ e₂ e₃ θ φ) =
+      ((sin θ * F (cos θ) * sin θ) * cos φ) • e₁ + ((sin θ * F (cos θ) * sin θ) * sin φ) • e₂ +
+        (sin θ * F (cos θ) * cos θ) • e₃ := by
+    intro θ φ
+    rw [inner_sphericalPoint h31 h32 h33]
+    simp only [sphericalPoint, smul_add, smul_smul]
+    congr 2 <;> ring_nf
+  have hinner : ∀ θ : ℝ, (∫ φ in (0 : ℝ)..2 * π, sin θ • (F ⟪e₃, sphericalPoint e₁ e₂ e₃ θ φ⟫_ℝ •
+      sphericalPoint e₁ e₂ e₃ θ φ)) = (2 * π * (sin θ * F (cos θ) * cos θ)) • e₃ := by
+    intro θ
+    simp only [hpt]
+    exact azimuthal_integral e₁ e₂ e₃ _ _
+  have hsub : ∫ θ in (0 : ℝ)..π, sin θ * F (cos θ) * cos θ = ∫ x in (-1 : ℝ)..1, F x * x := by
+    have h := intervalIntegral.integral_comp_mul_deriv (a := 0) (b := π) (f := cos)
+      (f' := fun θ => -sin θ) (g := fun x => F x * x) (fun θ _ => hasDerivAt_cos θ)
+      (by fun_prop) (by fun_prop)
+    simp only [Function.comp_def, cos_zero, cos_pi] at h
+    have hneg : ∫ θ in (0 : ℝ)..π, sin θ * F (cos θ) * cos θ =
+        -∫ θ in (0 : ℝ)..π, F (cos θ) * cos θ * -sin θ := by
+      rw [← intervalIntegral.integral_neg]
+      refine intervalIntegral.integral_congr fun θ _ => ?_
+      ring
+    rw [hneg, h, intervalIntegral.integral_symm, neg_neg]
+  rw [sphereIntegral, intervalIntegral.integral_congr (fun θ _ => hinner θ),
+    intervalIntegral.integral_smul_const, intervalIntegral.integral_const_mul, hsub]
+
+/-- **CD-97.8 · Fermi-surface average of the backflow vector.**
+`(1/4π) ∫_{S²} Fˢ(p̂·q) q dΩ(q) = ⟨Fˢ(x) x⟩ p̂` with `p̂ = e₃` and `⟨g⟩ = (1/2) ∫_{-1}^{1} g`. -/
+theorem backflow_vector_average {e₁ e₂ e₃ : V} (h31 : ⟪e₃, e₁⟫_ℝ = 0) (h32 : ⟪e₃, e₂⟫_ℝ = 0)
+    (h33 : ‖e₃‖ = 1) {Fs : ℝ → ℝ} (hFs : Continuous Fs) :
+    (1 / (4 * π)) • sphereIntegral e₁ e₂ e₃ (fun q => Fs ⟪e₃, q⟫_ℝ • q) =
+      fermiSurfaceAverage (fun x => Fs x * x) • e₃ := by
+  rw [funkHecke_first h31 h32 h33 hFs, smul_smul, fermiSurfaceAverage]
+  congr 1
+  field_simp
+  ring
+
+/-- **CD-97.9 · Effective mass from the vector Galilean relation.** If on the Fermi surface, in
+the direction `p̂ = e₃`, `(p_F/m) p̂ = (p_F/m*) p̂ + (p_F/m*) ⟨Fˢ(p̂·p̂') p̂'⟩` with the sphere
+average `⟨·⟩ = (1/4π) ∫ · dΩ'`, then `m*/m = 1 + F₁ˢ/3`. -/
+theorem effectiveMass_vector_galilean {e₁ e₂ e₃ : V} (h31 : ⟪e₃, e₁⟫_ℝ = 0)
+    (h32 : ⟪e₃, e₂⟫_ℝ = 0) (h33 : ‖e₃‖ = 1) (m mstar pF : ℝ) {Fs : ℝ → ℝ} (hFs : Continuous Fs)
+    (hm : 0 < m) (hmstar : 0 < mstar) (hpF : 0 < pF)
+    (hVec : (pF / m) • e₃ = (pF / mstar) • e₃ + (pF / mstar) •
+      ((1 / (4 * π)) • sphereIntegral e₁ e₂ e₃ (fun q => Fs ⟪e₃, q⟫_ℝ • q))) :
+    mstar / m = 1 + landauF1 Fs / 3 := by
+  rw [backflow_vector_average h31 h32 h33 hFs, smul_smul, ← add_smul] at hVec
+  have h := congrArg (fun v => ⟪e₃, v⟫_ℝ) hVec
+  simp only [inner_smul_right, real_inner_self_eq_norm_sq, h33, one_pow, mul_one] at h
+  exact effectiveMass_galilean m mstar pF Fs hm hmstar hpF h
+
+end FunkHecke
 
 end Coelestis.CondensedMatter

@@ -10,7 +10,7 @@ divisible by `m`. The new stabilizers are old stabilizers vanishing at the coord
 it does not change the weight. The binary case `m = 2`, `k = 0` is QI-107; there purity follows
 from self-duality, while for `k > 0` it is a hypothesis.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -28,14 +28,16 @@ theorem pure_shortening_weight_dvd {K F : Type} [QField K] [QField F] [tf : Trac
     ∃ H' : Fin (tf.deg * (n - (k + 1))) → SympVec F n,
       IsPureStabilizerCode K F n (k + 1) (d - 1) H' ∧
         ∀ u', stabSubspace K H' u' → m ∣ sympWeight u' := by
-  obtain ⟨_, H', hPure', hSub⟩ := pure_puncturing_at (K := K) (F := F) hd p H hPure
-  refine ⟨H', hPure', ?_⟩
+  obtain ⟨_, H', hNewPure, hNewStab⟩ := pure_puncturing_at hd p H hPure
+  refine ⟨H', hNewPure, ?_⟩
   intro u' hu'
-  obtain ⟨u, hu, hproj, rfl⟩ := (hSub u').mp hu'
+  obtain ⟨u, hu, hProj, rfl⟩ := (hNewStab u').mp hu'
   have hWeight : sympWeight u = sympWeight (punctureAt p u) := by
-    conv => lhs; rw [← spliceAt_puncture_proj p u]
-    rw [sympWeight_spliceAt, hproj, (sympWeight_eq_zero_iff (0 : SympVec F 1)).mpr rfl,
-      Nat.add_zero]
-  exact hWeight ▸ hDvd u hu
+    calc
+      sympWeight u = sympWeight (punctureAt p u) + sympWeight (projAt p u) := by
+        rw [← sympWeight_spliceAt, spliceAt_puncture_proj]
+      _ = sympWeight (punctureAt p u) := by rw [(sympWeight_eq_zero_iff _).mpr hProj, Nat.add_zero]
+  rw [← hWeight]
+  exact hDvd u hu
 
 end Coelestis.QuantumInformation

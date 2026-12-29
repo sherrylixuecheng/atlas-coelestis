@@ -1,5 +1,7 @@
 import BoltzmannGaussian.BoltzmannCharacteristicMild
+
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
 import Mathlib.Tactic
 
 /-!
@@ -16,7 +18,7 @@ time-independent density is an inhabitant although it is not transported.
 
 Setting: velocity space `ℝ³`, raw Bochner integrals as in the vendored definitions.
 Not covered: solutions with nontrivial prepared data, for which existence is still an input.
-Catalogue id: NE-22. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: NE-22. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -44,25 +46,23 @@ theorem maxwellian_gain_eq_frequency_mul (μv : Measure Velocity3) (μω : Measu
 theorem constant_rate_duhamel (c δ t : ℝ) :
     Real.exp (-(t * c) / δ) + (1 / δ) * ∫ s in (0 : ℝ)..t, Real.exp (-((t - s) * c) / δ) * c =
       1 := by
-  have hDeriv (s : ℝ) : HasDerivAt (fun x : ℝ => Real.exp (-((t - x) * c) / δ))
-      (Real.exp (-((t - s) * c) / δ) * (c / δ)) s := by
-    have hInner : HasDerivAt (fun x : ℝ => -((t - x) * c) / δ) (c / δ) s :=
-      ((((hasDerivAt_id' s).const_sub t).mul_const c).fun_neg.div_const δ).congr_deriv (by ring)
-    exact hInner.exp
-  have hCont : Continuous fun s : ℝ => Real.exp (-((t - s) * c) / δ) * (c / δ) :=
-    (Real.continuous_exp.comp
-      (((continuous_const.sub continuous_id).mul continuous_const).neg.div_const δ)).mul
-        continuous_const
-  have hIntegral := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (a := 0) (b := t) (fun s _ => hDeriv s) (hCont.intervalIntegrable 0 t)
-  have hScale : (1 / δ) * ∫ s in (0 : ℝ)..t, Real.exp (-((t - s) * c) / δ) * c =
-      ∫ s in (0 : ℝ)..t, Real.exp (-((t - s) * c) / δ) * (c / δ) := by
-    rw [← intervalIntegral.integral_const_mul]
-    congr 1
-    funext s
-    ring
-  rw [hScale, hIntegral]
-  simp
+  by_cases hδ : δ = 0
+  · simp [hδ]
+  let F (s : ℝ) := δ * Real.exp (-((t - s) * c) / δ)
+  have hDerivative (s : ℝ) :
+      HasDerivAt F (Real.exp (-((t - s) * c) / δ) * c) s := by
+    have hArg := ((((hasDerivAt_id s).const_sub t).mul_const c).neg).div_const δ
+    convert hArg.exp.const_mul δ using 1
+    · funext x
+      rfl
+    · simp
+      field_simp [hδ] <;> ring
+  have hIntegrable : IntervalIntegrable (fun s : ℝ => Real.exp (-((t - s) * c) / δ) * c)
+      volume 0 t :=
+    (show Continuous (fun s : ℝ => Real.exp (-((t - s) * c) / δ) * c) by fun_prop).intervalIntegrable _ _
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => hDerivative s) hIntegrable]
+  simp [F]
+  field_simp [hδ] <;> ring
 
 /-- The homogeneous Maxwellian as an exact mild solution with free-transport characteristics. -/
 noncomputable def maxwellianMildSolution (μv : Measure Velocity3) (μω : Measure Direction3)
@@ -125,9 +125,12 @@ theorem mildSolution_does_not_force_transport (μv : Measure Velocity3)
     ∃ H : CutoffBoltzmannMildSolution Velocity3 μv μω γ (fun _ => 0),
       ∃ t ∈ Set.Icc 0 H.lifespan, ∃ x v,
         H.solution t x v ≠ H.initial (x - t • v) v := by
-  refine ⟨staticProfileMildSolution μv μω γ, 1, ⟨zero_le_one, le_rfl⟩, 0,
-    EuclideanSpace.single 0 1, ?_⟩
-  change ‖(0 : Velocity3)‖ ≠ ‖(0 : Velocity3) - (1 : ℝ) • EuclideanSpace.single 0 1‖
-  simp
+  let v : Velocity3 := EuclideanSpace.single (0 : Fin 3) (1 : ℝ)
+  have hv : v ≠ 0 := by
+    intro h
+    have h0 := congrArg (fun u : Velocity3 => u 0) h
+    norm_num [v, EuclideanSpace.single] at h0
+  refine ⟨staticProfileMildSolution μv μω γ, 1, by norm_num [staticProfileMildSolution], 0, v, ?_⟩
+  simpa [staticProfileMildSolution] using (norm_pos_iff.mpr hv).ne
 
 end Coelestis.Nonequilibrium

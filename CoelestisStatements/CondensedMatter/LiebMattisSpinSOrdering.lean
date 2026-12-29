@@ -78,6 +78,15 @@ noncomputable def lmCasimir : Matrix (LMCfg d) (LMCfg d) ℝ :=
 noncomputable def lmExt {n : ℕ} (u : LMSector d n → ℝ) : LMCfg d → ℝ :=
   fun c => if h : ∑ x, (c x : ℕ) = n then u ⟨c, h⟩ else 0
 
+/-- The matrix of any `H` on the sector with `n` lowerings. -/
+noncomputable def lmSecOf (H : Matrix (LMCfg d) (LMCfg d) ℝ) (n : ℕ) :
+    Matrix (LMSector d n) (LMSector d n) ℝ :=
+  fun c c' => H c.1 c'.1
+
+/-- Ground energy of any `H` on the sector with `n` lowerings. -/
+noncomputable def lmGroundOf (H : Matrix (LMCfg d) (LMCfg d) ℝ) (n : ℕ) : ℝ :=
+  groundEnergy (complexMatrix (lmSecOf H n))
+
 theorem lm_heisenberg_isSymm (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) :
     (lmHeisenberg (d := d) G A J).IsSymm := by
   sorry

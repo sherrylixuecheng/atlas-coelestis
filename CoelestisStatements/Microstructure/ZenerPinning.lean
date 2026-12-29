@@ -24,7 +24,8 @@ volume fraction `f`.
 * *Particles per unit boundary area* (`arealParticleDensity f r`): a flat boundary is touched by
   every particle whose centre lies within distance `r` of it, i.e. in a slab of thickness `2 r`, so
   `N_A = N_V · 2 r` (random particle positions; the boundary is treated as planar on the scale of
-  `r`). This gives `N_A = 3 f / (2 π r²)`.
+  `r`). This gives `N_A = 3 f / (2 π r²)`. This slab density is the Gladman/Nes et al.
+  version; Zener's own postulate `n_s = N_V · r` (half of it) is stated separately, MK-02.13–MK-02.17.
 * *Zener pinning pressure* (`zenerPinningPressure f r γ`): every intersected particle exerts the
   maximal force, `Z = N_A · π r γ = 3 f γ / (2 r)`.
 * *Driving pressure*: the curvature pressure `drivingPressure α γ R = α γ / R` of MK-07
@@ -47,6 +48,12 @@ volume fraction `f`.
 11. MK-02.11 `growth_stops_iff`: `2γ/R ≤ Z ↔ R_Z ≤ R` (the net driving pressure vanishes or is
     negative exactly from the Zener radius on).
 12. MK-02.12 `growth_continues_iff`: `Z < 2γ/R ↔ R < R_Z`.
+13. MK-02.13–MK-02.17, Zener's original route (Manohar et al. 1998, Sec. 2, Steps 2–5, Table 1):
+    areal density `n_s = n_v · r = 3 f / (4 π r²)` (`zenerArealParticleDensity_eq`), pinning pressure
+    `P_z = 3 f γ / (4 r)` (`zenerOriginalPinningPressure_eq`), balance with `γ/R` exactly at
+    `R* = 4 r / (3 f)` (`zener_original_limiting_radius`), growth stops iff `R ≥ R*`
+    (`zener_original_growth_stops_iff`), and the slab-density pressure is twice Zener's
+    (`zenerPinningPressure_eq_two_mul_original`).
 
 **Proof sketch.** `2 sin θ cos θ = sin 2θ` and `sin ≤ 1`; at `θ = π/4`, `sin(π/2) = 1`. On
 `[0, π/2]`, `sin 2θ = 1` forces `cos 2θ = 0 = cos(π/2)` with `2θ ∈ [0, π]`, where `cos` is
@@ -62,7 +69,7 @@ refinements (Gladman, Hillert, Rios), which change the prefactor `4/3`.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/Microstructure/ZenerPinning.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements. Catalogue id MK-02
-(propositions MK-02.1 to MK-02.12).
+(propositions MK-02.1 to MK-02.17).
 -/
 
 namespace Coelestis.Microstructure
@@ -155,6 +162,61 @@ theorem growth_stops_iff {f r γ R : ℝ} (hf : 0 < f) (hr : 0 < r) (hγ : 0 < �
 smaller than the Zener radius. -/
 theorem growth_continues_iff {f r γ R : ℝ} (hf : 0 < f) (hr : 0 < r) (hγ : 0 < γ) (hR : 0 < R) :
     zenerPinningPressure f r γ < drivingPressure 2 γ R ↔ R < zenerRadius f r := by
+  sorry
+
+-- ==== appended: R-MK02-Zener (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## MK-02.13–MK-02.17 · Zener's original derivation (Smith 1948, as reconstructed by Manohar et al.)
+
+Zener's own inputs, as Manohar, Ferry and Chandra (1998, ISIJ Int. 38, 913, Sec. 2, Steps 2–5 and
+Table 1) report them: the particles per unit boundary area are `n_s = n_v · r` (Step 2, Eq. (4),
+`n_s = 3 f / (4 π r²)`, a postulate for which "No explanation was given"), so the pinning pressure is
+`P_z = F_s n_s = 3 f γ / (4 r)` (Step 3, Eq. (5a)); the driving pressure is `P_g = γ / R`
+(Step 4, Eq. (7c), Smith's `γ/ρ_net` with `ρ_net = R`); the balance `P_z = P_g` (Step 5) gives
+Zener's `R* = 4 r / (3 f)` (Table 1, column (7c)+(5a), "Likely"). The slab density `N_V · 2 r` and
+`2γ/R` used above (MK-02.6–MK-02.9) are the Gladman/Nes et al. route (7e)+(5b), which Manohar's
+Table 1 also marks "Likely" and which gives the same radius; MK-02.17 records why: the pinning
+pressure doubles exactly as the driving pressure does. -/
+
+/-- Zener's original areal density of particles on the boundary, `n_s = n_v · r` (Smith 1948 as
+reported by Manohar et al. 1998, Step 2; model input, postulated without derivation). -/
+noncomputable def zenerArealParticleDensity (f r : ℝ) : ℝ := particleNumberDensity f r * r
+
+/-- Zener's original pinning pressure: every particle on the boundary exerts the maximal force
+`π r γ`, `P_z = n_s · π r γ` (Manohar et al. 1998, Step 3). -/
+noncomputable def zenerOriginalPinningPressure (f r γ : ℝ) : ℝ :=
+  zenerArealParticleDensity f r * (π * r * γ)
+
+/-- **MK-02.13 (Zener, Eq. (4) of Manohar et al.).** Zener's areal density
+`n_s = n_v · r = 3 f / (4 π r²)`. -/
+theorem zenerArealParticleDensity_eq {f r : ℝ} (hr : 0 < r) :
+    zenerArealParticleDensity f r = 3 * f / (4 * π * r ^ 2) := by
+  sorry
+
+/-- **MK-02.14 (Zener, Eq. (5a)).** Zener's original pinning pressure `P_z = 3 f γ / (4 r)`. -/
+theorem zenerOriginalPinningPressure_eq {f r γ : ℝ} (hr : 0 < r) :
+    zenerOriginalPinningPressure f r γ = 3 * f * γ / (4 * r) := by
+  sorry
+
+/-- **MK-02.15 (Zener's limiting radius, original route (7c)+(5a)).** With Smith's driving
+pressure `γ / R`, Zener's pinning pressure balances it exactly at `R = 4 r / (3 f)`. -/
+theorem zener_original_limiting_radius {f r γ R : ℝ} (hf : 0 < f) (hr : 0 < r) (hγ : 0 < γ)
+    (hR : 0 < R) :
+    drivingPressure 1 γ R = zenerOriginalPinningPressure f r γ ↔ R = zenerRadius f r := by
+  sorry
+
+/-- **MK-02.16.** Original route: the driving pressure `γ / R` is at most Zener's pinning pressure
+exactly for grains at least as large as `R* = 4 r / (3 f)`. -/
+theorem zener_original_growth_stops_iff {f r γ R : ℝ} (hf : 0 < f) (hr : 0 < r) (hγ : 0 < γ)
+    (hR : 0 < R) :
+    drivingPressure 1 γ R ≤ zenerOriginalPinningPressure f r γ ↔ zenerRadius f r ≤ R := by
+  sorry
+
+/-- **MK-02.17.** The Gladman/Nes slab density `N_V · 2 r` doubles Zener's pinning pressure
+(`3 f γ / (2 r) = 2 · 3 f γ / (4 r)`), just as `2γ/R` doubles `γ/R`; hence both routes give
+`4 r / (3 f)`. -/
+theorem zenerPinningPressure_eq_two_mul_original (f r γ : ℝ) :
+    zenerPinningPressure f r γ = 2 * zenerOriginalPinningPressure f r γ := by
   sorry
 
 end Coelestis.Microstructure

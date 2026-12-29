@@ -15,7 +15,16 @@ Search by publication and review each proposition separately. One work may suppo
 5. **Overlap.** Compare the catalogue, vendored code, [imports](../docs/imports.md), [census](../docs/generated/census.md) and Mathlib. Reuse equivalent results. Describe what changes in a special case, generalization or approximation.
 6. **Evidence.** Record the relevant page, equation or theorem, any extra derivation, corrections and unresolved gaps. Defer unsupported claims. Keep Lean readiness separate from the human decision, reviewer, date and rationale.
 
-Identify the type of claim and its decisive conditions. For a law or theorem, specify the model. For a criterion, give each implication. For a bound or identity, check constants and equality. For existence or uniqueness, fix the solution space. For evolution or conservation, specify the time interval. For model correspondence, state what the map preserves. For approximations or limits, give convergence or error conditions. For a counterexample, identify the claim it rules out.
+| Type | Decisive conditions to state |
+|---|---|
+| Law or theorem | Model and explicit hypotheses under which the relation holds |
+| Criterion | Necessary, sufficient or necessary-and-sufficient conditions, and each direction |
+| Bound or identity | Object bounded, direction, constants and equality conditions |
+| Existence or uniqueness | Solution space, boundary conditions and scope of uniqueness |
+| Evolution or conservation | Evolution rule, conserved quantities and time interval of validity |
+| Model correspondence | Map between the two formulations and preserved quantities |
+| Approximation or limit | Limiting parameter, convergence mode or error bound, and validity regime |
+| Counterexample or limitation | Claim refuted, satisfied hypotheses and explicit counterexample |
 
 For example, [PL-02](../catalog/45_Plasma.toml) distinguishes a screening length derived under linearization from a planar exponential solution. The [three-dimensional point-charge result](../Coelestis/Plasma/DebyeYukawa.lean) has a different geometry. Check the exact equation in the source before crediting either result.
 
@@ -72,7 +81,16 @@ Run `python3 scripts/check_catalog.py` and then `python3 scripts/export_sky.py`.
 5. **重叠。** 比较目录、已引入代码、[导入记录](../docs/imports.md)、[普查](../docs/generated/census.md)和 Mathlib。复用等价结果，说明特例、推广或近似改变了什么。
 6. **证据。** 登记相关页码、公式或定理、额外推导、勘误和未解决缺口。证据不足的主张暂缓；Lean 就绪情况与人工决定、审核人、日期和理由分开。
 
-识别主张类型及决定性条件。定律或定理须明确模型；判据须逐个写明蕴涵方向；界或恒等式须核对常数和等号；存在性或唯一性须固定解空间；演化或守恒须明确时间区间；模型对应须说明映射保留什么；近似或极限须给收敛或误差条件；反例须明确排除的主张。
+| 类型 | 选取时应写明的决定性条件 |
+|---|---|
+| 定律或定理 | 关系成立所依赖的模型与显式前提 |
+| 判据 | 必要、充分或充要条件，以及各蕴涵方向 |
+| 界或恒等式 | 被界定对象、方向、常数与取等条件 |
+| 存在性或唯一性 | 解空间、边界条件与唯一性范围 |
+| 演化或守恒 | 演化规则、守恒量与有效时间区间 |
+| 模型对应 | 两种表述间的映射及其保持的物理量 |
+| 近似或极限 | 极限参数、收敛方式或误差界，以及适用区域 |
+| 反例或边界 | 被排除的主张、已满足的前提与明确反例 |
 
 例如，[PL-02](../catalog/45_Plasma.toml)区分线性化下导出的屏蔽长度与平面指数解。[三维点电荷结果](../Coelestis/Plasma/DebyeYukawa.lean)使用不同几何。归属任一结果前，核对来源中的确切方程。
 

@@ -1,4 +1,4 @@
-import Mathlib
+import CoelestisShared.Graetz.SturmOrthogonality
 
 /-!
 # CE-10 · Orthogonality and energy identity for Graetz radial modes
@@ -16,9 +16,6 @@ set_option autoImplicit false
 open MeasureTheory Set
 
 namespace Coelestis.ChemicalEngineering
-
-/-- Poiseuille velocity factor times the cylindrical radial Jacobian. -/
-def graetzRadialWeight (r : ℝ) : ℝ := r * (1 - r ^ 2)
 
 /-- Distinct separation constants give orthogonality in the Graetz weight. -/
 theorem graetz_radial_orthogonality (R S dR dS J K : ℝ → ℝ) («λ» μ : ℝ)

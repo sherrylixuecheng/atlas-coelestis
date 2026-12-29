@@ -53,15 +53,6 @@ noncomputable def massDot (m : ι → ℝ) (x y : ι → Fin 3 → ℝ) : ℝ :=
 noncomputable def rotMoment (m : ι → ℝ) (a x : ι → Fin 3 → ℝ) : Fin 3 → ℝ :=
   ∑ α, m α • (a α ⨯₃ x α)
 
-private lemma sr_sum_cross_rotation (m : ι → ℝ) (r : ι → Fin 3 → ℝ) (ω : Fin 3 → ℝ) :
-    ∑ α, m α • (r α ⨯₃ (ω ⨯₃ r α)) = inertiaTensor m r *ᵥ ω := by
-  rw [inertiaTensor, sum_mulVec]
-  refine Finset.sum_congr rfl fun α _ => ?_
-  ext i
-  fin_cases i <;>
-  simp [cross_apply, vecMulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.one_apply] <;>
-  ring
-
 /-- The facts of a decomposition `x = t + θ × a + Σ z_k c_k`. -/
 private lemma decomp_facts [DecidableEq κ] (m : ι → ℝ) (a : ι → Fin 3 → ℝ)
     (c : ι → κ → Fin 3 → ℝ)
@@ -99,7 +90,7 @@ private lemma decomp_facts [DecidableEq κ] (m : ι → ℝ) (a : ι → Fin 3 �
         simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply]
       rw [this, hCOM, map_zero, LinearMap.zero_apply]
     simp only [rotMoment, hx, map_add, smul_add, Finset.sum_add_distrib, hTr, hEckZ, zero_add,
-      add_zero, sr_sum_cross_rotation]
+      add_zero, watson_sum_cross_rotation]
   · intro l
     have h1 : ∑ α, m α * (c α l ⬝ᵥ t) = 0 := by
       have : ∑ α, m α * (c α l ⬝ᵥ t) = (∑ α, m α • c α l) ⬝ᵥ t := by
@@ -173,14 +164,6 @@ private lemma firstOrder_point (a c u v : Fin 3 → ℝ) :
   simp [cross_apply, vecMulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.one_apply]
   ring
 
-private lemma cross_cross_point (a d ω : Fin 3 → ℝ) :
-    a ⨯₃ (ω ⨯₃ d) = (1 / 2 : ℝ) • (((2 * (a ⬝ᵥ d)) • (1 : Matrix (Fin 3) (Fin 3) ℝ) -
-      vecMulVec a d - vecMulVec d a) *ᵥ ω) + (1 / 2 : ℝ) • (ω ⨯₃ (a ⨯₃ d)) := by
-  ext i
-  fin_cases i <;>
-  simp [cross_apply, vecMulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
-    Matrix.one_apply] <;> ring
-
 omit [Fintype κ] in
 /-- **Inertia derivatives as mode projections.** Under the Eckart condition,
 `uᵀ a^{(k)} v = 2 ⟨c_k, W_uv⟩`. -/
@@ -203,7 +186,7 @@ theorem rotMoment_cross_eq (m : ι → ℝ) (a x : ι → Fin 3 → ℝ) (u : Fi
     (hEck : ∑ α, m α • (a α ⨯₃ x α) = 0) :
     rotMoment m a (fun α => u ⨯₃ x α) = (1 / 2 : ℝ) • (inertiaFirstOrder m a x *ᵥ u) := by
   unfold rotMoment
-  rw [Finset.sum_congr rfl fun α _ => by rw [cross_cross_point (a α) (x α) u]]
+  rw [Finset.sum_congr rfl fun α _ => by rw [watson_cross_cross_split (a α) (x α) u]]
   simp only [smul_add, Finset.sum_add_distrib]
   have h2 : ∑ α, m α • ((1 / 2 : ℝ) • (u ⨯₃ (a α ⨯₃ x α))) =
       (1 / 2 : ℝ) • (u ⨯₃ ∑ α, m α • (a α ⨯₃ x α)) := by

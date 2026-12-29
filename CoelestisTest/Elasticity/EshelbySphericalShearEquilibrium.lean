@@ -29,3 +29,17 @@ example :
     (by norm_num [eshelbyShearRadiusSq, exteriorPoint, Fin.sum_univ_three]) 0
   norm_num at h ⊢
   exact h
+
+-- ===== Appended 2026-12-25 by Claude Opus 5.5 medium (EA-14 sphere, general eigenstrain) =====
+
+private def unitStrain : Fin 3 → Fin 3 → ℝ := fun i j => if i = j then 1 else 0
+
+/-- Witness: the hypotheses hold together for `λ = μ = 1` and a pure dilatation. -/
+example := eshelby_spherical_inclusion_strong_transmission 1 1 one_pos (by norm_num) unitStrain
+  (by intro i j; by_cases h : i = j <;> simp [unitStrain, h, eq_comm])
+
+/-- Known answer: for `λ = μ = 1` and `e = 1`, `B = 5/9` and the dilatational exterior
+profile takes the value `B` on the unit sphere. -/
+example : eshelbyExteriorShearProfile ((3 * 1 + 2 * 1) / (3 * (1 + 2 * 1)) * 1) 0 3 3 1 = 5 / 9 := by
+  rw [eshelby_exterior_shear_profile_eq _ _ _ _ 1 (by norm_num)]
+  norm_num [eshelbyShearSquaredProfile]

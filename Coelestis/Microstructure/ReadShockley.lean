@@ -1,5 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Coelestis.Elasticity.EdgeDislocationEnergy
+import Coelestis.Elasticity.EdgeDislocationEquilibrium
 
 /-!
 # MK-04 · Read–Shockley energy of a low-angle grain boundary
@@ -15,8 +17,9 @@ Read–Shockley formula
 **Setting.** Real calculus on the function `readShockley E₀ A θ = E₀ θ (A − ln θ)` with `E₀ > 0`
 and `A` an arbitrary real constant, considered for `θ > 0`. The dislocation-wall derivation
 (MK-04.10) is an algebraic identity under stated hypotheses: the cut-off radius `R = α D` with a
-constant `α > 0`, the line-energy form `τ ln(R / r₀) + E_core` (the screw/edge line energy of EA-05,
-taken here as an assumption, not derived from elasticity), `D = b / θ`, and `μ > 0`, `ν < 1`.
+constant `α > 0`, the line-energy form `τ ln(R / r₀) + E_core` (taken
+here as an assumption; MK-04.11–MK-04.12 below derive it from the edge-dislocation stress of
+EA-37/EA-20), `D = b / θ`, and `μ > 0`, `ν < 1`.
 
 Statements: positivity for `0 < θ < e^A` and negativity beyond; the derivative
 `γ'(θ) = E₀ (A − 1 − ln θ)`; strict increase on `(0, θ_m]` and strict decrease on `[θ_m, ∞)` with
@@ -32,11 +35,11 @@ continuity of `x ↦ x ln x` (Mathlib, with `ln 0 = 0`).
 **Not covered.** The validity range of the model (it is a low-angle theory; the physical domain is
 roughly `θ ≲ 15°`, and the formula is not claimed to describe high-angle boundaries, where `γ`
 saturates and shows cusps); twist and mixed boundaries and boundaries with several Burgers vectors;
-the elastic derivation of the line energy and of the screening length `R ∝ D` (EA-05 is still
-open); any value of the core constant `A` for a real material.
+the elastic derivation of the screening length `R ∝ D` and of the core energy; any value of the
+core constant `A` for a real material.
 
 The statements were reviewed in `CoelestisStatements/Microstructure/ReadShockley.lean`; this file
-proves them under the same names. Catalogue id MK-04 (propositions MK-04.1 to MK-04.10).
+proves them under the same names. Catalogue id MK-04 (propositions MK-04.1 to MK-04.12).
 -/
 
 namespace Coelestis.Microstructure
@@ -170,5 +173,85 @@ theorem readShockley_of_dislocation_wall {μ ν b r₀ α E_core θ : ℝ} (hμ 
   simp only [D, τ] at hτ ⊢
   field_simp
   ring
+
+-- [R-MK04-PS17 2026-12-25] appended propositions; proposed for the existing entry, not registered
+
+/-! ### MK-04.11–MK-04.12 · Read–Shockley from the elastic line energy of an edge dislocation
+(appended 2026-12-25, Claude Opus 5.5 medium)
+
+The line energy `τ ln(R / r₀)` used in MK-04.10 is no longer an input: it is the annular integral
+of the plane-strain energy density of the edge-dislocation stress (EA-37.1), and, in MK-04.12,
+of the classical Cartesian edge field of EA-20 rotated to polar axes. The screening radius
+`R = α D` and the additive core energy `E_core` remain model hypotheses; `r₀ ≤ α D` is the
+condition that the annulus is non-empty. -/
+
+/-- **Read–Shockley from the edge line energy (MK-04.11).** For a tilt wall of edge dislocations
+with Burgers vector `b > 0`, spacing `D = b / θ`, core radius `r₀ > 0`, screening radius
+`R = α D ≥ r₀` and core energy `E_core`, the energy per unit area — the annular elastic energy of
+one edge dislocation between `r₀` and `R` (EA-37.1) plus `E_core`, divided by `D` — is the
+Read–Shockley energy with `E₀ = μ b / (4π(1 − ν))` and `A = ln(α b / r₀) + E_core / τ`. -/
+theorem readShockley_of_edge_line_energy {μ ν b r₀ α E_core θ : ℝ} (hμ : 0 < μ) (hν : ν < 1)
+    (hb : 0 < b) (hr₀ : 0 < r₀) (hα : 0 < α) (hθ : 0 < θ) (hScreen : r₀ ≤ α * (b / θ)) :
+    let D := b / θ
+    let τ := μ * b ^ 2 / (4 * π * (1 - ν))
+    1 / D * ((∫ r in r₀..α * D, ∫ φ in (0 : ℝ)..(2 * π),
+        r * Coelestis.Elasticity.edgeDislocationEnergyDensity μ b ν r φ) + E_core) =
+      readShockley (μ * b / (4 * π * (1 - ν))) (Real.log (α * b / r₀) + E_core / τ) θ := by
+  intro D τ
+  rw [Coelestis.Elasticity.edge_dislocation_annular_line_energy μ b ν r₀ (α * D) hμ hν hr₀
+    hScreen]
+  exact readShockley_of_dislocation_wall hμ hν hb hr₀ hα hθ
+
+/-- Plane-strain energy per unit volume `(σrr² + σθθ² + 2σrθ² − ν(σrr + σθθ)²) / (4μ)` of the
+classical Cartesian edge-dislocation field of EA-20 (`edgeStressXX/YY/XY` with
+`C = μ b / (2π(1 − ν))`), rotated to polar axes at the point `(r cos φ, r sin φ)`. -/
+noncomputable def edgeCartesianPolarEnergyDensity (μ b ν r φ : ℝ) : ℝ :=
+  let C := μ * b / (2 * π * (1 - ν))
+  let x := r * Real.cos φ
+  let y := r * Real.sin φ
+  let σrr := Real.cos φ ^ 2 * Coelestis.Elasticity.edgeStressXX C x y +
+    Real.sin φ ^ 2 * Coelestis.Elasticity.edgeStressYY C x y +
+    2 * Real.sin φ * Real.cos φ * Coelestis.Elasticity.edgeStressXY C x y
+  let σθθ := Real.sin φ ^ 2 * Coelestis.Elasticity.edgeStressXX C x y +
+    Real.cos φ ^ 2 * Coelestis.Elasticity.edgeStressYY C x y -
+    2 * Real.sin φ * Real.cos φ * Coelestis.Elasticity.edgeStressXY C x y
+  let σrθ := (Coelestis.Elasticity.edgeStressYY C x y - Coelestis.Elasticity.edgeStressXX C x y) *
+      Real.sin φ * Real.cos φ +
+    (Real.cos φ ^ 2 - Real.sin φ ^ 2) * Coelestis.Elasticity.edgeStressXY C x y
+  (σrr ^ 2 + σθθ ^ 2 + 2 * σrθ ^ 2 - ν * (σrr + σθθ) ^ 2) / (4 * μ)
+
+/-- **Read–Shockley from the Cartesian edge field (MK-04.12).** The same conclusion as MK-04.11
+with the line energy computed from the classical Cartesian edge-dislocation stress of EA-20
+(which EA-20 identifies with the Hooke stress of the Volterra displacement off the axes and with
+the Airy stress of `−(C/2) y log(x² + y²)`), rotated to polar axes and integrated over the
+annulus `r₀ < r < α D`. -/
+theorem readShockley_of_edge_cartesian_field {μ ν b r₀ α E_core θ : ℝ} (hμ : 0 < μ) (hν : ν < 1)
+    (hb : 0 < b) (hr₀ : 0 < r₀) (hα : 0 < α) (hθ : 0 < θ) (hScreen : r₀ ≤ α * (b / θ)) :
+    let D := b / θ
+    let τ := μ * b ^ 2 / (4 * π * (1 - ν))
+    1 / D * ((∫ r in r₀..α * D, ∫ φ in (0 : ℝ)..(2 * π),
+        r * edgeCartesianPolarEnergyDensity μ b ν r φ) + E_core) =
+      readShockley (μ * b / (4 * π * (1 - ν))) (Real.log (α * b / r₀) + E_core / τ) θ := by
+  intro D τ
+  have hDensity : ∀ r : ℝ, 0 < r → ∀ φ : ℝ,
+      edgeCartesianPolarEnergyDensity μ b ν r φ =
+        Coelestis.Elasticity.edgeDislocationEnergyDensity μ b ν r φ := by
+    intro r hr φ
+    obtain ⟨hrr, hθθ, hrθ⟩ :=
+      Coelestis.Elasticity.edgeStress_polar (μ * b / (2 * π * (1 - ν))) r φ hr
+    simp only [edgeCartesianPolarEnergyDensity, Coelestis.Elasticity.edgeDislocationEnergyDensity]
+    rw [hrr, hθθ, hrθ]
+  have hIntegral :
+      (∫ r in r₀..α * D, ∫ φ in (0 : ℝ)..(2 * π),
+          r * edgeCartesianPolarEnergyDensity μ b ν r φ) =
+        ∫ r in r₀..α * D, ∫ φ in (0 : ℝ)..(2 * π),
+          r * Coelestis.Elasticity.edgeDislocationEnergyDensity μ b ν r φ := by
+    apply intervalIntegral.integral_congr
+    intro r hr
+    rw [Set.uIcc_of_le hScreen] at hr
+    have hrpos : 0 < r := lt_of_lt_of_le hr₀ hr.1
+    simp only [hDensity r hrpos]
+  rw [hIntegral]
+  exact readShockley_of_edge_line_energy hμ hν hb hr₀ hα hθ hScreen
 
 end Coelestis.Microstructure

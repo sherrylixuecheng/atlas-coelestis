@@ -1,6 +1,9 @@
 import Coelestis.ParticlePhysics.YangMillsBianchi
+
 import Mathlib.Analysis.Calculus.Deriv.Mul
+
 import Mathlib.Analysis.Calculus.Deriv.Add
+
 import Mathlib.Tactic.NoncommRing
 
 /-!
@@ -18,7 +21,7 @@ integral, and the Yang–Mills equations on a manifold.
 
 Proof sketch: expand the commutator, cancel `h g = 1`, and collect terms.
 
-Catalogue id: PP-01. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: PP-01. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -34,26 +37,14 @@ def ymGaugeConnectionDerivative {R : Type*} [Ring R] (g h : R) (G A : Fin 3 → 
     (S D : Fin 3 → Fin 3 → R) (i j : Fin 3) : R :=
   G i * A j * h + g * D i j * h - g * A j * (h * G i * h) - S i j * h + G j * (h * G i * h)
 
-private theorem ym_gauge_product {R : Type*} [Ring R] (g h : R) (G A : Fin 3 → R)
-    (hLeft : h * g = 1) (i j : Fin 3) :
-    ymGaugeConnection g h G A i * ymGaugeConnection g h G A j =
-      g * (A i * A j) * h - g * A i * (h * G j * h) - G i * A j * h + G i * (h * G j * h) := by
-  unfold ymGaugeConnection
-  calc
-    _ = g * A i * (h * g) * A j * h - g * A i * (h * G j * h) - G i * (h * g) * A j * h +
-        G i * (h * G j * h) := by noncomm_ring
-    _ = _ := by
-      rw [hLeft, mul_one, mul_one]
-      noncomm_ring
-
 /-- Curvature transformation without assuming equality of mixed second derivatives. -/
 theorem ym_curvature_gauge_transform {R : Type*} [Ring R] (g h : R) (G A : Fin 3 → R)
     (S D : Fin 3 → Fin 3 → R) (hLeft : h * g = 1) (i j : Fin 3) :
     ymJetCurvature (ymGaugeConnection g h G A) (ymGaugeConnectionDerivative g h G A S D) i j =
       g * ymJetCurvature A D i j * h + (S j i - S i j) * h := by
-  unfold ymJetCurvature
-  rw [ym_gauge_product g h G A hLeft i j, ym_gauge_product g h G A hLeft j i]
-  unfold ymGaugeConnectionDerivative
+  have hCancel (x : R) : h * (g * x) = x := by rw [← mul_assoc, hLeft, one_mul]
+  unfold ymJetCurvature ymGaugeConnection ymGaugeConnectionDerivative
+  simp only [sub_mul, mul_sub, add_mul, mul_add, mul_assoc, hCancel]
   noncomm_ring
 
 /-- Covariance of a curvature component is equivalent to equality of the mixed derivatives. -/
@@ -61,17 +52,15 @@ theorem ym_curvature_covariant_iff_mixed_eq {R : Type*} [Ring R] (g h : R) (G A 
     (S D : Fin 3 → Fin 3 → R) (hLeft : h * g = 1) (i j : Fin 3) :
     ymJetCurvature (ymGaugeConnection g h G A) (ymGaugeConnectionDerivative g h G A S D) i j =
       g * ymJetCurvature A D i j * h ↔ S i j = S j i := by
-  rw [ym_curvature_gauge_transform g h G A S D hLeft i j]
+  rw [ym_curvature_gauge_transform g h G A S D hLeft]
   constructor
-  · intro hCovariant
-    have hZero : (S j i - S i j) * h = 0 := add_eq_left.mp hCovariant
-    have hDifference : S j i - S i j = 0 := by
-      calc
-        S j i - S i j = (S j i - S i j) * h * g := by rw [mul_assoc, hLeft, mul_one]
-        _ = 0 := by rw [hZero, zero_mul]
-    exact (sub_eq_zero.mp hDifference).symm
-  · intro hSymmetric
-    rw [hSymmetric, sub_self, zero_mul, add_zero]
+  · intro he
+    have hz : (S j i - S i j) * h = 0 := add_left_cancel (he.trans (add_zero _).symm)
+    have hEq := congrArg (fun z => z * g) hz
+    rw [mul_assoc, hLeft, mul_one, zero_mul] at hEq
+    exact (sub_eq_zero.mp hEq).symm
+  · intro he
+    rw [he, sub_self, zero_mul, add_zero]
 
 /-- The derivative formula used in `ymGaugeConnectionDerivative` holds along every differentiable
 curve. Here `Gj` is `∂_j g`, `Aj` a connection component, and `s` the coordinate `x_i`. -/
@@ -83,20 +72,18 @@ theorem ym_gauge_connection_hasDerivAt {𝔸 : Type*} [NormedRing 𝔸] [NormedA
     HasDerivAt (fun s => g s * Aj s * h s - Gj s * h s)
       (Gi * Aj t * h t + g t * Dij * h t - g t * Aj t * (h t * Gi * h t) - Sij * h t +
         Gj t * (h t * Gi * h t)) t := by
-  have hhDeriv := hhDiff.hasDerivAt
-  have hConstant : HasDerivAt (fun s => h s * g s) 0 t := by
-    have hOne : (fun s => h s * g s) = fun _ => (1 : 𝔸) := funext hLeft
-    rw [hOne]
-    exact hasDerivAt_const t (1 : 𝔸)
-  have hLeibniz : deriv h t * g t + h t * Gi = 0 := (hhDeriv.fun_mul hg).unique hConstant
-  have hInverse : deriv h t = -(h t * Gi * h t) := by
-    calc
-      deriv h t = deriv h t * g t * h t := by rw [mul_assoc, hRight, mul_one]
-      _ = -(h t * Gi) * h t := by rw [eq_neg_of_add_eq_zero_left hLeibniz]
-      _ = _ := neg_mul _ _
-  have hTotal := ((hg.fun_mul hAj).fun_mul hhDeriv).fun_sub (hGj.fun_mul hhDeriv)
-  refine hTotal.congr_deriv ?_
-  rw [hInverse]
+  have hPoint : (fun s => h s * g s) = fun _ => 1 := funext hLeft
+  have hProduct := hhDiff.hasDerivAt.mul hg
+  change HasDerivAt (fun s => h s * g s) _ t at hProduct
+  rw [hPoint] at hProduct
+  have hSum := hProduct.unique (hasDerivAt_const t (1 : 𝔸))
+  have hRightMul := congrArg (fun z => z * h t) hSum
+  change (deriv h t * g t + h t * Gi) * h t = 0 * h t at hRightMul
+  rw [add_mul, mul_assoc (deriv h t) (g t) (h t), hRight t, mul_one, zero_mul] at hRightMul
+  have hhEq : deriv h t = -(h t * Gi * h t) := eq_neg_of_add_eq_zero_left hRightMul
+  have hh : HasDerivAt h (-(h t * Gi * h t)) t := hhEq ▸ hhDiff.hasDerivAt
+  convert ((hg.mul hAj).mul hh).sub (hGj.mul hh) using 1
+  simp only [Pi.mul_apply]
   noncomm_ring
 
 end Coelestis.ParticlePhysics

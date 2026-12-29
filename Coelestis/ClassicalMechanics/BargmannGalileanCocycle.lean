@@ -1,4 +1,5 @@
 import Physlib.SpaceAndTime.GalileanGroup.Basic
+import Physlib.SpaceAndTime.Space.EuclideanGroup.AffineGroup
 import Mathlib.Tactic
 
 /-!
@@ -23,7 +24,7 @@ commuting pairs; a pure boost and a pure translation commute while `ξ_m` differ
 Not covered: general symplectic manifolds with an equivariant moment map, classification of all
 central extensions, continuity and Lie-group structure, unitary ray representations.
 
-Catalogue id: CM-21. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: CM-21. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -37,29 +38,20 @@ noncomputable def bargmannCochain {d : ℕ} (m : ℝ) (g h : GalileanGroup d) : 
   m * (inner ℝ g.velocity (g.rotation • h.spaceTranslation) +
     1 / 2 * ‖g.velocity‖ ^ 2 * h.timeTranslation.val)
 
-private lemma orthogonal_inner {d : ℕ} (R : Matrix.orthogonalGroup (Fin d) ℝ)
-    (x y : EuclideanSpace ℝ (Fin d)) : inner ℝ (R • x) (R • y) = inner ℝ x y := by
-  have hOrth : R.1ᵀ * R.1 = 1 := Matrix.mem_orthogonalGroup_iff'.mp R.2
-  rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct]
-  simp only [star_trivial]
-  change (R.1 *ᵥ WithLp.ofLp y) ⬝ᵥ (R.1 *ᵥ WithLp.ofLp x) = _
-  rw [Matrix.dotProduct_mulVec, ← Matrix.vecMul_transpose, Matrix.vecMul_vecMul, hOrth,
-    Matrix.vecMul_one]
-
 /-- **Two-cocycle identity on the full Galilean group.** -/
 theorem bargmannCochain_cocycle {d : ℕ} (m : ℝ) (g h l : GalileanGroup d) :
     bargmannCochain m g h + bargmannCochain m (g * h) l =
       bargmannCochain m h l + bargmannCochain m g (h * l) := by
-  have hNorm : ‖g.rotation • h.velocity‖ ^ 2 = ‖h.velocity‖ ^ 2 := by
-    rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, orthogonal_inner]
-  have hPair : inner ℝ (g.rotation • h.velocity)
-      (g.rotation • (h.rotation • l.spaceTranslation)) =
-      inner ℝ h.velocity (h.rotation • l.spaceTranslation) := orthogonal_inner _ _ _
-  simp only [bargmannCochain, GalileanGroup.mul_velocity, GalileanGroup.mul_rotation,
+  have hInner (R : Matrix.orthogonalGroup (Fin d) ℝ) (x y : EuclideanSpace ℝ (Fin d)) :
+      inner ℝ (R • x) (R • y) = inner ℝ x y :=
+    (EuclideanGroup.orthogonalToLinearIsometryEquiv R).inner_map_map x y
+  have hNorm (R : Matrix.orthogonalGroup (Fin d) ℝ) (x : EuclideanSpace ℝ (Fin d)) :
+      ‖R • x‖ = ‖x‖ := (EuclideanGroup.orthogonalToLinearIsometryEquiv R).norm_map x
+  simp only [bargmannCochain, GalileanGroup.mul_rotation, GalileanGroup.mul_velocity,
     GalileanGroup.mul_spaceTranslation, GalileanGroup.mul_timeTranslation, Time.add_val,
     mul_smul, smul_add, GalileanGroup.orthogonal_smul_smul, inner_add_left, inner_add_right,
-    real_inner_smul_right, norm_add_sq_real]
-  rw [hNorm, hPair, real_inner_comm (g.rotation • h.velocity) g.velocity]
+    norm_add_sq_real, hInner, hNorm, real_inner_smul_right]
+  rw [real_inner_comm g.velocity (g.rotation • h.velocity)]
   ring
 
 /-- **Nontriviality.** In dimension at least one the mass-`m` cocycle is a coboundary exactly for
@@ -69,41 +61,33 @@ theorem bargmannCochain_coboundary_iff {d : ℕ} (hd : 0 < d) (m : ℝ) :
       m = 0 := by
   constructor
   · rintro ⟨β, hβ⟩
-    let w : EuclideanSpace ℝ (Fin d) := EuclideanSpace.single ⟨0, hd⟩ 1
-    have hw : inner ℝ w w = (1 : ℝ) := by
-      rw [real_inner_self_eq_norm_sq]
-      simp [w]
-    let boost : GalileanGroup d := ⟨1, w, 0, 0⟩
-    let shift : GalileanGroup d := ⟨1, 0, w, 0⟩
-    have hCommute : boost * shift = shift * boost := by
-      refine GalileanGroup.ext ?_ ?_ ?_ ?_
-      · rfl
-      · simp [boost, shift]
-      · simp [boost, shift]
-      · simp [boost, shift]
-    have h1 := hβ boost shift
-    have h2 := hβ shift boost
-    rw [hCommute] at h1
-    have hBoost : bargmannCochain m boost shift = m := by
-      simp [bargmannCochain, boost, shift, hw]
-    have hShift : bargmannCochain m shift boost = 0 := by
-      simp [bargmannCochain, boost, shift]
-    rw [hBoost] at h1
-    rw [hShift] at h2
+    let i : Fin d := ⟨0, hd⟩
+    let e : EuclideanSpace ℝ (Fin d) := EuclideanSpace.single i 1
+    let g : GalileanGroup d := ⟨1, e, 0, 0⟩
+    let h : GalileanGroup d := ⟨1, 0, e, 0⟩
+    have hComm : g * h = h * g := by
+      apply GalileanGroup.ext <;> simp [g, h]
+    have hPair := hβ g h
+    have hReverse := hβ h g
+    rw [hComm] at hPair
+    have hE : inner ℝ e e = 1 := by simp [e]
+    simp only [bargmannCochain, g, h, one_smul, Time.zero_val, mul_zero, add_zero,
+      inner_zero_left, inner_zero_right, hE, mul_one] at hPair hReverse
     linarith
   · rintro rfl
-    exact ⟨fun _ => 0, fun g h => by simp [bargmannCochain]⟩
+    exact ⟨fun _ => 0, fun _ _ => by simp [bargmannCochain]⟩
 
 /-- Cocycles of different masses are not cohomologous. -/
 theorem bargmannCochain_mass_injective {d : ℕ} (hd : 0 < d) (m m' : ℝ)
     (hEquivalent : ∃ β : GalileanGroup d → ℝ, ∀ g h,
       bargmannCochain m g h - bargmannCochain m' g h = β g + β h - β (g * h)) : m = m' := by
   obtain ⟨β, hβ⟩ := hEquivalent
-  have hDiff : m - m' = 0 := (bargmannCochain_coboundary_iff hd (m - m')).mp
-    ⟨β, fun g h => by
-      rw [← hβ g h]
-      unfold bargmannCochain
-      ring⟩
-  linarith
+  have h : ∃ β : GalileanGroup d → ℝ, ∀ g h,
+      bargmannCochain (m - m') g h = β g + β h - β (g * h) := by
+    refine ⟨β, fun g h => ?_⟩
+    rw [← hβ]
+    unfold bargmannCochain
+    ring
+  exact sub_eq_zero.mp ((bargmannCochain_coboundary_iff hd (m - m')).mp h)
 
 end Coelestis.ClassicalMechanics

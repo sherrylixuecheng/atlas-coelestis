@@ -1,4 +1,5 @@
 import Coelestis.CriticalPhenomena.MerminWagnerSpinSum
+import CoelestisShared.CriticalPhenomena.MerminWagnerCharacter
 import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
@@ -26,17 +27,13 @@ theorem mw_torus_character_norm {L : ℕ} [NeZero L] (k x : ZMod L × ZMod L) :
     ‖mwTorusCharacter k x‖ = 1 := by
   rw [mwTorusCharacter, ZMod.stdAddChar_apply, Circle.norm_coe]
 
-private theorem mw_zmod_conj {L : ℕ} [NeZero L] (a : ZMod L) :
-    conj (ZMod.stdAddChar a) = ZMod.stdAddChar (-a) := by
-  rw [AddChar.map_neg_eq_inv, ZMod.stdAddChar_apply, ← Circle.coe_inv, Circle.coe_inv_eq_conj]
-
 theorem mw_torus_character_orthogonal {L : ℕ} [NeZero L] (x y : ZMod L × ZMod L) :
     ∑ k, conj (mwTorusCharacter k x) * mwTorusCharacter k y =
       if x = y then (((L : ℝ)^2 : ℝ) : ℂ) else 0 := by
   have h (k : ZMod L × ZMod L) :
       conj (mwTorusCharacter k x) * mwTorusCharacter k y =
         ZMod.stdAddChar (k.1 * (y.1 - x.1)) * ZMod.stdAddChar (k.2 * (y.2 - x.2)) := by
-    rw [mwTorusCharacter, mw_zmod_conj, mwTorusCharacter, ← AddChar.map_add_eq_mul,
+    rw [mwTorusCharacter, mw_stdAddChar_conj, mwTorusCharacter, ← AddChar.map_add_eq_mul,
       ← AddChar.map_add_eq_mul]
     congr 1
     ring

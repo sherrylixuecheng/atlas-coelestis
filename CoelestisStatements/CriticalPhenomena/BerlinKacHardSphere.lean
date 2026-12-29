@@ -50,8 +50,8 @@ radial factor, `ρ = (b^N - a^N)/N` with `b² - a² = 2Nδ`, so
 real symmetric coupling matrix, cf. `berlinKacShell_matrix_eq`) bounded by `Λ`; a positive
 gap `m` between the saddle multiplier and the spectrum, with `δ² m N` large.
 
-**Not covered.** The matrix form of `Z_hard` (rotation invariance of `toSphere`); the
-condensed regime where the gap `m` closes like `1/N` (the low-temperature phase for
+**Not covered.** (The matrix form of `Z_hard`, by rotation invariance of `toSphere`, is the
+appended `berlinKacHard_matrix_eq`.) The condensed regime where the gap `m` closes like `1/N` (the low-temperature phase for
 `d > 2`), where this estimate degenerates; the thermodynamic limit on `ℤ^d` and the `d > 2`
 transition criterion itself (see `BerlinKacInfrared`, `BerlinKacCondensedAction`).
 
@@ -205,5 +205,45 @@ theorem berlinKacHard_log_near_action_explicit [Nonempty ι] (lam : ι → ℝ) 
   sorry
 
 end Hard
+
+-- ==== appended: R-LEDGER-G (Claude Opus 5.5 medium, 2026-12-25) ====
+
+section Rotation
+
+open Matrix
+
+/-- **Rotation invariance of the surface measure** on the unit sphere of `EuclideanSpace ℝ ι`:
+for every linear isometry `L`, `∫ h (L ω) dσ = ∫ h ω dσ`. Proof: both sides times
+`∫_1^2 r^(N-1) dr` are annulus integrals (`berlinKac_polar_shell`), and `L` preserves
+the annulus and Lebesgue measure. -/
+theorem berlinKac_toSphere_integral_isometry {ι : Type*} [Fintype ι] [Nonempty ι]
+    (L : EuclideanSpace ℝ ι ≃ₗᵢ[ℝ] EuclideanSpace ℝ ι) (h : EuclideanSpace ℝ ι → ℝ) :
+    ∫ ω : sphere (0 : EuclideanSpace ℝ ι) 1, h (L ω)
+        ∂(volume : Measure (EuclideanSpace ℝ ι)).toSphere =
+      ∫ ω : sphere (0 : EuclideanSpace ℝ ι) 1, h ω
+        ∂(volume : Measure (EuclideanSpace ℝ ι)).toSphere :=
+  sorry
+
+/-- The quadratic form of a real symmetric matrix in its orthonormal eigenbasis:
+`x ⬝ A x = ∑ λᵢ ⟨vᵢ, x⟩²`. -/
+theorem berlinKac_dot_mulVec_eq_quad {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (A : Matrix ι ι ℝ) (hA : A.IsHermitian) (x : EuclideanSpace ℝ ι) :
+    WithLp.ofLp x ⬝ᵥ (A *ᵥ WithLp.ofLp x) =
+      berlinKacQuad hA.eigenvalues (hA.eigenvectorBasis.repr x) :=
+  sorry
+
+/-- **Matrix form of the hard-sphere partition integral.** For a real symmetric coupling
+matrix `A`, `∫_{‖ω‖=1} exp ((N/2) ω ⬝ A ω) dσ` equals the diagonal-coupling integral
+`berlinKacHardPartition` at the eigenvalues of `A`. -/
+theorem berlinKacHard_matrix_eq {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (A : Matrix ι ι ℝ) (hA : A.IsHermitian) :
+    ∫ ω : sphere (0 : EuclideanSpace ℝ ι) 1,
+        Real.exp ((Fintype.card ι : ℝ) / 2 *
+          (WithLp.ofLp (ω : EuclideanSpace ℝ ι) ⬝ᵥ (A *ᵥ WithLp.ofLp (ω : EuclideanSpace ℝ ι))))
+        ∂(volume : Measure (EuclideanSpace ℝ ι)).toSphere =
+      berlinKacHardPartition hA.eigenvalues :=
+  sorry
+
+end Rotation
 
 end Coelestis.CriticalPhenomena

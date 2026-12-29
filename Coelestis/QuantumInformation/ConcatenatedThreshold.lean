@@ -35,6 +35,10 @@ Results.
 * `threshold_double_exponential` (`t = 1`, distance-3 codes): with `C = C(n, 2)`,
   `p_k ≤ (C p)^{2^k} / C`.
 * `threshold_failure_tendsto_zero` (`t = 1`): if `C p < 1` then `p_k → 0`.
+* `threshold_failure_tendsto_zero_general`: for `t ≥ 1`, if `C(n, t+1) · p^t < 1`
+  then `p_k → 0`. When the coefficient vanishes, every positive level has zero failure probability.
+* `majorityFailure_corrects`: for a classical repetition block of length `2t + 1`,
+  a strict majority of failed votes implies at least `t + 1` failures, giving `hCorrect`.
 
 Version: the probabilistic concatenation-tree form with independent faults at the leaves
 only (the owner-selected reading of the threshold theorem, option B of the 2026-12-21 gap
@@ -44,9 +48,9 @@ indicator by the sum over such subsets, exchange sums, and factor the product we
 the independent sub-blocks. Iterate with `x_k = A q_k^t`, which satisfies `x_{k+1} ≤ x_k^{t+1}`.
 Not covered: fault-tolerant circuits (gates, measurements, state preparation and error
 propagation, as in Aharonov–Ben-Or or Aliferis–Gottesman–Preskill), malignant-pair counting
-of actual locations, correlated or non-Markovian noise, any physical estimate of the threshold
-value, and the `p_k → 0` limit for `t ≥ 2` (only the inequality is proved there).
-Catalogue id: not yet assigned. Written by Claude Opus 5.5 medium.
+of actual locations, correlated or non-Markovian noise, or a physical estimate of the threshold.
+Catalogue id: QI-143. Original work by Claude Opus 5.5 medium. General convergence and
+the classical majority decoder with its counting guarantee added by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -277,5 +281,52 @@ theorem threshold_failure_tendsto_zero {n : ℕ} {p : ℝ} (hp0 : 0 ≤ p) (hp1 
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hUpper
     (fun k => failureProb_nonneg hp0 hp1 decode k)
     (fun k => threshold_double_exponential hp0 hp1 hn decode hCorrect k)
+
+/-- For every positive correction radius, the sufficient threshold implies convergence.
+When there are too few children to form a failing subset, every positive level is fault-free. -/
+theorem threshold_failure_tendsto_zero_general {n t : ℕ} {p : ℝ}
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (ht : 1 ≤ t)
+    (decode : (Fin n → Bool) → Bool)
+    (hCorrect : ∀ v : Fin n → Bool, decode v = true →
+      t + 1 ≤ (Finset.univ.filter (fun i => v i = true)).card)
+    (hBelow : (n.choose (t + 1) : ℝ) * p ^ t < 1) :
+    Tendsto (fun k => failureProb n p decode k) atTop (𝓝 0) := by
+  apply tendsto_order.mpr
+  constructor
+  · intro a ha
+    exact Eventually.of_forall fun k => ha.trans_le (failureProb_nonneg hp0 hp1 decode k)
+  · intro a ha
+    by_cases hn : t + 1 ≤ n
+    · have hC : (0 : ℝ) < (n.choose (t + 1) : ℝ) := Nat.cast_pos.mpr (Nat.choose_pos hn)
+      have hPow := (tendsto_pow_atTop_nhds_zero_of_lt_one
+        (mul_nonneg hC.le (pow_nonneg hp0 t)) hBelow).comp
+        (tendsto_pow_atTop_atTop_of_one_lt (show 1 < t + 1 by omega))
+      filter_upwards [hPow.eventually_lt_const (mul_pos hC (pow_pos ha t))] with k hk
+      by_contra! h
+      exact hk.not_ge ((mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ha.le h t) hC.le).trans
+        (threshold_concatenation_bound hp0 hp1 decode hCorrect k))
+    · filter_upwards [eventually_ge_atTop (1 : ℕ)] with k hk
+      obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
+      have h := failureProb_succ_le hp0 hp1 decode hCorrect j
+      rw [Nat.choose_eq_zero_of_lt (Nat.lt_of_not_ge hn), Nat.cast_zero, zero_mul] at h
+      exact h.trans_lt ha
+
+/-- Repetition decoding on an odd block. A failed vote means that failed children
+outnumber healthy children. The votes describe classical bit flips. -/
+def majorityFailure (n : ℕ) (v : Fin n → Bool) : Bool :=
+  decide ((Finset.univ.filter (fun i => v i = false)).card <
+    (Finset.univ.filter (fun i => v i = true)).card)
+
+/-- On a block of length two times the correction radius plus one, a strict majority
+of failed votes requires at least one more failure than the correction radius. -/
+theorem majorityFailure_corrects (t : ℕ) (v : Fin (2 * t + 1) → Bool)
+    (hFail : majorityFailure (2 * t + 1) v = true) :
+    t + 1 ≤ (Finset.univ.filter (fun i => v i = true)).card := by
+  have hVotes := Finset.card_filter_add_card_filter_not (s := Finset.univ)
+    (fun i => v i = true)
+  simp only [Bool.not_eq_true, Finset.card_univ, Fintype.card_fin] at hVotes
+  unfold majorityFailure at hFail
+  have hMajority := of_decide_eq_true hFail
+  omega
 
 end Coelestis.QuantumInformation

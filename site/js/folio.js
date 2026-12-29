@@ -31,7 +31,7 @@ function annotation(id,zh) {
 // in a local module. Stop at the next top-level command.
 function mountExcerpt(leaf,th,tr) {
   if(!plates[th.id])return;
-  const source=th.sources.find(s=>s.line && (s.text || s.path));
+  const source=th.sources.find(s=>s.line && (s.text || s.sha256 || s.path));
   if(!source)return;
   const details=document.createElement('details');
   const summary=document.createElement('summary');
@@ -47,10 +47,10 @@ function mountExcerpt(leaf,th,tr) {
     loading=true;
     pre.textContent=tr('载入源码…','Loading source…');
     try {
-      const text=source.text ?? (await formalChem(source,tr)).files[source.path]?.text;
+      const text=await leanSourceText(source,tr);
       const lines=text?.split('\n').slice(source.line-1);
       if(!lines?.[0]?.startsWith('theorem '))throw new Error(tr('找不到对应声明','Declaration not found'));
-      const end=lines.findIndex((line,i)=>i>0 && /^\S/.test(line) && !(source.text && line.startsWith('theorem ')));
+      const end=lines.findIndex((line,i)=>i>0 && /^\S/.test(line) && !((source.text || source.sha256) && line.startsWith('theorem ')));
       pre.textContent=lines.slice(0,end<0?lines.length:end).join('\n').trimEnd();
       details.ontoggle=null;
     } catch(error) {

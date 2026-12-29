@@ -1,6 +1,12 @@
 # Imported work
 
-The [Source and licence register](generated/source-licenses.md) summarizes upstream sources, versions and local licence files.
+Atlas tracks imported third-party Lean formalizations across three complementary documents:
+
+| Document | Role |
+|---|---|
+| [`docs/generated/libraries.md`](generated/libraries.md) | Generated index of all registered upstream repositories (`census/libraries.toml`), commit pins, integration modes (`vendored` vs. `require`), and catalogue usage counts |
+| [`docs/generated/source-licenses.md`](generated/source-licenses.md) | Generated register of recorded licences and preserved `vendor/<lib>/LICENSE`, `NOTICE`, and `PORTING.md` files |
+| **`docs/imports.md` (this file)** | Human-curated admission log and scope notes: summarizes the initial major `vendor/` ports below, followed by batch-by-batch admission notes for selectively imported upstream propositions |
 
 For new public physical-science results, start with the
 [GitHub sweep](../scripts/survey/README-sweep.md) and follow the
@@ -10,7 +16,7 @@ existing imports. The guide separates preparation, verification and explicit
 application. A successful build does not establish scientific fidelity or
 independent human review.
 
-### Scope of imported results
+### Selected scope clarifications
 
 - **VR-03** now also indexes five Physlib results (VR-03.7–11) after a
   [compatibility update](../vendor/physlib/PORTING.md). They establish domain membership, the
@@ -39,7 +45,7 @@ dependency. Preserve the selected proof, its provenance and licence.
 | Library | Status |
 |---|---|
 | FormalChem | vendored in `vendor/FormalChem/`; 721 Lean files retained; see its `PORTING.md` |
-| lean_dft (+ Physlib) | `vendor/lean_dft/` retains 555 Lean files; `vendor/physlib/` retains 1051 from Physlib master `b320f771` across Physlib, PhyslibAlpha and QuantumInfo |
+| lean_dft (+ Physlib) | `vendor/lean_dft/` retains 555 Lean files. `vendor/physlib/` retains 1050 from Physlib master `b320f771` across Physlib, PhyslibAlpha and QuantumInfo, excluding the [unused operator example stub](../vendor/physlib/PORTING.md#current-selection). |
 | wallpaper-groups | vendored in `vendor/wallpaper-groups/`; 40 Lean files retained |
 | stoodfast-lean | vendored in `vendor/stoodfast-lean/`; 69 Lean files retained |
 | fqchem | vendored in `vendor/fqchem/` (11 files changed; `Complexity/AaronsonAmbainis` and `integrations/` left out, they need packages we do not import); 89 Lean files retained (208 in the initial port) |
@@ -497,7 +503,7 @@ Selected from v0.1.0 with one Mathlib proof API compatibility edit. For a suppli
 
 [csd-lean4](https://github.com/zblore/csd-lean4/tree/b958212a9c0a24d51d1e02753477ed8f9d6437e5), Apache-2.0, upstream v4.33.0. Unchanged files, no porting edits.
 
-Selected unchanged from v1.5.0-c2-support. For an explicit 2×2 complex matrix map, population decays with exp(−γt) and off-diagonal coherence with exp(−γt/2). The selected results prove trace preservation, composition, and the positive-rate limits of the excited and one off-diagonal entry. Complete positivity and the GKSL generator theorem lie outside this selection. Human scientific review pending.
+Selected unchanged from v1.5.0-c2-support. For an explicit 2×2 complex matrix map, population decays with exp(−γt) and off-diagonal coherence with exp(−γt/2). The selected results prove trace preservation, composition, and the positive-rate limits of the excited and one off-diagonal entry. QA-62 supplies the other two entrywise limits for the same map, giving relaxation to the ground-state projector scaled by the input trace. QA-36 provides a normalized Kraus representation in its stated rate-time range. This covers the explicit map in QA-24. An abstract complete-positivity interface and the GKSL generator theorem remain outside this scope. Human scientific review pending.
 
 ### GR-28 · FieldEquations
 
@@ -1189,7 +1195,7 @@ For finite Dirac–Clifford transfer matrices built from admissible piecewise-co
 
 [Amoiner/ising-overlap-poles](https://github.com/Amoiner/ising-overlap-poles/tree/f4227df4964b332df2c206e92f63160f93756357), MIT, upstream Lean `v4.36.0`. See [the port record](../vendor/IsingDfinite/PORTING.md).
 
-The formal Ising overlap sector model gives first simple poles at primitive roots of unity with nonzero residues, and implies non-D-finiteness of its bivariate overlap coefficient. The input includes analytic identifications as hypotheses, so the physical Ising pressure has not been instantiated. Human scientific review pending.
+The formal Ising overlap sector model gives first simple poles at primitive roots of unity with nonzero residues, and implies non-D-finiteness of its bivariate overlap coefficient. The input includes analytic identifications as hypotheses. SM-35 adds density of the coefficient poles and constructs a synthetic sector-sum instance. Together these cover the explicitly conditional scope of SM-28. Identifying the sector data with the physical Ising pressure and proving an analytic natural boundary remain separate questions. Human scientific review pending.
 
 
 ### CM-35 · Jerk of a collision-free inverse-square trajectory
@@ -1537,13 +1543,13 @@ Strictly positive weights on finitely many binary spins give a finite conditiona
 
 ### CP-30 · IsingSliceOSGap
 
-Slice and strip use separate finite algebraic models. For a symmetric slice kernel, nonzero slice weights and nonzero scaling, a bulk Gibbs sum equals a transfer-power expression. The two-state bond form for diagonal a and off-diagonal b has a negative antisymmetric witness when a < b and is positive semidefinite when a + b ≥ 0 and b ≤ a (a sufficient condition). Separately, the strip site-reflection self-pairing is nonnegative for nonnegative central weights and, for positive central weights, vanishes exactly when the weighted half-configuration collapse is zero. No relationship between the model implementations or unconditional transfer gap is established by these declarations. SM-23 gives transfer-power identities for integer-weight Potts chains and a two-leg Ising ladder in another formal model. Human scientific review pending.
+For a symmetric slice kernel, nonzero slice weights and nonzero scaling, a bulk Gibbs sum equals a transfer-power expression. The two-state bond form for diagonal a and off-diagonal b has a negative antisymmetric witness when a < b and is positive semidefinite when a + b ≥ 0 and b ≤ a (a sufficient condition). Human scientific review pending.
 
 [Author tag v1.0.1](https://github.com/lluiseriksson/ising-slice-os-gap-lean-v2/tree/v1.0.1) · [Selected files, licence and pinned commit](../vendor/IsingSliceOSGap/PORTING.md).
 
 ### CP-30 · IsingStripOSGap
 
-Slice and strip use separate finite algebraic models. For a symmetric slice kernel, nonzero slice weights and nonzero scaling, a bulk Gibbs sum equals a transfer-power expression. The two-state bond form for diagonal a and off-diagonal b has a negative antisymmetric witness when a < b and is positive semidefinite when a + b ≥ 0 and b ≤ a (a sufficient condition). Separately, the strip site-reflection self-pairing is nonnegative for nonnegative central weights and, for positive central weights, vanishes exactly when the weighted half-configuration collapse is zero. No relationship between the model implementations or unconditional transfer gap is established by these declarations. SM-23 gives transfer-power identities for integer-weight Potts chains and a two-leg Ising ladder in another formal model. Human scientific review pending.
+Slice and strip use separate finite algebraic models. The strip site-reflection self-pairing is nonnegative for nonnegative central weights and, for positive central weights, vanishes exactly when the weighted half-configuration collapse is zero. No relationship between the model implementations or unconditional transfer gap is established by these declarations. SM-23 gives transfer-power identities for integer-weight Potts chains and a two-leg Ising ladder in another formal model. Human scientific review pending.
 
 [Author tag v1.0.0](https://github.com/lluiseriksson/ising-strip-os-gap-v2/tree/v1.0.0) · [Selected files, licence and pinned commit](../vendor/IsingStripOSGap/PORTING.md).
 
@@ -1765,9 +1771,17 @@ https://github.com/vimohr/superchannel-amortization/tree/9d6cfe0792e13e389679018
 
 `QC.bloch_sphere_bijection` from Christopher Brock's [Brockian Mathematics release `corpus-2026-08-18`](https://github.com/primaryhosting/brockian-mathematics/releases/tag/corpus-2026-08-18) at `990b7af54325994760f2794dd728368ad79197ce` proves that normalized two-amplitude complex vectors modulo unit global phase biject with the real unit 2-sphere. Its second coordinate `2 Im(a conj(b))` reverses the second axis relative to FormalChem's Pauli convention in QM-10.4. The imported MIT-licensed source credits the Aristotle theorem prover (Harmonic). See [the porting record](../vendor/BrockianBlochSphere/PORTING.md) for the exact upstream file and parser edit. Human scientific review is pending.
 
+### QM-01 and QA-09 · AxQMLib measurement
+
+[AxQMLib](https://github.com/Axiomatic-AI/AxQMLib/tree/1bc3602193961227cad4f5fd3ae794fb584c05b6), Apache-2.0. These declarations use the existing pinned sources and Lake libraries. See the [porting record](../vendor/AxQMLib/PORTING.md).
+
+QM-01.16 gives the mixed-state Born probability of an orthonormal-basis outcome. QM-01.17 gives the trace expansion over the eigenvectors of a symmetric operator. Atlas QM-35 reuses the AxQMLib basis-fiber measurement and rank-one probability formula to group the mixed-state weights by distinct eigenvalues. It relates the grouped probabilities to spectral block traces and the grouped expectation to the observable trace expectation.
+
+QA-09.4 gives the trace probability for an arbitrary orthogonal projector in the binary measurement consisting of that projector and its complement. QA-09.6 verifies the projective measurement built from labeled blocks of an orthonormal basis. QA-09.7 gives the Born probability as the trace of the outcome operation for each member of a finite complete measurement family. QA-09.5 gives the normalized posterior when the probability is nonzero. For projective measurements these apply with the operation PᵢρPᵢ. The claim applies to the finite projective scope. Human scientific review is pending.
+
 ### GravityInLean · selected import
 
-[Upstream](https://github.com/flujo-app/gravity-in-lean/tree/3b816ead3db8356b670d27c81983aa645b386c39). GR-10.3 proves the time-dependent diagonal areal-chart vacuum characterization. It assumes the chart and does not construct it. The broader coordinate-independent theorem is not selected. See [porting record](../vendor/GravityInLean/PORTING.md). Human scientific review pending.
+[Upstream](https://github.com/flujo-app/gravity-in-lean/tree/3b816ead3db8356b670d27c81983aa645b386c39). GR-10.3 proves the time-dependent diagonal areal-chart vacuum characterization. GR-10.4 additionally constructs an increasing time relabelling to Schwarzschild for positive clock and radial coefficients in the exterior. The starting chart is assumed. The broader coordinate-independent theorem is not selected. See [porting record](../vendor/GravityInLean/PORTING.md). Human scientific review pending.
 
 ### LSIWindowedDoob · selected import
 
@@ -1934,7 +1948,7 @@ The Brillouin-zone integral and TKNN conductance quantization remain open.
 
 [leray-hopf v0.2.1](https://github.com/uda-lab/leray-hopf/releases/tag/v0.2.1), commit `e704400f2fb2f26b2ee7f4372c3e1ecbbc82f3dc`, Apache-2.0, upstream Lean `v4.31.0-rc2`. The admitted theorem on the periodic 3-torus assumes positive viscosity and an arbitrary divergence-free L² initial datum. One curve satisfies the homogeneous separated-variable weak formulation, the energy inequality, initial trace and energy-class conditions at all finite positive horizons. The whole-space capstone `exists_global_lerayHopf_r3` and its 51 further source files from the same commit were vendored on 2026-12-17 with owner approval and build since 2026-12-18 after porting edits (standard axioms only); they are not yet a catalogue proposition. Human scientific review pending. See the [port record](../vendor/leray-hopf/PORTING.md).
 
-### AC-12 · Borde–Guth–Vilenkin bounds in a coordinate model
+### AC-12 · Borde–Guth–Vilenkin bounds and past incompleteness
 
 AC-12.1 and AC-12.2 select the null and noncomoving timelike averaged bounds
 from the unchanged `BGV.General` module. In a real normed-space coordinate
@@ -1942,9 +1956,14 @@ model with curves defined on ℝ, the theorems rule out a uniform positive lower
 bound on average expansion over past intervals ending at one fixed time and
 starting arbitrarily early. The coordinate geodesic equation, the observer
 covector derivative, interval integrability and γ > 0 or γ > 1 are explicit
-hypotheses. The catalogue records partial coverage because the global
-Lorentzian manifold and geodesic inextendibility remain outside the
-formalization. AC-43 additionally records four finite-interval coordinate-model bounds and integral identities from the same module, with the scope explicitly limited to an arbitrary real normed space. These four declarations do not add Lorentzian geometry or global inextendibility. See the AC-43 catalogue entry for the proposition-level mapping.
+hypotheses. AC-43 additionally records four finite-interval coordinate-model bounds and integral identities from the same module. See the AC-43 catalogue entry for the proposition-level mapping.
+
+The local [AC-12.3 proof](../Coelestis/Astrophysics/BGVManifoldParent.lean)
+uses the canonical Levi–Civita connection on a time-oriented Lorentzian manifold.
+It bounds the past end of the maximal affine parameter domain of a future null
+or noncomoving unit timelike geodesic under a uniform positive lower bound on
+averaged directional expansion. The AC-12 parent passed the Linux sandbox
+comparator and retains the original coordinate-model sources.
 
 Both declarations build and use only standard axioms with the
 Atlas toolchain. Human scientific review is pending. See the
@@ -1959,7 +1978,7 @@ uses [AnalysisBase](https://github.com/Jacob24876/AnalysisBase-Public/tree/a9f03
 Both are Apache-2.0, Lean v4.29.1. Counts below exclude Mathlib. Atlas retains the full 822-module closure, including both re-exports.
 See the [747 proof-side files](../vendor/LandauDamping/PORTING.md) and
 [75 analysis dependencies](../vendor/AnalysisBase/PORTING.md). Both retain the upstream module layout. The linked porting records list local Lean and Mathlib compatibility changes.
-The selected theorem is indexed as PL-16.1 with partial coverage of PL-16. The
+The selected upstream theorem remains indexed as PL-16.1. The
 [admission module](../CoelestisImports/Admissions/PL_16.lean) includes this closure in
 the default import build. On 2026-12-18 the targeted
 `lake build +LandauDamping.Book.PublicAssembly.IndependentTheorem` succeeded in Atlas.
@@ -1973,6 +1992,12 @@ perturbations with finite Gevrey bounds for `1/3 < s < 1`. It proves existence
 for forward time, uniqueness within the prescribed physical competitor class,
 a weighted Fourier field bound, and scattering of the profile in the
 free-transport frame. Human scientific review remains pending.
+
+The local [PL-16.2 proof](../Coelestis/Plasma/NonlinearLandauDampingLowOrderParent.lean)
+proves forward existence, same-data uniqueness, physical electric-field decay and
+Gevrey scattering at the printed moment and classical competitor orders. The
+competitor class requires classical phase-space slices. The PL-16 parent passed
+the Linux sandbox comparator and retains the original upstream proof and pin.
 
 | Entry under LandauDamping.Book | LandauDamping | AnalysisBase | Scope |
 |---|---:|---:|---|
@@ -2011,7 +2036,7 @@ convergence corollary for MD-05 and continuous-time chains are not covered. Huma
 
 [csd-lean4](https://github.com/zblore/csd-lean4/tree/b958212a9c0a24d51d1e02753477ed8f9d6437e5), Apache-2.0, upstream v4.33.0, the pin already vendored for QA-24. Unchanged files, no porting edits. See the vendored [PORTING.md](../vendor/CSDDamping/PORTING.md).
 
-QI-140.1–QI-140.3 select three declarations from the Mathlib-only modules `CsdLean4.Mathlib.QuantumInfo.Register`, `.Fourier` and `.PhaseEstimation`, now roots of the `CSDDamping` Lake library. On a T-level counting register the inverse quantum Fourier transform sends the phase state of an exact phase j₀/T to |j₀⟩, so j₀ is read out with probability 1; for an arbitrary real phase the nearest counting index is read out with probability at least 4/π². The controlled-U phase kickback, the T = 2^t specialisation and success amplification are not covered. Human scientific review pending.
+QI-140.1–QI-140.3 select three declarations from the Mathlib-only modules `CsdLean4.Mathlib.QuantumInfo.Register`, `.Fourier` and `.PhaseEstimation`, now roots of the `CSDDamping` Lake library. On a T-level counting register the inverse quantum Fourier transform sends the phase state of an exact phase j₀/T to |j₀⟩, so j₀ is read out with probability 1; for an arbitrary real phase the nearest counting index is read out with probability at least 4/π². The readout theorem takes the exact Fourier column as its input, for every T ≥ 1. Atlas QI-141 supplies scalar eigenvector kickback and the identification with the separately defined real-phase state when T = 2^t. The joint controlled-U circuit, non-dyadic kickback, and success amplification are outside these results. Human scientific review pending.
 
 ### CG-20 · CslibForest
 
@@ -2254,9 +2279,9 @@ hypotheses and conclusions have been compared line by line.
 | `NE-08` | Ripple CTMC; CrooksJarzynskiLean | Keep Ripple for the finite-generator Kolmogorov propositions. Keep CrooksJarzynskiLean for path-law, concatenation and reversal propositions. No duplicate theorem has been established. |
 | `QD-01` | lean_dft; fqchem | Keep the first three bounded-family propagator results from lean_dft. Keep the FQChem unitary-evolution result as a distinct differentiable-group formulation until the domains are matched. |
 | `DF-02` | FormalChem; lean_dft | Keep the finite constrained-search result from FormalChem and the lattice Hohenberg–Kohn results from lean_dft. The counterexamples remain separate propositions. |
-| `SM-01` | FormalChem; lean_dft | Keep FormalChem's classical Boltzmann identities and lean_dft's finite quantum Gibbs package. They are complementary scopes. |
+| `SM-01` | FormalChem, lean_dft | FormalChem supplies the classical ensemble (.1–.2), the finite Gibbs inequality and equality criterion (.13–.14), and the entropy and Helmholtz identities (.15–.16). The finite quantum Gibbs results (.3–.12) come from lean_dft. |
 | `SM-02` | lean_dft; LeanCondensedMatter; RegisterGravity | Keep the quantum finite-dimensional variational results and the Shannon maximum-entropy result separate. The RegisterGravity entry is not a replacement for the operator formulation. |
-| `SM-03` | FormalChem; lean_dft | Compare the classical heat-capacity identity with the finite quantum fluctuation identity before considering a split or merge. |
+| `SM-03` | FormalChem, lean_dft | FormalChem supplies the static identities (.1–.5), including the slope of log Z and the sign and zero criterion for heat capacity. See RS-05 and RS-07 for the dynamical spectral results from lean_dft. |
 | `SM-10` | LeanCondensedMatter; lean_dft | Keep the spectral and trace formulations as separate propositions. They share a theorem family but not an identical contract. |
 | `SS-02` | wallpaper-groups; crystallographic-restriction; LeanCondensedMatter | Keep the planar classification, general integral-matrix restriction, and atomic-configuration corollary distinct. |
 | `EA-17` | lean-mechanics; LeanSolid | Keep the smooth compact-support and Sobolev-domain inequalities as separate scope levels. |
@@ -2472,6 +2497,10 @@ porting edits. CM-25 admits the two Darboux declarations mapped in the catalogue
 remain unadmitted and are owned by GPT-6.2 Sol medium. The three CP-17 Probability files keep their
 earlier pin and still build. Per-file pins and edits are recorded in `vendor/TauCeti/PORTING.md`.
 
+The EL-29 ray-flow extension and the Dobrushin uniqueness proof import TauCeti and GibbsMeasure
+together. The TauCeti port adds the suffix `_tauCeti` to three hyperbolic-function lemmas to
+distinguish them from the GibbsMeasure declarations. See the [joint import record](../vendor/TauCeti/PORTING.md#joint-imports-with-gibbsmeasure-2026-12-26).
+
 ### Admission documentation reconciliation · 2026-12-21
 
 The following admission anchors were compiled directly with the Atlas toolchain
@@ -2550,8 +2579,9 @@ Linux sandbox comparator verification remain pending for all of them.
 - **SS-48 · wallpaper-groups Bieberbach plane theorem.**
   `CoelestisImports/Admissions/SS_48.lean` exposes `WallpaperGroups.Geometry.TranslationLatticeRecovery`
   and its `GeometricToStrong` dependencies. The selected scope is the two-dimensional point-group,
-  finite-index translation subgroup and full-rank translation-lattice results. Higher-dimensional
-  Bieberbach theorems are not covered. The source record is in `vendor/wallpaper-groups/PORTING.md`.
+  finite-index translation subgroup and full-rank translation-lattice results. The catalogue
+  records this planar scope as a complete upstream import. The arbitrary-dimensional commutator
+  draft is tracked separately while the higher-dimensional theorem remains open in Atlas. The source record is in `vendor/wallpaper-groups/PORTING.md`.
 
 All 17 wrappers in this reconciliation compiled in isolation during the maintenance pass after
 materializing the required vendor `.olean` files. This is a local targeted-build result only.

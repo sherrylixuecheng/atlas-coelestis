@@ -31,8 +31,11 @@ ODE `Y = ηY' - 4Y''''`); the envelope on the time ball `(t/2, 3t/2)` is
 Not covered: uniqueness outside the stated finite-energy class; the nonlinear
 (large-slope) groove; evaporation-condensation (t^(1/2)) and volume-diffusion (t^(1/3))
 grooving; anisotropic surface energy.
-Catalogue ids: MK-22.2–MK-22.6. Written by Claude Opus 5.5 medium; MK-22.6 is a thin wrapper of
-`groove_solution_exists` (`GrooveExistence`, GPT-6.2 Sol medium).
+Catalogue ids: MK-22.2–MK-22.6. Written by Claude Opus 5.5 medium; The existence proof is by GPT-6.2 Sol medium.
+
+| Proposition | Declaration | Module |
+| --- | --- | --- |
+| MK-22.6 | `groove_solution_exists` | `GrooveExistence` |
 -/
 
 set_option autoImplicit false
@@ -83,13 +86,6 @@ theorem groove_self_similar_unique {B : ℝ} (hB : 0 < B) (s : ℝ) :
 theorem groove_energy_class_self_similar {B s : ℝ} (hB : 0 < B) {g : ℝ → ℝ → ℝ}
     (hg : GrooveEnergyClass B s g) (c t x : ℝ) (hc : 0 < c) (ht : 0 < t) (hx : 0 < x) :
     g (c ^ 4 * t) (c * x) = c * g t x := by
-  sorry
-
-/-- MK-22.6. For every `B > 0` and every root slope `s` the linearized half-line groove problem
-has a solution (`GrooveSolution`). Wrapper of `groove_solution_exists` (`GrooveExistence`,
-proof by GPT-6.2 Sol medium), formerly MK-22.1. -/
-theorem gsu_groove_solution_exists {B : ℝ} (hB : 0 < B) (s : ℝ) :
-    ∃ h : ℝ → ℝ → ℝ, GrooveSolution B s h := by
   sorry
 
 end Coelestis.Microstructure

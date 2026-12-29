@@ -1,9 +1,13 @@
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import LeanCondensedMatter.Models.Heisenberg.SpinWaveSpectrum
 import LeanCondensedMatter.Models.Heisenberg.QuadraticMagnonFourier
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import Stoodfast.Materials.BlochSpinWave
 
 /-!
 # MR-09 · Spin waves: ferromagnetic magnon dispersion and the Bloch T^{3/2} law (statement)
@@ -322,5 +326,208 @@ theorem lintegral_blochIntegrand_lt_top :
     have h := hball.union hout
     rwa [Set.union_compl_self, integrableOn_univ] at h
   exact hint.lintegral_lt_top
+
+/-! ## MR-09 restore: Bloch's constant and the link to the radial magnon density
+
+Added 2026-12-25 by Claude Opus 5.5 medium. Expanding `1/(e^{|q|²} − 1) = Σ_{n≥1} e^{−n|q|²}`
+(a.e., monotone convergence) and integrating the Gaussians over ℝ³ gives Bloch's constant
+`C = π^{3/2} ζ(3/2)`. With the scaling MR-09.6 this identifies `(2π)⁻³ ∫_{ℝ³}` with the vendored
+radial density `magnonDensity D kT 0` (MR-09.9 at zero gap) and with the zero-field deficit
+MR-09.10. The identification is by value: both sides are computed, the polar-coordinate change of
+variables itself is not formalized. -/
+
+section MR09Restore
+
+open Real
+
+/-- Geometric series for the Bose factor: for `x > 0`,
+`1/(eˣ − 1) = Σ_{n ≥ 0} e^{−(n+1)x}`. -/
+private lemma bose_hasSum {x : ℝ} (hx : 0 < x) :
+    HasSum (fun n : ℕ => Real.exp (-(((n : ℝ) + 1) * x))) (1 / (Real.exp x - 1)) := by
+  have hr : Real.exp (-x) < 1 := Real.exp_lt_one_iff.2 (by linarith)
+  have hgeo := (hasSum_geometric_of_lt_one (Real.exp_pos (-x)).le hr).mul_left (Real.exp (-x))
+  have h1 : 1 < Real.exp x := Real.one_lt_exp_iff.2 hx
+  have hval : Real.exp (-x) * (1 - Real.exp (-x))⁻¹ = 1 / (Real.exp x - 1) := by
+    rw [Real.exp_neg]
+    have : (1 : ℝ) - (Real.exp x)⁻¹ ≠ 0 := by
+      have : (Real.exp x)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
+      linarith
+    have : Real.exp x - 1 ≠ 0 := by linarith
+    field_simp
+  rw [← hval]
+  convert hgeo using 1
+  funext n
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
+  congr 1
+  ring
+
+private lemma gaussian_three {b : ℝ} (hb : 0 < b) :
+    ∫ q : EuclideanSpace ℝ (Fin 3), Real.exp (-b * ‖q‖ ^ 2) = (π / b) ^ ((3 : ℝ) / 2) := by
+  rw [GaussianFourier.integral_rexp_neg_mul_sq_norm hb]
+  simp
+
+/-- **Bloch's constant.** `C = ∫_{ℝ³} dq/(e^{|q|²} − 1) = π^{3/2} ζ(3/2)`. -/
+theorem integral_blochIntegrand_one :
+    ∫ q, blochIntegrand 1 1 q = π ^ ((3 : ℝ) / 2) * (riemannZeta (3 / 2)).re := by
+  set g : ℕ → EuclideanSpace ℝ (Fin 3) → ℝ :=
+    fun n q => Real.exp (-(((n : ℝ) + 1) * ‖q‖ ^ 2)) with hg
+  have hgint : ∀ n : ℕ, ∫ q, g n q = π ^ ((3 : ℝ) / 2) *
+      (1 / ((n : ℝ) + 1) ^ ((3 : ℝ) / 2)) := by
+    intro n
+    have h := gaussian_three (b := (n : ℝ) + 1) (by positivity)
+    simp only [neg_mul] at h
+    simp only [hg]
+    rw [h, Real.div_rpow pi_pos.le (by positivity)]
+    ring
+  have hgpos : ∀ n : ℕ, Integrable (g n) := by
+    intro n
+    refine Integrable.of_integral_ne_zero ?_
+    rw [hgint]
+    have : 0 < (π ^ ((3 : ℝ) / 2) * (1 / ((n : ℝ) + 1) ^ ((3 : ℝ) / 2))) := by positivity
+    exact this.ne'
+  -- the integrand is the a.e. sum of the Gaussians
+  have hae : ∀ᵐ q : EuclideanSpace ℝ (Fin 3), ENNReal.ofReal (blochIntegrand 1 1 q) =
+      ∑' n, ENNReal.ofReal (g n q) := by
+    have hne : ({0}ᶜ : Set (EuclideanSpace ℝ (Fin 3))) ∈ ae volume :=
+      compl_mem_ae_iff.mpr (measure_singleton 0)
+    filter_upwards [hne] with q hq
+    have hq0 : q ≠ 0 := hq
+    have hq2 : 0 < ‖q‖ ^ 2 := by positivity
+    have hs := bose_hasSum hq2
+    rw [← ENNReal.ofReal_tsum_of_nonneg (f := fun n => g n q) (fun n => (Real.exp_pos _).le)
+      hs.summable]
+    congr 1
+    simp only [hg]
+    rw [hs.tsum_eq]
+    simp [blochIntegrand]
+  have hl : ∫⁻ q, ENNReal.ofReal (blochIntegrand 1 1 q) =
+      ENNReal.ofReal (π ^ ((3 : ℝ) / 2) * ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ ((3 : ℝ) / 2)) := by
+    rw [lintegral_congr_ae hae, lintegral_tsum (fun n => by
+      simp only [hg]; fun_prop)]
+    have hterm : ∀ n : ℕ, ∫⁻ q, ENNReal.ofReal (g n q) =
+        ENNReal.ofReal (π ^ ((3 : ℝ) / 2) * (1 / ((n : ℝ) + 1) ^ ((3 : ℝ) / 2))) := by
+      intro n
+      rw [← hgint n, ofReal_integral_eq_lintegral_ofReal (hgpos n)
+        (ae_of_all _ fun q => (Real.exp_pos _).le)]
+    simp only [hterm]
+    rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => by positivity)
+      ((Stoodfast.Materials.BlochSpinWave.summable_inv_succ_rpow).mul_left _), tsum_mul_left]
+  have hnn : 0 ≤ᵐ[volume] blochIntegrand 1 1 := ae_of_all _ fun q => by
+    simp only [Pi.zero_apply, blochIntegrand, one_mul, div_one]
+    have : 0 ≤ Real.exp (‖q‖ ^ 2) - 1 := by
+      have := Real.add_one_le_exp (‖q‖ ^ 2); nlinarith [sq_nonneg ‖q‖]
+    positivity
+  have hmeas : AEStronglyMeasurable (blochIntegrand 1 1) := by
+    have : Measurable (blochIntegrand 1 1) := by unfold blochIntegrand; fun_prop
+    exact this.aestronglyMeasurable
+  rw [integral_eq_lintegral_of_nonneg_ae hnn hmeas, hl, ENNReal.toReal_ofReal (by
+    have : 0 ≤ ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ ((3 : ℝ) / 2) := tsum_nonneg (fun n => by positivity)
+    positivity), Stoodfast.Materials.BlochSpinWave.tsum_eq_zeta_three_halves]
+
+/-- **Bloch integral with its constant.** For `D, kT > 0`,
+`∫_{ℝ³} d³k/(e^{D k²/kT} − 1) = (kT/D)^{3/2} π^{3/2} ζ(3/2)`. -/
+theorem integral_blochIntegrand_eq {D kT : ℝ} (hD : 0 < D) (hT : 0 < kT) :
+    ∫ k, blochIntegrand D kT k =
+      (kT / D) ^ ((3 : ℝ) / 2) * (π ^ ((3 : ℝ) / 2) * (riemannZeta (3 / 2)).re) := by
+  rw [integral_bloch_scaling hD hT, integral_blochIntegrand_one]
+
+/-- **Spherical reduction, in value.** The ℝ³ Bloch integral divided by `(2π)³` equals the vendored
+radial magnon density at zero gap:
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D k²/kT} − 1) = (1/(2π²)) ∫₀^∞ q² dq/(e^{D q²/kT} − 1)`. -/
+theorem integral_blochIntegrand_eq_magnonDensity {D kT : ℝ} (hD : 0 < D) (hT : 0 < kT) :
+    1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D kT k =
+      Stoodfast.Materials.BlochSpinWave.magnonDensity D kT 0 := by
+  rw [Stoodfast.Materials.BlochSpinWave.magnonDensity_eq hD hT le_rfl,
+    integral_blochIntegrand_eq hD hT, Stoodfast.Materials.BlochSpinWave.polylog]
+  simp only [zero_div, neg_zero, Real.exp_zero, one_pow]
+  rw [Stoodfast.Materials.BlochSpinWave.tsum_eq_zeta_three_halves]
+  have hk : (kT / (4 * π * D)) ^ ((3 : ℝ) / 2) =
+      (kT / D) ^ ((3 : ℝ) / 2) / (4 * π) ^ ((3 : ℝ) / 2) := by
+    rw [show kT / (4 * π * D) = (kT / D) / (4 * π) by field_simp,
+      Real.div_rpow (by positivity) (by positivity)]
+  rw [hk, Stoodfast.Physics.StatMech.FermiGas.rpow_three_halves (by positivity : (0 : ℝ) ≤ 4 * π),
+    Stoodfast.Physics.StatMech.FermiGas.rpow_three_halves pi_pos.le]
+  have hs : Real.sqrt (4 * π) = 2 * Real.sqrt π := by
+    rw [Real.sqrt_mul (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  rw [hs]
+  have hsp : 0 < Real.sqrt π := Real.sqrt_pos.2 pi_pos
+  have hsp2 : Real.sqrt π ^ 2 = π := Real.sq_sqrt pi_pos.le
+  have hpi : π ≠ 0 := pi_pos.ne'
+  field_simp
+  rw [hsp2]
+  ring
+
+/-- **Bloch `T^{3/2}` law from the ℝ³ integral.** `g μ_B` times the magnon density
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D k²/k_BT} − 1)` is the vendored zero-field deficit
+`g μ_B ζ(3/2) (k_BT/(4πD))^{3/2}` (MR-09.10). -/
+theorem bloch_deficit_of_integral {g e hbar m_e k_B T D : ℝ} (hD : 0 < D) (hk : 0 < k_B)
+    (hT : 0 < T) :
+    g * (e * hbar / (2 * m_e)) * (1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D (k_B * T) k) =
+      g * e * hbar / (2 * m_e) * (riemannZeta (3 / 2)).re *
+        (k_B * T / (4 * π * D)) ^ ((3 : ℝ) / 2) := by
+  rw [integral_blochIntegrand_eq_magnonDensity hD (by positivity),
+    ← Stoodfast.Materials.BlochSpinWave.deficit_zero_field]
+  have h := Stoodfast.Materials.BlochSpinWave.deficit_eq (g := g) (e := e) (hbar := hbar)
+    (m_e := m_e) (B := 0) hD hk hT (by simp)
+  simpa using h
+
+end MR09Restore
+
+-- ==== appended: R-POOL-4 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## MR-09.15–MR-09.17 · Spherical reduction: `C = π^{3/2} ζ(3/2)`
+
+The radial-integration formula `∫_{ℝ³} f(‖q‖) dq = 3 · vol(B₁) · ∫₀^∞ y² f(y) dy` (Mathlib's
+`integral_fun_norm_addHaar`, with `vol(B₁) = 4π/3`) turns Bloch's integral over `ℝ³` into the
+radial form evaluated in the vendored `Stoodfast.Materials.BlochSpinWave.magnonDensity_eq`
+(MR-09.9). This connects MR-09.6–MR-09.8 to MR-09.9–MR-09.10: the magnon density per volume
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{Dk²/kT} − 1)` equals the vendored radial `magnonDensity D kT 0` and is
+`ζ(3/2) (kT/(4πD))^{3/2}`, and Bloch's constant is `C = π^{3/2} ζ(3/2)`. -/
+
+section BlochConstant
+
+open Real
+
+/-- **Spherical reduction (MR-09.15).** The magnon density per volume
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D‖k‖²/kT} − 1)` equals the vendored radial form `magnonDensity D kT 0`
+(for all real `D`, `kT`: both sides are Bochner integrals, `0` when not integrable). -/
+theorem bloch_integral_eq_magnonDensity (D kT : ℝ) :
+    1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D kT k =
+      Stoodfast.Materials.BlochSpinWave.magnonDensity D kT 0 := by
+  have hrad : ∀ k : EuclideanSpace ℝ (Fin 3), blochIntegrand D kT k =
+      (fun y : ℝ => 1 / (Real.exp (D * y ^ 2 / kT) - 1)) ‖k‖ := fun _ => rfl
+  simp_rw [hrad]
+  rw [integral_fun_norm_addHaar volume (fun y : ℝ => 1 / (Real.exp (D * y ^ 2 / kT) - 1)),
+    finrank_euclideanSpace_fin, Measure.real, EuclideanSpace.volume_ball_fin_three,
+    Stoodfast.Materials.BlochSpinWave.magnonDensity]
+  have hI : ∫ y in Set.Ioi (0 : ℝ), y ^ (3 - 1) • (1 / (Real.exp (D * y ^ 2 / kT) - 1)) =
+      ∫ y in Set.Ioi (0 : ℝ), y ^ 2 / (Real.exp ((D * y ^ 2 + 0) / kT) - 1) := by
+    refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun y _ => ?_
+    simp only [smul_eq_mul, add_zero]
+    norm_num
+    ring
+  rw [hI]
+  generalize (∫ y in Set.Ioi (0 : ℝ), y ^ 2 / (Real.exp ((D * y ^ 2 + 0) / kT) - 1)) = J
+  have hπ : (0 : ℝ) < π := Real.pi_pos
+  rw [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal zero_le_one,
+    ENNReal.toReal_ofReal (by positivity)]
+  simp only [nsmul_eq_mul, smul_eq_mul, one_pow, one_mul]
+  field_simp
+  ring
+
+/-- **Bloch density (MR-09.16).** For `D, kT > 0`,
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D‖k‖²/kT} − 1) = ζ(3/2) (kT/(4πD))^{3/2}`. -/
+theorem bloch_magnonDensity_zeta {D kT : ℝ} (hD : 0 < D) (hT : 0 < kT) :
+    1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D kT k =
+      (riemannZeta (3 / 2)).re * (kT / (4 * π * D)) ^ ((3 : ℝ) / 2) := by
+  rw [bloch_integral_eq_magnonDensity D kT,
+    Stoodfast.Materials.BlochSpinWave.magnonDensity_eq hD hT le_rfl,
+    Stoodfast.Materials.BlochSpinWave.polylog]
+  simp only [zero_div, neg_zero, Real.exp_zero, one_pow]
+  rw [Stoodfast.Materials.BlochSpinWave.tsum_eq_zeta_three_halves]
+  ring
+
+end BlochConstant
 
 end Coelestis.MaterialsResponse

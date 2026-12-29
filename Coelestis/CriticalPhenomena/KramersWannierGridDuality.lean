@@ -1,3 +1,4 @@
+import CoelestisShared.CriticalPhenomena.KramersWannierGrid
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fintype.Option
@@ -6,6 +7,11 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Tactic
 import Coelestis.CriticalPhenomena.KramersWannier
 import Coelestis.CriticalPhenomena.IsingJointLimit
 
@@ -53,10 +59,15 @@ including the outer one).
    coupling `K_c`, then `K_c = K_c*`, i.e. `sinh 2K_c = 1`, `K_c = ½ log(1 + √2)`. The versions
    with an assumed limit (`hLim`) are kept alongside the unconditional ones.
 
-**Not covered.** The existence of a phase transition, i.e. of any point where `f` is not `C^k`,
-and the uniqueness of such a point are not proved (hypothesis `hSing` of the last step; this is
-the classical Kramers–Wannier argument). Fields, anisotropic couplings and other lattices are not
-treated; the limit is taken along square boxes.
+6. With the Onsager integral or the finite-width transfer spectrum as input, the pressure
+   fails to be `C²` exactly at the self-dual point. Away from this point the dispersion is
+   smooth on the compact momentum interval. At the point, the excess over the smooth log
+   term has a local minimum. A quadratic upper bound there would contradict a logarithmic
+   lower bound from the low-momentum modes.
+
+**Scope.** The classical Kramers–Wannier argument uses `hSing` for arbitrary `k`. The separate
+Onsager argument for `k = 2` still requires the finite-width spectral identity. Fields,
+anisotropic couplings and other lattices are outside the scope.
 
 Catalogue id: CP-04. Written by Claude Opus 5.5 medium.
 -/
@@ -66,9 +77,6 @@ set_option autoImplicit false
 open Finset Filter Topology
 
 namespace Coelestis.CriticalPhenomena
-
-/-- The Ising spin `(−1)^x ∈ {1, −1}` of a `ZMod 2` variable. -/
-def kwSpin (x : ZMod 2) : ℝ := if x = 0 then 1 else -1
 
 private theorem zmod2_cases (x : ZMod 2) : x = 0 ∨ x = 1 := by revert x; decide
 
@@ -105,31 +113,6 @@ private theorem spin_mul_spin_eq (a b : ZMod 2) :
 
 variable {V E F : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
   [Fintype F] [DecidableEq F]
-
-/-- Degree of `v` in the edge set `A`; each edge `e` joins `src e` and `tgt e`. -/
-def edgeDegree (src tgt : E → V) (A : Finset E) (v : V) : ℕ :=
-  (A.filter fun e => src e = v).card + (A.filter fun e => tgt e = v).card
-
-/-- An even edge set (even subgraph): every vertex has even degree. -/
-def IsEvenEdgeSet (src tgt : E → V) (A : Finset E) : Prop :=
-  ∀ v, Even (edgeDegree src tgt A v)
-
-/-- Evenness of an edge set is decidable. -/
-instance decidablePredIsEvenEdgeSet (src tgt : E → V) :
-    DecidablePred (IsEvenEdgeSet src tgt) := fun A => by
-  unfold IsEvenEdgeSet; infer_instance
-
-/-- The even subgraphs of the multigraph `(V, E, src, tgt)`. -/
-def evenEdgeSets (src tgt : E → V) : Finset (Finset E) :=
-  (univ : Finset E).powerset.filter (IsEvenEdgeSet src tgt)
-
-/-- Zero-field Ising partition function `Σ_σ exp(K Σ_e σ_{src e} σ_{tgt e})`. -/
-noncomputable def multigraphIsingPartition (src tgt : E → V) (K : ℝ) : ℝ :=
-  ∑ σ : V → ZMod 2, Real.exp (K * ∑ e, kwSpin (σ (src e)) * kwSpin (σ (tgt e)))
-
-/-- Edges whose two ends carry different spins. -/
-def disagreeEdges (src tgt : E → V) (σ : V → ZMod 2) : Finset E :=
-  univ.filter fun e => σ (src e) ≠ σ (tgt e)
 
 private theorem mem_disagreeEdges (src tgt : E → V) (σ : V → ZMod 2) (e : E) :
     e ∈ disagreeEdges src tgt σ ↔ σ (src e) ≠ σ (tgt e) := by
@@ -280,39 +263,6 @@ theorem multigraphIsingPartition_duality_of_bijection (src tgt : E → V) (fa fb
 section Grid
 
 variable (m n : ℕ)
-
-/-- Vertices `(i, j)`, `0 ≤ i ≤ m`, `0 ≤ j ≤ n`, of the square grid. -/
-abbrev SqGridVertex := Fin (m + 1) × Fin (n + 1)
-/-- Horizontal edges `(i, j)–(i+1, j)` (left summand) and vertical edges `(i, j)–(i, j+1)`. -/
-abbrev SqGridEdge := (Fin m × Fin (n + 1)) ⊕ (Fin (m + 1) × Fin n)
-/-- Faces of the grid: unit squares `some (i, j)` with lower-left corner `(i, j)`, and the
-outer face `none`. -/
-abbrev SqGridFace := Option (Fin m × Fin n)
-
-/-- Left or lower endpoint of a grid edge. -/
-def sqGridSrc : SqGridEdge m n → SqGridVertex m n
-  | .inl p => (p.1.castSucc, p.2)
-  | .inr p => (p.1, p.2.castSucc)
-
-/-- Right or upper endpoint of a grid edge. -/
-def sqGridTgt : SqGridEdge m n → SqGridVertex m n
-  | .inl p => (p.1.succ, p.2)
-  | .inr p => (p.1, p.2.succ)
-
-/-- The face whose upper-right corner is the vertex `(x, y)`; `none` is the outer face. -/
-def sqFaceAt : ℕ → ℕ → SqGridFace m n
-  | x + 1, y + 1 => if h : x < m ∧ y < n then some (⟨x, h.1⟩, ⟨y, h.2⟩) else none
-  | _, _ => none
-
-/-- Face below a horizontal edge, or to the left of a vertical edge. -/
-def sqGridFaceA : SqGridEdge m n → SqGridFace m n
-  | .inl p => sqFaceAt m n ((p.1 : ℕ) + 1) p.2
-  | .inr p => sqFaceAt m n p.1 ((p.2 : ℕ) + 1)
-
-/-- Face above a horizontal edge, or to the right of a vertical edge. -/
-def sqGridFaceB : SqGridEdge m n → SqGridFace m n
-  | .inl p => sqFaceAt m n ((p.1 : ℕ) + 1) ((p.2 : ℕ) + 1)
-  | .inr p => sqFaceAt m n ((p.1 : ℕ) + 1) ((p.2 : ℕ) + 1)
 
 /-- Indicator of the horizontal edge from `(x - 1, y)` to `(x, y)` (zero off the grid). -/
 private def hX (A : Finset (SqGridEdge m n)) : ℕ → ℕ → ZMod 2
@@ -916,12 +866,6 @@ theorem sqGrid_unique_singularity_eq_criticalCoupling (f : ℝ → ℝ) {k : Wit
 
 /-! ### Existence of the thermodynamic limit -/
 
-/-- Free energy per site of the square grids: the limit of `log Z_{N×N}(K) / (N+1)²`
-(its existence is `sqGrid_tendsto_freeEnergy`). -/
-noncomputable def sqGridFreeEnergy (K : ℝ) : ℝ :=
-  limUnder atTop (fun N : ℕ =>
-    Real.log (multigraphIsingPartition (sqGridSrc N N) (sqGridTgt N N) K) / ((N : ℝ) + 1) ^ 2)
-
 section TorusComparison
 
 open CondensedMatter (IsingModel)
@@ -992,7 +936,7 @@ private theorem abs_torus_energy_sub_le (N : ℕ) (σ : Fin (N + 1) → Fin (N +
         push_cast; ring
 
 /-- Free and periodic boundary conditions change `log Z` by at most `2(N+1)|K|`. -/
-private theorem abs_log_torus_sub_grid (N : ℕ) (K : ℝ) :
+theorem abs_log_torus_sub_grid (N : ℕ) (K : ℝ) :
     |Real.log (isingTorusPartition N N K) -
       Real.log (multigraphIsingPartition (sqGridSrc N N) (sqGridTgt N N) K)| ≤
       2 * ((N : ℝ) + 1) * |K| := by
@@ -1261,5 +1205,268 @@ theorem sqGridFreeEnergy_unique_singularity_eq_criticalCoupling {k : WithTop ℕ
     Kc = criticalCoupling ∧ Real.sinh (2 * Kc) = 1 :=
   sqGrid_unique_singularity_eq_criticalCoupling sqGridFreeEnergy
     (fun K _ => sqGrid_tendsto_freeEnergy K) hKc hSing
+
+open Set MeasureTheory
+
+private theorem kw_quadratic_bound {f : ℝ → ℝ} {c : ℝ}
+    (hf : ContDiffAt ℝ 2 f c) (hm : IsLocalMin f c) :
+    ∃ C : ℝ, ∀ᶠ x in 𝓝[>] c, f x - f c ≤ C * (x - c) ^ 2 := by
+  have hd : ContDiffAt ℝ 1 (deriv f) c := hf.derivWithin (by norm_num)
+  let C := |deriv (deriv f) c| + 1
+  have hC : 0 < C := by unfold C; positivity
+  have hs := (hasDerivAt_iff_tendsto_slope.mp
+    (hd.differentiableAt (by norm_num)).hasDerivAt).eventually
+      (gt_mem_nhds (show deriv (deriv f) c < C by unfold C; linarith [le_abs_self (deriv (deriv f) c)]))
+  have hright : ∀ᶠ x in 𝓝[>] c, ContDiffAt ℝ 2 f x ∧ slope (deriv f) c x < C :=
+    (hf.eventually (by norm_num)).filter_mono nhdsWithin_le_nhds |>.and
+      (hs.filter_mono (nhdsWithin_mono _ fun _ hz => ne_of_gt hz))
+  obtain ⟨b, hb, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp hright
+  refine ⟨C, ?_⟩
+  filter_upwards [Ioo_mem_nhdsGT hb] with x hx
+  have hCont : ContinuousOn f (Icc c x) := by
+    intro y hy
+    rcases hy.1.eq_or_lt with he | hlt
+    · subst y; exact hf.continuousAt.continuousWithinAt
+    · exact (hsub ⟨hlt, hy.2.trans_lt hx.2⟩).1.continuousAt.continuousWithinAt
+  obtain ⟨y, hy, he⟩ := exists_deriv_eq_slope f hx.1 hCont fun z hz =>
+    ((hsub ⟨hz.1, hz.2.trans hx.2⟩).1.differentiableAt (by norm_num)).differentiableWithinAt
+  have hy' := (hsub ⟨hy.1, hy.2.trans hx.2⟩).2
+  rw [slope_def_field, hm.deriv_eq_zero, sub_zero, div_lt_iff₀ (sub_pos.mpr hy.1)] at hy'
+  have hle : (f x - f c) / (x - c) ≤ C * (x - c) :=
+    he ▸ hy'.le.trans (mul_le_mul_of_nonneg_left (by linarith [hy.2]) hC.le)
+  rw [div_le_iff₀ (sub_pos.mpr hx.1)] at hle
+  nlinarith
+
+private theorem kw_dispersion_increment {d t : ℝ} (hd : 0 < d) (ht : 0 < t)
+    (ht' : t ≤ 1 / 2) (hdt : d ≤ t ^ 2) :
+    d / (16 * t) ≤ Real.arcosh (2 + d - Real.cos (2 * Real.pi * t)) -
+      Real.arcosh (2 - Real.cos (2 * Real.pi * t)) := by
+  let a := 2 - Real.cos (2 * Real.pi * t)
+  have ha : 1 ≤ a := by unfold a; linarith [Real.cos_le_one (2 * Real.pi * t)]
+  have hcont : ContinuousOn Real.arcosh (Icc a (a + d)) :=
+    Real.continuousOn_arcosh.mono fun _ hx => ha.trans hx.1
+  obtain ⟨y, hy, he⟩ := exists_hasDerivAt_eq_slope Real.arcosh
+    (fun x => (Real.sqrt (x ^ 2 - 1))⁻¹) (by linarith : a < a + d) hcont
+    (fun _ hx => Real.hasDerivAt_arcosh (ha.trans_lt hx.1))
+  have hy1 : 1 < y := ha.trans_lt hy.1
+  have hy2 : y ≤ 4 := by
+    unfold a at hy
+    nlinarith [Real.neg_one_le_cos (2 * Real.pi * t), hy.2]
+  have hp : 0 < Real.pi := Real.pi_pos
+  have hcos := Real.one_sub_sq_div_two_le_cos (x := 2 * Real.pi * t)
+  have hpi : (2 * Real.pi * t) ^ 2 ≤ (8 * t) ^ 2 := by
+    apply pow_le_pow_left₀ (by positivity)
+    nlinarith [Real.pi_lt_four]
+  have hy3 : y - 1 ≤ 33 * t ^ 2 := by unfold a at hy; linarith [hy.2]
+  have hs : Real.sqrt (y ^ 2 - 1) ≤ 16 * t := by
+    rw [Real.sqrt_le_iff]
+    constructor
+    · positivity
+    · nlinarith [mul_le_mul hy3 (show y + 1 ≤ 5 by linarith) (by linarith)
+        (show 0 ≤ 33 * t ^ 2 by positivity)]
+  have hpos : 0 < Real.sqrt (y ^ 2 - 1) := Real.sqrt_pos.mpr (by nlinarith)
+  have hle := one_div_le_one_div_of_le hpos hs
+  rw [one_div, one_div, he, add_sub_cancel_left] at hle
+  rw [le_div_iff₀ hd] at hle
+  rw [div_eq_mul_inv, mul_comm d]
+  simpa only [a, sub_add_eq_add_sub] using hle
+
+private theorem kw_integral_increment {d δ : ℝ} (hd : 0 < d) (hδ : 0 < δ)
+    (hδ' : δ < 1 / 2) (hsmall : d ≤ δ ^ 2) :
+    d / 16 * Real.log ((1 / 2) / δ) ≤
+      (∫ t in (0 : ℝ)..1, Real.arcosh (2 + d - Real.cos (2 * Real.pi * t))) -
+      (∫ t in (0 : ℝ)..1, Real.arcosh (2 - Real.cos (2 * Real.pi * t))) := by
+  let g (x t : ℝ) := Real.arcosh (2 + x - Real.cos (2 * Real.pi * t))
+  have hc (x : ℝ) (hx : 0 ≤ x) : Continuous (g x) :=
+    Real.continuousOn_arcosh.comp_continuous (by fun_prop) fun t => by
+      change 1 ≤ 2 + x - Real.cos (2 * Real.pi * t)
+      linarith [Real.cos_le_one (2 * Real.pi * t)]
+  have hdiff := (hc d hd.le).sub (hc 0 le_rfl)
+  have hn : ∀ t, 0 ≤ g d t - g 0 t := by
+    intro t
+    have hcos := Real.cos_le_one (2 * Real.pi * t)
+    apply sub_nonneg.mpr
+    unfold g
+    exact (Real.arcosh_le_arcosh (by linarith) (by linarith)).mpr (by linarith)
+  have hmono := intervalIntegral.integral_mono_interval hδ.le hδ'.le (by norm_num : (1:ℝ)/2 ≤ 1)
+    (Filter.Eventually.of_forall hn) (hdiff.intervalIntegrable (μ := volume) 0 1)
+  have hinv : IntervalIntegrable (fun t : ℝ => t⁻¹) volume δ (1 / 2) := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le hδ'.le]
+    exact continuousOn_id.inv₀ fun _ hx => (hδ.trans_le hx.1).ne'
+  have hbound := intervalIntegral.integral_mono_on hδ'.le (hinv.const_mul (d / 16))
+    (hdiff.intervalIntegrable δ (1 / 2)) (fun t ht => by
+      have ht0 := hδ.trans_le ht.1
+      have h := kw_dispersion_increment hd ht0 ht.2
+        (hsmall.trans (pow_le_pow_left₀ hδ.le ht.1 2))
+      simpa only [Pi.sub_apply, g, add_zero, div_mul_eq_div_div, div_eq_mul_inv, mul_inv_rev, mul_assoc,
+        mul_comm, mul_left_comm] using h)
+  rw [intervalIntegral.integral_const_mul, integral_inv_of_pos hδ (by norm_num)] at hbound
+  simp only [Pi.sub_apply] at hbound
+  rw [intervalIntegral.integral_sub ((hc d hd.le).intervalIntegrable 0 1)
+    ((hc 0 le_rfl).intervalIntegrable 0 1)] at hmono
+  simpa only [g, add_zero] using hbound.trans hmono
+
+private theorem kw_mass_identity {K : ℝ} (hK : 0 < K) :
+    Real.sinh (2 * K) + 1 / Real.sinh (2 * K) =
+      2 + (Real.sinh (2 * K) - 1) ^ 2 / Real.sinh (2 * K) := by
+  have hs := Real.sinh_pos_iff.mpr (by positivity : 0 < 2 * K)
+  field_simp
+  ring
+
+/-- With the Onsager integral identified with the square-grid pressure, the unique positive
+failure of twice continuous differentiability occurs at the self-dual coupling. The integral
+identification is the remaining spectral input. -/
+theorem sqGridFreeEnergy_onsager_critical_iff
+    (hOnsager : ∀ K : ℝ, 0 < K →
+      sqGridFreeEnergy K = Real.log (2 * Real.sinh (2 * K)) / 2 +
+        (1 / 2 : ℝ) * (∫ t in (0 : ℝ)..1,
+          Real.arcosh (Real.sinh (2 * K) + 1 / Real.sinh (2 * K) - Real.cos (2 * Real.pi * t))))
+    {K : ℝ} (hK : 0 < K) :
+    (¬ ContDiffAt ℝ 2 sqGridFreeEnergy K) ↔ K = criticalCoupling := by
+  let s (x : ℝ) := Real.sinh (2 * x)
+  let d (x : ℝ) := (s x - 1) ^ 2 / s x
+  let g (x t : ℝ) := Real.arcosh (2 + d x - Real.cos (2 * Real.pi * t))
+  let F (x : ℝ) := ∫ t in (0 : ℝ)..1, g x t
+  let L (x : ℝ) := Real.log (2 * s x) / 2
+  have hs (x : ℝ) (hx : 0 < x) : 0 < s x := Real.sinh_pos_iff.mpr (by positivity)
+  have hL (x : ℝ) (hx : 0 < x) : ContDiffAt ℝ 2 L x := by
+    have hpos := hs x hx
+    unfold L s
+    unfold s at hpos
+    fun_prop (disch := positivity)
+  have hF (x : ℝ) (hx : 0 < x) : sqGridFreeEnergy x = L x + 1 / 2 * F x := by
+    unfold L F g d s
+    rw [hOnsager x hx, kw_mass_identity hx]
+  have hsc : s criticalCoupling = 1 := sinh_two_mul_criticalCoupling
+  have hdc : d criticalCoupling = 0 := by simp [d, hsc]
+  have hd (x : ℝ) (hx : 0 < x) : 0 ≤ d x := div_nonneg (sq_nonneg _) (hs x hx).le
+  have hdp (x : ℝ) (hx : 0 < x) (hne : x ≠ criticalCoupling) : 0 < d x := by
+    apply div_pos (sq_pos_of_ne_zero _) (hs x hx)
+    intro he
+    apply hne
+    have he' : Real.sinh (2 * x) = Real.sinh (2 * criticalCoupling) :=
+      (sub_eq_zero.mp he).trans hsc.symm
+    linarith [Real.sinh_injective he']
+  constructor
+  · intro hbad
+    by_contra hne
+    let U := Ioi (0 : ℝ) \ {criticalCoupling}
+    have hU : IsOpen U := isOpen_Ioi.sdiff isClosed_singleton
+    have hKU : K ∈ U := ⟨hK, hne⟩
+    have hg : ContDiffOn ℝ 2 (Function.uncurry g) (U ×ˢ Icc (0 : ℝ) 1) := by
+      intro p hp
+      have hpos := hs p.1 hp.1.1
+      have harg : 1 < 2 + d p.1 - Real.cos (2 * Real.pi * p.2) := by
+        linarith [hdp p.1 hp.1.1 hp.1.2, Real.cos_le_one (2 * Real.pi * p.2)]
+      apply ContDiffAt.contDiffWithinAt
+      exact ContDiffAt.comp (f := fun q : ℝ × ℝ =>
+        2 + d q.1 - Real.cos (2 * Real.pi * q.2)) p (Real.contDiffAt_arcosh harg) (by
+        unfold d s
+        unfold s at hpos
+        fun_prop (disch := positivity))
+    have hInt := hg.parametric_integral (μ := volume) hU isCompact_Icc
+      (Ioc_subset_Icc_self) measure_Ioc_lt_top.ne
+    have hSmooth : ContDiffAt ℝ 2 F K := by
+      simp only [F, intervalIntegral.integral_of_le zero_le_one]
+      exact hInt.contDiffAt (hU.mem_nhds hKU)
+    exact hbad (((hL K hK).add (contDiffAt_const.mul hSmooth)).congr_of_eventuallyEq
+      (by filter_upwards [lt_mem_nhds hK] with x hx using hF x hx))
+  · rintro rfl hSmooth
+    have hc := criticalCoupling_pos
+    have hSmoothF : ContDiffAt ℝ 2 F criticalCoupling := by
+      apply (contDiffAt_const (c := (2 : ℝ)) |>.mul (hSmooth.sub (hL _ hc))).congr_of_eventuallyEq
+      filter_upwards [lt_mem_nhds hc] with x hx
+      rw [hF x hx]
+      ring
+    have hmin : IsLocalMin F criticalCoupling := by
+      filter_upwards [lt_mem_nhds hc] with x hx
+      have hcont (y : ℝ) (hy : 0 < y) : Continuous (g y) :=
+        Real.continuousOn_arcosh.comp_continuous (by fun_prop) fun t => by
+          change 1 ≤ 2 + d y - Real.cos (2 * Real.pi * t)
+          linarith [hd y hy, Real.cos_le_one (2 * Real.pi * t)]
+      exact intervalIntegral.integral_mono_on zero_le_one
+        ((hcont _ hc).intervalIntegrable 0 1) ((hcont x hx).intervalIntegrable 0 1)
+        (fun t _ => by
+          unfold g
+          rw [hdc]
+          have hcos := Real.cos_le_one (2 * Real.pi * t)
+          have hpos := hd x hx
+          exact (Real.arcosh_le_arcosh (by linarith) (by linarith)).mpr (by linarith))
+    obtain ⟨C, hbound⟩ := kw_quadratic_bound hSmoothF hmin
+    let δ := 1 / 2 / Real.exp (16 * (|C| + 1))
+    have hδ : 0 < δ := by unfold δ; positivity
+    have hδ' : δ < 1 / 2 := by
+      unfold δ
+      exact div_lt_self (by norm_num) (Real.one_lt_exp_iff.mpr (by positivity))
+    have hlog : Real.log ((1 / 2) / δ) = 16 * (|C| + 1) := by
+      unfold δ
+      rw [div_div_cancel₀ (by norm_num : (1:ℝ)/2 ≠ 0), Real.log_exp]
+    have hsc' : ContinuousAt s criticalCoupling := by unfold s; fun_prop
+    have hdc' : ContinuousAt d criticalCoupling := by
+      unfold d
+      exact ((hsc'.sub continuousAt_const).pow 2).div hsc' (by rw [hsc]; norm_num)
+    have small : ∀ᶠ x in 𝓝[>] criticalCoupling, d x < δ ^ 2 ∧ s x < 2 :=
+      ((hdc'.eventually (gt_mem_nhds (by rw [hdc]; positivity : d criticalCoupling < δ ^ 2))).and
+        (hsc'.eventually (gt_mem_nhds (by rw [hsc]; norm_num : s criticalCoupling < 2)))).filter_mono
+          nhdsWithin_le_nhds
+    obtain ⟨x, hx, hupper, hsmall, hs2⟩ :=
+      (eventually_mem_nhdsWithin.and (hbound.and small)).exists
+    have hxc : criticalCoupling < x := hx
+    have hx0 := hc.trans hxc
+    have hmass : (x - criticalCoupling) ^ 2 ≤ d x := by
+      have hmono := Real.sinh_sub_id_strictMono (show 2 * criticalCoupling < 2 * x by linarith)
+      change s criticalCoupling - 2 * criticalCoupling < s x - 2 * x at hmono
+      rw [hsc] at hmono
+      unfold d
+      rw [le_div_iff₀ (hs x hx0)]
+      nlinarith [mul_le_mul_of_nonneg_left hs2.le (sq_nonneg (x - criticalCoupling)),
+        sq_nonneg (s x - 1 - 2 * (x - criticalCoupling))]
+    have hlower := kw_integral_increment (hdp x hx0 hxc.ne') hδ hδ' hsmall.le
+    rw [hlog] at hlower
+    unfold F g at hupper
+    rw [hdc, add_zero] at hupper
+    have hstrict : C * (x - criticalCoupling) ^ 2 < d x * (|C| + 1) := by
+      calc
+        _ < (|C| + 1) * (x - criticalCoupling) ^ 2 :=
+          mul_lt_mul_of_pos_right (by linarith [le_abs_self C]) (sq_pos_of_pos (sub_pos.mpr hxc))
+        _ ≤ (|C| + 1) * d x := mul_le_mul_of_nonneg_left hmass (by positivity)
+        _ = _ := mul_comm _ _
+    linarith
+
+open scoped Matrix
+
+/-- A finite-width formula for the positive transfer eigenvalue suffices to locate the
+unique positive failure of `C²` of the free-boundary square-grid pressure. -/
+theorem sqGridFreeEnergy_critical_of_transferSpectrum
+    (hspec : ∀ (K : ℝ), 0 < K → ∀ (w : ℕ) (r : ℝ)
+      (v : (Fin (w + 1) → Bool) → ℝ), 0 < r → (∀ i, 0 < v i) →
+      isingTorusTransfer w K *ᵥ v = r • v →
+      Real.log r = ((w : ℝ) + 1) / 2 * Real.log (2 * Real.sinh (2 * K)) +
+        (1 / 2 : ℝ) * ∑ j ∈ Finset.range (w + 1),
+          onsagerDispersion K (((j : ℝ) + 1 / 2) / ((w : ℝ) + 1)))
+    {K : ℝ} (hK : 0 < K) :
+    (¬ ContDiffAt ℝ 2 sqGridFreeEnergy K) ↔ K = criticalCoupling := by
+  apply sqGridFreeEnergy_onsager_critical_iff _ hK
+  intro x hx
+  choose r hr v hv he using fun w => ising_transfer_positive_eigenpair w x
+  have hTorus := ising_joint_onsager_of_spectrum x hx r v hr hv he
+    (fun w => hspec x hx w (r w) (v w) (hr w) (hv w) (he w)) id id tendsto_id tendsto_id
+  have hgrid := sqGrid_tendsto_freeEnergy x
+  have hdiff := hgrid.sub hTorus
+  have hzero : Tendsto (fun N : ℕ =>
+      Real.log (multigraphIsingPartition (sqGridSrc N N) (sqGridTgt N N) x) / ((N : ℝ) + 1) ^ 2 -
+        isingPeriodicPressure N N x) atTop (𝓝 0) := by
+    refine squeeze_zero_norm (a := fun N : ℕ => 2 * |x| * (1 / ((N : ℝ) + 1))) (fun N => ?_) ?_
+    · have hN : 0 < (N : ℝ) + 1 := by positivity
+      simp only [isingPeriodicPressure, Real.norm_eq_abs]
+      rw [div_div, ← sq, ← sub_div, abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((N : ℝ) + 1) ^ 2),
+        div_le_iff₀ (by positivity), abs_sub_comm]
+      have hId : 2 * |x| * (1 / ((N : ℝ) + 1)) * ((N : ℝ) + 1) ^ 2 =
+          2 * ((N : ℝ) + 1) * |x| := by field_simp
+      rw [hId]
+      exact abs_log_torus_sub_grid N x
+    · simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul (2 * |x|)
+  exact sub_eq_zero.mp (tendsto_nhds_unique hdiff hzero)
 
 end Coelestis.CriticalPhenomena

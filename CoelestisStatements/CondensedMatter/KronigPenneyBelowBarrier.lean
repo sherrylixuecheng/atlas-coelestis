@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import LeanCondensedMatter.Models.KronigPenney
 
 /-!
 # Kronig–Penney band condition below the barrier top and the delta-barrier limit (CD-03)
@@ -123,5 +124,89 @@ theorem kpBelowBarrier_delta_limit_fixed_strength {α a P : ℝ} (hWell : 0 < a)
       (𝓝 (Real.cos (α * a) + P * (Real.sin (α * a) / (α * a)))) := by
   sorry
 
-end Coelestis.CondensedMatter
+-- ==== appended: R-POOL-2 (Claude Opus 5.5 medium, 2026-12-25) ====
 
+/-!
+## CD-03 restore: transfer matrices from the Schrödinger equation and gap opening
+
+Above the barrier top (the imported parent's regime, `V0 < E`), a solution of
+`ψ'' = -q² ψ` on an interval of width `w` carries `(ψ, ψ')` across it by the
+imported `regionTransfer q w` (ODE uniqueness through the conserved quantity
+`u'² + q² u²` of the difference from the explicit sin/cos solution). Chaining
+the well and the barrier, every `C¹` solution of the piecewise-constant
+time-independent Schrödinger equation `-(ħ²/2m) ψ'' + V ψ = E ψ` across one
+cell is carried by the imported `oneCellTransfer`.
+
+Gap opening: let `θ_w = q_w w` and `θ_b = q_b b` be the well and barrier phases.
+For `V0 > 0` the closed-form discriminant at `θ_w + θ_b = nπ` equals
+`(-1)ⁿ (1 + (κ - 1) sin² θ_w)` with `κ = (q_b/q_w + q_w/q_b)/2 > 1`. So the energy
+is forbidden unless `sin θ_w = 0` (both regions hold whole half-wavelengths;
+there the gap closes). For every `n` above the threshold phase such an energy
+above the barrier exists.
+-/
+
+open Matrix
+
+open QuantumTheory.Models.KronigPenney in
+/-- **Transfer matrix from the ODE.** If `ψ` is differentiable with derivative
+`ψ'` on `[x₀, x₀ + w]`, `ψ'` is continuous there and `ψ'' = -q² ψ` inside, then
+`(ψ, ψ')` at `x₀ + w` is `regionTransfer q w` applied to `(ψ, ψ')` at `x₀`. -/
+theorem kp_regionTransfer_of_ode {q w x₀ : ℝ} (hq : q ≠ 0) (hw : 0 < w)
+    {ψ ψ' : ℝ → ℝ} (hψ : ∀ x ∈ Set.Icc x₀ (x₀ + w), HasDerivAt ψ (ψ' x) x)
+    (hψ'c : ContinuousOn ψ' (Set.Icc x₀ (x₀ + w)))
+    (hode : ∀ x ∈ Set.Ioo x₀ (x₀ + w), HasDerivAt ψ' (-q ^ 2 * ψ x) x) :
+    ![ψ (x₀ + w), ψ' (x₀ + w)] = regionTransfer q w *ᵥ ![ψ x₀, ψ' x₀] := by
+  sorry
+
+open QuantumTheory.Models.KronigPenney in
+/-- The squared local wave number is `2m(E - V)/ħ²` above the potential. -/
+theorem kp_waveNumber_sq (params : Parameters) (hregular : params.IsRegular) {V E : ℝ}
+    (hVE : V < E) :
+    waveNumber params V E ^ 2 = 2 * params.particleMass * (E - V) / params.hbar ^ 2 := by
+  sorry
+
+open QuantumTheory.Models.KronigPenney in
+/-- **One-cell transfer matrix from the Schrödinger equation.** On the cell
+`[0, a]` (well `[0, w]` at potential `0`, barrier `[w, a]` at `V0`, energy `E`
+in the imported domain above the barrier), let `ψ` be `C¹` with derivative
+`ψ'` and satisfy `-(ħ²/2m) ψ'' + V ψ = E ψ` inside each region. Then
+`(ψ(a), ψ'(a))` is the imported `oneCellTransfer` applied to `(ψ(0), ψ'(0))`. -/
+theorem kp_oneCellTransfer_of_schrodinger (params : Parameters) (hregular : params.IsRegular)
+    {E : ℝ} (hE : inEnergyDomain params E) {ψ ψ' : ℝ → ℝ}
+    (hψ : ∀ x ∈ Set.Icc 0 params.period, HasDerivAt ψ (ψ' x) x)
+    (hψ'c : ContinuousOn ψ' (Set.Icc 0 params.period))
+    (hwell : ∀ x ∈ Set.Ioo 0 params.wellWidth, ∃ ψ'' : ℝ, HasDerivAt ψ' ψ'' x ∧
+      -(params.hbar ^ 2 / (2 * params.particleMass)) * ψ'' + 0 * ψ x = E * ψ x)
+    (hbarrier : ∀ x ∈ Set.Ioo params.wellWidth params.period, ∃ ψ'' : ℝ, HasDerivAt ψ' ψ'' x ∧
+      -(params.hbar ^ 2 / (2 * params.particleMass)) * ψ'' + params.barrierHeight * ψ x =
+        E * ψ x) :
+    ![ψ params.period, ψ' params.period] = oneCellTransfer params E *ᵥ ![ψ 0, ψ' 0] := by
+  sorry
+
+open QuantumTheory.Models.KronigPenney in
+/-- **Gap opening at phase `nπ`.** For a positive barrier, at an energy of the
+imported domain whose total phase `q_w w + q_b b` is `nπ`, the discriminant is
+`(-1)ⁿ (1 + (κ - 1) sin²(q_w w))` with `κ - 1 = (q_w - q_b)²/(2 q_w q_b) > 0`. So
+the energy lies in a forbidden gap unless `sin(q_w w) = 0`. -/
+theorem kp_gap_at_phase (params : Parameters) (hregular : params.IsRegular)
+    (hV0 : 0 < params.barrierHeight) {E : ℝ} (hE : inEnergyDomain params E) (n : ℕ)
+    (hphase : wellWaveNumber params E * params.wellWidth +
+      barrierWaveNumber params E * params.barrierWidth = n * Real.pi) :
+    discriminant params E = (-1) ^ n * (1 + (wellWaveNumber params E -
+        barrierWaveNumber params E) ^ 2 / (2 * wellWaveNumber params E *
+        barrierWaveNumber params E) * Real.sin (wellWaveNumber params E * params.wellWidth) ^ 2) ∧
+      (Real.sin (wellWaveNumber params E * params.wellWidth) ≠ 0 →
+        ForbiddenGapEnergy params E) := by
+  sorry
+
+open QuantumTheory.Models.KronigPenney in
+/-- **Every phase multiple is reached.** For a positive barrier, every `nπ`
+above the threshold phase `√(2m V0)/ħ · w` is the total phase `q_w w + q_b b`
+of some energy above the barrier top. -/
+theorem kp_exists_energy_phase (params : Parameters) (hregular : params.IsRegular) (n : ℕ)
+    (hn : wellWaveNumber params params.barrierHeight * params.wellWidth < n * Real.pi) :
+    ∃ E, params.barrierHeight < E ∧ wellWaveNumber params E * params.wellWidth +
+      barrierWaveNumber params E * params.barrierWidth = n * Real.pi := by
+  sorry
+
+end Coelestis.CondensedMatter

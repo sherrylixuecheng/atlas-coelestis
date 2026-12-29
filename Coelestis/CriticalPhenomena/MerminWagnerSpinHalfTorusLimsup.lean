@@ -1,4 +1,5 @@
 import Coelestis.CriticalPhenomena.MerminWagnerSpinHalfTorus
+import CoelestisShared.CriticalPhenomena.MerminWagnerLimsup
 
 /-!
 # CP-91 · Spin-half Heisenberg square torus: zero-field magnetization without an assumed volume limit
@@ -40,13 +41,6 @@ set_option autoImplicit false
 open Filter Topology
 
 namespace Coelestis.CriticalPhenomena
-
-/-- An eventual bound pins the limit superior of absolute values between 0 and the bound. -/
-private lemma mw_square_limsup_abs_le {u : ℕ → ℝ} {G : ℝ} (h : ∀ᶠ n in atTop, |u n| ≤ G) :
-    0 ≤ limsup (fun n => |u n|) atTop ∧ limsup (fun n => |u n|) atTop ≤ G :=
-  ⟨le_limsup_of_frequently_le (Frequently.of_forall fun n => abs_nonneg (u n))
-      (isBoundedUnder_of_eventually_le h),
-    limsup_le_of_le (isCoboundedUnder_le_of_le atTop fun n => abs_nonneg (u n)) h⟩
 
 /-- At a fixed field b > 0, every sufficiently large spin-half square torus obeys
 m² · (−log 3b) ≤ 6βπ². The torus of index n has side n + 1. No volume limit is
@@ -100,7 +94,7 @@ theorem mw_square_spin_half_zero_field_limsup (β : ℝ) (hβ : 0 < β)
       Real.sqrt (6 * (β * Real.pi ^ 2) / -Real.log (3 * b)) :=
     (mw_square_spin_half_eventually β b hβ hb.1 ιN (fun n => S n b)).mono fun n hn =>
       Real.abs_le_sqrt ((le_div_iff₀ hc).mpr hn)
-  obtain ⟨h0, hle⟩ := mw_square_limsup_abs_le hev
+  obtain ⟨h0, hle⟩ := mw_limsup_abs_le hev
   have hsq := pow_le_pow_left₀ h0 hle 2
   rw [Real.sq_sqrt hK] at hsq
   exact (le_div_iff₀ hc).mp hsq

@@ -49,31 +49,6 @@ private theorem torus_integrable_of_continuous {f : UnitAddTorus d → ℝ} (hf 
     Integrable f :=
   hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- complexification as a continuous map -/
-private def cplx (u : UnitAddTorus d → ℝ) (hu : Continuous u) : C(UnitAddTorus d, ℂ) :=
-  ⟨fun y => (u y : ℂ), Complex.continuous_ofReal.comp hu⟩
-
-private theorem parseval_sq' (u : UnitAddTorus d → ℝ) (hu : Continuous u) :
-    HasSum (fun k => ‖mFourierCoeff (fun y => (u y : ℂ)) k‖ ^ 2) (∫ y, u y ^ 2) := by
-  have h := hasSum_sq_mFourierCoeff ((cplx u hu).toLp 2 volume ℂ)
-  simp only [mFourierCoeff_toLp] at h
-  convert h using 1
-  · rfl
-  apply integral_congr_ae
-  filter_upwards [(cplx u hu).coeFn_toLp (p := 2) (μ := volume) (𝕜 := ℂ)] with y h1
-  rw [h1]
-  simp [cplx]
-
-private theorem one_le_sum_sq_of_ne_zero {k : d → ℤ} (hk : k ≠ 0) : 1 ≤ ∑ j, ((k j : ℝ)) ^ 2 := by
-  classical
-  obtain ⟨j, hj⟩ : ∃ j, k j ≠ 0 := by
-    by_contra h; exact hk (funext fun j => by_contra fun hj => h ⟨j, hj⟩)
-  have h1 : (1 : ℝ) ≤ (k j : ℝ) ^ 2 := by
-    have : (1 : ℤ) ≤ k j ^ 2 := by nlinarith [sq_nonneg (k j), Int.one_le_abs hj, sq_abs (k j)]
-    exact_mod_cast this
-  exact h1.trans (Finset.single_le_sum (f := fun j => ((k j : ℝ)) ^ 2)
-    (fun i _ => sq_nonneg _) (Finset.mem_univ j))
-
 /-- Weight of the `k`-th mode in the `Ḣ⁻¹` norm (zero for `k = 0`). -/
 private def hwt (k : d → ℤ) : ℝ := 1 / (4 * Real.pi ^ 2 * ∑ j, ((k j : ℝ)) ^ 2)
 
@@ -82,7 +57,7 @@ private theorem hwt_nonneg (k : d → ℤ) : 0 ≤ hwt k := by unfold hwt; posit
 private theorem hwt_le_one (k : d → ℤ) : hwt k ≤ 1 := by
   by_cases hk : k = 0
   · simp [hwt, hk]
-  · have hq := one_le_sum_sq_of_ne_zero hk
+  · have hq := KohnOtto.one_le_sum_sq_of_ne_zero hk
     have hpi : (1 : ℝ) ≤ 4 * Real.pi ^ 2 := by nlinarith [Real.pi_gt_three]
     unfold hwt
     rw [div_le_one (by positivity)]; nlinarith
@@ -96,9 +71,9 @@ private theorem norm_eq_sqrt (f : UnitAddTorus d → ℝ) :
 private theorem summable_wt (f : UnitAddTorus d → ℝ) (hf : Continuous f) :
     Summable (fun k => ‖mFourierCoeff (fun y => (f y : ℂ)) k‖ ^ 2 * hwt k) :=
   Summable.of_nonneg_of_le (fun k => mul_nonneg (sq_nonneg _) (hwt_nonneg k))
-    (fun k => mul_le_of_le_one_right (sq_nonneg _) (hwt_le_one k)) (parseval_sq' f hf).summable
+    (fun k => mul_le_of_le_one_right (sq_nonneg _) (hwt_le_one k)) (KohnOtto.parseval_sq f hf).summable
 
-private theorem coeff_lin (f g : UnitAddTorus d → ℝ) (hf : Continuous f) (hg : Continuous g)
+theorem KohnOtto.coeff_lin (f g : UnitAddTorus d → ℝ) (hf : Continuous f) (hg : Continuous g)
     (a b : ℝ) (k : d → ℤ) :
     mFourierCoeff (fun y => ((a * f y + b * g y : ℝ) : ℂ)) k =
       (a : ℂ) * mFourierCoeff (fun y => (f y : ℂ)) k + (b : ℂ) * mFourierCoeff (fun y => (g y : ℂ)) k := by
@@ -123,7 +98,7 @@ theorem torusHMinusOneNorm_smul (f : UnitAddTorus d → ℝ) (hf : Continuous f)
   have hk : ∀ k, ‖mFourierCoeff (fun y => ((c * f y + 0 * f y : ℝ) : ℂ)) k‖ ^ 2 * hwt k =
       c ^ 2 * (‖mFourierCoeff (fun y => (f y : ℂ)) k‖ ^ 2 * hwt k) := by
     intro k
-    rw [coeff_lin f f hf hf c 0 k]
+    rw [KohnOtto.coeff_lin f f hf hf c 0 k]
     simp only [Complex.ofReal_zero, zero_mul, add_zero, norm_mul, Complex.norm_real,
       Real.norm_eq_abs, mul_pow, sq_abs]
     ring
@@ -158,7 +133,7 @@ theorem torusHMinusOneNorm_add_le (f g : UnitAddTorus d → ℝ) (hf : Continuou
       (A k + B k) ^ 2 := by
     intro k
     simp_rw [hfg]
-    rw [coeff_lin f g hf hg 1 1 k]
+    rw [KohnOtto.coeff_lin f g hf hg 1 1 k]
     simp only [Complex.ofReal_one, one_mul]
     have h1 : ‖F k + G k‖ ≤ ‖F k‖ + ‖G k‖ := norm_add_le _ _
     have h2 : ‖F k + G k‖ ^ 2 ≤ (‖F k‖ + ‖G k‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
@@ -196,20 +171,20 @@ theorem torusHMinusOneNorm_add_le (f g : UnitAddTorus d → ℝ) (hf : Continuou
         Real.sqrt_le_sqrt hle
     _ = _ := Real.sqrt_sq (by positivity)
 
-private theorem norm_neg (f : UnitAddTorus d → ℝ) (hf : Continuous f) :
+theorem KohnOtto.norm_neg (f : UnitAddTorus d → ℝ) (hf : Continuous f) :
     torusHMinusOneNorm (fun y => -f y) = torusHMinusOneNorm f := by
   have h := torusHMinusOneNorm_smul f hf (-1)
   simp only [neg_one_mul, abs_neg, abs_one, one_mul] at h
   exact h
 
 /-- Reverse triangle inequality. -/
-private theorem norm_sub_ge (f g : UnitAddTorus d → ℝ) (hf : Continuous f) (hg : Continuous g) :
+theorem KohnOtto.norm_sub_ge (f g : UnitAddTorus d → ℝ) (hf : Continuous f) (hg : Continuous g) :
     |torusHMinusOneNorm f - torusHMinusOneNorm g| ≤ torusHMinusOneNorm (fun y => f y - g y) := by
   have h1 := torusHMinusOneNorm_add_le (fun y => f y - g y) g (hf.sub hg) hg
   have h2 := torusHMinusOneNorm_add_le (fun y => g y - f y) f (hg.sub hf) hf
   simp only [sub_add_cancel] at h1 h2
   have e : torusHMinusOneNorm (fun y => g y - f y) = torusHMinusOneNorm (fun y => f y - g y) := by
-    have := norm_neg (fun y => f y - g y) (hf.sub hg)
+    have := KohnOtto.norm_neg (fun y => f y - g y) (hf.sub hg)
     rw [← this]; congr 1; funext y; ring
   rw [e] at h2
   rw [abs_le]; constructor <;> linarith
@@ -238,7 +213,7 @@ theorem torusHMinusOneNorm_deriv_le (u v : ℝ → UnitAddTorus d → ℝ) (t l 
     have e : (fun y => (u (t + h) y - u t y) / h) = fun y => h⁻¹ * (u (t + h) y - u t y) := by
       funext y; ring
     rw [e, torusHMinusOneNorm_smul (fun y => u (t + h) y - u t y) ((hu _).sub (hu t)), abs_inv]
-    exact mul_le_mul_of_nonneg_left (norm_sub_ge _ _ (hu _) (hu t)) (by positivity)
+    exact mul_le_mul_of_nonneg_left (KohnOtto.norm_sub_ge _ _ (hu _) (hu t)) (by positivity)
   have step2 := torusHMinusOneNorm_add_le (fun y => (u (t + h) y - u t y) / h - v t y) (v t)
     (hq.sub hv) hv
   simp only [sub_add_cancel] at step2

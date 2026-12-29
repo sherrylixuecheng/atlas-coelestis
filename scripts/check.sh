@@ -13,7 +13,6 @@ cd "$(dirname "$0")/.."
 # Plain commands only: `set -e` does not stop on a failure on the left of `&&`.
 python3 scripts/check_catalog.py > /dev/null
 echo "catalogue: ok"
-python3 scripts/check_proof_queue.py
 python3 scripts/check_proposition_review.py
 python3 scripts/sandbox_receipts.py
 python3 scripts/export_sky.py

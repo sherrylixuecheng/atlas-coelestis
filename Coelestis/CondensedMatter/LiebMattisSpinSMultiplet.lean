@@ -68,15 +68,6 @@ private lemma casimir_minus_ring {R : Type*} [Ring R] (P M Z : R)
 section
 variable {V : Type*} [Fintype V] [DecidableEq V] {d : V → ℕ}
 
-/-- `2 Σ S_x` is the maximal lowering count. -/
-private lemma two_spinMax (hd : ∀ x, 1 ≤ d x) :
-    2 * lmSpinMax d = ((∑ x, (d x - 1) : ℕ) : ℝ) := by
-  rw [lmSpinMax, Finset.mul_sum, Nat.cast_sum]
-  refine sum_congr rfl fun x _ => ?_
-  rw [Nat.cast_sub (hd x)]
-  push_cast
-  ring
-
 /-- Every configuration has at most `N = Σ (d x - 1)` lowerings. -/
 private lemma cfg_sum_le (c : LMCfg d) : ∑ x, (c x : ℕ) ≤ ∑ x, (d x - 1) :=
   sum_le_sum fun x _ => by have := (c x).2; omega
@@ -134,14 +125,14 @@ theorem lm_casimir_commute_minus :
 
 /-- The lowered vectors `(S⁻)^j ψ`, `j ≤ 2M`, of a sector-`n₀` eigenvector `ψ` of total spin
 `M = Σ S_x - n₀`. -/
-private lemma lower_chain (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) {n₀ : ℕ}
+private lemma lower_chain {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) {n₀ : ℕ}
     {ψ : LMCfg d → ℝ} (hψs : ∀ c, ψ c ≠ 0 → ∑ x, (c x : ℕ) = n₀) (hψne : ψ ≠ 0) {e : ℝ}
-    (hE : lmHeisenberg (d := d) G A J *ᵥ ψ = e • ψ)
+    (hE : H *ᵥ ψ = e • ψ)
     (hC : lmCasimir d *ᵥ ψ = ((lmSpinMax d - n₀) * (lmSpinMax d - n₀ + 1)) • ψ)
     (L : ℕ) (hL : (L : ℝ) = 2 * (lmSpinMax d - n₀)) :
     ∀ j ≤ L, (∀ c, (lmTotMinus d ^ j *ᵥ ψ) c ≠ 0 → ∑ x, (c x : ℕ) = n₀ + j) ∧
       lmTotMinus d ^ j *ᵥ ψ ≠ 0 ∧
-      lmHeisenberg (d := d) G A J *ᵥ (lmTotMinus d ^ j *ᵥ ψ) = e • (lmTotMinus d ^ j *ᵥ ψ) ∧
+      H *ᵥ (lmTotMinus d ^ j *ᵥ ψ) = e • (lmTotMinus d ^ j *ᵥ ψ) ∧
       lmCasimir d *ᵥ (lmTotMinus d ^ j *ᵥ ψ) =
         ((lmSpinMax d - n₀) * (lmSpinMax d - n₀ + 1)) • (lmTotMinus d ^ j *ᵥ ψ) := by
   intro j
@@ -167,20 +158,18 @@ private lemma lower_chain (G : SimpleGraph V) (A : Finset V) (J : V → V → �
         linarith
       have hzero : ((j : ℝ) + 1) * (2 * M - j) = 0 := by linear_combination heq
       linarith
-    · rw [mulVec_mulVec, lm_heisenberg_commute_minus, ← mulVec_mulVec, hEj, mulVec_smul]
+    · rw [mulVec_mulVec, (lm_gen_commute_minus hHS hHP), ← mulVec_mulVec, hEj, mulVec_smul]
     · rw [mulVec_mulVec, lm_casimir_commute_minus, ← mulVec_mulVec, hCj, mulVec_smul]
 
 /-- Ground data of the sector `n*` and its lowered multiplet. -/
-private lemma multiplet_data (G : SimpleGraph V) (hG : G.Connected) (A : Finset V)
-    (hAB : ∀ x y, G.Adj x y → (x ∈ A ↔ y ∉ A)) (J : V → V → ℝ)
-    (hJ : ∀ x y, G.Adj x y → 0 < J x y) (hd : ∀ x, 2 ≤ d x) :
+private lemma multiplet_data (A : Finset V) {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H) (hHM : LMMarshall A H) (hd : ∀ x, 2 ≤ d x) :
     let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
     2 * ns ≤ ∑ x, (d x - 1) ∧
     ∃ ψ : LMCfg d → ℝ, ∀ j ≤ ∑ x, (d x - 1) - 2 * ns,
       (∀ c, (lmTotMinus d ^ j *ᵥ ψ) c ≠ 0 → ∑ x, (c x : ℕ) = ns + j) ∧
       lmTotMinus d ^ j *ᵥ ψ ≠ 0 ∧
-      lmHeisenberg (d := d) G A J *ᵥ (lmTotMinus d ^ j *ᵥ ψ) =
-        lmGround (d := d) G A J ns • (lmTotMinus d ^ j *ᵥ ψ) ∧
+      H *ᵥ (lmTotMinus d ^ j *ᵥ ψ) =
+        lmGroundOf H ns • (lmTotMinus d ^ j *ᵥ ψ) ∧
       lmCasimir d *ᵥ (lmTotMinus d ^ j *ᵥ ψ) =
         ((lmSpinMax d - ns) * (lmSpinMax d - ns + 1)) • (lmTotMinus d ^ j *ᵥ ψ) := by
   intro ns
@@ -192,16 +181,30 @@ private lemma multiplet_data (G : SimpleGraph V) (hG : G.Connected) (A : Finset 
     have h2 : ns ≤ ∑ x ∈ Aᶜ, (d x - 1) := min_le_right _ _
     omega
   refine ⟨h2ns, ?_⟩
-  obtain ⟨⟨u, hu1, hu, -⟩, -⟩ := lm_marshall_spin_s G hG A hAB J hJ hd ns (by omega)
+  obtain ⟨⟨u, hu1, hu, -⟩, -⟩ := hHM ns (by omega)
   have hune : u ≠ 0 := by intro h; rw [h] at hu1; simp at hu1
-  have hE : lmHeisenberg (d := d) G A J *ᵥ lmExt u = lmGround (d := d) G A J ns • lmExt u :=
-    lm_ext_eigen G A J hu
-  have hC := lm_spin_s_ground_casimir G hG A hAB J hJ hd ns (min_le_left _ _) (min_le_right _ _)
+  have hE : H *ᵥ lmExt u = lmGroundOf H ns • lmExt u :=
+    lm_gen_ext_eigen hHZ hu
+  have hC := lm_gen_ground_casimir A hHS hHP hHZ hHM hd ns (min_le_left _ _) (min_le_right _ _)
     (ext_supp u) hE
-  refine ⟨lmExt u, lower_chain G A J (ext_supp u) (ext_ne_zero hune) hE hC _ ?_⟩
-  rw [Nat.cast_sub h2ns, ← two_spinMax hd1]
+  refine ⟨lmExt u, lower_chain hHS hHP (ext_supp u) (ext_ne_zero hune) hE hC _ ?_⟩
+  rw [Nat.cast_sub h2ns, ← lm_two_spinMax hd1]
   push_cast
   ring
+
+/-- Form of `lm_spin_s_multiplet_energy` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_multiplet_energy (A : Finset V) {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H) (hHM : LMMarshall A H) (hd : ∀ x, 2 ≤ d x) :
+    let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
+    ∀ n : ℕ, ns ≤ n → n ≤ ∑ x, (d x - 1) - ns →
+      lmGroundOf H n = lmGroundOf H ns := by
+  intro ns n hn1 hn2
+  obtain ⟨h2ns, ψ, hchain⟩ := multiplet_data A hHS hHP hHZ hHM hd
+  obtain ⟨hs, hne, hE, -⟩ := hchain (n - ns) (by omega)
+  rw [show ns + (n - ns) = n by omega] at hs
+  apply le_antisymm (lm_gen_ground_le hHS hs hne hE)
+  obtain ⟨⟨u, hu1, hu, -⟩, -⟩ := hHM n (by omega)
+  have hune : u ≠ 0 := by intro h; rw [h] at hu1; simp at hu1
+  exact (lm_gen_global_ground A hHS hHP hHZ hHM hd).1 n (by omega) u _ hune hu
 
 /-- **Ground energies of the ground multiplet sectors.** Under the Lieb–Mattis hypotheses, every
 sector with `n* ≤ n ≤ N - n*` (that is `|S^z| ≤ |S_A - S_B|`) has the ground energy of the
@@ -212,26 +215,18 @@ theorem lm_spin_s_multiplet_energy (G : SimpleGraph V) (hG : G.Connected) (A : F
     let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
     ∀ n : ℕ, ns ≤ n → n ≤ ∑ x, (d x - 1) - ns →
       lmGround (d := d) G A J n = lmGround (d := d) G A J ns := by
-  intro ns n hn1 hn2
-  obtain ⟨h2ns, ψ, hchain⟩ := multiplet_data G hG A hAB J hJ hd
-  obtain ⟨hs, hne, hE, -⟩ := hchain (n - ns) (by omega)
-  rw [show ns + (n - ns) = n by omega] at hs
-  apply le_antisymm (lm_ground_le G A J hs hne hE)
-  obtain ⟨⟨u, hu1, hu, -⟩, -⟩ := lm_marshall_spin_s G hG A hAB J hJ hd n (by omega)
-  have hune : u ≠ 0 := by intro h; rw [h] at hu1; simp at hu1
-  exact (lm_spin_s_global_ground G hG A hAB J hJ hd).1 n (by omega) u _ hune hu
+  exact lm_gen_multiplet_energy A (lm_heisenberg_isSymm G A J) (lm_heisenberg_commute_plus G A J)
+    (lm_heisenberg_commute_z G A J) (lm_heisenberg_marshall G hG A hAB J hJ hd) hd
 
 /-- Every sector-`n` vector of energy `E_{n*}`, `n* ≤ n ≤ N - n*`, is a multiple of the
 lowered ground vector. -/
-private lemma sector_spin (G : SimpleGraph V) (hG : G.Connected) (A : Finset V)
-    (hAB : ∀ x y, G.Adj x y → (x ∈ A ↔ y ∉ A)) (J : V → V → ℝ)
-    (hJ : ∀ x y, G.Adj x y → 0 < J x y) (hd : ∀ x, 2 ≤ d x) {ψ : LMCfg d → ℝ}
+private lemma sector_spin (A : Finset V) {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H) (hHM : LMMarshall A H) (hd : ∀ x, 2 ≤ d x) {ψ : LMCfg d → ℝ}
     (hchain : ∀ j ≤ ∑ x, (d x - 1) - 2 * min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1)),
       (∀ c, (lmTotMinus d ^ j *ᵥ ψ) c ≠ 0 →
         ∑ x, (c x : ℕ) = min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1)) + j) ∧
       lmTotMinus d ^ j *ᵥ ψ ≠ 0 ∧
-      lmHeisenberg (d := d) G A J *ᵥ (lmTotMinus d ^ j *ᵥ ψ) =
-        lmGround (d := d) G A J (min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))) •
+      H *ᵥ (lmTotMinus d ^ j *ᵥ ψ) =
+        lmGroundOf H (min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))) •
           (lmTotMinus d ^ j *ᵥ ψ) ∧
       lmCasimir d *ᵥ (lmTotMinus d ^ j *ᵥ ψ) =
         ((lmSpinMax d - min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))) *
@@ -240,23 +235,23 @@ private lemma sector_spin (G : SimpleGraph V) (hG : G.Connected) (A : Finset V)
     {n : ℕ} (hn1 : min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1)) ≤ n)
     (hn2 : n ≤ ∑ x, (d x - 1) - min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1)))
     {v : LMCfg d → ℝ} (hv : ∀ c, v c ≠ 0 → ∑ x, (c x : ℕ) = n)
-    (hEv : lmHeisenberg (d := d) G A J *ᵥ v =
-      lmGround (d := d) G A J (min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))) • v) :
+    (hEv : H *ᵥ v =
+      lmGroundOf H (min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))) • v) :
     ∃ k : ℝ, v = k • (lmTotMinus d ^ (n - min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))) *ᵥ ψ) := by
   set ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
   obtain ⟨hs, hne, hE, -⟩ := hchain (n - ns) (by omega)
   rw [show ns + (n - ns) = n by omega] at hs
   set φ := lmTotMinus d ^ (n - ns) *ᵥ ψ
-  have hEn := lm_spin_s_multiplet_energy G hG A hAB J hJ hd n hn1 hn2
-  obtain ⟨-, hrank⟩ := lm_marshall_spin_s G hG A hAB J hJ hd n (by omega)
+  have hEn := lm_gen_multiplet_energy A hHS hHP hHZ hHM hd n hn1 hn2
+  obtain ⟨-, hrank⟩ := hHM n (by omega)
   have hφr : (fun c : LMSector d n => φ c.1) ≠ 0 := by
     intro h
     apply hne
     rw [← ext_res hs, h]
     funext c
     simp [lmExt]
-  have hφE := res_eigen G A J hs hE
-  have hvE := res_eigen G A J hv hEv
+  have hφE := lm_gen_res_eigen hs hE
+  have hvE := lm_gen_res_eigen hv hEv
   rw [← hEn] at hφE hvE
   obtain ⟨k, hk⟩ := real_simple hrank hφr hφE hvE
   refine ⟨k, ?_⟩
@@ -264,6 +259,40 @@ private lemma sector_spin (G : SimpleGraph V) (hG : G.Connected) (A : Finset V)
   funext c
   simp only [lmExt, Pi.smul_apply, smul_eq_mul]
   split_ifs <;> simp
+
+/-- Form of `lm_spin_s_ground_spin` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_ground_spin (A : Finset V) {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H) (hHM : LMMarshall A H) (hHF : ∀ c c', H (lmFlip d c) (lmFlip d c') = H c c') (hd : ∀ x, 2 ≤ d x) :
+    let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
+    ∀ v : LMCfg d → ℝ, H *ᵥ v = lmGroundOf H ns • v →
+      lmCasimir d *ᵥ v = ((lmSpinMax d - ns) * (lmSpinMax d - ns + 1)) • v := by
+  intro ns v hEv
+  obtain ⟨h2ns, ψ, hchain⟩ := multiplet_data A hHS hHP hHZ hHM hd
+  have hcomp : ∀ k, lmCasimir d *ᵥ secProj k v =
+      ((lmSpinMax d - ns) * (lmSpinMax d - ns + 1)) • secProj k v := by
+    intro k
+    have hEk : H *ᵥ secProj k v =
+        lmGroundOf H ns • secProj k v := by
+      rw [mulVec_secProj (hHZ), hEv, secProj_smul]
+    by_cases hz : secProj k v = 0
+    · rw [hz, mulVec_zero, smul_zero]
+    obtain ⟨c0, hc0⟩ : ∃ c, secProj k v c ≠ 0 := by
+      by_contra h; push_neg at h; exact hz (funext h)
+    have hk0 := secProj_supp k v c0 hc0
+    have hkN : k ≤ ∑ x, (d x - 1) := hk0 ▸ cfg_sum_le c0
+    by_cases hrange : ns ≤ k ∧ k ≤ ∑ x, (d x - 1) - ns
+    · obtain ⟨a, ha⟩ := sector_spin A hHS hHP hHZ hHM hd hchain hrange.1 hrange.2
+        (secProj_supp k v) hEk
+      obtain ⟨-, -, -, hC⟩ := hchain (k - ns) (by omega)
+      rw [ha, mulVec_smul, hC, smul_comm]
+    · exfalso
+      have hres := lm_gen_res_eigen (secProj_supp k v) hEk
+      have hrne : (fun c : LMSector d k => secProj k v c.1) ≠ 0 := by
+        intro h
+        exact hc0 (congrFun h ⟨c0, hk0⟩)
+      have := lm_gen_two_sided A hHS hHP hHZ hHM hHF hd k hkN (by omega) _ _ hrne hres
+      exact lt_irrefl _ this
+  rw [← sum_secProj v, mulVec_sum, smul_sum]
+  exact sum_congr rfl fun k _ => hcomp k
 
 /-- **Every ground vector has total spin `|S_A - S_B|`.** Under the Lieb–Mattis hypotheses,
 every eigenvector of the full Hamiltonian with the energy `E_{n*}`, with no restriction on its
@@ -274,34 +303,29 @@ theorem lm_spin_s_ground_spin (G : SimpleGraph V) (hG : G.Connected) (A : Finset
     let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
     ∀ v : LMCfg d → ℝ, lmHeisenberg (d := d) G A J *ᵥ v = lmGround (d := d) G A J ns • v →
       lmCasimir d *ᵥ v = ((lmSpinMax d - ns) * (lmSpinMax d - ns + 1)) • v := by
-  intro ns v hEv
-  obtain ⟨h2ns, ψ, hchain⟩ := multiplet_data G hG A hAB J hJ hd
-  have hcomp : ∀ k, lmCasimir d *ᵥ secProj k v =
-      ((lmSpinMax d - ns) * (lmSpinMax d - ns + 1)) • secProj k v := by
-    intro k
-    have hEk : lmHeisenberg (d := d) G A J *ᵥ secProj k v =
-        lmGround (d := d) G A J ns • secProj k v := by
-      rw [mulVec_secProj (lm_heisenberg_commute_z G A J), hEv, secProj_smul]
-    by_cases hz : secProj k v = 0
-    · rw [hz, mulVec_zero, smul_zero]
-    obtain ⟨c0, hc0⟩ : ∃ c, secProj k v c ≠ 0 := by
-      by_contra h; push_neg at h; exact hz (funext h)
-    have hk0 := secProj_supp k v c0 hc0
-    have hkN : k ≤ ∑ x, (d x - 1) := hk0 ▸ cfg_sum_le c0
-    by_cases hrange : ns ≤ k ∧ k ≤ ∑ x, (d x - 1) - ns
-    · obtain ⟨a, ha⟩ := sector_spin G hG A hAB J hJ hd hchain hrange.1 hrange.2
-        (secProj_supp k v) hEk
-      obtain ⟨-, -, -, hC⟩ := hchain (k - ns) (by omega)
-      rw [ha, mulVec_smul, hC, smul_comm]
-    · exfalso
-      have hres := res_eigen G A J (secProj_supp k v) hEk
-      have hrne : (fun c : LMSector d k => secProj k v c.1) ≠ 0 := by
-        intro h
-        exact hc0 (congrFun h ⟨c0, hk0⟩)
-      have := lm_spin_s_global_ground_two_sided G hG A hAB J hJ hd k hkN (by omega) _ _ hrne hres
-      exact lt_irrefl _ this
-  rw [← sum_secProj v, mulVec_sum, smul_sum]
-  exact sum_congr rfl fun k _ => hcomp k
+  exact lm_gen_ground_spin A (lm_heisenberg_isSymm G A J) (lm_heisenberg_commute_plus G A J)
+    (lm_heisenberg_commute_z G A J) (lm_heisenberg_marshall G hG A hAB J hJ hd)
+    (lm_heisenberg_flip G A J) hd
+
+/-- Form of `lm_spin_s_full_ground` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_full_ground (A : Finset V) {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H) (hHM : LMMarshall A H) (hd : ∀ x, 2 ≤ d x) :
+    let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
+    ∀ (v : LMCfg d → ℝ) (a : ℝ), v ≠ 0 → H *ᵥ v = a • v →
+      lmGroundOf H ns ≤ a := by
+  intro ns v a hv hE
+  obtain ⟨c0, hc0⟩ : ∃ c, v c ≠ 0 := by
+    by_contra h; push_neg at h; exact hv (funext h)
+  set k := ∑ x, (c0 x : ℕ)
+  have hEk : H *ᵥ secProj k v = a • secProj k v := by
+    rw [mulVec_secProj (hHZ), hE, secProj_smul]
+  have hres := lm_gen_res_eigen (secProj_supp k v) hEk
+  have hrne : (fun c : LMSector d k => secProj k v c.1) ≠ 0 := by
+    intro h
+    have := congrFun h ⟨c0, rfl⟩
+    change secProj k v c0 = 0 at this
+    rw [secProj, if_pos rfl] at this
+    exact hc0 this
+  exact (lm_gen_global_ground A hHS hHP hHZ hHM hd).1 k (cfg_sum_le c0) _ a hrne hres
 
 /-- **Lieb–Mattis ground level of the full Hamiltonian.** Every eigenvalue of the full
 spin-S Hamiltonian is at least `E_{n*}`. -/
@@ -311,32 +335,16 @@ theorem lm_spin_s_full_ground (G : SimpleGraph V) (hG : G.Connected) (A : Finset
     let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
     ∀ (v : LMCfg d → ℝ) (a : ℝ), v ≠ 0 → lmHeisenberg (d := d) G A J *ᵥ v = a • v →
       lmGround (d := d) G A J ns ≤ a := by
-  intro ns v a hv hE
-  obtain ⟨c0, hc0⟩ : ∃ c, v c ≠ 0 := by
-    by_contra h; push_neg at h; exact hv (funext h)
-  set k := ∑ x, (c0 x : ℕ)
-  have hEk : lmHeisenberg (d := d) G A J *ᵥ secProj k v = a • secProj k v := by
-    rw [mulVec_secProj (lm_heisenberg_commute_z G A J), hE, secProj_smul]
-  have hres := res_eigen G A J (secProj_supp k v) hEk
-  have hrne : (fun c : LMSector d k => secProj k v c.1) ≠ 0 := by
-    intro h
-    have := congrFun h ⟨c0, rfl⟩
-    change secProj k v c0 = 0 at this
-    rw [secProj, if_pos rfl] at this
-    exact hc0 this
-  exact (lm_spin_s_global_ground G hG A hAB J hJ hd).1 k (cfg_sum_le c0) _ a hrne hres
+  exact lm_gen_full_ground A (lm_heisenberg_isSymm G A J) (lm_heisenberg_commute_plus G A J)
+    (lm_heisenberg_commute_z G A J) (lm_heisenberg_marshall G hG A hAB J hJ hd) hd
 
-/-- **Degeneracy of the Lieb–Mattis ground level.** Under the Lieb–Mattis hypotheses the
-eigenspace of the full Hamiltonian at the ground energy `E_{n*}` has dimension
-`N - 2n* + 1 = 2|S_A - S_B| + 1`: it is exactly one spin-`|S_A - S_B|` multiplet. -/
-theorem lm_spin_s_ground_degeneracy (G : SimpleGraph V) (hG : G.Connected) (A : Finset V)
-    (hAB : ∀ x y, G.Adj x y → (x ∈ A ↔ y ∉ A)) (J : V → V → ℝ)
-    (hJ : ∀ x y, G.Adj x y → 0 < J x y) (hd : ∀ x, 2 ≤ d x) :
+/-- Form of `lm_spin_s_ground_degeneracy` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_ground_degeneracy (A : Finset V) {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H) (hHM : LMMarshall A H) (hHF : ∀ c c', H (lmFlip d c) (lmFlip d c') = H c c') (hd : ∀ x, 2 ≤ d x) :
     let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
-    Module.finrank ℝ (Module.End.eigenspace (Matrix.toLin' (lmHeisenberg (d := d) G A J))
-      (lmGround (d := d) G A J ns)) = ∑ x, (d x - 1) - 2 * ns + 1 := by
+    Module.finrank ℝ (Module.End.eigenspace (Matrix.toLin' (H))
+      (lmGroundOf H ns)) = ∑ x, (d x - 1) - 2 * ns + 1 := by
   intro ns
-  obtain ⟨h2ns, ψ, hchain⟩ := multiplet_data G hG A hAB J hJ hd
+  obtain ⟨h2ns, ψ, hchain⟩ := multiplet_data A hHS hHP hHZ hHM hd
   set L := ∑ x, (d x - 1) - 2 * ns
   let φ : Fin (L + 1) → (LMCfg d → ℝ) := fun j => lmTotMinus d ^ (j : ℕ) *ᵥ ψ
   have hφ : ∀ j : Fin (L + 1), _ := fun j => hchain j (Nat.lt_succ_iff.mp j.2)
@@ -360,16 +368,16 @@ theorem lm_spin_s_ground_degeneracy (G : SimpleGraph V) (hG : G.Connected) (A : 
         have hcj := (hφ j).1 c0 hz
         exact hji (Fin.ext (by omega))
     · intro h; exact absurd hi h
-  have hspan : Module.End.eigenspace (Matrix.toLin' (lmHeisenberg (d := d) G A J))
-      (lmGround (d := d) G A J ns) = Submodule.span ℝ (Set.range φ) := by
+  have hspan : Module.End.eigenspace (Matrix.toLin' (H))
+      (lmGroundOf H ns) = Submodule.span ℝ (Set.range φ) := by
     apply le_antisymm
     · intro v hv
       rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply] at hv
       rw [← sum_secProj v]
       refine Submodule.sum_mem _ fun k _ => ?_
-      have hEk : lmHeisenberg (d := d) G A J *ᵥ secProj k v =
-          lmGround (d := d) G A J ns • secProj k v := by
-        rw [mulVec_secProj (lm_heisenberg_commute_z G A J), hv, secProj_smul]
+      have hEk : H *ᵥ secProj k v =
+          lmGroundOf H ns • secProj k v := by
+        rw [mulVec_secProj (hHZ), hv, secProj_smul]
       by_cases hz : secProj k v = 0
       · rw [hz]; exact Submodule.zero_mem _
       obtain ⟨c0, hc0⟩ : ∃ c, secProj k v c ≠ 0 := by
@@ -377,22 +385,35 @@ theorem lm_spin_s_ground_degeneracy (G : SimpleGraph V) (hG : G.Connected) (A : 
       have hk0 := secProj_supp k v c0 hc0
       have hkN : k ≤ ∑ x, (d x - 1) := hk0 ▸ cfg_sum_le c0
       by_cases hrange : ns ≤ k ∧ k ≤ ∑ x, (d x - 1) - ns
-      · obtain ⟨a, ha⟩ := sector_spin G hG A hAB J hJ hd hchain hrange.1 hrange.2
+      · obtain ⟨a, ha⟩ := sector_spin A hHS hHP hHZ hHM hd hchain hrange.1 hrange.2
           (secProj_supp k v) hEk
         rw [ha]
         refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨k - ns, by omega⟩, rfl⟩)
       · exfalso
-        have hres := res_eigen G A J (secProj_supp k v) hEk
+        have hres := lm_gen_res_eigen (secProj_supp k v) hEk
         have hrne : (fun c : LMSector d k => secProj k v c.1) ≠ 0 := by
           intro h
           exact hc0 (congrFun h ⟨c0, hk0⟩)
         exact lt_irrefl _
-          (lm_spin_s_global_ground_two_sided G hG A hAB J hJ hd k hkN (by omega) _ _ hrne hres)
+          (lm_gen_two_sided A hHS hHP hHZ hHM hHF hd k hkN (by omega) _ _ hrne hres)
     · rw [Submodule.span_le]
       rintro _ ⟨j, rfl⟩
       rw [SetLike.mem_coe, Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
       exact (hφ j).2.2.1
   rw [hspan, finrank_span_eq_card hli, Fintype.card_fin]
+
+/-- **Degeneracy of the Lieb–Mattis ground level.** Under the Lieb–Mattis hypotheses the
+eigenspace of the full Hamiltonian at the ground energy `E_{n*}` has dimension
+`N - 2n* + 1 = 2|S_A - S_B| + 1`: it is exactly one spin-`|S_A - S_B|` multiplet. -/
+theorem lm_spin_s_ground_degeneracy (G : SimpleGraph V) (hG : G.Connected) (A : Finset V)
+    (hAB : ∀ x y, G.Adj x y → (x ∈ A ↔ y ∉ A)) (J : V → V → ℝ)
+    (hJ : ∀ x y, G.Adj x y → 0 < J x y) (hd : ∀ x, 2 ≤ d x) :
+    let ns := min (∑ x ∈ A, (d x - 1)) (∑ x ∈ Aᶜ, (d x - 1))
+    Module.finrank ℝ (Module.End.eigenspace (Matrix.toLin' (lmHeisenberg (d := d) G A J))
+      (lmGround (d := d) G A J ns)) = ∑ x, (d x - 1) - 2 * ns + 1 := by
+  exact lm_gen_ground_degeneracy A (lm_heisenberg_isSymm G A J) (lm_heisenberg_commute_plus G A J)
+    (lm_heisenberg_commute_z G A J) (lm_heisenberg_marshall G hG A hAB J hJ hd)
+    (lm_heisenberg_flip G A J) hd
 
 /-- **The ground spin is `|S_A - S_B|`.** With `S_A = Σ_{x ∈ A} S_x` and `S_B = Σ_{x ∉ A} S_x`,
 `Σ S_x - n* = |S_A - S_B|`. -/

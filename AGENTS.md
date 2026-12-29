@@ -17,13 +17,17 @@ what the task needs, and finish only when a check passes.
 | `vendor/<lib>/` | Third-party Lean code kept under its own licence | Porting only; every change is recorded in its `PORTING.md` |
 | `census/` | Survey of existing Lean work in the physical sciences (`raw/` per area, merged `sources.json`, import list `libraries.toml`) | Survey tasks |
 | `concepts/*.toml` | Bilingual concepts and editorial links to theories and numbered propositions | Concept curation |
-| `site/` | The star-map front end, with scripts in `site/js/`, styles in `site/css/`, and artwork in `site/assets/`; it reads `sky.json`, `concepts.json`, `explain.json`, `collections.json`, `editions.json`, `anatomia.json`, `interior.gz` and on-demand `formalchem.gz`; `excerpts.js` supplies selected declarations | Front-end tasks |
-| `scripts/` | Python 3.11 standard-library tools (no third-party packages); requirements in `docs/setup.md`, checked by `scripts/doctor.sh` | Tooling tasks |
+| `site/` | The star-map front end, with scripts in `site/js/`, styles in `site/css/`, and artwork in `site/assets/`; it reads `sky.json`, `concepts.json`, `explain.json`, `collections.json`, `editions.json`, `anatomia.json`, `interior.gz` and on-demand `sources.gz` and `formalchem.gz`; `excerpts.js` supplies selected declarations | Front-end tasks |
+| `scripts/` | Python 3.11+ standard-library tools (no third-party packages); requirements in `docs/setup.md`, checked by `scripts/doctor.sh` | Tooling tasks |
+| `skills/` | Bundled agent skills and static/slot verification helpers (`atlas-lean`, `atlas-lean-maintenance`) | Tooling and maintenance tasks |
+| `literature/` | Literature discovery queue, proposition admission criteria and reference-verification guides | Literature and survey tasks |
+| `research/` | Reproducible analysis pipelines and figures built on exported Atlas graphs | Research tasks |
 | `tests/` | Python and JavaScript regression tests for tools and the front end | Matching tasks |
+| `.github/` | CI workflows and pull-request verification checklist | Tooling tasks |
 | `ROADMAP.md` | The 55 directions grouped as shared foundations, chemistry, physics and materials science, with their fields and numbered subtopics; the single source of direction numbers (phases are kept in the catalogue for compatibility) | Only when the taxonomy itself changes |
 | `docs/` | User manuals, imports, generated census and review notes; `docs/design/` holds visual and navigation specifications | Matching tasks |
 
-Generated files (`site/sky.json`, `site/collections.json`, `site/formalchem.gz`, `site/explain.json`, `site/concepts.json`, `site/editions.json`, `site/anatomia.json`, `site/interior.gz`, `census/sources.json`, `docs/generated/census.md`, `docs/generated/libraries.md`, `comparator/*.json`) are never edited by hand:
+Generated files (`site/sky.json`, `site/collections.json`, `site/formalchem.gz`, `site/sources.gz`, `site/explain.json`, `site/concepts.json`, `site/editions.json`, `site/anatomia.json`, `site/interior.gz`, `census/sources.json`, `docs/generated/census.md`, `docs/generated/libraries.md`, `docs/generated/catalog-gaps.md`, `docs/generated/source-licenses.md`, `docs/linux-comparator-receipts.md`, `docs/assets/progress-en.svg`, `docs/assets/progress-zh.svg`, `docs/assets/libraries-en.svg`, `docs/assets/libraries-zh.svg`) are never edited by hand:
 change the input and rerun the script.
 
 ## 1. Think before writing
@@ -114,6 +118,13 @@ pending checks. Do not infer scientific approval from `status = "proved"`.
 2. **Proof.** Add `Coelestis/<Dir>/<File>.lean` with the same theorem names and real proofs, set
    `status = "proved"`, `module = "<Dir>.<File>"`, `lean = [...]` and `by`. The comparator must accept it:
    same statement, only `propext`, `Quot.sound` and `Classical.choice`, accepted by the kernel.
+
+The catalogue `module` is the comparator root in each tree. Each `lean` name must identify one public
+theorem or lemma in that module or its transitive imports within the same tree. The proof and statement
+must declare the same full name at matching relative paths under `Coelestis/` and `CoelestisStatements/`.
+Declarations in `CoelestisShared/` are outside this rule. Anchor an existing result directly instead of
+adding a wrapper solely to restate it. Before replacing a numbered wrapper, verify type equality in Lean
+and record the change through [`repoint`](docs/numbering.md).
 
 The optional `fidelity` field records how closely the Lean statement matches the named theory, independently of `status`: `faithful`, `labelled-version` (a narrower version that the entry names), `narrowed-unlabelled`, `key-step-assumed`, `conclusion-in-definition`, `vacuous`, `mismatch` or `uncertain`. Setting it never changes `status`. An entry that was only renamed to what the Lean proves, without a counterexample justifying the narrower scope, is `labelled-version` with the owed full theorem stated in its `note`. `faithful` may stand with `coverage = "partial"`: fidelity rates the statement against the entry's name, coverage the parent's named scope.
 

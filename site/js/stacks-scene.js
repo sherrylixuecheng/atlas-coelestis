@@ -47,7 +47,7 @@ window.StacksScene = (() => {
 
   function leanLink(star, tr) {
     const sources = star?.sources || [];
-    const index = sources.findIndex(source => source.text || source.path);
+    const index = sources.findIndex(source => source.text || source.sha256 || source.path);
     if (index !== -1) {
       const source = sources[index];
       const params = new URLSearchParams({ id: star.id, lang: tr("zh", "en") });

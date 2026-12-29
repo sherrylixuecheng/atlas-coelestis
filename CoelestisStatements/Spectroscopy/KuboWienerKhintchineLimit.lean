@@ -1,6 +1,5 @@
 import CoelestisStatements.Spectroscopy.KuboDipoleCorrelation
 import CoelestisStatements.Spectroscopy.RectangularLagReduction
-import Mathlib
 
 /-!
 # SP-13 · Kubo line shape from explicit covariance and finite-window Fubini

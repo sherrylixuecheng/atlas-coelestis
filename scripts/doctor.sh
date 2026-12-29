@@ -29,9 +29,9 @@ else
 fi
 
 free_gb=$(df -Pk . | awk 'NR==2 {print int($4 / 1048576)}')
-if [[ -d .lake/packages/mathlib ]]; then ok "Mathlib fetched in .lake ($free_gb GB free)"
-elif (( free_gb >= 12 )); then ok "disk: $free_gb GB free (about 12 GB needed)"
-else miss "disk: $free_gb GB free, about 12 GB needed for .lake"; fi
+if [[ -d .lake/packages/mathlib ]]; then ok "Mathlib fetched in .lake ($free_gb GiB free)"
+elif (( free_gb >= 90 )); then ok "disk: $free_gb GiB free"
+else note "disk: $free_gb GiB free, allow about 90 GiB for a full local build"; fi
 
 if [[ "$(uname)" == Linux ]]; then
   command -v bwrap >/dev/null && ok "bubblewrap (comparator sandbox)" \

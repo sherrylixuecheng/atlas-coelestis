@@ -470,16 +470,6 @@ private theorem hasDerivWithinAt_increment_integral_Icc {T : ℝ} (u w K : ℝ �
 
 variable [DecidableEq d]
 
-omit [Fintype d] [DecidableEq d] in
-private theorem torusProj_add (x y : d → ℝ) : torusProj (x + y) = torusProj x + torusProj y := by
-  funext i; simp [torusProj]
-
-omit [Fintype d] [DecidableEq d] in
-private theorem torusProj_surj : Function.Surjective (torusProj (d := d)) := by
-  intro y
-  refine ⟨fun i => (QuotientAddGroup.mk_surjective (y i)).choose, funext fun i => ?_⟩
-  exact (QuotientAddGroup.mk_surjective (y i)).choose_spec
-
 /-- Coordinate partials from the full line derivative. -/
 private theorem torusPartial_of_lineDeriv (f : UnitAddTorus d → ℝ) (g : UnitAddTorus d → d → ℝ)
     (hGrad : ∀ x v : d → ℝ,
@@ -718,26 +708,6 @@ theorem torusHMinusOneNorm_slope_tendsto_Icc (T : ℝ) (u w : ℝ → UnitAddTor
   exact torusHMinusOneNorm_le_sqrt_integral_sq _ (hcont s hs.1)
 
 omit [DecidableEq d] in
-private theorem norm_neg' (f : UnitAddTorus d → ℝ) (hf : Continuous f) :
-    torusHMinusOneNorm (fun y => -f y) = torusHMinusOneNorm f := by
-  have h := torusHMinusOneNorm_smul f hf (-1)
-  simp only [neg_one_mul, abs_neg, abs_one, one_mul] at h
-  exact h
-
-omit [DecidableEq d] in
-/-- Reverse triangle inequality for `‖·‖_{Ḣ⁻¹}`. -/
-private theorem norm_sub_ge' (f g : UnitAddTorus d → ℝ) (hf : Continuous f) (hg : Continuous g) :
-    |torusHMinusOneNorm f - torusHMinusOneNorm g| ≤ torusHMinusOneNorm (fun y => f y - g y) := by
-  have h1 := torusHMinusOneNorm_add_le (fun y => f y - g y) g (hf.sub hg) hg
-  have h2 := torusHMinusOneNorm_add_le (fun y => g y - f y) f (hg.sub hf) hf
-  simp only [sub_add_cancel] at h1 h2
-  have e : torusHMinusOneNorm (fun y => g y - f y) = torusHMinusOneNorm (fun y => f y - g y) := by
-    have := norm_neg' (fun y => f y - g y) (hf.sub hg)
-    rw [← this]; congr 1; funext y; ring
-  rw [e] at h2
-  rw [abs_le]; constructor <;> linarith
-
-omit [DecidableEq d] in
 /-- **Derivative of the `Ḣ⁻¹` length within a set** `S`, along a path with `Ḣ⁻¹` velocity within
 `S`, where the length is nonzero: `⟨u(t), v(t)⟩_{Ḣ⁻¹} / ‖u(t)‖_{Ḣ⁻¹}`. -/
 theorem torusHMinusOneNorm_hasDerivWithinAt (u v : ℝ → UnitAddTorus d → ℝ) (S : Set ℝ) {t : ℝ}
@@ -788,7 +758,7 @@ theorem torusHMinusOneNorm_hasDerivWithinAt (u v : ℝ → UnitAddTorus d → �
     simp only [slope_def_module]
     rw [hφs, hφt, ← hLt, sub_self, sub_zero, smul_eq_mul, Real.norm_eq_abs, abs_mul, abs_inv]
     have hc : Continuous fun y => u t y + (s - t) * v t y := hut.add (continuous_const.mul hv)
-    have hb := norm_sub_ge' (u s) (fun y => u t y + (s - t) * v t y) hus hc
+    have hb := KohnOtto.norm_sub_ge (u s) (fun y => u t y + (s - t) * v t y) hus hc
     have e : (fun y => (u s y - u t y) / (s - t) - v t y) =
         fun y => (s - t)⁻¹ * (u s y - (u t y + (s - t) * v t y)) := by
       funext y; field_simp; ring
@@ -825,7 +795,7 @@ theorem torusHMinusOneNorm_derivWithin_le (u v : ℝ → UnitAddTorus d → ℝ)
     have e : (fun y => (u s y - u t y) / (s - t)) = fun y => (s - t)⁻¹ * (u s y - u t y) := by
       funext y; ring
     rw [e, torusHMinusOneNorm_smul (fun y => u s y - u t y) (hus.sub hut), abs_inv]
-    exact mul_le_mul_of_nonneg_left (norm_sub_ge' _ _ hus hut) (by positivity)
+    exact mul_le_mul_of_nonneg_left (KohnOtto.norm_sub_ge _ _ hus hut) (by positivity)
   have step2 := torusHMinusOneNorm_add_le (fun y => (u s y - u t y) / (s - t) - v t y) (v t)
     (hq.sub hv) hv
   simp only [sub_add_cancel] at step2

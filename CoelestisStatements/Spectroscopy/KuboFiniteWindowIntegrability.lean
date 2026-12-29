@@ -1,5 +1,4 @@
 import CoelestisStatements.Spectroscopy.RectangularLagReduction
-import Mathlib
 
 /-!
 # SP-13 · A bounded finite-window demodulated kernel is integrable

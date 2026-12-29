@@ -97,3 +97,50 @@ example : 0 < ∫⁻ q, ENNReal.ofReal (blochIntegrand 1 1 q) := by
   positivity
 
 end Coelestis.MaterialsResponse.SpinWaveTest
+
+/-! ### MR-09 restore tests (Claude Opus 5.5 medium, 2026-12-25)
+
+6. **Known answer**: for `D = 2`, `kT = 8` the Bloch integral is `8 π^{3/2} ζ(3/2)`.
+7. **Known answer through the vendor link**: at `D = kT = 1`, `(2π)⁻³ C = (1/(4π))^{3/2} ζ(3/2)`,
+   the zero-gap value of the vendored radial density. -/
+
+namespace Coelestis.MaterialsResponse.SpinWaveTest
+
+open Coelestis.MaterialsResponse Real
+
+/-- Test 6. -/
+example : ∫ k, blochIntegrand 2 8 k = 8 * (π ^ ((3 : ℝ) / 2) * (riemannZeta (3 / 2)).re) := by
+  rw [integral_blochIntegrand_eq (by norm_num) (by norm_num)]
+  have h : (8 / 2 : ℝ) ^ ((3 : ℝ) / 2) = 8 := by
+    rw [show (8 / 2 : ℝ) = 2 ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+    norm_num
+  rw [h]
+
+/-- Test 7. -/
+example : 1 / (2 * π) ^ 3 * ∫ k, blochIntegrand 1 1 k =
+    (1 / (4 * π * 1)) ^ ((3 : ℝ) / 2) * (riemannZeta (3 / 2)).re := by
+  rw [integral_blochIntegrand_eq_magnonDensity one_pos one_pos,
+    Stoodfast.Materials.BlochSpinWave.magnonDensity_eq one_pos one_pos le_rfl,
+    Stoodfast.Materials.BlochSpinWave.polylog,
+    ← Stoodfast.Materials.BlochSpinWave.tsum_eq_zeta_three_halves]
+  simp
+
+-- ==== appended: R-POOL-4 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-- Test 6 (known answer, MR-09.16): at `kT = 4πD` (`D = 1`) the magnon density per volume is
+exactly `ζ(3/2)`. -/
+example : 1 / (2 * Real.pi) ^ 3 * ∫ k, blochIntegrand 1 (4 * Real.pi) k =
+    (riemannZeta (3 / 2)).re := by
+  rw [bloch_magnonDensity_zeta one_pos (by positivity)]
+  rw [mul_one, div_self (by positivity), Real.one_rpow, mul_one]
+
+/-- Test 7 (known answer, MR-09.17 with the scaling MR-09.6): for `D = 2`, `kT = 8`,
+`∫_{ℝ³} d³k/(e^{2k²/8} − 1) = (8/2)^{3/2} C = 8 π^{3/2} ζ(3/2)`. -/
+example : ∫ k, blochIntegrand 2 8 k =
+    8 * (Real.pi ^ ((3 : ℝ) / 2) * (riemannZeta (3 / 2)).re) := by
+  rw [integral_bloch_scaling (by norm_num) (by norm_num), integral_blochIntegrand_one]
+  congr 1
+  rw [show (8 / 2 : ℝ) = 2 ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+  norm_num
+
+end Coelestis.MaterialsResponse.SpinWaveTest

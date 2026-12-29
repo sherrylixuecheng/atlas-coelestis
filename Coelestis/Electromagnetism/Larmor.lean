@@ -1,4 +1,5 @@
 import Conjectures.PerdewSunFx.N2Bridge.SphereProjection
+import Coelestis.Electromagnetism.LienardWiechert
 import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
@@ -20,7 +21,11 @@ so `S = ε₀ c |E|² n`. For the solid-angle integral, `sin² θ = 1 − (n·â
 theorem `∫_{S²} f(n·â) dΩ = 2π ∫_{−1}^{1} f(z) dz` (FormalChem
 `PerdewSunFx.N2.sphereArea_integral_inner`) give `2π · 4/3 = 8π/3`.
 
-Catalogue id EL-13 (propositions EL-13.1 – EL-13.5).
+The appended section derives `E_rad` itself: at zero retarded velocity, `E = −∇Φ − ∂ₜA` of the
+EL-14 Liénard–Wiechert potentials is the Coulomb field plus `larmorField`, by the chain rule through
+EL-14's derivatives of the retarded time.
+
+Catalogue id EL-13 (propositions EL-13.1 – EL-13.6).
 -/
 
 namespace Coelestis.Electromagnetism
@@ -167,5 +172,145 @@ theorem larmor_power {q ε₀ c r : ℝ} (hε₀ : 0 < ε₀) (hc : 0 < c) (hr :
     rw [integral_const_mul, integral_sin_sq_angle_sphere ha]
     field_simp
     ring
+
+
+-- ==== appended: R-EL13 (Claude Opus 5.5 medium, 2026-12-26) ====
+
+/-! ### The radiation field from the Liénard–Wiechert potentials
+
+`larmorField` above is taken as input. Here it is obtained from the Liénard–Wiechert potentials
+`Φ = lwScalarField`, `A = lwVectorField` of EL-14 by differentiation. Version: trajectory with a
+global Lipschitz bound `k < c`, observer off the worldline, `z` differentiable and `ż` differentiable
+at the retarded time `τ = t_r(x, t)`, and retarded velocity `ż(τ) = 0` (the instantaneous-rest form
+of the slowly-moving Larmor setting); spatial derivatives along the coordinate axes. Then
+`E = −∇Φ − ∂ₜA` is exactly the Coulomb field `q n / (4π ε₀ R²)` plus the radiation field
+`q/(4π ε₀ c² R) n × (n × a) = larmorField q ε₀ c R n a`, the only `1/R` part, with `R = ‖x − z τ‖`,
+`n = (x − z τ)/R` and `a = z̈(τ)`. The chain rule uses EL-14's `∂ₜ t_r = 1/κ` and
+`∇ₓ t_r = −(x − z τ)/(c R κ)`, with `κ = 1` at zero retarded velocity. Not covered: the field at
+nonzero retarded velocity (Liénard's general field), the magnetic field `B = ∇ × A`. -/
+
+section FromLienardWiechert
+
+open scoped NNReal
+
+/-- The electric field `E = −∇Φ − ∂ₜA` of the Liénard–Wiechert potentials (EL-14) at the event
+`(x, t)`, component by component, with `∂ᵢ` the derivative along the `i`-th coordinate axis. -/
+noncomputable def lwElectricField (z : ℝ → EuclideanSpace ℝ (Fin 3))
+    (x : EuclideanSpace ℝ (Fin 3)) (c ε₀ q t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+  WithLp.toLp 2 fun i =>
+    -deriv (fun h : ℝ => lwScalarField z (x + h • EuclideanSpace.single i 1) c ε₀ q t) 0 -
+      deriv (fun s : ℝ => lwVectorField z x c ε₀ q s i) t
+
+/-- Derivative of the norm along a curve that avoids the origin. -/
+private theorem lw_hasDerivAt_norm {X : ℝ → EuclideanSpace ℝ (Fin 3)}
+    {X' : EuclideanSpace ℝ (Fin 3)} {h₀ : ℝ} (hX : HasDerivAt X X' h₀) (hne : X h₀ ≠ 0) :
+    HasDerivAt (fun h => ‖X h‖) (⟪X h₀, X'⟫_ℝ / ‖X h₀‖) h₀ := by
+  have hR : 0 < ‖X h₀‖ := norm_pos_iff.2 hne
+  have hsq := hX.norm_sq.sqrt (pow_ne_zero 2 hR.ne')
+  simp only [Real.sqrt_sq (norm_nonneg _)] at hsq
+  convert hsq using 1
+  field_simp
+
+/-- Derivative of the Liénard–Wiechert expressions along a curve `(X h, τ h)` of observation points
+and emission times, at a parameter where the emission velocity is zero. -/
+private theorem lw_potentials_hasDerivAt_rest {z : ℝ → EuclideanSpace ℝ (Fin 3)}
+    {ε₀ c q h₀ τ' : ℝ} (hε₀ : 0 < ε₀)
+    {X : ℝ → EuclideanSpace ℝ (Fin 3)} {τ : ℝ → ℝ} {X' : EuclideanSpace ℝ (Fin 3)}
+    (hX : HasDerivAt X X' h₀) (hτ : HasDerivAt τ τ' h₀) (hne : X h₀ ≠ z (τ h₀))
+    (hd : DifferentiableAt ℝ z (τ h₀)) (hd2 : DifferentiableAt ℝ (deriv z) (τ h₀))
+    (hv : deriv z (τ h₀) = 0) :
+    HasDerivAt (fun h => q / (4 * Real.pi * ε₀ * (‖X h - z (τ h)‖ -
+        ⟪X h - z (τ h), deriv z (τ h)⟫_ℝ / c)))
+      (-(q / (4 * Real.pi * ε₀)) * (⟪X h₀ - z (τ h₀), X'⟫_ℝ / ‖X h₀ - z (τ h₀)‖ -
+        τ' * ⟪X h₀ - z (τ h₀), deriv (deriv z) (τ h₀)⟫_ℝ / c) / ‖X h₀ - z (τ h₀)‖ ^ 2) h₀ ∧
+    ∀ i, HasDerivAt (fun h => ((q / (4 * Real.pi * ε₀ * (‖X h - z (τ h)‖ -
+        ⟪X h - z (τ h), deriv z (τ h)⟫_ℝ / c)) / c ^ 2) • deriv z (τ h)) i)
+      (q / (4 * Real.pi * ε₀ * ‖X h₀ - z (τ h₀)‖) / c ^ 2 * (τ' * deriv (deriv z) (τ h₀) i)) h₀ := by
+  have hY : HasDerivAt (fun h => X h - z (τ h)) X' h₀ := by
+    have h := hX.sub (hd.hasDerivAt.scomp h₀ hτ)
+    rw [hv, smul_zero, sub_zero] at h
+    exact h
+  have hV : HasDerivAt (fun h => deriv z (τ h)) (τ' • deriv (deriv z) (τ h₀)) h₀ :=
+    hd2.hasDerivAt.scomp h₀ hτ
+  have hYne : X h₀ - z (τ h₀) ≠ 0 := sub_ne_zero.2 hne
+  have hRpos : 0 < ‖X h₀ - z (τ h₀)‖ := norm_pos_iff.2 hYne
+  have hN := lw_hasDerivAt_norm hY hYne
+  have hI := hY.inner (𝕜 := ℝ) hV
+  rw [hv, inner_zero_right, add_zero, real_inner_smul_right] at hI
+  have hP := hN.sub (hI.div_const c)
+  have hP0 : ‖X h₀ - z (τ h₀)‖ - ⟪X h₀ - z (τ h₀), deriv z (τ h₀)⟫_ℝ / c =
+      ‖X h₀ - z (τ h₀)‖ := by
+    rw [hv, inner_zero_right, zero_div, sub_zero]
+  have hden := hP.const_mul (4 * Real.pi * ε₀)
+  have hdenne : 4 * Real.pi * ε₀ * (‖X h₀ - z (τ h₀)‖ -
+      ⟪X h₀ - z (τ h₀), deriv z (τ h₀)⟫_ℝ / c) ≠ 0 := by
+    rw [hP0]; positivity
+  have hΦ := (hasDerivAt_const h₀ q).div hden hdenne
+  refine ⟨hΦ.congr_deriv ?_, fun i => ?_⟩
+  · simp only [Pi.sub_apply]
+    rw [hP0]
+    field_simp
+    ring
+  · have hcomp : HasDerivAt (fun h => (deriv z (τ h)) i) ((τ' • deriv (deriv z) (τ h₀)) i) h₀ :=
+      ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt h₀ hV)
+    have h := (hΦ.div_const (c ^ 2)).mul hcomp
+    refine (h.congr_deriv ?_).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => ?_)
+    · simp only [Pi.sub_apply, Pi.div_apply]
+      rw [hP0, hv]
+      simp only [PiLp.zero_apply, PiLp.smul_apply, smul_eq_mul, mul_zero, zero_add]
+    · simp only [Pi.mul_apply, Pi.div_apply, Pi.sub_apply, PiLp.smul_apply, smul_eq_mul]
+
+/-- **The radiation field from the Liénard–Wiechert potentials.** For a trajectory with Lipschitz
+bound `k < c`, an observer `x ≠ z τ` at the retarded time `τ = t_r(x, t)`, `z` and `ż`
+differentiable at `τ`, and zero velocity at `τ`, the field `E = −∇Φ − ∂ₜA` is the Coulomb field
+`q n / (4π ε₀ R²)` plus the radiation field `larmorField q ε₀ c R n a = q/(4π ε₀ c² R) n × (n × a)`,
+where `R = ‖x − z τ‖` is the retarded distance, `n = (x − z τ)/R` and `a = z̈(τ)`. -/
+theorem lw_electricField_eq_coulomb_add_radiation {z : ℝ → EuclideanSpace ℝ (Fin 3)}
+    {x : EuclideanSpace ℝ (Fin 3)} {c ε₀ t τ : ℝ} {k : ℝ≥0} (q : ℝ) (hc : 0 < c)
+    (hε₀ : 0 < ε₀) (hk : (k : ℝ) < c) (hz : LipschitzWith k z)
+    (hτ : lwRetardedTime z x c t = τ) (hx : x ≠ z τ) (hd : DifferentiableAt ℝ z τ)
+    (hd2 : DifferentiableAt ℝ (deriv z) τ) (hv : deriv z τ = 0) :
+    lwElectricField z x c ε₀ q t =
+      (q / (4 * π * ε₀ * ‖x - z τ‖ ^ 2)) • (‖x - z τ‖⁻¹ • (x - z τ)) +
+        larmorField q ε₀ c ‖x - z τ‖ (‖x - z τ‖⁻¹ • (x - z τ)) (deriv (deriv z) τ) := by
+  have hRpos : 0 < ‖x - z τ‖ := norm_pos_iff.2 (sub_ne_zero.2 hx)
+  have hdτ : DifferentiableAt ℝ z (lwRetardedTime z x c t) := by rw [hτ]; exact hd
+  have hxτ : x ≠ z (lwRetardedTime z x c t) := by rw [hτ]; exact hx
+  have hτt : HasDerivAt (lwRetardedTime z x c) 1 t := by
+    have h := hasDerivAt_lwRetardedTime z x hc hk hz hdτ hxτ
+    rw [hτ, hv] at h
+    simpa using h
+  have hτsp := hasFDerivAt_lwRetardedTime_space z x hc hk hz hdτ hxτ
+  rw [hτ, hv] at hτsp
+  ext i
+  set e : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single i 1 with he
+  have hXx : HasDerivAt (fun h : ℝ => x + h • e) e 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const e).const_add x
+  have hτx : HasDerivAt (fun h : ℝ => lwRetardedTime z (x + h • e) c t)
+      (-((c * ‖x - z τ‖)⁻¹ * (x - z τ) i)) 0 := by
+    refine (hτsp.comp_hasDerivAt_of_eq (0 : ℝ) hXx (by simp)).congr_deriv ?_
+    simp [he, EuclideanSpace.inner_single_right]
+  have hΦx : HasDerivAt (fun h : ℝ => lwScalarField z (x + h • e) c ε₀ q t) _ 0 :=
+    (lw_potentials_hasDerivAt_rest (q := q) (c := c) hε₀ hXx hτx
+      (by simpa [hτ] using hx) (by simpa [hτ] using hd) (by simpa [hτ] using hd2)
+      (by simpa [hτ] using hv)).1
+  have hAt : HasDerivAt (fun s : ℝ => lwVectorField z x c ε₀ q s i) _ t :=
+    (lw_potentials_hasDerivAt_rest (q := q) (c := c) hε₀ (hasDerivAt_const t x) hτt
+      (by simpa [hτ] using hx) (by simpa [hτ] using hd) (by simpa [hτ] using hd2)
+      (by simpa [hτ] using hv)).2 i
+  have hnn : ⟪‖x - z τ‖⁻¹ • (x - z τ), ‖x - z τ‖⁻¹ • (x - z τ)⟫_ℝ = 1 := by
+    rw [real_inner_self_eq_norm_sq, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hRpos.ne',
+      one_pow]
+  simp only [lwElectricField, PiLp.toLp_apply]
+  rw [← he, hΦx.deriv, hAt.deriv]
+  simp only [zero_smul, add_zero, hτ, he, EuclideanSpace.inner_single_right]
+  unfold larmorField
+  rw [toLp_cross_cross, hnn, one_smul]
+  simp only [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, real_inner_smul_left,
+    one_mul, conj_trivial]
+  field_simp
+  ring
+
+end FromLienardWiechert
 
 end Coelestis.Electromagnetism

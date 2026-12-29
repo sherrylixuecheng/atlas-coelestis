@@ -1,3 +1,7 @@
+import Coelestis.Intermolecular.HamakerPlates
+import Coelestis.Electrochemistry.PlanarPBProfile
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -24,7 +28,12 @@ Proof sketch:
    `x e^{−x} ≤ e^{−1}` (from `x ≤ e^{x−1}`) with `x = κD/2` gives `D² e^{−κD} ≤ 4/(κ²e²)`, hence
    `Z D² e^{−κD} ≤ (Z/Z_c) · A/(12π)`; this is `< A/(12π)` when `Z < Z_c` and `≤` when `Z = Z_c`.
 
-Catalogue id PS-09 (propositions PS-09.1–PS-09.9).
+6. (PS-09.10–PS-09.13) The two log terms of the EC-24 profile differ from `±q` by at most
+   `q²/(1 − |q|)` (`abs_log_sub_add_sum_range_le`), giving the far-field bound and amplitude; the
+   weak-overlap integral is `∫_D^∞ 64 nkT g² e^{−κs} ds` (`integral_exp_mul_Ioi`); the composition
+   rewrites with IM-15's `halfSpaceEnergyPerArea_eq`.
+
+Catalogue id PS-09 (propositions PS-09.1–PS-09.13).
 -/
 
 namespace Coelestis.SoftMatter
@@ -282,5 +291,147 @@ theorem dlvo_critical_nonpos {A κ : ℝ} (hA : 0 < A) (hκ : 0 < κ) :
   push Not at hcon
   have := mul_pos (pow_pos hD 2) hcon
   linarith
+
+-- ==== appended: R-PS09 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+### PS-09.10–PS-09.13 · Both DLVO terms from IM-03 (via IM-15) and EC-08 (via EC-24)
+
+**Van der Waals term.** `Coelestis.Intermolecular.halfSpaceEnergyPerArea C6 ρ₁ ρ₂ D` is the energy
+per area of two half-spaces obtained by integrating the IM-03 London sheet energies
+(`QM.Dispersion.sheetEnergyPerArea`) over both depths (IM-15). For `D > 0` it equals the DLVO
+attraction `−A/(12πD²)` with `A = hamakerConstant C6 ρ₁ ρ₂ = π² C₆ ρ₁ ρ₂`.
+
+**Double-layer term.** EC-24 (`Coelestis.Electrochemistry.planarPBPotential κ g`) is the exact
+dimensionless Gouy–Chapman profile `ψ(x) = 2 log((1 + q)/(1 − q))`, `q = g e^{−κx}`, of a single
+wall in a symmetric electrolyte, with wall parameter `g = tanh(ψ₀/4)`, `|g| < 1`. Its far field is
+`ψ_far(x) = 4 g e^{−κx}`, with the explicit error `|ψ − ψ_far| ≤ 4g² e^{−2κx}/(1 − |g|)` for
+`x ≥ 0` (PS-09.10). The weak-overlap approximation is a modelling step and is taken as the
+definition `weakOverlapEnergy`: at separation `s` the midplane potential is the superposition
+`ψ_m = 2 ψ_far(s/2)` of the two far fields, the excess osmotic pressure is its linearization
+`n k_B T ψ_m²` (of `2 n k_B T (cosh ψ_m − 1)`), and the energy per area is `∫_D^∞` of that pressure.
+`nkT` is `n k_B T`, with `n` the bulk number density of each ion species; `ψ` is
+`z e φ/(k_B T)`. The integral is `Z e^{−κD}` with `Z = 64 n k_B T g²/κ` (PS-09.12).
+
+**DLVO.** Hence the PS-09 potential with `A` and `Z` given by these two constructions is the sum of
+the two energies (PS-09.13). Not covered: the superposition and linearization steps themselves (no
+error bound for the exact two-plate Poisson–Boltzmann problem), constant-charge boundary
+conditions, and nonretarded-versus-retarded corrections.
+-/
+
+open MeasureTheory Set
+
+/-- Gouy–Chapman far field `ψ_far(x) = 4 g e^{−κx}` of the EC-24 profile with wall parameter `g`. -/
+noncomputable def gouyChapmanFarField (κ g x : ℝ) : ℝ :=
+  4 * g * exp (-(κ * x))
+
+/-- Weak-overlap double-layer energy per area at separation `D`: superposed midplane potential
+`2 ψ_far(s/2)`, linearized osmotic pressure `nkT · (2 ψ_far(s/2))²`, integrated over `s ∈ (D, ∞)`. -/
+noncomputable def weakOverlapEnergy (nkT κ g D : ℝ) : ℝ :=
+  ∫ s in Ioi D, nkT * (2 * gouyChapmanFarField κ g (s / 2)) ^ 2
+
+/-- Weak-overlap double-layer prefactor `Z = 64 n k_B T g² / κ`. -/
+noncomputable def weakOverlapPrefactor (nkT κ g : ℝ) : ℝ :=
+  64 * nkT * g ^ 2 / κ
+
+/-- PS-09.10: the EC-24 Gouy–Chapman profile approaches its far field `4 g e^{−κx}` with error at
+most `4 g² e^{−2κx}/(1 − |g|)` for `x ≥ 0`. -/
+theorem planarPB_farField_bound {κ g x : ℝ} (hκ : 0 < κ) (hg : |g| < 1) (hx : 0 ≤ x) :
+    |Coelestis.Electrochemistry.planarPBPotential κ g x - gouyChapmanFarField κ g x| ≤
+      4 * g ^ 2 * exp (-(2 * κ * x)) / (1 - |g|) := by
+  have key : ∀ y : ℝ, |y| < 1 → |y + log (1 - y)| ≤ |y| ^ 2 / (1 - |y|) := by
+    intro y hy
+    simpa using abs_log_sub_add_sum_range_le hy 1
+  have hepos : 0 < exp (-κ * x) := exp_pos _
+  have he : exp (-κ * x) ≤ 1 := exp_le_one_iff.mpr (by nlinarith)
+  have hqle : |g * exp (-κ * x)| ≤ |g| := by
+    rw [abs_mul, abs_of_pos hepos]; exact mul_le_of_le_one_right (abs_nonneg _) he
+  have hsq : |g * exp (-κ * x)| ^ 2 = g ^ 2 * exp (-(2 * κ * x)) := by
+    have hE : exp (-κ * x) ^ 2 = exp (-(2 * κ * x)) := by rw [sq, ← exp_add]; ring_nf
+    rw [abs_mul, abs_of_pos hepos, mul_pow, sq_abs, hE]
+  have hψ : Coelestis.Electrochemistry.planarPBPotential κ g x - gouyChapmanFarField κ g x =
+      2 * (-(g * exp (-κ * x)) + log (1 + g * exp (-κ * x))) -
+        2 * (g * exp (-κ * x) + log (1 - g * exp (-κ * x))) := by
+    simp only [Coelestis.Electrochemistry.planarPBPotential, gouyChapmanFarField, neg_mul]
+    ring
+  rw [hψ]
+  generalize g * exp (-κ * x) = q at hqle hsq ⊢
+  have hq1 : |q| < 1 := hqle.trans_lt hg
+  have h1 := key q hq1
+  have h2 := key (-q) (by rwa [abs_neg])
+  rw [abs_neg, sub_neg_eq_add] at h2
+  have hden : 0 < 1 - |g| := by linarith
+  have hden' : 1 - |g| ≤ 1 - |q| := by linarith
+  have hnum : 0 ≤ |q| ^ 2 := by positivity
+  calc |2 * (-q + log (1 + q)) - 2 * (q + log (1 - q))|
+      ≤ |2 * (-q + log (1 + q))| + |2 * (q + log (1 - q))| := abs_sub _ _
+    _ = 2 * |-q + log (1 + q)| + 2 * |q + log (1 - q)| := by
+        rw [abs_mul, abs_mul, abs_two]
+    _ ≤ 2 * (|q| ^ 2 / (1 - |q|)) + 2 * (|q| ^ 2 / (1 - |q|)) := by linarith
+    _ = 4 * (|q| ^ 2 / (1 - |q|)) := by ring
+    _ ≤ 4 * (|q| ^ 2 / (1 - |g|)) := by
+        have := div_le_div_of_nonneg_left hnum hden hden'
+        linarith
+    _ = 4 * g ^ 2 * exp (-(2 * κ * x)) / (1 - |g|) := by rw [hsq]; ring
+
+/-- PS-09.11: the far-field amplitude of the EC-24 profile is `4g`:
+`e^{κx} ψ(x) → 4 g` as `x → ∞`. -/
+theorem planarPB_farField_amplitude {κ g : ℝ} (hκ : 0 < κ) (hg : |g| < 1) :
+    Tendsto (fun x => exp (κ * x) * Coelestis.Electrochemistry.planarPBPotential κ g x) atTop
+      (𝓝 (4 * g)) := by
+  have hden : 0 < 1 - |g| := by linarith
+  have hexp : Tendsto (fun x : ℝ => exp (-(κ * x))) atTop (𝓝 0) := by
+    have := tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp (tendsto_id.const_mul_atTop hκ))
+    simpa [Function.comp_def] using this
+  have hlim : Tendsto (fun x : ℝ => 4 * g ^ 2 / (1 - |g|) * exp (-(κ * x))) atTop (𝓝 0) := by
+    simpa using hexp.const_mul (4 * g ^ 2 / (1 - |g|))
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun x => norm_nonneg _) ?_ hlim
+  filter_upwards [eventually_ge_atTop 0] with x hx
+  have hb := planarPB_farField_bound hκ hg hx
+  have hE : exp (κ * x) * exp (-(κ * x)) = 1 := by rw [← exp_add]; simp
+  have hkey : exp (κ * x) * Coelestis.Electrochemistry.planarPBPotential κ g x - 4 * g =
+      exp (κ * x) *
+        (Coelestis.Electrochemistry.planarPBPotential κ g x - gouyChapmanFarField κ g x) := by
+    unfold gouyChapmanFarField
+    linear_combination (4 * g) * hE
+  have hE2 : exp (κ * x) * exp (-(2 * κ * x)) = exp (-(κ * x)) := by
+    rw [← exp_add]; ring_nf
+  rw [Real.norm_eq_abs, hkey, abs_mul, abs_of_pos (exp_pos _)]
+  calc exp (κ * x) *
+        |Coelestis.Electrochemistry.planarPBPotential κ g x - gouyChapmanFarField κ g x|
+      ≤ exp (κ * x) * (4 * g ^ 2 * exp (-(2 * κ * x)) / (1 - |g|)) :=
+        mul_le_mul_of_nonneg_left hb (exp_pos _).le
+    _ = 4 * g ^ 2 / (1 - |g|) * (exp (κ * x) * exp (-(2 * κ * x))) := by ring
+    _ = 4 * g ^ 2 / (1 - |g|) * exp (-(κ * x)) := by rw [hE2]
+
+/-- PS-09.12: the weak-overlap double-layer energy is `Z e^{−κD}` with `Z = 64 n k_B T g²/κ`. -/
+theorem weakOverlapEnergy_eq (nkT g D : ℝ) {κ : ℝ} (hκ : 0 < κ) :
+    weakOverlapEnergy nkT κ g D = weakOverlapPrefactor nkT κ g * exp (-(κ * D)) := by
+  unfold weakOverlapEnergy weakOverlapPrefactor gouyChapmanFarField
+  have hint : ∀ s : ℝ, nkT * (2 * (4 * g * exp (-(κ * (s / 2))))) ^ 2 =
+      (64 * nkT * g ^ 2) * exp ((-κ) * s) := by
+    intro s
+    have hE : exp (-(κ * (s / 2))) ^ 2 = exp ((-κ) * s) := by rw [sq, ← exp_add]; ring_nf
+    rw [show (2 * (4 * g * exp (-(κ * (s / 2))))) ^ 2 =
+      64 * g ^ 2 * exp (-(κ * (s / 2))) ^ 2 by ring, hE]
+    ring
+  simp_rw [hint]
+  rw [integral_const_mul, integral_exp_mul_Ioi (by linarith : -κ < 0)]
+  have hκ0 : κ ≠ 0 := hκ.ne'
+  rw [neg_mul]
+  field_simp
+
+/-- PS-09.13: for `D > 0` the DLVO plate–plate potential with Hamaker constant
+`A = π² C₆ ρ₁ ρ₂` and prefactor `Z = 64 n k_B T g²/κ` is the IM-03 half-space London energy plus
+the weak-overlap double-layer energy built on the EC-24 far field. -/
+theorem dlvoPotential_eq_halfSpace_add_weakOverlap (C6 ρ₁ ρ₂ nkT g : ℝ) {κ D : ℝ} (hκ : 0 < κ)
+    (hD : 0 < D) :
+    dlvoPotential (Coelestis.Intermolecular.hamakerConstant C6 ρ₁ ρ₂)
+        (weakOverlapPrefactor nkT κ g) κ D =
+      Coelestis.Intermolecular.halfSpaceEnergyPerArea C6 ρ₁ ρ₂ D + weakOverlapEnergy nkT κ g D := by
+  rw [Coelestis.Intermolecular.halfSpaceEnergyPerArea_eq C6 ρ₁ ρ₂ hD, weakOverlapEnergy_eq nkT g D hκ]
+  unfold dlvoPotential
+  ring
 
 end Coelestis.SoftMatter

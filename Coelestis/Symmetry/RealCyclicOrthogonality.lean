@@ -21,7 +21,7 @@ subspace is a line spanned by an eigenvector.
 
 **Meaning.** The value `6 / 3 = 2` is the dimension of the endomorphism field `ℂ` over `ℝ`.
 
-Catalogue id: SY-02. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: SY-02. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -37,47 +37,41 @@ def realRotationOrderThree : Matrix (Fin 2) (Fin 2) ℝ := !![0, -1; 1, -1]
 theorem realRotationOrderThree_pow : realRotationOrderThree ^ 3 = 1 ∧
     realRotationOrderThree ≠ 1 := by
   constructor
-  · rw [pow_succ, pow_two]
-    ext i j
+  · ext i j
     fin_cases i <;> fin_cases j <;>
-      norm_num [realRotationOrderThree, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+      norm_num [pow_succ, Matrix.mul_apply, Fin.sum_univ_two, realRotationOrderThree,
+        Matrix.one_apply]
   · intro h
-    have h00 := congrFun (congrFun h 0) 0
+    have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M 0 0) h
     norm_num [realRotationOrderThree] at h00
 
 /-- The generator has no real eigenvector, so the plane has no invariant line. -/
 theorem realRotationOrderThree_no_eigenvector (v : Fin 2 → ℝ) (μ : ℝ)
     (hEigen : realRotationOrderThree *ᵥ v = μ • v) : v = 0 := by
-  have h0 := congrFun hEigen 0
-  have h1 := congrFun hEigen 1
-  simp [realRotationOrderThree, Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h0 h1
-  have hy : v 1 = -(μ * v 0) := by linarith
-  have hx : v 0 * (μ ^ 2 + μ + 1) = 0 := by
-    rw [hy] at h1
-    linarith
-  have hPos : 0 < μ ^ 2 + μ + 1 := by nlinarith [sq_nonneg (μ + 1 / 2)]
-  have h00 : v 0 = 0 := (mul_eq_zero.mp hx).resolve_right hPos.ne'
-  have h11 : v 1 = 0 := by rw [hy, h00]; ring
+  have h0 : -v 1 = μ * v 0 := by
+    simpa [realRotationOrderThree, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply]
+      using congrFun hEigen 0
+  have h1 : v 0 - v 1 = μ * v 1 := by
+    simpa [realRotationOrderThree, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply,
+      sub_eq_add_neg] using congrFun hEigen 1
+  have hμ : 0 < μ ^ 2 + μ + 1 := by nlinarith [sq_nonneg (μ + 1 / 2)]
+  have hProd : (μ ^ 2 + μ + 1) * v 0 = 0 := by
+    linear_combination -(μ + 1) * h0 + h1
+  have hv0 := (mul_eq_zero.mp hProd).resolve_left hμ.ne'
+  have hv1 : v 1 = 0 := by rw [hv0, mul_zero, neg_eq_zero] at h0; exact h0
   funext i
   fin_cases i
-  · exact h00
-  · exact h11
+  · exact hv0
+  · exact hv1
 
 /-- The character sum over the group is `6`, twice the value required by row orthonormality. The
 inverse of the `k`-th power is the `(3 − k)`-th power. -/
 theorem realRotationOrderThree_character_sum :
     ∑ k : Fin 3, (realRotationOrderThree ^ (k : ℕ)).trace *
         (realRotationOrderThree ^ (3 - (k : ℕ))).trace = 6 ∧ (6 : ℝ) ≠ 3 := by
-  have hThree := realRotationOrderThree_pow.1
-  have t1 : realRotationOrderThree.trace = -1 := by
-    norm_num [realRotationOrderThree, Matrix.trace_fin_two]
-  have t2 : (realRotationOrderThree ^ 2).trace = -1 := by
-    rw [pow_two]
-    norm_num [realRotationOrderThree, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  have t0 : (1 : Matrix (Fin 2) (Fin 2) ℝ).trace = 2 := by
-    norm_num [Matrix.trace_fin_two]
-  refine ⟨?_, by norm_num⟩
-  rw [Fin.sum_univ_three]
-  norm_num [hThree, t0, t1, t2]
+  constructor
+  · norm_num [Fin.sum_univ_three, Matrix.trace_fin_two, pow_succ, Matrix.mul_apply,
+      Fin.sum_univ_two, realRotationOrderThree, Matrix.one_apply]
+  · norm_num
 
 end Coelestis.Symmetry

@@ -16,7 +16,7 @@ Proof sketch: `L`, `A` and the scalar `H` restrict to a nonzero invariant subspa
 restricted system has some Bohr level `m` with `E = E_m` and `dim W ≥ (m + 1)²`. Injectivity of the
 Bohr levels gives `m = n`, so `W` has full dimension.
 
-Catalogue id: AM-03. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: AM-03. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -29,66 +29,42 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] {Hy : HydrogenAtom 3}
 
-/-- The restriction of a Pauli system to a subspace invariant under `L`, `A` and `H`. -/
-private noncomputable def restrictInvariant (P : PauliSystem V Hy) (W : Submodule ℂ V)
-    (hL : ∀ i, ∀ v ∈ W, P.L i v ∈ W) (hA : ∀ i, ∀ v ∈ W, P.A i v ∈ W)
-    (hH : ∀ v ∈ W, P.H v ∈ W) : PauliSystem W Hy where
-  L i := (P.L i).restrict (hL i)
-  A i := (P.A i).restrict (hA i)
-  H := P.H.restrict hH
-  comm_L_L i := by
-    ext x
-    exact congr($(P.comm_L_L i) (x : V))
-  comm_L_A_self i := by
-    ext x
-    exact congr($(P.comm_L_A_self i) (x : V))
-  comm_L_A_succ i := by
-    ext x
-    exact congr($(P.comm_L_A_succ i) (x : V))
-  comm_L_A_pred i := by
-    ext x
-    exact congr($(P.comm_L_A_pred i) (x : V))
-  comm_A_A i := by
-    ext x
-    exact congr($(P.comm_A_A i) (x : V))
-  comm_H_L i := by
-    ext x
-    exact congr($(P.comm_H_L i) (x : V))
-  comm_H_A i := by
-    ext x
-    exact congr($(P.comm_H_A i) (x : V))
-  A_sq := by
-    ext x
-    exact congr($(P.A_sq) (x : V))
-  L_dot_A := by
-    ext x
-    exact congr($(P.L_dot_A) (x : V))
-
 /-- A Pauli system at the Bohr level `n` whose dimension is `(n + 1)²` is irreducible. -/
 theorem pauli_irreducible_of_finrank_eq [FiniteDimensional ℂ V] (P : PauliSystem V Hy)
     (hk : Hy.k ≠ 0) {n : ℕ} (hH : P.H = ((Hy.energyLevel n : ℝ) : ℂ) • 1)
     (hDim : Module.finrank ℂ V = (n + 1) ^ 2) : PauliIrreducible P := by
   intro W hL hA
-  rcases eq_or_ne W ⊥ with hBot | hBot
+  by_cases hBot : W = ⊥
   · exact Or.inl hBot
   · right
-    have hNontrivial : Nontrivial W := Submodule.nontrivial_iff_ne_bot.mpr hBot
-    have hHW : ∀ v ∈ W, P.H v ∈ W := by
+    letI : Nontrivial W := Submodule.nontrivial_iff_ne_bot.mpr hBot
+    have hPreserveH : Set.MapsTo P.H W W := by
       intro v hv
+      change P.H v ∈ W
       rw [hH]
       exact W.smul_mem _ hv
-    have hE : Hy.energyLevel n < 0 := HydrogenAtom.energyLevel_neg Hy (by norm_num) hk n
-    have hScalar : (restrictInvariant P W hL hA hHW).H = ((Hy.energyLevel n : ℝ) : ℂ) • 1 := by
+    let restricted : PauliSystem W Hy :=
+      { L := fun i => (P.L i).restrict (fun v hv => hL i v hv)
+        A := fun i => (P.A i).restrict (fun v hv => hA i v hv)
+        H := P.H.restrict hPreserveH
+        comm_L_L := fun i => by ext x; exact DFunLike.congr_fun (P.comm_L_L i) (x : V)
+        comm_L_A_self := fun i => by ext x; exact DFunLike.congr_fun (P.comm_L_A_self i) (x : V)
+        comm_L_A_succ := fun i => by ext x; exact DFunLike.congr_fun (P.comm_L_A_succ i) (x : V)
+        comm_L_A_pred := fun i => by ext x; exact DFunLike.congr_fun (P.comm_L_A_pred i) (x : V)
+        comm_A_A := fun i => by ext x; exact DFunLike.congr_fun (P.comm_A_A i) (x : V)
+        comm_H_L := fun i => by ext x; exact DFunLike.congr_fun (P.comm_H_L i) (x : V)
+        comm_H_A := fun i => by ext x; exact DFunLike.congr_fun (P.comm_H_A i) (x : V)
+        A_sq := by ext x; exact DFunLike.congr_fun P.A_sq (x : V)
+        L_dot_A := by ext x; exact DFunLike.congr_fun P.L_dot_A (x : V) }
+    have hRestricted : restricted.H = ((Hy.energyLevel n : ℝ) : ℂ) • 1 := by
       ext x
-      exact congr($hH (x : V))
-    obtain ⟨m, hLevel, hLower⟩ :=
-      (restrictInvariant P W hL hA hHW).exists_energyLevel_le_finrank_of_H_eq hE hScalar
-    have hmn : n = m :=
-      (HydrogenAtom.energyLevel_strictMono Hy (by norm_num) hk).injective hLevel
-    subst hmn
-    refine Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le W) ?_)
-    rw [hDim]
-    exact hLower
+      exact DFunLike.congr_fun hH (x : V)
+    obtain ⟨m, hLevel, hLower⟩ := restricted.exists_energyLevel_le_finrank_of_H_eq
+      (Hy.energyLevel_neg (by decide) hk n) hRestricted
+    have hSame : n = m := (Hy.energyLevel_strictMono (by decide) hk).injective hLevel
+    subst m
+    apply Submodule.eq_top_of_finrank_eq
+    exact le_antisymm (Submodule.finrank_le W) (hDim ▸ hLower)
 
 /-- At a Bohr level, irreducibility is equivalent to the dimension `(n + 1)²`. -/
 theorem pauli_irreducible_iff_finrank_eq [FiniteDimensional ℂ V] [Nontrivial V]
@@ -96,12 +72,11 @@ theorem pauli_irreducible_iff_finrank_eq [FiniteDimensional ℂ V] [Nontrivial V
     (hH : P.H = ((Hy.energyLevel n : ℝ) : ℂ) • 1) :
     PauliIrreducible P ↔ Module.finrank ℂ V = (n + 1) ^ 2 := by
   constructor
-  · intro hIrreducible
-    obtain ⟨m, hLevel, hFinrank⟩ := pauli_irreducible_finrank_eq P
-      (HydrogenAtom.energyLevel_neg Hy (by norm_num) hk n) hH hIrreducible
-    have hmn : n = m :=
-      (HydrogenAtom.energyLevel_strictMono Hy (by norm_num) hk).injective hLevel
-    rw [hFinrank, hmn]
+  · intro hIrr
+    obtain ⟨m, hLevel, hRank⟩ := pauli_irreducible_finrank_eq P
+      (Hy.energyLevel_neg (by decide) hk n) hH hIrr
+    have hSame : n = m := (Hy.energyLevel_strictMono (by decide) hk).injective hLevel
+    simpa only [← hSame] using hRank
   · exact pauli_irreducible_of_finrank_eq P hk hH
 
 end Coelestis.AMOPhysics

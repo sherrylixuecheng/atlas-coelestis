@@ -1,5 +1,4 @@
 import CoelestisStatements.QuantumInformation.GottesmanKnill
-import Mathlib
 
 /-!
 # QI-136 · A linear-size Clifford reduction of a Pauli row (part of QI-25)

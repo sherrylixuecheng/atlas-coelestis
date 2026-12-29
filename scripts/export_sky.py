@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Export catalog/*.toml and the ROADMAP direction list to site/sky.json for the star map,
-plus collections.json, concepts.json, formalchem.gz and the explanation drafts in explain.json.
+plus collections.json, concepts.json, sources.gz, formalchem.gz and the explanation drafts in explain.json.
 
 Usage: python3 scripts/export_sky.py [--out site/sky.json]
 """
@@ -12,7 +12,6 @@ import re
 import shutil
 import subprocess
 import tempfile
-import tomllib
 from pathlib import Path
 
 from collections_data import collections_data
@@ -22,8 +21,8 @@ from comparator import theory_config
 from export_concepts import write_concepts
 from build_census import ROW
 from check_catalog import (EXPLAIN, EXPLAIN_PARTS, Registry, declaration_line, draft_sources, formalchem_registry,
-                           imported_libraries, upstream_path, upstream_line, lake_packages, load_bib, port_credits,
-                           proposition_source_file, proposition_declaration_line)
+                           imported_libraries, libraries, load, upstream_path, upstream_line, lake_packages, load_bib, port_credits,
+                           proposition_source_file, proposition_declaration_line, local_declaration)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -75,7 +74,7 @@ def cite(keys, bib):
 
 # Upstream repository and commit of each imported library: census/libraries.toml for a copied library,
 # lake-manifest.json for a required one (Mathlib).
-LIBRARIES = tomllib.loads((ROOT / "census" / "libraries.toml").read_text())["library"]
+LIBRARIES = libraries()
 UPSTREAM = {l["id"]: (l["repo"], l["commit"]) for l in LIBRARIES if "commit" in l}
 UPSTREAM.update({l["id"]: (l["repo"], lake_packages()[l["id"].lower()]["rev"])
                  for l in LIBRARIES if l["plan"] == "require" and l["id"].lower() in lake_packages()})
@@ -114,6 +113,12 @@ def formalchem_snapshot():
                          "vendor/openai-math-persistence/NOTICE", "vendor/openai-math-persistence/ATTRIBUTION.md")}}
 
 
+def write_archive(path, data):
+    packed = bytearray(gzip.compress(json.dumps(data, ensure_ascii=False).encode(), compresslevel=6, mtime=0))
+    packed[9] = 255  # Normalize the gzip OS byte across hosts and Python versions.
+    path.write_bytes(packed)
+
+
 def source_links(t, registry, files):
     links = []
     if t.get("module") and t["status"] in ("proved", "proved-partial", "stated"):
@@ -123,9 +128,12 @@ def source_links(t, registry, files):
         line = 1
         if t.get("lean"):
             name = t["lean"][0]
-            line = proposition_declaration_line(ROOT / path, name)
+            declaring, line = local_declaration(t, name, base)
             if line is None:
                 raise ValueError(f"Cannot locate {name} in {path}")
+            if declaring != ROOT / path:
+                path = declaring.relative_to(ROOT).as_posix()
+                text = declaring.read_text()
         links.append({"name": path, "text": text, "line": line})
     # A bare module may back several children alongside a specific parent anchor.
     # Keep the anchored parent link once in the folio.
@@ -188,18 +196,30 @@ def explanations():
     return out
 
 
-def proposition_links(theory, registry, files):
+def proposition_links(theory, registry, files, sources=None):
     result = []
+    indices = {s["name"]: i for i, s in enumerate(sources or []) if "text" in s}
     for prop in theory["propositions"]:
         if prop.get("retired"):
             continue
         if "source" not in prop:
             base = "CoelestisStatements" if theory["status"] == "stated" else "Coelestis"
             path = ROOT / base / (theory["module"].replace(".", "/") + ".lean")
-            line = proposition_declaration_line(path, prop["lean"])
+            declaring, line = local_declaration(theory, prop["lean"], base)
             if line is None:
                 raise ValueError(f"Cannot locate {prop['lean']} in {path}")
-            result.append({**prop, "line": line})
+            link = {**prop, "line": line}
+            if declaring != path:
+                link["file"] = declaring.relative_to(ROOT).as_posix()
+            if sources is not None:
+                # The first target can itself live outside the catalogue module.
+                name = declaring.relative_to(ROOT).as_posix()
+                if name not in indices:
+                    indices[name] = len(sources)
+                    sources.append({"name": name, "text": declaring.read_text(), "component": True})
+                if indices[name]:
+                    link["sourceIndex"] = indices[name]
+            result.append(link)
         else:
             library, _, entry = prop["source"].partition(":")
             entry, _, anchor = entry.partition("#")
@@ -230,9 +250,9 @@ def sandbox_record(theory, ledger):
 
 def input_fingerprint():
     """Hash source files whose contents feed the generated site snapshot."""
-    roots = ("ROADMAP.md", "catalog", "Coelestis", "CoelestisStatements",
-             "vendor/FormalChem", "docs/explain", "docs/generated/formalchem-blobs.json",
-             "census/libraries.toml", "catalog/verification/linux.json")
+    roots = ("ROADMAP.md", "catalog", "Coelestis", "CoelestisStatements", "CoelestisShared",
+             "lean-toolchain", "lake-manifest.json", "lakefile.toml", "vendor", "docs/explain", "docs/generated/formalchem-blobs.json",
+             "census/libraries.toml")
     paths = []
     for name in roots:
         path = ROOT / name
@@ -295,8 +315,7 @@ def main():
     ledger = json.loads(sandbox_receipts.LEDGER.read_text())
     theories, bib = [], load_bib()[0]
     references = {}
-    for f in sorted((ROOT / "catalog").glob("*.toml")):
-        d = tomllib.loads(f.read_text())
+    for f, d in load():
         n = d["direction"]
         directions[n]["namespace"] = d.get("namespace")
         directions[n]["catalog"] = f"catalog/{f.name}"
@@ -304,13 +323,14 @@ def main():
             citations = reference_roles.references(t)
             for key in t.get("ref", []):
                 references.setdefault(key, []).append(t["id"])
+            sources = source_links(t, registry, snapshot["files"])
             theories.append({
                 "id": t["id"], "name": t["name"], "dir": n,
                 "who": t.get("who") or None, "year": t.get("year") or None,
                 "setting": t["setting"], "status": t["status"],
-                "sources": source_links(t, registry, snapshot["files"]),
+                "sources": sources,
                 **sandbox_record(t, ledger),
-                **({"propositions": proposition_links(t, registry, snapshot["files"])} if t.get("propositions") else {}),
+                **({"propositions": proposition_links(t, registry, snapshot["files"], sources)} if t.get("propositions") else {}),
                 **{k: t[k] for k in ("contribution", "by", "reviewed", "crosslist", "coverage", "extensions") if k in t},
                 "depends": t.get("depends", []), "from": t.get("from"),
                 **{rel: t[rel] for rel in ("generalizes", "approximates", "equivalent") if rel in t},
@@ -339,7 +359,14 @@ def main():
             parents = {pid.split(".")[0] for pid in concept["propositions"]}
             for tid in parents.union(concept["theories"]):
                 by_theory.setdefault(tid, []).append(concept["id"])
+        local_files = {}
         for theory in theories:
+            for source in theory["sources"]:
+                if "text" in source:
+                    text = source.pop("text")
+                    digest = hashlib.sha256(text.encode()).hexdigest()
+                    source["sha256"] = digest
+                    local_files[digest] = text
             tid = theory["id"]
             if tid in notes:
                 theory["explained"] = True
@@ -348,11 +375,8 @@ def main():
         staged_out.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
         (staging / "collections.json").write_text(json.dumps(
             collections_data(theories, references, bib), ensure_ascii=False, separators=(",", ":")))
-        # Load the archive only in the source reader, never on the star map.
-        archive = staging / "formalchem.gz"
-        packed = bytearray(gzip.compress(json.dumps(snapshot, ensure_ascii=False).encode(), compresslevel=6, mtime=0))
-        packed[9] = 255  # gzip OS byte: Python 3.11 writes the host OS, 3.12+ writes 255 ("unknown"); fix it so output is byte-stable
-        archive.write_bytes(packed)
+        write_archive(staging / "sources.gz", local_files)
+        write_archive(staging / "formalchem.gz", snapshot)
         (staging / "explain.json").write_text(json.dumps(notes, ensure_ascii=False, separators=(",", ":")))
         current_revision = subprocess.check_output(
             ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True
@@ -361,7 +385,7 @@ def main():
             raise RuntimeError(f"source revision changed during export: {revision} -> {current_revision}")
         if input_fingerprint() != source_fingerprint:
             raise RuntimeError("source files changed during export")
-        names = (target.name, "collections.json", "concepts.json", "formalchem.gz", "explain.json")
+        names = (target.name, "collections.json", "concepts.json", "sources.gz", "formalchem.gz", "explain.json")
         backup = staging / "backup"
         backup.mkdir()
         existed = {}

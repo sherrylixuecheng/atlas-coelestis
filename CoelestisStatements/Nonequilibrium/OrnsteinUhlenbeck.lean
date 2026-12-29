@@ -198,4 +198,51 @@ theorem ouWiener_covariance_tendsto {Ω : Type*} [MeasurableSpace Ω] {P : Measu
 end Process
 
 
+-- ==== appended: R-GR09-GR20-NE07 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## NE-07.18–NE-07.19 · The stationary Ornstein–Uhlenbeck process
+
+With a random initial value `X₀ ~ N(0, D/γ)` independent of the driving noise, the
+variation-of-constants solution `x(t) = e^{−γt} X₀ + √(2D) J₁(k_t)` has the stationary law
+`N(0, D/γ)` at every time and the covariance `(D/γ) e^{−γ|t−s|}`, which depends only on the lag.
+Independence from the noise `B` passes to every Wiener integral because `J₁(f)` is an `L²` limit
+of finite combinations of the `B t`, and the functions measurable with respect to `σ(B)` form a
+closed subspace of `L²(P)`. -/
+
+section Stationary
+
+open scoped NNReal InnerProductSpace
+
+open ProbabilityTheory StochasticCalculus
+
+/-- **NE-07.18 · Stationary law.** If the initial value `X₀ ~ N(0, D/γ)` is independent of the
+noise `B`, then `x(t) = e^{−γt} X₀ + √(2D) J₁(k_t)` has law `N(0, D/γ)` for every `t ≥ 0`. -/
+theorem ouStationary_map_eq_gaussianReal {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) (hBmeas : ∀ t, Measurable (B t))
+    {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D) {X₀ : Ω → ℝ}
+    (hX₀ : HasLaw X₀ (gaussianReal 0 (D / γ).toNNReal) P)
+    (hIndep : IndepFun X₀ (fun ω t => B t ω) P) (t : ℝ≥0)
+    (F : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    P.map (fun ω => Real.exp (-(γ * t)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB F ω) =
+      gaussianReal 0 (D / γ).toNNReal := by
+  sorry
+
+/-- **NE-07.19 · Stationary covariance.** Under the same hypotheses,
+`Cov(x(s), x(t)) = (D/γ) e^{−γ|t−s|}`, a function of the lag only. -/
+theorem ouStationary_covariance {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P) (hBmeas : ∀ t, Measurable (B t))
+    {γ D : ℝ} (hγ : 0 < γ) (hD : 0 ≤ D) {X₀ : Ω → ℝ}
+    (hX₀ : HasLaw X₀ (gaussianReal 0 (D / γ).toNNReal) P)
+    (hIndep : IndepFun X₀ (fun ω t => B t ω) P) (s t : ℝ≥0)
+    (F G : Lp ℝ 2 nonnegativeLebesgueMeasure)
+    (hF : F =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ s)
+    (hG : G =ᵐ[nonnegativeLebesgueMeasure] ouKernel γ t) :
+    cov[fun ω => Real.exp (-(γ * s)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB F ω,
+        fun ω => Real.exp (-(γ * t)) * X₀ ω + Real.sqrt (2 * D) * wienerIntegral hB G ω; P] =
+      D / γ * Real.exp (-(γ * |(t : ℝ) - s|)) := by
+  sorry
+
+end Stationary
+
 end Coelestis.Nonequilibrium

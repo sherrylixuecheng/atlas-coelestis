@@ -1,7 +1,8 @@
 """Render source attribution and recorded licence metadata from the library registry."""
 import re
-import tomllib
 from pathlib import Path
+
+from check_catalog import libraries
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/generated/source-licenses.md"
@@ -16,7 +17,7 @@ def rights_files(folder):
 
 
 def render(root=ROOT):
-    libs = tomllib.loads((root / "census/libraries.toml").read_text())["library"]
+    libs = libraries(root)
     lines = [
         "# 来源与许可 · Sources and licences", "",
         "由 `python3 scripts/source_licenses.py` 从 `census/libraries.toml` 生成。",

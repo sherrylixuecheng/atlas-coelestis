@@ -1,4 +1,3 @@
-import Mathlib
 import CoelestisStatements.CriticalPhenomena.GHSLocalMoment
 
 /-!

@@ -67,17 +67,6 @@ local instance haarIsProb_kohnOttoTorusGeneralMean :
 variable {d : Type} [Fintype d]
 
 
-omit [Fintype d] in
-private theorem torusProj_add (x y : d → ℝ) : torusProj (x + y) = torusProj x + torusProj y := by
-  funext i; simp [torusProj]
-
-omit [Fintype d] in
-private theorem torusProj_surj : Function.Surjective (torusProj (d := d)) := by
-  intro y
-  refine ⟨fun i => Classical.choose (QuotientAddGroup.mk_surjective (y i)), ?_⟩
-  funext i
-  exact Classical.choose_spec (QuotientAddGroup.mk_surjective (y i))
-
 private theorem torus_integrable_of_continuous {f : UnitAddTorus d → ℝ} (hf : Continuous f) :
     Integrable f :=
   hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

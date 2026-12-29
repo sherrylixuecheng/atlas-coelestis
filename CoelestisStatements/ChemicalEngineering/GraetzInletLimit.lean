@@ -1,3 +1,4 @@
+import CoelestisShared.Graetz.InletLimit
 import CoelestisStatements.ChemicalEngineering.GraetzCompleteness
 
 /-!
@@ -37,53 +38,8 @@ namespace Coelestis.ChemicalEngineering
 
 open MeasureTheory Set Filter Topology SturmLiouville Submodule
 
-/-- The Graetz eigenvalues as an index type. -/
-abbrev GraetzIndex := {q : ℝ // graetzSeries q 1 = 0}
-
-theorem graetzIndex_pos (i : GraetzIndex) : 0 < i.1 := by
-  sorry
-
-/-- **Distinct symmetrized modes are orthogonal in `L²(0,1)`.** -/
-theorem graetzSymMode_inner_eq_zero {q q' : ℝ} (hq : graetzSeries q 1 = 0)
-    (hq' : graetzSeries q' 1 = 0) (hne : q ≠ q') :
-    inner ℝ (graetzSymMode q) (graetzSymMode q') = 0 := by
-  sorry
-
-/-- The normalized symmetrized mode `e_q`. -/
-noncomputable def graetzUnitMode (i : GraetzIndex) : HL :=
-  ‖graetzSymMode i.1‖⁻¹ • graetzSymMode i.1
-
-theorem graetzUnitMode_orthonormal : Orthonormal ℝ graetzUnitMode := by
-  sorry
-
-theorem graetzUnitMode_span_orthogonal :
-    (span ℝ (Set.range graetzUnitMode))ᗮ = ⊥ := by
-  sorry
-
-/-- **The Graetz Hilbert basis of `L²(0,1)`.** -/
-noncomputable def graetzBasis : HilbertBasis GraetzIndex ℝ HL :=
-  HilbertBasis.mkOfOrthogonalEqBot graetzUnitMode_orthonormal graetzUnitMode_span_orthogonal
-
 theorem graetzBasis_coe : ⇑graetzBasis = graetzUnitMode := by
   sorry
-
-/-- The decay factor `e^{−q max(z,0)}`, in `(0,1]`. -/
-noncomputable def graetzDecay (z : ℝ) (i : GraetzIndex) : ℝ := Real.exp (-(i.1 * max z 0))
-
-theorem graetzDecay_le_one (z : ℝ) (i : GraetzIndex) : graetzDecay z i ≤ 1 := by
-  sorry
-
-theorem graetzDecay_memℓp (z : ℝ) (c : lp (fun _ : GraetzIndex => ℝ) 2) :
-    Memℓp (fun i => graetzDecay z i * c i) 2 := by
-  sorry
-
-/-- The Graetz coordinates at axial position `z`: `e^{−q max(z,0)} ⟪e_q, F⟫`. -/
-noncomputable def graetzFlowCoeff (z : ℝ) (F : HL) : lp (fun _ : GraetzIndex => ℝ) 2 :=
-  ⟨fun i => graetzDecay z i * graetzBasis.repr F i, graetzDecay_memℓp z (graetzBasis.repr F)⟩
-
-/-- **The Graetz flow** `θ(z) = ∑_q e^{−q z} ⟪e_q, F⟫ e_q` (with `z` replaced by `max z 0`). -/
-noncomputable def graetzFlow (z : ℝ) (F : HL) : HL :=
-  graetzBasis.repr.symm (graetzFlowCoeff z F)
 
 /-- The flow is the mode series. -/
 theorem graetzFlow_hasSum {z : ℝ} (hz : 0 ≤ z) (F : HL) :

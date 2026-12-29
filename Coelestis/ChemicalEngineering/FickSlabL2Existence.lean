@@ -1,4 +1,3 @@
-import Mathlib
 import PDE.Parabolic.Heat.Spectral.L2Cauchy
 import PDE.Analysis.MeasureTheory.LpNorm
 import CoelestisShared.IntervalRescale

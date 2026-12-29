@@ -1,4 +1,4 @@
-import Coelestis.GeneralRelativity.NullCutAreaEquality
+import CoelestisStatements.GeneralRelativity.NullCutAreaEquality
 open MeasureTheory
 set_option autoImplicit false
 namespace Coelestis.GeneralRelativity

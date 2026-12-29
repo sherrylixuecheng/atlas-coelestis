@@ -28,7 +28,7 @@ def require(ok, message):
 
 def load_recipe(path):
     r = tomllib.loads(path.read_text())
-    libs = tomllib.loads((ROOT / "census/libraries.toml").read_text())["library"]
+    libs = catalog.libraries()
     lib = next((item for item in libs if item["id"] == r["library"]), None)
     if not lib and "upstream" in r:
         source = r["upstream"]

@@ -17,7 +17,14 @@
   `PhyslibAlpha` and `QuantumInfo` keep their namespace globs over the retained files and are not
   default targets.
 
-## Selection (2026-12-21)
+## Current selection
+
+The retained tree has 1050 Lean files (494 Physlib, 501 PhyslibAlpha, 55 QuantumInfo).
+The only exclusion from the selection below is `Physlib/QuantumMechanics/Operators/Examples.lean`
+at upstream blob `de26ec44ca60513d5d35971bbc0a3e851c104497`. It contains only three TODO
+prompts, with no downstream imports or catalogue references. No retained proof changed.
+
+## Original selection (2026-12-21)
 
 The retained tree is the import closure, inside master, of these roots (1051 Lean files: 495
 `Physlib`, 501 `PhyslibAlpha`, 55 `QuantumInfo`):

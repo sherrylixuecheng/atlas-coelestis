@@ -22,6 +22,8 @@ const Atlas = (() => {
     disputed: ['存疑','Disputed',2]
   };
   const translator = language => (zh,en) => language()==='zh' ? zh : en;
+  const propositionTitle = (p, tr) =>
+    tr(p.zh || globalThis.OrbitData?.titles?.[p.id] || p.name, p.name) || p.id;
   const statusLabel = (key,tr) => statuses[key] ? tr(...statuses[key]) : key;
   // Dependency edges: blue toward prerequisites, gold toward dependents; a chevron at (x,y) points along +x.
   const edgeColors = {prior:'#a4dfff', next:'#ffd48a'};
@@ -88,5 +90,21 @@ const Atlas = (() => {
     return ['proved','imported','imported-improved','imported-partial','imported-statement','imported-statement-extended'].includes(th.status)
       && (prop ? prop.kind!=='statement' : th.propositions?.some(p=>p.kind!=='statement'));
   }
-  return {hasProof,magnitude,plateRadius,fields,statuses,translator,statusLabel,covered,download,edgeColors,chevron,escape,graph};
+  return {hasProof,magnitude,plateRadius,fields,statuses,translator,propositionTitle,statusLabel,covered,download,edgeColors,chevron,escape,graph};
 })();
+// Every page loads this file, so its data fetches live here.
+async function fetchSource(path) {
+  const response=await fetch(path);
+  if (!response.ok) throw new Error(path+' · HTTP '+response.status);
+  return response;
+}
+// A JSON data file, gunzipped when it is gzip; loaded once, and a failed request can be retried.
+function readingData(file) {
+  let request;
+  return ()=>request??=fetchSource(file).then(async response=>{
+    if (!file.endsWith('.gz')) return response.json();
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    if (bytes[0]!==31) return JSON.parse(new TextDecoder().decode(bytes));
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  }).catch(error=>{request=null; throw error;});
+}

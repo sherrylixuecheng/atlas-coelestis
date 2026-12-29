@@ -15,7 +15,7 @@ zero.
 Not covered: the general pure-state representability criterion.
 Catalogue id MB-10.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -28,40 +28,54 @@ open QM.ManyBody Matrix
 theorem occupied_card_ne_succ {d N : ℕ} {Ψ : Fock d} (hΨ : IsNState N Ψ) {n : Fin d → ℝ}
     (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) :
     (Finset.univ.filter fun i => n i ≠ 0).card ≠ N + 1 := by
-  intro hcard
-  set S : Finset (Fin d) := Finset.univ.filter fun i => n i ≠ 0 with hS
-  have hne : S.Nonempty := Finset.card_pos.mp (by omega)
-  obtain ⟨i, hi, hmin⟩ := Finset.exists_min_image S n hne
-  have hzero : ∑ j ∈ Sᶜ, n j = 0 := by
-    refine Finset.sum_eq_zero fun j hj => ?_
-    by_contra h
-    exact Finset.mem_compl.mp hj (by simp [hS, h])
-  have hle : n i ≤ 0 := by
-    have h := occupation_le_sum_compl hΨ hd S hcard hmin
-    rwa [hzero] at h
-  have hnonneg : 0 ≤ n i := by
-    have h : n i = ∑ s, if i ∈ s then ‖Ψ s‖ ^ 2 else 0 := by
-      simpa [hd] using rdm1_diag_re Ψ i
-    rw [h]
-    exact Finset.sum_nonneg fun s _ => by split_ifs <;> positivity
-  exact (Finset.mem_filter.mp hi).2 (le_antisymm hle hnonneg)
+  classical
+  let S := Finset.univ.filter fun i => n i ≠ 0
+  intro hS
+  have hPos (i : Fin d) (hi : i ∈ S) : 0 < n i := by
+    have hNonzero : n i ≠ 0 := (Finset.mem_filter.mp hi).2
+    have hNonneg : 0 ≤ n i := by
+      have hDiag : n i = ∑ s, if i ∈ s then ‖Ψ s‖ ^ 2 else 0 := by
+        simpa [hd] using rdm1_diag_re Ψ i
+      rw [hDiag]
+      exact Finset.sum_nonneg fun s _ => by split_ifs <;> positivity
+    exact lt_of_le_of_ne hNonneg hNonzero.symm
+  have hSNonempty : S.Nonempty := Finset.card_pos.mp (by change 0 < S.card; rw [hS]; omega)
+  let l := S.inf' hSNonempty n
+  obtain ⟨i, hi, hEq⟩ := Finset.exists_mem_eq_inf' hSNonempty n
+  have hl : 0 < l := by
+    dsimp only [l]
+    rw [hEq]
+    exact hPos i hi
+  have hLow : ∀ i ∈ S, l ≤ n i := fun i hi => Finset.inf'_le n hi
+  have hTail := occupation_le_sum_compl hΨ hd S hS hLow
+  have hTailZero : (∑ j ∈ Sᶜ, n j) = 0 := by
+    apply Finset.sum_eq_zero
+    intro j hj
+    have hj' := Finset.mem_compl.mp hj
+    simpa [S] using hj'
+  rw [hTailZero] at hTail
+  exact (not_lt_of_ge hTail) hl
 
 /-- The one-body density matrix of a pure `N`-particle state never has rank `N + 1`. -/
 theorem rdm1_rank_ne_succ {d N : ℕ} {Ψ : Fock d} (hΨ : IsNState N Ψ) :
     (rdm1 Ψ).rank ≠ N + 1 := by
   classical
-  obtain ⟨u, hu, hd⟩ := exists_sorted_natural_orbitals Ψ
-  have h := occupied_card_ne_succ (hΨ.modeRotOp hu) hd
-  let σ : Fin d ≃ Fin d := (finCongr (Fintype.card_fin d).symm).trans
-    (Fintype.equivOfCardEq (Fintype.card_fin _))
-  have hσ : ∀ i, (rdm1_isHermitian Ψ).eigenvalues (σ i) =
-      (rdm1_isHermitian Ψ).eigenvalues₀ (Fin.cast (Fintype.card_fin d).symm i) := by
-    intro i
-    simp [Matrix.IsHermitian.eigenvalues, σ]
-  intro hrank
-  apply h
-  rw [(rdm1_isHermitian Ψ).rank_eq_card_non_zero_eigs] at hrank
-  rw [← hrank, ← Fintype.card_subtype]
-  exact Fintype.card_congr (σ.subtypeEquiv fun i => by rw [hσ])
+  obtain ⟨u, hu, n, hd, -⟩ := natural_orbitals hΨ
+  have hU := Matrix.UnitaryGroup.det_isUnit ⟨u, hu⟩
+  have hDetT : IsUnit uᵀ.det := by simpa only [det_transpose] using hU
+  have hDetStar : IsUnit (u.map star).det := by
+    rw [← conjTranspose_transpose, det_transpose, det_conjTranspose]
+    exact hU.star
+  have hRank : (rdm1 (modeRotOp u Ψ)).rank = (rdm1 Ψ).rank := by
+    rw [rdm1_modeRotOp hu, rank_mul_eq_left_of_isUnit_det _ _ hDetT,
+      rank_mul_eq_right_of_isUnit_det _ _ hDetStar]
+  have hCount : (rdm1 (modeRotOp u Ψ)).rank =
+      (Finset.univ.filter fun i => n i ≠ 0).card := by
+    rw [hd, rank_diagonal, Fintype.card_subtype]
+    congr 1
+    ext i
+    simp
+  rw [← hRank, hCount]
+  exact occupied_card_ne_succ (hΨ.modeRotOp hu) hd
 
 end Coelestis.ManyBody

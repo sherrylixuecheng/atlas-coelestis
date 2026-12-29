@@ -36,11 +36,14 @@ states those decompositions as decompositions of the tensor spaces into compleme
 **Covered.** Invariance of every piece; `3 ⊗ 3̄ = 8 ⊕ 1` and `3 ⊗ 3 = 6 ⊕ 3̄` as `IsCompl`
 statements with dimensions `8, 1, 6, 3`; the `3̄` transformation law of the antisymmetric part;
 `3 ⊗ 3 ⊗ 3 = (10 ⊕ 1) ⊕ mixed` (`Disjoint` and `IsCompl`) with dimensions `10, 1, 16`, and
-`mixed = M_S ⊕ M_A` with dimensions `8, 8`.
+`mixed = M_S ⊕ M_A` with dimensions `8, 8`. Irreducibility (`FlavourIrreducible`: non-zero, and
+every `SU(3)`-invariant subspace is `0` or everything) of `8`, `1`, `6`, `3̄`, `10`, `M_S`, `M_A`
+and the baryon `1`, and of the quark triplet `3`. The meson octet with `A ↦ U A U†` is the (complexified) adjoint
+representation; it is isomorphic to `M_A` through `Φ(A)_{abk} = Σ_j ε_{abj} A_{kj}`, and `M_A` is
+isomorphic to `M_S` through `Ψ(T)_{abk} = T_{kba} + T_{kab}`: both are linear bijections between
+the subspaces that commute with the actions (`Φ` for `U ∈ SU(3)`, `Ψ` for every `U`).
 
-**Not covered here.** Irreducibility of `8`, `6`, `10` and the mixed octets; that each mixed octet
-and the meson octet are isomorphic to the adjoint representation; that `M_S` and `M_A` are
-isomorphic to each other. Particle assignments (which hadron sits where), hypercharge and isospin
+**Not covered here.** Particle assignments (which hadron sits where), hypercharge and isospin
 weights, the Gell-Mann matrices and the Lie algebra `su(3)`, symmetry breaking and mass formulas
 (PP-04), and colour (PP-07). The physlib file
 `PhyslibAlpha/Particles/StandardModel/GaugeGroup/AdjointMatrix.lean` defines the `8 × 8` adjoint
@@ -316,12 +319,12 @@ theorem flavourBaryonSinglet_perms {T : FlavourTensor3} (hT : T ∈ flavourBaryo
       T k i j = T i j k := by
   sorry
 
-theorem flavourSymmetrizer_apply (T : FlavourTensor3) (i j k : Fin 3) :
+lemma flavourSymmetrizer_apply (T : FlavourTensor3) (i j k : Fin 3) :
     flavourSymmetrizer T i j k =
       (1 / 6 : ℂ) * (T i j k + T j i k + T i k j + T k j i + T j k i + T k i j) := by
   sorry
 
-theorem flavourAntisymmetrizer_apply (T : FlavourTensor3) (i j k : Fin 3) :
+lemma flavourAntisymmetrizer_apply (T : FlavourTensor3) (i j k : Fin 3) :
     flavourAntisymmetrizer T i j k =
       (1 / 6 : ℂ) * (T i j k - T j i k - T i k j - T k j i + T j k i + T k i j) := by
   sorry
@@ -548,6 +551,129 @@ theorem flavourMixedS_sup_mixedA : flavourMixedS ⊔ flavourMixedA = flavourMixe
 
 /-- The two mixed octets meet only in `0`. -/
 theorem disjoint_flavourMixedS_mixedA : Disjoint flavourMixedS flavourMixedA := by
+  sorry
+
+end Coelestis.ParticlePhysics
+
+-- ==== appended: R-PP03 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+namespace Coelestis.ParticlePhysics
+
+open Matrix Module
+
+/-! ## Irreducibility and the octet isomorphisms
+
+`FlavourIrreducible act V`: `V` is non-zero and every subspace of `V` invariant under `act U` for all
+`U ∈ SU(3)` is `0` or `V`. The adjoint representation of `SU(3)` (complexified) is the meson
+octet: traceless matrices with `A ↦ U A U†`. The intertwiners are `Φ(A)_{abk} = Σ_j ε_{abj} A_{kj}`
+(adjoint → `M_A`) and `Ψ(T)_{abk} = T_{kba} + T_{kab}` (`M_A → M_S`). -/
+
+/-- Irreducibility of an `SU(3)` action on a subspace. -/
+def FlavourIrreducible {X : Type} [AddCommGroup X] [Module ℂ X]
+    (act : FlavourMat → X → X) (V : Submodule ℂ X) : Prop :=
+  V ≠ ⊥ ∧ ∀ W : Submodule ℂ X, W ≤ V →
+    (∀ U ∈ specialUnitaryGroup (Fin 3) ℂ, ∀ x ∈ W, act U x ∈ W) → W = ⊥ ∨ W = V
+
+/-- The intertwiner from the adjoint representation (the meson octet) to `M_A`:
+`Φ(A)_{abk} = Σ_j ε_{abj} A_{kj}`, the ε-map applied to the rows of `A`. -/
+def flavourOctetToMixedA : FlavourMat →ₗ[ℂ] FlavourTensor3 where
+  toFun A a b k := flavourEpsMat (fun j => A k j) a b
+  map_add' A B := by
+    funext a b k
+    fin_cases a <;> fin_cases b <;> simp [flavourEpsMat] <;> ring
+  map_smul' z A := by
+    funext a b k
+    fin_cases a <;> fin_cases b <;> simp [flavourEpsMat]
+
+/-- The intertwiner from `M_A` to `M_S`: `Ψ(T)_{abk} = T_{kba} + T_{kab}`. -/
+def flavourMixedAToMixedS : FlavourTensor3 →ₗ[ℂ] FlavourTensor3 where
+  toFun T a b k := T k b a + T k a b
+  map_add' T S := by
+    funext a b k
+    simp only [Pi.add_apply]; ring
+  map_smul' z T := by
+    funext a b k
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
+
+/-- **The quark triplet `3` (`v ↦ U v` on `ℂ³`) is irreducible.** -/
+theorem flavourTriplet_irreducible :
+    FlavourIrreducible (fun U v => U *ᵥ v) (⊤ : Submodule ℂ (Fin 3 → ℂ)) := by
+  sorry
+
+/-- **The antitriplet `3̄` (antisymmetric `3 ⊗ 3`, `A ↦ U A Uᵀ`) is irreducible.** -/
+theorem flavourAntitriplet_irreducible :
+    FlavourIrreducible flavourDiquarkAct flavourAntitriplet := by
+  sorry
+
+/-- **The meson octet `8` (traceless matrices, `A ↦ U A U†`, the complexified adjoint
+representation of `SU(3)`) is irreducible.** -/
+theorem flavourOctet_irreducible : FlavourIrreducible flavourMesonAct flavourOctet := by
+  sorry
+
+/-- **The adjoint-to-`M_A` map is `SU(3)`-equivariant** (it needs `det U = 1`). -/
+theorem flavourOctetToMixedA_equivariant {U : FlavourMat}
+    (hU : U ∈ specialUnitaryGroup (Fin 3) ℂ) (A : FlavourMat) :
+    flavourOctetToMixedA (flavourMesonAct U A) =
+      flavourBaryonAct U (flavourOctetToMixedA A) := by
+  sorry
+
+/-- **The adjoint representation and `M_A` are isomorphic**: `Φ` maps the octet bijectively onto
+`M_A` (equivariance: `flavourOctetToMixedA_equivariant`). -/
+theorem bijOn_flavourOctetToMixedA :
+    Set.BijOn flavourOctetToMixedA (flavourOctet : Set FlavourMat)
+      (flavourMixedA : Set FlavourTensor3) := by
+  sorry
+
+/-- **The `M_A`-to-`M_S` map commutes with `U ⊗ U ⊗ U` for every `U`.** -/
+theorem flavourMixedAToMixedS_equivariant (U : FlavourMat) (T : FlavourTensor3) :
+    flavourMixedAToMixedS (flavourBaryonAct U T) =
+      flavourBaryonAct U (flavourMixedAToMixedS T) := by
+  sorry
+
+/-- **`M_A` and `M_S` are isomorphic**: `Ψ` maps `M_A` bijectively onto `M_S` (equivariance:
+`flavourMixedAToMixedS_equivariant`). -/
+theorem bijOn_flavourMixedAToMixedS :
+    Set.BijOn flavourMixedAToMixedS (flavourMixedA : Set FlavourTensor3)
+      (flavourMixedS : Set FlavourTensor3) := by
+  sorry
+
+/-- **The adjoint representation and `M_S` are isomorphic**: `Ψ ∘ Φ` is an equivariant bijection
+of the octet onto `M_S`. -/
+theorem flavourOctet_iso_mixedS :
+    Set.BijOn (flavourMixedAToMixedS ∘ₗ flavourOctetToMixedA) (flavourOctet : Set FlavourMat)
+        (flavourMixedS : Set FlavourTensor3) ∧
+      ∀ U ∈ specialUnitaryGroup (Fin 3) ℂ, ∀ A : FlavourMat,
+        (flavourMixedAToMixedS ∘ₗ flavourOctetToMixedA) (flavourMesonAct U A) =
+          flavourBaryonAct U ((flavourMixedAToMixedS ∘ₗ flavourOctetToMixedA) A) := by
+  sorry
+
+/-- **The mixed octet `M_A` is irreducible.** -/
+theorem flavourMixedA_irreducible :
+    FlavourIrreducible (fun U T => flavourBaryonAct U T) flavourMixedA := by
+  sorry
+
+/-- **The mixed octet `M_S` is irreducible.** -/
+theorem flavourMixedS_irreducible :
+    FlavourIrreducible (fun U T => flavourBaryonAct U T) flavourMixedS := by
+  sorry
+
+/-- **The diquark sextet `6` (symmetric matrices, `A ↦ U A Uᵀ`) is irreducible.** -/
+theorem flavourSextet_irreducible : FlavourIrreducible flavourDiquarkAct flavourSextet := by
+  sorry
+
+/-- **The baryon decuplet `10` (totally symmetric tensors, `U ⊗ U ⊗ U`) is irreducible.** -/
+theorem flavourDecuplet_irreducible :
+    FlavourIrreducible (fun U T => flavourBaryonAct U T) flavourDecuplet := by
+  sorry
+
+/-- **The meson singlet `1` is irreducible** (it is one-dimensional). -/
+theorem flavourSinglet_irreducible : FlavourIrreducible flavourMesonAct flavourSinglet := by
+  sorry
+
+/-- **The baryon singlet `1` (totally antisymmetric tensors) is irreducible** (it is
+one-dimensional). -/
+theorem flavourBaryonSinglet_irreducible :
+    FlavourIrreducible (fun U T => flavourBaryonAct U T) flavourBaryonSinglet := by
   sorry
 
 end Coelestis.ParticlePhysics

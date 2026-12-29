@@ -77,7 +77,7 @@ theorem inner_sellingComb {v : Fin 4 → EuclideanSpace ℝ (Fin 3)} (hSum : ∑
 
 /-! ### Parity comparison -/
 
-private theorem sq_le_sq_of_two_dvd {d d' : ℤ} (hPar : 2 ∣ d - d') (hd' : d' ^ 2 ≤ 1) :
+theorem selling_sq_le_sq_of_two_dvd {d d' : ℤ} (hPar : 2 ∣ d - d') (hd' : d' ^ 2 ≤ 1) :
     d' ^ 2 ≤ d ^ 2 := by
   have hRange : -1 ≤ d' ∧ d' ≤ 1 := by constructor <;> nlinarith
   rcases hRange with ⟨hLo, hHi⟩
@@ -103,7 +103,7 @@ theorem sellingComb_parity_le {v : Fin 4 → EuclideanSpace ℝ (Fin 3)} (hSum :
     ⟪sellingComb v z, sellingComb v z⟫ ≤ ⟪sellingComb v x, sellingComb v x⟫ := by
   rw [inner_sellingComb hSum, inner_sellingComb hSum]
   refine Finset.sum_le_sum fun m _ => ?_
-  have h := sq_le_sq_of_two_dvd (hPar m) (hz m)
+  have h := selling_sq_le_sq_of_two_dvd (hPar m) (hz m)
   have hR : ((coordDiff z m : ℝ)) * coordDiff z m ≤ (coordDiff x m : ℝ) * coordDiff x m := by
     have : ((coordDiff z m ^ 2 : ℤ) : ℝ) ≤ ((coordDiff x m ^ 2 : ℤ) : ℝ) := by exact_mod_cast h
     push_cast at this
@@ -204,7 +204,7 @@ theorem obtuse_superbase_coord_step
       sellingParam v m * ((coordDiff z m : ℝ) * coordDiff z m) := fun m => by
     rw [← mul_sub]
     refine mul_nonneg (sellingParam_nonneg hObt m) ?_
-    have h := sq_le_sq_of_two_dvd (hParV m) (hzSq m)
+    have h := selling_sq_le_sq_of_two_dvd (hParV m) (hzSq m)
     have : ((coordDiff z m ^ 2 : ℤ) : ℝ) ≤ ((coordDiff y m ^ 2 : ℤ) : ℝ) := by exact_mod_cast h
     push_cast at this
     nlinarith
@@ -254,7 +254,7 @@ private theorem boolRow_subset_coeff : ∀ r r' : Fin 4 → Bool,
       ∃ m, 0 < coordDiff (boolRow r) m * coordDiff (boolRow r') m := by
   decide +kernel
 
-private theorem exists_avoiding : ∀ k l : Fin 4, ∃ r : Fin 4, r ≠ k ∧ r ≠ l := by
+theorem selling_exists_avoiding : ∀ k l : Fin 4, ∃ r : Fin 4, r ≠ k ∧ r ≠ l := by
   decide
 
 /-- Four subsets of `Fin 4` with constant covering number, pairwise distinct up to complement and
@@ -387,7 +387,7 @@ theorem sellingComb_zero_coeff (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ
 private theorem superbase_ne (b : Module.Basis (Fin 3) ℝ (EuclideanSpace ℝ (Fin 3)))
     {w : Fin 4 → EuclideanSpace ℝ (Fin 3)} (hw : IsSuperbase (span ℤ (Set.range b)) w)
     {k l : Fin 4} (hkl : k ≠ l) : w k ≠ w l ∧ w k ≠ -w l := by
-  obtain ⟨r, hrk, hrl⟩ := exists_avoiding k l
+  obtain ⟨r, hrk, hrl⟩ := selling_exists_avoiding k l
   obtain ⟨mk, rfl⟩ := Fin.exists_succAbove_eq hrk.symm
   obtain ⟨ml, rfl⟩ := Fin.exists_succAbove_eq hrl.symm
   have hm : mk ≠ ml := fun h => hkl (by rw [h])
@@ -440,7 +440,7 @@ theorem obtuse_superbase_unique_of_neg
     rw [hy, ← hrc, sellingComb_sub_const hv.1]
   choose B hB using hRow
   have hwne : ∀ k, w k ≠ 0 := fun k => by
-    obtain ⟨r, hrk, -⟩ := exists_avoiding k k
+    obtain ⟨r, hrk, -⟩ := selling_exists_avoiding k k
     obtain ⟨m, rfl⟩ := Fin.exists_succAbove_eq hrk.symm
     exact (hw.linearIndependent_succAbove b r).ne_zero m
   have hNon : ∀ k, (∃ i, B k i = true) ∧ ∃ i, B k i = false := by

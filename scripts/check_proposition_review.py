@@ -36,11 +36,11 @@ def expected_records():
                     repo, entry = prop["source"].split(":", 1)
                     entry, _, anchor = entry.partition("#")
                     path = catalog.proposition_source_file(sources, registry, repo, entry, prop.get("file"))
+                    line = path and catalog.proposition_declaration_line(
+                        path, prop["lean"], anchor, kind=prop.get("kind", "theorem"))
                 else:
                     tree = "CoelestisStatements" if theory["status"] == "stated" else "Coelestis"
-                    path = ROOT / tree / (theory["module"].replace(".", "/") + ".lean")
-                kind = prop.get("kind", "theorem")
-                line = path and catalog.proposition_declaration_line(path, prop["lean"], anchor, kind=kind)
+                    path, line = catalog.local_declaration(theory, prop["lean"], tree)
                 if not line:
                     raise ValueError(f"{prop['id']} has no matching Lean declaration")
                 locations.add((path, line))

@@ -13,14 +13,18 @@ example :
       (![1, 0, 0] ⨯₃ ![-1, 0, 0] - ![0, 1, 0] ⨯₃ ![0, 1, 0]) = 0 := by
   norm_num [cross_apply, dotProduct, Fin.sum_univ_three]
 
-example : (0 : ℂ) = 0 := by
-  apply reciprocity_source_eq_zero_of_radiation_bounds
-    (μ := Measure.dirac ()) (B₁ := fun _ _ _ => 1) (B₂ := fun _ _ _ => 1)
-    (R₁ := fun _ _ _ => 0) (R₂ := fun _ _ _ => 0) (C := 1) (ε := fun _ => 0)
-    (source := 0)
-  · exact tendsto_const_nhds
-  · exact Eventually.of_forall (fun _ _ _ => by simp)
-  · exact Eventually.of_forall (fun _ => by simp)
+-- ==== appended: R-POOL-5 (Claude Opus 5.5 medium, 2026-12-25) ====
+-- The zero-residual `(0 : ℂ) = 0` placebo example was removed here; see the joint witness and
+-- the known-answer checks below.
+
+/-- Known answer for EL-54.1: with `n = e₃`, `E₁ = e₁`, `H₂ = e₂` and `E₂ = H₁ = 0`, the
+normal flux is `n · (e₁ × e₂) = 1`, so the impedance form evaluates to `1` for every `Z`. -/
+example (Z : ℂ) :
+    ((![0, 0, 1] : Fin 3 → ℂ) ⨯₃ ![1, 0, 0] - Z • ![0, 0, 0]) ⬝ᵥ ![0, 1, 0] -
+      ((![0, 0, 1] : Fin 3 → ℂ) ⨯₃ ![0, 0, 0] - Z • ![0, 1, 0]) ⬝ᵥ ![0, 0, 0] = 1 := by
+  rw [← reciprocity_radiation_cancellation]
+  norm_num [cross_apply, dotProduct, Fin.sum_univ_three]
+-- ==== end appended: R-POOL-5 ====
 
 
 /-! Non-degenerate witnesses for `reciprocity_source_eq_zero_of_radiation_bounds`: residuals
@@ -46,16 +50,25 @@ private lemma e0_bound : ∀ j, ‖(![1, 0, 0] : Fin 3 → ℂ) j‖ ≤ 1 := by
 private lemma e1_bound : ∀ j, ‖(![0, 1, 0] : Fin 3 → ℂ) j‖ ≤ 1 := by
   intro j; fin_cases j <;> simp
 
-/-- Witness: non-zero `1/r` residuals whose pairings cancel represent the zero source. -/
-example : (0 : ℂ) = 0 := by
-  apply reciprocity_source_eq_zero_of_radiation_bounds
-    (μ := Measure.dirac ()) (B₁ := fun _ _ => ![0, 1, 0]) (B₂ := fun _ _ => ![1, 0, 0])
-    (R₁ := fun r _ => ((r⁻¹ : ℝ) : ℂ) • ![1, 0, 0]) (R₂ := fun r _ => ((r⁻¹ : ℝ) : ℂ) • ![0, 1, 0])
-    (C := 1) (ε := fun r => r⁻¹) (source := 0)
-  · exact tendsto_inv_atTop_zero
-  · filter_upwards [res_bound _ e0_bound, res_bound _ e1_bound] with r h0 h1 s j
-    exact ⟨(h1 s j).1, (h0 s j).1, (h0 s j).2.2.1, (h1 s j).2.2.1⟩
-  · exact Eventually.of_forall (fun r => by simp [dotProduct, Fin.sum_univ_three])
+-- ==== appended: R-POOL-5 (Claude Opus 5.5 medium, 2026-12-25) ====
+/-- Witness (all hypotheses of EL-54.2 hold together): non-zero `1/r` residuals with bounded
+boundary fields satisfy the decay, the uniform bounds and the boundary representation of the
+zero source. Replaces an example whose conclusion was the placebo `(0 : ℂ) = 0`. -/
+example :
+    Tendsto (fun r : ℝ => r⁻¹) atTop (𝓝 0) ∧
+    (∀ᶠ r : ℝ in atTop, ∀ (s : Unit) (j : Fin 3),
+      ‖(fun (_ : ℝ) (_ : Unit) => (![0, 1, 0] : Fin 3 → ℂ)) r s j‖ ≤ 1 ∧
+      ‖(fun (_ : ℝ) (_ : Unit) => (![1, 0, 0] : Fin 3 → ℂ)) r s j‖ ≤ 1 ∧
+      ‖(fun (r : ℝ) (_ : Unit) => ((r⁻¹ : ℝ) : ℂ) • (![1, 0, 0] : Fin 3 → ℂ)) r s j‖ ≤ r⁻¹ ∧
+      ‖(fun (r : ℝ) (_ : Unit) => ((r⁻¹ : ℝ) : ℂ) • (![0, 1, 0] : Fin 3 → ℂ)) r s j‖ ≤ r⁻¹) ∧
+    (∀ᶠ r : ℝ in atTop, (0 : ℂ) =
+      ∫ _s, ((((r⁻¹ : ℝ) : ℂ) • (![1, 0, 0] : Fin 3 → ℂ)) ⬝ᵥ ![1, 0, 0] -
+        (((r⁻¹ : ℝ) : ℂ) • (![0, 1, 0] : Fin 3 → ℂ)) ⬝ᵥ ![0, 1, 0]) ∂(Measure.dirac ())) := by
+  refine ⟨tendsto_inv_atTop_zero, ?_, Eventually.of_forall fun r => by
+    simp [dotProduct, Fin.sum_univ_three]⟩
+  filter_upwards [res_bound _ e0_bound, res_bound _ e1_bound] with r h0 h1 s j
+  exact ⟨(h1 s j).1, (h0 s j).1, (h0 s j).2.2.1, (h1 s j).2.2.1⟩
+-- ==== end appended: R-POOL-5 ====
 
 /-- Known answer: the individual pairing `R₁ · B₂` is `r⁻¹ ≠ 0` for `r > 0`. -/
 example (r : ℝ) (hr : 0 < r) :

@@ -17,9 +17,9 @@ scattering angle enters through `k·k′ = 2EE′ sin²(θ/2)` exactly as in NP-
 Version: this derives two inputs of NP-21.1–NP-21.3 that were supplied before: the elastic
 shell relation `k·k′ = M(E − E′)` (from the four-momentum on-shell conditions) and the
 spin-zero numerator `L(J, J)` with `J = p + p′` (from the Dirac trace). For spin ½ it derives
-the lepton-side contractions of the supplied hadron tensor `A J⊗J + G_M²(q⊗q − Q² g)`:
-transversality `L(X, q) = 0` and the metric trace `g_{μν} L^{μν} = −4 k·k′`. Together they give
-the numerator `A·L(J, J) + 8 (k·k′)² G_M²` used in NP-21.3.
+the contraction of the representative `A J⊗J + G_M²(q⊗q − Q² g)` with the massless lepton tensor:
+transversality `L(X, q) = 0` eliminates the difference from the conserved tensor's `−q⊗q`. The metric trace
+`g_{μν} L^{μν} = −4 k·k′` gives the numerator `A·L(J, J) + 8 (k·k′)² G_M²` of NP-21.3.
 
 Proof sketch: expand the Minkowski product bilinearly; the trace identity reduces every
 contraction to scalar products; on-shell conditions fix them in terms of `M, E, E′, k·k′`.
@@ -89,8 +89,8 @@ theorem elastic_charge_numerator_of_trace (k k' p : Lorentz.Vector) (M E E' : �
       (elasticChargeNumerator M E E' ⟪k, k'⟫ₘ : ℂ) := by
   sorry
 
-/-- Spin-half numerator: contracting the derived lepton tensor with the supplied hadron tensor
-`A J⊗J + G_M²(q⊗q − Q² g)`, `q = k − k′`, `Q² = 2 k·k′`, gives the numerator of NP-21.3. -/
+/-- Spin-half numerator: contract the representative of the conserved tensor modulo longitudinal terms
+`A J⊗J + G_M²(q⊗q − Q² g)` with the transverse lepton tensor, using `q = k − k′`, `Q² = 2 k·k′`. -/
 theorem rosenbluth_numerator_of_trace (k k' p : Lorentz.Vector) (M E E' A GM : ℝ)
     (hk : ⟪k, k⟫ₘ = 0) (hk' : ⟪k', k'⟫ₘ = 0) (hp : ⟪p, p⟫ₘ = M ^ 2)
     (hRecoil : ⟪k + p - k', k + p - k'⟫ₘ = M ^ 2)

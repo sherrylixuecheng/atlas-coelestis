@@ -19,7 +19,7 @@ Not covered: time ordering and the assembled normal-ordered sum (see `QF-05.1` a
 abstract versions already in the library).
 Catalogue id MB-04.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -39,12 +39,13 @@ theorem mul_word_eq_contraction_add {A : Type*} [Ring A] (ε : ℤ) (c : A → A
       wordContraction ε c word + ε ^ word.length • (word.prod * a) := by
   induction word with
   | nil => simp [wordContraction]
-  | cons x rest ih =>
-      have hx := hComm x (by simp)
-      have hr := ih fun y hy => hComm y (List.mem_cons_of_mem x hy)
-      rw [List.prod_cons, ← mul_assoc, hx, add_mul, smul_mul_assoc, mul_assoc x a, hr, mul_add,
-        smul_add, mul_smul_comm, smul_smul, ← mul_assoc x, wordContraction, List.length_cons,
-        pow_succ', add_assoc]
+  | cons x tail ih =>
+    have hHead := hComm x (List.mem_cons_self)
+    have hTail := ih (fun y hy => hComm y (List.mem_cons_of_mem _ hy))
+    simp only [List.prod_cons, List.length_cons, wordContraction]
+    rw [← mul_assoc a, hHead, add_mul, smul_mul_assoc, mul_assoc x a, hTail,
+      mul_add, smul_add, mul_smul_comm, smul_smul, ← pow_succ', add_assoc,
+      mul_assoc x tail.prod a]
 
 /-- An additive functional that kills every product ending in `a` sees only the contractions. -/
 theorem vacuum_word_eq_contraction {A B : Type*} [Ring A] [AddCommGroup B] (φ : A →+ B)
@@ -58,7 +59,7 @@ theorem no_finite_matrix_ccr {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n
     (A B : Matrix n n ℂ) : A * B - B * A ≠ 1 := by
   intro h
   have ht := congrArg Matrix.trace h
-  rw [Matrix.trace_sub, Matrix.trace_mul_comm, sub_self, Matrix.trace_one] at ht
-  exact Fintype.card_ne_zero (Nat.cast_eq_zero.mp ht.symm)
+  rw [Matrix.trace_sub, Matrix.trace_mul_comm A B, sub_self, Matrix.trace_one] at ht
+  exact (Nat.cast_ne_zero.2 Fintype.card_ne_zero) ht.symm
 
 end Coelestis.ManyBody

@@ -1,7 +1,7 @@
 import Coelestis.AMOPhysics.WeisskopfWignerMarkov
 
 /-!
-# Tests for AM-07.7–AM-07.8 · exponential amplitude from the Markov equation
+# Tests for AM-64.1–AM-64.2 · exponential amplitude from the Markov equation
 
 Witness: `c(t) = exp(-t - 3it)` is continuous and solves `ċ = -(Γ/2 + iω₀) c` with `Γ = 2`,
 `ω₀ = 3` and `c(0) = 1`, so every hypothesis holds with nonzero decay rate and carrier

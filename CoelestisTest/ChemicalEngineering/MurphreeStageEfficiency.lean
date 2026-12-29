@@ -38,7 +38,7 @@ example : ¬ ∃ n : ℕ, (if n = 0 then (2 / 3 : ℝ) else 1 / 2) < 1 / 4 := by
   rw [rectifying_stages_finite_iff (α := 2) (R := 0) (xF := 1 / 4) (xD := 2 / 3)
     (by norm_num) le_rfl (by norm_num) (by norm_num) (by norm_num)
     (fun n : ℕ => if n = 0 then (2 / 3 : ℝ) else 1 / 2) (by simp)
-    (fun n => by dsimp only; split_ifs <;> constructor <;> norm_num)
+    (fun n => by split_ifs <;> constructor <;> norm_num)
     (fun n => by norm_num [relVolEquilibrium])]
   norm_num [relVolEquilibrium]
 

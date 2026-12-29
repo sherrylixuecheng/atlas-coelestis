@@ -87,9 +87,9 @@ const AtlasXRRenderer = (() => {
     return shader;
   }
 
-  function makeProgram(gl) {
-    const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
-    const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+  function link(gl, vertexText, fragmentText, label) {
+    const vertex = compile(gl, gl.VERTEX_SHADER, vertexText);
+    const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentText);
     const program = gl.createProgram();
     gl.attachShader(program, vertex);
     gl.attachShader(program, fragment);
@@ -97,10 +97,15 @@ const AtlasXRRenderer = (() => {
     gl.deleteShader(vertex);
     gl.deleteShader(fragment);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      const message = gl.getProgramInfoLog(program) || 'Could not link the WebGL program';
+      const message = gl.getProgramInfoLog(program) || `Could not link the WebGL ${label}`;
       gl.deleteProgram(program);
       throw new Error(message);
     }
+    return program;
+  }
+
+  function makeProgram(gl) {
+    const program = link(gl, vertexSource, fragmentSource, 'program');
     return {
       program,
       position: gl.getAttribLocation(program, 'aPosition'),
@@ -118,19 +123,7 @@ const AtlasXRRenderer = (() => {
   }
 
   function makeCardProgram(gl) {
-    const vertex = compile(gl, gl.VERTEX_SHADER, cardVertexSource);
-    const fragment = compile(gl, gl.FRAGMENT_SHADER, cardFragmentSource);
-    const program = gl.createProgram();
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
-    gl.linkProgram(program);
-    gl.deleteShader(vertex);
-    gl.deleteShader(fragment);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      const message = gl.getProgramInfoLog(program) || 'Could not link the WebGL card program';
-      gl.deleteProgram(program);
-      throw new Error(message);
-    }
+    const program = link(gl, cardVertexSource, cardFragmentSource, 'card program');
     return {
       program,
       position: gl.getAttribLocation(program, 'aPosition'),

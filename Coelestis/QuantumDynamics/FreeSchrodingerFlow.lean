@@ -1,4 +1,5 @@
 import Coelestis.QuantumDynamics.WignerWeyl
+import CoelestisShared.SchwartzSeminorm
 
 /-!
 # The free Schrödinger flow on Schwartz space and Moyal evolution of arbitrary states (QD-13)
@@ -142,15 +143,6 @@ private lemma deriv_Ec (c : ℝ) (Φ : 𝓢(ℝ, ℂ)) :
   rw [Complex.I_sq]
   ring
 
-private lemma seminorm_succ_le' (k n : ℕ) (f : 𝓢(ℝ, ℂ)) :
-    SchwartzMap.seminorm ℂ k (n + 1) f ≤ SchwartzMap.seminorm ℂ k n (derivCLM ℂ ℂ f) := by
-  refine seminorm_le_bound ℂ k (n + 1) f (apply_nonneg _ _) fun x => ?_
-  have h := le_seminorm ℂ k n (derivCLM ℂ ℂ f) x
-  have hfun : ((derivCLM ℂ ℂ f : 𝓢(ℝ, ℂ)) : ℝ → ℂ) = deriv f :=
-    funext fun y => by simp [derivCLM_apply]
-  rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, hfun, ← iteratedDeriv_succ'] at h
-  rwa [norm_iteratedFDeriv_eq_norm_iteratedDeriv]
-
 private lemma Ec_bound (n : ℕ) : ∀ (k : ℕ) (Φ : 𝓢(ℝ, ℂ)), ∃ C, 0 ≤ C ∧ ∀ c : ℝ, |c| ≤ 1 →
     SchwartzMap.seminorm ℂ k n (Ec c Φ) ≤ C * c ^ 2 := by
   induction n with
@@ -188,7 +180,7 @@ private lemma Ec_bound (n : ℕ) : ∀ (k : ℕ) (Φ : 𝓢(ℝ, ℂ)), ∃ C, 0
     have hcabs : ‖(2 * Complex.I * c : ℂ)‖ = 2 * |c| := by simp
     have hcsq : ‖(2 * (c : ℂ) ^ 2)‖ = 2 * c ^ 2 := by
       rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs]; norm_num
-    refine (seminorm_succ_le' k n _).trans ?_
+    refine (schwartz_seminorm_succ_le k n _).trans ?_
     rw [deriv_Ec]
     set p : Seminorm ℂ 𝓢(ℝ, ℂ) := SchwartzMap.seminorm ℂ k n with hp_def
     set A : 𝓢(ℝ, ℂ) := Ec c (derivCLM ℂ ℂ Φ)

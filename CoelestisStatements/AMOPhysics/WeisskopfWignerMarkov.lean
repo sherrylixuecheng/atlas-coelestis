@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
-# AM-07 · Exponential amplitude from the Markov (pole) amplitude equation
+# AM-64 · Exponential amplitude from the Markov (pole) amplitude equation
 
 Theory: in the Weisskopf–Wigner treatment the excited-state amplitude obeys
 `ċ(t) = -∫₀ᵗ K(t - s) c(s) ds`. In the Markov (pole) approximation the memory kernel is
@@ -15,9 +15,9 @@ Setting and assumptions: `c : ℝ → ℂ` is continuous on `[0, ∞)`, has the 
 condition is needed for the uniqueness step itself.
 
 Version: the result removes the hypothesis `hAmplitude` of AM-07.1–AM-07.6 in favour of the
-Markov amplitude equation. The Markov step is still a model input. It cannot be derived for an
-initial state of finite energy variance: then `|c(t)|² = 1 - (ΔH)² t² + O(t⁴)`, so no exact
-exponential law holds at all `t ≥ 0` (see the AM-07 note).
+Markov amplitude equation. The Markov step is still a model input. For a normalized state with
+finite energy variance evolving under a time-independent self-adjoint Hamiltonian in units
+`ℏ = 1`, survival is `1 - (ΔH)² t² + o(t²)` near zero, excluding exact decay with `Γ > 0`.
 
 Proof sketch: `g(t) = c(t) exp((Γ/2 + iω₀) t)` has right derivative zero on `[0, ∞)`, so it is
 constant by `constant_of_has_deriv_right_zero`; `g(0) = 1`. The AM-07 Lorentzian, survival law
@@ -26,7 +26,7 @@ and mean lifetime then follow from the existing module.
 Not covered: the memory-kernel equation, the flat-continuum (Friedrichs) model or the pole
 approximation itself; non-exponential short- and long-time corrections.
 
-Catalogue id: AM-07 (proposed AM-07.7, AM-07.8). Written by Claude Opus 5.5 medium.
+Catalogue id: AM-64 (AM-64.1, AM-64.2). Written by Claude Opus 5.5 medium.
 -/
 
 set_option autoImplicit false

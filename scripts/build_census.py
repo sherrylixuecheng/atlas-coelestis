@@ -9,8 +9,9 @@ Usage: python3 scripts/build_census.py
 """
 import json
 import re
-import tomllib
 from pathlib import Path
+
+import check_catalog as catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "census" / "raw"
@@ -107,11 +108,11 @@ TIERS = {0: "Tier 0: in use", 1: "Tier 1", 2: "Tier 2", 3: "Tier 3: selective or
 
 def libraries(sources):
     """Validate census/libraries.toml and render docs/generated/libraries.md."""
-    libs = tomllib.loads((ROOT / "census" / "libraries.toml").read_text())["library"]
+    libs = catalog.libraries()
     urls = {norm_url(e.get("url")) for e in sources}
     used = {}  # from-prefix -> number of catalogue entries citing it
-    for f in sorted((ROOT / "catalog").glob("*.toml")):
-        for t in tomllib.loads(f.read_text()).get("theory", []):
+    for _, data in catalog.load():
+        for t in data.get("theory", []):
             for library in {ref.partition(":")[0] for ref in t.get("from", [])}:
                 used[library] = used.get(library, 0) + 1
     ids = set()

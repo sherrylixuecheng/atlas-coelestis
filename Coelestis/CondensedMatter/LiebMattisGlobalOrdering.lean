@@ -67,7 +67,7 @@ section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- Variational bound: the sector ground energy lies below every real eigenvalue. -/
-private lemma ground_le_of_eigen (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) {r : ℕ}
+lemma liebMattis_ground_le_of_eigen (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) {r : ℕ}
     (hr : r ≤ Fintype.card V) {u : SpinSector V r → ℝ} {a : ℝ} (hu : u ≠ 0)
     (hEig : heisenberg G A J r *ᵥ u = a • u) :
     groundEnergy (complexMatrix (heisenberg G A J r)) ≤ a := by
@@ -295,7 +295,7 @@ private lemma ground_le_succ (G : SimpleGraph V) (hG : G.Connected) (A : Finset 
     by_cases h : A.card ≤ Aᶜ.card
     · exact ⟨A, Or.inl rfl, by rw [min_eq_left h] at hr; exact hr⟩
     · exact ⟨Aᶜ, Or.inr rfl, by rw [min_eq_right (not_le.mp h).le] at hr; exact hr⟩
-  exact ground_le_of_eigen G A J (by omega) (raise_ne_zero A M hM hMc hrN v hv3)
+  exact liebMattis_ground_le_of_eigen G A J (by omega) (raise_ne_zero A M hM hMc hrN v hv3)
     (raise_eigen G A J r v _ hv2)
 
 /-- Strict decrease of ground energies up to `r*`. -/
@@ -310,7 +310,7 @@ private lemma ground_succ_lt (G : SimpleGraph V) (hG : G.Connected) (A : Finset 
   obtain ⟨⟨v, -, hv2, hv3⟩, -⟩ := marshall_spin_half G hG A hAB J hJ r (by omega)
   have hL := lower_ne_zero A hAc v hv3
   have hLe := lower_eigen G A J r v _ hv2
-  apply lt_of_le_of_ne (ground_le_of_eigen G A J hN hL hLe)
+  apply lt_of_le_of_ne (liebMattis_ground_le_of_eigen G A J hN hL hLe)
   intro heq
   obtain ⟨w, hw0, hw1, hw2⟩ := ground_highest_weight G hG A hAB J hJ r hr
   rw [← heq] at hLe
@@ -382,11 +382,11 @@ theorem lieb_mattis_global_ground (G : SimpleGraph V) (hG : G.Connected) (A : Fi
     rcases lt_or_ge r rs with h | h
     · exact (hlt r h).le
     · exact hge r h hrN
-  refine ⟨fun r hrN u a hu hEig => (hle r hrN).trans (ground_le_of_eigen G A J hrN hu hEig),
+  refine ⟨fun r hrN u a hu hEig => (hle r hrN).trans (liebMattis_ground_le_of_eigen G A J hrN hu hEig),
     fun r hr u a hu hEig => ?_⟩
   have hrN : r ≤ Fintype.card V :=
     le_trans hr.le (le_trans (min_le_left _ _) (Finset.card_le_univ A))
-  exact (hlt r hr).trans_le (ground_le_of_eigen G A J hrN hu hEig)
+  exact (hlt r hr).trans_le (liebMattis_ground_le_of_eigen G A J hrN hu hEig)
 
 /-- Raising a Casimir eigenvector strictly below the top of its multiplet does not vanish. -/
 private lemma raise_ne_zero_of_casimir (k : ℕ) (u : SpinSector V (k + 1) → ℝ) (μ : ℝ)
@@ -443,7 +443,7 @@ private lemma ground_le_of_spin (G : SimpleGraph V) (A : Finset V) (J : V → V 
   induction n with
   | zero =>
     intro hn u a hu hH _
-    exact ground_le_of_eigen G A J (by omega) hu hH
+    exact liebMattis_ground_le_of_eigen G A J (by omega) hu hH
   | succ n ih =>
     intro hn u a hu hH hC
     have hμ : liebMattisSz V (r + n + 1) * (liebMattisSz V (r + n + 1) + 1) <
@@ -455,7 +455,7 @@ private lemma ground_le_of_spin (G : SimpleGraph V) (A : Finset V) (J : V → V 
     have hRu := raise_ne_zero_of_casimir (r + n) u _ hu hC hμ
     have hHu := raise_eigen G A J (r + n) u a hH
     cases n with
-    | zero => exact ground_le_of_eigen G A J (by omega) hRu hHu
+    | zero => exact liebMattis_ground_le_of_eigen G A J (by omega) hRu hHu
     | succ m =>
       exact ih (by omega) _ a hRu hHu (raise_casimir (r + m) u _ hC)
 

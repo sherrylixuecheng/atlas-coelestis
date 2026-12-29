@@ -2,10 +2,12 @@
 from pathlib import Path
 import sys
 import unittest
+import tempfile
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from export_sky import cite, source_links
+from export_sky import cite, source_links, input_fingerprint
 
 
 class CitationTest(unittest.TestCase):
@@ -29,3 +31,16 @@ class CitationTest(unittest.TestCase):
             with self.subTest(field=field):
                 bib = {"reference": {**entry, field: value}}
                 self.assertEqual(cite(["reference"], bib), f"Article (1915), {formatted}")
+
+
+class ExportInputsTest(unittest.TestCase):
+    def test_sandbox_inputs_are_part_of_export_fingerprint(self):
+        with tempfile.TemporaryDirectory() as d, patch("export_sky.ROOT", Path(d)):
+            for name in ("CoelestisShared/Test.lean", "vendor/lib/Test.lean", "lakefile.toml",
+                         "lean-toolchain", "lake-manifest.json"):
+                with self.subTest(name=name):
+                    path = Path(d) / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    before = input_fingerprint()
+                    path.write_text("changed")
+                    self.assertNotEqual(before, input_fingerprint())

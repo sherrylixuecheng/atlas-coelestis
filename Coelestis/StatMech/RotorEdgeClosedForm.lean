@@ -21,7 +21,7 @@ identifies the upstream recurrence with the spherical integral `E[e^{J s·x} Y_l
 
 **Not covered.** The Gaussian-moment identity itself, which is proved on paper only.
 
-Catalogue id: SM-29. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: SM-29. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -30,37 +30,25 @@ namespace Coelestis.StatMech
 
 open Finset
 
-private lemma rotor_leading_closed (n l : ℕ) (hDimension : 1 ≤ n) :
-    PC621Weight.leading n l = 1 / ∏ j ∈ Finset.range l, ((n : ℚ) + 2 * j) := by
-  have hn : (0 : ℚ) < n := by exact_mod_cast hDimension
-  induction l with
-  | zero => simp [PC621Weight.leading]
-  | succ l ih =>
-    have hP : (0 : ℚ) < ∏ j ∈ Finset.range l, ((n : ℚ) + 2 * j) :=
-      Finset.prod_pos fun j _ => by positivity
-    have hL : (0 : ℚ) < (n : ℚ) + 2 * l := by positivity
-    have hStep : PC621Weight.leading n (l + 1) =
-        PC621Weight.leading n l / (2 * (l : ℚ) + n) := rfl
-    rw [hStep, ih, Finset.prod_range_succ, div_div]
-    congr 1
-    ring
-
 /-- Closed form of the edge Taylor coefficients. -/
 theorem rotor_edgeTaylor_closed_form (n l k : ℕ) (hDimension : 1 ≤ n) :
     PC621Weight.edgeTaylor n l k =
       1 / (2 ^ k * (k.factorial : ℚ) * ∏ j ∈ Finset.range (l + k), ((n : ℚ) + 2 * j)) := by
-  have hn : (0 : ℚ) < n := by exact_mod_cast hDimension
+  have hLeading (l : ℕ) :
+      PC621Weight.leading n l = 1 / ∏ j ∈ Finset.range l, ((n : ℚ) + 2 * j) := by
+    induction l with
+    | zero => simp [PC621Weight.leading]
+    | succ l ih =>
+      rw [PC621Weight.leading, ih, Finset.prod_range_succ, div_div]
+      congr 1
+      ring
   induction k with
-  | zero =>
-    have h0 : PC621Weight.edgeTaylor n l 0 = PC621Weight.leading n l := rfl
-    rw [h0, rotor_leading_closed n l hDimension]
-    simp
+  | zero => simpa [PC621Weight.edgeTaylor] using hLeading l
   | succ k ih =>
-    have hStep : PC621Weight.edgeTaylor n l (k + 1) =
-        PC621Weight.edgeTaylor n l k / (4 * ((k : ℚ) + 1) * ((l : ℚ) + (n : ℚ) / 2 + k)) := rfl
-    rw [hStep, ih, ← Nat.add_assoc, Finset.prod_range_succ, Nat.factorial_succ, div_div]
-    congr 1
+    rw [PC621Weight.edgeTaylor, ih, div_div, pow_succ, Nat.factorial_succ]
+    rw [show l + (k + 1) = (l + k) + 1 by omega, Finset.prod_range_succ]
     push_cast
+    congr 1
     ring
 
 end Coelestis.StatMech

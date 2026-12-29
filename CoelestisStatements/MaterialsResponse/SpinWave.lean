@@ -1,7 +1,10 @@
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import LeanCondensedMatter.Models.Heisenberg.SpinWaveSpectrum
 import LeanCondensedMatter.Models.Heisenberg.QuadraticMagnonFourier
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Stoodfast.Materials.BlochSpinWave
 
 /-!
 # MR-09 · Spin waves: ferromagnetic magnon dispersion and the Bloch T^{3/2} law (statement)
@@ -148,5 +151,82 @@ theorem lintegral_bloch_scaling {D kT : ℝ} (hD : 0 < D) (hT : 0 < kT) :
 theorem lintegral_blochIntegrand_lt_top :
     ∫⁻ q, ENNReal.ofReal (blochIntegrand 1 1 q) < ⊤ := by
   sorry
+
+/-! ## MR-09 restore: Bloch's constant and the link to the radial magnon density
+
+Added 2026-12-25 by Claude Opus 5.5 medium. Expanding `1/(e^{|q|²} − 1) = Σ_{n≥1} e^{−n|q|²}`
+(a.e., monotone convergence) and integrating the Gaussians over ℝ³ gives Bloch's constant
+`C = π^{3/2} ζ(3/2)`. With the scaling MR-09.6 this identifies `(2π)⁻³ ∫_{ℝ³}` with the vendored
+radial density `magnonDensity D kT 0` (MR-09.9 at zero gap) and with the zero-field deficit
+MR-09.10. The identification is by value: both sides are computed, the polar-coordinate change of
+variables itself is not formalized. -/
+
+section MR09Restore
+
+open Real
+
+/-- **Bloch's constant.** `C = ∫_{ℝ³} dq/(e^{|q|²} − 1) = π^{3/2} ζ(3/2)`. -/
+theorem integral_blochIntegrand_one :
+    ∫ q, blochIntegrand 1 1 q = π ^ ((3 : ℝ) / 2) * (riemannZeta (3 / 2)).re := by
+  sorry
+
+/-- **Bloch integral with its constant.** For `D, kT > 0`,
+`∫_{ℝ³} d³k/(e^{D k²/kT} − 1) = (kT/D)^{3/2} π^{3/2} ζ(3/2)`. -/
+theorem integral_blochIntegrand_eq {D kT : ℝ} (hD : 0 < D) (hT : 0 < kT) :
+    ∫ k, blochIntegrand D kT k =
+      (kT / D) ^ ((3 : ℝ) / 2) * (π ^ ((3 : ℝ) / 2) * (riemannZeta (3 / 2)).re) := by
+  sorry
+
+/-- **Spherical reduction, in value.** The ℝ³ Bloch integral divided by `(2π)³` equals the vendored
+radial magnon density at zero gap:
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D k²/kT} − 1) = (1/(2π²)) ∫₀^∞ q² dq/(e^{D q²/kT} − 1)`. -/
+theorem integral_blochIntegrand_eq_magnonDensity {D kT : ℝ} (hD : 0 < D) (hT : 0 < kT) :
+    1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D kT k =
+      Stoodfast.Materials.BlochSpinWave.magnonDensity D kT 0 := by
+  sorry
+
+/-- **Bloch `T^{3/2}` law from the ℝ³ integral.** `g μ_B` times the magnon density
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D k²/k_BT} − 1)` is the vendored zero-field deficit
+`g μ_B ζ(3/2) (k_BT/(4πD))^{3/2}` (MR-09.10). -/
+theorem bloch_deficit_of_integral {g e hbar m_e k_B T D : ℝ} (hD : 0 < D) (hk : 0 < k_B)
+    (hT : 0 < T) :
+    g * (e * hbar / (2 * m_e)) * (1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D (k_B * T) k) =
+      g * e * hbar / (2 * m_e) * (riemannZeta (3 / 2)).re *
+        (k_B * T / (4 * π * D)) ^ ((3 : ℝ) / 2) := by
+  sorry
+
+end MR09Restore
+
+-- ==== appended: R-POOL-4 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## MR-09.15–MR-09.17 · Spherical reduction: `C = π^{3/2} ζ(3/2)`
+
+The radial-integration formula `∫_{ℝ³} f(‖q‖) dq = 3 · vol(B₁) · ∫₀^∞ y² f(y) dy` (Mathlib's
+`integral_fun_norm_addHaar`, with `vol(B₁) = 4π/3`) turns Bloch's integral over `ℝ³` into the
+radial form evaluated in the vendored `Stoodfast.Materials.BlochSpinWave.magnonDensity_eq`
+(MR-09.9). This connects MR-09.6–MR-09.8 to MR-09.9–MR-09.10: the magnon density per volume
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{Dk²/kT} − 1)` equals the vendored radial `magnonDensity D kT 0` and is
+`ζ(3/2) (kT/(4πD))^{3/2}`, and Bloch's constant is `C = π^{3/2} ζ(3/2)`. -/
+
+section BlochConstant
+
+open Real
+
+/-- **Spherical reduction (MR-09.15).** The magnon density per volume
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D‖k‖²/kT} − 1)` equals the vendored radial form `magnonDensity D kT 0`
+(for all real `D`, `kT`: both sides are Bochner integrals, `0` when not integrable). -/
+theorem bloch_integral_eq_magnonDensity (D kT : ℝ) :
+    1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D kT k =
+      Stoodfast.Materials.BlochSpinWave.magnonDensity D kT 0 := by
+  sorry
+
+/-- **Bloch density (MR-09.16).** For `D, kT > 0`,
+`(2π)⁻³ ∫_{ℝ³} d³k/(e^{D‖k‖²/kT} − 1) = ζ(3/2) (kT/(4πD))^{3/2}`. -/
+theorem bloch_magnonDensity_zeta {D kT : ℝ} (hD : 0 < D) (hT : 0 < kT) :
+    1 / (2 * π) ^ 3 * ∫ k, blochIntegrand D kT k =
+      (riemannZeta (3 / 2)).re * (kT / (4 * π * D)) ^ ((3 : ℝ) / 2) := by
+  sorry
+
+end BlochConstant
 
 end Coelestis.MaterialsResponse

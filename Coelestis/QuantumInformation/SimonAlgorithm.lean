@@ -452,4 +452,209 @@ theorem simon_recovery {n : ℕ} (s : Fin n → ZMod 2) (hs : s ≠ 0)
     · intro i; simp
     · exact hOrth
 
+-- BEGIN QI-22 restore (Claude Opus 5.5 medium, 2026-12-25): round-count bound
+/-- For `s, t` nonzero and distinct, `4 · #{y | s·y = 0 ∧ t·y = 0} = 2ⁿ`. -/
+private lemma simon_card_two_orthogonal {n : ℕ} (s t : Fin n → ZMod 2) (hs : s ≠ 0)
+    (ht : t ≠ 0) (hst : t ≠ s) :
+    4 * ((Finset.univ.filter fun y : Fin n → ZMod 2 => s ⬝ᵥ y = 0 ∧ t ⬝ᵥ y = 0).card : ℂ)
+      = 2 ^ n := by
+  have hPt : ∀ y : Fin n → ZMod 2, (1 + simonSign (s ⬝ᵥ y)) * (1 + simonSign (t ⬝ᵥ y))
+      = if s ⬝ᵥ y = 0 ∧ t ⬝ᵥ y = 0 then (4 : ℂ) else 0 := by
+    intro y
+    rcases CoelestisShared.QuantumBits.zmod2_cases (s ⬝ᵥ y) with h1 | h1 <;>
+      rcases CoelestisShared.QuantumBits.zmod2_cases (t ⬝ᵥ y) with h2 | h2 <;>
+      simp [h1, h2, simonSign_zero, simonSign_one] <;> norm_num
+  have hExp : ∀ y : Fin n → ZMod 2, (1 + simonSign (s ⬝ᵥ y)) * (1 + simonSign (t ⬝ᵥ y))
+      = 1 + simonSign (s ⬝ᵥ y) + simonSign (t ⬝ᵥ y) + simonSign ((s + t) ⬝ᵥ y) := by
+    intro y
+    rw [add_dotProduct, simonSign_add]
+    ring
+  have hst' : s + t ≠ 0 := by
+    intro h
+    apply hst
+    have h' := congrArg (· + t) h
+    simp only [add_assoc, CoelestisShared.QuantumBits.bv_add_self, add_zero, zero_add] at h'
+    exact h'.symm
+  calc 4 * ((Finset.univ.filter fun y : Fin n → ZMod 2 => s ⬝ᵥ y = 0 ∧ t ⬝ᵥ y = 0).card : ℂ)
+      = ∑ y : Fin n → ZMod 2, if s ⬝ᵥ y = 0 ∧ t ⬝ᵥ y = 0 then (4 : ℂ) else 0 := by
+        rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
+        ring
+    _ = ∑ y : Fin n → ZMod 2, (1 + simonSign (s ⬝ᵥ y) + simonSign (t ⬝ᵥ y)
+          + simonSign ((s + t) ⬝ᵥ y)) := by
+        refine Finset.sum_congr rfl fun y _ => ?_
+        rw [← hPt y, hExp y]
+    _ = 2 ^ n := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+          simon_sum_sign_dotProduct s, simon_sum_sign_dotProduct t,
+          simon_sum_sign_dotProduct (s + t)]
+        simp [hs, ht, hst', Finset.card_univ, ZMod.card]
+
+/-- **Round count (the `O(n)` query bound).** Under Simon's promise with `s ≠ 0`, run
+`n − 1 + k` independent rounds (product distribution of one-round outcomes). With probability
+at least `1 − 2^{−k}` the outcomes `y₁, …` determine `s`: the strings `t` with `yᵢ · t = 0`
+for every `i` are exactly `0` and `s`. -/
+theorem simon_rounds_success {n : ℕ} {β : Type*} [AddCommGroup β] [Fintype β] [DecidableEq β]
+    (f : (Fin n → ZMod 2) → β) (s : Fin n → ZMod 2) (hs : s ≠ 0)
+    (hPromise : ∀ x x', f x = f x' ↔ x' = x ∨ x' = x + s) (k : ℕ) :
+    1 - ((2 : ℝ) ^ k)⁻¹ ≤ ∑ ys : Fin (n - 1 + k) → Fin n → ZMod 2,
+      if (∀ t : Fin n → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s))
+      then ∏ i, simonProb f (ys i) else 0 := by
+  classical
+  set m := n - 1 + k with hm
+  set N : ℝ := (2 : ℝ) ^ (n - 1) with hNdef
+  have hN : 0 < N := by positivity
+  have hp : ∀ y, simonProb f y = if s ⬝ᵥ y = 0 then N⁻¹ else 0 :=
+    simonProb_of_promise f s hs hPromise
+  have hpNonneg : ∀ y, 0 ≤ simonProb f y := by
+    intro y; rw [hp]; split_ifs <;> positivity
+  have hPNonneg : ∀ ys : Fin m → Fin n → ZMod 2, 0 ≤ ∏ i, simonProb f (ys i) :=
+    fun ys => Finset.prod_nonneg fun i _ => hpNonneg _
+  have hTotal : ∑ ys : Fin m → Fin n → ZMod 2, ∏ i, simonProb f (ys i) = 1 := by
+    rw [← Fintype.prod_sum (fun (_ : Fin m) (y : Fin n → ZMod 2) => simonProb f y),
+      simonProb_sum_of_promise f s hs hPromise, Finset.prod_const_one]
+  -- A coordinate where `s` is `1`.
+  obtain ⟨j₀, hj₀⟩ : ∃ j, s j = 1 := by
+    by_contra hNo
+    push_neg at hNo
+    apply hs
+    funext j
+    exact (CoelestisShared.QuantumBits.zmod2_cases (s j)).resolve_right (hNo j)
+  set T := Finset.univ.filter fun t : Fin n → ZMod 2 => t j₀ = 0 ∧ t ≠ 0 with hT
+  have hTcard : (T.card : ℝ) ≤ N := by
+    have hsub : T ⊆ Finset.univ.filter fun t : Fin n → ZMod 2 =>
+        (Pi.single j₀ (1 : ZMod 2) : Fin n → ZMod 2) ⬝ᵥ t = 0 := by
+      intro t ht
+      simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢
+      rw [single_dotProduct, one_mul, ht.1]
+    have hne : (Pi.single j₀ (1 : ZMod 2) : Fin n → ZMod 2) ≠ 0 := by
+      intro h
+      have := congrFun h j₀
+      simp at this
+    have h := Finset.card_le_card hsub
+    rw [simon_card_orthogonal _ hne] at h
+    rw [hNdef]
+    exact_mod_cast h
+  have hInner : ∀ t ∈ T, ∑ y : Fin n → ZMod 2,
+      (if y ⬝ᵥ t = 0 then simonProb f y else 0) = 1 / 2 := by
+    intro t htT
+    simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and] at htT
+    have hts : t ≠ s := by
+      intro h; rw [h, hj₀] at htT; exact one_ne_zero htT.1
+    have hCard := simon_card_two_orthogonal s t hs htT.2 hts
+    have hCardR : 4 * ((Finset.univ.filter fun y : Fin n → ZMod 2 =>
+        s ⬝ᵥ y = 0 ∧ t ⬝ᵥ y = 0).card : ℝ) = 2 ^ n := by exact_mod_cast hCard
+    have hRw : ∀ y : Fin n → ZMod 2, (if y ⬝ᵥ t = 0 then simonProb f y else 0)
+        = if s ⬝ᵥ y = 0 ∧ t ⬝ᵥ y = 0 then N⁻¹ else 0 := by
+      intro y
+      rw [hp, dotProduct_comm y t]
+      by_cases h1 : s ⬝ᵥ y = 0 <;> by_cases h2 : t ⬝ᵥ y = 0 <;> simp [h1, h2]
+    rw [Finset.sum_congr rfl fun y _ => hRw y, Finset.sum_ite, Finset.sum_const_zero,
+      add_zero, Finset.sum_const, nsmul_eq_mul]
+    obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := by
+      cases n with
+      | zero => exact absurd (Subsingleton.elim s 0) hs
+      | succ n' => exact ⟨n', rfl⟩
+    rw [hNdef, Nat.add_sub_cancel]
+    rw [pow_succ] at hCardR
+    field_simp
+    linarith
+  have hEach : ∀ t ∈ T, ∑ ys : Fin m → Fin n → ZMod 2,
+      (if (∀ i, ys i ⬝ᵥ t = 0) then ∏ i, simonProb f (ys i) else 0) = (1 / 2 : ℝ) ^ m := by
+    intro t htT
+    have hRow : ∀ ys : Fin m → Fin n → ZMod 2,
+        (if (∀ i, ys i ⬝ᵥ t = 0) then ∏ i, simonProb f (ys i) else 0)
+          = ∏ i, (if ys i ⬝ᵥ t = 0 then simonProb f (ys i) else 0) := by
+      intro ys
+      by_cases h : ∀ i, ys i ⬝ᵥ t = 0
+      · rw [if_pos h]
+        exact Finset.prod_congr rfl fun i _ => (if_pos (h i)).symm
+      · rw [if_neg h]
+        push_neg at h
+        obtain ⟨i, hi⟩ := h
+        exact (Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)).symm
+    rw [Finset.sum_congr rfl fun ys _ => hRow ys,
+      ← Fintype.prod_sum (fun (_ : Fin m) (y : Fin n → ZMod 2) =>
+        if y ⬝ᵥ t = 0 then simonProb f y else 0),
+      hInner t htT, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hCover : ∀ ys : Fin m → Fin n → ZMod 2,
+      (if (∀ t : Fin n → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s)) then 0
+        else ∏ i, simonProb f (ys i))
+      ≤ ∑ t ∈ T, (if (∀ i, ys i ⬝ᵥ t = 0) then ∏ i, simonProb f (ys i) else 0) := by
+    intro ys
+    have hTermNonneg : ∀ t ∈ T,
+        0 ≤ (if (∀ i, ys i ⬝ᵥ t = 0) then ∏ i, simonProb f (ys i) else 0) := by
+      intro t _; split_ifs
+      · exact hPNonneg ys
+      · exact le_rfl
+    by_cases hG : ∀ t : Fin n → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s)
+    · rw [if_pos hG]; exact Finset.sum_nonneg hTermNonneg
+    rw [if_neg hG]
+    by_cases hP0 : ∏ i, simonProb f (ys i) = 0
+    · exact hP0.le.trans (Finset.sum_nonneg hTermNonneg)
+    have hOrth : ∀ i, ys i ⬝ᵥ s = 0 := by
+      intro i
+      have hpi : simonProb f (ys i) ≠ 0 := fun h => hP0 (Finset.prod_eq_zero (Finset.mem_univ i) h)
+      rw [hp] at hpi
+      by_contra hc
+      rw [dotProduct_comm] at hc
+      exact hpi (if_neg hc)
+    obtain ⟨t, hA, ht0, hts⟩ : ∃ t, (∀ i, ys i ⬝ᵥ t = 0) ∧ t ≠ 0 ∧ t ≠ s := by
+      by_contra hNo
+      push_neg at hNo
+      apply hG
+      intro t
+      constructor
+      · intro hA
+        by_contra hc
+        push_neg at hc
+        exact hc.2 (hNo t hA hc.1)
+      · rintro (rfl | rfl)
+        · intro i; simp
+        · exact hOrth
+    obtain ⟨t', ht'T, hA'⟩ : ∃ t' ∈ T, ∀ i, ys i ⬝ᵥ t' = 0 := by
+      rcases CoelestisShared.QuantumBits.zmod2_cases (t j₀) with h | h
+      · exact ⟨t, by simp [hT, h, ht0], hA⟩
+      · refine ⟨t + s, ?_, ?_⟩
+        · simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and]
+          refine ⟨?_, ?_⟩
+          · rw [Pi.add_apply, h, hj₀]; rfl
+          · intro h0
+            apply hts
+            have h' := congrArg (· + s) h0
+            simp only [add_assoc, CoelestisShared.QuantumBits.bv_add_self, add_zero,
+              zero_add] at h'
+            exact h'
+        · intro i; rw [dotProduct_add, hA i, hOrth i, add_zero]
+    calc ∏ i, simonProb f (ys i)
+        = (if (∀ i, ys i ⬝ᵥ t' = 0) then ∏ i, simonProb f (ys i) else 0) := by rw [if_pos hA']
+      _ ≤ _ := Finset.single_le_sum
+          (f := fun t => if (∀ i, ys i ⬝ᵥ t = 0) then ∏ i, simonProb f (ys i) else 0)
+          hTermNonneg ht'T
+  have hBad : ∑ ys : Fin m → Fin n → ZMod 2,
+      (if (∀ t : Fin n → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s)) then 0
+        else ∏ i, simonProb f (ys i)) ≤ ((2 : ℝ) ^ k)⁻¹ := by
+    calc _ ≤ ∑ ys : Fin m → Fin n → ZMod 2, ∑ t ∈ T,
+          (if (∀ i, ys i ⬝ᵥ t = 0) then ∏ i, simonProb f (ys i) else 0) :=
+          Finset.sum_le_sum fun ys _ => hCover ys
+      _ = ∑ t ∈ T, ∑ ys : Fin m → Fin n → ZMod 2,
+          (if (∀ i, ys i ⬝ᵥ t = 0) then ∏ i, simonProb f (ys i) else 0) := Finset.sum_comm
+      _ = (T.card : ℝ) * (1 / 2 : ℝ) ^ m := by
+          rw [Finset.sum_congr rfl hEach, Finset.sum_const, nsmul_eq_mul]
+      _ ≤ N * (1 / 2 : ℝ) ^ m := by gcongr
+      _ = ((2 : ℝ) ^ k)⁻¹ := by
+          rw [hNdef, hm, one_div, inv_pow, pow_add]
+          field_simp
+  have hSplit : ∑ ys : Fin m → Fin n → ZMod 2,
+      (if (∀ t : Fin n → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s))
+        then ∏ i, simonProb f (ys i) else 0)
+      + ∑ ys : Fin m → Fin n → ZMod 2,
+      (if (∀ t : Fin n → ZMod 2, (∀ i, ys i ⬝ᵥ t = 0) ↔ (t = 0 ∨ t = s)) then 0
+        else ∏ i, simonProb f (ys i)) = 1 := by
+    rw [← Finset.sum_add_distrib, ← hTotal]
+    refine Finset.sum_congr rfl fun ys _ => ?_
+    split_ifs <;> simp
+  linarith
+
+-- END QI-22 restore
+
 end Coelestis.QuantumInformation

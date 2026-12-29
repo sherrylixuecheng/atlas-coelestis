@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
 set_option autoImplicit false
 
@@ -42,9 +43,9 @@ Four propositions:
 * FL-12.4 `cylinder_pressure_force`: for the circular cylinder with circulation, integrating the
   Bernoulli pressure over its surface gives `F_x + i F_y = −i ρ U Γ` (drag `0`, lift `−ρ U Γ`).
 
-**Not covered here.** The derivation of Blasius' formula for a general body shape (momentum balance
-between the body surface and the circle `|z| = R`, Bernoulli's law, the body surface being a
-streamline); it is derived only for the circular cylinder (FL-12.4). The Kutta condition that fixes
+**Not covered here.** The deformation of the Blasius integral from a general body contour to the
+circle `|z| = R` (Cauchy's theorem on the region between them); Blasius' formula on the body contour
+itself is FL-12.12 below, and the circular cylinder is FL-12.4. The Kutta condition that fixes
 `Γ` for an aerofoil with a sharp trailing edge, conformal maps such as the Joukowski map, and lift
 coefficients (the vendored stoodfast `Fields/Fluids/Airfoil.lean` has thin-aerofoil limits of `C_L`,
 not this theorem). Unsteady flow (added mass, vortex shedding), viscous effects and induced drag of
@@ -54,7 +55,7 @@ given far field (existence of the potential flow) is not claimed; the field `W` 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/ContinuumMechanics/KuttaJoukowski.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements. Catalogue id FL-12 (propositions
-FL-12.1 to FL-12.4).
+FL-12.1 to FL-12.4 and FL-12.12, FL-12.13).
 -/
 
 open Real Complex Filter Asymptotics Bornology
@@ -155,5 +156,54 @@ theorem cylinder_kutta_joukowski {ρ U a Γ : ℝ} (ha : 0 < a) :
   sorry
 
 end
+
+-- ==== appended: R-LEDGER-F (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## FL-12.12–FL-12.13 · Blasius' theorem on a general body contour
+
+The body surface is a closed curve `γ : [a, b] → ℂ`, `γ a = γ b`, traversed counterclockwise, with
+derivative `γ'` off a countable set (piecewise `C¹` bodies with corners are allowed). The outward
+normal times arc length is `n ds = −i γ'(t) dt`, so the pressure force `−∮ p n ds` is the complex
+number `F_x + i F_y = ∫_a^b i p(γ t) γ'(t) dt` (`pressureForceOnContour`). Bernoulli's law
+`p = p∞ + (ρ/2)(U² − |W|²)` holds on the surface and the surface is a streamline,
+`Im (W(γ t) γ'(t)) = 0` (no flow through the body). Then `|W|² γ' = conj (W² γ')` pointwise and
+`∫ γ' = γ b − γ a = 0`, so `F_x − i F_y = (i ρ / 2) ∮_γ W² dz` (`blasius_contour`): Blasius'
+theorem. No holomorphy of `W` is used. The deformation of `∮_γ` to a circle `|z| = R` enclosing the
+body (Cauchy's theorem on the region between) is not covered here; for a body whose surface is
+itself a circle `|z| = R` the Blasius integral is `blasiusForce ρ W R` and FL-12.2 applies.
+-/
+
+open scoped ComplexConjugate
+open MeasureTheory
+
+/-- The pressure force `F_x + i F_y = −∮ p n ds = ∫_a^b i p(γ t) γ'(t) dt` on a body whose surface
+is the counterclockwise closed curve `γ` on `[a, b]` with derivative `γ'` (`n ds = −i γ' dt`). -/
+noncomputable def pressureForceOnContour (p : ℂ → ℝ) (γ γ' : ℝ → ℂ) (a b : ℝ) : ℂ :=
+  ∫ t in a..b, I * (p (γ t) : ℂ) * γ' t
+
+/-- The Blasius integral `(i ρ / 2) ∮_γ W(z)² dz = (i ρ / 2) ∫_a^b W(γ t)² γ'(t) dt` along the body
+contour `γ`. -/
+noncomputable def blasiusContourForce (ρ : ℝ) (W : ℂ → ℂ) (γ γ' : ℝ → ℂ) (a b : ℝ) : ℂ :=
+  I * ρ / 2 * ∫ t in a..b, W (γ t) ^ 2 * γ' t
+
+/-- FL-12.13 · On a streamline, `Im (w d) = 0`, the identity `|w|² d = conj (w² d)`. -/
+lemma normSq_mul_eq_conj_of_im_eq_zero {w d : ℂ} (hIm : (w * d).im = 0) :
+    ((‖w‖ : ℂ) ^ 2) * d = conj (w ^ 2 * d) := by
+  sorry
+
+/-- **FL-12.12 · Blasius' theorem on a general contour.** For a closed counterclockwise body contour
+`γ` on `[a, b]` (continuous, with derivative `γ'` off a countable set `s`, `γ'` integrable), a
+velocity `W` with `W(γ t)² γ'(t)` integrable, no flow through the surface and Bernoulli's law on it,
+the pressure force `F_x + i F_y` is the conjugate of the Blasius integral: `F_x − i F_y =
+(i ρ / 2) ∮_γ W² dz`. -/
+theorem blasius_contour {ρ U pInf a b : ℝ} {W : ℂ → ℂ} {p : ℂ → ℝ} {γ γ' : ℝ → ℂ} {s : Set ℝ}
+    (hab : a ≤ b) (hs : s.Countable) (hClosed : γ a = γ b) (hγc : ContinuousOn γ (Set.Icc a b))
+    (hγd : ∀ t ∈ Set.Ioo a b \ s, HasDerivAt γ (γ' t) t)
+    (hγi : IntervalIntegrable γ' volume a b)
+    (hWi : IntervalIntegrable (fun t => W (γ t) ^ 2 * γ' t) volume a b)
+    (hStream : ∀ t ∈ Set.Ioo a b \ s, (W (γ t) * γ' t).im = 0)
+    (hBern : ∀ t ∈ Set.Icc a b, p (γ t) = pInf + ρ / 2 * (U ^ 2 - ‖W (γ t)‖ ^ 2)) :
+    pressureForceOnContour p γ γ' a b = conj (blasiusContourForce ρ W γ γ' a b) := by
+  sorry
 
 end Coelestis.ContinuumMechanics

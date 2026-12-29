@@ -160,4 +160,139 @@ example : ∃ m : ℕ → ℝ, (∀ L, 0 < m L ∧ berlinKacResolvent (berlinKac
 
 end NonAnalyticity
 
+-- ==== appended: R-CP19 (Claude Opus 5.5 medium, 2026-12-26) ====
+
+section CondensedPhase
+
+open scoped Topology
+
+/-- Known answer: the origin lies in the ball of squared radius `0`. -/
+example : (0 : Fin 2 → ℝ) ∈ bkSqBall (Fin 2) 0 := by
+  simp [bkSqBall]
+
+/-- Known answer: the point `(1, 1)` has `∑ yⱼ² = 2`, so it lies outside the ball of squared
+radius `1` and inside the ball of squared radius `2`. -/
+example : (fun _ => 1 : Fin 2 → ℝ) ∉ bkSqBall (Fin 2) 1 ∧
+    (fun _ => 1 : Fin 2 → ℝ) ∈ bkSqBall (Fin 2) 2 := by
+  simp [bkSqBall]; norm_num
+
+/-- Non-vacuity of the finite-volume condensed bound: two modes with couplings `(0, -1)`, zero
+mode `0`, `Λ = 1`, `δ = 1/4`, `z = 200`. The non-zero-mode resolvent is `1/201 ≤ N (1 - 2δ) = 1`
+and `2 exp (-δ² z N / 16) = 2 exp (-25/16) ≤ 1`, so all hypotheses hold and the theorem yields
+`Z_hard > 0`. -/
+example : 0 < berlinKacHardPartition (![0, -1] : Fin 2 → ℝ) := by
+  refine (berlinKacHard_log_ge_condensed ![0, -1] 0 1 (1 / 4) 200 rfl
+    (by intro i; fin_cases i <;> simp) (by intro i; fin_cases i <;> simp) (by norm_num)
+    (by norm_num) (by norm_num) (by simp) (by simp [Fin.sum_univ_two]; norm_num) ?_).1
+  have h := Real.add_one_le_exp ((1 / 4 : ℝ) ^ 2 * 200 * 2 / 16)
+  have hpos := Real.exp_pos ((1 / 4 : ℝ) ^ 2 * 200 * 2 / 16)
+  rw [show ((Fintype.card (Fin 2) : ℕ) : ℝ) = 2 by simp, Real.exp_neg, ← div_eq_mul_inv,
+    div_le_one hpos]
+  nlinarith
+
+/-- Non-vacuity: `β = β_c` in three dimensions satisfies the hypotheses of the condensed-phase
+free-energy limit. -/
+example : Tendsto (fun L : ℕ =>
+      (Real.log (berlinKacHardPartition (fun k : Fin 3 → Fin (L + 1) =>
+          -((berlinKacCriticalBeta 3).toReal * berlinKacTorusGap 3 L k))) +
+        (Fintype.card (Fin 3 → Fin (L + 1)) : ℝ) / 2 *
+          Real.log (Fintype.card (Fin 3 → Fin (L + 1)))) /
+        (Fintype.card (Fin 3 → Fin (L + 1)) : ℝ)) atTop
+    (𝓝 ((-∫ x in bkCube 3, Real.log (bkCubeGap x)) / 2 +
+      Real.log (2 * π / (berlinKacCriticalBeta 3).toReal) / 2)) :=
+  berlinKac_torus_freeEnergy_limit_condensed 3 le_rfl _ le_rfl
+
+/-- Non-vacuity of the physical non-analyticity statement: the hypothesis on `F` is met by the
+Berlin–Kac formula (CP-19 for all `β > 0`). -/
+example : ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (berlinKacCriticalBeta 3).toReal ∧
+    f =ᶠ[𝓝 (berlinKacCriticalBeta 3).toReal]
+      fun β => -(berlinKacVariationalFreeEnergy 3 β / 2 + Real.log (2 * π / β) / 2) / β :=
+  berlinKac_physicalFreeEnergy_not_analyticAt 3 le_rfl _
+    fun β hβ => berlinKac_torus_freeEnergy_limit_all 3 le_rfl β hβ
+
+end CondensedPhase
+
+/-! ### Real-space nearest-neighbour form on the torus (CP-19) -/
+
+section RealSpace
+
+open scoped Topology
+
+/-- Known answer: on the ring `ℤ/3` (`d = 1`, `L = 2`) site `1` is the right neighbour of
+site `0` and not its left neighbour (`0 - 1 = 2`), so the coupling entry is `1`. -/
+example : berlinKacTorusNN 1 2 (fun _ => 0) (fun _ => 1) = 1 := by
+  have h1 : ((fun _ => 1) : Fin 1 → Fin 3) = (fun _ => 0) + Pi.single 0 1 := by decide
+  have h2 : ((fun _ => 1) : Fin 1 → Fin 3) ≠ (fun _ => 0) - Pi.single 0 1 := by decide
+  simp only [berlinKacTorusNN, Fin.sum_univ_one]
+  rw [ite_eq_left h1, ite_eq_right h2]
+  norm_num
+
+/-- Known answer: on `ℤ/2` the left and right neighbours of `0` coincide, so the entry is `2`. -/
+example : berlinKacTorusNN 1 1 (fun _ => 0) (fun _ => 1) = 2 := by
+  have h1 : ((fun _ => 1) : Fin 1 → Fin 2) = (fun _ => 0) + Pi.single 0 1 := by decide
+  have h2 : ((fun _ => 1) : Fin 1 → Fin 2) = (fun _ => 0) - Pi.single 0 1 := by decide
+  simp only [berlinKacTorusNN, Fin.sum_univ_one]
+  rw [ite_eq_left h1, ite_eq_left h2]
+  norm_num
+
+/-- Non-vacuity of the real-space identity: an instance in `d = 3` on the `2 × 2 × 2` torus. -/
+example : berlinKacTorusNNPartition 3 1 1 =
+    Real.exp ((Fintype.card (Fin 3 → Fin 2) : ℝ) * 1 * 3) *
+      berlinKacHardPartition (fun k : Fin 3 → Fin 2 => -(2 * 1 * berlinKacTorusGap 3 1 k)) :=
+  berlinKac_torus_nn_partition_eq 3 1 1
+
+/-- Known answer for the real-space free energy: at `β = β_c` (so `2β ≥ β_c`) the limit is
+`3β - (∫ log g)/2 + log (2π/(2β))/2`. -/
+example : Tendsto (fun L : ℕ =>
+      (Real.log (berlinKacTorusNNPartition 3 L (berlinKacCriticalBeta 3).toReal) +
+        (Fintype.card (Fin 3 → Fin (L + 1)) : ℝ) / 2 *
+          Real.log (Fintype.card (Fin 3 → Fin (L + 1)))) /
+        (Fintype.card (Fin 3 → Fin (L + 1)) : ℝ)) atTop
+    (𝓝 ((berlinKacCriticalBeta 3).toReal * 3 +
+      ((-∫ x in bkCube 3, Real.log (bkCubeGap x)) / 2 +
+        Real.log (2 * π / (2 * (berlinKacCriticalBeta 3).toReal)) / 2))) := by
+  have hpos := berlinKacCriticalBeta_toReal_pos 3 le_rfl
+  have h := berlinKac_torus_nn_freeEnergy_limit 3 le_rfl _ hpos
+  rwa [berlinKac_variationalFreeEnergy_eq_of_criticalBeta_le 3 le_rfl (by linarith),
+    show ((3 : ℕ) : ℝ) = 3 by norm_num] at h
+
+end RealSpace
+
+/-! ### Analyticity of the free energy for `d = 1, 2` (CP-19) -/
+
+section LowDimAnalytic
+
+open scoped Topology
+
+/-- Non-vacuity in `d = 2`: the thermodynamic limit (CP-59.8) supplies `F`, so the theorem
+applies and the free energy is analytic at `β = 1`. -/
+example : AnalyticAt ℝ (fun β : ℝ => limUnder atTop (fun L : ℕ =>
+    (Real.log (berlinKacHardPartition
+        (fun k : Fin 2 → Fin (L + 1) => -(β * berlinKacTorusGap 2 L k))) +
+      (Fintype.card (Fin 2 → Fin (L + 1)) : ℝ) / 2 *
+        Real.log (Fintype.card (Fin 2 → Fin (L + 1)))) /
+      (Fintype.card (Fin 2 → Fin (L + 1)) : ℝ))) 1 :=
+  (berlinKac_freeEnergy_analyticAt_lowDim 2 (by norm_num) le_rfl _ (fun β hβ => by
+    obtain ⟨_, _, _, h⟩ := berlinKac_torus_freeEnergy_limit_lowDim 2 (by norm_num) le_rfl β hβ
+    beta_reduce; rw [h.limUnder_eq]; exact h) one_pos).1
+
+/-- Non-vacuity in `d = 1` for the physical free energy per site `-F β / β` at `β = 1/2`. -/
+example : AnalyticAt ℝ (fun b : ℝ => -(limUnder atTop (fun L : ℕ =>
+    (Real.log (berlinKacHardPartition
+        (fun k : Fin 1 → Fin (L + 1) => -(b * berlinKacTorusGap 1 L k))) +
+      (Fintype.card (Fin 1 → Fin (L + 1)) : ℝ) / 2 *
+        Real.log (Fintype.card (Fin 1 → Fin (L + 1)))) /
+      (Fintype.card (Fin 1 → Fin (L + 1)) : ℝ))) / b) (1 / 2) :=
+  (berlinKac_freeEnergy_analyticAt_lowDim 1 le_rfl (by norm_num) _ (fun β hβ => by
+    obtain ⟨_, _, _, h⟩ := berlinKac_torus_freeEnergy_limit_lowDim 1 le_rfl (by norm_num) β hβ
+    beta_reduce; rw [h.limUnder_eq]; exact h) (by norm_num)).2
+
+/-- Known answer (contrast with `d = 3`): the low-dimensional hypothesis `β_c = ∞` holds exactly
+for `d ≤ 2`, so the analytic theorem cannot be applied at `d = 3`. -/
+example : berlinKacCriticalBeta 2 = ⊤ ∧ berlinKacCriticalBeta 3 ≠ ⊤ :=
+  ⟨(berlinKacCriticalBeta_eq_top_iff 2).2 le_rfl,
+    fun h => by have := (berlinKacCriticalBeta_eq_top_iff 3).1 h; omega⟩
+
+end LowDimAnalytic
+
 end Coelestis.CriticalPhenomena.Test

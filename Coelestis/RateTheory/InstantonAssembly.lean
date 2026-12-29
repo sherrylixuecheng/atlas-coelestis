@@ -15,6 +15,7 @@ import Coelestis.RateTheory.InstantonPrimedDeterminant
 import Coelestis.RateTheory.InstantonPrimedLimit
 import Coelestis.RateTheory.InstantonRateLaplace
 import Coelestis.RateTheory.InstantonRingPolymer
+import Coelestis.RateTheory.InstantonSaddleContour
 import Coelestis.RateTheory.InstantonSampledZeroMode
 import Coelestis.RateTheory.InstantonSecondOrderRate
 

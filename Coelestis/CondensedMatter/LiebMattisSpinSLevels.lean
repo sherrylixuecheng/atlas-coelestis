@@ -151,16 +151,13 @@ theorem lm_spin_s_casimir_sz_bound {v : LMCfg d → ℝ} {k : ℕ}
   rw [abs_le]
   constructor <;> nlinarith
 
-/-- **Lowest energy of total spin `S` for arbitrary site spins.** For every graph, sublattice
-and real exchange, and `2n ≤ Σ(d x - 1)` (so `S = Σ S_x - n ≥ 0`), every eigenvector of the
-Hamiltonian with Casimir eigenvalue `S(S+1)`, in any magnetization sector, has energy at least
-the ground energy `E_n` of the sector `S^z = S`. -/
-theorem lm_spin_s_spin_level (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) (n : ℕ)
+/-- Form of `lm_spin_s_spin_level` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_spin_level {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (n : ℕ)
     (hn : 2 * n ≤ ∑ x, (d x - 1)) (hd : ∀ x, 1 ≤ d x) :
     let S := lmSpinMax d - n
     ∀ (k : ℕ) (v : LMCfg d → ℝ) (a : ℝ), (∀ c, v c ≠ 0 → ∑ x, (c x : ℕ) = k) → v ≠ 0 →
-      lmHeisenberg (d := d) G A J *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
-      lmGround (d := d) G A J n ≤ a := by
+      H *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
+      lmGroundOf H n ≤ a := by
   intro S
   have h2S : 2 * lmSpinMax d = ((∑ x, (d x - 1) : ℕ) : ℝ) := by
     rw [lmSpinMax, Finset.mul_sum, Nat.cast_sum]
@@ -175,13 +172,13 @@ theorem lm_spin_s_spin_level (G : SimpleGraph V) (A : Finset V) (J : V → V →
     linarith
   -- raise `j` times, from sector `n + j` down to sector `n`
   have key : ∀ j (v : LMCfg d → ℝ) (a : ℝ), (∀ c, v c ≠ 0 → ∑ x, (c x : ℕ) = n + j) → v ≠ 0 →
-      lmHeisenberg (d := d) G A J *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
-      lmGround (d := d) G A J n ≤ a := by
+      H *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
+      lmGroundOf H n ≤ a := by
     intro j
     induction j with
     | zero =>
       intro v a hv hvne hE _
-      exact lm_ground_le G A J hv hvne hE
+      exact lm_gen_ground_le hHS hv hvne hE
     | succ j ih =>
       intro v a hv hvne hE hC
       have hv' : ∀ c, v c ≠ 0 → ∑ x, (c x : ℕ) = (n + j) + 1 := fun c hc => by
@@ -202,8 +199,8 @@ theorem lm_spin_s_spin_level (G : SimpleGraph V) (A : Finset V) (J : V → V →
           nlinarith [mul_pos h1 h2]
         have := mul_pos hfac hpos
         linarith
-      have hPE : lmHeisenberg (d := d) G A J *ᵥ (lmTotPlus d *ᵥ v) = a • (lmTotPlus d *ᵥ v) := by
-        rw [mulVec_mulVec, lm_heisenberg_commute_plus, ← mulVec_mulVec, hE, mulVec_smul]
+      have hPE : H *ᵥ (lmTotPlus d *ᵥ v) = a • (lmTotPlus d *ᵥ v) := by
+        rw [mulVec_mulVec, hHP, ← mulVec_mulVec, hE, mulVec_smul]
       have hPC : lmCasimir d *ᵥ (lmTotPlus d *ᵥ v) = (S * (S + 1)) • (lmTotPlus d *ᵥ v) := by
         rw [mulVec_mulVec, lm_casimir_commute_plus, ← mulVec_mulVec, hC, mulVec_smul]
       exact ih _ a (lm_plus_supp hv') hpne hPE hPC
@@ -216,6 +213,18 @@ theorem lm_spin_s_spin_level (G : SimpleGraph V) (A : Finset V) (J : V → V →
     exact_mod_cast this
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hnk
   exact key j v a hv hvne hE hC
+
+/-- **Lowest energy of total spin `S` for arbitrary site spins.** For every graph, sublattice
+and real exchange, and `2n ≤ Σ(d x - 1)` (so `S = Σ S_x - n ≥ 0`), every eigenvector of the
+Hamiltonian with Casimir eigenvalue `S(S+1)`, in any magnetization sector, has energy at least
+the ground energy `E_n` of the sector `S^z = S`. -/
+theorem lm_spin_s_spin_level (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ) (n : ℕ)
+    (hn : 2 * n ≤ ∑ x, (d x - 1)) (hd : ∀ x, 1 ≤ d x) :
+    let S := lmSpinMax d - n
+    ∀ (k : ℕ) (v : LMCfg d → ℝ) (a : ℝ), (∀ c, v c ≠ 0 → ∑ x, (c x : ℕ) = k) → v ≠ 0 →
+      lmHeisenberg (d := d) G A J *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
+      lmGround (d := d) G A J n ≤ a := by
+  exact lm_gen_spin_level (lm_heisenberg_isSymm G A J) (lm_heisenberg_commute_plus G A J) n hn hd
 
 /-- **The ladder Casimir is the square of the total spin.** -/
 theorem lm_casimir_eq_bond_sum : lmCasimir d = ∑ x, ∑ y, lmBond (d := d) x y := by
@@ -300,16 +309,13 @@ theorem lm_casimir_commute_z : lmCasimir d * lmTotZ d = lmTotZ d * lmCasimir d :
   rw [hZP, hZM, sub_self, neg_add_cancel, mul_zero, zero_mul, neg_zero, sub_zero] at key
   exact sub_eq_zero.mp key
 
-/-- **Lowest energy of total spin `S`, over all vectors.** For every graph, sublattice and
-real exchange, and `2n ≤ Σ(d x - 1)` (`S = Σ S_x - n ≥ 0`), every nonzero eigenvector of the
-Hamiltonian with Casimir eigenvalue `S(S+1)`, with no restriction on its magnetization, has
-energy at least the ground energy `E_n` of the sector `S^z = S`. -/
-theorem lm_spin_s_spin_level_general (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ)
+/-- Form of `lm_spin_s_spin_level_general` for any Hamiltonian `H` with the listed properties. -/
+theorem lm_gen_spin_level_general {H : Matrix (LMCfg d) (LMCfg d) ℝ} (hHS : H.IsSymm) (hHP : H * lmTotPlus d = lmTotPlus d * H) (hHZ : H * lmTotZ d = lmTotZ d * H)
     (n : ℕ) (hn : 2 * n ≤ ∑ x, (d x - 1)) (hd : ∀ x, 1 ≤ d x) :
     let S := lmSpinMax d - n
     ∀ (v : LMCfg d → ℝ) (a : ℝ), v ≠ 0 →
-      lmHeisenberg (d := d) G A J *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
-      lmGround (d := d) G A J n ≤ a := by
+      H *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
+      lmGroundOf H n ≤ a := by
   intro S v a hv hE hC
   obtain ⟨c0, hc0⟩ : ∃ c, v c ≠ 0 := by
     by_contra h; push_neg at h; exact hv (funext h)
@@ -323,9 +329,22 @@ theorem lm_spin_s_spin_level_general (G : SimpleGraph V) (A : Finset V) (J : V �
     simpa [secProj, k] using this)
   have hsmul : ∀ b : ℝ, secProj k (b • v) = b • secProj k v := by
     intro b; funext c; simp only [secProj, Pi.smul_apply, smul_eq_mul]; split_ifs <;> simp
-  refine lm_spin_s_spin_level G A J n hn hd k (secProj k v) a hsupp hne ?_ ?_
-  · rw [mulVec_secProj (lm_heisenberg_commute_z G A J), hE, hsmul]
+  refine lm_gen_spin_level hHS hHP n hn hd k (secProj k v) a hsupp hne ?_ ?_
+  · rw [mulVec_secProj (hHZ), hE, hsmul]
   · rw [mulVec_secProj lm_casimir_commute_z, hC, hsmul]
+
+/-- **Lowest energy of total spin `S`, over all vectors.** For every graph, sublattice and
+real exchange, and `2n ≤ Σ(d x - 1)` (`S = Σ S_x - n ≥ 0`), every nonzero eigenvector of the
+Hamiltonian with Casimir eigenvalue `S(S+1)`, with no restriction on its magnetization, has
+energy at least the ground energy `E_n` of the sector `S^z = S`. -/
+theorem lm_spin_s_spin_level_general (G : SimpleGraph V) (A : Finset V) (J : V → V → ℝ)
+    (n : ℕ) (hn : 2 * n ≤ ∑ x, (d x - 1)) (hd : ∀ x, 1 ≤ d x) :
+    let S := lmSpinMax d - n
+    ∀ (v : LMCfg d → ℝ) (a : ℝ), v ≠ 0 →
+      lmHeisenberg (d := d) G A J *ᵥ v = a • v → lmCasimir d *ᵥ v = (S * (S + 1)) • v →
+      lmGround (d := d) G A J n ≤ a := by
+  exact lm_gen_spin_level_general (lm_heisenberg_isSymm G A J) (lm_heisenberg_commute_plus G A J)
+    (lm_heisenberg_commute_z G A J) n hn hd
 
 end
 

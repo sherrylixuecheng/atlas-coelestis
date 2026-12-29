@@ -2,12 +2,11 @@
 window.SkyTime = (() => {
   'use strict';
   function mount({data, scene, lang, host, render, clear, focus, selected}) {
-    const records = Array.isArray(data) ? data : (data?.stars || data?.theories || []);
+    const records = data.theories;
     const years = new Map(records.map(t => [t.id, Number.isInteger(t.referenceYear) ? t.referenceYear : null]));
     const dated = [...years.values()].filter(Number.isInteger);
     const min = dated.length ? Math.min(...dated) : 0, max = dated.length ? Math.max(...dated) : 0;
-    const zh = typeof lang === 'function' ? lang('中','en') === '中' : String(lang || '').toLowerCase().startsWith('zh');
-    const tr = (a,b) => zh ? a : b;
+    const tr = Atlas.translator(() => lang);
     let active = false, year = min, showUndated = false, timer = null;
     const toggle = document.createElement('button');
     toggle.type = 'button'; toggle.className = 'st-toggle';

@@ -393,7 +393,7 @@ theorem selling_pendant_orthogonal_split {v : Fin 4 → EuclideanSpace ℝ (Fin 
 
 end Lattice
 
-private theorem inner_self_eq_neg_sum_erase {v : Fin 4 → EuclideanSpace ℝ (Fin 3)}
+theorem selling_inner_self_eq_neg_sum_erase {v : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     (hSum : ∑ i, v i = 0) (i : Fin 4) :
     ⟪v i, v i⟫ = -∑ j ∈ Finset.univ.erase i, ⟪v i, v j⟫ := by
   have hRow : ∑ j, ⟪v i, v j⟫ = 0 := by rw [← inner_sum, hSum, inner_zero_right]
@@ -418,8 +418,8 @@ theorem sellingSymmetry_linearIsometry
     intro i j
     by_cases hij : i = j
     · subst hij
-      have h1 := inner_self_eq_neg_sum_erase hvσ.1 i
-      have h2 := inner_self_eq_neg_sum_erase hv.1 i
+      have h1 := selling_inner_self_eq_neg_sum_erase hvσ.1 i
+      have h2 := selling_inner_self_eq_neg_sum_erase hv.1 i
       simp only [Function.comp] at h1
       rw [h1, h2]
       congr 1

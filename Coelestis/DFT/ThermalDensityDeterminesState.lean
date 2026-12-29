@@ -1,5 +1,7 @@
 import QM.Finite.GibbsVariational
+
 import Mathlib.Tactic.Linarith
+
 import Mathlib.Tactic.Ring
 
 /-!
@@ -15,7 +17,7 @@ Proof sketch: the difference of the two free-energy functionals depends on the s
 the expectation values, so each Gibbs state attains the other minimum, and the Gibbs state is the
 unique minimizer. Not covered here: recovery of `v` from the state (it needs the matrix
 logarithm and linear independence of `1, N i`), existence of `v` for a given density, and the
-continuum. Catalogue id: DF-14. Draft author: Claude Opus 5.6. Unbuilt.
+continuum. Catalogue id: DF-14. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -35,23 +37,13 @@ noncomputable def coupledHamiltonian (H0 : Matrix d d ℂ) (N : κ → Matrix d 
 theorem coupledHamiltonian_isHermitian {H0 : Matrix d d ℂ} {N : κ → Matrix d d ℂ}
     (hH : H0.IsHermitian) (hN : ∀ i, (N i).IsHermitian) (v : κ → ℝ) :
     (coupledHamiltonian H0 N v).IsHermitian := by
-  unfold coupledHamiltonian Matrix.IsHermitian
-  rw [conjTranspose_add, conjTranspose_sum, hH.eq]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [conjTranspose_smul, (hN i).eq, Complex.star_def, Complex.conj_ofReal]
-
-private theorem trace_coupled (H0 : Matrix d d ℂ) (N : κ → Matrix d d ℂ) (v : κ → ℝ)
-    (A : Matrix d d ℂ) :
-    (trace (A * coupledHamiltonian H0 N v)).re =
-      (trace (A * H0)).re + ∑ i, v i * (trace (A * N i)).re := by
-  unfold coupledHamiltonian
-  rw [mul_add, trace_add, Complex.add_re, Finset.mul_sum, trace_sum, Complex.re_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [mul_smul_comm, trace_smul, smul_eq_mul, Complex.re_ofReal_mul]
+  apply hH.add
+  unfold Matrix.IsHermitian
+  rw [Matrix.conjTranspose_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simpa using ((hN i).smul (show IsSelfAdjoint (v i : ℂ) by
+    unfold IsSelfAdjoint
+    simp)).eq
 
 /-- Equal expectation values of all coupled observables force equal Gibbs states. -/
 theorem gibbsState_eq_of_expectations [Nonempty d] {H0 : Matrix d d ℂ}
@@ -62,21 +54,33 @@ theorem gibbsState_eq_of_expectations [Nonempty d] {H0 : Matrix d d ℂ}
         (trace ((gibbsState (coupledHamiltonian_isHermitian hH hN v') β).M.mat * N i)).re) :
     gibbsState (coupledHamiltonian_isHermitian hH hN v') β =
       gibbsState (coupledHamiltonian_isHermitian hH hN v) β := by
-  set hK := coupledHamiltonian_isHermitian hH hN v
-  set hK' := coupledHamiltonian_isHermitian hH hN v'
-  have hOwn := (freeEnergy_eq_iff hK hβ (gibbsState hK β)).mpr rfl
-  have hOwn' := (freeEnergy_eq_iff hK' hβ (gibbsState hK' β)).mpr rfl
-  have hCross := freeEnergy_le hK hβ (gibbsState hK' β)
-  have hCross' := freeEnergy_le hK' hβ (gibbsState hK β)
-  rw [trace_coupled] at hOwn hOwn' hCross hCross'
-  have hSum : ∑ i, v i * (trace ((gibbsState hK' β).M.mat * N i)).re =
-      ∑ i, v i * (trace ((gibbsState hK β).M.mat * N i)).re :=
-    Finset.sum_congr rfl fun i _ => by rw [hDensity i]
-  have hSum' : ∑ i, v' i * (trace ((gibbsState hK' β).M.mat * N i)).re =
-      ∑ i, v' i * (trace ((gibbsState hK β).M.mat * N i)).re :=
-    Finset.sum_congr rfl fun i _ => by rw [hDensity i]
-  apply (freeEnergy_eq_iff hK hβ (gibbsState hK' β)).mp
-  rw [trace_coupled]
-  linarith
+  let X := gibbsState (coupledHamiltonian_isHermitian hH hN v) β
+  let Y := gibbsState (coupledHamiltonian_isHermitian hH hN v') β
+  let K := coupledHamiltonian H0 N v
+  let K' := coupledHamiltonian H0 N v'
+  let value (ρ : MState d) (A : Matrix d d ℂ) :=
+    (trace (ρ.M.mat * A)).re - β⁻¹ * Sᵥₙ ρ
+  have hEnergy (ρ : MState d) (u : κ → ℝ) :
+      (trace (ρ.M.mat * coupledHamiltonian H0 N u)).re =
+        (trace (ρ.M.mat * H0)).re + ∑ i, u i * (trace (ρ.M.mat * N i)).re := by
+    simp [coupledHamiltonian, Matrix.mul_add, Matrix.mul_sum, Matrix.mul_smul, trace_add,
+      trace_sum, trace_smul, Complex.add_re, Complex.re_sum, Complex.re_ofReal_mul]
+  have hShift : value X K - value X K' = value Y K - value Y K' := by
+    dsimp [value, K, K']
+    rw [hEnergy, hEnergy, hEnergy, hEnergy]
+    change ∀ i, (trace (X.M.mat * N i)).re = (trace (Y.M.mat * N i)).re at hDensity
+    simp only [hDensity]
+    ring
+  have hX : value X K = freeEnergy K β :=
+    freeEnergy_gibbsState (coupledHamiltonian_isHermitian hH hN v) hβ
+  have hY : value Y K' = freeEnergy K' β :=
+    freeEnergy_gibbsState (coupledHamiltonian_isHermitian hH hN v') hβ
+  have hBoundX : freeEnergy K' β ≤ value X K' :=
+    freeEnergy_le (coupledHamiltonian_isHermitian hH hN v') hβ X
+  have hBoundY : freeEnergy K β ≤ value Y K :=
+    freeEnergy_le (coupledHamiltonian_isHermitian hH hN v) hβ Y
+  apply (freeEnergy_eq_iff (coupledHamiltonian_isHermitian hH hN v) hβ Y).mp
+  change value Y K = freeEnergy K β
+  linarith only [hX, hY, hBoundX, hBoundY, hShift]
 
 end Coelestis.DFT

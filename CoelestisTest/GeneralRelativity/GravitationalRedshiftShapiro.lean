@@ -91,4 +91,46 @@ example : |shapiroExcess 1 1 (√(2 ^ 2 - 1 ^ 2)) (√(2 ^ 2 - 1 ^ 2)) -
     4 * 1 * Real.log (4 * 2 * 2 / 1 ^ 2)| ≤ 4 * 1 * (1 ^ 2 / 2 ^ 2 + 1 ^ 2 / 2 ^ 2) :=
   shapiro_delay 1 1 2 2 zero_le_one one_pos (by norm_num) (by norm_num)
 
+-- ==== appended: R-GR09-GR20-NE07 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### Tests for GR-20.8–GR-20.13 (Schwarzschild in isotropic coordinates)
+
+8. **Known answers** (GR-20.8): at `M = 2`, `ρ = 1` (`M/(2ρ) = 1`, the horizon) the areal radius
+   is `4 = 2M` and the lapse is `0`; for `M = 0` everything is flat.
+9. **The hypotheses can hold together** (GR-20.9–GR-20.12): `M = 1`, `ρ = b = r₁ = r₂ = 4`
+   satisfies `0 ≤ M`, `4M ≤ b ≤ r₁, r₂`; the light-cone speed there is `(9/8)³/(7/8) = 729/448`,
+   within `3/16` of `1 + 2M/ρ = 3/2`.
+10. **Known answer** (GR-20.13): for `M = 0`, the ray `t = s`, `x = s`, `y = 1` is null and takes
+   coordinate time `1 = shapiroOneWayIsotropic 0 1 0 1`.
+Written by Claude Opus 5.5 medium.
+-/
+
+/-- Test 8: the isotropic horizon `ρ = M/2` maps to `r = 2M`, where the lapse vanishes. -/
+example : isotropicArealRadius 2 1 = 4 ∧ isotropicLapse 2 1 = 0 := by
+  norm_num [isotropicArealRadius, isotropicLapse]
+
+/-- Test 9a: the light-cone speed at `M = 1`, `ρ = 4` and its first-order bound. -/
+example : isotropicSpeed 1 4 = 729 / 448 ∧ isotropicSpeed 1 4 - (1 + 2 * 1 / 4) ≤ 3 * 1 ^ 2 / 4 ^ 2 := by
+  obtain ⟨h1, -, h3⟩ := isotropicSpeed_firstOrder 1 4 zero_le_one (by norm_num) (by norm_num)
+  refine ⟨?_, h3⟩
+  rw [h1]
+  norm_num
+
+/-- Test 9b: the Shapiro bound applies at `M = 1`, `b = r₁ = r₂ = 4`. -/
+example : |shapiroExcessIsotropic 1 4 (√(4 ^ 2 - 4 ^ 2)) (√(4 ^ 2 - 4 ^ 2)) -
+      4 * 1 * Real.log (4 * 4 * 4 / 4 ^ 2)| ≤
+    4 * 1 * (4 ^ 2 / 4 ^ 2 + 4 ^ 2 / 4 ^ 2) + 6 * Real.pi * 1 ^ 2 / 4 :=
+  shapiro_delay_schwarzschild 1 4 4 4 zero_le_one (by norm_num) (by norm_num) le_rfl le_rfl
+
+/-- Test 8b: for `M = 0` the isotropic travel time is the flat one. -/
+example (b x₁ x₂ : ℝ) : shapiroOneWayIsotropic 0 b x₁ x₂ = x₁ + x₂ := by
+  simp [shapiroOneWayIsotropic, isotropicSpeed, isotropicConformal, isotropicLapse, add_comm]
+
+/-- Test 10: a flat null ray along the line `y = 1` and its travel time via GR-20.13. -/
+example : (fun s : ℝ => s) 1 - (fun s : ℝ => s) 0 = shapiroOneWayIsotropic 0 1 0 1 :=
+  isotropic_null_travelTime 0 1 0 1 le_rfl one_pos (by norm_num) (fun s => s) (fun _ => 1)
+    (fun s _ => hasDerivAt_id' s) intervalIntegrable_const
+    (fun s _ => by simp [isotropicLapse, isotropicConformal]) (fun _ _ => zero_le_one)
+    (by norm_num)
+
 end Coelestis.GeneralRelativity.Test

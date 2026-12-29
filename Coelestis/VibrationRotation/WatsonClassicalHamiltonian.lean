@@ -234,7 +234,7 @@ theorem rovibKineticEnergy_eq [DecidableEq κ] (m : ι → ℝ) (a : ι → Fin 
 /-! ### Conjugate momenta -/
 
 /-- `Σ_α m_α r_α × (ω × r_α) = I ω`. -/
-private lemma sum_cross_rotation (m : ι → ℝ) (r : ι → Fin 3 → ℝ) (ω : Fin 3 → ℝ) :
+lemma watson_sum_cross_rotation (m : ι → ℝ) (r : ι → Fin 3 → ℝ) (ω : Fin 3 → ℝ) :
     ∑ α, m α • (r α ⨯₃ (ω ⨯₃ r α)) = inertiaTensor m r *ᵥ ω := by
   rw [inertiaTensor, sum_mulVec]
   refine Finset.sum_congr rfl fun α _ => ?_
@@ -249,7 +249,7 @@ theorem bodyAngularMomentum_eq (m : ι → ℝ) (a : ι → Fin 3 → ℝ) (c : 
     (Q : κ → ℝ) (ω : Fin 3 → ℝ) (Qdot : κ → ℝ) :
     bodyAngularMomentum m a c Q ω Qdot =
       inertiaTensor m (bodyPosition a c Q) *ᵥ ω + coriolisMatrix m c Q *ᵥ Qdot := by
-  rw [← sum_cross_rotation, ← sum_cross_modeSum m a c Q hEckart Qdot]
+  rw [← watson_sum_cross_rotation, ← sum_cross_modeSum m a c Q hEckart Qdot]
   simp only [bodyAngularMomentum, frameVelocity, map_add, smul_add, Finset.sum_add_distrib]
 
 /-- `P = Λᵀ ω + Q̇`. -/
@@ -457,7 +457,7 @@ private lemma matrix_eq_of_bilin (M N : Matrix (Fin 3) (Fin 3) ℝ)
   have := h (Pi.single i 1) (Pi.single j 1)
   simpa [mulVec, dotProduct, Pi.single_apply] using this
 
-private lemma cross_cross_split (a d ω : Fin 3 → ℝ) :
+lemma watson_cross_cross_split (a d ω : Fin 3 → ℝ) :
     a ⨯₃ (ω ⨯₃ d) = (1 / 2 : ℝ) • (((2 * (a ⬝ᵥ d)) • (1 : Matrix (Fin 3) (Fin 3) ℝ) -
       vecMulVec a d - vecMulVec d a) *ᵥ ω) + (1 / 2 : ℝ) • (ω ⨯₃ (a ⨯₃ d)) := by
   ext i
@@ -469,7 +469,7 @@ private lemma cross_cross_split (a d ω : Fin 3 → ℝ) :
 private lemma sum_cross_rot_disp (m : ι → ℝ) (a d : ι → Fin 3 → ℝ) (ω : Fin 3 → ℝ)
     (hEck : ∑ α, m α • (a α ⨯₃ d α) = 0) :
     ∑ α, m α • (a α ⨯₃ (ω ⨯₃ d α)) = (1 / 2 : ℝ) • (inertiaFirstOrder m a d *ᵥ ω) := by
-  rw [Finset.sum_congr rfl fun α _ => by rw [cross_cross_split (a α) (d α) ω]]
+  rw [Finset.sum_congr rfl fun α _ => by rw [watson_cross_cross_split (a α) (d α) ω]]
   simp only [smul_add, Finset.sum_add_distrib]
   have h2 : ∑ α, m α • ((1 / 2 : ℝ) • (ω ⨯₃ (a α ⨯₃ d α))) =
       (1 / 2 : ℝ) • (ω ⨯₃ ∑ α, m α • (a α ⨯₃ d α)) := by
@@ -575,7 +575,7 @@ theorem effectiveInertia_factorization [DecidableEq κ] (m : ι → ℝ) (a : ι
         have : ∑ α, m α • (a α ⨯₃ t) = (∑ α, m α • a α) ⨯₃ t := by
           simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply]
         rw [this, hCOM, map_zero, LinearMap.zero_apply]
-      rw [hTr, zero_add, sum_cross_rotation]
+      rw [hTr, zero_add, watson_sum_cross_rotation]
     -- vibrational part
     have hz : z = Λᵀ *ᵥ v := by
       funext l

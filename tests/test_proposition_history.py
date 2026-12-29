@@ -92,6 +92,59 @@ class PropositionHistoryTest(unittest.TestCase):
         path.write_text(path.read_text().replace("QM-02", "QM-01"))
         self.check()
 
+    def test_repoint_renames_the_declaration_and_keeps_the_id(self):
+        self.baseline([active(), active("QM-02.2", "Other")])
+        self.write([active(lean="Component.bound"), active("QM-02.2", "Other")])
+        self.check(succeeds=False, message="reassigned")
+        self.policy('[[migration]]\nreason="wrapper removed"\nrepoint={"QM-02.1"="Component.bound"}')
+        self.check()
+        self.write([active(lean="Elsewhere"), active("QM-02.2", "Other")])
+        self.check(succeeds=False, message="reassigned")
+
+    def test_repoint_cannot_take_another_ids_declaration(self):
+        self.baseline([active(), active("QM-02.2", "Other")])
+        self.policy('[[migration]]\nreason="clash"\nrepoint={"QM-02.1"="Other"}')
+        self.write([active(lean="Other"), active("QM-02.2", "Other")])
+        self.check(succeeds=False, message="already belongs to another ID")
+        self.write([active(lean="Other"), retired("QM-02.2")])
+        self.check(succeeds=False, message="already belongs to another ID")
+
+    def test_repoint_rejects_duplicate_targets_and_new_owners(self):
+        self.baseline([active(), active("QM-02.2", "Other")])
+        self.write([active(lean="New"), active("QM-02.2", "New")])
+        self.policy('[[migration]]\nreason="clash"\nrepoint={"QM-02.1"="New", "QM-02.2"="New"}')
+        self.check(succeeds=False, message="already belongs to another ID")
+        self.policy('[[migration]]\nreason="clash"\nrepoint={"QM-02.1"="New"}')
+        self.write([active(lean="New"), active("QM-02.2", "Other"), active("QM-02.3", "New")])
+        self.check(succeeds=False, message="also belongs to another ID")
+
+    def test_repoint_preserves_identity_fields_and_id(self):
+        self.baseline()
+        batch = '[[migration]]\nreason="wrapper removed"\nrepoint={"QM-02.1"="New"}'
+        self.policy(batch)
+        for extra in (dict(kind="statement"), dict(source="upstream:Lib"), dict(file="A.lean")):
+            self.write([active(lean="New", **extra)])
+            self.check(succeeds=False)
+        self.policy(batch + '\nmoves={"QM-02.1"="QM-02.2"}')
+        self.write([active("QM-02.2", "New")])
+        self.check(succeeds=False, message="preserve the ID and parent")
+
+    def test_repoint_rejects_retired_unknown_imported_and_unchanged(self):
+        self.baseline([retired(), active("QM-02.2", source="upstream:Lib")])
+        for key, lean in (("QM-02.1", "X"), ("QM-02.9", "X"), ("QM-02.2", "Y")):
+            self.policy(f'[[migration]]\nreason="bad"\nrepoint={{"{key}"="{lean}"}}')
+            self.check(succeeds=False, message="repoint requires an active local proposition")
+        self.policy()
+        self.baseline([active()])
+        self.policy('[[migration]]\nreason="noop"\nrepoint={"QM-02.1"="Example.bound"}')
+        self.check(succeeds=False, message="repoint requires a new declaration name")
+
+    def test_repoint_is_refused_after_freeze(self):
+        self.baseline()
+        self.policy('[[migration]]\nreason="late"\nrepoint={"QM-02.1"="New"}', stage="frozen")
+        self.write([active(lean="New")])
+        self.check(succeeds=False)
+
     def test_drop_deletes_without_tombstone_and_frees_the_id(self):
         self.baseline([active(), active("QM-02.2", "Other")])
         self.write([active(lean="Replacement")])

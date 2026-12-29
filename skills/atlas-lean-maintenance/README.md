@@ -32,13 +32,13 @@ The audit checks scientific fidelity, reuse, connections between theories, chang
 
 ## Evidence helpers · 证据辅助脚本
 
-Run from the repository root with Python 3.11. If the checkout lacks the skill, use the installed script’s absolute path.
+Run from the repository root with Python 3.11+. If the checkout lacks the skill, use the installed script’s absolute path.
 
-在仓库根目录使用 Python 3.11。若仓库内没有技能文件，使用已安装脚本的绝对路径。
+在仓库根目录使用 Python 3.11+。若仓库内没有技能文件，使用已安装脚本的绝对路径。
 
 ```sh
-python3.11 -B skills/atlas-lean-maintenance/scripts/audit.py --rev HEAD
-python3.11 -B skills/atlas-lean-maintenance/scripts/audit.py --worktree
+python3 -B skills/atlas-lean-maintenance/scripts/audit.py --rev HEAD
+python3 -B skills/atlas-lean-maintenance/scripts/audit.py --worktree
 ```
 
 The first reads a committed revision; the second observes live files, including new catalogue files. Report them separately. Use an exact revision for a release audit and `--top N` to adjust the shortlist. Exit code 2 for a snapshot mismatch means the graph cannot support current counts. Inspect changed declarations and snapshot provenance; do not regenerate a snapshot during a read-only audit. Matching names cannot detect a changed proof body.
@@ -56,7 +56,7 @@ For an audit with an existing 302-format checklist and candidate CSV, replace th
 已有 302 格式检查表和候选 CSV 时，将下列两个占位符替换为本地路径：
 
 ```sh
-python3.11 -B skills/atlas-lean-maintenance/scripts/premises.py CHECKLIST CANDIDATES
+python3 -B skills/atlas-lean-maintenance/scripts/premises.py CHECKLIST CANDIDATES
 ```
 
 The local report groups related obligations while preserving every target. Separate incompatible assumptions, restricted models, trivial witnesses, empty windows and missing constructions. Editorial premise notes are distinct from compiled dependencies, machine verification and human approval.

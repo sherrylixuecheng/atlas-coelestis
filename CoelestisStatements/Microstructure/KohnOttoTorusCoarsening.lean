@@ -1,4 +1,3 @@
-import Mathlib
 import CoelestisStatements.Microstructure.KohnOttoAveragedCoarsening
 
 /-!

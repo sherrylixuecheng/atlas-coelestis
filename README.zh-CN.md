@@ -68,6 +68,13 @@
 
 **天穹图谱**将物质科学中的理论与原始文献、已有的 **Lean 4** 证明相连。星图上的每颗星都代表一条理论。循着命题编号，你可以找到将它写成形式化证明的人，读懂推导所依赖的假设，再追问一句：如果改变其中一个条件，结论还能成立吗？
 
+| 十秒速览 | 入口与结构 |
+|---|---|
+| **免安装 Lean 直接浏览** | 访问 [atlas-coelestis.stream](https://atlas-coelestis.stream/?lang=zh)，或本机运行 `python3 scripts/serve_site.py --port 8731`（详见[用户手册](docs/guides/user-manual.zh-CN.md)）。 |
+| **双层正交图谱** | 人工编纂的科学谱系关系（`catalog/` 中的 `depends`、`generalizes`、`approximates`、`equivalent`）与编译提取的 Lean 证明项引用严格分离（见[知识图谱](docs/knowledge-graph.zh-CN.md)）。 |
+| **三树契约架构** | 形式化陈述（`CoelestisStatements/`）、非空见证与特例测试（`CoelestisTest/`）、内核证明与共享定义（`Coelestis/`、`CoelestisShared/`）各司其职，经 `lake comparator` 逐条比对。 |
+| **四维独立可信信号** | 覆盖范围（`status`）、陈述忠实度（`fidelity`，如完整贴合 `faithful`、命名特例 `labelled-version`、中间假设 `key-step-assumed`）、Linux 沙箱核验与专家审阅（`reviewed`）独立记录（见[来源说明](docs/provenance.md)）。 |
+
 **观看中文短片** · 2 分 08 秒
 
 https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
@@ -98,14 +105,14 @@ https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
 
 <!-- database-summary -->
 
-**55 个研究方向 · 2265 条理论 · 1428 条目录关系**<br>
-本库证明 **1563** 条（含 3 条封装），上游引入 **622** 条，待完成 **80** 条。上游引入中有 492 条完整覆盖，合计 [**2055 条在所列范围内已有 Lean 证明**](#evidence)。<br>
-**2190 条理论**下已[编号 9770 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。<br>
-✦ **172 条引入并拓展**，关联 Atlas 补证的 **488 条命题**。这两项已计入以上统计。
+**55 个研究方向 · 2674 条理论 · 1985 条目录关系**<br>
+本库证明 **1982** 条（含 3 条封装），上游引入 **619** 条，待完成 **73** 条。上游引入中有 510 条完整覆盖，合计 [**2492 条在所列范围内已有 Lean 证明**](#evidence)。<br>
+**2621 条理论**下已[编号 11595 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。<br>
+✦ **175 条引入并拓展**，关联 Atlas 补证的 **568 条命题**。这两项已计入以上统计。
 
 <!-- /database-summary -->
 
-上方数字是生成时的快照，可能落后于正在进行的目录更新。
+上方数字是生成时的快照，可能落后于正在进行的目录更新。已编号子命题覆盖的理论数（`2190`）同时包含所列范围已完整证明的条目（`2055`）及部分覆盖条目；形式化陈述与物理原意的贴合程度另由 `fidelity` 字段独立记录（见[来源说明](docs/provenance.md#four-verification-axes)）。
 
 > **编纂与审阅进度**
 >
@@ -295,7 +302,7 @@ $$
 
 <!-- catalogue-counts -->
 
-![全部理论 2265，本库证明 1563，上游引入 622，待完成 80，完整覆盖 492，部分覆盖 130，仅有陈述 0](docs/assets/progress-zh.svg?v=2265-1563-622-80-492-130-0)
+![全部理论 2674，本库证明 1982，上游引入 619，待完成 73，完整覆盖 510，部分覆盖 109，仅有陈述 0](docs/assets/progress-zh.svg?v=2674-1982-619-73-510-109-0)
 
 **人工审核记录**　本库理论陈述 0 条 · 编号命题 0 条。
 
@@ -304,25 +311,25 @@ $$
 
 | 全部理论 | 本库证明 | 上游引入 | 待完成 |
 |:---:|:---:|:---:|:---:|
-| **2265** | **1563** | **622** | **80** |
+| **2674** | **1982** | **619** | **73** |
 
 | 上游引入 | 条目数 |
 |---|---:|
-| 完整覆盖 | 492 |
-| 部分覆盖 | 130 |
+| 完整覆盖 | 510 |
+| 部分覆盖 | 109 |
 | 仅有陈述 | 0 |
 
-待完成的条目中，0 条待补，0 条源码已移植待核验，0 条已有证明稿待核验，80 条已有本库部分证明，0 条已有本库陈述，0 条存疑。
+待完成的条目中，0 条待补，0 条源码已移植待核验，2 条已有证明稿待核验，71 条已有本库部分证明，0 条已有本库陈述，0 条存疑。
 
 其中 **7** 条属于上游陈述与本库拓展，按上表覆盖范围计数。
 
-每个目录编号只计一次。本库 `proved` 条目列出 **7448 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
+每个目录编号只计一次。本库 `proved` 条目列出 **8913 个不同的 Lean 定理名**。一个条目可对应多条声明，也可引用多个库。上游有些来源只定位到文件或模块，因此无法据此统计全部独立定理。
 
-目录引用了 **1614 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **488 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
+目录引用了 **1635 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **488 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
 
-子编号按声明映射计数，含 **9765 条定理或引理**和 **5 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
+子编号按声明映射计数，含 **11590 条定理或引理**和 **5 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
 
-[证明快照](site/README.md#proof-snapshot)收录 **9765 个不同的已编号 Lean 声明**，其中有 **5710 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **15 个概念**，其中 **0 个**有独立审核记录。
+[证明快照](site/README.md#proof-snapshot)收录 **10070 个不同的已编号 Lean 声明**，其中有 **5969 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **15 个概念**，其中 **0 个**有独立审核记录。
 
 </details>
 
@@ -349,7 +356,7 @@ $$
 
 每份导入源码都保留原库署名。若本项目改过文件，可在[移植记录](catalog/ports/fixes.toml)中查到已确认的修正模型。兼容性修正可能只涉及 Lean 版本差异，数学结论仍沿用原作。
 
-Lean 内核保证所写证明能够严格推出形式化命题；而这条命题是否忠实表达了物理原意，则是一份科学判断——须回到原始文献，并查看 `reviewed` 中的人工审核记录。
+Lean 内核保证所写证明能够严格推出形式化命题；独立于 `status` 的可选字段 `fidelity` 则记录该陈述是完整对应原理论（`faithful`）、限定于标题写明的特例（`labelled-version`），还是将某一关键物理步骤作为显式前提（`key-step-assumed`）。本机编译与无沙箱比较器用于开发自查，Linux 沙箱准入须通过沙箱比较器门禁；至于命题是否忠实表达了物理原意，仍须回到原始文献并查看 `reviewed` 中的人工审核记录。
 
 后三个表盘之和等于编目总数。本库证明包括封装和沿用的证明，引用了上游成果的本库证明只计入本库一次。下方的分段条展示上游引入条目的覆盖程度。人工审核单独按 `reviewed` 记录统计。运行 `bash scripts/check.sh` 可更新两版读数。详见[来源说明](docs/provenance.md)、[形式化工作普查](docs/generated/census.md)和[库清单](docs/generated/libraries.md)。
 
@@ -376,32 +383,32 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 
 <!-- library-shelf -->
 
-**[GitHub 普查](census/survey/screen-merged.csv)** · 发现 1916，已关联 257，未关联 1659，其中标记为 review 的仓库 3
+**[GitHub 普查](census/survey/screen-merged.csv)** · 发现 1916，已关联 256，未关联 1660，其中标记为 review 的仓库 3
 
-![按编号科学命题数排名的前 20 个来源](docs/assets/libraries-zh.svg?v=1916-257-1659-3-1385)
+![按编号科学命题数排名的前 20 个来源](docs/assets/libraries-zh.svg?v=1916-256-1660-3-1413)
 
 | 来源 | 方式 | 命题总数 | 定理或引理 | 仅陈述 | 领域 |
 |:--|:--|--:|--:|--:|--:|
-| [FormalChem](https://github.com/FormalChem/FormalChem) | 本地源码 | **323** | 318 | 5 | 23 |
-| [physlib](https://github.com/leanprover-community/physlib) | 本地源码 | **273** | 273 | 0 | 18 |
-| [lean_dft](https://github.com/hyllios/lean_dft) | 本地源码 | **268** | 268 | 0 | 15 |
+| [FormalChem](https://github.com/FormalChem/FormalChem) | 本地源码 | **331** | 326 | 5 | 23 |
+| [physlib](https://github.com/leanprover-community/physlib) | 本地源码 | **274** | 274 | 0 | 18 |
+| [lean_dft](https://github.com/hyllios/lean_dft) | 本地源码 | **267** | 267 | 0 | 15 |
 | [stoodfast-lean](https://github.com/mark-hallam/stoodfast-lean) | 本地源码 | **136** | 136 | 0 | 20 |
 | [fqchem](https://github.com/the-matter-lab/fqchem) | 本地源码 | **48** | 48 | 0 | 11 |
-| [Lightlike](https://github.com/LightLikeProject/lightlike) | 本地源码 | **44** | 44 | 0 | 3 |
+| [Lightlike](https://github.com/LightLikeProject/lightlike) | 本地源码 | **45** | 45 | 0 | 3 |
 | [crnt-lean](https://github.com/marpaia/crnt-lean) | 本地源码 | **41** | 41 | 0 | 2 |
 | [LeanCondensedMatter](https://github.com/naoki-cpp/LeanCondensedMatter) | 本地源码 | **36** | 36 | 0 | 11 |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 本地源码 | **32** | 32 | 0 | 6 |
+| [GravBootstrap](https://github.com/tin0d0/grav-smatrix-bootstrap-lean) | 本地源码 | **24** | 24 | 0 | 1 |
 | [CutCellSymmetry](https://github.com/Fastaxx/cutcell-symmetry-lean) | 本地源码 | **23** | 23 | 0 | 1 |
 | [Ripple](https://github.com/zinan-huang/Ripple) | 本地源码 | **23** | 23 | 0 | 1 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 本地源码 | **20** | 20 | 0 | 4 |
 | [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 本地源码 | **20** | 20 | 0 | 5 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | 本地源码 | **19** | 19 | 0 | 2 |
 | [crystallographic-restriction](https://github.com/JD-Jones-ASES/crystallographic-restriction-lean) | 本地源码 | **17** | 17 | 0 | 1 |
 | [Englib](https://github.com/englib-community/Englib) | 本地源码 | **16** | 16 | 0 | 4 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | 本地源码 | **15** | 15 | 0 | 2 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 本地源码 | **13** | 13 | 0 | 3 |
 | [LeanSolid](https://github.com/AI4Solid/LeanSolid) | 本地源码 | **13** | 13 | 0 | 1 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake 依赖 | **13** | 13 | 0 | 5 |
-| [PhotoLean](https://github.com/JGong-CatenaryGong/photolean) | 本地源码 | **12** | 12 | 0 | 2 |
 
 <!-- /library-shelf -->
 
@@ -477,11 +484,11 @@ $atlas-lean 对读 QuantumFoundations/Variational 中的两条 Lean 声明。哪
 <details>
 <summary>配置环境、构建 Lean 与检查目录</summary>
 
-项目使用 Lean 和 Mathlib `v4.37.0-rc2`，脚本需要 Python 3.11 或更高版本。环境要求见[安装说明](docs/setup.md)。
+项目使用 Lean 和 Mathlib `v4.37.0-rc2`，脚本需要 Python 3.11 或更高版本。完整本地构建（`.lake/` 缓存）建议预留 **76–90 GiB** 磁盘空间。环境要求见[安装说明](docs/setup.md)。
 
 ```bash
 lake exe cache get
-lake build
+lake build && lake build CoelestisShared
 python3 scripts/check_catalog.py
 python3 scripts/graph.py ready
 ```

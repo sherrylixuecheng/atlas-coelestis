@@ -1,5 +1,4 @@
 import Coelestis.Astrophysics.BondiIsothermalGlobalBranch
-import Mathlib
 
 /-!
 # AC-16 · The transonic slope of the isothermal Bondi branch

@@ -442,4 +442,457 @@ theorem akltState_groundState {L : ℕ} (hL : 2 ≤ L) :
       ∀ ψ : SpinOneConfig L → ℂ, 0 ≤ ∑ s, star (ψ s) * akltHam L ψ s :=
   ⟨akltState_ne_zero hL, akltHam_akltState hL, akltHam_expect_nonneg hL⟩
 
+
+-- ==== appended: R-CD10-CD13 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+## CD-13 restore: uniqueness of the AKLT ground state on the ring
+
+For `L ≥ 3` every zero-energy vector of the periodic AKLT Hamiltonian, equivalently every vector
+with `⟨ψ, H ψ⟩ = 0` (the minimum), is a multiple of the valence-bond-solid state. At `L = 2` the
+two bonds coincide and the statement fails (the kernel of one `P₂` is four-dimensional; not formalized), so
+`L ≥ 3` is needed. The spectral gap above the ground state, uniform in `L`, is not covered.
+
+*Proof.* `⟨ψ, H ψ⟩ = Σ_i ‖P₂(i, i + 1) ψ‖²`, so every bond projector annihilates `ψ`. A two-site
+amplitude `φ` with `P₂ φ = 0` has vanishing overlaps with the five vectors `|2, M⟩`
+(`NoSpinTwo`), and then `φ(p, q) = Σ_ij C_ij (A^p A^q)_ij` for an explicit `C`
+(`two_site_rep`). Induction along the open chain `0, 1, …, L − 1` (`PrefixRep`): if
+`ψ(s) = Σ_ij X(s)_ij (A^{s_0} ⋯ A^{s_{k−1}})_ij` with `X` depending only on the sites `≥ k`, the
+bond `(k − 1, k)` evaluated on configurations whose first `k − 1` sites read `0, …, 0, ±1`
+(prefix products `∝ A^{+1}` and `∝ A^{−1}`) forces `X(s)` to be `Y (A^{s_k})ᵀ` with
+`Y = Σ_y X(s[k ↦ y]) A^y` (`step_local`), so the representation extends to `k + 1`. At `k = L`
+the boundary matrix `X` is constant, and the closing bond `(L − 1, 0)` on configurations whose
+middle sites read `0, …, 0, +1` forces `X` to be a multiple of the identity (`close_local`), so
+`ψ(s) = X₀₀ Tr(A^{s_0} ⋯ A^{s_{L−1}})`. The three local statements are finite linear algebra in
+`a = √(2/3)`, `c = √(1/3)`, closed by explicit linear combinations of the `NoSpinTwo`
+equations and of `a² = 2/3`, `c² = 1/3`.
+-/
+
+/-- The five Clebsch–Gordan overlaps `⟨2, M|φ⟩` of a two-site amplitude vanish. -/
+private def NoSpinTwo (φ : Fin 3 → Fin 3 → ℂ) : Prop :=
+  φ 0 0 = 0 ∧ φ 0 1 + φ 1 0 = 0 ∧ φ 0 2 + 2 * φ 1 1 + φ 2 0 = 0 ∧ φ 1 2 + φ 2 1 = 0 ∧ φ 2 2 = 0
+
+/-- The AKLT tensors with the two normalisations `a = √(2/3)`, `c = √(1/3)` kept abstract. -/
+private noncomputable def mpsA (a c : ℂ) : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ :=
+  ![a • !![0, 1; 0, 0], -c • !![1, 0; 0, -1], -a • !![0, 0; 1, 0]]
+
+private lemma akltA_eq_mpsA : akltA = mpsA (Real.sqrt (2 / 3) : ℂ) (Real.sqrt (1 / 3) : ℂ) := rfl
+
+private noncomputable def twoSiteCoef (a c : ℂ) (φ : Fin 3 → Fin 3 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![-(3 / 2) * φ 0 2, 9 / 2 * a * c * φ 0 1; -(9 / 2) * a * c * φ 1 2, -(3 / 2) * φ 2 0]
+
+private lemma two_site_rep (a c : ℂ) (ha : a ^ 2 = 2 / 3) (hc : c ^ 2 = 1 / 3)
+    (φ : Fin 3 → Fin 3 → ℂ) (hφ : NoSpinTwo φ) (p q : Fin 3) :
+    φ p q = ∑ i, ∑ j, twoSiteCoef a c φ i j * (mpsA a c p * mpsA a c q) i j := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := hφ
+  fin_cases p <;> fin_cases q <;>
+    simp only [twoSiteCoef, Fin.sum_univ_two, Matrix.mul_apply, mpsA, Matrix.smul_apply,
+    Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.cons_val_two, Matrix.tail_cons, smul_eq_mul,
+    Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+  · linear_combination (1) * h1
+  · linear_combination (-9*c^2*φ 0 1/2) * ha + (-3*φ 0 1) * hc
+  · linear_combination (-3*φ 0 2/2) * ha
+  · linear_combination (1) * h2 + (9*c^2*φ 0 1/2) * ha + (3*φ 0 1) * hc
+  · linear_combination (1/2) * h3 + (3*φ 0 2/2 + 3*φ 2 0/2) * hc
+  · linear_combination (-9*c^2*φ 1 2/2) * ha + (-3*φ 1 2) * hc
+  · linear_combination (-3*φ 2 0/2) * ha
+  · linear_combination (1) * h4 + (9*c^2*φ 1 2/2) * ha + (3*φ 1 2) * hc
+  · linear_combination (1) * h5
+
+/-- `(p, x) ↦ Σ_ij X(x)_ij (W A^p)_ij`. -/
+private noncomputable def stepAmp (A : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ)
+    (X : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ) (W : Matrix (Fin 2) (Fin 2) ℂ) (p x : Fin 3) : ℂ :=
+  ∑ i, ∑ j, X x i j * (W * A p) i j
+
+private lemma step_local (a c : ℂ) (ha : a ^ 2 = 2 / 3) (hc : c ^ 2 = 1 / 3)
+    (X : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ)
+    (hp : NoSpinTwo (stepAmp (mpsA a c) X (mpsA a c 0)))
+    (hm : NoSpinTwo (stepAmp (mpsA a c) X (mpsA a c 2))) (x : Fin 3) :
+    X x = (∑ y, X y * mpsA a c y) * (mpsA a c x)ᵀ := by
+  obtain ⟨hp1, hp2, hp3, hp4, hp5⟩ := hp
+  obtain ⟨hm1, hm2, hm3, hm4, hm5⟩ := hm
+  simp only [stepAmp, Fin.sum_univ_two, Matrix.mul_apply, mpsA, Matrix.smul_apply, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.cons_val_two, Matrix.tail_cons, smul_eq_mul,
+    Fin.isValue] at hp1 hp2 hp3 hp4 hp5 hm1 hm2 hm3 hm4 hm5
+  ext i j
+  fin_cases x <;> fin_cases i <;> fin_cases j <;>
+    simp only [Fin.sum_univ_two, Fin.sum_univ_three, Matrix.mul_apply, mpsA, Matrix.smul_apply,
+    Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.cons_val_two, Matrix.tail_cons, smul_eq_mul, Matrix.transpose_apply,
+    Matrix.add_apply, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+  · linear_combination (-1/2) * hp3 + (-3*X 0 0 0/2) * ha
+  · linear_combination (9*a*c/2) * hp2 + (-9*X 0 0 1*c^2/2) * ha + (-3*X 0 0 1) * hc
+  · linear_combination (3*a*c/2) * hm2 + (-3*X 0 1 0*c^2/2 - X 0 1 0 + 3*X 1 1 1*a*c/2) * ha + (-X 0 1 0) * hc
+  · linear_combination (-3/2) * hm1 + (-3*X 0 1 1/2) * ha
+  · linear_combination (-1) * hp4 + (-X 1 0 0) * ha + (-X 1 0 0) * hc
+  · linear_combination (3*a*c/2) * hp3 + (3*X 0 0 0*a*c/2 - 3*X 1 0 1*c^2) * ha + (-3*X 1 0 1) * hc
+  · linear_combination (3*a*c/2) * hm3 + (-3*X 1 1 0*c^2 + 3*X 2 1 1*a*c/2) * ha + (-3*X 1 1 0) * hc
+  · linear_combination (-1) * hm2 + (-X 1 1 1) * ha + (-X 1 1 1) * hc
+  · linear_combination (-3/2) * hp5 + (-3*X 2 0 0/2) * ha
+  · linear_combination (3*a*c/2) * hp4 + (3*X 1 0 0*a*c/2 - 3*X 2 0 1*c^2/2 - X 2 0 1) * ha + (-X 2 0 1) * hc
+  · linear_combination (9*a*c/2) * hm4 + (-9*X 2 1 0*c^2/2) * ha + (-3*X 2 1 0) * hc
+  · linear_combination (-1/2) * hm3 + (-3*X 2 1 1/2) * ha
+
+/-- `(x, p) ↦ Σ_ij X_ij (A^p M A^x)_ij`. -/
+private noncomputable def closeAmp (A : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ)
+    (X M : Matrix (Fin 2) (Fin 2) ℂ) (x p : Fin 3) : ℂ :=
+  ∑ i, ∑ j, X i j * (A p * M * A x) i j
+
+private lemma close_local (a c : ℂ) (ha : a ^ 2 = 2 / 3) (hc : c ^ 2 = 1 / 3)
+    (X : Matrix (Fin 2) (Fin 2) ℂ) (hp : NoSpinTwo (closeAmp (mpsA a c) X (mpsA a c 0))) :
+    X 0 1 = 0 ∧ X 1 0 = 0 ∧ X 0 0 = X 1 1 := by
+  obtain ⟨hp1, hp2, hp3, hp4, hp5⟩ := hp
+  simp only [closeAmp, Fin.sum_univ_two, Matrix.mul_apply, mpsA, Matrix.smul_apply, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.cons_val_two, Matrix.tail_cons, smul_eq_mul,
+    Fin.isValue] at hp1 hp2 hp3 hp4 hp5
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (-9*a/4) * hp3 + (-9*X 0 1*c^2/2) * ha + (-3*X 0 1) * hc
+  · linear_combination (9*a/4) * hp5 + (-9*X 1 0*a^2/4 - 3*X 1 0/2) * ha
+  · linear_combination (9*c/2) * hp4 + (-9*X 0 0*c^2/2 + 9*X 1 1*c^2/2) * ha + (-3*X 0 0 + 3*X 1 1) * hc
+
+private lemma noSpinTwo_of_smul {φ : Fin 3 → Fin 3 → ℂ} {z : ℂ} (hz : z ≠ 0)
+    (h : NoSpinTwo fun p x => z * φ p x) : NoSpinTwo φ := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  dsimp only at h1 h2 h3 h4 h5
+  have k : ∀ w : ℂ, z * w = 0 → w = 0 := fun w hw => (mul_eq_zero.mp hw).resolve_left hz
+  exact ⟨k _ h1, k _ (by linear_combination h2), k _ (by linear_combination h3),
+    k _ (by linear_combination h4), k _ h5⟩
+
+private lemma stepAmp_smul (A X : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ) (W : Matrix (Fin 2) (Fin 2) ℂ)
+    (z : ℂ) : stepAmp A X (z • W) = fun p x => z * stepAmp A X W p x := by
+  funext p x
+  simp only [stepAmp, Matrix.smul_mul, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+private lemma closeAmp_smul (A : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ) (X M : Matrix (Fin 2) (Fin 2) ℂ)
+    (z : ℂ) : closeAmp A X (z • M) = fun x p => z * closeAmp A X M x p := by
+  funext x p
+  simp only [closeAmp, Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_apply, smul_eq_mul,
+    Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+private lemma mpsA_one_pow_zero (a c : ℂ) (n : ℕ) :
+    mpsA a c 1 ^ n * mpsA a c 0 = (-c) ^ n • mpsA a c 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have h1 : mpsA a c 1 * mpsA a c 0 = (-c) • mpsA a c 0 := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [mpsA, Matrix.mul_apply, Fin.sum_univ_two]
+    rw [pow_succ, Matrix.mul_assoc, h1, Matrix.mul_smul, ih, smul_smul, pow_succ, mul_comm]
+
+private lemma mpsA_one_pow_two (a c : ℂ) (n : ℕ) :
+    mpsA a c 1 ^ n * mpsA a c 2 = c ^ n • mpsA a c 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have h1 : mpsA a c 1 * mpsA a c 2 = c • mpsA a c 2 := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [mpsA, Matrix.mul_apply, Fin.sum_univ_two]
+    rw [pow_succ, Matrix.mul_assoc, h1, Matrix.mul_smul, ih, smul_smul, pow_succ, mul_comm]
+
+private lemma sum_mul_transpose (Y M P : Matrix (Fin 2) (Fin 2) ℂ) :
+    ∑ i, ∑ j, (Y * Mᵀ) i j * P i j = ∑ i, ∑ j, Y i j * (P * M) i j := by
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
+  ring
+
+private lemma sqrt13_ne : (Real.sqrt (1 / 3) : ℂ) ≠ 0 := by
+  intro h
+  have := sqrt13_pow
+  rw [h] at this
+  norm_num at this
+
+/-- A bond projector with `P₂(i, j) ψ = 0` leaves no spin-2 component on any two-site slice. -/
+private lemma noSpinTwo_of_bond {L : ℕ} {i j : Fin L} (hij : i ≠ j) {ψ : SpinOneConfig L → ℂ}
+    (h : akltBondOp i j spinTwoProj ψ = 0) (s : SpinOneConfig L) :
+    NoSpinTwo fun b c => ψ (update (update s i b) j c) := by
+  have key : ∀ x y : Fin 3, ∑ b, ∑ c, p2T x y b c * ψ (update (update s i b) j c) = 0 := by
+    intro x y
+    have hxy := congrFun h (update (update s i x) j y)
+    simp only [akltBondOp_apply, upd_i hij, upd_j, update4 hij, spinTwoProj_apply,
+      Pi.zero_apply] at hxy
+    exact hxy
+  have k00 := key 0 0
+  have k01 := key 0 1
+  have k02 := key 0 2
+  have k12 := key 1 2
+  have k22 := key 2 2
+  simp only [Fin.sum_univ_three, p2T] at k00 k01 k02 k12 k22
+  norm_num at k00 k01 k02 k12 k22
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> dsimp only
+  · linear_combination k00
+  · linear_combination 2 * k01
+  · linear_combination 6 * k02
+  · linear_combination 2 * k12
+  · linear_combination k22
+
+/-- `⟨ψ, P₂(i, j) ψ⟩ = 0` forces `P₂(i, j) ψ = 0`. -/
+private lemma bond_eq_zero_of_expect {L : ℕ} {i j : Fin L} (hij : i ≠ j) (ψ : SpinOneConfig L → ℂ)
+    (h : ∑ s, star (ψ s) * akltBondOp i j spinTwoProj ψ s = 0) :
+    akltBondOp i j spinTwoProj ψ = 0 := by
+  have hsq : akltBondOp i j spinTwoProj =
+      akltBondOp i j spinTwoProjᴴ * akltBondOp i j spinTwoProj := by
+    rw [← akltBondOp_mul hij, spinTwoProj_conjTranspose, spinTwoProj_mul_self]
+  rw [hsq, mul_apply_eq_comp, akltBondOp_adjoint hij, conjTranspose_conjTranspose] at h
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg fun s _ => star_mul_self_nonneg
+    (akltBondOp i j spinTwoProj ψ s)).mp h
+  funext s
+  rcases mul_eq_zero.mp (hz s (Finset.mem_univ _)) with h0 | h0
+  · exact star_eq_zero.mp h0
+  · exact h0
+
+/-- The ordered product `A^{s_0} ⋯ A^{s_{k−1}}` of the first `k` site tensors. -/
+private noncomputable def prefixProd {L : ℕ} (s : SpinOneConfig L) : ℕ → Matrix (Fin 2) (Fin 2) ℂ
+  | 0 => 1
+  | k + 1 => prefixProd s k * if h : k < L then akltA (s ⟨k, h⟩) else 1
+
+private lemma prefixProd_succ {L : ℕ} (s : SpinOneConfig L) {k : ℕ} (hk : k < L) :
+    prefixProd s (k + 1) = prefixProd s k * akltA (s ⟨k, hk⟩) := by
+  simp only [prefixProd, hk, ↓reduceDIte]
+
+private lemma prefixProd_congr {L : ℕ} {s s' : SpinOneConfig L} {k : ℕ}
+    (h : ∀ i : Fin L, i.val < k → s i = s' i) : prefixProd s k = prefixProd s' k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [prefixProd, prefixProd, ih fun i hi => h i (by omega)]
+    split_ifs with hk
+    · rw [h ⟨k, hk⟩ (by simp)]
+    · rfl
+
+private lemma prefixProd_ones {L : ℕ} (s : SpinOneConfig L) (lo n : ℕ) (hn : lo + n ≤ L)
+    (h1 : ∀ i : Fin L, lo ≤ i.val → i.val < lo + n → s i = 1) :
+    prefixProd s (lo + n) = prefixProd s lo * akltA 1 ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [← add_assoc, prefixProd_succ s (by omega), ih (by omega) fun i h1' h2' => h1 i h1' (by omega),
+      h1 ⟨lo + n, by omega⟩ (by simp) (by simp), pow_succ, Matrix.mul_assoc]
+
+private lemma prefixProd_full {L : ℕ} (s : SpinOneConfig L) :
+    prefixProd s L = (List.ofFn fun i => akltA (s i)).prod := by
+  have key : ∀ k (hk : k ≤ L),
+      prefixProd s k = (List.ofFn fun i : Fin k => akltA (s (Fin.castLE hk i))).prod := by
+    intro k
+    induction k with
+    | zero => intro _; rfl
+    | succ k ih =>
+      intro hk
+      rw [prefixProd_succ s hk, ih (by omega), List.ofFn_succ', List.prod_concat]
+      rfl
+  exact key L le_rfl
+
+/-- `ψ(s) = Σ_ij X(s)_ij (A^{s_0} ⋯ A^{s_{k−1}})_ij` with `X(s)` depending only on sites `≥ k`. -/
+private def PrefixRep {L : ℕ} (ψ : SpinOneConfig L → ℂ) (k : ℕ) : Prop :=
+  ∃ X : SpinOneConfig L → Matrix (Fin 2) (Fin 2) ℂ,
+    (∀ s s', (∀ i : Fin L, k ≤ i.val → s i = s' i) → X s = X s') ∧
+    ∀ s, ψ s = ∑ i, ∑ j, X s i j * prefixProd s k i j
+
+private lemma update_update_agree {L : ℕ} {s s' : SpinOneConfig L} {i j : Fin L} {k : ℕ}
+    (hcov : ∀ l : Fin L, l.val < k → l = i ∨ l = j) (h : ∀ l : Fin L, k ≤ l.val → s l = s' l)
+    (b c : Fin 3) : update (update s i b) j c = update (update s' i b) j c := by
+  funext l
+  by_cases hlj : l = j
+  · subst hlj; simp
+  by_cases hli : l = i
+  · subst hli; simp [hlj]
+  rw [update_of_ne hlj, update_of_ne hli, update_of_ne hlj, update_of_ne hli]
+  refine h l ?_
+  by_contra hl
+  rcases hcov l (by omega) with e | e
+  · exact hli e
+  · exact hlj e
+
+private lemma prefixRep_two {L : ℕ} (hL : 2 ≤ L) {ψ : SpinOneConfig L → ℂ}
+    (h01 : akltBondOp (⟨0, by omega⟩ : Fin L) ⟨1, by omega⟩ spinTwoProj ψ = 0) :
+    PrefixRep ψ 2 := by
+  set i0 : Fin L := ⟨0, by omega⟩
+  set i1 : Fin L := ⟨1, by omega⟩
+  have hne : i0 ≠ i1 := by simp [i0, i1, Fin.ext_iff]
+  refine ⟨fun s => twoSiteCoef (Real.sqrt (2 / 3) : ℂ) (Real.sqrt (1 / 3) : ℂ)
+    (fun b d => ψ (update (update s i0 b) i1 d)), ?_, ?_⟩
+  · intro s s' h
+    have hcov : ∀ l : Fin L, l.val < 2 → l = i0 ∨ l = i1 := fun l hl => by
+      by_cases h0 : l.val = 0
+      · exact Or.inl (Fin.ext h0)
+      · exact Or.inr (Fin.ext (by simp only [i1]; omega))
+    have hu := update_update_agree hcov h
+    simp only [hu]
+  · intro s
+    have hrep := two_site_rep _ _ sqrt23_pow sqrt13_pow _ (noSpinTwo_of_bond hne h01 s) (s i0) (s i1)
+    simp only [update_eq_self] at hrep
+    rw [hrep, prefixProd_succ s (k := 1) (by omega), prefixProd_succ s (k := 0) (by omega)]
+    simp only [prefixProd, Matrix.one_mul, akltA_eq_mpsA]
+    rfl
+
+private lemma prefixRep_succ {L n : ℕ} (hk : n + 2 < L) {ψ : SpinOneConfig L → ℂ}
+    (hbond : akltBondOp (⟨n + 1, by omega⟩ : Fin L) ⟨n + 2, hk⟩ spinTwoProj ψ = 0)
+    (hrep : PrefixRep ψ (n + 2)) : PrefixRep ψ (n + 3) := by
+  obtain ⟨X, hXdep, hψ⟩ := hrep
+  set ik : Fin L := ⟨n + 2, hk⟩
+  set im : Fin L := ⟨n + 1, by omega⟩
+  have hne : im ≠ ik := by simp [im, ik, Fin.ext_iff]
+  refine ⟨fun s => ∑ y, X (update s ik y) * akltA y, ?_, ?_⟩
+  · intro s s' h
+    have hX : ∀ y, X (update s ik y) = X (update s' ik y) := fun y => hXdep _ _ fun i hi => by
+      by_cases hik : i = ik
+      · subst hik; simp
+      · rw [update_of_ne hik, update_of_ne hik]
+        exact h i (by have : i.val ≠ n + 2 := fun e => hik (Fin.ext e); omega)
+    simp only [hX]
+  · intro s
+    set Xf : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ := fun y => X (update s ik y)
+    -- the slice of bond `(n + 1, n + 2)` at a configuration with prefix `1, …, 1, w`
+    have hslice : ∀ w : Fin 3,
+        NoSpinTwo (stepAmp akltA Xf (akltA 1 ^ n * akltA w)) := by
+      intro w
+      set r : SpinOneConfig L := fun i => if i.val < n then 1 else if i.val = n then w else s i
+      have h := noSpinTwo_of_bond hne hbond r
+      convert h using 1
+      funext p x
+      rw [hψ]
+      have hX : X (update (update r im p) ik x) = Xf x := hXdep _ _ fun i hi => by
+        by_cases hik : i = ik
+        · subst hik; simp
+        · have him : i ≠ im := fun e => by subst e; simp [im] at hi
+          rw [update_of_ne hik, update_of_ne him, update_of_ne hik]
+          have : ¬ i.val < n := by omega
+          have : i.val ≠ n := by omega
+          simp [r, *]
+      have hP : prefixProd (update (update r im p) ik x) (n + 2) =
+          akltA 1 ^ n * akltA w * akltA p := by
+        rw [prefixProd_succ _ (k := n + 1) (by omega)]
+        have hm : update (update r im p) ik x ⟨n + 1, by omega⟩ = p := by
+          rw [update_of_ne (by simp [ik, Fin.ext_iff]), show (⟨n + 1, _⟩ : Fin L) = im from rfl,
+            update_self]
+        rw [hm, prefixProd_succ _ (k := n) (by omega)]
+        have hw : update (update r im p) ik x ⟨n, by omega⟩ = w := by
+          rw [update_of_ne (by simp [ik, Fin.ext_iff]), update_of_ne (by simp [im, Fin.ext_iff])]
+          simp [r]
+        rw [hw]
+        have hones := prefixProd_ones (update (update r im p) ik x) 0 n (by omega) fun i _ hi => by
+          rw [update_of_ne (by simp [ik, Fin.ext_iff]; omega),
+            update_of_ne (by simp [im, Fin.ext_iff]; omega)]
+          simp [r, show i.val < n by omega]
+        rw [zero_add] at hones
+        rw [hones]
+        simp only [prefixProd, Matrix.one_mul]
+      rw [hX, hP]
+      rfl
+    have hp : NoSpinTwo (stepAmp akltA Xf (akltA 0)) := by
+      have h := hslice 0
+      rw [akltA_eq_mpsA, mpsA_one_pow_zero, stepAmp_smul] at h
+      exact noSpinTwo_of_smul (pow_ne_zero _ (neg_ne_zero.mpr sqrt13_ne)) h
+    have hm : NoSpinTwo (stepAmp akltA Xf (akltA 2)) := by
+      have h := hslice 2
+      rw [akltA_eq_mpsA, mpsA_one_pow_two, stepAmp_smul] at h
+      exact noSpinTwo_of_smul (pow_ne_zero _ sqrt13_ne) h
+    have hloc := step_local _ _ sqrt23_pow sqrt13_pow Xf hp hm (s ik)
+    have hXs : X s = Xf (s ik) := by simp [Xf]
+    rw [hψ s, hXs, hloc, sum_mul_transpose, prefixProd_succ s hk]
+    rfl
+
+private lemma prefixRep_close {m : ℕ} {ψ : SpinOneConfig (m + 3) → ℂ}
+    (hbond : akltBondOp (⟨m + 2, by omega⟩ : Fin (m + 3)) 0 spinTwoProj ψ = 0)
+    (hrep : PrefixRep ψ (m + 3)) : ∃ c : ℂ, ψ = c • akltState (m + 3) := by
+  obtain ⟨X, hXdep, hψ⟩ := hrep
+  set X0 := X fun _ => 0
+  have hconst : ∀ s, X s = X0 := fun s => hXdep _ _ fun i hi => absurd i.isLt (by omega)
+  set il : Fin (m + 3) := ⟨m + 2, by omega⟩
+  have hne : il ≠ 0 := by simp [il, Fin.ext_iff]
+  have hslice : NoSpinTwo (closeAmp akltA X0 (akltA 1 ^ m * akltA 0)) := by
+    set r : SpinOneConfig (m + 3) := fun i => if i.val = m + 1 then 0 else 1
+    have h := noSpinTwo_of_bond hne hbond r
+    convert h using 1
+    funext x p
+    rw [hψ, hconst]
+    have hP : prefixProd (update (update r il x) 0 p) (m + 3) =
+        akltA p * (akltA 1 ^ m * akltA 0) * akltA x := by
+      rw [prefixProd_succ _ (k := m + 2) (by omega), prefixProd_succ _ (k := m + 1) (by omega)]
+      have hx : update (update r il x) 0 p ⟨m + 2, by omega⟩ = x := by
+        rw [update_of_ne (by simp [Fin.ext_iff]), show (⟨m + 2, _⟩ : Fin (m + 3)) = il from rfl,
+          update_self]
+      have h0 : update (update r il x) 0 p ⟨m + 1, by omega⟩ = 0 := by
+        rw [update_of_ne (by simp [Fin.ext_iff]), update_of_ne (by simp [il, Fin.ext_iff])]
+        simp [r]
+      rw [hx, h0]
+      have hones := prefixProd_ones (update (update r il x) 0 p) 1 m (by omega) fun i h1 h2 => by
+        have hi0 : i ≠ 0 := fun e => by rw [e] at h1; simp at h1
+        have hil : i ≠ il := fun e => by rw [e] at h2; simp only [il] at h2; omega
+        rw [update_of_ne hi0, update_of_ne hil]
+        simp [r, show i.val ≠ m + 1 by omega]
+      rw [add_comm m 1, hones, prefixProd_succ _ (k := 0) (by omega)]
+      simp only [prefixProd, Matrix.one_mul, Matrix.mul_assoc]
+      rfl
+    rw [hP]
+    rfl
+  have hp : NoSpinTwo (closeAmp akltA X0 (akltA 0)) := by
+    rw [akltA_eq_mpsA, mpsA_one_pow_zero, closeAmp_smul] at hslice
+    exact noSpinTwo_of_smul (pow_ne_zero _ (neg_ne_zero.mpr sqrt13_ne)) hslice
+  obtain ⟨h01, h10, hdiag⟩ := close_local _ _ sqrt23_pow sqrt13_pow X0 hp
+  refine ⟨X0 0 0, ?_⟩
+  funext s
+  rw [hψ, hconst, prefixProd_full]
+  simp only [Pi.smul_apply, smul_eq_mul, akltState, Matrix.trace_fin_two, Fin.sum_univ_two, h01, h10,
+    ← hdiag]
+  ring
+
+/-- **Uniqueness of the AKLT ground state.** On the periodic ring of `L ≥ 3` spin-1 sites, every
+vector with zero energy expectation `⟨ψ, H ψ⟩ = 0` (the minimum, by `akltHam_expect_nonneg`) is a
+multiple of the valence-bond-solid state. -/
+theorem akltState_unique {L : ℕ} (hL : 3 ≤ L) (ψ : SpinOneConfig L → ℂ)
+    (hψ : ∑ s, star (ψ s) * akltHam L ψ s = 0) : ∃ c : ℂ, ψ = c • akltState L := by
+  obtain ⟨m, rfl⟩ : ∃ m, L = m + 3 := ⟨L - 3, by omega⟩
+  have hbond : ∀ i : Fin (m + 3), akltBondOp i (finRotate (m + 3) i) spinTwoProj ψ = 0 := by
+    have hsplit : ∑ s, star (ψ s) * akltHam (m + 3) ψ s =
+        ∑ i, ∑ s, star (ψ s) * akltBondOp i (finRotate (m + 3) i) spinTwoProj ψ s := by
+      simp only [akltHam, LinearMap.sum_apply, Finset.sum_apply, mul_sum]
+      rw [Finset.sum_comm]
+    rw [hsplit] at hψ
+    have hz := (Finset.sum_eq_zero_iff_of_nonneg fun i _ =>
+      bond_expect_nonneg (finRotate_ne (by omega) i) spinTwoProj_conjTranspose
+        spinTwoProj_mul_self ψ).mp hψ
+    exact fun i => bond_eq_zero_of_expect (finRotate_ne (by omega) i) ψ (hz i (Finset.mem_univ _))
+  have hrot : ∀ (k : ℕ) (hk : k + 1 < m + 3),
+      finRotate (m + 3) ⟨k, by omega⟩ = ⟨k + 1, hk⟩ := by
+    intro k hk
+    ext
+    rw [coe_finRotate_of_ne_last]
+    intro h
+    have := congrArg Fin.val h
+    simp at this
+    omega
+  have hopen : ∀ (k : ℕ) (hk : k + 1 < m + 3),
+      akltBondOp (⟨k, by omega⟩ : Fin (m + 3)) ⟨k + 1, hk⟩ spinTwoProj ψ = 0 := by
+    intro k hk
+    rw [← hrot k hk]
+    exact hbond _
+  have hreps : ∀ n, n ≤ m + 1 → PrefixRep ψ (n + 2) := by
+    intro n
+    induction n with
+    | zero => intro _; exact prefixRep_two (by omega) (hopen 0 (by omega))
+    | succ n ih =>
+      intro hn
+      exact prefixRep_succ (by omega) (hopen (n + 1) (by omega)) (ih (by omega))
+  have hlast : finRotate (m + 3) ⟨m + 2, by omega⟩ = 0 := by
+    have : (⟨m + 2, by omega⟩ : Fin (m + 3)) = Fin.last (m + 2) := rfl
+    rw [this, finRotate_last]
+  have hclose := hbond ⟨m + 2, by omega⟩
+  rw [hlast] at hclose
+  exact prefixRep_close hclose (hreps (m + 1) le_rfl)
+
+/-- **Kernel of the AKLT Hamiltonian.** For `L ≥ 3`, `H ψ = 0` if and only if `ψ` is a multiple of
+the valence-bond-solid state: the zero-energy ground state of the ring is unique. -/
+theorem akltHam_eq_zero_iff {L : ℕ} (hL : 3 ≤ L) (ψ : SpinOneConfig L → ℂ) :
+    akltHam L ψ = 0 ↔ ∃ c : ℂ, ψ = c • akltState L := by
+  constructor
+  · intro h
+    refine akltState_unique hL ψ ?_
+    simp [h]
+  · rintro ⟨c, rfl⟩
+    rw [map_smul, akltHam_akltState (by omega), smul_zero]
+
 end Coelestis.CondensedMatter

@@ -184,7 +184,7 @@ window.Metamorphosis = (() => {
       <div class="mm-row">${roots.length>1?menu('root',tr('起始命题','Root declaration'),roots.map(n=>[n,rootLabel(n)]),trail[0]):''}
       ${trail.length>1?button('back','← '+tr('返回','Back')):''}<code>${esc(rootLabel(current))}</code></div>
       <details class="mm-callers"><summary>${tr('直接引用它的已编号证明','Numbered proofs citing this directly')} · ${users.length}</summary>
-        ${users.map(p=>button('caller',esc(p.id+' · '+p.name),p.id)).join('')||
+        ${users.map(p=>button('caller',esc(p.id+' · '+Atlas.propositionTitle(p,tr)),p.id)).join('')||
           '<p>'+tr('本快照的已编号证明中没有直接引用。','No direct uses among numbered proofs in this snapshot.')+'</p>'}
       </details>`;
     chart('proof',current.split('.').at(-1),info(node),entries,node.truncated);
@@ -323,11 +323,12 @@ window.Metamorphosis = (() => {
     const [key,file]=localChoices[entry]||[];
     const path=file?s.path+'/'+file:s.path;
     const theorem=key||selected?.name||(entry==='M3-VariationalPrinciple'?(t.id==='QM-02'?'rayleigh_ge_groundEnergy':'hellmann_feynman'):null);
-    if(!theorem && !s.text)return;
-    const raw=s.text??(await formalChem(s,tr)).files[path]?.text;
+    const local=s.text || s.sha256;
+    if(!theorem && !local)return;
+    const raw=await leanSourceText(s,tr,path);
     if(!raw)return;
     const lines=raw.split('\n');
-    const index=s.text?s.line-1:lines.findIndex(row=>row.match(/^(?:theorem|lemma|def) ([^\s:(]+)/)?.[1]===theorem);
+    const index=local?s.line-1:lines.findIndex(row=>row.match(/^(?:theorem|lemma|def) ([^\s:(]+)/)?.[1]===theorem);
     if(index<0)return;
     const text=leanStatement(lines,index);
     if(!text)return;

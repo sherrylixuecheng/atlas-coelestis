@@ -2,9 +2,7 @@
 
 [中文](docs/guides/CONTRIBUTING.zh-CN.md) · [Documentation index](docs/README.md)
 
-An atlas grows as people read, question, and trace connections together. You do not need to write Lean to make a lasting contribution here: spotting an unstated physical assumption, checking a theorem against its original paper, sharpening a bilingual explanation, or refining accessibility on the star chart all make the record clearer and easier to verify.
-
-In natural philosophy, boundaries matter as much as proofs. Finding a missing hypothesis—or showing that a formal statement says slightly less (or more) than the physical theory intends—is a first-class contribution.
+You can contribute without writing Lean. Check a source, flag a missing assumption, improve an explanation or test accessibility.
 
 ## Four doorways in
 
@@ -13,20 +11,15 @@ In natural philosophy, boundaries matter as much as proofs. Finding a missing hy
 - **Knowledge graph** — Verify a declaration path or propose a well-documented relation (`depends`, `generalizes`, `approximates`, `equivalent`) between theories or numbered propositions. Shared subject matter alone does not establish a formal proof dependency.
 - **Web, design, and documentation** — Improve navigation, keyboard and screen-reader accessibility, visual fidelity, translations, or reader onboarding. Start with the [visual design system](docs/design/visual-design-system.md) and the [site guide](site/README.md).
 
-Start with the [bilingual guide to the atlas-lean Agent Skill](skills/atlas-lean/README.md) to read a pair of Lean statements and run a static check before building. The [skill instructions](skills/atlas-lean/SKILL.md) cover coordinated builds and registration.
+Use the [bilingual guide](skills/atlas-lean/README.md) to compare statements and run a static check. See the [skill instructions](skills/atlas-lean/SKILL.md) for coordinated builds and registration.
 
-For substantial work, open an issue or discussion first so contributors can coordinate scope. Small fixes are welcome directly as a pull request—and draft pull requests are encouraged whenever early feedback would help. In every pull request, state the problem, what changed, which checks you ran (and which remain pending), and link the relevant catalogue ID or source paper.
+Coordinate large changes in an issue or discussion. Send small fixes directly as pull requests or use a draft for early feedback. Include the problem, changes, completed and pending checks, and relevant catalogue ID or paper.
 
-For recurring discovery of public Lean work in the physical sciences, see the
-[GitHub sweep](scripts/survey/README-sweep.md) and [monitor](scripts/survey/README-sweep.md#release-monitor).
-The monitor flags changes for review, `--refresh` updates local reports offline,
-and `--full` runs a new public survey. No schedule is installed. Follow the
-[admission guide](scripts/survey/ADMISSION.md) to inspect selected declarations,
-verify them and explicitly apply an import. Scientific review remains separate. Use the survey’s `screen.csv` to locate repositories, then select declarations from their Lean sources. Compare the pinned source’s hypotheses, conclusion and scope against existing catalogue results, then confirm reuse permission before preparing and verifying an import.
+The [GitHub sweep](scripts/survey/README-sweep.md) supports offline updates (`--refresh`) and new searches (`--full`). The [monitor](scripts/survey/README-sweep.md#release-monitor) flags releases for review without installing a schedule. Use `screen.csv` to locate repositories. Check the pinned Lean declarations against existing results for assumptions, conclusions and scope. Confirm the licence, then follow the [admission guide](scripts/survey/ADMISSION.md) to verify and apply the import. Record scientific review separately.
 
 ## Extending proofs and submitting counterexamples
 
-See the [current tasks in Chinese](docs/zhilong-partial-counterexamples.md). Check the live catalogue and coordinate overlapping work before following the [maintenance guide](skills/atlas-lean-maintenance/SKILL.md). The build pause in the handoff applies only to that batch.
+Before claiming work, check the [local backlog](docs/local-proof-backlog.md) and follow the [maintenance guide](skills/atlas-lean-maintenance/SKILL.md) to find existing results and coordinate overlapping work.
 
 - For a `proved-partial` parent, list the covered propositions, the missing implication and the assumptions still needed. For upstream proofs, record repository, revision, licence, declaration and verification status. Adding a child does not establish full coverage.
 - For `key-step-assumed`, identify the hypothesis to remove and derive it from more basic conditions. Keep a narrower special case as a separate statement.
@@ -39,39 +32,30 @@ See the [current tasks in Chinese](docs/zhilong-partial-counterexamples.md). Che
 2. **Separate statement, test, and proof.**
    - Place the formal statement in `CoelestisStatements/`, where `sorry` is permitted solely as a placeholder awaiting proof.
    - Add at least one non-vacuity witness (showing the hypotheses can hold simultaneously) and one known-answer check in `CoelestisTest/`. Assembly, scope-closed and parent modules (file names containing `Assembly`, `ScopeClosed` or `Parent`) need no test file of their own; never add a placebo test such as `example : True` or `(0 : ℝ) = 0`.
-   - Place the complete proof in the matching `Coelestis/` module and wire imports through the root `.lean` files. No new `axiom` declarations are permitted anywhere.
-3. **Preserve provenance and track ID changes.** Record `by`, `contribution`, and external `from` references accurately. Under [AGENTS.md](AGENTS.md), new local proof authors must be `Claude Opus 5.5 medium` or `GPT-6.2 Sol medium`. Confirm the actual writer and effort, preserve existing credits and never infer authorship from claims or verification runs. During curation, [recorded migrations](docs/numbering.md) may renumber theories and propositions or fill retired gaps. IDs become permanent at the explicit freeze. Retire obsolete IDs with an explicit tombstone, and record a proposition-level `depends` link only when the proof genuinely relies on it.
+    - Place the complete proof in the matching `Coelestis/` module (shared definitions without `sorry` belong in `CoelestisShared/`) and wire imports through the root `.lean` files. No new `axiom` declarations are permitted anywhere.
+3. **Preserve provenance and track ID changes.** Record `contribution` and external `from` references accurately. In the committed catalogue, `check_catalog.py` restricts `by` to registered verification-pipeline model labels (`Claude Opus 5.5 medium` or `GPT-6.2 Sol medium`; see [AGENTS.md](AGENTS.md#admitting-a-theorem)), preserving legacy credits and never inferring authorship from claims or verification runs. External contributors submitting human-written or AI-assisted proofs in a pull request should state authorship and any confirmed AI model/effort honestly in the PR description so maintainers can review and register attribution upon admission. During curation, [recorded migrations](docs/numbering.md) may renumber theories and propositions or fill retired gaps. IDs become permanent at the explicit freeze. Retire obsolete IDs with an explicit tombstone, and record a proposition-level `depends` link only when the proof genuinely relies on it.
 4. **Keep machine verification and human review distinct.** Lean’s kernel certifies that a proof establishes the written formal statement; whether that statement faithfully represents the physical theory requires independent human review against the literature, recorded separately in `reviewed`. Never infer scientific approval from `status = "proved"`, a passing local build, or an AI working note. State conditional or restricted scope explicitly.
 
-See [AGENTS.md](AGENTS.md) for admission rules and provisional indexing notes. When porting third-party Lean libraries into `vendor/`, preserve upstream licences and attribution notices intact, and log every porting adjustment in that library’s `PORTING.md` (see [imports](docs/imports.md) and [provenance](docs/provenance.md)).
+Full admission rules—including provisional indexing notes—are given in [AGENTS.md](AGENTS.md#admitting-a-theorem). When porting third-party Lean libraries into `vendor/`, preserve upstream licences and attribution notices intact, and log every porting adjustment in that library’s `PORTING.md` (see [imports](docs/imports.md) and [provenance](docs/provenance.md)).
 
 ## Verify what you changed
 
-Use Python 3.11+ and the pinned Lean toolchain described in [setup](docs/setup.md). Run the checks that match your change from the repository root, and report honestly both what passed locally and what still awaits CI or Linux sandboxing:
+Follow [setup](docs/setup.md) for Python 3.11+ and the pinned Lean toolchain. Run the relevant checks below from the repository root. Report local, CI and Linux sandbox results separately. Run `scripts/check.sh` only when you can review and preserve changes to site, census and progress files.
 
-`scripts/check.sh` regenerates tracked site, census, and progress files. Run it only when you can inspect and preserve the resulting diff, especially in a shared worktree. A local build or `--no-sandbox` comparator run does not establish Linux sandbox admission or human scientific review.
-
-```bash
-python3 scripts/check_catalog.py
-python3 scripts/check_proposition_history.py --base HEAD
-bash scripts/check.sh
-python3 scripts/export_editions.py
-```
-
-Use a full Git history for the editions export. Bibliography edits can affect both READMEs, site data and collections. Inspect and commit the corresponding generated changes, then rerun the generators to check for drift. Pushes to main run lightweight CI. The full Lean build and sandboxed comparator require separate workflow inputs.
+Use a full Git history for `python3 scripts/export_editions.py`. Bibliography edits can affect both READMEs, site data and collections. Inspect and commit the corresponding generated changes, then rerun the generators to check for drift. Pushes to main run lightweight CI. The full Lean build and sandboxed comparator require separate workflow inputs.
 
 | Change | Required checks and notes |
 |---|---|
 | Catalogue, explanations, or bibliography | `python3 scripts/check_catalog.py` and `python3 scripts/check_proposition_history.py --base HEAD`. `bash scripts/check.sh` also refreshes generated site data and docs—inspect the resulting `git diff`. |
-| Lean statements, tests, or proofs | Build the affected `CoelestisStatements/`, `CoelestisTest/`, and `Coelestis/` modules, then run `python3 scripts/comparator.py --run <ID>` in a Linux environment with `bubblewrap`. On macOS, `--no-sandbox` is helpful during development, but does not count as final sandboxed admission. `bash scripts/check.sh --lean` runs the full Lean build and comparator suite (read [setup](docs/setup.md) first). |
+| Lean statements, tests, or proofs | Build the affected `CoelestisStatements/`, `CoelestisTest/`, `Coelestis/`, and `CoelestisShared/` modules, then run `python3 scripts/comparator.py --run <ID>` in a Linux environment with `bubblewrap`. On macOS, `--no-sandbox` is helpful during development, but does not count as final sandboxed admission. `bash scripts/check.sh --lean` runs the full Lean build and comparator suite (read [setup](docs/setup.md) first). |
 | Star-map front end (`site/`) | Run `python3 scripts/export_sky.py` and `python3 scripts/check_site_data.py`, then open the page locally to verify layout, keyboard/touch interaction, and zero browser console errors. |
 
 **Housekeeping rules:**
-- Never hand-edit generated files (`site/*.json`, `site/*.gz`, `docs/generated/census.md`, `docs/generated/libraries.md`, `comparator/*.json`); edit their source inputs and rerun the generator.
+- Never hand-edit generated files (`site/*.json`, `site/*.gz`, `census/sources.json`, `docs/generated/*.md`, `docs/linux-comparator-receipts.md`, `docs/assets/*.svg`); edit their source inputs and rerun the generator.
 - Proof-interior snapshot generation can be heavy—coordinate with parallel ongoing work rather than overwriting someone else’s snapshot.
 - Never commit local working notes, secrets, `.lake/`, or build logs.
 - Check with a maintainer before altering the 55-direction taxonomy (`ROADMAP.md`) or bumping a vendored library’s upstream revision.
 
 ## Working together
 
-Review with precision and generosity: question the hypothesis, the model, or the proof step—never the person. Respect work in progress, surface uncertainties early, and label unverified drafts clearly so others can build on them safely. Above all, we welcome the reader who pauses at a familiar derivation and leaves a note in the margin: *one more assumption is needed here.*
+Discuss specific assumptions, models and proof steps. Respect contributors and work in progress. Raise uncertainties early and label unverified drafts.

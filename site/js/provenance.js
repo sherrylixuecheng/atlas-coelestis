@@ -50,6 +50,7 @@ function leanSources(th,zh) {
   const text=Atlas.translator(()=>zh?'zh':'en'), esc=Atlas.escape;
   const link=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} ↗</a>`;
   return th.sources.map((s,i)=>{
+    if(s.component) return ""; // Linked by its individual propositions.
     const local=!s.url, directory=s.url?.includes('/tree/');
     const state=originLabel(th,s,text);
     const url=`source.html?id=${encodeURIComponent(th.id)}&lang=${zh?'zh':'en'}${i?'&source='+i:''}${s.line?'#L'+s.line:''}`;
@@ -72,21 +73,6 @@ function leanStatement(lines,index) {
   if (cut<0) return null;
   return /^def\s/.test(lines[index])?text:text.slice(0,cut).trimEnd();
 }
-async function fetchSource(path) {
-  const response=await fetch(path);
-  if (!response.ok) throw new Error(path+' · HTTP '+response.status);
-  return response;
-}
-// A JSON data file, gunzipped when it is gzip; loaded once, and a failed request can be retried.
-function readingData(file) {
-  let request;
-  return ()=>request??=fetchSource(file).then(async response=>{
-    if (!file.endsWith('.gz')) return response.json();
-    const bytes=new Uint8Array(await response.arrayBuffer());
-    if (bytes[0]!==31) return JSON.parse(new TextDecoder().decode(bytes));
-    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-  }).catch(error=>{request=null; throw error;});
-}
 // Both readers use the same pinned archive.
 const formalChemArchive=readingData('formalchem.gz');
 async function formalChem(source,tr) {
@@ -94,4 +80,16 @@ async function formalChem(source,tr) {
   if (!archive.commit || !source.url.includes('/'+archive.commit+'/'))
     throw new Error(tr('星表与 FormalChem 版本不一致','Catalogue and FormalChem revisions differ'));
   return archive;
+}
+
+// Older snapshots embed the text. New snapshots address local sources by content.
+const localSourceArchive=readingData('sources.gz');
+async function leanSourceText(source,tr,path=source.path) {
+  if (source.text != null) return source.text;
+  if (!source.sha256) return (await formalChem(source,tr)).files[path]?.text;
+  const files=await localSourceArchive();
+  const text=files[source.sha256];
+  if (typeof text !== 'string')
+    throw new Error(tr('星表与 Lean 源码版本不一致','Catalogue and Lean source revisions differ'));
+  return text;
 }

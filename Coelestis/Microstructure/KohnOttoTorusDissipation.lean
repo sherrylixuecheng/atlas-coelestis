@@ -63,69 +63,12 @@ local instance haarIsProb_kohnOttoTorusDissipation :
 variable {d : Type} [Fintype d]
 
 omit [Fintype d] in
-private theorem continuous_torusProj : Continuous (torusProj (d := d)) := by
-  unfold torusProj; fun_prop
-
-omit [Fintype d] in
-private theorem torusProj_add (x y : d → ℝ) : torusProj (x + y) = torusProj x + torusProj y := by
-  funext i; simp [torusProj]
-
-omit [Fintype d] in
 private theorem torusProj_zero : torusProj (0 : d → ℝ) = 0 := by
   funext i; simp [torusProj]
-
-omit [Fintype d] in
-private theorem torusProj_surj : Function.Surjective (torusProj (d := d)) := by
-  intro y
-  refine ⟨fun i => Classical.choose (QuotientAddGroup.mk_surjective (y i)), ?_⟩
-  funext i
-  exact Classical.choose_spec (QuotientAddGroup.mk_surjective (y i))
 
 private theorem torus_integrable {E : Type} [NormedAddCommGroup E] {f : UnitAddTorus d → E}
     (hf : Continuous f) : Integrable f :=
   hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-
-/-- complexification as a continuous map -/
-private def cplx (u : UnitAddTorus d → ℝ) (hu : Continuous u) : C(UnitAddTorus d, ℂ) :=
-  ⟨fun y => (u y : ℂ), Complex.continuous_ofReal.comp hu⟩
-
-private theorem parseval_sq (u : UnitAddTorus d → ℝ) (hu : Continuous u) :
-    HasSum (fun k => ‖mFourierCoeff (fun y => (u y : ℂ)) k‖ ^ 2) (∫ y, u y ^ 2) := by
-  have h := hasSum_sq_mFourierCoeff ((cplx u hu).toLp 2 volume ℂ)
-  simp only [mFourierCoeff_toLp] at h
-  convert h using 1
-  · rfl
-  apply integral_congr_ae
-  filter_upwards [(cplx u hu).coeFn_toLp (p := 2) (μ := volume) (𝕜 := ℂ)] with y h1
-  rw [h1]
-  simp [cplx]
-
-private theorem mFourier_add_pt (k : d → ℤ) (a b : UnitAddTorus d) :
-    mFourier k (a + b) = mFourier k a * mFourier k b := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  simp only [AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
-
-private theorem mFourier_neg_neg (k : d → ℤ) (c : UnitAddTorus d) :
-    mFourier (-k) (-c) = mFourier k c := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  simp only [AddCircle.fourier_apply, neg_smul_neg]
-
-private theorem mFourierCoeff_translate (w : UnitAddTorus d → ℝ) (k : d → ℤ) (c : UnitAddTorus d) :
-    ∫ y, mFourier (-k) y * (w (y + c) : ℂ) =
-      mFourier k c * mFourierCoeff (fun y => (w y : ℂ)) k := by
-  have h := integral_add_right_eq_self (μ := (volume : Measure (UnitAddTorus d)))
-    (fun y => mFourier (-k) (y - c) * (w y : ℂ)) c
-  simp only [add_sub_cancel_right] at h
-  rw [h, mFourierCoeff, ← integral_const_mul]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-  simp only [sub_eq_add_neg, mFourier_add_pt, mFourier_neg_neg, smul_eq_mul]
-  ring
-
-private theorem mFourier_norm_le (k : d → ℤ) (y : UnitAddTorus d) : ‖mFourier k y‖ ≤ 1 := by
-  have := (mFourier k).norm_coe_le_norm y
-  rwa [mFourier_norm] at this
 
 /-- Differentiation under the integral over the torus for a jointly `C¹` family. -/
 private theorem hasDerivAt_torus_integral {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -433,7 +376,7 @@ theorem torusHMinusOneNorm_sq_laplacian (μ : UnitAddTorus d → ℝ) (ζ M : Un
     · field_simp
   have hζsum : ∀ j, HasSum (fun k => a j k) (∫ y, ζ y j ^ 2) := by
     intro j
-    convert parseval_sq _ (hζj j) using 1
+    convert KohnOtto.parseval_sq _ (hζj j) using 1
     funext k
     rw [hζk]
     simp only [ha, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Complex.norm_ofNat,
@@ -445,27 +388,16 @@ theorem torusHMinusOneNorm_sq_laplacian (μ : UnitAddTorus d → ℝ) (ζ M : Un
       torus_integrable ((hζj j).pow 2)]
 
 omit [DecidableEq d] in
-private theorem one_le_sum_sq_of_ne_zero {k : d → ℤ} (hk : k ≠ 0) : 1 ≤ ∑ j, ((k j : ℝ)) ^ 2 := by
-  classical
-  obtain ⟨j, hj⟩ : ∃ j, k j ≠ 0 := by
-    by_contra h; exact hk (funext fun j => by_contra fun hj => h ⟨j, hj⟩)
-  have h1 : (1 : ℝ) ≤ (k j : ℝ) ^ 2 := by
-    have : (1 : ℤ) ≤ k j ^ 2 := by nlinarith [sq_nonneg (k j), Int.one_le_abs hj, sq_abs (k j)]
-    exact_mod_cast this
-  exact h1.trans (Finset.single_le_sum (f := fun j => ((k j : ℝ)) ^ 2)
-    (fun i _ => sq_nonneg _) (Finset.mem_univ j))
-
-omit [DecidableEq d] in
 /-- `‖f‖_{Ḣ⁻¹} ≤ ‖f‖_{L²}` on the unit torus. -/
 theorem torusHMinusOneNorm_le_sqrt_integral_sq (f : UnitAddTorus d → ℝ) (hf : Continuous f) :
     torusHMinusOneNorm f ≤ Real.sqrt (∫ y, f y ^ 2) := by
-  have hP := parseval_sq f hf
+  have hP := KohnOtto.parseval_sq f hf
   have hle : ∀ k : d → ℤ, ‖mFourierCoeff (fun y => (f y : ℂ)) k‖ ^ 2 /
       (4 * Real.pi ^ 2 * ∑ j, ((k j : ℝ)) ^ 2) ≤ ‖mFourierCoeff (fun y => (f y : ℂ)) k‖ ^ 2 := by
     intro k
     by_cases hk : k = 0
     · subst hk; simp
-    · have hq := one_le_sum_sq_of_ne_zero hk
+    · have hq := KohnOtto.one_le_sum_sq_of_ne_zero hk
       exact div_le_self (sq_nonneg _) (by nlinarith [Real.pi_gt_three])
   unfold torusHMinusOneNorm
   refine Real.sqrt_le_sqrt ?_

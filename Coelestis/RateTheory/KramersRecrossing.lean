@@ -21,7 +21,7 @@ in this model, and holds at `γ = 0`.
 **Scope.** `κ` is the model transmission factor by definition; its derivation from the Langevin
 dynamics is not part of this file.
 
-Catalogue id: RT-05. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: RT-05. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -32,28 +32,33 @@ namespace Coelestis.RateTheory
 theorem kramersTransmission_lt_one_iff (ωBarrier γ : ℝ) (hBarrier : 0 < ωBarrier)
     (hFriction : 0 ≤ γ) :
     kramersReactiveFrequency ωBarrier γ / ωBarrier < 1 ↔ 0 < γ := by
-  obtain ⟨hPos, hRoot⟩ :=
-    (kramersReactiveFrequency_iff ωBarrier γ _ hBarrier hFriction).mpr rfl
+  let reactive := kramersReactiveFrequency ωBarrier γ
+  have hRoot : 0 < reactive ∧ reactive * (reactive + γ) = ωBarrier ^ 2 :=
+    (kramersReactiveFrequency_iff ωBarrier γ reactive hBarrier hFriction).mpr rfl
+  change reactive / ωBarrier < 1 ↔ 0 < γ
   rw [div_lt_one hBarrier]
   constructor
-  · intro hLess
-    by_contra hNot
-    have hZero : γ = 0 := le_antisymm (not_lt.mp hNot) hFriction
-    rw [hZero] at hRoot hLess hPos
-    nlinarith
-  · intro hGamma
-    have hProd := mul_pos hPos hGamma
-    nlinarith
+  · intro h
+    by_contra! hγ
+    have hz : γ = 0 := le_antisymm hγ hFriction
+    rw [hz, add_zero] at hRoot
+    have hp := mul_pos (sub_pos.mpr h) (add_pos hBarrier hRoot.1)
+    nlinarith only [hp, hRoot.2]
+  · intro hγ
+    by_contra! h
+    have hp := mul_pos hRoot.1 hγ
+    have hq := mul_nonneg (sub_nonneg.mpr h) (add_pos hRoot.1 hBarrier).le
+    nlinarith only [hp, hq, hRoot.2]
 
 /-- With positive friction the Kramers escape rate is strictly below the thermal one-way rate. -/
 theorem kramersEscapeRate_lt_thermal (ωWell ωBarrier γ β ΔU : ℝ) (hWell : 0 < ωWell)
     (hBarrier : 0 < ωBarrier) (hFriction : 0 < γ) :
     kramersEscapeRate ωWell ωBarrier γ β ΔU < kramersThermalRate ωWell β ΔU := by
-  have hKappa := (kramersTransmission_lt_one_iff ωBarrier γ hBarrier hFriction.le).mpr hFriction
-  have hThermal : 0 < kramersThermalRate ωWell β ΔU := by
-    unfold kramersThermalRate
-    exact mul_pos (div_pos hWell (by positivity)) (Real.exp_pos _)
+  have hFactor :=
+    (kramersTransmission_lt_one_iff ωBarrier γ hBarrier hFriction.le).mpr hFriction
+  have hThermal : 0 < kramersThermalRate ωWell β ΔU :=
+    mul_pos (div_pos hWell (mul_pos (by norm_num) Real.pi_pos)) (Real.exp_pos _)
   unfold kramersEscapeRate
-  exact mul_lt_of_lt_one_left hThermal hKappa
+  simpa using mul_lt_mul_of_pos_right hFactor hThermal
 
 end Coelestis.RateTheory

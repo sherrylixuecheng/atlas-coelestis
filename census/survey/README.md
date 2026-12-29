@@ -13,14 +13,14 @@ The [current survey](../../scripts/survey/README-sweep.md) includes quantum comp
 
 ## 从 GitHub 清单导出 · Library export
 
-运行 `python3.13 scripts/survey/merge_screen.py` 更新 [GitHub 合并清单](screen-merged.csv)，
+运行 `python3 scripts/survey/merge_screen.py` 更新 [GitHub 合并清单](screen-merged.csv)，
 再从中导出[实际使用的 Lean 库](used-libraries.csv)。`origin=search` 表示本轮检索命中，
 `supplement` 表示已采用但检索未命中的来源。补录行在同一张表中，不增加检索命中数。
 同一仓库被多个学科收录时只导出一次。保留已复制到项目的库和直接 Lake 依赖
 （`vendored`、`require`），包括未单独关联科学命题的支持库。间接依赖见
 [Lake 清单](../../lake-manifest.json)。
 
-Run `python3.13 scripts/survey/merge_screen.py` to update the [merged GitHub ledger](screen-merged.csv), then export [Lean libraries actually used](used-libraries.csv). `origin=search` denotes a search hit; `supplement` denotes an adopted source missed by the search. Supplemental rows share the table but do not increase hit counts. A repository admitted in several disciplines is exported once. The export retains copied libraries and direct Lake dependencies (`vendored`, `require`), including support libraries without separately mapped scientific propositions. Transitive dependencies are in the [Lake manifest](../../lake-manifest.json).
+Run `python3 scripts/survey/merge_screen.py` to update the [merged GitHub ledger](screen-merged.csv), then export [Lean libraries actually used](used-libraries.csv). `origin=search` denotes a search hit; `supplement` denotes an adopted source missed by the search. Supplemental rows share the table but do not increase hit counts. A repository admitted in several disciplines is exported once. The export retains copied libraries and direct Lake dependencies (`vendored`, `require`), including support libraries without separately mapped scientific propositions. Transitive dependencies are in the [Lake manifest](../../lake-manifest.json).
 
 The screen separates discovery evidence (`license`, `screen_revision`, `screen_release`)
 from registered source metadata (`source_url`, `recorded_license`, `version_pin`).

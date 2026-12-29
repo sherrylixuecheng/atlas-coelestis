@@ -24,7 +24,7 @@ so the determinant is `0`.
 **Not covered.** The identification with the vendored `CRNT.Network` tree constants, which are
 indexed by spanning trees of linkage classes.
 
-Catalogue id: KN-14. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: KN-14. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -46,136 +46,119 @@ def ReachesRoot {V : Type*} (f : V → Option V) : Prop :=
 def reducedLaplacian {R : Type*} [CommRing R] (k : V → Option V → R) : Matrix V V R :=
   fun i j => (if i = j then ∑ t, k i t else 0) - k i (some j)
 
-private def choiceMatrix (R : Type*) [CommRing R] (f : V → Option V) : Matrix V V R :=
-  fun i j => (if i = j then 1 else 0) - (if f i = some j then 1 else 0)
-
-private lemma step_none {V : Type*} (f : V → Option V) (m : ℕ) :
-    (rootedStep f)^[m] none = none := by
-  induction m with
-  | zero => rfl
-  | succ m ih => rw [Function.iterate_succ_apply]; exact ih
-
-private lemma det_choice_of_reaches (R : Type*) [CommRing R] (f : V → Option V)
-    (h : ReachesRoot f) : (choiceMatrix R f).det = 1 := by
-  classical
-  let r : V → ℕ := fun i => Nat.find (h i)
-  have hEdge : ∀ i j, f i = some j → r j < r i := by
-    intro i j hij
-    have hi : (rootedStep f)^[r i] (some i) = none := Nat.find_spec (h i)
-    cases hr : r i with
-    | zero =>
-      rw [hr] at hi
-      simp at hi
-    | succ m =>
-      rw [hr, Function.iterate_succ_apply] at hi
-      have hStep : rootedStep f (some i) = some j := hij
-      rw [hStep] at hi
-      have hle : r j ≤ m := Nat.find_min' (h j) hi
-      omega
-  have hTri : ((choiceMatrix R f)ᵀ).BlockTriangular r := by
-    intro i j hij
-    have hne : ¬ j = i := fun e => by rw [e] at hij; exact lt_irrefl _ hij
-    have hNo : ¬ f j = some i := fun e => absurd (hEdge j i e) (not_lt.mpr hij.le)
-    simp [choiceMatrix, Matrix.transpose_apply, hne, hNo]
-  rw [← Matrix.det_transpose, hTri.det]
-  refine Finset.prod_eq_one fun a _ => ?_
-  have hBlock : ((choiceMatrix R f)ᵀ).toSquareBlock r a = 1 := by
-    ext i j
-    have hNo : ¬ f j.1 = some i.1 := fun e => by
-      have hlt := hEdge j.1 i.1 e
-      rw [i.2, j.2] at hlt
-      exact lt_irrefl _ hlt
-    have hIff : (j.1 = i.1) ↔ (i = j) := ⟨fun e => Subtype.ext e.symm, fun e => by rw [e]⟩
-    simp [Matrix.toSquareBlock_def, choiceMatrix, Matrix.transpose_apply, Matrix.one_apply, hNo,
-      hIff]
-  rw [hBlock, Matrix.det_one]
-
-private lemma det_choice_of_not_reaches (R : Type*) [CommRing R] [IsDomain R] (f : V → Option V)
-    (h : ¬ ReachesRoot f) : (choiceMatrix R f).det = 0 := by
-  classical
-  let Bad : V → Prop := fun i => ∀ m : ℕ, (rootedStep f)^[m] (some i) ≠ none
-  obtain ⟨i₀, hi₀⟩ : ∃ i, Bad i := by
-    unfold ReachesRoot at h
-    push_neg at h
-    exact h
-  refine Matrix.exists_mulVec_eq_zero_iff.mp ⟨fun i => if Bad i then (1 : R) else 0, ?_, ?_⟩
-  · intro hZero
-    have h0 := congrFun hZero i₀
-    simp [hi₀] at h0
-  · funext i
-    have hSum : ((choiceMatrix R f) *ᵥ fun i => if Bad i then (1 : R) else 0) i =
-        (if Bad i then (1 : R) else 0) -
-          ∑ j, (if f i = some j then (1 : R) else 0) * (if Bad j then 1 else 0) := by
-      simp only [choiceMatrix, Matrix.mulVec, dotProduct, sub_mul, Finset.sum_sub_distrib]
-      congr 1
-      simp
-    rw [hSum, Pi.zero_apply]
-    cases hfi : f i with
-    | none =>
-      have hGood : ¬ Bad i := fun hb => hb 1 (by simp [rootedStep, hfi])
-      simp [hGood]
-    | some j =>
-      have hIff : Bad i ↔ Bad j := by
-        have hStep : rootedStep f (some i) = some j := hfi
-        constructor
-        · intro hb m hm
-          refine hb (m + 1) ?_
-          rw [Function.iterate_succ_apply, hStep]
-          exact hm
-        · intro hb m hm
-          cases m with
-          | zero => simp at hm
-          | succ m =>
-            rw [Function.iterate_succ_apply, hStep] at hm
-            exact hb m hm
-      simp [hIff]
-
-private lemma det_choice_int (f : V → Option V) [Decidable (ReachesRoot f)] :
-    (choiceMatrix ℤ f).det = if ReachesRoot f then 1 else 0 := by
-  split_ifs with h
-  · exact det_choice_of_reaches ℤ f h
-  · exact det_choice_of_not_reaches ℤ f h
-
-private lemma det_choice (R : Type*) [CommRing R] (f : V → Option V) [Decidable (ReachesRoot f)] :
-    (choiceMatrix R f).det = if ReachesRoot f then 1 else 0 := by
-  have hMap : (Int.castRingHom R).mapMatrix (choiceMatrix ℤ f) = choiceMatrix R f := by
-    ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, choiceMatrix]
-    split_ifs <;> simp
-  rw [← hMap, ← RingHom.map_det, det_choice_int]
-  split_ifs <;> simp
-
 open scoped Classical in
 /-- **Directed matrix-tree theorem.** The reduced Laplacian determinant is the sum over edge
 choices that carry every vertex to the root of the products of the chosen weights. -/
 theorem directed_matrix_tree {R : Type*} [CommRing R] (k : V → Option V → R) :
     (reducedLaplacian k).det =
       ∑ f : V → Option V, if ReachesRoot f then ∏ i, k i (f i) else 0 := by
-  let row : V → Option V → V → R := fun i t j =>
+  classical
+  let edge (i : V) (t : Option V) (j : V) : R :=
     (if i = j then 1 else 0) - (if t = some j then 1 else 0)
-  have hRows : reducedLaplacian k = fun i => ∑ t, k i t • row i t := by
-    funext i j
-    simp only [reducedLaplacian, row, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_sub,
-      Finset.sum_sub_distrib]
-    congr 1
-    · split_ifs <;> simp
-    · simp
-  have hExpand : (reducedLaplacian k).det =
-      ∑ f : V → Option V, (∏ i, k i (f i)) * (choiceMatrix R f).det := by
-    have hMulti := (Matrix.detRowAlternating (n := V) (R := R)).toMultilinearMap.map_sum
-      (fun i t => k i t • row i t)
-    have hLeft : (reducedLaplacian k).det =
-        (Matrix.detRowAlternating (n := V) (R := R)).toMultilinearMap
-          (fun i => ∑ t, k i t • row i t) := by
-      rw [hRows]
-      rfl
-    rw [hLeft, hMulti]
-    refine Finset.sum_congr rfl fun f _ => ?_
-    rw [MultilinearMap.map_smul_univ, smul_eq_mul]
-    rfl
-  rw [hExpand]
-  refine Finset.sum_congr rfl fun f _ => ?_
-  rw [det_choice]
-  split_ifs <;> simp
+  let B (f : V → Option V) : Matrix V V R := fun i => edge i (f i)
+  have hLap : reducedLaplacian k = fun i => ∑ t, k i t • edge i t := by
+    ext i j
+    simp only [reducedLaplacian, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, edge,
+      mul_sub, Finset.sum_sub_distrib]
+    rw [← Finset.sum_mul, show (∑ t, k i t * (if t = some j then 1 else 0)) = k i (some j) by
+      rw [Finset.sum_eq_single (some j)]
+      · simp
+      · intro t ht h
+        simp [h]
+      · simp]
+    split_ifs <;> simp
+  let detRows := (Matrix.detRowAlternating : (V → R) [⋀^V]→ₗ[R] R).toMultilinearMap
+  change detRows (reducedLaplacian k) = _
+  rw [hLap, detRows.map_sum]
+  simp_rw [detRows.map_smul_univ, smul_eq_mul]
+  apply Finset.sum_congr rfl
+  intro f hf
+  change (∏ i, k i (f i)) * (B f).det = _
+  let exit (i : V) := ∃ m, (rootedStep f)^[m] (some i) = none
+  have hNext (i j : V) (h : f i = some j) : exit i ↔ exit j := by
+    constructor
+    · rintro ⟨m, hm⟩
+      cases m with
+      | zero => simp at hm
+      | succ m =>
+          exact ⟨m, by simpa only [Function.iterate_succ_apply, rootedStep, Option.bind_some, h] using hm⟩
+    · rintro ⟨m, hm⟩
+      exact ⟨m + 1, by simpa only [Function.iterate_succ_apply, rootedStep, Option.bind_some, h] using hm⟩
+  split_ifs with hRoot
+  · let d (i : V) := Nat.find (hRoot i)
+    have hDecrease (i j : V) (h : f i = some j) : d j < d i := by
+      have hm := Nat.find_spec (hRoot i)
+      change (rootedStep f)^[d i] (some i) = none at hm
+      cases he : d i with
+      | zero => rw [he] at hm; simp at hm
+      | succ m =>
+          rw [he, Function.iterate_succ_apply] at hm
+          have hHit : (rootedStep f)^[m] (some j) = none := by
+            simpa only [rootedStep, Option.bind_some, h] using hm
+          exact Nat.lt_succ_of_le (Nat.find_min' (hRoot j) hHit)
+    have hDiag (i : V) : B f i i = 1 := by
+      have hNe : f i ≠ some i := fun h => (lt_irrefl (d i)) (hDecrease i i h)
+      simp [B, edge, hNe]
+    have hOther (σ : Equiv.Perm V) (hσ : σ ≠ 1) : ∃ i, B f (σ i) i = 0 := by
+      by_contra! hNonzero
+      have hOrder (i : V) : d i ≤ d (σ i) := by
+        by_cases h : σ i = i
+        · rw [h]
+        · have hChoice : f (σ i) = some i := by
+            by_contra hBad
+            exact hNonzero i (by simp [B, edge, h, hBad])
+          exact (hDecrease (σ i) i hChoice).le
+      have hMoved : ∃ i, σ i ≠ i := by
+        by_contra! he
+        exact hσ (Equiv.ext he)
+      obtain ⟨i, hi⟩ := hMoved
+      have hChoice : f (σ i) = some i := by
+        by_contra he
+        exact hNonzero i (by simp [B, edge, hi, he])
+      have hLt : (∑ i : V, d i) < ∑ i : V, d (σ i) :=
+        Finset.sum_lt_sum (fun j _ => hOrder j) ⟨i, Finset.mem_univ _, hDecrease _ _ hChoice⟩
+      exact (Equiv.sum_comp σ d).symm.not_lt hLt
+    have hDet : (B f).det = 1 := by
+      rw [Matrix.det_apply, Finset.sum_eq_single (1 : Equiv.Perm V)]
+      · simp [hDiag]
+      · intro σ hσ hNe
+        obtain ⟨i, hi⟩ := hOther σ hNe
+        have hProd : (∏ j : V, B f (σ j) j) = 0 :=
+          Finset.prod_eq_zero (Finset.mem_univ i) hi
+        simpa only [hProd, smul_zero]
+      · simp
+    rw [hDet, mul_one]
+  · let y (i : V) : R := if exit i then 0 else 1
+    have hStep (i : V) : ∑ j : V, (if f i = some j then (1 : R) else 0) * y j = y i := by
+      cases h : f i with
+      | none =>
+          have hi : exit i := ⟨1, by simp [rootedStep, h]⟩
+          simp [h, y, hi]
+      | some j =>
+          rw [Finset.sum_eq_single j]
+          · simp [h, y, hNext i j h]
+          · intro l hl hNe
+            simp [h, Ne.symm hNe]
+          · simp
+    have hKill : B f *ᵥ y = 0 := by
+      funext i
+      simp only [Matrix.mulVec, dotProduct, B, edge, sub_mul, Finset.sum_sub_distrib,
+        Pi.zero_apply, hStep]
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro j hj hNe
+        simp [Ne.symm hNe]
+      · simp
+    have hAnnihilates : (B f).det • y = 0 := by
+      rw [← Matrix.one_mulVec y, ← Matrix.smul_mulVec, ← Matrix.adjugate_mul,
+        ← Matrix.mulVec_mulVec, hKill, Matrix.mulVec_zero]
+    unfold ReachesRoot at hRoot
+    push Not at hRoot
+    obtain ⟨i, hi⟩ := hRoot
+    have hNoExit : ¬ exit i := fun h => by obtain ⟨m, hm⟩ := h; exact hi m hm
+    have hDet : (B f).det = 0 := by
+      have hAt := congrFun hAnnihilates i
+      simpa [y, hNoExit, smul_eq_mul] using hAt
+    rw [hDet, mul_zero]
 
 end Coelestis.Kinetics

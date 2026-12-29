@@ -44,10 +44,11 @@ Cauchy–Schwarz inequality (no antibunching). A Fock state `|n⟩` with `n ≥ 
 
 **Not covered.** Sudarshan's existence theorem (every state has a P-representation as a
 generalized function, possibly negative or more singular than a delta function); density
-operators and off-diagonal matrix elements: only the photon-number distribution `⟨n|ρ|n⟩` of
-`ρ` is represented, so the optical equivalence theorem is proved for the moments
-`⟨a†ᵏ aᵏ⟩` only, not for `⟨a†ᵏ aˡ⟩` with `k ≠ l` or for general normally ordered operators;
-the operator identity `a†ᵏaᵏ = n̂(n̂-1)⋯(n̂-k+1)`; time-delayed `g⁽²⁾(τ)`, first-order
+operators other than P-represented ones and normally ordered operators other than the monomials
+`a†ᵏ aˡ` (the appended section proves `⟨a†ᵏ aˡ⟩ = Tr(ρ a†ᵏ aˡ) = ∫ ᾱᵏ αˡ dP` for all `k, l`
+on the full number-basis matrix of `ρ`; the factorial-moment theorems above use only the diagonal
+`⟨n|ρ|n⟩`); in those factorial-moment theorems, the operator identity
+`a†ᵏaᵏ = n̂(n̂-1)⋯(n̂-k+1)`, which is used there as a definition; time-delayed `g⁽²⁾(τ)`, first-order
 coherence, several modes, detectors, squeezed light and other nonclassicality criteria
 (Mandel Q, negativity of the Wigner function). Nonclassicality is shown only for Fock states
 `n ≥ 1` and only against non-negative P-functions that are measures; the vacuum `n = 0` is
@@ -289,5 +290,179 @@ theorem fockState_no_classical_P (n : ℕ) (hn : 1 ≤ n) :
   rw [hp, g2_fockState n hn] at h1
   have : (0 : ℝ) < 1 / n := by positivity
   linarith
+
+-- ==== appended: R-QA09-CP45-AM13 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### Density-operator form of the optical equivalence theorem (AM-13)
+
+For the P-representable state `ρ = ∫ P(α) |α⟩⟨α| d²α`, `pRepMatrix P m n = ⟨m|ρ|n⟩` is its full
+number-basis matrix, off-diagonal elements included, and `normalOrderedElem k l m n` is the matrix
+element `⟨m| a†ᵏ aˡ |n⟩` of the normally ordered product built from BosonicLean's ladder operators.
+`pRepMatrix_normalMoment` proves `Tr(ρ a†ᵏ aˡ) = Σₙ Σₘ ⟨n|ρ|m⟩⟨m|a†ᵏaˡ|n⟩ = ∫ ᾱᵏ αˡ dP` for every
+`k, l` (also `k ≠ l`) whenever `∫ |α|^{k+l} dP` is finite. Proof: `⟨m|a†ᵏaˡ|n⟩` is non-zero only at
+`m = n - l + k` with `n ≥ l`; with `n = j + l` the weights `√((j+l)!/j!)`, `√((j+k)!/j!)` turn
+`⟨j+l|α⟩`, `⟨j+k|α⟩` into `αˡ⟨j|α⟩`, `αᵏ⟨j|α⟩` (`aˡ|α⟩ = αˡ|α⟩`), so the `j`-th term is
+`∫ ᾱᵏ αˡ |⟨j|α⟩|² dP`; dominated convergence with the bound `|α|^{k+l} pⱼ(α)` sums them to
+`∫ ᾱᵏ αˡ dP`. -/
+
+/-- Number-basis matrix `⟨m|ρ|n⟩ = ∫ ⟨m|α⟩ ⟨α|n⟩ dP(α)` of the density operator
+`ρ = ∫ P(α) |α⟩⟨α| d²α` whose Glauber–Sudarshan P-function is the measure `P`. -/
+noncomputable def pRepMatrix (P : Measure ℂ) (m n : ℕ) : ℂ :=
+  ∫ α, (coherentState α).coeff (Finsupp.single () m) *
+    starRingEnd ℂ ((coherentState α).coeff (Finsupp.single () n)) ∂P
+
+/-- Number-basis matrix element `⟨m| a†ᵏ aˡ |n⟩` of the normally ordered product of BosonicLean's
+creation and annihilation operators. -/
+noncomputable def normalOrderedElem (k l m n : ℕ) : ℂ :=
+  ((create () ^ k * annihilate () ^ l : Module.End ℂ (FormalFock Unit ℂ)) (fockState n)).coeff
+    (Finsupp.single () m)
+
+private lemma coeff_annihilate_pow (ψ : FormalFock Unit ℂ) (l j : ℕ) :
+    ((annihilate () ^ l : Module.End ℂ (FormalFock Unit ℂ)) ψ).coeff (Finsupp.single () j) =
+      (Real.sqrt ((j + l).descFactorial l) : ℂ) * ψ.coeff (Finsupp.single () (j + l)) := by
+  induction l generalizing j ψ with
+  | zero => simp
+  | succ l ih =>
+    rw [pow_succ, mul_apply_eq_comp, ih (annihilate () ψ), coeff_annihilate]
+    simp only [Finsupp.single_eq_same, smul_eq_mul, sqrtC, ← Finsupp.single_add]
+    rw [show j + (l + 1) = (j + l) + 1 from (add_assoc j l 1).symm, Nat.succ_descFactorial_succ]
+    push_cast
+    rw [Real.sqrt_mul (by positivity)]
+    push_cast
+    ring
+
+private lemma coeff_create_pow (ψ : FormalFock Unit ℂ) (k m : ℕ) :
+    ((create () ^ k : Module.End ℂ (FormalFock Unit ℂ)) ψ).coeff (Finsupp.single () m) =
+      if k ≤ m then (Real.sqrt (m.descFactorial k) : ℂ) * ψ.coeff (Finsupp.single () (m - k))
+      else 0 := by
+  induction k generalizing m with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', mul_apply_eq_comp, coeff_create]
+    rcases m with _ | m
+    · simp
+    · have hsub : Finsupp.single () (m + 1) - Finsupp.single () 1 = Finsupp.single () m := by
+        rw [← Finsupp.single_tsub]; simp
+      simp only [Finsupp.single_eq_same, Nat.succ_pos, ite_true, smul_eq_mul, sqrtC, hsub]
+      rw [ih]
+      by_cases hk : k ≤ m
+      · rw [ite_eq_left hk, ite_eq_left (by omega), Nat.succ_descFactorial_succ,
+          show m + 1 - (k + 1) = m - k by omega]
+        push_cast
+        rw [Real.sqrt_mul (by positivity)]
+        push_cast
+        ring
+      · rw [ite_eq_right hk, ite_eq_right (by omega), mul_zero]
+
+private lemma coeff_fockState (n j : ℕ) :
+    (fockState n).coeff (Finsupp.single () j) = if j = n then 1 else 0 := by
+  unfold fockState
+  rw [coeff_single]
+  by_cases h : j = n
+  · subst h; simp
+  · have : Finsupp.single () j ≠ Finsupp.single () n := fun e => h (Finsupp.single_injective () e)
+    simp [h, this]
+
+private lemma normalOrderedElem_eq (k l m n : ℕ) :
+    normalOrderedElem k l m n =
+      if k ≤ m ∧ m - k + l = n then
+        (Real.sqrt (m.descFactorial k) : ℂ) * (Real.sqrt (n.descFactorial l) : ℂ) else 0 := by
+  unfold normalOrderedElem
+  rw [mul_apply_eq_comp, coeff_create_pow]
+  by_cases h1 : k ≤ m
+  · rw [ite_eq_left h1, coeff_annihilate_pow, coeff_fockState]
+    by_cases h2 : m - k + l = n
+    · rw [ite_eq_left h2, ite_eq_left ⟨h1, h2⟩, h2, mul_one]
+    · rw [ite_eq_right h2, ite_eq_right (fun h => h2 h.2), mul_zero, mul_zero]
+  · rw [ite_eq_right h1, ite_eq_right (fun h => h1 h.1)]
+
+private lemma tsum_mul_normalOrderedElem (ρ : ℕ → ℕ → ℂ) (k l n : ℕ) :
+    ∑' m : ℕ, ρ n m * normalOrderedElem k l m n =
+      if l ≤ n then ρ n (n - l + k) * ((Real.sqrt ((n - l + k).descFactorial k) : ℂ) *
+        (Real.sqrt (n.descFactorial l) : ℂ)) else 0 := by
+  rw [tsum_eq_single (n - l + k)]
+  · rw [normalOrderedElem_eq]
+    by_cases hl : l ≤ n
+    · rw [ite_eq_left ⟨by omega, by omega⟩, ite_eq_left hl]
+    · rw [ite_eq_right (by omega), ite_eq_right hl, mul_zero]
+  · intro m hm
+    rw [normalOrderedElem_eq, ite_eq_right (by omega), mul_zero]
+
+private lemma annihilate_pow_coherentState (α : ℂ) (l : ℕ) :
+    (annihilate () ^ l : Module.End ℂ (FormalFock Unit ℂ)) (coherentState α) =
+      α ^ l • coherentState α := by
+  induction l with
+  | zero => simp
+  | succ l ih =>
+    rw [pow_succ', mul_apply_eq_comp, ih, map_smul, annihilate_coherentState, smul_smul,
+      ← pow_succ]
+
+private lemma sqrt_mul_coeff_coherentState (α : ℂ) (j l : ℕ) :
+    (Real.sqrt ((j + l).descFactorial l) : ℂ) *
+        (coherentState α).coeff (Finsupp.single () (j + l)) =
+      α ^ l * (coherentState α).coeff (Finsupp.single () j) := by
+  rw [← coeff_annihilate_pow, annihilate_pow_coherentState, coeff_smul, smul_eq_mul]
+
+/-- **The diagonal of the P-represented density matrix is the photon-number distribution:**
+`⟨n|ρ|n⟩ = ∫ |⟨n|α⟩|² dP = pRepProb P n`. -/
+theorem pRepMatrix_diag (P : Measure ℂ) (n : ℕ) :
+    pRepMatrix P n n = (pRepProb P n : ℂ) := by
+  unfold pRepMatrix pRepProb photonProb
+  rw [← integral_complex_ofReal]
+  congr 1
+  funext α
+  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+
+/-- **Optical equivalence theorem, density-operator form.** For the state
+`ρ = ∫ P(α) |α⟩⟨α| d²α` with probability P-function `P` and finite `∫ |α|^{k+l} dP`, every normally
+ordered moment is a classical average over `P`:
+`⟨a†ᵏ aˡ⟩ = Tr(ρ a†ᵏ aˡ) = Σₙ Σₘ ⟨n|ρ|m⟩ ⟨m|a†ᵏ aˡ|n⟩ = ∫ ᾱᵏ αˡ dP(α)`, the trace series converging
+to the integral. -/
+theorem pRepMatrix_normalMoment (P : Measure ℂ) [IsProbabilityMeasure P] (k l : ℕ)
+    (hInt : Integrable (fun α : ℂ => ‖α‖ ^ (k + l)) P) :
+    HasSum (fun n : ℕ => ∑' m : ℕ, pRepMatrix P n m * normalOrderedElem k l m n)
+      (∫ α, starRingEnd ℂ α ^ k * α ^ l ∂P) := by
+  set f : ℕ → ℂ := fun n => ∑' m : ℕ, pRepMatrix P n m * normalOrderedElem k l m n with hf
+  have hzero : ∀ i ∈ Finset.range l, f i = 0 := fun i hi => by
+    have : ¬ l ≤ i := by have := Finset.mem_range.mp hi; omega
+    simp only [hf, tsum_mul_normalOrderedElem, this, ite_false]
+  rw [← hasSum_nat_add_iff' l, Finset.sum_eq_zero hzero, sub_zero]
+  have hterm : ∀ j : ℕ, f (j + l) =
+      ∫ α, starRingEnd ℂ α ^ k * α ^ l * ((photonProb α j : ℝ) : ℂ) ∂P := by
+    intro j
+    simp only [hf]
+    rw [tsum_mul_normalOrderedElem (pRepMatrix P), ite_eq_left (Nat.le_add_left l j),
+      Nat.add_sub_cancel]
+    simp only [pRepMatrix]
+    rw [← integral_mul_const]
+    congr 1
+    funext α
+    have h1 := sqrt_mul_coeff_coherentState α j l
+    have h2 := sqrt_mul_coeff_coherentState α j k
+    have hp : ((photonProb α j : ℝ) : ℂ) = (coherentState α).coeff (Finsupp.single () j) *
+        starRingEnd ℂ ((coherentState α).coeff (Finsupp.single () j)) := by
+      rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      simp [photonProb]
+    rw [show ∀ a b : ℂ, ∀ x y : ℝ, a * starRingEnd ℂ b * ((x : ℂ) * (y : ℂ)) =
+        ((y : ℂ) * a) * starRingEnd ℂ ((x : ℂ) * b) from fun a b x y => by
+          rw [map_mul, Complex.conj_ofReal]; ring]
+    rw [h1, h2, map_mul, map_pow, hp]
+    ring
+  simp_rw [hterm]
+  refine hasSum_integral_of_dominated_convergence
+    (fun j α => ‖α‖ ^ (k + l) * photonProb α j) (fun j => ?_) (fun j => ?_) ?_ ?_ ?_
+  · exact (((Complex.continuous_conj.pow k).mul (continuous_pow l)).mul
+      (Complex.continuous_ofReal.comp (photonProb_continuous j))).aestronglyMeasurable
+  · refine ae_of_all _ fun α => ?_
+    rw [norm_mul, norm_mul, norm_pow, norm_pow, Complex.norm_conj, Complex.norm_real,
+      Real.norm_of_nonneg (photonProb_nonneg α j), pow_add]
+  · exact ae_of_all _ fun α => ((photonProb_hasSum_one α).mul_left _).summable
+  · have hsum : (fun α : ℂ => ∑' j, ‖α‖ ^ (k + l) * photonProb α j) = fun α => ‖α‖ ^ (k + l) := by
+      funext α; rw [((photonProb_hasSum_one α).mul_left _).tsum_eq, mul_one]
+    rw [hsum]; exact hInt
+  · refine ae_of_all _ fun α => ?_
+    have := (Complex.hasSum_ofReal.mpr (photonProb_hasSum_one α)).mul_left
+      (starRingEnd ℂ α ^ k * α ^ l)
+    simpa using this
 
 end Coelestis.AMOPhysics

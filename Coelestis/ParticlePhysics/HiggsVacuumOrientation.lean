@@ -1,4 +1,5 @@
 import Coelestis.ParticlePhysics.ElectroweakNeutralMass
+
 import Mathlib.Tactic
 
 /-!
@@ -17,7 +18,7 @@ derivative terms, quantum corrections.
 
 Proof sketch: direct expansion in real components; completing the square for the potential.
 
-Catalogue id: PP-09. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: PP-09. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -40,20 +41,10 @@ theorem higgs_kinetic_form_at (a b c d g gp W1 W2 W3 B : ℝ) :
       (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) * (g ^ 2 * (W1 ^ 2 + W2 ^ 2 + W3 ^ 2) + gp ^ 2 * B ^ 2) +
         2 * g * gp * B * (W1 * (2 * (a * c + b * d)) + W2 * (2 * (a * d - b * c)) +
           W3 * (a ^ 2 + b ^ 2 - c ^ 2 - d ^ 2)) := by
-  have hZero : (((-I) • higgsGaugeAction g gp W1 W2 W3 B) *ᵥ higgsRealDoublet a b c d) 0 =
-      (((g * W1 * d - g * W2 * c + (g * W3 + gp * B) * b) / 2 : ℝ) : ℂ) +
-        ((-(g * W1 * c + g * W2 * d + (g * W3 + gp * B) * a) / 2 : ℝ) : ℂ) * I := by
-    simp [higgsGaugeAction, higgsRealDoublet, pp30PauliOne, pp30PauliTwo, pp30PauliThree,
-      Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.one_apply]
-    apply Complex.ext <;> simp <;> ring
-  have hOne : (((-I) • higgsGaugeAction g gp W1 W2 W3 B) *ᵥ higgsRealDoublet a b c d) 1 =
-      (((g * W1 * b + g * W2 * a + (gp * B - g * W3) * d) / 2 : ℝ) : ℂ) +
-        ((-(g * W1 * a - g * W2 * b + (gp * B - g * W3) * c) / 2 : ℝ) : ℂ) * I := by
-    simp [higgsGaugeAction, higgsRealDoublet, pp30PauliOne, pp30PauliTwo, pp30PauliThree,
-      Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.one_apply]
-    apply Complex.ext <;> simp <;> ring
-  unfold higgsKineticFormAt
-  rw [Fin.sum_univ_two, hZero, hOne, Complex.normSq_add_mul_I, Complex.normSq_add_mul_I]
+  simp [higgsKineticFormAt, higgsRealDoublet, higgsGaugeAction, pp30PauliOne, pp30PauliTwo,
+    pp30PauliThree, Fin.sum_univ_two, Matrix.mulVec, dotProduct, Matrix.one_apply,
+    Complex.normSq_apply, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.neg_re, Complex.neg_im]
   ring
 
 /-- The vacuum bilinear `n` has length `N`. -/
@@ -77,15 +68,17 @@ theorem higgs_photon_massless (a b c d g gp : ℝ) :
     higgsKineticFormAt (higgsRealDoublet a b c d) g gp (gp * (2 * (a * c + b * d)))
       (gp * (2 * (a * d - b * c))) (gp * (a ^ 2 + b ^ 2 - c ^ 2 - d ^ 2))
       (-(g * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2))) = 0 := by
-  have h := higgs_kinetic_form_at a b c d g gp (gp * (2 * (a * c + b * d)))
-    (gp * (2 * (a * d - b * c))) (gp * (a ^ 2 + b ^ 2 - c ^ 2 - d ^ 2))
-    (-(g * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2)))
-  have hFour : 4 * higgsKineticFormAt (higgsRealDoublet a b c d) g gp
-      (gp * (2 * (a * c + b * d))) (gp * (2 * (a * d - b * c)))
-      (gp * (a ^ 2 + b ^ 2 - c ^ 2 - d ^ 2)) (-(g * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2))) = 0 := by
-    rw [h]
-    ring
-  linarith
+  let u := 2 * (a * c + b * d)
+  let v := 2 * (a * d - b * c)
+  let w := a ^ 2 + b ^ 2 - c ^ 2 - d ^ 2
+  let N := a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2
+  have hNorm : u ^ 2 + v ^ 2 + w ^ 2 = N ^ 2 := higgs_vacuum_bilinear_norm a b c d
+  have hMass := higgs_kinetic_form_at a b c d g gp (gp * u) (gp * v) (gp * w) (-(g * N))
+  change 4 * higgsKineticFormAt (higgsRealDoublet a b c d) g gp (gp * u) (gp * v) (gp * w) (-(g * N))
+    = N * (g ^ 2 * ((gp * u) ^ 2 + (gp * v) ^ 2 + (gp * w) ^ 2) + gp ^ 2 * (-(g * N)) ^ 2) +
+      2 * g * gp * (-(g * N)) * (gp * u * u + gp * v * v + gp * w * w) at hMass
+  change higgsKineticFormAt (higgsRealDoublet a b c d) g gp (gp * u) (gp * v) (gp * w) (-(g * N)) = 0
+  linear_combination (hMass - (N * g ^ 2 * gp ^ 2) * hNorm) / 4
 
 /-- A minimizer of the radial potential in `N = |φ|²` has `N = μ²/(2λ)`, so the charged mass
 squared `g² N/2` equals `g² μ²/(4λ)` and the neutral one `(g² + g'²) μ²/(4λ)`. -/
@@ -93,23 +86,20 @@ theorem higgs_minimum_fixes_masses {musq lam g gp N : ℝ} (hMu : 0 < musq) (hLa
     (hMin : ∀ t : ℝ, 0 ≤ t → -musq * N + lam * N ^ 2 ≤ -musq * t + lam * t ^ 2) :
     N = musq / (2 * lam) ∧ g ^ 2 * N / 2 = g ^ 2 * musq / (4 * lam) ∧
       (g ^ 2 + gp ^ 2) * N / 2 = (g ^ 2 + gp ^ 2) * musq / (4 * lam) := by
-  have hNe : lam ≠ 0 := hLam.ne'
-  have hAt := hMin (musq / (2 * lam)) (by positivity)
-  have hSquare : lam * (N - musq / (2 * lam)) ^ 2 =
-      (-musq * N + lam * N ^ 2) -
-        (-musq * (musq / (2 * lam)) + lam * (musq / (2 * lam)) ^ 2) := by
-    field_simp
+  let target := musq / (2 * lam)
+  have hTarget : 0 < target := by dsimp [target]; positivity
+  have hMin' := hMin target hTarget.le
+  have hSquare : -musq * N + lam * N ^ 2 - (-musq * target + lam * target ^ 2) =
+      lam * (N - target) ^ 2 := by
+    unfold target
+    field_simp [hLam.ne']
     ring
-  have hZero : lam * (N - musq / (2 * lam)) ^ 2 = 0 :=
-    le_antisymm (by rw [hSquare]; linarith) (by positivity)
-  have hN : N = musq / (2 * lam) :=
-    sub_eq_zero.mp (eq_zero_of_pow_eq_zero ((mul_eq_zero.mp hZero).resolve_left hNe))
-  refine ⟨hN, ?_, ?_⟩
-  · rw [hN]
-    field_simp
-    norm_num
-  · rw [hN]
-    field_simp
-    norm_num
+  have hNonpos : lam * (N - target) ^ 2 ≤ 0 := hSquare ▸ sub_nonpos.mpr hMin'
+  have hZero : (N - target) ^ 2 = 0 :=
+    le_antisymm (nonpos_of_mul_nonpos_right hNonpos hLam) (sq_nonneg _)
+  have hN : N = target := sub_eq_zero.mp (sq_eq_zero_iff.mp hZero)
+  rw [hN]
+  unfold target
+  exact ⟨rfl, by ring, by ring⟩
 
 end Coelestis.ParticlePhysics

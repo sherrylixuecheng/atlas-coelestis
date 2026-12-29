@@ -5,10 +5,11 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import tomllib
 
-from contract_lint import lint_module
+from contract_lint import lint_module, strip_comments
 
 SLOT = Path(__file__).resolve().with_name("lean_slot.sh")
 ROOT = Path(os.environ.get("ATLAS_ROOT") or Path.cwd()).resolve()
@@ -24,32 +25,6 @@ HEADER = re.compile(
     r"(theorem|lemma|def)\s+([^\s:(\[{]+)(.*?)(?::=|(?=^[ \t]*\|(?![|>])[^\n]*=>))",
     re.S | re.M,
 )
-
-
-def strip_comments(src):
-    """Preserve line boundaries and strings while skipping nested Lean comments."""
-    out, depth, i = [], 0, 0
-    token = re.compile(r'--[^\n]*|"(?:\\.|[^"\\\n])*"|[^/"-]+|.')
-    while i < len(src):
-        if src.startswith("/-", i):
-            depth += 1
-            out.append(" ")
-            i += 2
-        elif depth and src.startswith("-/", i):
-            depth -= 1
-            i += 2
-        elif depth:
-            if src[i] == "\n":
-                out.append("\n")
-            i += 1
-        else:
-            m = token.match(src, i)
-            if not m[0].startswith("--"):
-                out.append(m[0])
-            i = m.end()
-    if depth:
-        raise ValueError("unclosed block comment")
-    return "".join(out)
 
 
 def headers(src):
@@ -106,13 +81,15 @@ def sources(rel):
     )
 
 
-def numbered_declarations(rel):
+def numbered_declarations(rel, names):
     """Read active local proposition mappings for this module from the checkout."""
     module = rel.replace("/", ".")
+    proof = ROOT / "Coelestis" / (rel + ".lean")
     numbered = set()
     for path in sorted((ROOT / "catalog").glob("[0-9][0-9]_*.toml")):
         for theory in tomllib.loads(path.read_text()).get("theory", []):
-            if theory.get("module") != module or theory.get("status") not in {"proved", "stated"}:
+            owner = theory.get("module")
+            if not owner or theory.get("status") not in {"proved", "proved-partial", "stated"}:
                 continue
             prefix = re.escape(theory["id"]) + r"\.[1-9]\d*"
             for prop in theory.get("propositions", []):
@@ -123,7 +100,18 @@ def numbered_declarations(rel):
                     and name in theory.get("lean", [])
                     and re.fullmatch(prefix, prop.get("id", ""))
                 ):
-                    numbered.add(name.removeprefix("_root_."))
+                    name = name.removeprefix("_root_.")
+                    if name not in names:
+                        continue
+                    if owner != module:
+                        folder = ROOT / "Coelestis"
+                        assembly = folder / (owner.replace(".", "/") + ".lean")
+                        if not assembly.is_file():
+                            continue
+                        from comparator import imported_files
+                        if proof not in imported_files(assembly, folder):
+                            continue
+                    numbered.add(name)
     return numbered
 
 
@@ -131,9 +119,12 @@ def review_public_declarations(proof, stmt, rel):
     numbered = None
     if rel is not None:
         try:
-            numbered = numbered_declarations(rel)
-        except (OSError, tomllib.TOMLDecodeError) as exc:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            numbered = numbered_declarations(rel, proof)
+        except (OSError, ValueError, ImportError) as exc:
             print(f"REVIEW · numbering check unavailable · {exc}")
+        finally:
+            sys.path.pop(0)
     for name, (kind, _) in sorted(proof.items()):
         if kind == "def":
             continue

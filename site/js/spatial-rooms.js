@@ -1,8 +1,7 @@
 // Rooms for the spatial atlas. All dates and declarations come from the supplied catalogue.
 window.SpatialRooms = (() => {
   'use strict';
-  const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const records = data => Array.isArray(data) ? data : (data?.stars || data?.theories || []);
+  const escape = Atlas.escape;
   const decade = t => Number.isInteger(t.referenceYear) ? Math.floor(t.referenceYear / 10) * 10 : null;
   const shelfEntries = (stars, dir) => stars.filter(t => String(t.dir) === String(dir));
   const key = id => 'atlas.spatial-room.note.' + id;
@@ -11,7 +10,7 @@ window.SpatialRooms = (() => {
     return state && !state.error && !state.legacyChanged ? state.value || '' : '';
   }
   function open(theory, {data, scene, lang, select, openJournal, room:initialRoom} = {}) {
-    const stars = records(data), directions = data?.directions || data?.dirs || [];
+    const stars = data.theories, directions = data.directions;
     const byId = new Map(stars.map(t => [t.id, t]));
     let selected = byId.get(typeof theory === 'string' ? theory : theory?.id) || null;
     let room = initialRoom || 'observatory', era = selected && decade(selected) !== null ? String(decade(selected)) : 'all';
@@ -43,8 +42,7 @@ window.SpatialRooms = (() => {
         if (status) status.textContent=item.problem ? tr('保存失败或手记已在别处更改，请复制当前内容。','Could not save or the note changed elsewhere. Copy your current text.') : tr('已保存','Saved');
       }
     }
-    const zh = typeof lang === 'function' ? lang('中','en') === '中' : String(lang || '').toLowerCase().startsWith('zh');
-    const tr = (a,b) => zh ? a : b;
+    const tr = Atlas.translator(() => lang);
     const dialog = document.createElement('dialog');
     dialog.className = 'sr-dialog';
     dialog.setAttribute('aria-label', tr('观象室','Observatory rooms'));
@@ -58,12 +56,11 @@ window.SpatialRooms = (() => {
       const target=theory.propositions?.find(p=>!p.retired && p.id===pid);
       if (close()) select?.(target?.id || id);
     }
-    const displayName = t => typeof spatialTitle === 'function' ? spatialTitle(t,zh ? 'zh' : 'en') : t.name;
+    const displayName = t => spatialTitle(t,lang);
     function title(t) { return escape(t.id) + ' <span>·</span> ' + escape(displayName(t)); }
     function directionName(id) {
-      const values = Array.isArray(directions) ? directions : (directions instanceof Map ? [...directions.values()] : Object.values(directions));
-      const d = values.find(x => String(x.n ?? x.id) === String(id));
-      return d ? (zh ? d.zh || d.en : d.en || d.zh) : String(id ?? '');
+      const d = directions.find(x => String(x.n) === String(id));
+      return d ? tr(d.zh || d.en, d.en || d.zh) : String(id ?? '');
     }
     function list(items) {
       return items.length ? items.map(t => `<button class="sr-leaf" data-read="${escape(t.id)}"><span>${escape(t.referenceYear ?? '—')}</span><strong>${title(t)}</strong><i>↗</i></button>`).join('') : `<p class="sr-empty">${tr('这一页暂无条目。','No entries on this page.')}</p>`;
@@ -83,11 +80,11 @@ window.SpatialRooms = (() => {
       const entries = shelfEntries(stars,shelf);
       const c = selected && typeof concordance !== 'undefined' ? concordance[selected.id] : null;
       const props = (selected?.propositions || []).filter(p=>!p.retired && p.lean);
-      const source = (selected?.sources || []).find(s=>s.text);
+      const source = (selected?.sources || []).find(s=>s.text || s.sha256);
       const at=entries.indexOf(selected);
       const turn=(offset,label)=>entries[at+offset] ? `<button data-read="${escape(entries[at+offset].id)}">${label}</button>` : '';
       return `<div class="sr-room-head"><p class="sr-kicker">BIBLIOTHECA · Ⅱ</p><h2>${tr('藏书室','The Library')}</h2><p>${tr('选择书架和条目，翻开目录中的真实声明。点击声明或公式，返回对应星辰。','Choose a shelf and a catalogue entry. Select a declaration or formula to return to its star.')}</p></div>
-        <div class="sr-library"><aside class="sr-shelves"><label for="sr-shelf">${tr('书架','Shelf')}</label><select id="sr-shelf" data-shelf>${dirs.map(d=>`<option value="${escape(d)}" ${String(d)===String(shelf)?'selected':''}>${escape(directionName(d))}</option>`).join('')}</select><div class="sr-books">${entries.map(t=>`<button data-read="${escape(t.id)}" ${t.id===selected?.id?'aria-current="true"':''}><span>${escape(t.id)}</span>${escape(displayName(t))}</button>`).join('')}</div></aside><article class="sr-manuscript">${at>=0?`<div class="sr-turn">${turn(-1,tr('‹ 上一卷','‹ Previous'))}<span>${at+1} / ${entries.length}</span>${turn(1,tr('下一卷 ›','Next ›'))}</div>`:''}${selected ? `<p class="sr-kicker">${escape(selected.id)} · MANUSCRIPTUM</p><h3 tabindex="-1">${escape(displayName(selected))}</h3>${c ? `<button class="sr-formula" data-star="${escape(selected.id)}" title="${escape(tr('返回此星','Return to this star'))}">${escape(c.math.replace(/@[^ ]+/g,''))} <span>✦</span></button><p>${escape(c.gloss?.[zh?0:1] || '')}</p><small>${escape(c.lib)} · ${escape(c.name)}</small>` : ''}<h4>${tr('Lean 声明','Lean declarations')}</h4>${props.length ? props.map(p=>`<button class="sr-declaration" data-pid="${escape(p.id)}" data-star="${escape(selected.id)}"><span>${escape(p.id)}</span><code>${escape(p.lean)}</code> ↗</button>`).join('') : `<p class="sr-empty">${tr('此条目没有列出的声明。','No declarations are listed for this entry.')}</p>`}${source ? `<details><summary>${tr('阅读 Lean 源文','Read Lean source')}</summary><pre>${escape(source.text)}</pre></details>` : ''}</article>` : `<p class="sr-empty">${tr('从书架选择一本手稿。','Choose a manuscript from the shelf.')}</p></article>`}</div>`;
+        <div class="sr-library"><aside class="sr-shelves"><label for="sr-shelf">${tr('书架','Shelf')}</label><select id="sr-shelf" data-shelf>${dirs.map(d=>`<option value="${escape(d)}" ${String(d)===String(shelf)?'selected':''}>${escape(directionName(d))}</option>`).join('')}</select><div class="sr-books">${entries.map(t=>`<button data-read="${escape(t.id)}" ${t.id===selected?.id?'aria-current="true"':''}><span>${escape(t.id)}</span>${escape(displayName(t))}</button>`).join('')}</div></aside><article class="sr-manuscript">${at>=0?`<div class="sr-turn">${turn(-1,tr('‹ 上一卷','‹ Previous'))}<span>${at+1} / ${entries.length}</span>${turn(1,tr('下一卷 ›','Next ›'))}</div>`:''}${selected ? `<p class="sr-kicker">${escape(selected.id)} · MANUSCRIPTUM</p><h3 tabindex="-1">${escape(displayName(selected))}</h3>${c ? `<button class="sr-formula" data-star="${escape(selected.id)}" title="${escape(tr('返回此星','Return to this star'))}">${escape(c.math.replace(/@[^ ]+/g,''))} <span>✦</span></button><p>${escape(c.gloss?.[tr(0,1)] || '')}</p><small>${escape(c.lib)} · ${escape(c.name)}</small>` : ''}<h4>${tr('Lean 声明','Lean declarations')}</h4>${props.length ? props.map(p=>`<button class="sr-declaration" data-pid="${escape(p.id)}" data-star="${escape(selected.id)}"><span>${escape(p.id)}</span><code>${escape(p.lean)}</code> ↗</button>`).join('') : `<p class="sr-empty">${tr('此条目没有列出的声明。','No declarations are listed for this entry.')}</p>`}${source ? `<details data-lean><summary>${tr('阅读 Lean 源文','Read Lean source')}</summary><pre>${escape(source.text)}</pre></details>` : ''}</article>` : `<p class="sr-empty">${tr('从书架选择一本手稿。','Choose a manuscript from the shelf.')}</p></article>`}</div>`;
     }
     function desk() {
       if (selected) session(selected.id);
@@ -97,6 +94,20 @@ window.SpatialRooms = (() => {
     }
     function render() {
       dialog.innerHTML = `<div class="sr-frame"><header class="sr-bar"><button class="sr-brand" data-room="observatory">✦ <span>ATLAS COELESTIS</span></button><nav aria-label="${tr('房间','Rooms')}"><button data-room="almanac" ${room==='almanac'?'aria-current="page"':''}>${tr('年鉴','Almanac')}</button><button data-room="library" ${room==='library'?'aria-current="page"':''}>${tr('藏书室','Library')}</button><button data-room="desk" ${room==='desk'?'aria-current="page"':''}>${tr('书桌','Desk')}</button></nav><button class="sr-close" data-close aria-label="${tr('返回星图','Return to star chart')}">×</button></header><main class="sr-content sr-${room}">${room==='observatory'?observatory():room==='almanac'?almanac():room==='library'?library():desk()}</main><footer>✧ &nbsp; ${tr('观象 · 阅读 · 思索','OBSERVE · READ · REFLECT')} &nbsp; ✧</footer></div>`;
+      const source = selected?.sources?.find(s=>s.text || s.sha256);
+      if (room !== 'library' || !source?.sha256) return;
+      const details = dialog.querySelector('[data-lean]');
+      const pre = details.querySelector('pre');
+      details.ontoggle = async () => {
+        if (!details.open) return;
+        pre.textContent = tr('载入源码…','Loading source…');
+        try {
+          pre.textContent = await leanSourceText(source,tr);
+          details.ontoggle = null;
+        } catch (error) {
+          pre.textContent = tr('无法加载源码 · ','Source unavailable · ') + error.message;
+        }
+      };
     }
     dialog.addEventListener('click', event => {
       const b = event.target.closest('button'); if (!b || !dialog.contains(b)) return;

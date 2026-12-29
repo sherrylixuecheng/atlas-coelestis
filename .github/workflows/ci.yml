@@ -79,7 +79,9 @@ jobs:
           lint: false
       - run: bash scripts/check.sh
       - name: Check generated files are current
-        run: git diff --exit-code -- site/sky.json site/collections.json site/concepts.json site/formalchem.gz site/explain.json census/sources.json docs/generated/census.md docs/generated/libraries.md README.md README.zh-CN.md docs/assets/progress-en.svg docs/assets/progress-zh.svg docs/assets/libraries-en.svg docs/assets/libraries-zh.svg
+        run: |
+          git ls-files --error-unmatch site/sources.gz
+          git diff --exit-code -- site/sky.json site/collections.json site/concepts.json site/formalchem.gz site/sources.gz site/explain.json census/sources.json docs/generated/census.md docs/generated/libraries.md README.md README.zh-CN.md docs/assets/progress-en.svg docs/assets/progress-zh.svg docs/assets/libraries-en.svg docs/assets/libraries-zh.svg
       - name: Check catalogue history snapshot is current
         run: |
           python3 scripts/export_editions.py
@@ -89,10 +91,13 @@ jobs:
       # Run every Python test, including the proof snapshot consistency checks.
       - name: Test Python tools
         if: ${{ !cancelled() }}
-        run: PYTHONPATH=tests python3 -m unittest $(cd tests && ls test_*.py | sed 's/\.py$//')
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Test front end
         if: ${{ !cancelled() }}
-        run: node --test tests/frontend/*.cjs tests/test-*.js
+        run: |
+          # The browser smoke test has its own job below.
+          GLOBIGNORE=tests/frontend/test_browser_smoke.cjs
+          node --test tests/frontend/*.cjs tests/test-*.js
 
   # Uses a runner-provided browser when available. The test skips explicitly on
   # minimal runners, so CI does not download or cache a second browser stack.
@@ -157,9 +162,14 @@ jobs:
       - name: No sorry or admit
         run: |
           set -o pipefail
-          lake build 2>&1 | tee build.log
+          # CoelestisShared is not a default target; build it explicitly so its sorry check runs.
+          { lake build && lake build CoelestisShared; } 2>&1 | tee build.log
           if grep -qE "declaration uses .sorry." build.log; then echo "sorry found"; exit 1; fi
-          if grep -rnE "^\s*axiom\s" Coelestis CoelestisStatements CoelestisTest; then echo "axiom declared"; exit 1; fi
+          axiom_status=0
+          grep -rnE "^\s*(@\[[^]]*\]\s*)?((private|protected|noncomputable|unsafe)\s+)*axiom\s" \
+            Coelestis CoelestisShared CoelestisStatements CoelestisTest || axiom_status=$?
+          if (( axiom_status == 0 )); then echo "axiom declared"; exit 1; fi
+          if (( axiom_status != 1 )); then echo "axiom check failed (grep status $axiom_status)"; exit 1; fi
       - name: Statements elaborate
         run: |
           set -o pipefail

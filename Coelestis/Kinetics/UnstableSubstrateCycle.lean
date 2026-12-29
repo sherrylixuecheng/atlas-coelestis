@@ -23,7 +23,7 @@ so one of them has positive real part, and an explicit polynomial eigenvector be
 **Not covered.** The passage from linear to nonlinear instability, the presence of a limit cycle and
 the translation of these constants into the upstream caps `(r, R)`.
 
-Catalogue id: KN-16. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: KN-16. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -78,15 +78,9 @@ theorem substrateCycle_steady :
       0 < 6 - cycleSteadyC ℝ i - cycleSteadyC ℝ (cyclePartner i)) ∧
     (∀ i, cycleSubstrateRate (cycleSteadyS ℝ) (cycleSteadyC ℝ) i = 0) ∧
       ∀ i, cycleComplexRate (cycleSteadyS ℝ) (cycleSteadyC ℝ) i = 0 := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro i
-    fin_cases i <;> norm_num [cycleSteadyS, cycleSteadyC, cyclePartner]
-  · intro i
-    fin_cases i <;> norm_num [cycleSubstrateRate, cycleBinding, cycleOn, cycleOff, cycleCat,
-      cyclePartner, cycleSteadyS, cycleSteadyC]
-  · intro i
-    fin_cases i <;> norm_num [cycleComplexRate, cycleBinding, cycleOn, cycleOff, cycleCat,
-      cyclePartner, cycleSteadyS, cycleSteadyC]
+  refine ⟨?_, ?_, ?_⟩ <;> intro i <;> fin_cases i <;>
+    norm_num [cycleSteadyS, cycleSteadyC, cycleSubstrateRate, cycleComplexRate,
+      cycleBinding, cyclePartner, cycleCat, cycleOff, cycleOn, Fin.sub_def]
 
 /-- Exact expansion of the vector field about the steady state: `cycleSubstrateLinear` and
 `cycleComplexLinear` are its first-order parts. -/
@@ -99,143 +93,79 @@ theorem substrateCycle_expansion (u v : Fin 4 → ℝ) (ε : ℝ) (i : Fin 4) :
         (fun j => cycleSteadyC ℝ j + ε * v j) i =
       ε * cycleComplexLinear u v i -
         ε ^ 2 * (cycleOn ℝ i * u i * (v i + v (cyclePartner i))) := by
-  have hFree : cycleSteadyC ℝ i + cycleSteadyC ℝ (cyclePartner i) = 5 := by
-    fin_cases i <;> norm_num [cycleSteadyC, cyclePartner]
-  have hBind : cycleOn ℝ i * cycleSteadyS ℝ i - cycleOff ℝ i * cycleSteadyC ℝ i = 1 := by
-    fin_cases i <;> norm_num [cycleOn, cycleOff, cycleSteadyS, cycleSteadyC]
-  have hCat : ∀ j, cycleCat ℝ j * cycleSteadyC ℝ j = 1 := by
-    intro j
-    fin_cases j <;> norm_num [cycleCat, cycleSteadyC]
-  have hPrev := hCat (i - 1)
-  have hHere := hCat i
-  unfold cycleSubstrateRate cycleComplexRate cycleSubstrateLinear cycleComplexLinear
-    cycleBinding cycleBindingLinear
-  beta_reduce
-  constructor
-  · linear_combination (cycleOn ℝ i * (cycleSteadyS ℝ i + ε * u i)) * hFree - hBind + hPrev
-  · linear_combination (-(cycleOn ℝ i * (cycleSteadyS ℝ i + ε * u i))) * hFree + hBind - hHere
-
-private lemma exists_quartic_root (b c d e : ℂ) :
-    ∃ z : ℂ, z ^ 4 + b * z ^ 3 + c * z ^ 2 + d * z + e = 0 := by
-  let p : Polynomial ℂ := Polynomial.X ^ 4 + Polynomial.C b * Polynomial.X ^ 3 +
-    Polynomial.C c * Polynomial.X ^ 2 + Polynomial.C d * Polynomial.X + Polynomial.C e
-  have hDeg : p.degree = 4 := by
-    simp only [p]
-    compute_degree!
-  obtain ⟨z, hz⟩ := Complex.exists_root (f := p) (by rw [hDeg]; norm_num)
-  refine ⟨z, ?_⟩
-  simpa [p, Polynomial.IsRoot] using hz
-
-private lemma exists_cubic_root (b c d : ℂ) : ∃ z : ℂ, z ^ 3 + b * z ^ 2 + c * z + d = 0 := by
-  let p : Polynomial ℂ := Polynomial.X ^ 3 + Polynomial.C b * Polynomial.X ^ 2 +
-    Polynomial.C c * Polynomial.X + Polynomial.C d
-  have hDeg : p.degree = 3 := by
-    simp only [p]
-    compute_degree!
-  obtain ⟨z, hz⟩ := Complex.exists_root (f := p) (by rw [hDeg]; norm_num)
-  refine ⟨z, ?_⟩
-  simpa [p, Polynomial.IsRoot] using hz
-
-private lemma exists_quadratic_root (b c : ℂ) : ∃ z : ℂ, z ^ 2 + b * z + c = 0 := by
-  let p : Polynomial ℂ := Polynomial.X ^ 2 + Polynomial.C b * Polynomial.X + Polynomial.C c
-  have hDeg : p.degree = 2 := by
-    simp only [p]
-    compute_degree!
-  obtain ⟨z, hz⟩ := Complex.exists_root (f := p) (by rw [hDeg]; norm_num)
-  refine ⟨z, ?_⟩
-  simpa [p, Polynomial.IsRoot] using hz
-
-private lemma quartic_factorization (b c d e : ℂ) :
-    ∃ z₁ z₂ z₃ z₄ : ℂ, b = -(z₁ + z₂ + z₃ + z₄) ∧
-      c = z₁ * z₂ + z₁ * z₃ + z₁ * z₄ + z₂ * z₃ + z₂ * z₄ + z₃ * z₄ ∧
-      d = -(z₁ * z₂ * z₃ + z₁ * z₂ * z₄ + z₁ * z₃ * z₄ + z₂ * z₃ * z₄) ∧
-      e = z₁ * z₂ * z₃ * z₄ := by
-  obtain ⟨z₁, h1⟩ := exists_quartic_root b c d e
-  obtain ⟨z₂, h2⟩ := exists_cubic_root (b + z₁) (c + z₁ * (b + z₁)) (d + z₁ * (c + z₁ * (b + z₁)))
-  obtain ⟨z₃, h3⟩ := exists_quadratic_root (b + z₁ + z₂) (c + z₁ * (b + z₁) + z₂ * (b + z₁ + z₂))
-  have hc : c = -(z₁ * (b + z₁) + z₂ * (b + z₁ + z₂) + z₃ * (b + z₁ + z₂ + z₃)) := by
-    linear_combination h3
-  have hd : d = -(z₁ * (c + z₁ * (b + z₁)) + z₂ * (c + z₁ * (b + z₁) + z₂ * (b + z₁ + z₂))) := by
-    linear_combination h2
-  have he : e = -(z₁ * (d + z₁ * (c + z₁ * (b + z₁)))) := by
-    linear_combination h1
-  refine ⟨z₁, z₂, z₃, -(b + z₁ + z₂ + z₃), by ring, ?_, ?_, ?_⟩
-  · rw [hc]; ring
-  · rw [hd, hc]; ring
-  · rw [he, hd, hc]; ring
+  fin_cases i <;> constructor <;>
+    norm_num [cycleSteadyS, cycleSteadyC, cycleSubstrateRate, cycleComplexRate,
+      cycleBinding, cyclePartner, cycleCat, cycleOff, cycleOn, cycleSubstrateLinear,
+      cycleComplexLinear, cycleBindingLinear, Fin.sub_def] <;> ring
 
 /-- A real monic quartic with negative linear and positive constant coefficient has a root with
 positive real part. -/
 theorem quartic_exists_root_re_pos (b c d e : ℝ) (hLinear : d < 0) (hConstant : 0 < e) :
     ∃ z : ℂ, 0 < z.re ∧ z ^ 4 + b * z ^ 3 + c * z ^ 2 + d * z + e = 0 := by
-  obtain ⟨z₁, z₂, z₃, z₄, hb, hc, hd, he⟩ := quartic_factorization (b : ℂ) c d e
-  have hRoot : ∀ z : ℂ, (z = z₁ ∨ z = z₂ ∨ z = z₃ ∨ z = z₄) →
-      z ^ 4 + (b : ℂ) * z ^ 3 + c * z ^ 2 + d * z + e = 0 := by
+  let p : Polynomial ℂ := Polynomial.X ^ 4 + Polynomial.C (b : ℂ) * Polynomial.X ^ 3 +
+    Polynomial.C (c : ℂ) * Polynomial.X ^ 2 + Polynomial.C (d : ℂ) * Polynomial.X +
+    Polynomial.C (e : ℂ)
+  have hEval : p.eval 0 = (e : ℂ) := by simp [p]
+  have hDerivative : p.derivative.eval 0 = (d : ℂ) := by
+    simp [p, Polynomial.derivative_mul, Polynomial.derivative_X_pow]
+  have he : (e : ℂ) ≠ 0 := by exact_mod_cast hConstant.ne'
+  have hSplit : p.Splits := IsAlgClosed.splits _
+  have hSum := hSplit.eval_derivative_div_eval_of_ne_zero (x := (0 : ℂ)) (hEval.symm ▸ he)
+  rw [hEval, hDerivative] at hSum
+  by_contra! h
+  have hRoots : ∀ z ∈ p.roots, z.re ≤ 0 := by
     intro z hz
-    rw [hb, hc, hd, he]
-    rcases hz with rfl | rfl | rfl | rfl <;> ring
-  by_contra hNone
-  have hNonpos : ∀ z : ℂ, (z = z₁ ∨ z = z₂ ∨ z = z₃ ∨ z = z₄) → z.re ≤ 0 := by
-    intro z hz
-    by_contra hPos
-    exact hNone ⟨z, not_le.mp hPos, hRoot z hz⟩
-  have he0 : z₁ * z₂ * z₃ * z₄ ≠ 0 := by
-    rw [← he]
-    exact_mod_cast hConstant.ne'
-  have n4 : z₄ ≠ 0 := right_ne_zero_of_mul he0
-  have h123 : z₁ * z₂ * z₃ ≠ 0 := left_ne_zero_of_mul he0
-  have n3 : z₃ ≠ 0 := right_ne_zero_of_mul h123
-  have h12 : z₁ * z₂ ≠ 0 := left_ne_zero_of_mul h123
-  have n2 : z₂ ≠ 0 := right_ne_zero_of_mul h12
-  have n1 : z₁ ≠ 0 := left_ne_zero_of_mul h12
-  have hSum : z₁⁻¹ + z₂⁻¹ + z₃⁻¹ + z₄⁻¹ = ((-d / e : ℝ) : ℂ) := by
-    push_cast
-    rw [hd, he]
-    field_simp
-    ring
-  have hInv : ∀ z : ℂ, z.re ≤ 0 → (z⁻¹).re ≤ 0 := by
-    intro z hz
-    rw [Complex.inv_re]
-    exact div_nonpos_of_nonpos_of_nonneg hz (Complex.normSq_nonneg z)
-  have hRe := congrArg Complex.re hSum
-  simp only [Complex.add_re, Complex.ofReal_re] at hRe
-  have hPosQ : 0 < -d / e := div_pos (neg_pos.mpr hLinear) hConstant
-  have i1 := hInv z₁ (hNonpos z₁ (Or.inl rfl))
-  have i2 := hInv z₂ (hNonpos z₂ (Or.inr (Or.inl rfl)))
-  have i3 := hInv z₃ (hNonpos z₃ (Or.inr (Or.inr (Or.inl rfl))))
-  have i4 := hInv z₄ (hNonpos z₄ (Or.inr (Or.inr (Or.inr rfl))))
-  linarith
+    have hz' := Polynomial.isRoot_of_mem_roots hz
+    simp only [Polynomial.IsRoot.def, p, Polynomial.eval_add, Polynomial.eval_mul,
+      Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C] at hz'
+    exact le_of_not_gt (fun hpos => h z hpos hz')
+  have hSumReal := congrArg Complex.re hSum
+  change ((d : ℂ) / (e : ℂ)).re = Complex.reCLM.toAddMonoidHom
+    (p.roots.map fun z => 1 / (0 - z)).sum at hSumReal
+  rw [map_multiset_sum, Multiset.map_map] at hSumReal
+  have hNonneg : 0 ≤ (p.roots.map fun z => (1 / ((0 : ℂ) - z)).re).sum := by
+    apply Multiset.sum_nonneg
+    intro w hw
+    obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.mp hw
+    rw [Complex.div_re]
+    simp only [Complex.one_re, Complex.one_im, Complex.sub_re, Complex.zero_re,
+      one_mul, zero_mul, add_zero, zero_sub, Complex.neg_re, zero_div]
+    exact div_nonneg (neg_nonneg.mpr (hRoots z hz)) (Complex.normSq_nonneg _)
+  change ((d : ℂ) / (e : ℂ)).re = _ at hSumReal
+  rw [← Complex.ofReal_div, Complex.ofReal_re] at hSumReal
+  exact (div_neg_of_neg_of_pos hLinear hConstant).not_ge (hSumReal.symm ▸ hNonneg)
 
 /-- The linearized eight-variable mass-action system has a growing eigenmode. -/
 theorem substrateCycle_unstable_mode :
     ∃ (s : ℂ) (u v : Fin 4 → ℂ), 0 < s.re ∧ v ≠ 0 ∧
       (∀ i, cycleSubstrateLinear u v i = s * u i) ∧
       ∀ i, cycleComplexLinear u v i = s * v i := by
-  obtain ⟨s, hs, hRoot⟩ := quartic_exists_root_re_pos (117 / 4) (607 / 4) (-(11 / 2)) 2
+  obtain ⟨s, hs, hp⟩ := quartic_exists_root_re_pos (117 / 4) (607 / 4) (-11 / 2) 2
     (by norm_num) (by norm_num)
-  push_cast at hRoot
-  let p : ℂ := -(5 * s + 4)
-  let q : ℂ := s ^ 2 + 41 / 4 * s + 1
-  let x : ℂ := ((s + 25 / 4) * p + 5 * q) / 4
-  let y : ℂ := 9 * p + (s + 18) * q
-  refine ⟨s, ![x, y, -x, -y], ![p, q, -p, -q], hs, ?_, ?_, ?_⟩
-  · intro hZero
-    have h0 : p = 0 := by simpa using congrFun hZero 0
-    have hRe := congrArg Complex.re h0
-    simp [p] at hRe
+  let v₀ : ℂ := 5 * s + 4
+  let v₁ : ℂ := -(s ^ 2 + (41 / 4) * s + 1)
+  let u₀ : ℂ := ((s + 25 / 4) * v₀ + 5 * v₁) / 4
+  let u₁ : ℂ := (s + 18) * v₁ + 9 * v₀
+  let u : Fin 4 → ℂ := ![u₀, u₁, -u₀, -u₁]
+  let v : Fin 4 → ℂ := ![v₀, v₁, -v₀, -v₁]
+  have hPolynomial : s ^ 4 + (117 / 4) * s ^ 3 + (607 / 4) * s ^ 2 - (11 / 2) * s + 2 = 0 := by
+    push_cast at hp
+    linear_combination hp
+  refine ⟨s, u, v, hs, ?_, ?_, ?_⟩
+  · intro h
+    have h₀ := congrArg (fun w : Fin 4 → ℂ => (w 0).re) h
+    simp [v, v₀, Complex.add_re, Complex.mul_re] at h₀
     linarith
   · intro i
-    fin_cases i <;>
-      simp [cycleSubstrateLinear, cycleBindingLinear, cycleOn, cycleOff, cycleCat, cyclePartner,
-        cycleSteadyS, x, y, p, q] <;>
-      first
-        | ring
-        | linear_combination hRoot
-        | linear_combination -hRoot
+    fin_cases i <;> norm_num [cycleSubstrateLinear, cycleBindingLinear,
+      cycleOn, cycleOff, cycleCat, cyclePartner, cycleSteadyS, Fin.sub_def,
+      u, v, u₀, u₁, v₀, v₁] <;> first
+      | (ring; done)
+      | linear_combination hPolynomial
+      | linear_combination -hPolynomial
   · intro i
-    fin_cases i <;>
-      simp [cycleComplexLinear, cycleBindingLinear, cycleOn, cycleOff, cycleCat, cyclePartner,
-        cycleSteadyS, x, y, p, q] <;>
-      ring
+    fin_cases i <;> norm_num [cycleComplexLinear, cycleBindingLinear,
+      cycleOn, cycleOff, cycleCat, cyclePartner, cycleSteadyS,
+      u, v, u₀, u₁, v₀, v₁] <;> ring
 
 end Coelestis.Kinetics

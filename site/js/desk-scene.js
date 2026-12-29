@@ -16,7 +16,7 @@ window.DeskScene = (() => {
     ['sands','沙漏 · 按年播放','Hourglass · Play by year',903,247,'M865 187H944V310H865Z']
   ];
   function render(root, {api, star, open, select, tr}) {
-    const esc = value => Atlas.escape(String(value ?? ''));
+    const esc = Atlas.escape;
     const excerpt=note=>note?.text ? note.text.slice(0,220)+(note.text.length>220?'…':'') : tr('这一页等待你的思索。','This page awaits your thoughts.');
     const kind=note=>note?.type || (note?.question ? tr('存疑待查','Open question') : '');
     const {recent:trail,note,disconnect}=Library.journalView(star?.id,current=>{

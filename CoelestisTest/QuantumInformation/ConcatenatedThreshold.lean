@@ -65,4 +65,23 @@ example (p : ℝ) : faultWeight 3 p 1 allFaults = p ^ 3 := by
 example : failureProb 3 (1 / 10) majority3 0 = 1 / 10 :=
   failureProb_zero 3 (1 / 10) majority3
 
+/-- Five votes correct two failures, and the sufficient bound is ten times the
+square of the leaf fault probability. -/
+example : Tendsto (fun k => failureProb 5 (1 / 10) (majorityFailure 5) k) atTop (𝓝 0) := by
+  refine threshold_failure_tendsto_zero_general (t := 2) (by norm_num) (by norm_num)
+    (by decide) _ (majorityFailure_corrects 2) ?_
+  rw [show Nat.choose 5 3 = 10 by decide]
+  norm_num
+
+example : blockFails 5 (majorityFailure 5) 1 (fun i => decide (i.val < 2)) = false := by decide
+
+example : blockFails 5 (majorityFailure 5) 1 (fun i => decide (i.val < 3)) = true := by decide
+
+/-- A unary tree with a decoder that always succeeds has zero counting coefficient. -/
+example : Tendsto (fun k => failureProb 1 1 (fun _ => false) k) atTop (𝓝 0) := by
+  apply threshold_failure_tendsto_zero_general (t := 2) zero_le_one le_rfl (by decide)
+  · simp
+  · rw [show Nat.choose 1 3 = 0 by decide]
+    norm_num
+
 end Coelestis.QuantumInformation.Test

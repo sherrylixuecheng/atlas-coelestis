@@ -1,6 +1,9 @@
 import Coelestis.SpecialRelativity.SpinLorentzContinuity
+
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+
 import Mathlib.Topology.Order.IntermediateValue
+
 import Mathlib.Tactic
 
 /-!
@@ -16,7 +19,7 @@ group carries its subspace topology. Proof sketch: a section `s` composed with t
 `0` and `2π`.
 Not covered: the covering-map property and simple connectivity of `SL(2,ℂ)`, which are proved on
 paper in the accompanying note.
-Catalogue id: SR-14. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: SR-14. Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -34,105 +37,103 @@ def axialSpinRotation (θ : ℝ) : SL(2, ℂ) :=
     rw [Matrix.det_fin_two_of, ← Complex.exp_add]
     simp⟩
 
+set_option maxHeartbeats 2000000 in
 /-- The rotation path in the restricted Lorentz group is continuous. -/
 theorem axialRotation_continuous :
     Continuous fun θ : ℝ => toRestrictedLorentzGroup (axialSpinRotation θ) := by
-  have hAngle : Continuous fun θ : ℝ => ((θ / 2 : ℝ) : ℂ) * Complex.I :=
-    (Complex.continuous_ofReal.comp (continuous_id.div_const 2)).mul continuous_const
-  have hMatrix : Continuous fun θ : ℝ => (axialSpinRotation θ).1 := by
-    apply continuous_pi
-    intro i
-    apply continuous_pi
-    intro j
-    fin_cases i <;> fin_cases j
-    · exact Complex.continuous_exp.comp hAngle
-    · exact continuous_const
-    · exact continuous_const
-    · exact Complex.continuous_exp.comp hAngle.neg
   letI : TopologicalSpace SL(2, ℂ) :=
     TopologicalSpace.induced (fun M : SL(2, ℂ) => M.1) inferInstance
-  exact spin_lorentz_map_continuous.comp (continuous_induced_rng.mpr hMatrix)
+  have hLift : Continuous axialSpinRotation := by
+    apply continuous_induced_rng.mpr
+    change Continuous (fun θ => (axialSpinRotation θ).1)
+    apply continuous_matrix
+    intro i j
+    fin_cases i <;> fin_cases j
+    · change Continuous (fun θ : ℝ => Complex.exp (((θ / 2 : ℝ) : ℂ) * Complex.I))
+      fun_prop
+    · exact continuous_const
+    · exact continuous_const
+    · change Continuous (fun θ : ℝ => Complex.exp (-(((θ / 2 : ℝ) : ℂ) * Complex.I)))
+      fun_prop
+  exact spin_lorentz_map_continuous.comp hLift
 
 /-- Two spin matrices with the same Lorentz image agree up to sign. -/
 theorem spin_eq_or_eq_neg_of_same_image {M N : SL(2, ℂ)}
     (hImage : toRestrictedLorentzGroup M = toRestrictedLorentzGroup N) :
     M.1 = N.1 ∨ M.1 = -N.1 := by
+  have hImage' : toLorentzGroup M = toLorentzGroup N := congrArg Subtype.val hImage
   have hKernel : toLorentzGroup (M * N⁻¹) = 1 := by
-    have h : toLorentzGroup M = toLorentzGroup N := congrArg Subtype.val hImage
-    rw [map_mul, map_inv, h, mul_inv_cancel]
-  have hProduct : (M * N⁻¹).1 * N.1 = M.1 := by
-    have h : M * N⁻¹ * N = M := inv_mul_cancel_right M N
-    exact congrArg Subtype.val h
-  rcases (toLorentzGroup_eq_one_iff _).mp hKernel with h | h
+    simp [hImage']
+  have hProduct : ((M * N⁻¹).1 : Matrix (Fin 2) (Fin 2) ℂ) * N.1 = M.1 :=
+    congrArg Subtype.val (inv_mul_cancel_right M N)
+  rcases (toLorentzGroup_eq_one_iff _).mp hKernel with hPlus | hMinus
   · left
-    rw [← hProduct, h, Matrix.one_mul]
+    simpa only [hPlus, Matrix.one_mul] using hProduct.symm
   · right
-    rw [← hProduct, h, Matrix.neg_mul, Matrix.one_mul]
+    simpa only [hMinus, Matrix.neg_mul, Matrix.one_mul] using hProduct.symm
 
 /-- The full turn has the same Lorentz image as the identity. -/
 theorem axialRotation_full_turn :
     toRestrictedLorentzGroup (axialSpinRotation (2 * Real.pi)) =
       toRestrictedLorentzGroup (axialSpinRotation 0) := by
-  have hNeg : (axialSpinRotation (2 * Real.pi)).1 = -1 := by
-    have hAngle : ((2 * Real.pi / 2 : ℝ) : ℂ) * Complex.I = Real.pi * Complex.I := by
-      push_cast
-      ring
+  have hZero : (axialSpinRotation 0).1 = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [axialSpinRotation, hAngle, Complex.exp_neg, Complex.exp_pi_mul_I]
-  have hOne : (axialSpinRotation 0).1 = 1 := by
+      norm_num [axialSpinRotation, Matrix.one_apply]
+  have hTurn : (axialSpinRotation (2 * Real.pi)).1 = -1 := by
+    have hHalf : (2 * Real.pi) / 2 = Real.pi := by ring
+    have hExpNegative : Complex.exp (-((Real.pi : ℂ) * Complex.I)) = -1 := by
+      rw [Complex.exp_neg, Complex.exp_pi_mul_I]
+      norm_num
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [axialSpinRotation]
+    fin_cases i <;> fin_cases j <;>
+      simp [axialSpinRotation, hHalf, Matrix.one_apply, Complex.exp_pi_mul_I, hExpNegative]
   apply Subtype.ext
-  exact ((toLorentzGroup_eq_one_iff _).mpr (Or.inr hNeg)).trans
-    ((toLorentzGroup_eq_one_iff _).mpr (Or.inl hOne)).symm
+  exact ((toLorentzGroup_eq_one_iff _).mpr (Or.inr hTurn)).trans
+    (((toLorentzGroup_eq_one_iff _).mpr (Or.inl hZero)).symm)
 
 /-- There is no continuous choice of spin matrix on the restricted Lorentz group. -/
 theorem no_continuous_spin_section :
     ¬ ∃ s : LorentzGroup.restricted 3 → SL(2, ℂ),
       Continuous (fun Λ => (s Λ).1) ∧ ∀ Λ, toRestrictedLorentzGroup (s Λ) = Λ := by
   rintro ⟨s, hCont, hSection⟩
-  let σ : ℝ → ℝ := fun θ =>
-    ((s (toRestrictedLorentzGroup (axialSpinRotation θ))).1 0 0 *
-      Complex.exp (-(((θ / 2 : ℝ) : ℂ) * Complex.I))).re
-  have hAngle : Continuous fun θ : ℝ => -(((θ / 2 : ℝ) : ℂ) * Complex.I) :=
-    ((Complex.continuous_ofReal.comp (continuous_id.div_const 2)).mul continuous_const).neg
-  have hσ : Continuous σ := by
-    have hPath := hCont.comp axialRotation_continuous
-    have hEntry : Continuous fun θ : ℝ =>
-        (s (toRestrictedLorentzGroup (axialSpinRotation θ))).1 0 0 :=
-      (continuous_apply 0).comp ((continuous_apply 0).comp hPath)
-    exact Complex.continuous_re.comp (hEntry.mul (Complex.continuous_exp.comp hAngle))
-  have hSign (θ : ℝ) : σ θ = 1 ∨ σ θ = -1 := by
-    have hPhase : Complex.exp (((θ / 2 : ℝ) : ℂ) * Complex.I) *
-        Complex.exp (-(((θ / 2 : ℝ) : ℂ) * Complex.I)) = 1 := by
-      rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
-    have hEntry : (axialSpinRotation θ).1 0 0 = Complex.exp (((θ / 2 : ℝ) : ℂ) * Complex.I) := rfl
-    rcases spin_eq_or_eq_neg_of_same_image (hSection _) with h | h
+  let liftValue (θ : ℝ) := Complex.exp (((θ / 2 : ℝ) : ℂ) * Complex.I)
+  let picked (θ : ℝ) := (s (toRestrictedLorentzGroup (axialSpinRotation θ))).1 0 0
+  let sign (θ : ℝ) := (picked θ / liftValue θ).re
+  have hLift : Continuous liftValue := by unfold liftValue; fun_prop
+  have hPick : Continuous picked := by
+    unfold picked
+    exact ((hCont.comp axialRotation_continuous).matrix_elem 0 0)
+  have hSign : Continuous sign :=
+    Complex.continuous_re.comp (hPick.div hLift (fun _ => Complex.exp_ne_zero _))
+  have hLiftNonzero (θ : ℝ) : liftValue θ ≠ 0 := Complex.exp_ne_zero _
+  have hValues (θ : ℝ) : sign θ = 1 ∨ sign θ = -1 := by
+    rcases spin_eq_or_eq_neg_of_same_image (hSection (toRestrictedLorentzGroup (axialSpinRotation θ))) with h | h
     · left
-      change ((s (toRestrictedLorentzGroup (axialSpinRotation θ))).1 0 0 * _).re = 1
-      rw [h, hEntry, hPhase, Complex.one_re]
+      have hEntry : picked θ = liftValue θ :=
+        congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
+      simp [sign, hEntry, div_self (hLiftNonzero θ)]
     · right
-      change ((s (toRestrictedLorentzGroup (axialSpinRotation θ))).1 0 0 * _).re = -1
-      rw [h, Matrix.neg_apply, hEntry, neg_mul, hPhase, Complex.neg_re, Complex.one_re]
-  have hFlip : σ (2 * Real.pi) = -σ 0 := by
-    have hEnd : Complex.exp (-(((2 * Real.pi / 2 : ℝ) : ℂ) * Complex.I)) = -1 := by
-      rw [show ((2 * Real.pi / 2 : ℝ) : ℂ) * Complex.I = Real.pi * Complex.I by
-        push_cast
-        ring, Complex.exp_neg, Complex.exp_pi_mul_I]
-      norm_num
-    have hStart : Complex.exp (-(((0 / 2 : ℝ) : ℂ) * Complex.I)) = 1 := by simp
-    change (_ * Complex.exp (-(((2 * Real.pi / 2 : ℝ) : ℂ) * Complex.I))).re =
-      -(_ * Complex.exp (-(((0 / 2 : ℝ) : ℂ) * Complex.I))).re
-    rw [axialRotation_full_turn, hEnd, hStart, mul_neg, mul_one, Complex.neg_re]
-  have hZero : ∃ θ, σ θ = 0 := by
-    rcases hSign 0 with h | h
-    · exact mem_range_of_exists_le_of_exists_ge hσ
-        ⟨2 * Real.pi, by rw [hFlip, h]; norm_num⟩ ⟨0, by rw [h]; norm_num⟩
-    · exact mem_range_of_exists_le_of_exists_ge hσ
-        ⟨0, by rw [h]; norm_num⟩ ⟨2 * Real.pi, by rw [hFlip, h]; norm_num⟩
-  obtain ⟨θ, hθ⟩ := hZero
-  rcases hSign θ with h | h <;> rw [hθ] at h <;> norm_num at h
+      have hEntry : picked θ = -liftValue θ :=
+        congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
+      simp [sign, hEntry, neg_div, div_self (hLiftNonzero θ)]
+  have hPickSame : picked (2 * Real.pi) = picked 0 := by
+    unfold picked
+    rw [axialRotation_full_turn]
+  have hEndpoints : sign (2 * Real.pi) = -sign 0 := by
+    have hHalf : (2 * Real.pi) / 2 = Real.pi := by ring
+    simp [sign, hPickSame, liftValue, hHalf, Complex.exp_pi_mul_I, div_neg_eq_neg_div]
+  have hNoZero (θ : ℝ) : sign θ ≠ 0 := by
+    intro h
+    have := hValues θ
+    norm_num [h] at this
+  rcases hValues 0 with h | h
+  · obtain ⟨θ, hθ⟩ := intermediate_value_univ (2 * Real.pi) 0 hSign
+      (show 0 ∈ Set.Icc (sign (2 * Real.pi)) (sign 0) by rw [hEndpoints, h]; norm_num)
+    exact hNoZero θ hθ
+  · obtain ⟨θ, hθ⟩ := intermediate_value_univ 0 (2 * Real.pi) hSign
+      (show 0 ∈ Set.Icc (sign 0) (sign (2 * Real.pi)) by rw [hEndpoints, h]; norm_num)
+    exact hNoZero θ hθ
 
 end
 

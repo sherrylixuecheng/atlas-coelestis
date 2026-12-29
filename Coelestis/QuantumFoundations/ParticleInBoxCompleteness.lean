@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.QuantumFoundations.ParticleInBox
 import PDE.Analysis.Fourier.SineSeries.IntervalRestriction
 import PDE.Analysis.MeasureTheory.LpNorm

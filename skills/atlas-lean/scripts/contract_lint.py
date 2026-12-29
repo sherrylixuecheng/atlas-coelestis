@@ -44,30 +44,28 @@ INSTANCE = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputabl
 
 
 def strip_comments(src):
-    """Blank out nested comments and string contents, keeping line boundaries."""
+    """Preserve line boundaries and strings while skipping nested Lean comments."""
     out, depth, i = [], 0, 0
+    token = re.compile(r'--[^\n]*|"(?:\\.|[^"\\\n])*"|[^/"-]+|.')
     while i < len(src):
         if src.startswith("/-", i):
             depth += 1
+            out.append(" ")
             i += 2
         elif depth and src.startswith("-/", i):
             depth -= 1
             i += 2
         elif depth:
-            out.append("\n" if src[i] == "\n" else " ")
+            if src[i] == "\n":
+                out.append("\n")
             i += 1
-        elif src.startswith("--", i):
-            j = src.find("\n", i)
-            i = len(src) if j < 0 else j
-        elif src[i] == '"':
-            j = i + 1
-            while j < len(src) and src[j] not in '"\n':
-                j += 2 if src[j] == "\\" else 1
-            out.append('""')
-            i = j + 1
         else:
-            out.append(src[i])
-            i += 1
+            m = token.match(src, i)
+            if not m[0].startswith("--"):
+                out.append(m[0])
+            i = m.end()
+    if depth:
+        raise ValueError("unclosed block comment")
     return "".join(out)
 
 

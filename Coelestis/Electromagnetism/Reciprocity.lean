@@ -268,17 +268,24 @@ lemma continuous_kirchhoffGreenNormalDeriv (k : ℝ) {z : ℝ} (hz : 0 < z) (x :
   refine Continuous.mul (Continuous.mul ?_ hG) (Continuous.div (by fun_prop) (by fun_prop) hne)
   exact Continuous.sub (by fun_prop) (Continuous.div (by fun_prop) (by fun_prop) hne)
 
-/-- EL-22.6 · For an observation point in front of the screen (`z > 0`) and integrable boundary
-data `U`, `dU`, the Kirchhoff integrand is integrable over the whole plane. -/
-theorem integrable_kirchhoffIntegrand (k : ℝ) {z : ℝ} (hz : 0 < z) (U dU : ScreenPlane → ℂ)
-    (x : ScreenPlane) (hU : Integrable U) (hdU : Integrable dU) :
-    Integrable (kirchhoffIntegrand k z U dU x) := by
+/-- The uniform kernel bounds give integrability against any measure on the screen plane. -/
+lemma integrable_kirchhoffIntegrand_of_measure {μ : Measure ScreenPlane}
+    (k : ℝ) {z : ℝ} (hz : 0 < z) (U dU : ScreenPlane → ℂ) (x : ScreenPlane)
+    (hU : Integrable U μ) (hdU : Integrable dU μ) :
+    Integrable (kirchhoffIntegrand k z U dU x) μ := by
   unfold kirchhoffIntegrand
   refine Integrable.sub ?_ ?_
   · exact hU.mul_bdd (continuous_kirchhoffGreenNormalDeriv k hz x).aestronglyMeasurable
       (Filter.Eventually.of_forall (norm_kirchhoffGreenNormalDeriv_le hz x))
   · exact hdU.bdd_mul (continuous_kirchhoffGreen k hz x).aestronglyMeasurable
       (Filter.Eventually.of_forall (norm_kirchhoffGreen_le hz x))
+
+/-- EL-22.6 · For an observation point in front of the screen (`z > 0`) and integrable boundary
+data `U`, `dU`, the Kirchhoff integrand is integrable over the whole plane. -/
+theorem integrable_kirchhoffIntegrand (k : ℝ) {z : ℝ} (hz : 0 < z) (U dU : ScreenPlane → ℂ)
+    (x : ScreenPlane) (hU : Integrable U) (hdU : Integrable dU) :
+    Integrable (kirchhoffIntegrand k z U dU x) := by
+  exact integrable_kirchhoffIntegrand_of_measure k hz U dU x hU hdU
 
 /-- EL-22.7 · Babinet's principle for integrable incident data: for `z > 0`, any measurable
 aperture `A` and integrable `U`, `dU`, the Kirchhoff fields of `A` and of its complement sum to the

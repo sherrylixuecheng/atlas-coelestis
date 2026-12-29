@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.PhaseTransformations.CahnHilliardEnergy
 import Coelestis.Microstructure.KohnOttoAveragedCoarsening
 

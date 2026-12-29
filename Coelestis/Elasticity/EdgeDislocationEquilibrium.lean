@@ -385,4 +385,159 @@ theorem edgeDislocation_assembly (μ b ν : ℝ) (hμ : 0 < μ) (hν : ν < 1 / 
   have h := edgeAiry_stress (μ * b / (2 * Real.pi * (1 - ν))) r θ hr
   simpa only [neg_mul] using h
 
+/-! ## Single-cut Volterra displacement (EA-20, EA-55) -/
+
+/-- σxx from isotropic Hooke's law (Lamé constant 2μν/(1 − 2ν)) applied to the
+displacement gradient of the Volterra displacement. -/
+noncomputable def edgeHookeStressXX_singleCut (μ b ν x y : ℝ) : ℝ :=
+  2 * μ * deriv (fun s => edgeDisplacementX_singleCut b ν s y) x +
+    2 * μ * ν / (1 - 2 * ν) *
+      (deriv (fun s => edgeDisplacementX_singleCut b ν s y) x + deriv (edgeDisplacementY b ν x) y)
+
+/-- σyy from Hooke's law applied to the Volterra displacement. -/
+noncomputable def edgeHookeStressYY_singleCut (μ b ν x y : ℝ) : ℝ :=
+  2 * μ * deriv (edgeDisplacementY b ν x) y +
+    2 * μ * ν / (1 - 2 * ν) *
+      (deriv (fun s => edgeDisplacementX_singleCut b ν s y) x + deriv (edgeDisplacementY b ν x) y)
+
+/-- σxy = 2μ εxy from Hooke's law applied to the Volterra displacement. -/
+noncomputable def edgeHookeStressXY_singleCut (μ b ν x y : ℝ) : ℝ :=
+  2 * μ * ((deriv (edgeDisplacementX_singleCut b ν x) y +
+    deriv (fun s => edgeDisplacementY b ν s y) x) / 2)
+
+/-- Out-of-plane σzz = λ (εxx + εyy) required by plane strain. -/
+noncomputable def edgeHookeStressZZ_singleCut (μ b ν x y : ℝ) : ℝ :=
+  2 * μ * ν / (1 - 2 * ν) *
+    (deriv (fun s => edgeDisplacementX_singleCut b ν s y) x + deriv (edgeDisplacementY b ν x) y)
+
+/-- Restatement of `edge_displacement_Hooke_stress_singleCut` with named stress components. -/
+theorem edgeHookeStress_eq_singleCut (μ b ν x y : ℝ) (hcut : 0 < x ∨ y ≠ 0) (hν : ν < 1 / 2) :
+    edgeHookeStressXX_singleCut μ b ν x y = edgeStressXX (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+      edgeHookeStressYY_singleCut μ b ν x y = edgeStressYY (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+      edgeHookeStressXY_singleCut μ b ν x y = edgeStressXY (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+      edgeHookeStressZZ_singleCut μ b ν x y =
+        -2 * ν * (μ * b / (2 * Real.pi * (1 - ν))) * y / (x ^ 2 + y ^ 2) :=
+  edge_displacement_Hooke_stress_singleCut μ b ν x y hcut hν
+
+/-- The Hooke stress of the Volterra displacement is in equilibrium off the cut. -/
+theorem edgeHookeStress_equilibrium_singleCut (μ b ν x y : ℝ) (hcut : 0 < x ∨ y ≠ 0)
+    (hν : ν < 1 / 2) :
+    deriv (fun s => edgeHookeStressXX_singleCut μ b ν s y) x +
+        deriv (fun t => edgeHookeStressXY_singleCut μ b ν x t) y = 0 ∧
+      deriv (fun s => edgeHookeStressXY_singleCut μ b ν s y) x +
+        deriv (fun t => edgeHookeStressYY_singleCut μ b ν x t) y = 0 := by
+  have hS : ∀ᶠ s in 𝓝 x, 0 < s ∨ y ≠ 0 := by
+    rcases hcut with h | h
+    · exact (lt_mem_nhds h).mono fun s hs => Or.inl hs
+    · exact Eventually.of_forall fun _ => Or.inr h
+  have hT : ∀ᶠ t in 𝓝 y, 0 < x ∨ t ≠ 0 := by
+    by_cases h : 0 < x
+    · exact Eventually.of_forall fun _ => Or.inl h
+    · exact (eventually_ne_nhds (hcut.resolve_left h)).mono fun t ht => Or.inr ht
+  have hXX : (fun s => edgeHookeStressXX_singleCut μ b ν s y) =ᶠ[𝓝 x]
+      fun s => edgeStressXX (μ * b / (2 * Real.pi * (1 - ν))) s y :=
+    hS.mono fun s hs => (edgeHookeStress_eq_singleCut μ b ν s y hs hν).1
+  have hXYx : (fun s => edgeHookeStressXY_singleCut μ b ν s y) =ᶠ[𝓝 x]
+      fun s => edgeStressXY (μ * b / (2 * Real.pi * (1 - ν))) s y :=
+    hS.mono fun s hs => (edgeHookeStress_eq_singleCut μ b ν s y hs hν).2.2.1
+  have hXYy : (fun t => edgeHookeStressXY_singleCut μ b ν x t) =ᶠ[𝓝 y]
+      fun t => edgeStressXY (μ * b / (2 * Real.pi * (1 - ν))) x t :=
+    hT.mono fun t ht => (edgeHookeStress_eq_singleCut μ b ν x t ht hν).2.2.1
+  have hYY : (fun t => edgeHookeStressYY_singleCut μ b ν x t) =ᶠ[𝓝 y]
+      fun t => edgeStressYY (μ * b / (2 * Real.pi * (1 - ν))) x t :=
+    hT.mono fun t ht => (edgeHookeStress_eq_singleCut μ b ν x t ht hν).2.1
+  rw [hXX.deriv_eq, hXYx.deriv_eq, hXYy.deriv_eq, hYY.deriv_eq]
+  refine edgeStress_equilibrium _ x y ?_
+  rintro ⟨⟩
+  rcases hcut with h | h
+  · exact lt_irrefl _ h
+  · exact h rfl
+
+/-- EA-20 in the reading fixed on 2026-12-18: the classical explicit field of a
+straight edge dislocation satisfies the Burgers displacement jump, Hooke's law,
+the Airy representation, equilibrium off the core and the logarithmic line energy. -/
+theorem edgeDislocation_assembly_singleCut (μ b ν : ℝ) (hμ : 0 < μ) (hν : ν < 1 / 2) :
+    -- Burgers displacement jump across the cut on the negative x-axis
+    (∀ x : ℝ, x < 0 →
+      Tendsto (edgeDisplacementX_singleCut b ν x) (𝓝[>] 0) (𝓝 (b / 2)) ∧
+        Tendsto (edgeDisplacementX_singleCut b ν x) (𝓝[<] 0) (𝓝 (-b / 2)) ∧
+        ContinuousAt (edgeDisplacementY b ν x) 0) ∧
+    -- off the cut the displacement is continuous (no jump across the positive x-axis)
+    (∀ x y : ℝ, 0 < x ∨ y ≠ 0 →
+      ContinuousAt (fun p : ℝ × ℝ => edgeDisplacementX_singleCut b ν p.1 p.2) (x, y) ∧
+        ContinuousAt (fun p : ℝ × ℝ => edgeDisplacementY b ν p.1 p.2) (x, y)) ∧
+    -- Hooke's law applied to the displacement gives the classical stress off the cut
+    (∀ x y : ℝ, 0 < x ∨ y ≠ 0 →
+      edgeHookeStressXX_singleCut μ b ν x y = edgeStressXX (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+        edgeHookeStressYY_singleCut μ b ν x y = edgeStressYY (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+        edgeHookeStressXY_singleCut μ b ν x y = edgeStressXY (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+        edgeHookeStressZZ_singleCut μ b ν x y =
+          -2 * ν * (μ * b / (2 * Real.pi * (1 - ν))) * y / (x ^ 2 + y ^ 2)) ∧
+    -- the classical stress is the Airy stress of -(C/2) y log(x² + y²) off the core
+    (∀ x y : ℝ, (x, y) ≠ (0, 0) →
+      deriv (deriv (fun t => edgeAiryXY (μ * b / (2 * Real.pi * (1 - ν))) x t)) y =
+          edgeStressXX (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+        deriv (deriv (fun s => edgeAiryXY (μ * b / (2 * Real.pi * (1 - ν))) s y)) x =
+          edgeStressYY (μ * b / (2 * Real.pi * (1 - ν))) x y ∧
+        -deriv (fun t => deriv (fun s => edgeAiryXY (μ * b / (2 * Real.pi * (1 - ν))) s t) x) y =
+          edgeStressXY (μ * b / (2 * Real.pi * (1 - ν))) x y) ∧
+    -- in polar coordinates: the same Airy function, its polar stresses, and the rotated field
+    (∀ r θ : ℝ, 0 < r →
+      edgeAiryXY (μ * b / (2 * Real.pi * (1 - ν))) (r * Real.cos θ) (r * Real.sin θ) =
+          edgeAiry (μ * b / (2 * Real.pi * (1 - ν))) r θ ∧
+        (deriv (fun s => edgeAiry (μ * b / (2 * Real.pi * (1 - ν))) s θ) r / r +
+              deriv (deriv (edgeAiry (μ * b / (2 * Real.pi * (1 - ν))) r)) θ / r ^ 2 =
+            -(μ * b / (2 * Real.pi * (1 - ν))) * Real.sin θ / r ∧
+          deriv (deriv (fun s => edgeAiry (μ * b / (2 * Real.pi * (1 - ν))) s θ)) r =
+            -(μ * b / (2 * Real.pi * (1 - ν))) * Real.sin θ / r ∧
+          -deriv (fun s => deriv (edgeAiry (μ * b / (2 * Real.pi * (1 - ν))) s) θ / s) r =
+            μ * b / (2 * Real.pi * (1 - ν)) * Real.cos θ / r) ∧
+        (Real.cos θ ^ 2 * edgeStressXX (μ * b / (2 * Real.pi * (1 - ν)))
+                (r * Real.cos θ) (r * Real.sin θ) +
+              Real.sin θ ^ 2 * edgeStressYY (μ * b / (2 * Real.pi * (1 - ν)))
+                (r * Real.cos θ) (r * Real.sin θ) +
+              2 * Real.sin θ * Real.cos θ * edgeStressXY (μ * b / (2 * Real.pi * (1 - ν)))
+                (r * Real.cos θ) (r * Real.sin θ) =
+            -(μ * b / (2 * Real.pi * (1 - ν))) * Real.sin θ / r ∧
+          Real.sin θ ^ 2 * edgeStressXX (μ * b / (2 * Real.pi * (1 - ν)))
+                (r * Real.cos θ) (r * Real.sin θ) +
+              Real.cos θ ^ 2 * edgeStressYY (μ * b / (2 * Real.pi * (1 - ν)))
+                (r * Real.cos θ) (r * Real.sin θ) -
+              2 * Real.sin θ * Real.cos θ * edgeStressXY (μ * b / (2 * Real.pi * (1 - ν)))
+                (r * Real.cos θ) (r * Real.sin θ) =
+            -(μ * b / (2 * Real.pi * (1 - ν))) * Real.sin θ / r ∧
+          (edgeStressYY (μ * b / (2 * Real.pi * (1 - ν))) (r * Real.cos θ) (r * Real.sin θ) -
+                edgeStressXX (μ * b / (2 * Real.pi * (1 - ν)))
+                  (r * Real.cos θ) (r * Real.sin θ)) * Real.sin θ * Real.cos θ +
+              (Real.cos θ ^ 2 - Real.sin θ ^ 2) * edgeStressXY (μ * b / (2 * Real.pi * (1 - ν)))
+                (r * Real.cos θ) (r * Real.sin θ) =
+            μ * b / (2 * Real.pi * (1 - ν)) * Real.cos θ / r)) ∧
+    -- equilibrium off the core for the explicit field, and off the cut for the Hooke stress
+    (∀ x y : ℝ, (x, y) ≠ (0, 0) →
+      deriv (fun s => edgeStressXX (μ * b / (2 * Real.pi * (1 - ν))) s y) x +
+          deriv (fun t => edgeStressXY (μ * b / (2 * Real.pi * (1 - ν))) x t) y = 0 ∧
+        deriv (fun s => edgeStressXY (μ * b / (2 * Real.pi * (1 - ν))) s y) x +
+          deriv (fun t => edgeStressYY (μ * b / (2 * Real.pi * (1 - ν))) x t) y = 0) ∧
+    (∀ x y : ℝ, 0 < x ∨ y ≠ 0 →
+      deriv (fun s => edgeHookeStressXX_singleCut μ b ν s y) x +
+          deriv (fun t => edgeHookeStressXY_singleCut μ b ν x t) y = 0 ∧
+        deriv (fun s => edgeHookeStressXY_singleCut μ b ν s y) x +
+          deriv (fun t => edgeHookeStressYY_singleCut μ b ν x t) y = 0) ∧
+    -- line energy between a core cutoff r₀ and an outer radius R
+    (∀ r₀ R : ℝ, 0 < r₀ → r₀ ≤ R →
+      (∫ r in r₀..R, ∫ θ in (0 : ℝ)..(2 * Real.pi),
+          r * edgeDislocationEnergyDensity μ b ν r θ) =
+        μ * b ^ 2 / (4 * Real.pi * (1 - ν)) * Real.log (R / r₀)) := by
+  have hν1 : ν < 1 := by linarith
+  refine ⟨fun x hx => edge_displacement_burgers_jump_singleCut b ν x hx hν1,
+    fun x y hcut => edge_displacement_continuousAt_off_cut b ν x y hν1 hcut,
+    fun x y hcut => edgeHookeStress_eq_singleCut μ b ν x y hcut hν,
+    fun x y hxy => edgeAiryXY_stress _ x y hxy,
+    fun r θ hr => ⟨edgeAiryXY_polar _ r θ, ?_, edgeStress_polar _ r θ hr⟩,
+    fun x y hxy => edgeStress_equilibrium _ x y hxy,
+    fun x y hcut => edgeHookeStress_equilibrium_singleCut μ b ν x y hcut hν,
+    fun r₀ R hr₀ hR => edge_dislocation_annular_line_energy μ b ν r₀ R hμ hν1 hr₀ hR⟩
+  have h := edgeAiry_stress (μ * b / (2 * Real.pi * (1 - ν))) r θ hr
+  simpa only [neg_mul] using h
+
 end Coelestis.Elasticity

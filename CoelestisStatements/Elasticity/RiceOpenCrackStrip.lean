@@ -111,3 +111,84 @@ theorem rice_elastic_notch_strip
   sorry
 
 end Coelestis.Elasticity
+
+-- ==== appended: R-FL09-EA23-EA63 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+## EA-23.3 · Rice's J-integral around a sharp crack with one-sided traces
+
+**Theory.** Rice (1968): in a homogeneous hyperelastic body without body forces, the J-integral
+`J = ∫_Γ (P₀ dy − P₁ dx)` of the Rice current `Pⱼ = W δ₀ⱼ − σᵢⱼ ∂₀uᵢ` has the same value on any
+two contours that run around a crack tip from one traction-free crack face to the other. Here the
+crack is sharp: its two faces may lie on the same line, and the displacement gradient has
+different one-sided traces on them, so the field is regular only on the cut domain.
+
+**Setting.** The region between the two contours is parametrized by a `C²` strip
+`Φ : [0, 1]² → ℝ²`; the contours are `s ↦ Φ(0, s)` and `s ↦ Φ(1, s)` and the edges `s = 0`, `s = 1`
+run along the lower and upper crack faces. The displacement `u : Fin 2 → ℝ² → ℝ` is used only at
+the points `Φ(t, s)` with `0 < s < 1`, off the crack line; `Φ` need not be injective, and the
+images of the two face edges may coincide.
+
+**Assumptions** (explicit hypotheses).
+* Field equations at every strip point with `0 < t, s < 1`: `u` is `C²` near `Φ z`, `W` is
+  Fréchet differentiable at `∇u` with stress `S(∇u)` (`dW = Σ Sᵢⱼ dHᵢⱼ`), the stress field is
+  differentiable and in equilibrium `Σⱼ ∂ⱼσᵢⱼ = 0`; `W` and `S` are continuous and do not depend on
+  position (homogeneous material).
+* One-sided traces: a function `H` on the closed square, continuous there, equals `∇u ∘ Φ` at
+  every point with `0 < s < 1` (contours included). Its values on `s = 0` and `s = 1` are the
+  traces of the displacement gradient on the lower and upper faces, taken from the side the strip
+  lies on; they need not agree with each other or with any value of `u` on the crack line.
+* On both face edges the strip is tangent to the `x` axis and the traced stress is traction-free,
+  `Sᵢ₁(H) = 0`.
+
+**Proof.** The pulled-back Rice flux, written with `H`, is continuous on the closed square and
+differentiable inside it with zero divergence (EA-38.3, chain rule and symmetric second
+derivatives of `Φ`). The divergence theorem on the square with continuity up to the boundary
+(Mathlib `integral2_divergence_prod_of_hasFDerivAt_off_countable`) leaves the two contour fluxes
+and the face fluxes, which vanish by tangency and zero traction. The contour integrands equal the
+traced ones except at the endpoints `s = 0, 1`, a null set.
+
+**Not covered.** General rectifiable contours, the energy-release interpretation `J = G = K²/E'`
+(EA-15), plasticity, dynamics and three dimensions.
+
+Catalogue id EA-23.3. Written by Claude Opus 5.5 medium (2026-12-25) and appended to this
+GPT-6.2 Sol module.
+-/
+
+set_option autoImplicit false
+
+namespace Coelestis.Elasticity
+
+open Set MeasureTheory
+/-- **Rice's J-integral for a sharp crack** (EA-23.3). Two contours from one traction-free face
+of a (possibly sharp) crack to the other, joined by a `C²` strip, carry the same J-integral when
+the displacement is a `C²` elastic equilibrium field off the faces whose gradient has continuous
+one-sided traces `H` on the faces. -/
+theorem rice_sharp_crack_strip
+    (u : Fin 2 → ℝ × ℝ → ℝ) (W : (Fin 2 → Fin 2 → ℝ) → ℝ)
+    (S : (Fin 2 → Fin 2 → ℝ) → Fin 2 → Fin 2 → ℝ)
+    (dW : ℝ × ℝ → (Fin 2 → Fin 2 → ℝ) →L[ℝ] ℝ) (Φ : ℝ × ℝ → ℝ × ℝ)
+    (H : ℝ × ℝ → Fin 2 → Fin 2 → ℝ)
+    (hStrip : ContDiff ℝ 2 Φ) (hW : Continuous W) (hS : Continuous S)
+    (hSmooth : ∀ z ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, ∀ i, ContDiffAt ℝ 2 (u i) (Φ z))
+    (hEnergy : ∀ z ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1,
+      HasFDerivAt W (dW z) (displacementGradient u (Φ z)))
+    (hStress : ∀ z ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1,
+      ∀ K, dW z K = ∑ i, ∑ j, S (displacementGradient u (Φ z)) i j * K i j)
+    (hStressDiff : ∀ z ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, ∀ i j,
+      DifferentiableAt ℝ (fun y => S (displacementGradient u y) i j) (Φ z))
+    (hEquil : ∀ z ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, ∀ i,
+      ∑ j, fderiv ℝ (fun y => S (displacementGradient u y) i j) (Φ z) (planeBasis j) = 0)
+    (hTrace : ContinuousOn H (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))
+    (hTraceEq : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, H z = displacementGradient u (Φ z))
+    (hFace : ∀ t ∈ Icc (0 : ℝ) 1, ∀ s : ℝ, s = 0 ∨ s = 1 →
+      (fderiv ℝ Φ (t, s) (1, 0)).2 = 0 ∧ ∀ i, S (H (t, s)) i 1 = 0) :
+    (∫ s in (0 : ℝ)..1,
+      riceCurrentField W S u 0 (Φ (0, s)) * (fderiv ℝ Φ (0, s) (0, 1)).2 -
+        riceCurrentField W S u 1 (Φ (0, s)) * (fderiv ℝ Φ (0, s) (0, 1)).1) =
+      ∫ s in (0 : ℝ)..1,
+        riceCurrentField W S u 0 (Φ (1, s)) * (fderiv ℝ Φ (1, s) (0, 1)).2 -
+          riceCurrentField W S u 1 (Φ (1, s)) * (fderiv ℝ Φ (1, s) (0, 1)).1 := by
+  sorry
+
+end Coelestis.Elasticity

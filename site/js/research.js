@@ -5,7 +5,7 @@ window.Research = (() => {
   const isOpen = t => !Atlas.covered(t);
   const status = t => esc(Atlas.statusLabel(t.status,tr));
   const title = t => esc(t.id+' · '+t.name);
-  const sourceOf = t => t.sources.find(s => s.line && (s.text || s.path));
+  const sourceOf = t => t.sources.find(s => s.line && (s.text || s.sha256 || s.path));
   const hasFormula = id => api.byId.has(id) && !!(Object.hasOwn(symbols,id) ? sourceOf(api.byId.get(id)) : Notation.source(api.byId.get(id)));
   const read = t => '<button data-read="'+esc(t.id)+'">'+tr('翻阅手稿','Open folio')+' ↗</button>';
   const starLink = id => '<button data-read="'+esc(id)+'" title="'+esc(api.byId.get(id).name)+'">'+esc(id)+'</button>';
@@ -52,7 +52,7 @@ window.Research = (() => {
   async function declaration(t) {
     if(Notation.source(t))return Notation.load(t,tr);
     const s = sourceOf(t);
-    const text = s.text ?? (await formalChem(s,tr)).files[s.path]?.text;
+    const text = await leanSourceText(s,tr);
     const lines = text?.split('\n');
     const statement = lines && /^theorem\s/.test(lines[s.line-1]) && leanStatement(lines,s.line-1);
     if(statement) return statement;

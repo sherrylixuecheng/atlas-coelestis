@@ -117,26 +117,6 @@ theorem wigner_gaussian_state (ħ : ℝ) (lam α w : ℂ) (hα : 0 < α.re)
 
 /-! ### The Schrödinger operator on Gaussians, general `ħ`, `m` -/
 
-private lemma gaussF_hasDerivAt (c α w : ℂ) (y : ℝ) :
-    HasDerivAt (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))
-      ((w - 2 * α * y) * (c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))) y := by
-  have h1 : HasDerivAt (fun y : ℝ => (y : ℂ) ^ 2) (2 * (y : ℂ)) y := by
-    simpa using (hasDerivAt_pow 2 (y : ℂ)).comp_ofReal
-  have h2 : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 y := (hasDerivAt_id (y : ℂ)).comp_ofReal
-  have hin := (h1.const_mul (-α)).add (h2.const_mul w)
-  exact (hin.cexp.const_mul c).congr_deriv (by simp only [Pi.add_apply]; ring)
-
-private lemma gaussF_deriv2 (c α w : ℂ) (z : ℝ) :
-    deriv (deriv (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y))) z =
-      ((w - 2 * α * z) ^ 2 - 2 * α) * (c * Complex.exp (-α * (z : ℂ) ^ 2 + w * z)) := by
-  have hD : deriv (fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y)) =
-      fun y : ℝ => (w - 2 * α * y) * (c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y)) :=
-    funext fun y => (gaussF_hasDerivAt c α w y).deriv
-  rw [hD]
-  have hl : HasDerivAt (fun y : ℝ => w - 2 * α * (y : ℂ)) (-(2 * α)) z := by
-    simpa using (((hasDerivAt_id (z : ℂ)).comp_ofReal).const_mul (2 * α)).const_sub w
-  exact ((hl.mul (gaussF_hasDerivAt c α w z)).deriv).trans (by ring)
-
 private lemma momOpS_sq_apply' (ħ : ℝ) (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
     (momOpS ħ ^ 2) φ z = -(ħ : ℂ) ^ 2 * deriv (deriv (φ : ℝ → ℂ)) z := by
   rw [pow_two]
@@ -173,7 +153,7 @@ theorem schrodingerHam_quad_gauss (ħ m k : ℝ) (φ : 𝓢(ℝ, ℂ)) (c α w :
       (((2 * m : ℝ) : ℂ)⁻¹ * (ħ : ℂ) ^ 2 * (2 * α - (w - 2 * α * z) ^ 2) + (k : ℂ) * (z : ℂ) ^ 2) *
         φ z := by
   have hfun : (φ : ℝ → ℂ) = fun y : ℝ => c * Complex.exp (-α * (y : ℂ) ^ 2 + w * y) := funext hφ
-  rw [ham_quad_apply, momOpS_sq_apply', hfun, gaussF_deriv2]
+  rw [ham_quad_apply, momOpS_sq_apply', hfun, gauss_deriv2]
   ring
 
 /-! ### Coherent states of the oscillator `p²/2m + mω²x²/2` -/

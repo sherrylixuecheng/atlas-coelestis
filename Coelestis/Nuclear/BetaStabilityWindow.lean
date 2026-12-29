@@ -1,4 +1,5 @@
 import Coelestis.Nuclear.LiquidDropMassPairing
+import Mathlib.Tactic
 
 /-!
 # Single beta stability along an isobar of the liquid-drop mass (NR-04)
@@ -25,7 +26,7 @@ nonnegative exactly when `|x| ≤ 1/2 - σ δ / q`.
 Not covered: double beta decay, alpha decay, fission, `Z = 0` or `N = 0`, the fit of the
 coefficients to measured masses.
 
-Catalogue id: NR-04. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: NR-04. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -48,23 +49,21 @@ def IsobarBetaStable (aV aS aC aA aP mH mn : ℝ) (Z N : ℕ) : Prop :=
 /-- The two neighbour inequalities of a shifted parabola are one bound on the offset. -/
 theorem neighbour_inequalities_iff {q x s : ℝ} (hq : 0 < q) :
     (0 ≤ q * (1 + 2 * x) + s ∧ 0 ≤ q * (1 - 2 * x) + s) ↔ |x| ≤ 1 / 2 + s / (2 * q) := by
-  obtain ⟨t, rfl⟩ : ∃ t, s = q * (2 * t) := ⟨s / (2 * q), by field_simp⟩
-  have hQuot : q * (2 * t) / (2 * q) = t := by field_simp
-  have hPlus : q * (1 + 2 * x) + q * (2 * t) = q * (1 + 2 * x + 2 * t) := by ring
-  have hMinus : q * (1 - 2 * x) + q * (2 * t) = q * (1 - 2 * x + 2 * t) := by ring
-  rw [hQuot, hPlus, hMinus, mul_nonneg_iff_of_pos_left hq, mul_nonneg_iff_of_pos_left hq, abs_le]
-  constructor
-  · rintro ⟨h1, h2⟩
-    constructor <;> linarith
-  · rintro ⟨h1, h2⟩
-    constructor <;> linarith
+  have h₂ : 0 < 2 * q := by positivity
+  have hRewrite : 1 / 2 + s / (2 * q) = (q + s) / (2 * q) := by
+    field_simp [hq.ne'] <;> ring
+  rw [hRewrite, abs_le, ← neg_div, div_le_iff₀ h₂, le_div_iff₀ h₂]
+  constructor <;> intro h <;> exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
 /-- One beta step flips the pairing sign (zero stays zero). -/
 theorem pairing_of_neighbours (Z N : ℕ) :
     liquidDropMassPairing (Z + 2) N = -liquidDropMassPairing (Z + 1) (N + 1) ∧
       liquidDropMassPairing Z (N + 2) = -liquidDropMassPairing (Z + 1) (N + 1) := by
-  by_cases hZ : Even Z <;> by_cases hN : Even N <;>
-    simp [liquidDropMassPairing, Nat.even_add, hZ, hN]
+  have parity (n : ℕ) : (Even (n + 2) ↔ Even n) ∧ (Even (n + 1) ↔ ¬ Even n) := by
+    simp only [Nat.even_iff]
+    omega
+  simp only [liquidDropMassPairing, (parity Z).1, (parity N).1, (parity Z).2, (parity N).2]
+  by_cases hZ : Even Z <;> by_cases hN : Even N <;> norm_num [hZ, hN]
 
 /-- **Single beta stability window.** -/
 theorem isobar_beta_stable_iff (aV aS aC aA aP mH mn : ℝ) (hC : 0 < aC) (ha : 0 < aA) (Z N : ℕ) :
@@ -74,47 +73,60 @@ theorem isobar_beta_stable_iff (aV aS aC aA aP mH mn : ℝ) (hC : 0 < aC) (ha : 
         1 / 2 - liquidDropMassPairing (Z + 1) (N + 1) * (aP / Real.sqrt A) /
           isobarCurvature A aC aA := by
   intro A
-  have hA : 0 < A := by
-    change (0 : ℝ) < ((Z + 1 + (N + 1) : ℕ) : ℝ)
-    exact Nat.cast_pos.mpr (by omega)
-  have hq : 0 < isobarCurvature A aC aA := by
-    unfold isobarCurvature
-    exact add_pos (div_pos (mul_pos (by norm_num) ha) hA) (mul_pos hC (Real.rpow_pos_of_pos hA _))
-  have hUp := liquid_drop_isobar_mass_difference aV aS aC aA aP mH mn (Z + 1) (N + 1) (Z + 2) N
-    (by omega)
-  have hDown := liquid_drop_isobar_mass_difference aV aS aC aA aP mH mn (Z + 1) (N + 1) Z (N + 2)
-    (by omega)
-  dsimp only at hUp hDown
-  change _ = bwMass A aC aA mH mn _ - bwMass A aC aA mH mn _ + _ * (aP / Real.sqrt A) at hUp
-  change _ = bwMass A aC aA mH mn _ - bwMass A aC aA mH mn _ + _ * (aP / Real.sqrt A) at hDown
-  rw [(pairing_of_neighbours Z N).1] at hUp
-  rw [(pairing_of_neighbours Z N).2] at hDown
-  have h0 := bwMass_sub_betaStableZ (mH := mH) (mn := mn) hA hC ha ((Z + 1 : ℕ) : ℝ)
-  have h1 := bwMass_sub_betaStableZ (mH := mH) (mn := mn) hA hC ha ((Z + 2 : ℕ) : ℝ)
-  have h2 := bwMass_sub_betaStableZ (mH := mH) (mn := mn) hA hC ha ((Z : ℕ) : ℝ)
-  have hc1 : ((Z + 2 : ℕ) : ℝ) = ((Z + 1 : ℕ) : ℝ) + 1 := by push_cast; ring
-  have hc2 : ((Z : ℕ) : ℝ) = ((Z + 1 : ℕ) : ℝ) - 1 := by push_cast; ring
-  rw [hc1] at h1 hUp
-  rw [hc2] at h2 hDown
-  change _ = isobarCurvature A aC aA * _ at h0
-  change _ = isobarCurvature A aC aA * _ at h1
-  change _ = isobarCurvature A aC aA * _ at h2
-  set q := isobarCurvature A aC aA
-  set σ := liquidDropMassPairing (Z + 1) (N + 1)
-  set δ := aP / Real.sqrt A
-  set W := betaStableZ A aC aA mH mn
-  set z := ((Z + 1 : ℕ) : ℝ)
-  have hWindow := neighbour_inequalities_iff (q := q) (x := z - W) (s := -(2 * (σ * δ))) hq
-  have hBound : 1 / 2 + -(2 * (σ * δ)) / (2 * q) = 1 / 2 - σ * δ / q := by
-    ring
-  rw [hBound] at hWindow
-  rw [← hWindow]
-  unfold IsobarBetaStable
-  constructor
-  · rintro ⟨hs1, hs2⟩
-    constructor <;> nlinarith
-  · rintro ⟨hs1, hs2⟩
-    constructor <;> nlinarith
+  let q := isobarCurvature A aC aA
+  let center := betaStableZ A aC aA mH mn
+  let σ := liquidDropMassPairing (Z + 1) (N + 1)
+  let δ := aP / Real.sqrt A
+  let x := ((Z + 1 : ℕ) : ℝ) - center
+  have hA : 0 < A := by dsimp [A]; positivity
+  have hq : 0 < q := by dsimp [q, isobarCurvature]; positivity
+  have hPair := pairing_of_neighbours Z N
+  have hSquare (z : ℝ) :
+      bwMass A aC aA mH mn z - bwMass A aC aA mH mn center = q * (z - center) ^ 2 :=
+    bwMass_sub_betaStableZ hA hC ha z
+  have hR := liquid_drop_isobar_mass_difference aV aS aC aA aP mH mn (Z + 2) N
+    (Z + 1) (N + 1) (by omega)
+  have hL := liquid_drop_isobar_mass_difference aV aS aC aA aP mH mn Z (N + 2)
+    (Z + 1) (N + 1) (by omega)
+  dsimp only at hR hL
+  rw [show Z + 2 + N = Z + 1 + (N + 1) by omega, hPair.1] at hR
+  rw [show Z + (N + 2) = Z + 1 + (N + 1) by omega, hPair.2] at hL
+  have hCastA : ((Z + 1 + (N + 1) : ℕ) : ℝ) = A := rfl
+  rw [hCastA] at hR hL
+  push_cast at hR hL
+  have hRight : pairedLiquidDropMass aV aS aC aA aP mH mn (Z + 2) N -
+      pairedLiquidDropMass aV aS aC aA aP mH mn (Z + 1) (N + 1) = q * (1 + 2 * x) - 2 * σ * δ := by
+    rw [hR]
+    dsimp [x, σ, δ]
+    push_cast
+    have h₁ := hSquare ((Z : ℝ) + 2)
+    have h₂ := hSquare ((Z : ℝ) + 1)
+    linear_combination h₁ - h₂
+  have hLeft : pairedLiquidDropMass aV aS aC aA aP mH mn Z (N + 2) -
+      pairedLiquidDropMass aV aS aC aA aP mH mn (Z + 1) (N + 1) = q * (1 - 2 * x) - 2 * σ * δ := by
+    rw [hL]
+    dsimp [x, σ, δ]
+    push_cast
+    have h₁ := hSquare (Z : ℝ)
+    have h₂ := hSquare ((Z : ℝ) + 1)
+    linear_combination h₁ - h₂
+  let core := pairedLiquidDropMass aV aS aC aA aP mH mn (Z + 1) (N + 1)
+  let right := pairedLiquidDropMass aV aS aC aA aP mH mn (Z + 2) N
+  let left := pairedLiquidDropMass aV aS aC aA aP mH mn Z (N + 2)
+  have hRightLe : core ≤ right ↔ 0 ≤ q * (1 + 2 * x) + -(2 * σ * δ) := by
+    change right - core = _ at hRight
+    rw [← sub_eq_add_neg, ← hRight]
+    exact sub_nonneg.symm
+  have hLeftLe : core ≤ left ↔ 0 ≤ q * (1 - 2 * x) + -(2 * σ * δ) := by
+    change left - core = _ at hLeft
+    rw [← sub_eq_add_neg, ← hLeft]
+    exact sub_nonneg.symm
+  change core ≤ right ∧ core ≤ left ↔ _
+  rw [hRightLe, hLeftLe, neighbour_inequalities_iff hq]
+  change |x| ≤ 1 / 2 + -(2 * σ * δ) / (2 * q) ↔ |x| ≤ 1 / 2 - σ * δ / q
+  have hShift : -(2 * σ * δ) / (2 * q) = -(σ * δ / q) := by
+    field_simp [hq.ne'] <;> ring
+  rw [hShift, sub_eq_add_neg]
 
 /-- When pairing exceeds half the curvature, no odd-odd nuclide is stable against single beta
 decay, whatever the charge. -/
@@ -123,21 +135,20 @@ theorem no_beta_stable_odd_odd (aV aS aC aA aP mH mn : ℝ) (hC : 0 < aC) (ha : 
     (hPair : isobarCurvature ((Z + 1 + (N + 1) : ℕ) : ℝ) aC aA <
       2 * (aP / Real.sqrt ((Z + 1 + (N + 1) : ℕ) : ℝ))) :
     ¬ IsobarBetaStable aV aS aC aA aP mH mn Z N := by
-  intro hStable
-  have hBound := (isobar_beta_stable_iff aV aS aC aA aP mH mn hC ha Z N).mp hStable
-  have hσ : liquidDropMassPairing (Z + 1) (N + 1) = 1 := by
-    simp only [liquidDropMassPairing, Nat.not_even_iff_odd.mpr hZ, Nat.not_even_iff_odd.mpr hN,
-      if_false]
-  have hA : (0 : ℝ) < ((Z + 1 + (N + 1) : ℕ) : ℝ) := Nat.cast_pos.mpr (by omega)
-  have hq : 0 < isobarCurvature ((Z + 1 + (N + 1) : ℕ) : ℝ) aC aA := by
-    unfold isobarCurvature
-    exact add_pos (div_pos (mul_pos (by norm_num) ha) hA) (mul_pos hC (Real.rpow_pos_of_pos hA _))
-  rw [hσ, one_mul] at hBound
-  have hBig : 1 / 2 < aP / Real.sqrt ((Z + 1 + (N + 1) : ℕ) : ℝ) /
-      isobarCurvature ((Z + 1 + (N + 1) : ℕ) : ℝ) aC aA := by
-    rw [lt_div_iff₀ hq]
-    linarith
-  have hNonneg := (abs_nonneg _).trans hBound
+  intro h
+  let A := ((Z + 1 + (N + 1) : ℕ) : ℝ)
+  have hA : 0 < A := by dsimp [A]; positivity
+  have hq : 0 < isobarCurvature A aC aA := by unfold isobarCurvature; positivity
+  have hBound := (isobar_beta_stable_iff aV aS aC aA aP mH mn hC ha Z N).mp h
+  have hSign : liquidDropMassPairing (Z + 1) (N + 1) = 1 := by
+    have hnZ : ¬ Even (Z + 1) := by rw [Nat.even_iff]; rw [Nat.odd_iff] at hZ; omega
+    have hnN : ¬ Even (N + 1) := by rw [Nat.even_iff]; rw [Nat.odd_iff] at hN; omega
+    simp [liquidDropMassPairing, hnZ, hnN]
+  rw [hSign, one_mul] at hBound
+  have hDiv : (aP / Real.sqrt A) / isobarCurvature A aC aA ≤ 1 / 2 := by
+    linarith [abs_nonneg (((Z + 1 : ℕ) : ℝ) - betaStableZ A aC aA mH mn)]
+  have hLe := (div_le_iff₀ hq).mp hDiv
+  change isobarCurvature A aC aA < 2 * (aP / Real.sqrt A) at hPair
   linarith
 
 /-- On one isobar a change of the volume coefficient is absorbed by the surface coefficient, so
@@ -146,12 +157,16 @@ theorem volume_surface_not_identifiable (aV aS aC aA aP mH mn c : ℝ) (Z N : �
     (hA : 0 < Z + N) :
     pairedLiquidDropMass (aV + c) (aS + c * ((Z + N : ℕ) : ℝ) ^ (1 / 3 : ℝ)) aC aA aP mH mn Z N =
       pairedLiquidDropMass aV aS aC aA aP mH mn Z N := by
-  have hApos : (0 : ℝ) < ((Z + N : ℕ) : ℝ) := Nat.cast_pos.mpr hA
-  have hPow : ((Z + N : ℕ) : ℝ) ^ (1 / 3 : ℝ) * ((Z + N : ℕ) : ℝ) ^ (2 / 3 : ℝ) =
-      ((Z + N : ℕ) : ℝ) := by
-    rw [← Real.rpow_add hApos]
-    norm_num
-  dsimp only [pairedLiquidDropMass]
-  linear_combination c * hPow
+  let A : ℝ := (Z + N : ℕ)
+  have hPos : 0 < A := by
+    dsimp only [A]
+    exact_mod_cast hA
+  have hPower : A ^ (1 / 3 : ℝ) * A ^ (2 / 3 : ℝ) = A := by
+    rw [← Real.rpow_add hPos, show (1 / 3 : ℝ) + 2 / 3 = 1 by norm_num,
+      Real.rpow_one]
+  unfold pairedLiquidDropMass
+  change _ - (aV + c) * A + (aS + c * A ^ (1 / 3 : ℝ)) * A ^ (2 / 3 : ℝ) + _ =
+    _ - aV * A + aS * A ^ (2 / 3 : ℝ) + _
+  linear_combination c * hPower
 
 end Coelestis.Nuclear

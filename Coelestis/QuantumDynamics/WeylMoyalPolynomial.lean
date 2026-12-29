@@ -418,7 +418,7 @@ private lemma momOp_posOp_pow (ħ : ℝ) (k : ℕ) :
     module
 
 /-- Pascal's rule inside a sum, with complex binomial weights. -/
-private lemma sum_range_choose_succ_complex {M : Type*} [AddCommGroup M] [Module ℂ M] (u : ℕ → M) (n : ℕ) :
+lemma sum_range_choose_succ_complex {M : Type*} [AddCommGroup M] [Module ℂ M] (u : ℕ → M) (n : ℕ) :
     ∑ k ∈ range (n + 1 + 1), ((n + 1).choose k : ℂ) • u k =
       ∑ k ∈ range (n + 1), (n.choose k : ℂ) • u k +
         ∑ k ∈ range (n + 1), (n.choose k : ℂ) • u (k + 1) := by

@@ -156,44 +156,13 @@ private lemma gq_eq_smul (q : ℂ[X]) (c : ℂ) (y : ℝ) : gq (C c * q) y = c *
 
 /-! ### The oscillator Hamiltonian on `q e^{-x²/2}` -/
 
-private lemma momOpS_one_sq_apply (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
-    (momOpS 1 ^ 2) φ z = -deriv (deriv (φ : ℝ → ℂ)) z := by
-  rw [pow_two]
-  change momOpS 1 (momOpS 1 φ) z = _
-  have hfun : (momOpS 1 φ : ℝ → ℂ) = fun y => -(Complex.I * ((1 : ℝ) : ℂ)) * deriv (φ : ℝ → ℂ) y :=
-    funext fun y => momOpS_apply 1 φ y
-  rw [momOpS_apply, hfun, deriv_const_mul_field']
-  push_cast
-  ring_nf
-  rw [Complex.I_sq]
-  ring
-
-private lemma ham_osc_apply' (φ : 𝓢(ℝ, ℂ)) (z : ℝ) :
-    schrodingerHam 1 1 (C (1 / 2 : ℝ) * X ^ 2) φ z =
-      (1 / 2 : ℂ) * (momOpS 1 ^ 2) φ z + (1 / 2 : ℂ) * ((z : ℂ) ^ 2 * φ z) := by
-  have hV : Polynomial.aeval posOpS ((C (1 / 2 : ℝ) * X ^ 2).map (algebraMap ℝ ℂ)) =
-      (1 / 2 : ℂ) • posOpS ^ 2 := by
-    simp only [Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow, Polynomial.map_X,
-      map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X, Algebra.algebraMap_eq_smul_one,
-      smul_mul_assoc, one_mul]
-    congr 1
-    simp
-  have hX2 : (posOpS ^ 2) φ z = (z : ℂ) ^ 2 * φ z := by
-    rw [pow_two]
-    change posOpS (posOpS φ) z = _
-    rw [posOpS_apply, posOpS_apply]; ring
-  rw [schrodingerHam, hV, add_apply, add_apply, smul_apply, smul_apply, smul_apply, smul_apply, hX2]
-  simp only [smul_eq_mul]
-  push_cast
-  ring
-
 private lemma ham_gq (φ : 𝓢(ℝ, ℂ)) (q : ℂ[X]) (hφ : ∀ y, φ y = gq q y) (z : ℝ) :
     schrodingerHam 1 1 (C (1 / 2 : ℝ) * X ^ 2) φ z =
       ((1 / 2 : ℂ) * q.eval (z : ℂ) - (1 / 2 : ℂ) * (derivative (derivative q)).eval (z : ℂ) +
         z * (derivative q).eval (z : ℂ)) * Complex.exp (-(1 / 2 : ℂ) * (z : ℂ) ^ 2 + 0 * z) := by
   have hfun : (φ : ℝ → ℂ) = gq q := funext hφ
   have hD : deriv (gq q) = gq (derivative q - X * q) := funext fun y => (gq_hasDerivAt q y).deriv
-  rw [ham_osc_apply', momOpS_one_sq_apply, hfun, hD, (gq_hasDerivAt _ z).deriv]
+  rw [ham_osc_apply, momOpS_sq_apply, hfun, hD, (gq_hasDerivAt _ z).deriv]
   simp only [gq, derivative_sub, derivative_mul, derivative_X, eval_sub, eval_mul, eval_add,
     eval_X, one_mul]
   ring

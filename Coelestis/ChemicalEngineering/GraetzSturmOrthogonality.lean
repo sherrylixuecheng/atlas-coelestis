@@ -1,4 +1,4 @@
-import Mathlib
+import CoelestisShared.Graetz.SturmOrthogonality
 
 /-!
 # CE-10 · Orthogonality and energy identity for Graetz radial modes
@@ -17,9 +17,6 @@ open MeasureTheory Set
 
 namespace Coelestis.ChemicalEngineering
 
-/-- Poiseuille velocity factor times the cylindrical radial Jacobian. -/
-def graetzRadialWeight (r : ℝ) : ℝ := r * (1 - r ^ 2)
-
 /-- Distinct separation constants give orthogonality in the Graetz weight. -/
 theorem graetz_radial_orthogonality (R S dR dS J K : ℝ → ℝ) («λ» μ : ℝ)
     (hR : Continuous R) (hS : Continuous S)
@@ -31,20 +28,8 @@ theorem graetz_radial_orthogonality (R S dR dS J K : ℝ → ℝ) («λ» μ : �
     (hKd : ∀ r ∈ uIcc (0 : ℝ) 1, HasDerivAt K (-μ * graetzRadialWeight r * S r) r)
     (hJ₀ : J 0 = 0) (hK₀ : K 0 = 0) (hR₁ : R 1 = 0) (hS₁ : S 1 = 0)
     (hDistinct : «λ» ≠ μ) :
-    (∫ r in (0 : ℝ)..1, graetzRadialWeight r * R r * S r) = 0 := by
-  have hDiff (r : ℝ) (hr : r ∈ uIcc (0 : ℝ) 1) :
-      HasDerivAt (fun x => R x * K x - S x * J x)
-        ((«λ» - μ) * (graetzRadialWeight r * R r * S r)) r := by
-    apply (((hRd r hr).mul (hKd r hr)).sub ((hSd r hr).mul (hJd r hr))).congr_deriv
-    rw [hJ r hr, hK r hr]
-    ring
-  have hC : Continuous (fun r => («λ» - μ) * (graetzRadialWeight r * R r * S r)) := by
-    unfold graetzRadialWeight
-    fun_prop
-  have hInt := intervalIntegral.integral_eq_sub_of_hasDerivAt hDiff (hC.intervalIntegrable _ _)
-  rw [intervalIntegral.integral_const_mul] at hInt
-  simp only [hR₁, hS₁, hJ₀, hK₀, zero_mul, mul_zero, sub_zero] at hInt
-  exact (mul_eq_zero.mp hInt).resolve_left (sub_ne_zero.mpr hDistinct)
+    (∫ r in (0 : ℝ)..1, graetzRadialWeight r * R r * S r) = 0 :=
+  graetz_radial_orthogonality_shared R S dR dS J K «λ» μ hR hS hRd hSd hJ hK hJd hKd hJ₀ hK₀ hR₁ hS₁ hDistinct
 
 /-- The radial energy equals the separation constant times the weighted squared mode. -/
 theorem graetz_radial_energy (R dR J : ℝ → ℝ) («λ» : ℝ)

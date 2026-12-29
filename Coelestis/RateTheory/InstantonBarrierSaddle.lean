@@ -74,35 +74,6 @@ private theorem hasDerivAt_im_comp {g : ℝ → ℂ} {g' : ℂ} {t : ℝ} (h : H
     HasDerivAt (fun s => (g s).im) g'.im t :=
   Complex.imCLM.hasFDerivAt.comp_hasDerivAt t h
 
-/-- Local quadratic lower bound at a nondegenerate critical point. -/
-private theorem quadratic_lower_bound (f f' : ℝ → ℝ) (x₀ f₂ : ℝ)
-    (hfDeriv : ∀ x, HasDerivAt f (f' x) x) (hf'Deriv : HasDerivAt f' f₂ x₀)
-    (hCrit : f' x₀ = 0) (hCurv : 0 < f₂) :
-    ∃ δ > 0, ∀ h, |h| < δ → f₂ / 4 * h ^ 2 ≤ f (x₀ + h) - f x₀ := by
-  have hLim := tendsto_sub_div_sq_of_critical f f' x₀ f₂ hfDeriv hf'Deriv hCrit
-  have hEv : ∀ᶠ h in 𝓝[≠] (0 : ℝ), f₂ / 4 < (f (x₀ + h) - f x₀) / h ^ 2 :=
-    hLim.eventually (lt_mem_nhds (by linarith))
-  obtain ⟨δ, hδ, hBall⟩ := Metric.eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1 hEv)
-  refine ⟨δ, hδ, fun h hh => ?_⟩
-  rcases eq_or_ne h 0 with rfl | hne
-  · simp
-  · have hDist : dist h 0 < δ := by rwa [Real.dist_eq, sub_zero]
-    have hLt := hBall hDist hne
-    have hPos : 0 < h ^ 2 := by positivity
-    rw [lt_div_iff₀ hPos] at hLt
-    exact hLt.le
-
-/-- `e^{−η/ħ} / √ħ → 0` as `ħ → 0⁺`. -/
-private theorem exp_neg_div_div_sqrt_tendsto (η : ℝ) (hη : 0 < η) :
-    Tendsto (fun ħ : ℝ => Real.exp (-η / ħ) / Real.sqrt ħ) (𝓝[>] 0) (𝓝 0) := by
-  have hBase := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (1 / 2) η hη).comp
-    tendsto_inv_nhdsGT_zero
-  refine hBase.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with ħ hħ
-  have hħ' : (0 : ℝ) < ħ := hħ
-  simp only [Function.comp, ← Real.sqrt_eq_rpow, Real.sqrt_inv]
-  rw [div_eq_mul_inv, mul_comm, div_eq_mul_inv, neg_mul]
-
 /-- **Laplace's method with a complex phase (one variable).** Let the phase be `R + iP` with
 `R` having a separated nondegenerate global minimum at `x₀` (`R''(x₀) = r₂ > 0`) and `P`
 stationary to second order there (`P'(x₀) = 0`, `P''(x₀) = 0`). Then
@@ -129,7 +100,7 @@ theorem laplace_asymptotic_complex_phase (R R' P P' : ℝ → ℝ) (x₀ r₂ : 
       linarith [hFar x le_rfl]
   have hCrit : R' x₀ = 0 :=
     IsLocalMin.hasDerivAt_eq_zero (Eventually.of_forall hMin) (hRDeriv x₀)
-  obtain ⟨δ, hδ, hQuad⟩ := quadratic_lower_bound R R' x₀ r₂ hRDeriv hR'Deriv hCrit hCurv
+  obtain ⟨δ, hδ, hQuad⟩ := exists_quadratic_lower_bound R R' x₀ r₂ hRDeriv hR'Deriv hCrit hCurv
   obtain ⟨η, hη, hFar⟩ := hSep δ hδ
   set S : Set ℝ := Metric.ball x₀ δ with hS
   have hSMeas : MeasurableSet S := measurableSet_ball
@@ -282,7 +253,7 @@ theorem laplace_asymptotic_complex_phase (R R' P P' : ℝ → ℝ) (x₀ r₂ : 
       _ = Real.exp η * K * (Real.exp (-η / ħ) / Real.sqrt ħ) * Real.sqrt ħ := by
         field_simp
   have hFarLim : Tendsto (fun ħ => far ħ / (Real.sqrt ħ : ℂ)) (𝓝[>] 0) (𝓝 0) := by
-    have hMaj := (exp_neg_div_div_sqrt_tendsto η hη).const_mul (Real.exp η * K)
+    have hMaj := (tendsto_exp_neg_div_div_sqrt η hη).const_mul (Real.exp η * K)
     rw [mul_zero] at hMaj
     refine squeeze_zero_norm' ?_ hMaj
     filter_upwards [Ioo_mem_nhdsGT one_pos] with ħ hħ

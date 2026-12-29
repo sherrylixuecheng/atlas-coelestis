@@ -85,6 +85,7 @@
 <script src="js/nocturne.js"></script>
 <script src="js/atomic-storage.js"></script>
 <script src="js/reading-notes-bridge.js"></script>
+<script src="js/provenance.js"></script>
 <script src="js/spatial-rooms.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/gallery-walk.js"></script>
@@ -136,7 +137,7 @@
   document.querySelector('summary').textContent = translate('图例','Key');
   document.querySelector('.finder label').textContent = translate('搜索星图','Search the atlas');
   document.getElementById('guide').textContent = translate('拖动环顾 · 滚轮前后移动 · A / D 侧移 · 点星阅读','Drag to look around · Scroll to travel · A / D to strafe · Select a star');
-  fetch('sky.json').then(r => { if (!r.ok) throw new Error(`sky.json: ${r.status}`); return r.json(); })
+  fetchSource('sky.json').then(r => r.json())
     .then(data => {
       const {stars, graph} = AtlasLayout.compute(data);
       const scene = AtlasSpatial.create({stars, graph, immersive:true, universe});

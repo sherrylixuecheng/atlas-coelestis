@@ -52,3 +52,24 @@ example :
     linarith
 
 end Coelestis.CriticalPhenomena.Test
+
+-- ==== appended: R-LEDGER-G (Claude Opus 5.5 medium, 2026-12-25) ====
+
+
+open Coelestis.CriticalPhenomena Matrix in
+/-- Known answer: the quadratic form of the identity matrix is the squared norm. -/
+example (x : EuclideanSpace ℝ (Fin 3)) :
+    WithLp.ofLp x ⬝ᵥ ((1 : Matrix (Fin 3) (Fin 3) ℝ) *ᵥ WithLp.ofLp x) = ‖x‖ ^ 2 := by
+  rw [Matrix.one_mulVec, EuclideanSpace.real_norm_sq_eq, dotProduct]
+  exact Finset.sum_congr rfl fun i _ => by rw [sq]
+
+open Coelestis.CriticalPhenomena Matrix in
+/-- Witness: the theorem applies to the symmetric `2 × 2` exchange matrix. -/
+example : ∫ ω : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1,
+      Real.exp ((Fintype.card (Fin 2) : ℝ) / 2 * (WithLp.ofLp (ω : EuclideanSpace ℝ (Fin 2)) ⬝ᵥ
+        (!![0, 1; 1, 0] *ᵥ WithLp.ofLp (ω : EuclideanSpace ℝ (Fin 2)))))
+      ∂(MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 2))).toSphere =
+    berlinKacHardPartition (show (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ).IsHermitian by
+      ext i j; fin_cases i <;> fin_cases j <;> rfl).eigenvalues :=
+  berlinKacHard_matrix_eq _ _
+

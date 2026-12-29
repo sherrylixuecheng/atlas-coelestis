@@ -3,6 +3,7 @@ import Stoodfast.Materials.ThomasFermi
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Lindhard function: Thomas–Fermi limit and the 2k_F logarithmic singularity
@@ -44,7 +45,8 @@ form; `−log(1 − z) → +∞` while the coefficient `(1+z²)/(4z²) → 1/2`.
 
 Not covered: the dynamic (frequency-dependent) Lindhard function, finite temperature,
 the phonon dispersion itself (the Kohn anomaly is only the singular slope of `F`), and a
-derivation of `ε(q)` from RPA; `ε(q)` is a definition here. The identification of `μ`
+derivation of `ε(q)` from RPA in the first part (`ε(q)` is a definition there; the appended section
+at the end of this file derives it from the response integral over the Fermi sea). The identification of `μ`
 with `E_F` is a hypothesis, not MR-17's `η → ∞` limit.
 Sources to be checked (the DF-24 bibliography already holds `lindhard1954properties`).
 Catalogue id: MR-44 (extension of MR-17; related DF-24).
@@ -141,3 +143,74 @@ theorem abs_deriv_lindhard_tendsto_atTop :
 
 end Coelestis.MaterialsResponse
 
+-- ==== appended: R-DF18-MR13-16-44 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+## Lindhard's static dielectric function derived from the response integral (MR-44 restore)
+
+Setting: the free electron gas at zero temperature, spin degeneracy 2, band energy
+`ε_k = ħ²|k|²/(2m)` and Fermi sea `|k| < k_F` on `ℝ³ = ℝ × ℝ × ℝ` with Lebesgue measure. For a
+wavevector of size `q > 0` along the `x` axis the static independent-electron response is
+`χ₀(q) = 2/(2π)³ ∫ (n_k − n_{k+q})/(ε_k − ε_{k+q}) d³k` (`staticLindhardResponse`), a genuine
+Lebesgue integral: the integrand has one sign and needs no principal value. The static RPA
+dielectric function is `ε(q) = 1 − e² χ₀(q)/(ε_r ε₀ q²)` (`rpaStaticDielectric`).
+
+Proved: `χ₀(q) = −(m k_F/(π² ħ²)) F(q/(2k_F))` (`staticLindhardResponse_eq`), hence
+`ε(q) = 1 + (k_TF²/q²) F(q/(2k_F))`, the `lindhardDielectric` of this file
+(`rpaStaticDielectric_eq_lindhardDielectric`), for every `q > 0`, including `q = 2k_F`.
+
+Proof sketch: write `k = (t, p)` with `p` transverse. For fixed `t` both occupations are discs
+in `p` (radii² `k_F² − t²` and `k_F² − (t + q)²`), nested, with area `π max(·, 0)` (Mathlib's
+complex-plane ball volume), and the energy denominator depends only on `t`. Fubini reduces
+`χ₀` to `∫ [max(k_F² − t², 0) − max(k_F² − (t + q)², 0)]/(2t + q) dt`, a bounded integrand
+supported in `[−k_F − q, k_F]`. On each of three subintervals (split differently for
+`q < 2k_F`, `q = 2k_F`, `q > 2k_F`) the integrand is `q` or a rational function with an explicit
+logarithmic antiderivative; the fundamental theorem of calculus gives
+`2 k_F q F(q/(2k_F))`.
+
+Version: the wavevector lies along the `x` axis (isotropy of the free gas is not formalized).
+Not covered: the dynamic (frequency-dependent) Lindhard function and finite temperature.
+-/
+
+namespace Coelestis.MaterialsResponse
+
+open MeasureTheory
+
+/-- Free-electron band energy `ħ²|k|²/(2m)` at the wavevector `k = (k_x, k_y, k_z)`. -/
+def freeElectronEnergy (hbar m : ℝ) (k : ℝ × ℝ × ℝ) : ℝ :=
+  hbar ^ 2 * (k.1 ^ 2 + k.2.1 ^ 2 + k.2.2 ^ 2) / (2 * m)
+
+/-- Zero-temperature occupation of the Fermi sea: `1` for `|k| < k_F`, else `0`. -/
+def fermiSeaOccupation (kF : ℝ) (k : ℝ × ℝ × ℝ) : ℝ :=
+  if k.1 ^ 2 + k.2.1 ^ 2 + k.2.2 ^ 2 < kF ^ 2 then 1 else 0
+
+/-- Static Lindhard (independent-electron) density response of the free electron gas at zero
+temperature, with spin degeneracy 2, for a wavevector of size `q` along the `x` axis:
+`χ₀(q) = 2/(2π)³ ∫ (n_k − n_{k+q})/(ε_k − ε_{k+q}) d³k`. The integrand is a Lebesgue integrand
+(no principal value): it vanishes where `ε_k = ε_{k+q}`, because the occupations then agree. -/
+def staticLindhardResponse (hbar m kF q : ℝ) : ℝ :=
+  2 / (2 * Real.pi) ^ 3 * ∫ k : ℝ × ℝ × ℝ,
+    (fermiSeaOccupation kF k - fermiSeaOccupation kF (k + (q, 0, 0))) /
+      (freeElectronEnergy hbar m k - freeElectronEnergy hbar m (k + (q, 0, 0)))
+
+/-- Static RPA dielectric function `ε(q) = 1 − e² χ₀(q)/(ε_r ε₀ q²)` (Coulomb potential
+`e²/(ε_r ε₀ q²)`). -/
+def rpaStaticDielectric (eps_r eps0 e m hbar kF q : ℝ) : ℝ :=
+  1 - e ^ 2 / (eps_r * eps0 * q ^ 2) * staticLindhardResponse hbar m kF q
+
+/-- **Static Lindhard response.** For the free electron gas at zero temperature,
+`χ₀(q) = −(m k_F/(π² ħ²)) F(q/(2k_F))`. -/
+theorem staticLindhardResponse_eq {hbar m kF q : ℝ} (hhbar : hbar ≠ 0) (hm : m ≠ 0)
+    (hkF : 0 < kF) (hq : 0 < q) :
+    staticLindhardResponse hbar m kF q =
+      -(m * kF / (Real.pi ^ 2 * hbar ^ 2)) * lindhard (q / (2 * kF)) := by
+  sorry
+
+/-- **Lindhard's static dielectric function.** The static RPA dielectric function of the free
+electron gas is `1 + (k_TF²/q²) F(q/(2k_F))`. -/
+theorem rpaStaticDielectric_eq_lindhardDielectric {eps_r eps0 e m hbar kF q : ℝ}
+    (hhbar : hbar ≠ 0) (hm : m ≠ 0) (hkF : 0 < kF) (hq : 0 < q) :
+    rpaStaticDielectric eps_r eps0 e m hbar kF q = lindhardDielectric eps_r eps0 e m hbar kF q := by
+  sorry
+
+end Coelestis.MaterialsResponse

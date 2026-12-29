@@ -168,4 +168,43 @@ theorem akltState_groundState {L : ℕ} (hL : 2 ≤ L) :
       ∀ ψ : SpinOneConfig L → ℂ, 0 ≤ ∑ s, star (ψ s) * akltHam L ψ s := by
   sorry
 
+
+-- ==== appended: R-CD10-CD13 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+## CD-13 restore: uniqueness of the AKLT ground state on the ring
+
+For `L ≥ 3` every zero-energy vector of the periodic AKLT Hamiltonian, equivalently every vector
+with `⟨ψ, H ψ⟩ = 0` (the minimum), is a multiple of the valence-bond-solid state. At `L = 2` the
+two bonds coincide and the statement fails (the kernel of one `P₂` is four-dimensional; not formalized), so
+`L ≥ 3` is needed. The spectral gap above the ground state, uniform in `L`, is not covered.
+
+*Proof.* `⟨ψ, H ψ⟩ = Σ_i ‖P₂(i, i + 1) ψ‖²`, so every bond projector annihilates `ψ`. A two-site
+amplitude `φ` with `P₂ φ = 0` has vanishing overlaps with the five vectors `|2, M⟩`
+(`NoSpinTwo`), and then `φ(p, q) = Σ_ij C_ij (A^p A^q)_ij` for an explicit `C`
+(`two_site_rep`). Induction along the open chain `0, 1, …, L − 1` (`PrefixRep`): if
+`ψ(s) = Σ_ij X(s)_ij (A^{s_0} ⋯ A^{s_{k−1}})_ij` with `X` depending only on the sites `≥ k`, the
+bond `(k − 1, k)` evaluated on configurations whose first `k − 1` sites read `0, …, 0, ±1`
+(prefix products `∝ A^{+1}` and `∝ A^{−1}`) forces `X(s)` to be `Y (A^{s_k})ᵀ` with
+`Y = Σ_y X(s[k ↦ y]) A^y` (`step_local`), so the representation extends to `k + 1`. At `k = L`
+the boundary matrix `X` is constant, and the closing bond `(L − 1, 0)` on configurations whose
+middle sites read `0, …, 0, +1` forces `X` to be a multiple of the identity (`close_local`), so
+`ψ(s) = X₀₀ Tr(A^{s_0} ⋯ A^{s_{L−1}})`. The three local statements are finite linear algebra in
+`a = √(2/3)`, `c = √(1/3)`, closed by explicit linear combinations of the `NoSpinTwo`
+equations and of `a² = 2/3`, `c² = 1/3`.
+-/
+
+/-- **Uniqueness of the AKLT ground state.** On the periodic ring of `L ≥ 3` spin-1 sites, every
+vector with zero energy expectation `⟨ψ, H ψ⟩ = 0` (the minimum, by `akltHam_expect_nonneg`) is a
+multiple of the valence-bond-solid state. -/
+theorem akltState_unique {L : ℕ} (hL : 3 ≤ L) (ψ : SpinOneConfig L → ℂ)
+    (hψ : ∑ s, star (ψ s) * akltHam L ψ s = 0) : ∃ c : ℂ, ψ = c • akltState L := by
+  sorry
+
+/-- **Kernel of the AKLT Hamiltonian.** For `L ≥ 3`, `H ψ = 0` if and only if `ψ` is a multiple of
+the valence-bond-solid state: the zero-energy ground state of the ring is unique. -/
+theorem akltHam_eq_zero_iff {L : ℕ} (hL : 3 ≤ L) (ψ : SpinOneConfig L → ℂ) :
+    akltHam L ψ = 0 ↔ ∃ c : ℂ, ψ = c • akltState L := by
+  sorry
+
 end Coelestis.CondensedMatter

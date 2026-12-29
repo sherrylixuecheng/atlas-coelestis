@@ -959,6 +959,8 @@
     returnView=null;
   }
   function selectStar(th, fly, remember=true) {
+    const openRoles = selected===th
+      ? [...panel.querySelectorAll("details[data-role][open]")].map(el=>el.dataset.role) : [];
     if(isQuiet())quiet(false);
     skyModes.pause();
     if(!selected) returnView={...view};
@@ -1051,9 +1053,10 @@
       function appendProposition(owner,prop,target=list) {
         const item=document.createElement("li"), link=document.createElement("a");
         link.dataset.proposition=prop.id;
-        link.href=prop.url || ("source.html?id="+encodeURIComponent(owner.id)+"&lang="+(zh?"zh":"en")+(prop.line?"#L"+prop.line:""));
+        link.href=prop.url || ("source.html?id="+encodeURIComponent(owner.id)+"&lang="+(zh?"zh":"en")
+          +(prop.sourceIndex?"&source="+prop.sourceIndex:"")+(prop.line?"#L"+prop.line:""));
         link.target="_blank";link.rel="noopener";
-        link.textContent=prop.id+" · "+(zh && zhTitles[prop.id] || prop.name)+" ↗";
+        link.textContent=prop.id+" · "+(zh && (prop.name_zh || zhTitles[prop.id]) || prop.name)+" ↗";
         item.append(link);
         const review=document.createElement("small");
         const kind=prop.kind==="statement" ? tr("仅陈述 · 未提供证明","Statement only · no proof")
@@ -1088,8 +1091,27 @@
         target.append(item);
       }
       if(th.propositions?.length){
-        for(const prop of th.propositions) appendProposition(th,prop);
+        const groups = new Map([
+          ["step", tr("推导步骤","Derivation steps")],
+          ["support", tr("形式化辅助引理","Formalization support")]
+        ]);
+        for(const prop of th.propositions) {
+          if(!groups.has(prop.role)) appendProposition(th,prop);
+        }
         section.append(heading,list);
+        for(const [role,label] of groups){
+          const props=th.propositions.filter(p=>p.role===role);
+          if(!props.length) continue;
+          const fold=document.createElement("details");
+          fold.dataset.role=role;
+          fold.open=openRoles.includes(role);
+          const summary=document.createElement("summary");
+          summary.textContent=label+" · "+props.length;
+          const steps=document.createElement("ul");
+          for(const prop of props) appendProposition(th,prop,steps);
+          fold.append(summary,steps);
+          section.append(fold);
+        }
       }
       function appendLinked(ids,label){
         if(!ids?.length)return;
@@ -1203,10 +1225,10 @@
     for (const th of stars) if ((th.id + " " + th.name + " " + (th.who || "") + " " + (th.from || "")).toLowerCase().includes(s)) hits.push({ th });
     for (const th of stars) for (const prop of th.propositions || []) {
       if (prop.id.toLowerCase()===s || prop.lean===q.value.trim()) hits.unshift({th,prop});
-      else if ([prop.id,prop.name,prop.lean].some(value=>value.toLowerCase().includes(s))) hits.push({th,prop});
+      else if ([prop.id,prop.name,prop.name_zh || "",prop.lean].some(value=>value.toLowerCase().includes(s))) hits.push({th,prop});
     }
     results.innerHTML = hits.slice(0, 12).map((h, i) => h.th
-      ? `<li><button type="button" data-i="${i}"><span class="rid">${esc((h.prop || h.th).id)}</span>${esc((h.prop || h.th).name)}</button></li>`
+      ? `<li><button type="button" data-i="${i}"><span class="rid">${esc((h.prop || h.th).id)}</span>${esc((lang==="zh" && h.prop?.name_zh) || (h.prop || h.th).name)}</button></li>`
       : `<li><button type="button" data-i="${i}"><span class="rid">${String(h.dir.n).padStart(2, "0")}</span>${esc(h.item?h.item[lang]+" · "+dname(h.dir):dname(h.dir))}</button></li>`).join("")
       || `<li style="padding:8px;color:var(--faint);font-size:13px">${t().noResults}</li>`;
     results.hidden = false;
@@ -1296,7 +1318,7 @@
   document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; try { localStorage.setItem("atlas-lang", lang); } catch (e) {} renderChrome(); };
   document.getElementById("home").onclick = () => { skyModes.reset(); clearSel(); turn(0); rimHover=false; fitAll(true); kick(); };
 
-  // Keep the reading-room archives off the critical path (readingData: provenance.js).
+  // Keep the reading-room archives off the critical path (readingData: atlas.js).
   // ---------- boot ----------
   fetchSource("sky.json").then(r => r.json()).then(j => {
     data = j; layout();
@@ -1307,6 +1329,8 @@
         syncSpatialEntry(propositionId);
         const link=Array.from(panel.querySelectorAll("[data-proposition]"))
           .find(a=>a.dataset.proposition===propositionId);
+        const fold=link?.closest("details[data-role]");
+        if(fold) fold.open=true;
         link?.focus({preventScroll:true});
         link?.scrollIntoView({block:"nearest"});
       }

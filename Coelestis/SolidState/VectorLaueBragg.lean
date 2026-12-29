@@ -1,5 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
+
 import Mathlib.Analysis.InnerProductSpace.PiL2
+
 import Mathlib.Tactic
 
 /-!
@@ -15,7 +17,7 @@ wrong direction satisfies it but is not an integer multiple of `2 π` along a la
 Membership of `G` in the reciprocal lattice versus unit phases is already in physlib
 (`dualCharacter_eq_one_iff`) and is not repeated.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -28,43 +30,41 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- Elastic scattering by `G`, in inner-product form. -/
 theorem elastic_iff_inner (k G : E) : ‖k + G‖ = ‖k‖ ↔ 2 * ⟪k, G⟫ = -‖G‖ ^ 2 := by
-  have hExpand := norm_add_sq_real k G
+  have h := norm_add_sq_real k G
   constructor
-  · intro h
-    rw [h] at hExpand
+  · intro hNorm
+    rw [hNorm] at h
     linarith
-  · intro h
-    have hSq : ‖k + G‖ ^ 2 = ‖k‖ ^ 2 := by rw [hExpand, h]; ring
+  · intro hInner
+    have hSq : ‖k + G‖ ^ 2 = ‖k‖ ^ 2 := by linarith
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hSq
 
 /-- An elastically scattered wave vector is the mirror image in the plane normal to `G`. -/
 theorem elastic_eq_reflection {k G : E} (hG : G ≠ 0) (hElastic : ‖k + G‖ = ‖k‖) :
     k + G = k - (2 * ⟪k, G⟫ / ‖G‖ ^ 2) • G := by
-  have hNorm : ‖G‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hG)
-  rw [(elastic_iff_inner k G).mp hElastic, neg_div, div_self hNorm, neg_smul, one_smul,
-    sub_neg_eq_add]
+  have hInner := (elastic_iff_inner k G).mp hElastic
+  rw [hInner, neg_div, div_self (pow_ne_zero 2 (norm_ne_zero_iff.mpr hG)),
+    neg_smul, one_smul, sub_neg_eq_add]
 
 /-- The sine of the angle between `k` and the reflecting plane. -/
 theorem elastic_glancing_sine {k G : E} (hk : k ≠ 0) (hG : G ≠ 0) (hElastic : ‖k + G‖ = ‖k‖) :
     |⟪k, G⟫| / (‖k‖ * ‖G‖) = ‖G‖ / (2 * ‖k‖) := by
-  have hkNorm : ‖k‖ ≠ 0 := norm_ne_zero_iff.mpr hk
-  have hGNorm : ‖G‖ ≠ 0 := norm_ne_zero_iff.mpr hG
-  have hInner : ⟪k, G⟫ = -(‖G‖ ^ 2 / 2) := by
-    linarith [(elastic_iff_inner k G).mp hElastic]
-  rw [hInner, abs_neg, abs_of_nonneg (by positivity)]
-  field_simp
+  have hInner := (elastic_iff_inner k G).mp hElastic
+  have hSign : ⟪k, G⟫ ≤ 0 := by nlinarith [sq_nonneg ‖G‖]
+  rw [abs_of_nonpos hSign, show -⟪k, G⟫ = ‖G‖ ^ 2 / 2 by linarith]
+  field_simp [norm_ne_zero_iff.mpr hk, norm_ne_zero_iff.mpr hG] <;> ring
 
 /-- **Bragg's law** from the vector condition `G = n G₀`, with `d = 2 π / ‖G₀‖`. -/
 theorem bragg_of_vector_laue {k G₀ : E} {n : ℕ} {lam : ℝ} (hn : n ≠ 0) (hLam : 0 < lam)
     (hG₀ : G₀ ≠ 0) (hWave : ‖k‖ = 2 * Real.pi / lam) (hElastic : ‖k + (n : ℝ) • G₀‖ = ‖k‖) :
     2 * (2 * Real.pi / ‖G₀‖) * (|⟪k, (n : ℝ) • G₀⟫| / (‖k‖ * ‖(n : ℝ) • G₀‖)) = n * lam := by
-  have hPi : Real.pi ≠ 0 := Real.pi_ne_zero
-  have hkPos : 0 < ‖k‖ := by rw [hWave]; positivity
-  have hk : k ≠ 0 := norm_pos_iff.mp hkPos
-  have hG : (n : ℝ) • G₀ ≠ 0 := smul_ne_zero (Nat.cast_ne_zero.mpr hn) hG₀
-  have hNorm : ‖G₀‖ ≠ 0 := norm_ne_zero_iff.mpr hG₀
-  rw [elastic_glancing_sine hk hG hElastic, norm_smul, Real.norm_natCast, hWave]
-  field_simp
+  have hNormK : 0 < ‖k‖ := by rw [hWave]; positivity
+  have hk : k ≠ 0 := norm_pos_iff.mp hNormK
+  have hnR : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
+  have hG : (n : ℝ) • G₀ ≠ 0 := smul_ne_zero hnR.ne' hG₀
+  rw [elastic_glancing_sine hk hG hElastic, norm_smul, Real.norm_eq_abs,
+    abs_of_pos hnR, hWave]
+  field_simp [Real.pi_ne_zero, hLam.ne', norm_ne_zero_iff.mpr hG₀] <;> ring
 
 /-- A planar transfer with the length but not the direction of `2 π e₁`: the scalar Bragg equation
 holds with `d = 1`, `n = 1`, yet the phase along `e₁` is `3/5` of a turn. -/
@@ -73,10 +73,10 @@ theorem scalar_bragg_insufficient :
       ¬ ∃ m : ℤ, (3 / 5 : ℝ) * (2 * Real.pi) = m * (2 * Real.pi) := by
   refine ⟨by ring, ?_⟩
   rintro ⟨m, hm⟩
-  have hCancel : (3 / 5 : ℝ) = m := mul_right_cancel₀ (by positivity) hm
-  have hInt : (3 : ℤ) = 5 * m := by
-    have : (3 : ℝ) = 5 * m := by linarith
-    exact_mod_cast this
+  have heq : (3 / 5 : ℝ) = (m : ℝ) :=
+    mul_right_cancel₀ (mul_ne_zero (by norm_num) Real.pi_ne_zero) hm
+  have hlo : (0 : ℤ) < m := by exact_mod_cast (show (0 : ℝ) < (m : ℝ) by linarith)
+  have hhi : m < 1 := by exact_mod_cast (show (m : ℝ) < 1 by linarith)
   omega
 
 end Coelestis.SolidState

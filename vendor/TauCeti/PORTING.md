@@ -63,6 +63,10 @@ its files and edit record are kept outside the repository and are not part of th
 - `TauCeti/Topology/Homotopy/Path.lean` — At the Atlas pin there is no coercion from `Path` to `C(I, X)`: use the `toContinuousMap` projection.
 - `TauCeti/Topology/Homotopy/PuncturedStarConvex.lean` — At the Atlas pin there is no coercion from a `ContinuousMapClass` morphism to `C(X, Y)`: write the conversion explicitly as `ContinuousMap.ofClass`.
 
+## Joint imports with GibbsMeasure (2026-12-26)
+
+- `TauCeti/Analysis/SpecialFunctions/Hyperbolic.lean` — Append `_tauCeti` to `Real.tanh_add`, `Real.tanh_nonneg` and `Real.one_sub_tanh` to avoid collisions with GibbsMeasure's declarations when importing the ray-flow and Dobrushin uniqueness modules together. The three TauCeti statements and proofs retain their upstream content. No other TauCeti source calls these declarations.
+
 ## Selected files
 
 Paths are relative to the pinned repository; * marks a target.

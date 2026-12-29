@@ -1,5 +1,4 @@
 import Coelestis.Electromagnetism.OutgoingGreenDecay
-import Mathlib
 
 /-! EL-45 assembly under explicit outgoing-field bounds.
 

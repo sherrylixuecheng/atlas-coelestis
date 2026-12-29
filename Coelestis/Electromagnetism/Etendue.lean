@@ -2,6 +2,7 @@ import ClassicalMechanics.LiouvilleFlow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import TauCeti.Dynamics.Flow.Variational
 
 /-!
 # EL-29 · Conservation of étendue in geometrical optics
@@ -568,6 +569,251 @@ theorem etendue_geometric (hn : ∀ z, ContDiff ℝ 2 (n z)) (hnpos : ∀ z x, 0
     volume_toOptical_image (hd 0) (hnpos 0) hS₀]
 
 end RayFlow
+
+
+-- ==== appended: R-LEDGER-C (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### The ray flow from the ODE flow
+
+The ray map is constructed instead of assumed. Let `v : ℝ → RayPhase → RayPhase` be a
+`z`-dependent field that is jointly `C²` and whose suspension `(z, w) ↦ (1, v z w)` is globally
+Lipschitz (for a ray field of a `C³` index this is the ray field cut off outside a neighbourhood of
+the bundle). Its global evolution `TauCeti.timeDependentFlow v hv 0 z` from plane `0` to plane `z`
+exists, is jointly `C²` and solves `w' = v z w` (vendored Tau Ceti, smooth dependence on initial
+data). If `v` equals the ray field on a set `D` of forward rays with positive index, and the
+rays starting in an open set `U` stay in `D`, then this evolution is a `RayFlow`; conversely
+every `RayFlow` whose rays stay in `D` is this evolution, so it is injective on `U`, and
+conservation of étendue holds with no injectivity hypothesis. Staying in `D` is the no-grazing
+assumption: rays that turn back (`p² + q² → n²`) leave the `z`-parametrised description. -/
+
+section OdeRayFlow
+
+open scoped NNReal
+
+variable {n : ℝ → (Fin 2 → ℝ) → ℝ} {v : ℝ → RayPhase → RayPhase} {K : ℝ≥0}
+  (hv : LipschitzWith K (TauCeti.timeDependentSuspension v))
+
+include hv in
+/-- The global evolution of a jointly `C²` field is jointly `C²` in `(z, w)`. -/
+theorem contDiff_odeRayMap (hvs : ContDiff ℝ 2 fun p : ℝ × RayPhase => v p.1 p.2) :
+    ContDiff ℝ 2 fun s : ℝ × RayPhase => TauCeti.timeDependentFlow v hv 0 s.1 s.2 := by
+  have e : ((1 : ℕ) : WithTop ℕ∞) + 1 = 2 := by norm_num
+  have h2 := TauCeti.contDiff_timeDependentFlow hv 1 (by rw [e]; exact hvs)
+  rw [e] at h2
+  have hm : ContDiff ℝ 2 fun s : ℝ × RayPhase => (((0 : ℝ), s.1), s.2) :=
+    (contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd
+  have h := h2.comp hm
+  rw [Function.comp_def] at h
+  exact h
+
+include hv in
+/-- **The ray flow from the ODE flow.** If the jointly `C²` field `v`, with globally Lipschitz
+suspension, equals the ray field on a set `D` of forward rays with positive index, and every ray
+of its evolution starting in the open set `U` stays in `D`, then the evolution from plane `0` is a
+`RayFlow` on `U`. -/
+theorem exists_rayFlow_of_odeFlow (hvs : ContDiff ℝ 2 fun p : ℝ × RayPhase => v p.1 p.2)
+    {U : Set RayPhase} (hU : IsOpen U) {D : Set (ℝ × RayPhase)}
+    (hagree : ∀ z w, (z, w) ∈ D → v z w = rayField n z w)
+    (hfwd : ∀ z w, (z, w) ∈ D → w ∈ rayDomain n z ∧ 0 < n z w.1)
+    (hstay : ∀ z w, w ∈ U → (z, TauCeti.timeDependentFlow v hv 0 z w) ∈ D) :
+    ∃ φ : RayFlow n, φ.U = U ∧ ∀ z w, φ.Φ z w = TauCeti.timeDependentFlow v hv 0 z w :=
+  ⟨{ Φ := TauCeti.timeDependentFlow v hv 0
+     U := U
+     isOpen_U := hU
+     contDiffOn := (contDiff_odeRayMap hv hvs).contDiffOn
+     hasDerivAt := fun z w hw => by
+       have h := TauCeti.hasDerivAt_timeDependentFlow v hv 0 z w
+       rwa [hagree z _ (hstay z w hw)] at h
+     zero := fun w _ => TauCeti.timeDependentFlow_self v hv 0 w
+     mapsTo := fun z w hw => (hfwd z _ (hstay z w hw)).1
+     index_pos := fun z w hw => (hfwd z _ (hstay z w hw)).2 }, rfl, fun _ _ => rfl⟩
+
+include hv in
+/-- **Uniqueness.** A ray flow whose rays stay in a set `D` on which `v` is the ray field is the
+evolution of `v` from plane `0`. -/
+theorem RayFlow.eq_odeFlow (φ : RayFlow n) {D : Set (ℝ × RayPhase)}
+    (hagree : ∀ z w, (z, w) ∈ D → v z w = rayField n z w)
+    (hin : ∀ z w, w ∈ φ.U → (z, φ.Φ z w) ∈ D) (z : ℝ) {w : RayPhase} (hw : w ∈ φ.U) :
+    φ.Φ z w = TauCeti.timeDependentFlow v hv 0 z w := by
+  have h := TauCeti.eq_timeDependentFlow v hv (y := fun s => φ.Φ s w)
+    (fun s => by rw [hagree s _ (hin s w hw)]; exact φ.hasDerivAt s w hw) 0 z
+  rwa [φ.zero w hw] at h
+
+include hv in
+/-- A ray flow whose rays stay where `v` is the ray field is injective on its initial rays. -/
+theorem RayFlow.injOn_of_odeFlow (φ : RayFlow n) {D : Set (ℝ × RayPhase)}
+    (hagree : ∀ z w, (z, w) ∈ D → v z w = rayField n z w)
+    (hin : ∀ z w, w ∈ φ.U → (z, φ.Φ z w) ∈ D) (z : ℝ) : InjOn (φ.Φ z) φ.U := by
+  intro a ha b hb hab
+  rw [φ.eq_odeFlow hv hagree hin z ha, φ.eq_odeFlow hv hagree hin z hb] at hab
+  exact (TauCeti.bijective_timeDependentFlow v hv 0 z).injective hab
+
+include hv in
+/-- **Conservation of étendue for the ODE ray flow**: under the hypotheses of
+`exists_rayFlow_of_odeFlow` and for a `C²` index, the evolution from plane `0` to plane `z`
+preserves the phase-space volume `dx dy dp dq` of every measurable bundle of initial rays in `U`.
+No injectivity hypothesis is needed. -/
+theorem odeRayMap_volume_image (hn : ∀ z, ContDiff ℝ 2 (n z))
+    (hvs : ContDiff ℝ 2 fun p : ℝ × RayPhase => v p.1 p.2)
+    {U : Set RayPhase} (hU : IsOpen U) {D : Set (ℝ × RayPhase)}
+    (hagree : ∀ z w, (z, w) ∈ D → v z w = rayField n z w)
+    (hfwd : ∀ z w, (z, w) ∈ D → w ∈ rayDomain n z ∧ 0 < n z w.1)
+    (hstay : ∀ z w, w ∈ U → (z, TauCeti.timeDependentFlow v hv 0 z w) ∈ D)
+    (z : ℝ) {A : Set RayPhase} (hA : MeasurableSet A) (hAU : A ⊆ U) :
+    volume (TauCeti.timeDependentFlow v hv 0 z '' A) = volume A := by
+  obtain ⟨φ, hφU, hφ⟩ := exists_rayFlow_of_odeFlow hv hvs hU hagree hfwd hstay
+  have hΦ : φ.Φ z = TauCeti.timeDependentFlow v hv 0 z := funext (hφ z)
+  rw [← hΦ]
+  exact φ.volume_image hn z hA (hφU ▸ hAU)
+    (hΦ ▸ (TauCeti.bijective_timeDependentFlow v hv 0 z).injective.injOn)
+
+include hv in
+/-- Under the hypotheses of `exists_rayFlow_of_odeFlow`, the evolution from plane `0` to plane `z`
+has Jacobian determinant `1` at every initial ray in `U`. -/
+theorem odeRayMap_det_fderiv_eq_one (hn : ∀ z, ContDiff ℝ 2 (n z))
+    (hvs : ContDiff ℝ 2 fun p : ℝ × RayPhase => v p.1 p.2)
+    {U : Set RayPhase} (hU : IsOpen U) {D : Set (ℝ × RayPhase)}
+    (hagree : ∀ z w, (z, w) ∈ D → v z w = rayField n z w)
+    (hfwd : ∀ z w, (z, w) ∈ D → w ∈ rayDomain n z ∧ 0 < n z w.1)
+    (hstay : ∀ z w, w ∈ U → (z, TauCeti.timeDependentFlow v hv 0 z w) ∈ D)
+    (z : ℝ) {w : RayPhase} (hw : w ∈ U) :
+    (fderiv ℝ (TauCeti.timeDependentFlow v hv 0 z) w).det = 1 := by
+  obtain ⟨φ, hφU, hφ⟩ := exists_rayFlow_of_odeFlow hv hvs hU hagree hfwd hstay
+  have hΦ : φ.Φ z = TauCeti.timeDependentFlow v hv 0 z := funext (hφ z)
+  rw [← hΦ]
+  exact φ.det_fderiv_eq_one hn z (hφU ▸ hw)
+
+end OdeRayFlow
+
+
+-- ==== appended: R-EL29 (Claude Opus 5.5 medium, 2026-12-26) ====
+
+/-! ### The ray flow of a `C³` index
+
+The field `v` of `exists_rayFlow_of_odeFlow` is now built from the index. For an index `n(z, x)`
+that is jointly `C³`, the ray field is jointly `C²` at every forward ray (`contDiffAt_rayField`).
+Multiply it by a `C²` cut-off `χ` whose closed support lies in the forward region
+`{p² + q² < n², n > 0}`: the product, extended by `0`, is jointly `C²` on all of `ℝ × RayPhase`.
+Two hypotheses remain, because `RayFlow` describes rays for every `z ∈ ℝ`:
+
+* **global Lipschitz bound** (`hlip`): the cut-off field `χ • rayField` is globally Lipschitz. A
+  compactly supported `χ` gives this automatically, but then no ray can stay where `χ = 1` for
+  every `z`; so the bound is a hypothesis;
+* **global rays** (`hray`): every ray from `U` exists for every `z` and stays in a set `D` on
+  which `χ = 1` (no grazing, no turning back, no escape from the controlled region).
+
+Under these, the ray map is the ODE evolution of the cut-off field, it follows the given rays,
+and it conserves étendue with no injectivity hypothesis. -/
+
+section IndexRayFlow
+
+open scoped NNReal
+
+variable {n : ℝ → (Fin 2 → ℝ) → ℝ}
+
+/-- For a jointly `C³` index the ray field is jointly `C²` in `(z, w)` at every forward ray. -/
+theorem contDiffAt_rayField (hn3 : ContDiff ℝ 3 fun p : ℝ × (Fin 2 → ℝ) => n p.1 p.2)
+    {p : ℝ × RayPhase} (hp : p.2 ∈ rayDomain n p.1) :
+    ContDiffAt ℝ 2 (fun q : ℝ × RayPhase => rayField n q.1 q.2) p := by
+  have hg : ContDiff ℝ 3 fun s : (ℝ × RayPhase) × RayPhase => n s.1.1 s.2.1 ^ 2 - dirSq s.2.2 :=
+    ((hn3.comp ((contDiff_fst.comp contDiff_fst).prodMk (contDiff_fst.comp contDiff_snd))).pow 2).sub
+      ((show ContDiff ℝ 3 dirSq by unfold dirSq; fun_prop).comp (contDiff_snd.comp contDiff_snd))
+  have hpos : n p.1 p.2.1 ^ 2 - dirSq p.2.2 ≠ 0 := by
+    have : dirSq p.2.2 < n p.1 p.2.1 ^ 2 := hp
+    linarith
+  have hH : ContDiffAt ℝ 3
+      (Function.uncurry fun (q : ℝ × RayPhase) (w : RayPhase) => opticalHamiltonian n q.1 w)
+      (p, p.2) :=
+    (hg.contDiffAt.sqrt hpos).neg
+  have hD : ContDiffAt ℝ 2
+      (fun q : ℝ × RayPhase => fderiv ℝ (opticalHamiltonian n q.1) q.2) p :=
+    ContDiffAt.fderiv (f := fun (q : ℝ × RayPhase) (w : RayPhase) => opticalHamiltonian n q.1 w)
+      hH contDiffAt_snd (by norm_num)
+  have hfun : (fun q : ℝ × RayPhase => rayField n q.1 q.2) = fun q =>
+      ((fun i => fderiv ℝ (opticalHamiltonian n q.1) q.2 (0, Pi.single i 1)),
+        fun i => -fderiv ℝ (opticalHamiltonian n q.1) q.2 (Pi.single i 1, 0)) := rfl
+  rw [hfun]
+  refine ContDiffAt.prodMk ?_ ?_
+  · rw [contDiffAt_pi]
+    intro i
+    exact hD.clm_apply contDiffAt_const
+  · rw [contDiffAt_pi]
+    intro i
+    exact (hD.clm_apply contDiffAt_const).neg
+
+/-- The cut-off ray field `χ • rayField`, extended by `0` outside the closed support of `χ`, is
+jointly `C²` when the index is jointly `C³` and `χ` is `C²` with closed support in the forward
+region. -/
+theorem contDiff_cutoffRayField (hn3 : ContDiff ℝ 3 fun p : ℝ × (Fin 2 → ℝ) => n p.1 p.2)
+    {χ : ℝ × RayPhase → ℝ} (hχ : ContDiff ℝ 2 χ)
+    (hχsupp : ∀ p ∈ tsupport χ, p.2 ∈ rayDomain n p.1) :
+    ContDiff ℝ 2 fun p : ℝ × RayPhase => χ p • rayField n p.1 p.2 := by
+  rw [contDiff_iff_contDiffAt]
+  intro p
+  by_cases hp : p ∈ tsupport χ
+  · exact hχ.contDiffAt.smul (contDiffAt_rayField hn3 (hχsupp p hp))
+  · have h0 : (fun q : ℝ × RayPhase => χ q • rayField n q.1 q.2) =ᶠ[𝓝 p] fun _ => 0 := by
+      filter_upwards [notMem_tsupport_iff_eventuallyEq.1 hp] with q hq
+      simp [hq]
+    exact contDiffAt_const.congr_of_eventuallyEq h0
+
+/-- **The ray flow of a `C³` index.** Let the index be jointly `C³`, let `χ` be a `C²` cut-off
+whose closed support consists of forward rays with positive index, let the cut-off field
+`χ • rayField` be globally Lipschitz, and let every ray from the open set `U` exist for every `z`
+and stay in a set `D` on which `χ = 1`. Then there is a `RayFlow` on `U`; its ray map follows
+every such ray, and it preserves the phase-space volume `dx dy dp dq` of every measurable bundle
+in `U` (étendue), with no injectivity hypothesis. -/
+theorem exists_rayFlow_of_index (hn3 : ContDiff ℝ 3 fun p : ℝ × (Fin 2 → ℝ) => n p.1 p.2)
+    {χ : ℝ × RayPhase → ℝ} (hχ : ContDiff ℝ 2 χ)
+    (hχsupp : ∀ p ∈ tsupport χ, p.2 ∈ rayDomain n p.1 ∧ 0 < n p.1 p.2.1)
+    {K : ℝ≥0} (hlip : LipschitzWith K fun p : ℝ × RayPhase => χ p • rayField n p.1 p.2)
+    {U : Set RayPhase} (hU : IsOpen U) {D : Set (ℝ × RayPhase)} (hD : ∀ p ∈ D, χ p = 1)
+    (hray : ∀ w ∈ U, ∃ γ : ℝ → RayPhase, γ 0 = w ∧
+      ∀ z, (z, γ z) ∈ D ∧ HasDerivAt γ (rayField n z (γ z)) z) :
+    ∃ φ : RayFlow n, φ.U = U ∧
+      (∀ w ∈ U, ∀ γ : ℝ → RayPhase, γ 0 = w →
+        (∀ z, (z, γ z) ∈ D ∧ HasDerivAt γ (rayField n z (γ z)) z) → ∀ z, φ.Φ z w = γ z) ∧
+      ∀ z (A : Set RayPhase), MeasurableSet A → A ⊆ U → volume (φ.Φ z '' A) = volume A := by
+  set v : ℝ → RayPhase → RayPhase := fun z w => χ (z, w) • rayField n z w with hvdef
+  have hvs : ContDiff ℝ 2 fun p : ℝ × RayPhase => v p.1 p.2 :=
+    contDiff_cutoffRayField hn3 hχ fun p hp => (hχsupp p hp).1
+  have hv : LipschitzWith K (TauCeti.timeDependentSuspension v) := by
+    apply LipschitzWith.of_dist_le_mul
+    intro a b
+    have h1 : dist (TauCeti.timeDependentSuspension v a) (TauCeti.timeDependentSuspension v b) =
+        dist (χ a • rayField n a.1 a.2) (χ b • rayField n b.1 b.2) := by
+      simp [TauCeti.timeDependentSuspension, hvdef, Prod.dist_eq]
+    rw [h1]
+    exact hlip.dist_le_mul a b
+  have hagree : ∀ z w, (z, w) ∈ D → v z w = rayField n z w := fun z w hzw => by
+    simp [hvdef, hD _ hzw]
+  have hfwd : ∀ z w, (z, w) ∈ D → w ∈ rayDomain n z ∧ 0 < n z w.1 := fun z w hzw => by
+    have hs : (z, w) ∈ tsupport χ := subset_tsupport χ (by simp [Function.mem_support, hD _ hzw])
+    exact hχsupp _ hs
+  have hfollow : ∀ w ∈ U, ∀ γ : ℝ → RayPhase, γ 0 = w →
+      (∀ z, (z, γ z) ∈ D ∧ HasDerivAt γ (rayField n z (γ z)) z) →
+      ∀ z, TauCeti.timeDependentFlow v hv 0 z w = γ z := by
+    intro w _ γ hγ0 hγ z
+    have h := TauCeti.eq_timeDependentFlow v hv (y := γ)
+      (fun t => by rw [hagree t _ (hγ t).1]; exact (hγ t).2) 0 z
+    rw [hγ0] at h
+    exact h.symm
+  have hstay : ∀ z w, w ∈ U → (z, TauCeti.timeDependentFlow v hv 0 z w) ∈ D := by
+    intro z w hw
+    obtain ⟨γ, hγ0, hγ⟩ := hray w hw
+    rw [hfollow w hw γ hγ0 hγ z]
+    exact (hγ z).1
+  have hn : ∀ z, ContDiff ℝ 2 (n z) := fun z =>
+    (hn3.comp ((contDiff_const (c := z)).prodMk contDiff_id)).of_le (by norm_num)
+  obtain ⟨φ, hφU, hφ⟩ := exists_rayFlow_of_odeFlow hv hvs hU hagree hfwd hstay
+  refine ⟨φ, hφU, fun w hw γ hγ0 hγ z => ?_, fun z A hA hAU => ?_⟩
+  · rw [hφ]
+    exact hfollow w hw γ hγ0 hγ z
+  · have hΦ : φ.Φ z = TauCeti.timeDependentFlow v hv 0 z := funext (hφ z)
+    rw [hΦ]
+    exact odeRayMap_volume_image hv hn hvs hU hagree hfwd hstay z hA hAU
+
+end IndexRayFlow
 
 end
 

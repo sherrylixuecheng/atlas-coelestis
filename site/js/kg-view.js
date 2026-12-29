@@ -237,9 +237,7 @@
     $('#read').hidden=true;
     try{
       if(!sky){
-        const response=await fetch('sky.json');
-        if(!response.ok)throw Error('HTTP '+response.status);
-        const data=await response.json();
+        const data=await (await fetchSource('sky.json')).json();
         if(token!==generation)return;
         sky=data;
         for(const t of sky.theories){

@@ -44,10 +44,11 @@ Cauchy–Schwarz inequality (no antibunching). A Fock state `|n⟩` with `n ≥ 
 
 **Not covered.** Sudarshan's existence theorem (every state has a P-representation as a
 generalized function, possibly negative or more singular than a delta function); density
-operators and off-diagonal matrix elements: only the photon-number distribution `⟨n|ρ|n⟩` of
-`ρ` is represented, so the optical equivalence theorem is proved for the moments
-`⟨a†ᵏ aᵏ⟩` only, not for `⟨a†ᵏ aˡ⟩` with `k ≠ l` or for general normally ordered operators;
-the operator identity `a†ᵏaᵏ = n̂(n̂-1)⋯(n̂-k+1)`; time-delayed `g⁽²⁾(τ)`, first-order
+operators other than P-represented ones and normally ordered operators other than the monomials
+`a†ᵏ aˡ` (the appended section proves `⟨a†ᵏ aˡ⟩ = Tr(ρ a†ᵏ aˡ) = ∫ ᾱᵏ αˡ dP` for all `k, l`
+on the full number-basis matrix of `ρ`; the factorial-moment theorems above use only the diagonal
+`⟨n|ρ|n⟩`); in those factorial-moment theorems, the operator identity
+`a†ᵏaᵏ = n̂(n̂-1)⋯(n̂-k+1)`, which is used there as a definition; time-delayed `g⁽²⁾(τ)`, first-order
 coherence, several modes, detectors, squeezed light and other nonclassicality criteria
 (Mandel Q, negativity of the Wigner function). Nonclassicality is shown only for Fock states
 `n ≥ 1` and only against non-negative P-functions that are measures; the vacuum `n = 0` is
@@ -148,6 +149,46 @@ not a statistical mixture of coherent states. -/
 theorem fockState_no_classical_P (n : ℕ) (hn : 1 ≤ n) :
     ¬ ∃ P : Measure ℂ, IsProbabilityMeasure P ∧
       ∀ m : ℕ, pRepProb P m = numberDist (fockState n) m := by
+  sorry
+
+-- ==== appended: R-QA09-CP45-AM13 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### Density-operator form of the optical equivalence theorem (AM-13)
+
+For the P-representable state `ρ = ∫ P(α) |α⟩⟨α| d²α`, `pRepMatrix P m n = ⟨m|ρ|n⟩` is its full
+number-basis matrix, off-diagonal elements included, and `normalOrderedElem k l m n` is the matrix
+element `⟨m| a†ᵏ aˡ |n⟩` of the normally ordered product built from BosonicLean's ladder operators.
+`pRepMatrix_normalMoment` proves `Tr(ρ a†ᵏ aˡ) = Σₙ Σₘ ⟨n|ρ|m⟩⟨m|a†ᵏaˡ|n⟩ = ∫ ᾱᵏ αˡ dP` for every
+`k, l` (also `k ≠ l`) whenever `∫ |α|^{k+l} dP` is finite. The proofs are in
+`Coelestis/AMOPhysics/OpticalEquivalence.lean`. -/
+
+/-- Number-basis matrix `⟨m|ρ|n⟩ = ∫ ⟨m|α⟩ ⟨α|n⟩ dP(α)` of the density operator
+`ρ = ∫ P(α) |α⟩⟨α| d²α` whose Glauber–Sudarshan P-function is the measure `P`. -/
+noncomputable def pRepMatrix (P : Measure ℂ) (m n : ℕ) : ℂ :=
+  ∫ α, (coherentState α).coeff (Finsupp.single () m) *
+    starRingEnd ℂ ((coherentState α).coeff (Finsupp.single () n)) ∂P
+
+/-- Number-basis matrix element `⟨m| a†ᵏ aˡ |n⟩` of the normally ordered product of BosonicLean's
+creation and annihilation operators. -/
+noncomputable def normalOrderedElem (k l m n : ℕ) : ℂ :=
+  ((create () ^ k * annihilate () ^ l : Module.End ℂ (FormalFock Unit ℂ)) (fockState n)).coeff
+    (Finsupp.single () m)
+
+/-- **The diagonal of the P-represented density matrix is the photon-number distribution:**
+`⟨n|ρ|n⟩ = ∫ |⟨n|α⟩|² dP = pRepProb P n`. -/
+theorem pRepMatrix_diag (P : Measure ℂ) (n : ℕ) :
+    pRepMatrix P n n = (pRepProb P n : ℂ) := by
+  sorry
+
+/-- **Optical equivalence theorem, density-operator form.** For the state
+`ρ = ∫ P(α) |α⟩⟨α| d²α` with probability P-function `P` and finite `∫ |α|^{k+l} dP`, every normally
+ordered moment is a classical average over `P`:
+`⟨a†ᵏ aˡ⟩ = Tr(ρ a†ᵏ aˡ) = Σₙ Σₘ ⟨n|ρ|m⟩ ⟨m|a†ᵏ aˡ|n⟩ = ∫ ᾱᵏ αˡ dP(α)`, the trace series converging
+to the integral. -/
+theorem pRepMatrix_normalMoment (P : Measure ℂ) [IsProbabilityMeasure P] (k l : ℕ)
+    (hInt : Integrable (fun α : ℂ => ‖α‖ ^ (k + l)) P) :
+    HasSum (fun n : ℕ => ∑' m : ℕ, pRepMatrix P n m * normalOrderedElem k l m n)
+      (∫ α, starRingEnd ℂ α ^ k * α ^ l ∂P) := by
   sorry
 
 end Coelestis.AMOPhysics

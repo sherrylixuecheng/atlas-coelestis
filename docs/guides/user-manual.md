@@ -4,9 +4,11 @@ Welcome to the observatory. This manual is a companion for readers exploring the
 
 [中文手册](user-manual.zh-CN.md)
 
+New to Atlas? Follow the [hands-on tutorial](tutorial.md) for a complete first session.
+
 ## Quick task index
 
-[Find a full Lean proof](#task-1)　·　[Compare two entries](#task-2)　·　[Export notes](#task-3)
+[Find a full Lean proof](#task-1)　·　[Compare two entries](#task-2)　·　[Follow a citation](#task-3)　·　[Back up and export notes](#task-4)
 
 ## 1. Start the atlas
 
@@ -69,13 +71,13 @@ The constellation outlines are for orientation. They are not evidence of a mathe
 
 <a id="task-2"></a>
 
-Open **Gemini**, choose `CB-01` on the left and `MF-02` on the right. Switch from **Side by side** to **Genealogy**. Both IDs should stay selected.
+### Compare entries and explore open work
+
+Open **Gemini**, choose `CB-01` on the left and `MF-02` on the right, and switch from **Side by side** to **Genealogy**—both IDs stay selected.
 
 ![Both entries lead back to QM-02 in the catalogue. Check shared Lean references separately.](../assets/pair-en.jpg)
 
 *Figure 2 · Both entries lead back to QM-02 in the catalogue. Check shared Lean references separately.*
-
-### Compare entries and explore open work
 
 Use **Gemini** to compare two entries, including their assumptions, sources, formalization status and shared direct prerequisites. **Genealogy** follows farther back through prerequisite links and can show shared Lean references separately. **Terra Incognita** ranks unfinished entries by the number of unfinished descendants recorded in the catalogue. These counts describe the current graph; they are not estimates of theorem importance or proof difficulty. **Open ground** helps inspect prerequisite coverage and isolated entries.
 
@@ -85,7 +87,7 @@ In Bibliotheca, the laboratory pairs mathematical symbols with their physical me
 
 **Experimentum** offers interactive numerical models with adjustable parameters. Use them to build intuition and test limiting cases, remembering that they are illustrations—neither formal proofs nor experimental measurements. Where a model has a paired **Quid Si** view, it lifts a stated hypothesis while keeping your slider values intact, letting you watch the boundary of a theorem give way. Compare the theorem's hypotheses to judge whether the model remains within its scope.
 
-For every claim, keep four questions distinct: what the cited paper asserts; what the catalogue statement formalizes; what Lean’s kernel checks; and what the numerical model illustrates. Lean verifies the encoded proposition in its formal context; it does not by itself judge whether that proposition faithfully captures nature, or who discovered it first.
+For every claim, keep four questions distinct: what the cited paper asserts; what the catalogue statement formalizes (and its `fidelity` rating—whether `faithful`, `labelled-version` or `key-step-assumed`; see [provenance](../provenance.md#four-verification-axes)); what Lean’s kernel checks; and what the numerical model illustrates. Lean verifies the encoded proposition in its formal context; it does not by itself judge whether that proposition faithfully captures nature, or who discovered it first.
 
 In the `QM-02` folio, expand **Reading notes → Related concepts**. Follow `DF-05.1` under ground-state energy to visit another folio. These links indicate shared topics. Concept definitions, explanations and propositions have separate reviews. When a draft label appears, check the source and Lean declaration. Explanations preserve TeX source.
 
@@ -120,6 +122,8 @@ Enter The Study and select the quill. Under **Research entries**, choose **Open 
 *Figure 3 · Select the quill or its label below the picture to open the journal.*
 
 Favorites, reading history, selected preferences, routes and journal notes are stored by the site in this browser's `localStorage`. They remain in the browser profile on this device; the site does not synchronize them to an account. Anyone with access to the same browser profile may be able to see them. Browser private mode, storage restrictions or clearing site data can prevent saving or erase saved information. Favorites, routes, manuscript drafts and journals require Web Locks for automatic saving. If locks are unavailable, edits stay on the current page; copy manuscript drafts or export your route or journal before closing. The updated site keeps the older storage keys intact. If an older tab changes them, saving stops to protect both copies: refresh old tabs and back up the data before reconciling. Two old tabs can still conflict with each other.
+
+<a id="task-4"></a>
 
 Open [Scholar’s Satchel](#scholars-satchel-export-format) to choose individual notes, bookmarks, visits and learning preferences. Review the selection before downloading JSON for other tools or Markdown for reading. To restore the journal in Atlas, use the separate backup below.
 

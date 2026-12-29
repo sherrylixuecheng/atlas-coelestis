@@ -1,3 +1,4 @@
+import CoelestisShared.Graetz.FlowSeries
 import Coelestis.ChemicalEngineering.GraetzInletLimit
 import Coelestis.ChemicalEngineering.GraetzFullSpectrumNusselt
 import Coelestis.ChemicalEngineering.GraetzSeriesPDE
@@ -44,19 +45,6 @@ set_option autoImplicit false
 namespace Coelestis.ChemicalEngineering
 
 open MeasureTheory Set Filter Topology SturmLiouville
-
-private theorem fs_weight_nonneg {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) : 0 ≤ graetzRadialWeight r := by
-  unfold graetzRadialWeight
-  exact mul_nonneg hr.1 (by nlinarith [hr.1, hr.2])
-
-private theorem fs_weight_le {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) : graetzRadialWeight r ≤ r := by
-  unfold graetzRadialWeight
-  nlinarith [hr.1, hr.2, mul_nonneg hr.1 (sq_nonneg r)]
-
-private theorem fs_sqrt_weight_le_one {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
-    Real.sqrt (graetzRadialWeight r) ≤ 1 := by
-  rw [Real.sqrt_le_one]
-  exact (fs_weight_le hr).trans hr.2
 
 /-- `q e^{−qz} ≤ (2/z) e^{−qz/2}` for `q ≥ 0`, `z > 0`. -/
 private theorem fs_mul_exp_le {q z : ℝ} (_hq : 0 ≤ q) (hz : 0 < z) :
@@ -113,8 +101,8 @@ theorem graetzModeSlope_abs_le_poly (q : ℝ) (hWall : graetzSeries q 1 = 0) {r 
     (f' := fun s => -q * (s * (1 - s ^ 2)) * graetzMode q s) (C := |q| * M * r)
     (fun s _ => (graetzModeFlux_hasDerivAt q s).hasDerivWithinAt) (fun s hs => by
       have hsI : s ∈ Icc (0 : ℝ) 1 := ⟨hs.1, hs.2.le.trans hr.2⟩
-      have hw0 := fs_weight_nonneg hsI
-      have hw1 := fs_weight_le hsI
+      have hw0 := graetzRadialWeight_nonneg hsI
+      have hw1 := graetzRadialWeight_le hsI
       have e : -q * (s * (1 - s ^ 2)) * graetzMode q s =
           -q * graetzRadialWeight s * graetzMode q s := rfl
       simp only [Real.norm_eq_abs]
@@ -215,34 +203,6 @@ theorem graetz_full_spectrum_solves_pde (f : ℝ → ℝ) (hf : Continuous f) (z
 
 /-! ### The series is the `L²` flow -/
 
-/-- The Graetz eigenvalues form a countable set. -/
-instance graetzIndex_countable : Countable GraetzIndex := by
-  have h : {q : ℝ | graetzSeries q 1 = 0} = ⋃ n : ℕ, {q | graetzSeries q 1 = 0 ∧ q ≤ n} := by
-    ext q
-    simp only [mem_ofPred_eq, mem_iUnion]
-    constructor
-    · intro hq
-      obtain ⟨n, hn⟩ := exists_nat_ge q
-      exact ⟨n, hq, hn⟩
-    · rintro ⟨n, hq, -⟩
-      exact hq
-  have hc : {q : ℝ | graetzSeries q 1 = 0}.Countable := by
-    rw [h]
-    exact Set.countable_iUnion fun n => (graetz_eigenvalues_le_finite n).countable
-  exact hc.to_subtype
-
-theorem graetzInletFun_memLp (f : ℝ → ℝ) (hf : Continuous f) :
-    MemLp (fun r => Real.sqrt (graetzRadialWeight r) * f r) 2 vol01 := by
-  have hc : Continuous fun r => Real.sqrt (graetzRadialWeight r) * f r :=
-    graetzRadialWeight_continuous.sqrt.mul hf
-  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0 : ℝ) 1)
-    hc.continuousOn
-  exact MemLp.of_bound hc.aestronglyMeasurable C ((ae_mem_Icc).mono fun y hy => hC y hy)
-
-/-- The inlet profile `√w · f` in `L²(0,1)`. -/
-noncomputable def graetzInletVec (f : ℝ → ℝ) (hf : Continuous f) : HL :=
-  (graetzInletFun_memLp f hf).toLp
-
 private theorem fs_term_bound (f : ℝ → ℝ) (hf : Continuous f) (i : GraetzIndex) {r : ℝ}
     (hr : r ∈ Icc (0 : ℝ) 1) (z : ℝ) :
     ‖graetzProjCoeff f i.1 * graetzMode i.1 r * Real.exp (-(i.1 * z))‖ ≤
@@ -287,7 +247,7 @@ theorem graetzSeriesVec_memLp (f : ℝ → ℝ) (hf : Continuous f) {z : ℝ} (h
   calc Real.sqrt (graetzRadialWeight y) *
         ‖graetzSeriesTemperature (fun q : GraetzIndex => q.1) f y z‖
       ≤ 1 * ‖graetzSeriesTemperature (fun q : GraetzIndex => q.1) f y z‖ :=
-        mul_le_mul_of_nonneg_right (fs_sqrt_weight_le_one hy) (norm_nonneg _)
+        mul_le_mul_of_nonneg_right (graetzSqrtWeight_le_one hy) (norm_nonneg _)
     _ ≤ _ := by rw [one_mul]; exact h
 
 /-- Inner product of a symmetrized mode with an `L²` element given by a function. -/
@@ -305,7 +265,7 @@ private theorem fs_inner_symMode {q : ℝ} {X : HL} {x : ℝ → ℝ} (hX : (X :
 
 private theorem fs_sqrt_mul_sqrt {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
     Real.sqrt (graetzRadialWeight r) * Real.sqrt (graetzRadialWeight r) = graetzRadialWeight r :=
-  Real.mul_self_sqrt (fs_weight_nonneg hr)
+  Real.mul_self_sqrt (graetzRadialWeight_nonneg hr)
 
 private theorem fs_integral_congr_Icc {g h : ℝ → ℝ} (hgh : ∀ r ∈ Icc (0 : ℝ) 1, g r = h r) :
     (∫ r in (0 : ℝ)..1, g r) = ∫ r in (0 : ℝ)..1, h r :=

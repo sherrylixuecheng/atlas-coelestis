@@ -83,52 +83,44 @@ theorem afterSection : True := trivial
                 ("def", "inSection"), ("theorem", "afterSection"),
             ])
 
-    def test_reconciliation_uses_file_and_qualified_name(self):
+    def reconcile_example(self, source, props):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             vendor = root / "vendor" / "lean_dft"
             vendor.mkdir(parents=True)
             path = vendor / "Example.lean"
-            path.write_text("namespace N\ntheorem mapped : True := trivial\ntheorem free : True := trivial\nend N\n")
+            path.write_text(source)
             catfile = root / "catalog" / "01_Test.toml"
-            catfile.parent.mkdir()
-            entry = {"id": "QM-01.1", "name": "Mapped", "lean": "N.mapped",
-                     "source": "lean_dft:Example"}
-            theory = {"id": "QM-01", "propositions": [entry]}
-            (root / "catalog" / "refs").mkdir()
+            theory = {"id": "QM-01", "propositions": props}
+            (root / "catalog" / "refs").mkdir(parents=True)
             with patch.object(census, "ROOT", root), \
                  patch.object(census.catalog, "ROOT", root), \
                  patch.object(census.catalog, "imported_libraries", return_value={"lean_dft": [vendor]}), \
                  patch.object(census.catalog, "formalchem_registry", return_value={}), \
                  patch.object(census.catalog, "load", return_value=[(catfile, {"theory": [theory]})]):
-                rows, unmatched = census.reconcile()
-            self.assertEqual([(r["name"], r["status"]) for r in rows], [
-                ("N.mapped", "registered"), ("N.free", "unregistered"),
-            ])
-            self.assertEqual(unmatched, [])
+                return census.reconcile()
+
+    def test_reconciliation_uses_file_and_qualified_name(self):
+        source = "namespace N\ntheorem mapped : True := trivial\ntheorem free : True := trivial\nend N\n"
+        entry = {"id": "QM-01.1", "name": "Mapped", "lean": "N.mapped", "source": "lean_dft:Example"}
+        rows, unmatched = self.reconcile_example(source, [entry])
+        self.assertEqual([(r["name"], r["status"]) for r in rows], [
+            ("N.mapped", "registered"), ("N.free", "unregistered"),
+        ])
+        self.assertEqual(unmatched, [])
 
     def test_duplicate_catalog_mappings_are_ambiguous(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            vendor = root / "vendor" / "lean_dft"
-            vendor.mkdir(parents=True)
-            path = vendor / "Example.lean"
-            path.write_text("theorem mapped : True := trivial\n")
-            catfile = root / "catalog" / "01_Test.toml"
-            catfile.parent.mkdir()
-            props = [{"id": f"QM-01.{n}", "name": "Mapped", "lean": "mapped",
-                      "source": "lean_dft:Example"} for n in (1, 2)]
-            theory = {"id": "QM-01", "propositions": props}
-            (root / "catalog" / "refs").mkdir()
-            with patch.object(census, "ROOT", root), \
-                 patch.object(census.catalog, "ROOT", root), \
-                 patch.object(census.catalog, "imported_libraries", return_value={"lean_dft": [vendor]}), \
-                 patch.object(census.catalog, "formalchem_registry", return_value={}), \
-                 patch.object(census.catalog, "load", return_value=[(catfile, {"theory": [theory]})]):
-                rows, unmatched = census.reconcile()
-            self.assertEqual(rows[0]["status"], "ambiguous")
-            self.assertEqual(len(rows[0]["catalog"]), 2)
-            self.assertEqual(unmatched, [])
+        props = [{"id": f"QM-01.{n}", "name": "Mapped", "lean": "mapped",
+                  "source": "lean_dft:Example"} for n in (1, 2)]
+        rows, unmatched = self.reconcile_example("theorem mapped : True := trivial\n", props)
+        self.assertEqual(rows[0]["status"], "ambiguous")
+        self.assertEqual(len(rows[0]["catalog"]), 2)
+        self.assertEqual(unmatched, [])
+
+    def test_unmatched_catalog_record_is_reported(self):
+        entry = {"id": "QM-01.9", "name": "Missing", "lean": "missing", "source": "lean_dft:Example"}
+        _, unmatched = self.reconcile_example("theorem present : True := trivial\n", [entry])
+        self.assertEqual([row["id"] for row in unmatched], ["QM-01.9"])
 
     def test_additions_ignore_line_shifts_and_mark_new_files(self):
         rows = [{"file": "vendor/lib/" + file, "name": name, "kind": "theorem"}
@@ -154,27 +146,6 @@ theorem afterSection : True := trivial
                 census.main(["--out", str(path.with_suffix(".json")), "--queue", str(path)])
             self.assertEqual(path.read_text().splitlines()[1:],
                              ["L\tDF-02\tlemma\tA.target\tvendor/L/A.lean\t4\t"])
-
-    def test_unmatched_catalog_record_is_reported(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            vendor = root / "vendor" / "lean_dft"
-            vendor.mkdir(parents=True)
-            path = vendor / "Example.lean"
-            path.write_text("theorem present : True := trivial\n")
-            catfile = root / "catalog" / "01_Test.toml"
-            catfile.parent.mkdir()
-            theory = {"id": "QM-01", "propositions": [
-                {"id": "QM-01.9", "name": "Missing", "lean": "missing",
-                 "source": "lean_dft:Example"}]}
-            (root / "catalog" / "refs").mkdir()
-            with patch.object(census, "ROOT", root), \
-                 patch.object(census.catalog, "ROOT", root), \
-                 patch.object(census.catalog, "imported_libraries", return_value={"lean_dft": [vendor]}), \
-                 patch.object(census.catalog, "formalchem_registry", return_value={}), \
-                 patch.object(census.catalog, "load", return_value=[(catfile, {"theory": [theory]})]):
-                _, unmatched = census.reconcile()
-            self.assertEqual([row["id"] for row in unmatched], ["QM-01.9"])
 
 
 if __name__ == "__main__":

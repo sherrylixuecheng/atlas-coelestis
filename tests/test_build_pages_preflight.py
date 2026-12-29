@@ -53,10 +53,14 @@ class BuildPagesPreflightTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as base:
             result, output, calls = self.run_build(base, preflight_exit=0)
             self.assertEqual(result.returncode, 73)
-            self.assertEqual(calls.read_text().splitlines(), [
-                '-m unittest discover -s tests -p test_interior.py',
-                f'scripts/export_sky.py --out {output}/sky.json',
-            ])
+            preflight, export = calls.read_text().splitlines()
+            self.assertEqual(preflight, '-m unittest discover -s tests -p test_interior.py')
+            self.assertTrue(export.startswith('scripts/export_sky.py --out '))
+            target = Path(export.removeprefix('scripts/export_sky.py --out '))
+            self.assertEqual(target.name, 'sky.json')
+            self.assertEqual(target.parent.parent, output.parent)
+            self.assertFalse(target.parent.exists())
+            self.assertFalse(output.exists())
 
 
 if __name__ == '__main__':

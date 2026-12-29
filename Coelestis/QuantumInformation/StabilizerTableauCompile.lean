@@ -63,8 +63,8 @@ namespace Coelestis.QuantumInformation
 open private gkCircLin gkCircLin_bits gkCircLin_bits' gkCircLin_injective gkSymp_circLin
   gkSymp_zvec_left gkSymp_add_left gkSymp_add_right gkSymp_smul_left gkSymp_smul_right
   gkCircLin_zvec_of_avoid gkCircLin_apply_of_avoid gkr_linearIndependent_add_smul gkr_zvec_self
-  gkr_zvec_ne gkr_clear_pivot gkr_bits_zlabel gkr_clear_row_from gkr_diagonal_site_qubits
-  gkr_pivot_gate_qubits gkr_row_append
+  gkr_zvec_ne gkr_clear_pivot gkr_bits_zlabel gkr_diagonal_site_qubits
+  gkr_pivot_gate_qubits
   from Coelestis.QuantumInformation.StabilizerTableauSynthesis
 
 open private gkStateCol_smul_basis gkProjected_smul gk_mulVec_basisVec
@@ -170,7 +170,7 @@ private theorem gkRowCircuit_spec (p : Fin n → Fin 4) (k : Fin n) (hk : p k �
   have hN : sites.Nodup := (List.nodup_finRange n).filter _
   have hq : q k = 3 := if_neg hk
   have hDiag := gk_diagonal_pauli_row p (0 : ZMod 4)
-  have hClear := gkr_clear_row_from sites hN k q 0 hq (fun j hj => (hSites j).mp hj)
+  have hClear := gk_clear_row_from sites hN k q 0 hq (fun j hj => (hSites j).mp hj)
   have hBound (S : List (Fin n)) : (S.flatMap (gkPivotGate k)).length ≤ S.length := by
     induction S with
     | nil => rfl
@@ -188,7 +188,7 @@ private theorem gkRowCircuit_spec (p : Fin n → Fin 4) (k : Fin n) (hk : p k �
   · rw [List.length_append]
     have h : diagG.length ≤ 4 * n := hDiag.2
     omega
-  · rw [gkr_row_append, show gkCircuitUpdate diagG (0, p) = (0, q) from hDiag.1]
+  · rw [gk_row_append, show gkCircuitUpdate diagG (0, p) = (0, q) from hDiag.1]
     change gkCircuitUpdate (sites.flatMap (gkPivotGate k)) (0, q) = _
     rw [hClear]
     congr 1

@@ -1,6 +1,5 @@
 import CoelestisStatements.CondensedMatter.LSMTwistMomentum
 import CoelestisStatements.CondensedMatter.LSMTwistEnergy
-import Mathlib
 
 /-!
 # CD-09 · Configuration-space spin exchange under the LSM twist

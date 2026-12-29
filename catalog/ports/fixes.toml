@@ -599,6 +599,7 @@
 "TauCeti/TauCeti/Analysis/Calculus/ContinuousLinearMapInverse.lean" = "Claude Opus 5.5 medium"
 "TauCeti/TauCeti/Analysis/Calculus/DifferentialForm/Poincare.lean" = "Claude Opus 5.5 medium"
 "TauCeti/TauCeti/Analysis/ODE/SmoothParameter.lean" = "Claude Opus 5.5 medium"
+"TauCeti/TauCeti/Analysis/SpecialFunctions/Hyperbolic.lean" = "Claude Opus 5.5 medium"
 "TauCeti/TauCeti/Geometry/Manifold/MFDeriv/Curve.lean" = "Claude Opus 5.5 medium"
 "TauCeti/TauCeti/Geometry/Manifold/RegularValue.lean" = "Claude Opus 5.5 medium"
 "TauCeti/TauCeti/Geometry/Manifold/VectorBundle/ContinuousAlternatingMap.lean" = "Claude Opus 5.5 medium"

@@ -2,9 +2,7 @@
 
 [English](../../CONTRIBUTING.md) · [文档索引](../README.md)
 
-一张星图，是在众人的阅读、追问与连接中慢慢长成的。参与共建并不以会写 Lean 为前提：指出一条被省略的物理假设、对照原论文核实一处定理陈述、打磨一篇双语讲解，或是改善网页的无障碍体验，都是在让这张图谱更清晰、更经得起复查。
-
-在物质科学里，厘清边界与完成证明同样重要。指出一处遗漏的前提，或发现某条形式化命题尚未完全覆盖物理原意，本身就是一等重要的科学贡献。
+无需会写 Lean。核对原文、指出缺少的假设、改进讲解或无障碍体验都能帮助读者复查结果。
 
 ## 四扇入口
 
@@ -13,13 +11,13 @@
 - **知识图谱**——核对源码声明位置，或提出有据可查的理论及子命题关系（`depends`、`generalizes`、`approximates`、`equivalent`）。注意区分概念上的主题相近与严格的 Lean 证明依赖。
 - **网站、设计与文档**——改进导航交互、键盘与读屏无障碍体验、视觉细节、双语翻译或新手引导。动工前可先翻阅[视觉设计规范](../design/visual-design-system.md)与[网站指南](../../site/README.md)。
 
-第一次参与形式化，可以跟随 [atlas-lean 智能体技能（Agent Skill）的双语手册](../../skills/atlas-lean/README.md) 对读两条 Lean 声明，在本地做一次静态检查。协作构建与入库流程见[技能指令 SKILL.md](../../skills/atlas-lean/SKILL.md)。
+首次参与可按[双语手册](../../skills/atlas-lean/README.md)对读声明并运行静态检查。协作构建和入库见[技能指令](../../skills/atlas-lean/SKILL.md)。
 
-幅度较大的改动建议先通过 Issue 或 Discussion 沟通范围；细节修正可直接提交 Pull Request；若希望尽早讨论思路，也非常欢迎先提交草稿 PR（Draft PR）。提交时请写明所解决的问题、具体改动、已运行的检查（以及尚未运行的检查），并附上对应的目录编号或文献出处。
+大改动先用 Issue 或 Discussion 协调，小修可直接提 PR。需要早期反馈时可提草稿 PR。请列出问题、改动、已做和待做的检查，并附目录编号或文献。
 
 ## 补证明与提交反例
 
-可从[本轮任务清单](../zhilong-partial-counterexamples.md)选题。先核对最新目录与进行中的工作，再按 [Atlas 维护流程](../../skills/atlas-lean-maintenance/SKILL.md) 查找现有结果。任务清单中的暂停构建要求仅适用于该批交接。
+认领前核对[本地证明队列](../local-proof-backlog.md)，按 [Atlas 维护流程](../../skills/atlas-lean-maintenance/SKILL.md) 查找已有结果并协调分工。
 
 - 对 `proved-partial` 父条目，列出已覆盖的子命题、缺失的推导和仍需保留的假设。复用外部证明时记录仓库、固定版本、许可证、声明与验证状态。增加子命题不会自动完成父条目。
 - 对 `key-step-assumed`，写清准备消去的条件及推出该条件的更基础前提。若仅覆盖特例，保留原命题并独立陈述特例。
@@ -38,37 +36,30 @@
 2. **命题、测试与证明三者分离。**
    - 待审阅的形式化陈述放入 `CoelestisStatements/`（仅此处允许用 `sorry` 占位）；
    - 在 `CoelestisTest/` 中同步提供至少一个假设非空见证（证明各前提可以同时满足）与一个已知特例检验。汇总类模块（文件名含 `Assembly`、`ScopeClosed` 或 `Parent`）不必单独写测试；不得添加 `example : True` 或 `(0 : ℝ) = 0` 这类空洞测试；
-   - 完整证明放入同路径的 `Coelestis/` 模块，并在根 `.lean` 文件中挂载导入。全库严禁新增任何自定义 `axiom`。
-3. **尊重署名并记录编号变更。** 如实填写 `by`、`contribution` 以及引用外部开源项目时的 `from`；新本地证明的作者按 [AGENTS.md](../../AGENTS.md) 限定为 `Claude Opus 5.5 medium` 或 `GPT-6.2 Sol medium`。核实实际写作者和推理档位，保留既有署名，不从认领或验证推断作者。数据库整理阶段允许通过[编号迁移记录](../numbering.md)调整理论和子命题编号、补用退役空位。正式冻结后编号永久保留；退役条目须保留墓碑记录（tombstone），子命题间的 `depends` 仅在实际证明确有依赖时填写。
+    - 完整证明放入同路径的 `Coelestis/` 模块（供双树共用的无 `sorry` 定义放入 `CoelestisShared/`），并在根 `.lean` 文件中挂载导入。全库严禁新增任何自定义 `axiom`。
+3. **尊重署名并记录编号变更。** 如实填写 `contribution` 以及引用外部开源项目时的 `from`。正式目录中的 `by` 字段受 `check_catalog.py` 约束，当前仅登记受控验证流水线的模型白名单（新本地证明限 `Claude Opus 5.5 medium` 或 `GPT-6.2 Sol medium`，保留既有署名，不从认领或验证推断作者；见 [AGENTS.md](../../AGENTS.md#admitting-a-theorem)）。外部贡献者提交人类手写证明或 AI 协助的 PR 时，请在提交说明中据实写明作者及已确认的模型与推理档位，由维护者审核入库时统一登记署名并扩展白名单。数据库整理阶段允许通过[编号迁移记录](../numbering.md)调整理论和子命题编号、补用退役空位。正式冻结后编号永久保留；退役条目须保留墓碑记录（tombstone），子命题间的 `depends` 仅在实际证明确有依赖时填写。
 4. **严格区分机器核验与人工科学审阅。** Lean 内核只担保「证明严格推出了写下的形式化命题」；至于这条命题是否忠实表达了物理理论，必须由研究者对照原始文献独立审阅，并单独记录于 `reviewed`。`status = "proved"`、本机编译通过或 AI 工作记录均不代表通过科学审阅。若有范围收窄或附加条件，须在条目中如实写明。
 
-完整的准入细则与暂行入库说明见 [AGENTS.md](../../AGENTS.md)。引入第三方开源 Lean 代码至 `vendor/` 时，须完整保留原项目的许可证与版权声明，并在该库的 `PORTING.md` 中逐笔记录移植修改（详见[引入说明](../imports.md)与[来源规范](../provenance.md)）。
+完整的准入细则与暂行入库说明见 [AGENTS.md](../../AGENTS.md#admitting-a-theorem)。引入第三方开源 Lean 代码至 `vendor/` 时，须完整保留原项目的许可证与版权声明，并在该库的 `PORTING.md` 中逐笔记录移植修改（详见[引入说明](../imports.md)与[来源规范](../provenance.md)）。
 
 ## 按改动运行核查
 
-请使用 Python 3.11 及以上版本与项目固定的 Lean 工具链（配置步骤见[环境与检查](../setup.md)）。在仓库根目录运行与你改动相匹配的检查，并在提交时如实说明哪些已在本机通过、哪些仍待 CI 或 Linux 沙箱核验：
+按[环境与检查](../setup.md)配置 Python 3.11+ 和固定版本的 Lean，在仓库根目录按下表核验。分别报告本机、CI 和 Linux 沙箱结果。运行 `scripts/check.sh` 前，请确认能核对并保留站点、普查和进度文件的变动。
 
-```bash
-python3 scripts/check_catalog.py
-python3 scripts/check_proposition_history.py --base HEAD
-bash scripts/check.sh
-python3 scripts/export_editions.py
-```
-
-请在具有完整 Git 历史的工作副本中刷新版本记录。文献变更也可能影响中英文 README、站点数据与合集。检查并一同提交相关生成文件，再次运行生成器确认无新增差异。普通推送到 main 会运行轻量 CI。全量 Lean 构建和沙箱 comparator 需单独触发。
+请在具有完整 Git 历史的工作副本中运行 `python3 scripts/export_editions.py` 刷新版本记录。文献变更也可能影响中英文 README、站点数据与合集。检查并一同提交相关生成文件，再次运行生成器确认无新增差异。普通推送到 main 会运行轻量 CI。全量 Lean 构建和沙箱 comparator 需单独触发。
 
 | 改动范围 | 需运行的检查与注意事项 |
 |---|---|
 | 目录、双语讲解或文献记录 | 运行 `python3 scripts/check_catalog.py` 与 `python3 scripts/check_proposition_history.py --base HEAD`。运行 `bash scripts/check.sh` 会同步刷新生成的网站数据与部分文档，提交前请核查 `git diff`。 |
-| Lean 命题、测试或证明 | 编译对应的 `CoelestisStatements/`、`CoelestisTest/` 与 `Coelestis/` 模块，并在装有 `bubblewrap` 的 Linux 环境中运行 `python3 scripts/comparator.py --run <ID>`。macOS 下的 `--no-sandbox` 便于本地开发自查，但不能替代最终的沙箱准入核验。`bash scripts/check.sh --lean` 会执行完整编译与比较器检查（运行前请先读[环境与检查](../setup.md)）。 |
+| Lean 命题、测试或证明 | 编译对应的 `CoelestisStatements/`、`CoelestisTest/`、`Coelestis/` 与 `CoelestisShared/` 模块，并在装有 `bubblewrap` 的 Linux 环境中运行 `python3 scripts/comparator.py --run <ID>`。macOS 下的 `--no-sandbox` 便于本地开发自查，但不能替代最终的沙箱准入核验。`bash scripts/check.sh --lean` 会执行完整编译与比较器检查（运行前请先读[环境与检查](../setup.md)）。 |
 | 星图前端（`site/`） | 运行 `python3 scripts/export_sky.py` 与 `python3 scripts/check_site_data.py`，并在本地浏览器打开对应页面，确认布局、键盘与触屏交互正常，且浏览器控制台无报错。 |
 
 **日常维护守则：**
-- 切勿手工编辑自动生成的文件（如 `site/*.json`、`site/*.gz`、`docs/generated/census.md`、`docs/generated/libraries.md`、`comparator/*.json`），请修改源数据后重跑生成脚本；
+- 切勿手工编辑自动生成的文件（如 `site/*.json`、`site/*.gz`、`census/sources.json`、`docs/generated/*.md`、`docs/linux-comparator-receipts.md`、`docs/assets/*.svg`），请修改源数据后重跑生成脚本；
 - 生成证明内部快照耗时较长，若多人/多任务并行推进，请先协调再刷新，避免覆盖他人的进行中产物；
 - 切勿提交本地临时协作记录、密钥、`.lake/` 缓存或编译日志；
 - 如需调整 55 个研究方向的分类体系（`ROADMAP.md`）或升级第三方库固定版本，请先与维护者沟通。
 
 ## 同行之道
 
-请在审阅时保持具体与善意：只质询假设、模型与推导步骤，不对人下评断。尊重他人尚未完工的探索，尽早坦诚沟通不确定性与冲突；尚未核验的设想只要标清状态，同样是有价值的起点。在这座星图里，我们尤其欢迎那个在熟悉推导前驻足、在页边留下一句批注的人：**「这里似乎还少了一个条件。」**
+审阅时请指出具体假设、模型或推导步骤的问题，尊重作者和进行中的工作。及早沟通分歧，明确标注尚未验证的结果。

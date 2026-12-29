@@ -67,6 +67,10 @@ direct imports that are not catalogue anchors.
 A `lake-only` module supports an explicit library target outside the catalogue and
 local and site reference closure. The audit includes concordance and metamorphosis sources. Inspect that target, its provenance and downstream uses before
 considering removal. The report is not a list of files to delete.
+Append `--lake-review build/lake-review.tsv` to see direct users, the extra closure
+for each module (including itself), and candidate public theorem and lemma locations.
+Closures overlap. Inspect definitions, instances and umbrella imports even on rows
+with no theorem names.
 
 ### Screening and status
 
@@ -275,6 +279,7 @@ modules from LinearAQFT, LocalAlgebrasLean and BosonicLean. The added BosonicLea
 固定 Lean 工具链在 PATH 时，运行 `python3.11 scripts/check_vendor_imports.py --report build/vendor-imports.tsv`；`scripts/check.sh --lean` 也执行此检查。审计只解析文件头，不执行第三方代码，拒绝重复导入、无引用文件、仅经导入根可达的模块，以及并非目录锚点的冗余直接导入。
 
 `lake-only` 模块支持不在目录及本地、站点引用闭包内的显式库目标。审计包含 concordance 和 metamorphosis 来源。考虑删除前检查目标、来源及下游用途。报告不是待删除文件清单。
+追加 `--lake-review build/lake-review.tsv` 可查看直接使用方、每个模块额外引入的依赖闭包（含自身）和公开定理、引理的候选位置。各闭包可能重叠。没有定理名称的行仍需检查定义、实例和聚合导入。
 
 ### 筛选与状态
 

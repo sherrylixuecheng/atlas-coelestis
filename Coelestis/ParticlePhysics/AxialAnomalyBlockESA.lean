@@ -147,7 +147,7 @@ end Blocks
 section Tensor
 
 /-- Bilinear span closure: if `x ⊗ y ∈ T` for generators, then for all elements of the spans. -/
-private lemma tmul_mem_of_mem_span {E₁ E₂ : Type*} [AddCommGroup E₁] [Module ℂ E₁]
+lemma axial_tmul_mem_of_mem_span {E₁ E₂ : Type*} [AddCommGroup E₁] [Module ℂ E₁]
     [AddCommGroup E₂] [Module ℂ E₂] {s : Set E₁} {t : Set E₂}
     {T : Submodule ℂ (TensorProduct ℂ E₁ E₂)} (h : ∀ x ∈ s, ∀ y ∈ t, x ⊗ₜ[ℂ] y ∈ T)
     {a : E₁} {b : E₂} (ha : a ∈ Submodule.span ℂ s) (hb : b ∈ Submodule.span ℂ t) :
@@ -224,7 +224,7 @@ theorem tensor_orthonormal_total {ι₁ ι₂ : Type} {E₁ E₂ : Type*} [Norme
     have ha := mem_closure_span_of_total w₁ htot₁ a
     have hmaps : Set.MapsTo (fun a : E₁ => J (a ⊗ₜ[ℂ] b))
         (Submodule.span ℂ (Set.range w₁) : Set E₁) (S : Set C) :=
-      fun x hx => tmul_mem_of_mem_span hgen hx hb
+      fun x hx => axial_tmul_mem_of_mem_span hgen hx hb
     have h := map_mem_closure (hcont₁ b) ha hmaps
     rwa [hSc.closure_eq] at h
   -- step 3: both arbitrary
@@ -318,8 +318,8 @@ theorem dirac4_esa_zero_modes {ι₁ ι₂ A₁ A₂ : Type} {E₁ E₂ : Type*}
         D₁ (w₁ i) ⊗ₜ[ℂ] w₂ k + Γ₁ (w₁ i) ⊗ₜ[ℂ] D₂ (w₂ k) := by
       simp [dirac4, w]
     rw [he]
-    exact Submodule.add_mem _ (tmul_mem_of_mem_span hgen (hblock₁ i) hwk)
-      (tmul_mem_of_mem_span hgen hΓi (hblock₂ k))
+    exact Submodule.add_mem _ (axial_tmul_mem_of_mem_span hgen (hblock₁ i) hwk)
+      (axial_tmul_mem_of_mem_span hgen hΓi (hblock₂ k))
   have htot' : (Submodule.span ℂ (Set.range
       ((UniformSpace.Completion.toComplₗᵢ (𝕜 := ℂ) (E := TensorProduct ℂ E₁ E₂)) ∘ w))).topologicalClosure
         = ⊤ := htot

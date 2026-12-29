@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.Electromagnetism.KirchhoffCutoffRepresentation
 import Coelestis.Electromagnetism.KirchhoffBoxGreenIdentity
 

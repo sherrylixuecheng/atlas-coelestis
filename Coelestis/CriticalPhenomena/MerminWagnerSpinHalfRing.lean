@@ -1,6 +1,8 @@
 import CertifiedGaps.Transfer.PiTensor
 import Coelestis.CriticalPhenomena.MerminWagnerSpinSum
 import Coelestis.CriticalPhenomena.MerminWagnerOperatorModes
+import CoelestisShared.CriticalPhenomena.MerminWagnerCharacter
+import CoelestisShared.CriticalPhenomena.MerminWagnerLimsup
 
 /-!
 # CP-11 · Spin-half Heisenberg ring and the zero-field magnetization limit
@@ -139,17 +141,13 @@ theorem mw_ring_character_norm {L : ℕ} [NeZero L] (k x : ZMod L) :
     ‖mwRingCharacter k x‖ = 1 := by
   rw [mwRingCharacter, ZMod.stdAddChar_apply, Circle.norm_coe]
 
-private theorem mw_ring_zmod_conj {L : ℕ} [NeZero L] (a : ZMod L) :
-    conj (ZMod.stdAddChar a) = ZMod.stdAddChar (-a) := by
-  rw [AddChar.map_neg_eq_inv, ZMod.stdAddChar_apply, ← Circle.coe_inv, Circle.coe_inv_eq_conj]
-
 /-- Orthogonality of the ring characters, with diagonal weight L. -/
 theorem mw_ring_character_orthogonal {L : ℕ} [NeZero L] (x y : ZMod L) :
     ∑ k, conj (mwRingCharacter k x) * mwRingCharacter k y =
       if x = y then ((L : ℝ) : ℂ) else 0 := by
   have h (k : ZMod L) :
       conj (mwRingCharacter k x) * mwRingCharacter k y = ZMod.stdAddChar (k * (y - x)) := by
-    rw [mwRingCharacter, mw_ring_zmod_conj, mwRingCharacter, ← AddChar.map_add_eq_mul]
+    rw [mwRingCharacter, mw_stdAddChar_conj, mwRingCharacter, ← AddChar.map_add_eq_mul]
     congr 1
     ring
   simp_rw [h, AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar L), ZMod.card, sub_eq_zero]
@@ -615,13 +613,6 @@ theorem ring_spin_half_exists (n : ℕ) (β b : ℝ) :
 
 /-! ### Zero-field magnetization without an assumed volume limit (CP-65.8, CP-65.9) -/
 
-/-- An eventual bound pins the limit superior of absolute values between 0 and the bound. -/
-private lemma mw_ring_limsup_abs_le {u : ℕ → ℝ} {G : ℝ} (h : ∀ᶠ n in atTop, |u n| ≤ G) :
-    0 ≤ limsup (fun n => |u n|) atTop ∧ limsup (fun n => |u n|) atTop ≤ G :=
-  ⟨le_limsup_of_frequently_le (Frequently.of_forall fun n => abs_nonneg (u n))
-      (isBoundedUnder_of_eventually_le h),
-    limsup_le_of_le (isCoboundedUnder_le_of_le atTop fun n => abs_nonneg (u n)) h⟩
-
 /-- At a fixed field 0 < b ≤ 1, every sufficiently large spin-half ring obeys
 m² ≤ 2βπ√b. The ring of index n has n + 1 sites. No volume limit is assumed. -/
 theorem mw_ring_spin_half_eventually (β b : ℝ) (hβ : 0 < β) (hb : 0 < b) (hb1 : b ≤ 1)
@@ -670,7 +661,7 @@ theorem mw_ring_spin_half_zero_field_limsup (β : ℝ) (hβ : 0 < β)
       limsup (fun n => |mwRingMagnetization (S n b)|) atTop ≤
         Real.sqrt (2 * β * Real.pi * Real.sqrt b) := by
     filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with b hb
-    exact mw_ring_limsup_abs_le ((mw_ring_spin_half_eventually β b hβ hb.1 hb.2.le ιN
+    exact mw_limsup_abs_le ((mw_ring_spin_half_eventually β b hβ hb.1 hb.2.le ιN
       (fun n => S n b)).mono fun n hn => Real.abs_le_sqrt hn)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hup
     (hbd.mono fun _ h => h.1) (hbd.mono fun _ h => h.2)

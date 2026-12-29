@@ -1,8 +1,9 @@
 #!/bin/zsh
-# Share five job slots with other Atlas sessions. Never default to a full build.
+# Use the host admission cap shared by Atlas sessions.
 if [[ -n ${HOME:-} ]]; then
   export PATH="$HOME/.elan/bin:$PATH"
 fi
+helper=${0:A:h}/slot_admission.py
 cd "${ATLAS_ROOT:-$PWD}" || exit 2
 [[ -f Coelestis.lean && -f lean-toolchain ]] || {
   echo "Run from the Atlas Coelestis root or set ATLAS_ROOT." >&2
@@ -25,44 +26,20 @@ case $mode in
          cmd+=("$1") ;;
   *) usage ;;
 esac
-S=${ATLAS_SLOT_DIR:-$HOME/.cache/atlas-coelestis/lean-slots}
+S=${ATLAS_SLOT_DIR:-/tmp/atlas-slots}
 mkdir -p "$S" || exit 2
 [[ -w $S && -x $S ]] || { echo "Cannot access $S" >&2; exit 2; }
-# A slot is a directory holding its owner's PID. A slot whose recorded process
-# no longer exists (killed hard, machine rebooted) is reclaimed. A slot without
-# a PID file is never touched: it is being created, or an older runner owns it.
-reclaim() {
-  local slot=$1 pid stale
-  [[ -f $slot/pid ]] || return 0
-  pid=$(<"$slot/pid")
-  [[ $pid == <-> ]] || return 0
-  ps -p "$pid" >/dev/null 2>&1 && return 0
-  stale="$slot.stale.$$"
-  mv "$slot" "$stale" 2>/dev/null || return 0
-  if [[ -f $stale/pid && $(<"$stale/pid") == "$pid" ]]; then
-    rm -f "$stale/pid" && rmdir "$stale"
-    echo "Reclaimed $slot from exited process $pid" >&2
-  else
-    mv "$stale" "$slot" 2>/dev/null
-  fi
-  return 0
-}
+# Local comparator wrappers may copy this script into a per-task directory.
+[[ -f $helper ]] || helper="$PWD/skills/atlas-lean/scripts/slot_admission.py"
 while true; do
-  for i in 1 2 3 4 5; do
-    slot="$S/slot$i"
-    [[ -d $slot ]] && reclaim "$slot"
-    if mkdir "$slot" 2>/dev/null; then
-      print -r -- $$ > "$slot/pid"
-      trap 'rm -f "$slot/pid"; rmdir "$slot" 2>/dev/null' EXIT
-      trap 'exit 130' INT
-      trap 'exit 143' TERM
-      "${cmd[@]}"
-      exit $?
-    elif [[ -e $slot && ! -d $slot ]]; then
-      echo "Cannot acquire $slot" >&2
-      exit 2
-    fi
-  done
+  slot=$(python3.11 -B "$helper" "$S" "$$") || exit 2
+  if [[ -n $slot ]]; then
+    trap 'if [[ -f $slot/pid && $(<"$slot/pid") == "$$" ]]; then rm -f "$slot/pid"; rmdir "$slot" 2>/dev/null; fi' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    "${cmd[@]}"
+    exit $?
+  fi
   if [[ ${ATLAS_NO_WAIT:-0} == 1 ]]; then
     echo "No Atlas slot available. No command started." >&2
     exit 75

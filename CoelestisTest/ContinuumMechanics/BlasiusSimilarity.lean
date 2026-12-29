@@ -68,4 +68,39 @@ example : deriv (fun a => blasiusSimilarityU 2 scale₆ (fun η => 2 * η) a 3) 
   have hOde := h.2.mp hm
   norm_num [scale₆] at hOde
 
+
+-- ==== appended: R-AM06-FL23-EA18 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+
+-- ==== appended: R-AM06-FL23-EA18 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+namespace BlTest2
+open Coelestis.ContinuumMechanics Filter Topology
+
+/-- Known answer: `δ(x) = √(ν x / U)` at `U = 2`, `ν = 8`, `x = 1` is `2`. -/
+example : blasiusThickness 2 8 1 = 2 := by
+  rw [blasiusThickness, show (8 : ℝ) * 1 / 2 = 2 ^ 2 by norm_num]
+  exact Real.sqrt_sq (by norm_num)
+
+/-- The uniform-flow profile `f = η` violates the no-slip condition `f'(0) = 0`. -/
+example : ¬ IsHalfBlasiusProfile id (fun _ => 1) (fun _ => 0) := fun h => by
+  simpa using h.z1
+
+/-- The no-flow profile `f = 0` violates the far-field condition `f' → 1`. -/
+example : ¬ IsHalfBlasiusProfile (fun _ => 0) (fun _ => 0) (fun _ => 0) := fun h => by
+  have := tendsto_nhds_unique h.lim tendsto_const_nhds
+  norm_num at this
+
+/-- Non-vacuity: the flow theorem at `U = ν = 1` supplies a profile of the half-line problem. -/
+example : ∃ f f₁ f₂ : ℝ → ℝ, IsHalfBlasiusProfile f f₁ f₂ ∧ f₁ 0 = 0 := by
+  obtain ⟨f, f₁, f₂, hP, -⟩ := blasius_flat_plate_flow 1 1 one_pos one_pos
+  exact ⟨f, f₁, f₂, hP, hP.z1⟩
+
+/-- Uniqueness fixes the wall shear `f''(0)`. -/
+example {f f₁ f₂ p p₁ p₂ : ℝ → ℝ} (hf : IsHalfBlasiusProfile f f₁ f₂)
+    (hp : IsHalfBlasiusProfile p p₁ p₂) : f₂ 0 = p₂ 0 :=
+  (hf.unique hp 0 le_rfl).2.2
+
+end BlTest2
+
 end BlTest

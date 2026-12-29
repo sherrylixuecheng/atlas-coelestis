@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const context = vm.createContext({window: {}});
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../site/js/atlas.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../site/js/kg-dual.js'), 'utf8'), context);
 const {dual} = context.window.KG;
 const tr = (_zh, en) => en;

@@ -3,6 +3,8 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.Analysis.Complex.Basic
 
 /-!
 # PP-04 · Gell-Mann–Okubo mass relations for baryons
@@ -248,6 +250,27 @@ theorem gellMannOkubo_decuplet_of_spurion (α β : ℝ) :
       decupletSpurionMass α β decupletXiStar - decupletSpurionMass α β decupletSigmaStar =
         β / 3 ∧
       decupletSpurionMass α β decupletOmega - decupletSpurionMass α β decupletXiStar = β / 3 := by
+  sorry
+
+-- ==== appended: R-POOL-1 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-- **Gell-Mann–Okubo octet relation from SU(3) equivariance.** Let the mass operator be a
+complex bilinear map `Φ` (spurion `X`, state `B`) on `3 × 3` flavour matrices that is equivariant
+under `SU(3)` acting by conjugation on both arguments. Take the isospin-symmetric spurion
+`X = diag(x, x, z)` (singlet plus the eighth octet component, so first-order breaking), and let the
+mass of a state be `tr(B† Φ_X B) / tr(B† B)`. Then the octet states `p` (at `(1,3)`), `Ξ⁰` (at
+`(3,2)`), `Λ ∝ diag(1,1,-2)` and `Σ⁺` (at `(1,2)`) obey `2(m_N + m_Ξ) = 3 m_Λ + m_Σ`.
+No list of invariants is assumed: only equivariance and linearity. -/
+theorem gellMannOkubo_octet_of_equivariant
+    (Φ : Matrix (Fin 3) (Fin 3) ℂ →ₗ[ℂ] Matrix (Fin 3) (Fin 3) ℂ →ₗ[ℂ] Matrix (Fin 3) (Fin 3) ℂ)
+    (hEquiv : ∀ U ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ, ∀ X B : Matrix (Fin 3) (Fin 3) ℂ,
+      Φ (U * X * star U) (U * B * star U) = U * Φ X B * star U)
+    (x z : ℂ) :
+    let X : Matrix (Fin 3) (Fin 3) ℂ := !![x, 0, 0; 0, x, 0; 0, 0, z]
+    let mass : Matrix (Fin 3) (Fin 3) ℂ → ℂ := fun B =>
+      Matrix.trace (star B * Φ X B) / Matrix.trace (star B * B)
+    2 * (mass !![0, 0, 1; 0, 0, 0; 0, 0, 0] + mass !![0, 0, 0; 0, 0, 0; 0, 1, 0]) =
+      3 * mass !![1, 0, 0; 0, 1, 0; 0, 0, -2] + mass !![0, 1, 0; 0, 0, 0; 0, 0, 0] := by
   sorry
 
 end Coelestis.ParticlePhysics

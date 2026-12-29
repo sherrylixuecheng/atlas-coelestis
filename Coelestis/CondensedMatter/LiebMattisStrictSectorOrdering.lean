@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.CondensedMatter.LiebMattisMarshallGroundSpin
 import Coelestis.CondensedMatter.LiebMattisSectorLadder
 

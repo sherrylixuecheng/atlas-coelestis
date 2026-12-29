@@ -1,5 +1,4 @@
 import CoelestisStatements.ContinuumMechanics.KolmogorovViscousBalance
-import Mathlib
 
 /-!
 # FL-15 · Inertial limit at a moving separation

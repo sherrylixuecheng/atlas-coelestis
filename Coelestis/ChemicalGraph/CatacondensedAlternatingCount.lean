@@ -19,7 +19,7 @@ dropped from the second identity.
 derivative at `−1` into the constant and linear coefficients of an independence polynomial with
 one vertex per hexagon. Those coefficients count the empty set and the singletons.
 
-Catalogue id: CG-08. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: CG-08. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -28,56 +28,40 @@ namespace Coelestis.ChemicalGraph
 
 open Polynomial ZZUnimodality ZZPericondensedPoset
 
-private lemma indepPoly_coeff_zero {V : Type*} [Fintype V] (G : SimpleGraph V) :
-    (indepPoly G).coeff 0 = 1 := by
-  classical
-  rw [indepPoly, finsetSum_coeff, Finset.sum_eq_single (∅ : Finset V)]
-  · simp
-  · intro s _ hs
-    have hCard : s.card ≠ 0 := fun h => hs (Finset.card_eq_zero.mp h)
-    rw [coeff_X_pow, if_neg (Ne.symm hCard)]
-  · intro h
-    exact absurd (by simp [independentSets]) h
-
-private lemma indepPoly_coeff_one {V : Type*} [Fintype V] (G : SimpleGraph V) :
-    (indepPoly G).coeff 1 = Fintype.card V := by
-  classical
-  let e : V ↪ Finset V := ⟨fun v => {v}, Finset.singleton_injective⟩
-  have hSub : (Finset.univ.map e) ⊆ independentSets G := by
-    intro s hs
-    obtain ⟨v, _, rfl⟩ := Finset.mem_map.mp hs
-    simp [independentSets, e]
-  have hZero : ∀ s ∈ independentSets G, s ∉ Finset.univ.map e →
-      ((X : ℕ[X]) ^ s.card).coeff 1 = 0 := by
-    intro s _ hs
-    rw [coeff_X_pow]
-    refine if_neg fun h => hs ?_
-    obtain ⟨v, hv⟩ := Finset.card_eq_one.mp h.symm
-    exact Finset.mem_map.mpr ⟨v, Finset.mem_univ v, hv.symm⟩
-  rw [indepPoly, finsetSum_coeff, ← Finset.sum_subset hSub hZero, Finset.sum_map]
-  simp [e]
-
 /-- For a catacondensed system the signed count of Clar covers by number of sextets is `1`, and the
 derivative of the ZZ polynomial at `−1` is the number of hexagons. -/
 theorem catacondensed_alternating_clar_counts {H : Finset Cell} (hTree : IsCatacondensedTree H) :
     ((zzPoly H).map (Nat.castRingHom ℤ)).eval (-1) = 1 ∧
       (derivative ((zzPoly H).map (Nat.castRingHom ℤ))).eval (-1) = H.card := by
-  obtain ⟨V, hV, B, hCard, _, hPoly⟩ :=
-    ZZBlockGraph.catacondensed_zzPoly_eq_blockGraph_indepPoly_shift hTree
-  let P : ℤ[X] := (indepPoly B).map (Nat.castRingHom ℤ)
-  have hMap : (zzPoly H).map (Nat.castRingHom ℤ) = P.comp (X + 1) := by
-    rw [hPoly, Polynomial.map_comp]
-    simp [P]
-  have h0 : P.coeff 0 = 1 := by
-    simp [P, Polynomial.coeff_map, indepPoly_coeff_zero]
-  have h1 : P.coeff 1 = H.card := by
-    simp [P, Polynomial.coeff_map, indepPoly_coeff_one, hCard]
-  have hShift : (X + 1 : ℤ[X]).eval (-1) = 0 := by simp
+  classical
+  obtain ⟨V, _, B, hCard, _, hPoly⟩ := ZZBlockGraph.catacondensed_zzPoly_eq_blockGraph_indepPoly_shift hTree
+  have hZero : (indepPoly B).coeff 0 = 1 := by
+    simp only [indepPoly, Polynomial.finsetSum_coeff, coeff_X_pow, eq_comm (a := 0), Finset.card_eq_zero]
+    rw [Finset.sum_eq_single ∅]
+    · simp
+    · intro s _ hs
+      simp [hs]
+    · simp [independentSets]
+  let singletons := (independentSets B).filter (fun s => s.card = 1)
+  have hOne : (indepPoly B).coeff 1 = Fintype.card V := by
+    have hSingletons : (Finset.univ : Finset V).card = singletons.card := by
+      refine Finset.card_bij (fun v _ => {v}) ?_ ?_ ?_
+      · intro v _
+        simp [singletons, independentSets, Set.pairwise_singleton]
+      · intro u _ v _ huv
+        simpa using huv
+      · intro s hs
+        obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp ((Finset.mem_filter.mp hs).2)
+        exact ⟨v, Finset.mem_univ v, rfl⟩
+    simp only [indepPoly, Polynomial.finsetSum_coeff, coeff_X_pow, eq_comm (a := 1),
+      ← Finset.sum_filter, Finset.sum_const, nsmul_one]
+    change (singletons.card : ℕ) = Fintype.card V
+    rw [← hSingletons, Finset.card_univ]
+  rw [hPoly, Polynomial.map_comp]
   constructor
-  · rw [hMap, Polynomial.eval_comp, hShift, ← Polynomial.coeff_zero_eq_eval_zero, h0]
-  · rw [hMap, Polynomial.derivative_comp, Polynomial.eval_mul, Polynomial.eval_comp, hShift,
-      ← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_derivative]
-    simp [h1]
+  · simp [Polynomial.eval_comp, ← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_map, hZero]
+  · simp [Polynomial.derivative_comp, Polynomial.eval_comp, ← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_derivative,
+      Polynomial.coeff_map, hOne, hCard]
 
 /-- The pinned pericondensed systems have value `1` and derivative `n + 4` at `−1`, while the
 number of hexagons is `2n + 6`. -/
@@ -85,20 +69,16 @@ theorem pinnedSystem_alternating_clar_counts (n : ℕ) :
     ((zzPoly (pinnedSystem n)).map (Nat.castRingHom ℤ)).eval (-1) = 1 ∧
       (derivative ((zzPoly (pinnedSystem n)).map (Nat.castRingHom ℤ))).eval (-1) = n + 4 ∧
       (n + 4 : ℤ) ≠ (pinnedSystem n).card := by
-  obtain ⟨_, _, hCard, _, hPoly, _⟩ := ZZDarrochAndPinned.pinnedSystem_first_principles n
-  have hMap : (zzPoly (pinnedSystem n)).map (Nat.castRingHom ℤ) =
-      (3 + 2 * X) ^ 2 * (2 + X) ^ n := by
-    rw [hPoly]
-    simp
+  let p := (zzPoly (pinnedSystem n)).map (Nat.castRingHom ℤ)
+  have hShift := ZZDarrochAndPinned.pinnedSystem_reverse_shift ℤ n
+  change p.comp (X - 1) = (1 + 2 * X) ^ 2 * (1 + X) ^ n at hShift
+  have hValue := congrArg (Polynomial.eval 0) hShift
+  have hDerivative := congrArg (fun q : ℤ[X] => q.derivative.eval 0) hShift
   refine ⟨?_, ?_, ?_⟩
-  · rw [hMap]
-    simp
-    norm_num
-  · rw [hMap]
-    simp [derivative_mul, derivative_pow]
-    norm_num
-    ring
-  · rw [hCard]
+  · simpa [p, Polynomial.eval_comp] using hValue
+  · simpa [p, Polynomial.derivative_comp, Polynomial.eval_comp, Polynomial.derivative_mul,
+      Polynomial.derivative_pow, Polynomial.eval_C, add_comm] using hDerivative
+  · rw [pinnedSystem_card]
     push_cast
     omega
 

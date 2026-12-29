@@ -3,6 +3,9 @@ import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Logic.Equiv.Prod
+import Mathlib.Probability.CentralLimitTheorem
+import Mathlib.Probability.Distributions.Uniform
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 
 /-!
 # PS-07 · Ideal chain statistics: freely jointed and freely rotating chains (statement)
@@ -35,18 +38,25 @@ space `(Ω, μ)` (a probability space where the result needs one). The statement
   hypothesis, the exact finite-`N` formula above.
 * `freelyRotating_characteristicRatio`: for an infinite bond sequence with that correlation law,
   `b ≠ 0` and `|c| < 1`, `⟨‖R_N‖²⟩/(N b²) → (1 + c)/(1 - c)`.
+* `isotropicBond_moments`: a bond in `ℝ^d` of length `b` a.s. whose law is invariant under every
+  linear isometry has mean `0` and covariance `(b²/d) I`.
+* `freelyJointed_gaussian_limit`: i.i.d. isotropic bonds of length `b` in `ℝ³` give
+  `R_N/√N → N(0, (b²/3) I)` in distribution (Mathlib's multivariate central limit theorem).
+* `IsFreelyRotatingChain`, `freelyRotating_correlation`, `freelyRotating_meanSq_of_model`: the
+  freely rotating chain model (bond length `b`, fixed bond angle `θ`, torsion angles uniform on
+  `[0, 2π)` and independent of the past) gives `⟨rᵢ · rⱼ⟩ = b² cos^|i−j| θ` and the exact `⟨R²⟩`.
 
-**Not covered here.** The derivation of the correlation law `⟨rᵢ · rⱼ⟩ = b² cos^|i-j| θ` from the
-geometry of fixed bond angles with free (uniform) torsion is not formalized: it enters
-`freelyRotating_*` as a hypothesis. The Gaussian limit of the end-to-end distribution (central
-limit theorem), the radius of gyration, hindered rotation and excluded-volume (real-chain)
-statistics, and the uniform measure on the sphere itself (only its inversion symmetry is used) are
-not covered.
+**Not covered here.** The correlation law `⟨rᵢ · rⱼ⟩ = b² cos^|i-j| θ` enters `freelyRotating_meanSq` and
+`freelyRotating_characteristicRatio` as a hypothesis; `freelyRotating_correlation` derives it from
+the chain model (fixed bond angle, uniform torsion independent of the past). The radius of gyration, hindered rotation and
+excluded-volume (real-chain) statistics are not covered. The Gaussian limit is the central limit
+theorem in distribution (`R_N/√N → N(0, (b²/3) I)`); a local limit theorem for the density of
+`R_N` is not covered.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SoftMatter/FreelyJointedChain.lean` under the same names, and
 `lake comparator` checks that they prove exactly these statements. Catalogue id PS-07
-(propositions PS-07.1–PS-07.7).
+(propositions PS-07.1–PS-07.11).
 -/
 
 namespace Coelestis.SoftMatter
@@ -122,5 +132,108 @@ theorem latticeChain_average {D : Type*} [Fintype D] [Nonempty D] (e : D → E) 
     ((Fintype.card D : ℝ) ^ N)⁻¹ • ∑ σ : Fin N → D, ∑ i, e (σ i) = 0 ∧
       (∑ σ : Fin N → D, ‖∑ i, e (σ i)‖ ^ 2) / (Fintype.card D : ℝ) ^ N = N * b ^ 2 := by
   sorry
+
+/-! ## PS-07.8–PS-07.9 · Gaussian end-to-end distribution (central limit theorem)
+
+Restores the Gaussian part of the ideal-chain theory. An isotropic bond of fixed length `b` in
+`ℝ^d` has mean `0` and covariance `(b²/d) I` (proved from invariance of its law under every linear
+isometry, using only a coordinate sign flip, a coordinate swap and `|r|² = b²`). For i.i.d. such
+bonds in `ℝ³`, Mathlib's multivariate central limit theorem
+(`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum`) then gives
+`R_N/√N → N(0, (b²/3) I)` in distribution. Statement and proof added by Claude Opus 5.5 medium,
+2026-12-25.
+-/
+
+section GaussianLimit
+
+/-- **Moments of an isotropic bond.** Let a random bond vector `X` in `ℝ^d` (`d = card ι ≥ 1`)
+have length `b` almost surely and a distribution invariant under every linear isometry
+(isotropy). Then `X` has mean `0` and covariance matrix `(b² / d) I`. -/
+theorem isotropicBond_moments {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] (X : Ω → EuclideanSpace ℝ ι) (b : ℝ)
+    (hmeas : AEMeasurable X μ) (hlen : ∀ᵐ ω ∂μ, ‖X ω‖ = b)
+    (hiso : ∀ U : EuclideanSpace ℝ ι ≃ₗᵢ[ℝ] EuclideanSpace ℝ ι,
+      μ.map (fun ω => U (X ω)) = μ.map X) :
+    μ[X] = 0 ∧
+      ∀ i j, cov[(X · i), (X · j); μ] =
+        ((b ^ 2 / Fintype.card ι) • (1 : Matrix ι ι ℝ)) i j := by
+  sorry
+
+/-- **Gaussian end-to-end distribution of the freely jointed chain (Kuhn).** Let the bonds
+`r 0, r 1, …` of a chain in `ℝ³` be independent and identically distributed, each of length `b`
+almost surely and isotropically oriented (its law invariant under every rotation and reflection).
+Then the rescaled end-to-end vector `R_N / √N = (√N)⁻¹ ∑_{i<N} rᵢ` converges in distribution to
+the centred Gaussian with covariance `(b²/3) I`, i.e. density `(3/(2π N b²))^{3/2}
+exp(−3R²/(2N b²))` for `R_N`. -/
+theorem freelyJointed_gaussian_limit {Ω' : Type*} [MeasurableSpace Ω'] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {ν : Measure Ω'} [IsProbabilityMeasure ν]
+    (r : ℕ → Ω → EuclideanSpace ℝ (Fin 3)) (b : ℝ)
+    (hlen : ∀ᵐ ω ∂μ, ‖r 0 ω‖ = b)
+    (hiso : ∀ U : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3),
+      μ.map (fun ω => U (r 0 ω)) = μ.map (r 0))
+    (hindep : iIndepFun r μ) (hident : ∀ i, IdentDistrib (r i) (r 0) μ μ)
+    (Y : Ω' → EuclideanSpace ℝ (Fin 3))
+    (hY : HasLaw Y (multivariateGaussian 0 ((b ^ 2 / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ))) ν) :
+    TendstoInDistribution (fun (N : ℕ) ω => (√(N : ℝ))⁻¹ • ∑ i ∈ Finset.range N, r i ω) atTop Y
+      (fun _ => μ) ν := by
+  sorry
+
+end GaussianLimit
+
+/-! ## PS-07.10–PS-07.11 · The freely rotating chain correlation law from the chain model
+
+Closes the derivation that PS-07.6 and PS-10.9 took as a hypothesis. The model
+(`IsFreelyRotatingChain`): bonds of length `b`, each making the fixed angle `θ` with the previous
+bond, `r_{i+1} = cos θ · rᵢ + b sin θ (cos φ_{i+1} · uᵢ + sin φ_{i+1} · vᵢ)` with an orthonormal frame
+`uᵢ, vᵢ ⟂ rᵢ` determined by the past, and torsion angles `φ_{i+1}` uniform on `[0, 2π)` and
+independent of the past (a filtration `F` to which `r`, `u`, `v` are adapted). Then every bond has
+length `b`, the torsion terms average to zero, and `⟨rᵢ · rⱼ⟩ = b² cos^|i−j| θ` (PS-07.10); with
+PS-07.6 this gives the exact `⟨R²⟩` of the model (PS-07.11). Statement and proof added by
+Claude Opus 5.5 medium, 2026-12-25.
+-/
+
+section FreelyRotatingModel
+
+/-- **The freely rotating chain model.** Bonds `r i` (with orthonormal frames `u i`, `v i`
+perpendicular to `r i`) are adapted to a filtration `F` of the past; the first bond has length
+`b`; each next bond makes the fixed angle `θ` with the previous one,
+`r (i+1) = cos θ · r i + b sin θ (cos φ_{i+1} · u i + sin φ_{i+1} · v i)`,
+where the torsion angle `φ_{i+1}` is uniform on `[0, 2π)` and independent of the past `F i`. -/
+def IsFreelyRotatingChain (μ : Measure Ω) (F : ℕ → MeasurableSpace Ω) (r u v : ℕ → Ω → E)
+    (φ : ℕ → Ω → ℝ) (b θ : ℝ) : Prop :=
+  (∀ i, F i ≤ ‹MeasurableSpace Ω›) ∧ Monotone F ∧
+  (∀ i, StronglyMeasurable[F i] (r i) ∧ StronglyMeasurable[F i] (u i) ∧
+    StronglyMeasurable[F i] (v i)) ∧
+  (∀ ω, ‖r 0 ω‖ = b) ∧
+  (∀ i ω, ‖u i ω‖ = 1 ∧ ‖v i ω‖ = 1 ∧ ⟪u i ω, v i ω⟫ = 0 ∧ ⟪r i ω, u i ω⟫ = 0 ∧
+    ⟪r i ω, v i ω⟫ = 0) ∧
+  (∀ i ω, r (i + 1) ω = Real.cos θ • r i ω +
+    (b * Real.sin θ) • (Real.cos (φ (i + 1) ω) • u i ω + Real.sin (φ (i + 1) ω) • v i ω)) ∧
+  (∀ i, pdf.IsUniform (φ (i + 1)) (Set.Ico 0 (2 * Real.pi)) μ ∧
+    Indep (MeasurableSpace.comap (φ (i + 1)) inferInstance) (F i) μ)
+
+/-- **Freely rotating chain correlation law (derived).** In the freely rotating chain model
+(fixed bond angle `θ`, bond length `b`, torsion angles uniform on `[0, 2π)` and independent of
+the past), every bond correlation is integrable and `⟨rᵢ · rⱼ⟩ = b² cos^|i−j| θ`. -/
+theorem freelyRotating_correlation {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {F : ℕ → MeasurableSpace Ω} {r u v : ℕ → Ω → E} {φ : ℕ → Ω → ℝ} {b θ : ℝ}
+    (h : IsFreelyRotatingChain μ F r u v φ b θ) (i j : ℕ) :
+    Integrable (fun ω => ⟪r i ω, r j ω⟫) μ ∧
+      ∫ ω, ⟪r i ω, r j ω⟫ ∂μ = b ^ 2 * Real.cos θ ^ Int.natAbs ((i : ℤ) - j) := by
+  sorry
+
+/-- **Freely rotating chain, exact `⟨R²⟩` from the model.** For the first `N` bonds of the
+freely rotating chain model with `cos θ ≠ 1`,
+`⟨R²⟩ = N b² (1 + c)/(1 − c) − 2 b² c (1 − c^N)/(1 − c)²`, `c = cos θ`; the correlation law is
+derived (PS-07.10), not assumed. -/
+theorem freelyRotating_meanSq_of_model {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {F : ℕ → MeasurableSpace Ω} {r u v : ℕ → Ω → E} {φ : ℕ → Ω → ℝ} {b θ : ℝ}
+    (h : IsFreelyRotatingChain μ F r u v φ b θ) (hc : Real.cos θ ≠ 1) (N : ℕ) :
+    ∫ ω, ‖∑ i ∈ Finset.range N, r i ω‖ ^ 2 ∂μ =
+      N * b ^ 2 * (1 + Real.cos θ) / (1 - Real.cos θ) -
+        2 * b ^ 2 * Real.cos θ * (1 - Real.cos θ ^ N) / (1 - Real.cos θ) ^ 2 := by
+  sorry
+
+end FreelyRotatingModel
 
 end Coelestis.SoftMatter

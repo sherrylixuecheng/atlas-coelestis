@@ -1,4 +1,3 @@
-import Mathlib
 import CoelestisStatements.QuantumFieldTheory.GellMannLowAdiabaticEstimate
 import CoelestisStatements.QuantumFieldTheory.GellMannLowIncomingComparison
 

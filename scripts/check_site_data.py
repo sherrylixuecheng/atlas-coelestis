@@ -13,11 +13,11 @@ It also reports the editorial concordance backlog for entries whose exact catalo
 that denominator. A missing selection is not a source-integrity error. Exits non-zero on any error.
 """
 import gzip
+import hashlib
 import json
 import re
-import tomllib
 
-from check_catalog import ROOT, lake_packages
+from check_catalog import DECL_PREFIX, ROOT, lake_packages, libraries as library_records
 
 SITE = ROOT / "site"
 IDENT = r"[\w'′]"  # notation.js matches whole identifiers only
@@ -83,7 +83,25 @@ def main():
         excerpts = js_object(SITE / "js" / "excerpts.js", "export const excerpts = ", "\n};")
         archive = json.loads(gzip.decompress((SITE / "formalchem.gz").read_bytes()))
         theories = {t["id"]: t for t in json.loads((SITE / "sky.json").read_text())["theories"]}
-        libraries = {l["id"]: l for l in tomllib.loads((ROOT / "census/libraries.toml").read_text())["library"]}
+        local = {s["sha256"] for t in theories.values() for s in t["sources"] if "sha256" in s}
+        if local:
+            files = json.loads(gzip.decompress((SITE / "sources.gz").read_bytes()))
+            if local != files.keys() or any(hashlib.sha256(text.encode()).hexdigest() != digest
+                                            for digest, text in files.items()):
+                raise SystemExit("ERROR site data: sources.gz and sky.json differ; rerun scripts/export_sky.py")
+            checked = set()
+            for theory in theories.values():
+                for source in theory["sources"]:
+                    if "sha256" in source:
+                        source["text"] = files[source["sha256"]]
+                        name = source["name"]
+                        if (name, source["sha256"]) in checked:
+                            continue
+                        path = (ROOT / name).resolve()
+                        if not path.is_relative_to(ROOT.resolve()) or path.read_text() != source["text"]:
+                            errors.append(f"{name}: local source differs from sources.gz; rerun scripts/export_sky.py")
+                        checked.add((name, source["sha256"]))
+        libraries = {l["id"]: l for l in library_records()}
         mathlib = lake_packages().get("mathlib")
         meta = (SITE / "js" / "metamorphosis.js").read_text()
         lexicon = (SITE / "js" / "lexicon.js").read_text()
@@ -203,7 +221,7 @@ def main():
         if file is None:
             continue
         rows = file.splitlines()
-        if not re.match(rf"(theorem|lemma) {name}\b", rows[int(line) - 1] if int(line) <= len(rows) else ""):
+        if not re.match(DECL_PREFIX + rf"(theorem|lemma) {name}\b", rows[int(line) - 1] if int(line) <= len(rows) else ""):
             errors.append(f"lexicon proof {tid}: {m['path']}:{line} does not declare {name}")
     symbols = lexicon.split("const symbols=[", 1)[1].split("\n  ];", 1)[0]
     hypotheses = lexicon.split("const hypotheses=[", 1)[1].split("\n  ];", 1)[0]

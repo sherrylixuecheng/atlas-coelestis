@@ -1,3 +1,7 @@
+import CoelestisStatements.Intermolecular.HamakerPlates
+import CoelestisStatements.Electrochemistry.PlanarPBProfile
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -42,11 +46,15 @@ Derivatives are Mathlib's `HasDerivAt` / `deriv`. The statements are:
 * `dlvo_noBarrier_of_lt`: `0 < Z < Z_c` gives `V(D) < 0` for every `D > 0` (no barrier).
 * `dlvo_critical_nonpos`: at `Z = Z_c`, `V ≤ 0` on `D > 0` with `V(2/κ) = 0`.
 
-**Not covered here.** The functional forms of both terms are model inputs, not derived: the
-Hamaker `−A/(12πD²)` law (pairwise summation of London `C₆/r⁶` forces over two half-spaces,
-IM-03, or the nonretarded Lifshitz theory) and the exponential double-layer repulsion (linearized
-Poisson–Boltzmann / weak overlap, EC-08) with its prefactor `Z` in terms of surface potential and
-salt concentration. The Debye length itself is not computed here (`κ` is a free positive
+**Origin of the two terms (PS-09.10–PS-09.13, appended section below).** In PS-09.1–PS-09.9 the
+two functional forms are inputs. The appended section derives them: the Hamaker `−A/(12πD²)` law
+with `A = π² C₆ ρ₁ ρ₂` is the IM-03 London sheet energy integrated over two half-spaces (IM-15),
+and `Z e^{−κD}` with `Z = 64 n k_B T g²/κ` is the weak-overlap energy built on the far field
+`4 g e^{−κx}` of the exact EC-24 Gouy–Chapman profile, whose distance from the profile is bounded.
+
+**Not covered here.** The superposition and linearization steps of the weak-overlap approximation
+are modelling steps taken as a definition (no error bound for the two-plate Poisson–Boltzmann
+problem); the nonretarded Lifshitz route to `A`. The Debye length itself is not computed here (`κ` is a free positive
 parameter; stoodfast-lean's `Stoodfast.Chemistry.DebyeHuckel.kappa` gives it for an electrolyte).
 Sphere–sphere (Derjaguin approximation) geometry, retardation, Born repulsion, constant-charge
 versus constant-potential boundary conditions, the explicit Schulze–Hardy `z⁻⁶` scaling, the
@@ -56,7 +64,7 @@ not covered.
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/SoftMatter/DLVO.lean` under the same names, and `lake comparator`
 checks that they prove exactly these statements. Catalogue id PS-09 (propositions
-PS-09.1–PS-09.9).
+PS-09.1–PS-09.13).
 -/
 
 namespace Coelestis.SoftMatter
@@ -126,6 +134,77 @@ its maximum `0` is attained at `D = 2/κ`. -/
 theorem dlvo_critical_nonpos {A κ : ℝ} (hA : 0 < A) (hκ : 0 < κ) :
     (∀ D > 0, dlvoPotential A (dlvoCriticalZ A κ) κ D ≤ 0) ∧
       dlvoPotential A (dlvoCriticalZ A κ) κ (2 / κ) = 0 := by
+  sorry
+
+-- ==== appended: R-PS09 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+### PS-09.10–PS-09.13 · Both DLVO terms from IM-03 (via IM-15) and EC-08 (via EC-24)
+
+**Van der Waals term.** `Coelestis.Intermolecular.halfSpaceEnergyPerArea C6 ρ₁ ρ₂ D` is the energy
+per area of two half-spaces obtained by integrating the IM-03 London sheet energies
+(`QM.Dispersion.sheetEnergyPerArea`) over both depths (IM-15). For `D > 0` it equals the DLVO
+attraction `−A/(12πD²)` with `A = hamakerConstant C6 ρ₁ ρ₂ = π² C₆ ρ₁ ρ₂`.
+
+**Double-layer term.** EC-24 (`Coelestis.Electrochemistry.planarPBPotential κ g`) is the exact
+dimensionless Gouy–Chapman profile `ψ(x) = 2 log((1 + q)/(1 − q))`, `q = g e^{−κx}`, of a single
+wall in a symmetric electrolyte, with wall parameter `g = tanh(ψ₀/4)`, `|g| < 1`. Its far field is
+`ψ_far(x) = 4 g e^{−κx}`, with the explicit error `|ψ − ψ_far| ≤ 4g² e^{−2κx}/(1 − |g|)` for
+`x ≥ 0` (PS-09.10). The weak-overlap approximation is a modelling step and is taken as the
+definition `weakOverlapEnergy`: at separation `s` the midplane potential is the superposition
+`ψ_m = 2 ψ_far(s/2)` of the two far fields, the excess osmotic pressure is its linearization
+`n k_B T ψ_m²` (of `2 n k_B T (cosh ψ_m − 1)`), and the energy per area is `∫_D^∞` of that pressure.
+`nkT` is `n k_B T`, with `n` the bulk number density of each ion species; `ψ` is
+`z e φ/(k_B T)`. The integral is `Z e^{−κD}` with `Z = 64 n k_B T g²/κ` (PS-09.12).
+
+**DLVO.** Hence the PS-09 potential with `A` and `Z` given by these two constructions is the sum of
+the two energies (PS-09.13). Not covered: the superposition and linearization steps themselves (no
+error bound for the exact two-plate Poisson–Boltzmann problem), constant-charge boundary
+conditions, and nonretarded-versus-retarded corrections.
+-/
+
+open MeasureTheory Set
+
+/-- Gouy–Chapman far field `ψ_far(x) = 4 g e^{−κx}` of the EC-24 profile with wall parameter `g`. -/
+noncomputable def gouyChapmanFarField (κ g x : ℝ) : ℝ :=
+  4 * g * exp (-(κ * x))
+
+/-- Weak-overlap double-layer energy per area at separation `D`: superposed midplane potential
+`2 ψ_far(s/2)`, linearized osmotic pressure `nkT · (2 ψ_far(s/2))²`, integrated over `s ∈ (D, ∞)`. -/
+noncomputable def weakOverlapEnergy (nkT κ g D : ℝ) : ℝ :=
+  ∫ s in Ioi D, nkT * (2 * gouyChapmanFarField κ g (s / 2)) ^ 2
+
+/-- Weak-overlap double-layer prefactor `Z = 64 n k_B T g² / κ`. -/
+noncomputable def weakOverlapPrefactor (nkT κ g : ℝ) : ℝ :=
+  64 * nkT * g ^ 2 / κ
+
+/-- PS-09.10: the EC-24 Gouy–Chapman profile approaches its far field `4 g e^{−κx}` with error at
+most `4 g² e^{−2κx}/(1 − |g|)` for `x ≥ 0`. -/
+theorem planarPB_farField_bound {κ g x : ℝ} (hκ : 0 < κ) (hg : |g| < 1) (hx : 0 ≤ x) :
+    |Coelestis.Electrochemistry.planarPBPotential κ g x - gouyChapmanFarField κ g x| ≤
+      4 * g ^ 2 * exp (-(2 * κ * x)) / (1 - |g|) := by
+  sorry
+
+/-- PS-09.11: the far-field amplitude of the EC-24 profile is `4g`:
+`e^{κx} ψ(x) → 4 g` as `x → ∞`. -/
+theorem planarPB_farField_amplitude {κ g : ℝ} (hκ : 0 < κ) (hg : |g| < 1) :
+    Tendsto (fun x => exp (κ * x) * Coelestis.Electrochemistry.planarPBPotential κ g x) atTop
+      (𝓝 (4 * g)) := by
+  sorry
+
+/-- PS-09.12: the weak-overlap double-layer energy is `Z e^{−κD}` with `Z = 64 n k_B T g²/κ`. -/
+theorem weakOverlapEnergy_eq (nkT g D : ℝ) {κ : ℝ} (hκ : 0 < κ) :
+    weakOverlapEnergy nkT κ g D = weakOverlapPrefactor nkT κ g * exp (-(κ * D)) := by
+  sorry
+
+/-- PS-09.13: for `D > 0` the DLVO plate–plate potential with Hamaker constant
+`A = π² C₆ ρ₁ ρ₂` and prefactor `Z = 64 n k_B T g²/κ` is the IM-03 half-space London energy plus
+the weak-overlap double-layer energy built on the EC-24 far field. -/
+theorem dlvoPotential_eq_halfSpace_add_weakOverlap (C6 ρ₁ ρ₂ nkT g : ℝ) {κ D : ℝ} (hκ : 0 < κ)
+    (hD : 0 < D) :
+    dlvoPotential (Coelestis.Intermolecular.hamakerConstant C6 ρ₁ ρ₂)
+        (weakOverlapPrefactor nkT κ g) κ D =
+      Coelestis.Intermolecular.halfSpaceEnergyPerArea C6 ρ₁ ρ₂ D + weakOverlapEnergy nkT κ g D := by
   sorry
 
 end Coelestis.SoftMatter

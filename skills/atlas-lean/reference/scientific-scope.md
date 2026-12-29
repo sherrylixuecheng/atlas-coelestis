@@ -22,12 +22,21 @@ For a review, return the findings in the conversation unless asked to edit recor
    real/complex conventions and limiting regime where relevant. Check zero denominators, empty
    index sets, degenerate spectra and conjugation. A physically necessary domain restriction may
    be algebraically unused because Lean totalizes division. Explain it rather than deleting it.
-4. Choose a joint witness and an independent known value. Try breaking a critical premise on paper.
-   For commutators expand both orders and test a complex off-diagonal matrix where conjugation matters.
-   A singleton witness may establish consistency without realizing the physical system. Say so.
-5. Compare with the actual source theorem and amendments when available. Bibliographic metadata
+4. Compare with the actual source theorem and amendments when available. Bibliographic metadata
    verifies identity only. Mark unread originals explicitly. Keep the same strength in Chinese and
    English (correlation energy = 关联能). A gap in Atlas is not evidence of an open research problem.
+   Trace the proof or independently derive the claim under the same hypotheses. For assemblies,
+   check that each output supplies the next input. A forward overlap product approaching
+   exp(+iθ) needs conjugation to match a holonomy defined as exp(−iθ). This refutes direct
+   identification for general θ, while both component formulas can hold.
+   Report the exact claim, evidence checked, and whether it applies directly, requires a bridge,
+   or remains unresolved. An example or an unsuccessful counterexample search cannot prove it.
+5. Then choose a joint witness and an independent known value. Try breaking a critical premise on paper.
+   For commutators expand both orders and test a complex off-diagonal matrix where conjugation matters.
+   A singleton witness may establish consistency without realizing the physical system. Say so.
+
+   A counterexample must satisfy every original hypothesis and falsify the conclusion.
+   Dropping a premise tests a stronger claim. A failed helper only rules out that route.
 
 ## Calibration from Atlas
 
@@ -57,8 +66,12 @@ or counterexample, source actually checked, smallest proposed correction, and ch
 1. 找出准确编号、声明、命名空间、路径和当前行号。读节变量、定义、类型类约束和导入的引理。先用实际量词、定义域和不等式核对双语标题，再比较所有登记结果合起来是否覆盖母理论。标题准确的命题也可能只覆盖母理论的一部分。
 2. 用一句“给定……，对每个……，存在……使得……”重述结论。标出已作为输入的存在性、收敛性、正则性、极小性、唯一性或谱隙。检查关键步骤是否被直接假定，或写进了定义。区分必要与充分、下界与取到下界、模型内的恒等式与模型本身的推导。
 3. 按问题核查单位、常数、符号、归一化、边界条件、维数、实复数约定和极限。排查分母为零、指标集为空、谱简并和复共轭。Lean 对零分母也给出除法取值，物理上必要的限制有时不会出现在代数推导中。解释原因，不要直接删去。
-4. 给出同时满足全部假设的例子和独立可知的数值。试着在纸上移去关键前提。检验对易子时把两个乘法次序都展开，选用复共轭会改变结果的非对角矩阵。单点例子若只证明相容性而未实现物理系统，要明确说明。
-5. 尽可能核对原文定理和勘误。书目信息只能确认文献身份，没读原文时要说明。中英文结论强度须一致，例如 correlation energy 译为关联能。Atlas 暂缺某项证明不足以说明它是开放问题。
+4. 先核对原文定理和勘误。书目信息只能确认文献身份，没读原文时要说明。中英文结论强度须一致，例如 correlation energy 译为关联能。Atlas 暂缺某项证明不足以说明它是开放问题。
+   先沿原证明核实推导，或在相同假设下独立推导。组装时逐项核对前一步的输出能否作为下一步的输入。例如正向重叠乘积趋于 exp(+iθ)，而几何相位约定为 exp(−iθ)，两者须经复共轭衔接。直接等同在一般情形下不成立，两条公式本身仍可能都正确。
+   交接时说明精确命题、已核对的依据，以及可直接使用、需补桥接或尚未确认。正例和未找到反例都不能证明全称命题。
+5. 再给出同时满足全部假设的例子和独立可知的数值。试着在纸上移去关键前提。检验对易子时把两个乘法次序都展开，选用复共轭会改变结果的非对角矩阵。单点例子若只证明相容性而未实现物理系统，要明确说明。
+   反例必须满足原命题的全部前提并否定结论。去掉前提检验的是加强版。辅助引理被推翻只说明该推导路径受阻。
+
 
 ### 三个校准例子
 

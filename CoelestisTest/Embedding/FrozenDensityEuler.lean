@@ -21,7 +21,9 @@ example : ∃ μ : ℝ, ∀ η : ℝ, (0 : ℝ →ₗ[ℝ] ℝ) η +
       μ * (0 : ℝ →ₗ[ℝ] ℝ) η := by
   have hD : ∀ η : ℝ, HasDerivAt (fun t : ℝ => (0 + t * η) ^ 2) 0 0 := by
     intro η
-    have h := (((hasDerivAt_id (0 : ℝ)).mul_const η).const_add 0).pow 2
+    have h := ((hasDerivAt_id (0 : ℝ)).mul_const η).pow 2
+    change HasDerivAt (fun t : ℝ => (t * η) ^ 2)
+      ((2 : ℝ) * ((0 : ℝ) * η) ^ (2 - 1 : ℕ) * (1 * η)) 0 at h
     simpa using h
   refine frozen_density_euler (fun x : ℝ => x ^ 2) (fun _ => 0) 0 0 0 0 0 0 ?_ ?_ ?_ ?_
   · intro η _

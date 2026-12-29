@@ -60,13 +60,6 @@ private theorem gk_circuit_update_of_zero_support {n : ℕ} (C : List (GkGate n)
       intro h hh i hi
       exact hz h (List.mem_cons_of_mem g hh) i hi
 
-private theorem gk_stage_append_update {n : ℕ} (A B : List (GkGate n))
-    (x : ZMod 4 × (Fin n → Fin 4)) :
-    gkCircuitUpdate (A ++ B) x = gkCircuitUpdate B (gkCircuitUpdate A x) := by
-  induction A generalizing x with
-  | nil => rfl
-  | cons a A ih => exact ih (gkGateUpdate a x)
-
 structure GkTableau (m n : ℕ) where
   gens : Fin m → ZMod 4 × (Fin n → Fin 4)
   pivots : Fin m → Fin n
@@ -236,7 +229,7 @@ theorem gk_canonical_stage_plan_synthesis
         intro i
         have hkn : k < n := lt_of_lt_of_le (Nat.lt_succ_self k) hk
         rw [List.range_succ, List.flatMap_append, List.flatMap_singleton,
-          gk_stage_append_update, ih (Nat.le_of_lt hkn)]
+          gk_row_append, ih (Nat.le_of_lt hkn)]
         exact hstep k hkn i
   have hlist : ∀ l : List ℕ, (∀ k ∈ l, (gates k).length ≤ 5 * n) →
       (l.flatMap gates).length ≤ l.length * (5 * n) := by
@@ -828,42 +821,6 @@ private theorem gkCircLin_zvec_of_avoid {n : ℕ} (C : List (GkGate n)) (k : Fin
 This repeats the QI-136 construction (`gk_single_pauli_pivot`) and records, in addition, that
 every gate acts only on qubits where the row is not the identity. -/
 
-private theorem gkr_row_append {n : ℕ} (A B : List (GkGate n))
-    (x : ZMod 4 × (Fin n → Fin 4)) :
-    gkCircuitUpdate (A ++ B) x = gkCircuitUpdate B (gkCircuitUpdate A x) := by
-  induction A generalizing x with
-  | nil => rfl
-  | cons a A ih => exact ih (gkGateUpdate a x)
-
-private theorem gkr_clear_row_from {n : ℕ} (sites : List (Fin n)) (hNodup : sites.Nodup)
-    (k : Fin n) (p : Fin n → Fin 4) (z : ZMod 4) (hk : p k = 3)
-    (hSites : ∀ j ∈ sites, j ≠ k ∧ p j = 3) :
-    gkCircuitUpdate (sites.flatMap (gkPivotGate k)) (z, p) =
-      (z, fun i => if i ∈ sites then 0 else p i) := by
-  induction sites generalizing p with
-  | nil => simp [gkCircuitUpdate]
-  | cons j sites ih =>
-    have hN := List.nodup_cons.mp hNodup
-    have hj := hSites j (List.mem_cons_self)
-    have hp : Function.update p j 0 k = 3 := by
-      rw [Function.update_of_ne hj.1.symm, hk]
-    have hTail (i : Fin n) (hi : i ∈ sites) :
-        i ≠ k ∧ Function.update p j 0 i = 3 := by
-      have hi' := hSites i (List.mem_cons_of_mem _ hi)
-      have hij : i ≠ j := by
-        intro h
-        exact hN.1 (h ▸ hi)
-      exact ⟨hi'.1, by rw [Function.update_of_ne hij, hi'.2]⟩
-    rw [List.flatMap_cons, gkr_row_append, gkPivotGate, dif_pos hj.1, gkCircuitUpdate,
-      gkCircuitUpdate, gk_clear_Z_control j k hj.1 p z hj.2 hk,
-      ih hN.2 _ hp hTail]
-    congr 1
-    funext i
-    by_cases hij : i = j
-    · subst i
-      simp [hN.1]
-    · simp [List.mem_cons, hij]
-
 private theorem gkr_diagonal_site_qubits {n : ℕ} (j : Fin n) (a : Fin 4) :
     ∀ g ∈ gkDiagonalSite j a, gkGateQubits g = {j} ∧ a ≠ 0 := by
   intro g hg
@@ -902,7 +859,7 @@ private theorem gkr_single_pauli_pivot_supported {n : ℕ} (p : Fin n → Fin 4)
   have hN : sites.Nodup := (List.nodup_finRange n).filter _
   have hq : q k = 3 := if_neg hk
   have hDiag := gk_diagonal_pauli_row p (0 : ZMod 4)
-  have hClear := gkr_clear_row_from sites hN k q 0 hq (fun j hj => (hSites j).mp hj)
+  have hClear := gk_clear_row_from sites hN k q 0 hq (fun j hj => (hSites j).mp hj)
   have hBound (S : List (Fin n)) : (S.flatMap (gkPivotGate k)).length ≤ S.length := by
     induction S with
     | nil => rfl
@@ -918,7 +875,7 @@ private theorem gkr_single_pauli_pivot_supported {n : ℕ} (p : Fin n → Fin 4)
   · rw [List.length_append]
     have h : diagG.length ≤ 4 * n := hDiag.2
     omega
-  · rw [gkr_row_append, show gkCircuitUpdate diagG (0, p) = (0, q) from hDiag.1]
+  · rw [gk_row_append, show gkCircuitUpdate diagG (0, p) = (0, q) from hDiag.1]
     change gkCircuitUpdate (sites.flatMap (gkPivotGate k)) (0, q) = _
     rw [hClear]
     congr 1

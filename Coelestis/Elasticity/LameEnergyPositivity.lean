@@ -3,6 +3,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic
 
 /-!
 # EA-18 · Pointwise positivity of the isotropic elastic energy density
@@ -17,7 +18,7 @@ unit dilatation. A stationary state of the Navier–Lamé equations with a tract
 boundary therefore need not be an energy minimizer under the clamped-problem conditions alone.
 
 Proof idea: Cauchy–Schwarz on the diagonal, and the two test strains `1` and the simple shear.
-Catalogue id: EA-18. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: EA-18. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -33,73 +34,68 @@ noncomputable def lameStrainEnergy {n : ℕ} (lam mu : ℝ) (ε : Fin n → Fin 
 /-- Cauchy–Schwarz for the trace: `(tr ε)² ≤ n |ε|²`. -/
 theorem trace_sq_le {n : ℕ} (ε : Fin n → Fin n → ℝ) :
     (∑ i, ε i i) ^ 2 ≤ n * ∑ i, ∑ j, ε i j ^ 2 := by
-  have h₁ : (∑ i, ε i i) ^ 2 ≤ ((univ : Finset (Fin n)).card : ℝ) * ∑ i, ε i i ^ 2 :=
-    sq_sum_le_card_mul_sum_sq
-  have h₂ : ∑ i, ε i i ^ 2 ≤ ∑ i, ∑ j, ε i j ^ 2 :=
-    sum_le_sum fun i _ => single_le_sum (f := fun j => ε i j ^ 2)
-      (fun j _ => sq_nonneg _) (mem_univ i)
-  rw [card_univ, Fintype.card_fin] at h₁
-  exact h₁.trans (mul_le_mul_of_nonneg_left h₂ (Nat.cast_nonneg n))
+  have hDiag := sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := fun i => ε i i)
+  simp only [Finset.card_univ, Fintype.card_fin] at hDiag
+  refine hDiag.trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun i _ => ?_)) (by positivity))
+  exact Finset.single_le_sum (fun j _ => sq_nonneg (ε i j)) (Finset.mem_univ i)
 
 /-- Sufficiency: `0 ≤ mu` and `0 ≤ n lam + 2 mu` give a nonnegative density. -/
 theorem lameStrainEnergy_nonneg {n : ℕ} {lam mu : ℝ} (hn : 0 < n) (hmu : 0 ≤ mu)
     (hBulk : 0 ≤ n * lam + 2 * mu) (ε : Fin n → Fin n → ℝ) :
     0 ≤ lameStrainEnergy lam mu ε := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hTrace := trace_sq_le ε
-  have hnR : (0 : ℝ) < n := Nat.cast_pos.mpr hn
-  unfold lameStrainEnergy
-  generalize (∑ i, ε i i) = τ at *
-  generalize (∑ i, ∑ j, ε i j ^ 2) = Q at *
-  have h₁ : mu * τ ^ 2 ≤ mu * (n * Q) := mul_le_mul_of_nonneg_left hTrace hmu
-  have h₂ : 0 ≤ (n * lam + 2 * mu) * τ ^ 2 := mul_nonneg hBulk (sq_nonneg τ)
-  have h₃ : 0 ≤ n * (lam * τ ^ 2 / 2 + mu * Q) := by linarith
-  exact nonneg_of_mul_nonneg_right h₃ hnR
+  have hMatrix : 0 ≤ ∑ i, ∑ j, ε i j ^ 2 := Finset.sum_nonneg fun i _ =>
+    Finset.sum_nonneg fun j _ => sq_nonneg (ε i j)
+  by_cases hLam : 0 ≤ lam
+  · unfold lameStrainEnergy
+    positivity
+  · have hTerm := mul_le_mul_of_nonpos_left hTrace (le_of_not_ge hLam)
+    have hBulkTerm := mul_nonneg hBulk hMatrix
+    unfold lameStrainEnergy
+    linarith only [hTerm, hBulkTerm,
+      show n * lam * (∑ i, ∑ j, ε i j ^ 2) = lam * (n * ∑ i, ∑ j, ε i j ^ 2) by ring]
 
 /-- Energy density of the unit dilatation. -/
 theorem lameStrainEnergy_dilatation (n : ℕ) (lam mu : ℝ) :
     lameStrainEnergy lam mu (fun i j : Fin n => if i = j then 1 else 0) =
       n * (n * lam + 2 * mu) / 2 := by
+  classical
   unfold lameStrainEnergy
-  simp
+  have hRow (i : Fin n) : (∑ j, (if i = j then (1 : ℝ) else 0) ^ 2) = 1 := by
+    simp
+  simp [hRow, nsmul_eq_mul]
   ring
 
 /-- Energy density of the unit symmetric shear in the first two directions. -/
 theorem lameStrainEnergy_shear (n : ℕ) (lam mu : ℝ) :
     lameStrainEnergy lam mu (fun i j : Fin (n + 2) =>
       (if i = 0 ∧ j = 1 then 1 else 0) + (if i = 1 ∧ j = 0 then 1 else 0)) = 2 * mu := by
-  have hTrace : ∑ i : Fin (n + 2),
-      ((if i = 0 ∧ i = 1 then (1 : ℝ) else 0) + (if i = 1 ∧ i = 0 then 1 else 0)) = 0 := by
-    apply sum_eq_zero
-    intro i _
-    have h01 : (0 : Fin (n + 2)) ≠ 1 := by simp
-    have h₁ : ¬ (i = 0 ∧ i = 1) := fun h => h01 (h.1.symm.trans h.2)
-    have h₂ : ¬ (i = 1 ∧ i = 0) := fun h => h01 (h.2.symm.trans h.1)
-    rw [if_neg h₁, if_neg h₂, add_zero]
-  have hSq : ∀ i j : Fin (n + 2),
-      ((if i = 0 ∧ j = 1 then (1 : ℝ) else 0) + (if i = 1 ∧ j = 0 then 1 else 0)) ^ 2 =
-        (if i = 0 then 1 else 0) * (if j = 1 then 1 else 0) +
-          (if i = 1 then 1 else 0) * (if j = 0 then 1 else 0) := by
-    intro i j
-    have h01 : (0 : Fin (n + 2)) ≠ 1 := by simp
-    by_cases hi0 : i = 0
-    · subst hi0
-      by_cases hj : j = 1 <;> simp [hj]
-    · by_cases hi1 : i = 1
-      · subst hi1
-        by_cases hj : j = 0 <;> simp [hj]
-      · simp [hi0, hi1]
-  have hOne : ∀ a : Fin (n + 2), ∑ i : Fin (n + 2), (if i = a then (1 : ℝ) else 0) = 1 :=
-    fun a => by simp
-  have hTotal : ∑ i : Fin (n + 2), ∑ j : Fin (n + 2),
-      ((if i = 0 ∧ j = 1 then (1 : ℝ) else 0) + (if i = 1 ∧ j = 0 then 1 else 0)) ^ 2 = 2 := by
-    simp_rw [hSq, sum_add_distrib]
-    rw [← sum_mul_sum, ← sum_mul_sum, hOne, hOne]
-    norm_num
-  change lam * (∑ i : Fin (n + 2),
-      ((if i = 0 ∧ i = 1 then (1 : ℝ) else 0) + (if i = 1 ∧ i = 0 then 1 else 0))) ^ 2 / 2 +
-    mu * ∑ i : Fin (n + 2), ∑ j : Fin (n + 2),
-      ((if i = 0 ∧ j = 1 then (1 : ℝ) else 0) + (if i = 1 ∧ j = 0 then 1 else 0)) ^ 2 = 2 * mu
-  rw [hTrace, hTotal]
+  classical
+  let shear (i j : Fin (n + 2)) : ℝ :=
+    (if i = 0 ∧ j = 1 then 1 else 0) + (if i = 1 ∧ j = 0 then 1 else 0)
+  have hTrace (i : Fin (n + 2)) : shear i i = 0 := by
+    have h : (0 : Fin (n + 2)) ≠ 1 := by
+      intro hEq
+      have hv := congrArg Fin.val hEq
+      simp at hv
+    have hn₀ : ¬ (i = 0 ∧ i = 1) := fun hi => h (hi.1.symm.trans hi.2)
+    have hn₁ : ¬ (i = 1 ∧ i = 0) := fun hi => h (hi.2.symm.trans hi.1)
+    simp [shear, hn₀, hn₁]
+  have hRow (i : Fin (n + 2)) : ∑ j, shear i j ^ 2 =
+      (if i = 0 then 1 else 0) + (if i = 1 then 1 else 0) := by
+    by_cases h₀ : i = 0
+    · subst i
+      simp [shear]
+    · by_cases h₁ : i = 1
+      · subst i
+        simp [shear]
+      · simp [shear, h₀, h₁]
+  change lameStrainEnergy lam mu shear = 2 * mu
+  unfold lameStrainEnergy
+  simp only [hTrace, hRow, Finset.sum_const_zero, zero_pow (by decide : (2 : ℕ) ≠ 0),
+    mul_zero, zero_div, zero_add, Finset.sum_add_distrib]
+  simp
   ring
 
 /-- **Pointwise positivity criterion** in dimension at least two. -/
@@ -108,29 +104,31 @@ theorem lameStrainEnergy_nonneg_iff (n : ℕ) (lam mu : ℝ) :
       0 ≤ mu ∧ 0 ≤ ((n + 2 : ℕ) : ℝ) * lam + 2 * mu := by
   constructor
   · intro h
-    constructor
-    · have hShear := h (fun i j : Fin (n + 2) =>
-        (if i = 0 ∧ j = 1 then 1 else 0) + (if i = 1 ∧ j = 0 then 1 else 0)) (fun i j => by
-          dsimp only
-          rw [add_comm]
-          congr 1 <;> simp only [and_comm])
-      rw [lameStrainEnergy_shear] at hShear
-      linarith
-    · have hDil := h (fun i j : Fin (n + 2) => if i = j then 1 else 0)
-        (fun i j => by simp only [eq_comm])
-      rw [lameStrainEnergy_dilatation] at hDil
-      have hn : (0 : ℝ) < ((n + 2 : ℕ) : ℝ) := by positivity
-      have hProd : 0 ≤ ((n + 2 : ℕ) : ℝ) * (((n + 2 : ℕ) : ℝ) * lam + 2 * mu) := by linarith
-      exact nonneg_of_mul_nonneg_right hProd hn
+    have hShear := h (fun i j =>
+      (if i = 0 ∧ j = 1 then 1 else 0) + (if i = 1 ∧ j = 0 then 1 else 0))
+      (fun i j => by
+        change (if i = 0 ∧ j = 1 then (1 : ℝ) else 0) + (if i = 1 ∧ j = 0 then 1 else 0) =
+          (if j = 0 ∧ i = 1 then 1 else 0) + (if j = 1 ∧ i = 0 then 1 else 0)
+        have h₁ : (j = 0 ∧ i = 1) ↔ (i = 1 ∧ j = 0) := and_comm
+        have h₂ : (j = 1 ∧ i = 0) ↔ (i = 0 ∧ j = 1) := and_comm
+        simp only [h₁, h₂]
+        exact add_comm _ _)
+    have hDil := h (fun i j => if i = j then 1 else 0)
+      (fun i j => by simp only [eq_comm])
+    rw [lameStrainEnergy_shear] at hShear
+    rw [lameStrainEnergy_dilatation] at hDil
+    refine ⟨by linarith, ?_⟩
+    have hDim : 0 < ((n + 2 : ℕ) : ℝ) := by positivity
+    exact nonneg_of_mul_nonneg_right (by linarith only [hDil]) hDim
   · rintro ⟨hmu, hBulk⟩ ε _
-    exact lameStrainEnergy_nonneg (Nat.succ_pos _) hmu hBulk ε
+    exact lameStrainEnergy_nonneg (by omega) hmu hBulk ε
 
 /-- The clamped-problem conditions `mu > 0`, `lam + mu ≥ 0` do not give a nonnegative density in
 three dimensions. -/
 theorem lameStrainEnergy_clamped_conditions_insufficient :
     ∃ lam mu : ℝ, 0 < mu ∧ 0 ≤ lam + mu ∧
       ∃ ε : Fin 3 → Fin 3 → ℝ, (∀ i j, ε i j = ε j i) ∧ lameStrainEnergy lam mu ε < 0 := by
-  refine ⟨-1, 1, one_pos, by norm_num, fun i j => if i = j then 1 else 0,
+  refine ⟨-1, 1, by norm_num, by norm_num, fun i j => if i = j then 1 else 0,
     fun i j => by simp only [eq_comm], ?_⟩
   rw [lameStrainEnergy_dilatation]
   norm_num

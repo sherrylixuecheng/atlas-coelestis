@@ -1,5 +1,4 @@
 import Coelestis.QuantumInformation.GottesmanKnill
-import Mathlib
 
 /-!
 # QI-136 · A linear-size Clifford reduction of a Pauli row (part of QI-25)
@@ -43,7 +42,7 @@ theorem gk_diagonal_site_update {n : ℕ} (j : Fin n) (z : ZMod 4) (p : Fin n �
       exact Function.update_eq_self _ _
     simpa [gkDiagonalSite, gkCircuitUpdate, he]
 
-private theorem gk_row_append {n : ℕ} (A B : List (GkGate n)) (x : ZMod 4 × (Fin n → Fin 4)) :
+theorem gk_row_append {n : ℕ} (A B : List (GkGate n)) (x : ZMod 4 × (Fin n → Fin 4)) :
     gkCircuitUpdate (A ++ B) x = gkCircuitUpdate B (gkCircuitUpdate A x) := by
   induction A generalizing x with
   | nil => rfl
@@ -108,7 +107,7 @@ theorem gk_clear_Z_control {n : ℕ} (j k : Fin n) (hjk : j ≠ k)
 def gkPivotGate {n : ℕ} (pivot j : Fin n) : List (GkGate n) :=
   if h : j ≠ pivot then [.cnot j pivot h] else []
 
-private theorem gk_clear_row_from {n : ℕ} (sites : List (Fin n)) (hNodup : sites.Nodup)
+theorem gk_clear_row_from {n : ℕ} (sites : List (Fin n)) (hNodup : sites.Nodup)
     (k : Fin n) (p : Fin n → Fin 4) (z : ZMod 4) (hk : p k = 3)
     (hSites : ∀ j ∈ sites, j ≠ k ∧ p j = 3) :
     gkCircuitUpdate (sites.flatMap (gkPivotGate k)) (z, p) =

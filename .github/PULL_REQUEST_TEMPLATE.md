@@ -8,7 +8,7 @@
 ## Type of change · 改动类型
 
 - [ ] Scientific review, missing hypothesis, citation (`catalog/`, `catalog/refs/`, `catalog/explain/`) · 科学审阅、缺失假设或文献
-- [ ] Lean statement, test, or proof (`CoelestisStatements/`, `CoelestisTest/`, `Coelestis/`) · Lean 陈述、测试或证明
+- [ ] Lean statement, test, or proof (`CoelestisStatements/`, `CoelestisTest/`, `Coelestis/`, `CoelestisShared/`) · Lean 陈述、测试或证明
 - [ ] Third-party Lean port (`vendor/` + `PORTING.md` + `docs/imports.md`) · 第三方 Lean 移植
 - [ ] Front end, design, or documentation (`site/`, `docs/`, `README*`) · 前端、设计或文档
 
@@ -21,7 +21,7 @@ Please report honestly what ran and what remains pending (see `CONTRIBUTING.md` 
 - [ ] `python3 scripts/check_catalog.py` · 核查目录
 - [ ] `python3 scripts/check_proposition_history.py --base HEAD` (if `propositions` changed) · 命题有变时核对编号历史
 - [ ] `bash scripts/check.sh` · 运行轻量检查
-- [ ] Lean build (`lake build`, `lake build CoelestisStatements`, zero `sorry` in `Coelestis/` and `CoelestisTest/`, no new `axiom`) · 构建证明与陈述，证明和测试中不得有 `sorry`，不得新增 `axiom`
+- [ ] Lean build (`lake build`, `lake build CoelestisShared`, `lake build CoelestisStatements`, zero `sorry` in `Coelestis/`, `CoelestisShared/` and `CoelestisTest/`, no new `axiom`) · 构建证明、共享模块与陈述，证明、共享模块和测试中不得有 `sorry`，不得新增 `axiom`
 - [ ] `python3 scripts/comparator.py --run <ID>` (note whether Linux sandboxed or macOS `--no-sandbox`) · 注明 Linux 沙箱或 macOS 无沙箱
 - [ ] Site check (`python3 scripts/export_sky.py`, `python3 scripts/check_site_data.py`, local browser console clean) · 导出并核查网站数据，确认本地浏览器控制台无错误
 

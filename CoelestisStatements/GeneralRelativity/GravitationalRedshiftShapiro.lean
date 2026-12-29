@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # GR-20 · Gravitational redshift in a static spacetime and the Shapiro time delay (statement)
@@ -49,10 +51,11 @@ sides. GR-20.6: `log(x + √(x² + b²))` is an antiderivative of `1/√(x² + b
 equation and light bending; the Killing-vector formulation of staticity (we use adapted
 coordinates directly); moving emitters or receivers (Doppler terms); the exact (all-orders)
 Shapiro delay, the conversion of coordinate time to the proper time of the Earth clock, and the
-second-order corrections; the derivation of the linearised metric from the Schwarzschild solution;
-the Pound–Rebka and radar-echo experiments themselves.
+second-order corrections; the identification of the isotropic chart of GR-20.8 with the
+Schwarzschild manifold of GR-07 (only the metric coefficients are transformed); the bending of the
+ray in GR-20.11–GR-20.13 (the ray is taken straight); the Pound–Rebka and radar-echo experiments themselves.
 
-Catalogue: GR-20.1–GR-20.7.
+Catalogue: GR-20.1–GR-20.13.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/GeneralRelativity/GravitationalRedshiftShapiro.lean` under the
@@ -150,6 +153,102 @@ theorem shapiro_delay (M b r₁ r₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b) (hb₁ :
     |shapiroExcess M b (√(r₁ ^ 2 - b ^ 2)) (√(r₂ ^ 2 - b ^ 2)) -
         4 * M * Real.log (4 * r₁ * r₂ / b ^ 2)| ≤
       4 * M * (b ^ 2 / r₁ ^ 2 + b ^ 2 / r₂ ^ 2) := by
+  sorry
+
+-- ==== appended: R-GR09-GR20-NE07 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ## GR-20.8–GR-20.12 · Weak-field metric derived from Schwarzschild in isotropic coordinates -/
+
+/-- Areal (Schwarzschild) radius `r = ρ (1 + M/(2ρ))²` of the isotropic radius `ρ`. -/
+noncomputable def isotropicArealRadius (M ρ : ℝ) : ℝ := ρ * (1 + M / (2 * ρ)) ^ 2
+
+/-- Lapse factor `−g_tt = ((1 − M/(2ρ))/(1 + M/(2ρ)))²` of the Schwarzschild metric in isotropic
+coordinates. -/
+noncomputable def isotropicLapse (M ρ : ℝ) : ℝ := ((1 - M / (2 * ρ)) / (1 + M / (2 * ρ))) ^ 2
+
+/-- Conformal factor `(1 + M/(2ρ))⁴` of the spatial metric of Schwarzschild in isotropic
+coordinates, `(1 + M/(2ρ))⁴ |dx|²`. -/
+noncomputable def isotropicConformal (M ρ : ℝ) : ℝ := (1 + M / (2 * ρ)) ^ 4
+
+/-- Light-cone speed `dt/dl = √((1 + M/(2ρ))⁴ / ((1 − M/(2ρ))/(1 + M/(2ρ)))²)` of the
+Schwarzschild metric in isotropic coordinates (coordinate time per unit Euclidean length). -/
+noncomputable def isotropicSpeed (M ρ : ℝ) : ℝ := √(isotropicConformal M ρ / isotropicLapse M ρ)
+
+/-- **GR-20.8.** Schwarzschild in isotropic coordinates. With `r(ρ) = ρ (1 + M/(2ρ))²`, `ρ > 0`,
+`M ≥ 0`: `1 − 2M/r = ((1 − M/(2ρ))/(1 + M/(2ρ)))²`, `dr/dρ = (1 − M/(2ρ))(1 + M/(2ρ))`,
+`(dr/dρ)² = (1 + M/(2ρ))⁴ (1 − 2M/r)` and `r² = (1 + M/(2ρ))⁴ ρ²`. Hence
+`−(1 − 2M/r) dt² + dr²/(1 − 2M/r) + r² dΩ²` becomes
+`−((1 − M/(2ρ))/(1 + M/(2ρ)))² dt² + (1 + M/(2ρ))⁴ (dρ² + ρ² dΩ²)`. -/
+theorem isotropic_schwarzschild (M ρ : ℝ) (hM : 0 ≤ M) (hρ : 0 < ρ) :
+    1 - 2 * M / isotropicArealRadius M ρ = isotropicLapse M ρ ∧
+      HasDerivAt (isotropicArealRadius M) ((1 - M / (2 * ρ)) * (1 + M / (2 * ρ))) ρ ∧
+      ((1 - M / (2 * ρ)) * (1 + M / (2 * ρ))) ^ 2 =
+        isotropicConformal M ρ * (1 - 2 * M / isotropicArealRadius M ρ) ∧
+      isotropicArealRadius M ρ ^ 2 = isotropicConformal M ρ * ρ ^ 2 := by
+  sorry
+
+/-- **GR-20.9.** The isotropic Schwarzschild coefficients agree with the weak-field metric
+`−(1 − 2M/ρ) dt² + (1 + 2M/ρ)|dx|²` up to `3M²/ρ²` when `0 ≤ M` and `4M ≤ ρ`:
+`0 ≤ −g_tt − (1 − 2M/ρ) ≤ 3M²/ρ²` and `0 ≤ (1 + M/(2ρ))⁴ − (1 + 2M/ρ) ≤ 3M²/ρ²`. -/
+theorem isotropic_weakField_bounds (M ρ : ℝ) (hM : 0 ≤ M) (hρ : 0 < ρ) (hFar : 4 * M ≤ ρ) :
+    (0 ≤ isotropicLapse M ρ - (1 - 2 * M / ρ) ∧
+      isotropicLapse M ρ - (1 - 2 * M / ρ) ≤ 3 * M ^ 2 / ρ ^ 2) ∧
+    (0 ≤ isotropicConformal M ρ - (1 + 2 * M / ρ) ∧
+      isotropicConformal M ρ - (1 + 2 * M / ρ) ≤ 3 * M ^ 2 / ρ ^ 2) := by
+  sorry
+
+/-- **GR-20.10.** Light-cone speed of Schwarzschild in isotropic coordinates:
+`dt/dl = (1 + M/(2ρ))³/(1 − M/(2ρ))`, which equals the weak-field `1 + 2M/ρ` up to `3M²/ρ²` for
+`0 ≤ M`, `4M ≤ ρ`. -/
+theorem isotropicSpeed_firstOrder (M ρ : ℝ) (hM : 0 ≤ M) (hρ : 0 < ρ) (hFar : 4 * M ≤ ρ) :
+    isotropicSpeed M ρ = (1 + M / (2 * ρ)) ^ 3 / (1 - M / (2 * ρ)) ∧
+      0 ≤ isotropicSpeed M ρ - (1 + 2 * M / ρ) ∧
+      isotropicSpeed M ρ - (1 + 2 * M / ρ) ≤ 3 * M ^ 2 / ρ ^ 2 := by
+  sorry
+
+/-- One-way coordinate travel time along the straight line at impact parameter `b`, from
+`x = −x₁` to `x = x₂`, in the Schwarzschild metric in isotropic coordinates (mass at the origin,
+isotropic distance `√(x² + b²)`): `∫ (dt/dl) dx`. -/
+noncomputable def shapiroOneWayIsotropic (M b x₁ x₂ : ℝ) : ℝ :=
+  ∫ x in (-x₁)..x₂, isotropicSpeed M √(x ^ 2 + b ^ 2)
+
+/-- Round-trip excess over the flat time `2 (x₁ + x₂)` in the isotropic Schwarzschild metric. -/
+noncomputable def shapiroExcessIsotropic (M b x₁ x₂ : ℝ) : ℝ :=
+  2 * (shapiroOneWayIsotropic M b x₁ x₂ - (x₁ + x₂))
+
+/-- **GR-20.11.** The exact straight-line travel time in Schwarzschild (isotropic coordinates)
+exceeds the first-order weak-field time `shapiroOneWay` by at least `0` and at most `3π M²/b`,
+for `0 ≤ M`, `4M ≤ b` and `−x₁ ≤ x₂`. -/
+theorem shapiroOneWayIsotropic_firstOrder (M b x₁ x₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b)
+    (hFar : 4 * M ≤ b) (hx : -x₁ ≤ x₂) :
+    0 ≤ shapiroOneWayIsotropic M b x₁ x₂ - shapiroOneWay M b x₁ x₂ ∧
+      shapiroOneWayIsotropic M b x₁ x₂ - shapiroOneWay M b x₁ x₂ ≤ 3 * π * M ^ 2 / b := by
+  sorry
+
+/-- **GR-20.12.** Shapiro round-trip delay in the Schwarzschild metric (isotropic coordinates,
+undeflected straight ray). Emitter and reflector at isotropic distances `r₁, r₂ ≥ b` with
+`0 ≤ M`, `4M ≤ b`: `|Δt_excess − 4M ln(4 r₁ r₂/b²)| ≤ 4M b² (1/r₁² + 1/r₂²) + 6π M²/b`. -/
+theorem shapiro_delay_schwarzschild (M b r₁ r₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b)
+    (hFar : 4 * M ≤ b) (hb₁ : b ≤ r₁) (hb₂ : b ≤ r₂) :
+    |shapiroExcessIsotropic M b (√(r₁ ^ 2 - b ^ 2)) (√(r₂ ^ 2 - b ^ 2)) -
+        4 * M * Real.log (4 * r₁ * r₂ / b ^ 2)| ≤
+      4 * M * (b ^ 2 / r₁ ^ 2 + b ^ 2 / r₂ ^ 2) + 6 * π * M ^ 2 / b := by
+  sorry
+
+/-- **GR-20.13.** Coordinate travel time of light along the straight line in the isotropic
+Schwarzschild metric. In the plane `(x, y)` with metric
+`−((1 − M/(2ρ))/(1 + M/(2ρ)))² dt² + (1 + M/(2ρ))⁴ (dx² + dy²)`, `ρ = √(x² + y²)`, a
+future-directed null curve whose spatial path is `λ ↦ (−x₁ + λ(x₁ + x₂), b)`, `λ ∈ [0, 1]`, has
+coordinate travel time `shapiroOneWayIsotropic M b x₁ x₂` (composition with GR-20.1). -/
+theorem isotropic_null_travelTime (M b x₁ x₂ : ℝ) (hM : 0 ≤ M) (hb : 0 < b) (hFar : 4 * M ≤ b)
+    (t t' : ℝ → ℝ)
+    (hDeriv : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt t (t' s) s)
+    (hIntegrable : IntervalIntegrable t' volume 0 1)
+    (hNull : ∀ s ∈ Set.Icc (0 : ℝ) 1,
+      -isotropicLapse M √((-x₁ + s * (x₁ + x₂)) ^ 2 + b ^ 2) * t' s ^ 2 +
+        isotropicConformal M √((-x₁ + s * (x₁ + x₂)) ^ 2 + b ^ 2) * (x₁ + x₂) ^ 2 = 0)
+    (hFuture : ∀ s ∈ Set.Icc (0 : ℝ) 1, 0 ≤ t' s) (hx : 0 ≤ x₁ + x₂) :
+    t 1 - t 0 = shapiroOneWayIsotropic M b x₁ x₂ := by
   sorry
 
 end Coelestis.GeneralRelativity

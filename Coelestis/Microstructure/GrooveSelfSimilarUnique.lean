@@ -31,8 +31,11 @@ ODE `Y = ηY' - 4Y''''`); the envelope on the time ball `(t/2, 3t/2)` is
 Not covered: uniqueness outside the stated finite-energy class; the nonlinear
 (large-slope) groove; evaporation-condensation (t^(1/2)) and volume-diffusion (t^(1/3))
 grooving; anisotropic surface energy.
-Catalogue ids: MK-22.2–MK-22.6. Written by Claude Opus 5.5 medium; MK-22.6 is a thin wrapper of
-`groove_solution_exists` (`GrooveExistence`, GPT-6.2 Sol medium).
+Catalogue ids: MK-22.2–MK-22.6. Written by Claude Opus 5.5 medium; The existence proof is by GPT-6.2 Sol medium.
+
+| Proposition | Declaration | Module |
+| --- | --- | --- |
+| MK-22.6 | `groove_solution_exists` | `GrooveExistence` |
 -/
 
 set_option autoImplicit false
@@ -210,17 +213,6 @@ theorem groove_energy_class_unique {B slope : ℝ} (hB : 0 ≤ B) {g h : ℝ →
 
 /-! ### The kernel-built groove lies in the finite-energy class -/
 
-private lemma groove_tail_hasDerivAt {g : ℝ → ℝ} (hc : Continuous g) (hi : Integrable g)
-    (x : ℝ) : HasDerivAt (grooveTail g) (-g x) x := by
-  have hlocal :
-      grooveTail g =ᶠ[𝓝 x] (fun z => (∫ y in z..x, g y) + grooveTail g x) :=
-    Eventually.of_forall fun z =>
-      (intervalIntegral.integral_interval_add_Ioi (a := z) (b := x)
-        hi.integrableOn hi.integrableOn).symm
-  exact ((intervalIntegral.integral_hasDerivAt_left (hc.intervalIntegrable x x)
-    hc.stronglyMeasurable.stronglyMeasurableAtFilter hc.continuousAt).add_const
-    (grooveTail g x)).congr_of_eventuallyEq hlocal
-
 /-- The weight `(1 + |x|)⁻²`. -/
 private noncomputable def gw (x : ℝ) : ℝ := 1 / (1 + |x|) ^ 2
 
@@ -270,7 +262,7 @@ private lemma groove_from_kernel_energy_class {K : ℝ → ℝ} (hc : ContDiff �
   have hY2 : deriv (deriv Y) = fun x => -(2 * s) * K x := by
     rw [hY1]
     funext x
-    exact ((groove_tail_hasDerivAt hc.continuous hi x).const_mul (2 * s)).deriv.trans (by ring)
+    exact ((groove_tail_deriv hc.continuous hi x).const_mul (2 * s)).deriv.trans (by ring)
   have hShift (n : ℕ) (x : ℝ) : iteratedDeriv (n + 2) Y x = -(2 * s) * iteratedDeriv n K x := by
     rw [show n + 2 = (n + 1) + 1 by omega, iteratedDeriv_succ', iteratedDeriv_succ', hY2,
       iteratedDeriv_const_mul_field]
@@ -574,12 +566,5 @@ theorem groove_energy_class_self_similar {B s : ℝ} (hB : 0 < B) {g : ℝ → �
   obtain ⟨h, -, -, hscale, huniq⟩ := groove_self_similar_unique hB s
   rw [huniq g hg _ (by positivity) _ (by positivity), huniq g hg t ht x hx]
   exact hscale c hc t ht x
-
-/-- MK-22.6. For every `B > 0` and every root slope `s` the linearized half-line groove problem
-has a solution (`GrooveSolution`). Wrapper of `groove_solution_exists` (`GrooveExistence`,
-proof by GPT-6.2 Sol medium), formerly MK-22.1. -/
-theorem gsu_groove_solution_exists {B : ℝ} (hB : 0 < B) (s : ℝ) :
-    ∃ h : ℝ → ℝ → ℝ, GrooveSolution B s h :=
-  groove_solution_exists hB s
 
 end Coelestis.Microstructure

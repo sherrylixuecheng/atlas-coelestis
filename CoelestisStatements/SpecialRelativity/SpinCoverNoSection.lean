@@ -60,4 +60,6 @@ theorem no_continuous_spin_section :
       Continuous (fun Λ => (s Λ).1) ∧ ∀ Λ, toRestrictedLorentzGroup (s Λ) = Λ := by
   sorry
 
+end
+
 end Coelestis.SpecialRelativity

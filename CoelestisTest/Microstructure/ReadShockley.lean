@@ -60,4 +60,47 @@ example (θ : ℝ) (hθ : 0 < θ) :
   · field_simp; norm_num
   · simp
 
+-- [R-MK04-PS17 2026-12-25] appended tests
+
+/-! ### Tests for MK-04.11–MK-04.12 (R-MK04-PS17, 2026-12-25)
+
+Witness: `μ = 4π`, `ν = 0`, `b = r₀ = α = 1`, `E_core = 0`, `θ = 1/2` satisfy every hypothesis,
+with screening radius `R = α b / θ = 2 ≥ r₀`. Known answer: the computed wall energy per unit area
+equals `γ(1/2) = (1/2)(0 − ln(1/2)) = ln 2 / 2`, both from the EA-37 polar density and from the
+rotated Cartesian field of EA-20. -/
+
+/-- Known answer from the EA-37 density: wall energy `ln 2 / 2` at `θ = 1/2`. -/
+example :
+    1 / (1 / (1 / 2 : ℝ)) * ((∫ r in (1 : ℝ)..1 * (1 / (1 / 2)), ∫ φ in (0 : ℝ)..(2 * π),
+        r * Coelestis.Elasticity.edgeDislocationEnergyDensity (4 * π) 1 0 r φ) + 0) =
+      Real.log 2 / 2 := by
+  have h := readShockley_of_edge_line_energy (μ := 4 * π) (ν := 0) (b := 1) (r₀ := 1) (α := 1)
+    (E_core := 0) (θ := 1 / 2) (by positivity) (by norm_num) one_pos one_pos one_pos
+    (by norm_num) (by norm_num)
+  simp only at h
+  rw [h]
+  unfold readShockley
+  have hπ : (4 * π * (1 : ℝ) / (4 * π * (1 - 0))) = 1 := by
+    rw [sub_zero, mul_one]; exact div_self (by positivity)
+  rw [hπ, one_div, Real.log_inv]
+  simp
+  ring
+
+/-- Known answer from the rotated Cartesian edge field: the same value `ln 2 / 2`. -/
+example :
+    1 / (1 / (1 / 2 : ℝ)) * ((∫ r in (1 : ℝ)..1 * (1 / (1 / 2)), ∫ φ in (0 : ℝ)..(2 * π),
+        r * edgeCartesianPolarEnergyDensity (4 * π) 1 0 r φ) + 0) =
+      Real.log 2 / 2 := by
+  have h := readShockley_of_edge_cartesian_field (μ := 4 * π) (ν := 0) (b := 1) (r₀ := 1)
+    (α := 1) (E_core := 0) (θ := 1 / 2) (by positivity) (by norm_num) one_pos one_pos one_pos
+    (by norm_num) (by norm_num)
+  simp only at h
+  rw [h]
+  unfold readShockley
+  have hπ : (4 * π * (1 : ℝ) / (4 * π * (1 - 0))) = 1 := by
+    rw [sub_zero, mul_one]; exact div_self (by positivity)
+  rw [hπ, one_div, Real.log_inv]
+  simp
+  ring
+
 end Coelestis.Microstructure.Test

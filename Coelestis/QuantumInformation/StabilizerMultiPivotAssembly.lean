@@ -17,13 +17,6 @@ set_option autoImplicit false
 
 namespace Coelestis.QuantumInformation
 
-private theorem gk_multi_append {n : ℕ} (A B : List (GkGate n))
-    (x : ZMod 4 × (Fin n → Fin 4)) :
-    gkCircuitUpdate (A ++ B) x = gkCircuitUpdate B (gkCircuitUpdate A x) := by
-  induction A generalizing x with
-  | nil => rfl
-  | cons a A ih => exact ih (gkGateUpdate a x)
-
 /-- Concatenate row-pivot circuits when later circuits preserve earlier pivots. -/
 theorem gk_multi_pauli_pivot_assembly {m n : ℕ}
     (gens : Fin m → ZMod 4 × (Fin n → Fin 4))
@@ -64,7 +57,7 @@ theorem gk_multi_pauli_pivot_assembly {m n : ℕ}
         have hS : S.Nodup := hparts.2
         have hjS : j ∉ S := hparts.1
         intro i
-        rw [List.flatMap_cons, gk_multi_append]
+        rw [List.flatMap_cons, gk_row_append]
         by_cases hij : i = j
         · subst i
           rw [hrows]
@@ -81,7 +74,7 @@ theorem gk_multi_pauli_pivot_assembly {m n : ℕ}
                 have hnotR : j ∉ R := by
                   intro h
                   exact hnot (by simp [h])
-                rw [List.flatMap_cons, gk_multi_append, hfix j k hjk, ihR hnotR]
+                rw [List.flatMap_cons, gk_row_append, hfix j k hjk, ihR hnotR]
           have htail := htail_aux S hjS
           rw [htail]
           simp

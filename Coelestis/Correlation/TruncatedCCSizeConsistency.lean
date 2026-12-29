@@ -20,7 +20,7 @@ the off-diagonal column entries are read off from the identity matrices.
 Not covered: extensivity for interacting systems and the linked-cluster theorem.
 Catalogue id CR-10.
 
-Draft author: Claude Opus 5.6. Unbuilt.
+Proof author: GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -41,15 +41,14 @@ transforms. -/
 theorem transformed_kroneckerSum (HA TA : Matrix m m ℂ) (HB TB : Matrix n n ℂ) :
     transformed (kroneckerSum HA HB) (kroneckerSum TA TB) =
       kroneckerSum (transformed HA TA) (transformed HB TB) := by
-  have hneg : -kroneckerSum TA TB = kroneckerSum (-TA) (-TB) := by
-    ext p q
-    simp only [kroneckerSum, Matrix.neg_apply, Matrix.add_apply, kronecker_apply]
-    ring
-  have hexp : ∀ (A : Matrix m m ℂ) (B : Matrix n n ℂ),
-      exp (kroneckerSum A B) = exp A ⊗ₖ exp B :=
-    fun A B => Matrix.exp_kronecker_one_add_one_kronecker A B
-  rw [transformed, hneg, hexp, hexp]
-  simp only [kroneckerSum, mul_add, add_mul, ← mul_kronecker_mul, mul_one, transformed,
+  have hNeg : -(kroneckerSum TA TB) = kroneckerSum (-TA) (-TB) := by
+    ext ⟨a, b⟩ ⟨a', b'⟩
+    simp [kroneckerSum, kronecker_apply, neg_add, add_comm]
+  unfold transformed
+  rw [hNeg]
+  unfold kroneckerSum
+  rw [Matrix.exp_kronecker_one_add_one_kronecker, Matrix.exp_kronecker_one_add_one_kronecker]
+  simp only [add_mul, mul_add, ← mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul,
     expClusterInverse]
 
 /-- The column of a Kronecker sum at a product reference. -/
@@ -57,7 +56,7 @@ theorem kroneckerSum_reference_column (A : Matrix m m ℂ) (B : Matrix n n ℂ)
     (a a₀ : m) (b b₀ : n) :
     kroneckerSum A B (a, b) (a₀, b₀) =
       A a a₀ * (if b = b₀ then 1 else 0) + (if a = a₀ then 1 else 0) * B b b₀ := by
-  simp only [kroneckerSum, Matrix.add_apply, kronecker_apply, Matrix.one_apply]
+  simp [kroneckerSum, kronecker_apply, Matrix.one_apply]
 
 /-- Fragment solutions of truncated projected equations give a composite solution on all
 products of allowed configurations, with additive energy. -/
@@ -70,15 +69,13 @@ theorem truncated_cc_size_consistent (HA TA : Matrix m m ℂ) (HB TB : Matrix n 
       transformed HA TA a₀ a₀ + transformed HB TB b₀ b₀ := by
   rw [transformed_kroneckerSum]
   constructor
-  · intro a b ha hb hne
+  · intro a b ha hb hExcited
     rw [kroneckerSum_reference_column]
-    by_cases hae : a = a₀
-    · have hbe : b ≠ b₀ := hne.resolve_left (not_not_intro hae)
-      simp [hbe, hB b (hb.resolve_left hbe)]
-    · by_cases hbe : b = b₀
-      · simp [hae, hA a (ha.resolve_left hae)]
-      · simp [hae, hbe]
-  · rw [kroneckerSum_reference_column]
-    simp
+    by_cases hEqA : a = a₀ <;> by_cases hEqB : b = b₀
+    · exact (hExcited.elim (fun h => h hEqA) (fun h => h hEqB)).elim
+    · simp [hEqA, hEqB, hB b (hb.resolve_left hEqB)]
+    · simp [hEqA, hEqB, hA a (ha.resolve_left hEqA)]
+    · simp [hEqA, hEqB]
+  · simp [kroneckerSum_reference_column]
 
 end Coelestis.Correlation

@@ -38,3 +38,73 @@ example : qutritCubeRoot.re = -1 / 2 := by
   norm_num [qutritCubeRoot]
 
 end Coelestis.QuantumInformation
+
+-- ==== appended: R-QI56 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-!
+# Tests for the complex qutrit Clifford group (QI-56)
+
+Witness: the identity element `(0, 0, I)` of the enumeration is a complex Clifford unitary, so the
+hypothesis `IsQutritClifford` of the completeness and stabilizer theorems can hold. The stabilizer
+theorem is applied to it, and the injectivity theorem separates the shift `(1, 0, I)` from the
+identity. Known answers: the identity element is the identity matrix, the shift moves `e₀` to
+`e₁`, the clock multiplies `e₁` by `ω`, and the ring map sends the vendored `ω` to `qutritCubeRoot`.
+-/
+
+namespace Coelestis.QuantumInformation
+
+open WeylMagicFrontier WeylMagicFrontier.Pillar1
+
+/-- The identity element `(0, 0, I)` belongs to the enumeration. -/
+theorem qi56TestIdMem : (⟨0, 0, ⟨1, 0, 0, 1⟩⟩ : PCliff3) ∈ allPCliff3 :=
+  (mem_allPCliff3_iff 0 0 1 0 0 1).1 (by decide)
+
+/-- The shift element `(1, 0, I)` belongs to the enumeration. -/
+theorem qi56TestShiftMem : (⟨1, 0, ⟨1, 0, 0, 1⟩⟩ : PCliff3) ∈ allPCliff3 :=
+  (mem_allPCliff3_iff 1 0 1 0 0 1).1 (by decide)
+
+/-- Witness: the rescaled identity element is a complex Clifford unitary. -/
+theorem qi56TestIdClifford :
+    IsQutritClifford ((((Real.sqrt (metaScale (⟨0, 0, ⟨1, 0, 0, 1⟩⟩ : PCliff3).F : ℝ))⁻¹ : ℝ) : ℂ) •
+      pcliff3Matrix ⟨0, 0, ⟨1, 0, 0, 1⟩⟩) :=
+  pcliff3Matrix_clifford ⟨0, 0, ⟨1, 0, 0, 1⟩⟩ qi56TestIdMem
+
+/-- Through the stabilizer theorem: the identity element has the witness as eigenvector. -/
+example : ∃ ev : ℂ,
+    ((((Real.sqrt (metaScale (⟨0, 0, ⟨1, 0, 0, 1⟩⟩ : PCliff3).F : ℝ))⁻¹ : ℝ) : ℂ) •
+      pcliff3Matrix ⟨0, 0, ⟨1, 0, 0, 1⟩⟩).mulVec qutritComplexWitness =
+        ev • qutritComplexWitness :=
+  (qutrit_clifford_stabilizer_v345 _ qi56TestIdClifford).2
+    ⟨⟨0, 0, ⟨1, 0, 0, 1⟩⟩, by simp [diagPhaseGroup], _, rfl⟩
+
+/-- Through completeness: the rescaled identity is a multiple of an enumerated element. -/
+example : ∃ g ∈ allPCliff3, ∃ κ : ℂ,
+    ((((Real.sqrt (metaScale (⟨0, 0, ⟨1, 0, 0, 1⟩⟩ : PCliff3).F : ℝ))⁻¹ : ℝ) : ℂ) •
+      pcliff3Matrix ⟨0, 0, ⟨1, 0, 0, 1⟩⟩) = κ • pcliff3Matrix g :=
+  qutrit_clifford_complete _ qi56TestIdClifford
+
+/-- Through injectivity: the shift is not a multiple of the identity element. -/
+example (κ : ℂ) :
+    pcliff3Matrix ⟨1, 0, ⟨1, 0, 0, 1⟩⟩ ≠ κ • pcliff3Matrix ⟨0, 0, ⟨1, 0, 0, 1⟩⟩ := by
+  intro h
+  have := pcliff3Matrix_proj_injective qi56TestShiftMem qi56TestIdMem h
+  simp at this
+
+/-- Known answer: the identity element of the enumeration is the identity matrix. -/
+example : pcliff3Matrix ⟨0, 0, ⟨1, 0, 0, 1⟩⟩ = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pcliff3Matrix, qutritWeyl, qutritMetaplectic, metaEntry, Matrix.mul_apply,
+      zeta12ToComplex, Zeta12.powOmega, Zeta12.zero]
+
+/-- Known answer: the shift `X = W(1,0)` sends `e₀` to `e₁`. -/
+example : qutritWeyl 1 0 1 0 = 1 := by simp [qutritWeyl]
+
+/-- Known answer: the clock `Z = W(0,1)` multiplies `e₁` by `ω`. -/
+example : qutritWeyl 0 1 1 1 = qutritCubeRoot := by simp [qutritWeyl]
+
+/-- Known answer: the ring map sends the vendored `ω` to `qutritCubeRoot`. -/
+example : zeta12ToComplex Zeta12.omega = qutritCubeRoot := by
+  simp [zeta12ToComplex, Zeta12.omega]
+
+end Coelestis.QuantumInformation

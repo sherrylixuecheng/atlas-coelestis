@@ -1,14 +1,15 @@
 """Static reading-room indexes from the catalogue and the original BibTeX records."""
 import re
-import tomllib
 from pathlib import Path
+
+import check_catalog as catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def collections_data(theories, references, bib):
     libraries = []
-    for lib in tomllib.loads((ROOT / "census/libraries.toml").read_text())["library"]:
+    for lib in catalog.libraries():
         ids = [t["id"] for t in theories if any(
             src.partition(":")[0] == lib["id"] for src in t.get("from") or [])]
         if not ids and lib["plan"] not in ("vendored", "require", "porting"):

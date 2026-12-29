@@ -1,5 +1,4 @@
 import Coelestis.QuantumFieldTheory.ScalarBubbleParameterReduction
-import Mathlib
 
 /-!
 # QF-32 · Holomorphic continuation of the subtracted scalar bubble

@@ -5,7 +5,7 @@ const path=require('node:path');
 const dialog={open:false,html:'',setAttribute(){},showModal(){this.open=true;},close(){this.open=false;},
   set innerHTML(s){this.html=s;},get innerHTML(){return this.html;},
   querySelector(s){return s==='select'?this.select={}:null;}};
-const context=vm.createContext({window:{},document:{createElement:()=>dialog,body:{append(){}}},console});
+const context=vm.createContext({window:{},document:{createElement:()=>dialog,body:{append(){}}},console,concordance:{}});
 vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../site/js/atlas.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../site/js/spatial-proof.js'),'utf8'),context);
 context.SpatialProof=context.window.SpatialProof;
@@ -21,6 +21,7 @@ let navigation;
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 function click(attrs){dialog.onclick({target:{closest:()=>({dataset:attrs,hasAttribute:k=>Object.hasOwn(attrs,k.replace(/^data-/,''))})}});}
 (async()=>{
+ context.OrbitData.titles['T-1.1']='第一条命题';
  context.window.StellarOrbits.open(a,{data:{theories:[a,b]},lang:'en',scene:async()=>snapshot,select:id=>navigation=id});
  assert.match(dialog.html,/T-1\.2 · Second/,'all propositions selectable');
  await tick();
@@ -31,6 +32,8 @@ function click(attrs){dialog.onclick({target:{closest:()=>({dataset:attrs,hasAtt
  click({item:'0'}); assert.match(dialog.html,/Prerequisite source/);
  click({navigate:'T-2',proposition:'T-2.1'}); assert.equal(navigation,'T-2.1');assert.equal(dialog.open,false);
  context.window.StellarOrbits.open(a,{data:{theories:[a,b]},lang:'zh',scene:async()=>snapshot});
+ assert.match(dialog.html,/T-1\.1 · 第一条命题<\/option>/);
+ assert.match(dialog.html,/T-1\.2 · Second<\/option>/,'untranslated titles retain the catalogue name');
  await tick();dialog.select.onchange({target:{value:'T-1.2'}});
  assert.match(dialog.html,/暂无匹配的证明引用快照/);assert.match(dialog.html,/未记录此命题/);
  const c={id:'AN-02',name:'Solubility',propositions:[{id:'AN-02.1',name:'One'}, {id:'AN-02.2',name:'Two',depends:['T-2.1']}]};

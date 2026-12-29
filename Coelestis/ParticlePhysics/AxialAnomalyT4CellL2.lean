@@ -266,17 +266,6 @@ section ZeroModes
 
 set_option synthInstance.maxHeartbeats 400000
 
-private lemma tmul_mem_of_mem_span' {E₁ E₂ : Type*} [AddCommGroup E₁] [Module ℂ E₁]
-    [AddCommGroup E₂] [Module ℂ E₂] {s : Set E₁} {t : Set E₂}
-    {T : Submodule ℂ (TensorProduct ℂ E₁ E₂)} (h : ∀ x ∈ s, ∀ y ∈ t, x ⊗ₜ[ℂ] y ∈ T)
-    {a : E₁} {b : E₂} (ha : a ∈ Submodule.span ℂ s) (hb : b ∈ Submodule.span ℂ t) :
-    a ⊗ₜ[ℂ] b ∈ T := by
-  have h1 : ∀ x ∈ s, Submodule.span ℂ t ≤ T.comap (TensorProduct.mk ℂ E₁ E₂ x) :=
-    fun x hx => Submodule.span_le.mpr fun y hy => h x hx y hy
-  have h2 : Submodule.span ℂ s ≤ T.comap ((TensorProduct.mk ℂ E₁ E₂).flip b) :=
-    Submodule.span_le.mpr fun x hx => h1 x hx hb
-  exact h2 ha
-
 /-- **All `L²` zero modes on `T⁴`, as functions on the cell** (unconditional). On
 `L²([0,L₀]×[0,L₁]×[0,L₂]×[0,L₃])⁴`, the Dirac operator `D̸₄ = D̸₁ ⊗ 1 + γ⁵₁ ⊗ D̸₂`, defined on
 finite sums of products `u_s(x₀, x₁) v_t(x₂, x₃)` of smooth magnetic-torus spinors, is
@@ -355,8 +344,8 @@ theorem torus_four_dim_cell_zero_modes {K₁ K₂ L₀ L₁ L₂ L₃ : ℝ} [Fa
           l2Chirality K₁ L₀ L₁ (w₁ i) ⊗ₜ[ℂ] l2Dirac K₂ L₂ L₃ (w₂ k) := by
       simp [dirac4, w]
     rw [he]
-    exact Submodule.add_mem _ (tmul_mem_of_mem_span' hgen (hblock₁ i) hwk)
-      (tmul_mem_of_mem_span' hgen hΓi (hblock₂ k))
+    exact Submodule.add_mem _ (axial_tmul_mem_of_mem_span hgen (hblock₁ i) hwk)
+      (axial_tmul_mem_of_mem_span hgen hΓi (hblock₂ k))
   -- totality of the product family in `L²(T⁴ cell)`
   have hsurj := t4EmbedCompletion_surjective (K₁ := K₁) (L₀ := L₀) (L₁ := L₁) (K₂ := K₂)
     (L₂ := L₂) (L₃ := L₃) (N₁ : ℤ) (N₂ : ℤ) (by exact_mod_cast hFlux₁) (by exact_mod_cast hFlux₂)

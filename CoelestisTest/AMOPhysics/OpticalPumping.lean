@@ -14,6 +14,7 @@ the fully polarized `(0, 1)` is stationary without relaxation and `(1/2, 1/2)` i
 namespace Coelestis.AMOPhysics.Test
 
 open Coelestis.AMOPhysics
+open Filter Topology
 
 /-- The D1 non-stretched level has net loss rate `Γp/3`. -/
 example (Γp : ℝ) : netLossRate (d1PumpRate Γp) d1Branching 0 = Γp / 3 := by
@@ -81,5 +82,49 @@ example (p : Fin 3 → ℝ) :
   · fin_cases i <;> simp [threeBranching, Fin.sum_univ_succ] <;> norm_num
   · fin_cases i <;> fin_cases j <;> simp_all [threeBranching]
   · fin_cases i <;> simp_all [netLossRate, threeBranching] <;> norm_num
+
+-- ==== appended: R-AM30 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! Tests of the restored items. Non-vacuity: the D1 data with `Γp = 3`, `γ = 1` satisfy every
+hypothesis of `pumpRelax_tendsto`, with the solution `p(t) = exp(t L) (1, 0)` and the
+stationary vector `(1/4, 3/4)`. Known answers: the D1 decay channels have squared
+Clebsch–Gordan coefficients `2/3` and `1/3` summing to one, and the D1 solution from `(1, 0)` is
+`(1/4 + (3/4) e^{−2t}, 3/4 − (3/4) e^{−2t})`. -/
+
+/-- Known answer: the two decay channels of `m' = +1/2` exhaust the branching. -/
+example : PhyslibAlpha.Sl2.cgCoefficient 1 2 1 0 1 0 ^ 2 +
+    PhyslibAlpha.Sl2.cgCoefficient 1 2 1 0 0 1 ^ 2 = 1 := by
+  rw [d1_cg_sq_bright, d1_cg_sq_dark]; norm_num
+
+/-- Known answer: the bright channel `m' = +1/2 → m = −1/2` is the `2/3` entry of `d1Branching`. -/
+example : d1Branching 0 0 = 2 / 3 := by
+  rw [d1Branching_eq_cg_sq]; exact d1_cg_sq_bright
+
+/-- A channel violating the weight rule (`m = +1/2`, `q = +1`) vanishes. -/
+example : PhyslibAlpha.Sl2.cgCoefficient 1 2 1 0 0 0 = 0 := d1_cg_eq_zero (by norm_num)
+
+/-- Known answer: the D1 solution with `Γp = 3`, `γ = 1` from `(1, 0)`. -/
+example (t : ℝ) :
+    rateEvolution (pumpRelaxGenerator (d1PumpRate 3) d1Branching 1) t ![1, 0] =
+      ![1 / 4 + 3 / 4 * Real.exp (-(2 * t)), 3 / 4 - 3 / 4 * Real.exp (-(2 * t))] := by
+  have hStat : IsStationary (pumpRelaxGenerator (d1PumpRate 3) d1Branching 1) ![1 / 4, 3 / 4] :=
+    ((d1_relax_stationary_iff 3 1 (by norm_num) (by norm_num) _).2 (by
+      funext i; fin_cases i <;> norm_num)).2
+  rw [d1_evolution 3 1 ![1, 0] ![1 / 4, 3 / 4] hStat (by simp [Fin.sum_univ_two]; norm_num) t]
+  have h2 : -((3 / 3 + 1) * t) = -(2 * t) := by ring
+  rw [h2]
+  funext i
+  fin_cases i <;> simp <;> ring
+
+/-- Non-vacuity of `pumpRelax_tendsto`: the D1 solution from `(1, 0)` converges to `(1/4, 3/4)`. -/
+example : Tendsto (fun t => rateEvolution (pumpRelaxGenerator (d1PumpRate 3) d1Branching 1) t ![1, 0])
+    atTop (𝓝 ![1 / 4, 3 / 4]) := by
+  have hStat : IsStationary (pumpRelaxGenerator (d1PumpRate 3) d1Branching 1) ![1 / 4, 3 / 4] :=
+    ((d1_relax_stationary_iff 3 1 (by norm_num) (by norm_num) _).2 (by
+      funext i; fin_cases i <;> norm_num)).2
+  refine pumpRelax_tendsto (d1PumpRate 3) d1Branching 1 (fun i => ?_) d1Branching_nonneg
+    d1Branching_sum (by norm_num) _ (fun t _ => rateEvolution_hasDerivAt _ _ t) _ hStat ?_
+  · fin_cases i <;> norm_num [d1PumpRate]
+  · simp [rateEvolution_zero, Fin.sum_univ_two]; norm_num
 
 end Coelestis.AMOPhysics.Test

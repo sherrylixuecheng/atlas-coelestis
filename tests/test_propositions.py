@@ -102,11 +102,17 @@ class PropositionSources(unittest.TestCase):
         retired = {"id": "QM-01.1", "retired": True, "note": "Duplicate"}
         theory = {"id": "QM-01", "from": [source], "propositions": [active, retired]}
         check = check_catalog.check_propositions
+        active.update(name_zh="定律", role="step")
         self.assertEqual(check(theory, "fixture", self.sources, None), [])
+        active["role"] = "support"
+        self.assertEqual(check(theory, "fixture", self.sources, None), [])
+        active.update(name_zh=" ", role="unknown")
         active["reviewed"] = "A Researcher 2025-02-29"
         active["unexpected"] = "value"
         retired["note"] = " "
         errors = check(theory, "fixture", self.sources, None)
+        self.assertTrue(any("name_zh must be" in error for error in errors))
+        self.assertTrue(any("role must be" in error for error in errors))
         self.assertTrue(any("reviewed must be" in error for error in errors))
         self.assertTrue(any("unknown proposition fields" in error for error in errors))
         self.assertTrue(any("nonempty note" in error for error in errors))
@@ -115,7 +121,7 @@ class PropositionSources(unittest.TestCase):
         for base in ("Coelestis", "CoelestisStatements"):
             module = self.root / base / "Quantum" / "Test.lean"
             module.parent.mkdir(parents=True)
-            module.write_text("-- header\n  protected lemma Scope.law : True := trivial\n")
+            module.write_text("namespace Namespace\n  protected lemma Scope.law : True := trivial\n")
         theory = {"id": "QM-01", "status": "proved", "module": "Quantum.Test",
                   "lean": ["Namespace.Scope.law"]}
         with patch.object(check_catalog, "ROOT", self.root), patch.object(export_sky, "ROOT", self.root):
@@ -126,10 +132,69 @@ class PropositionSources(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Cannot locate"):
                 export_sky.source_links(theory, {}, {})
 
+    def test_assembly_links_preserve_source_indices_and_roles(self):
+        for tree in ("Coelestis", "CoelestisStatements"):
+            folder = self.root / tree
+            folder.mkdir()
+            (folder / "Assembly.lean").write_text(
+                f"import {tree}.Leaf\ntheorem main : True := trivial\nlemma helper : True := trivial\n")
+            (folder / "Leaf.lean").write_text("theorem first : True := trivial\n")
+        theory = {"status": "proved", "module": "Assembly", "lean": ["first", "main", "helper"],
+                  "propositions": [{"id": "QM-01.1", "lean": "first"},
+                                   {"id": "QM-01.2", "lean": "main", "name_zh": "结论"},
+                                   {"id": "QM-01.3", "lean": "helper", "role": "step"}]}
+        with patch.object(check_catalog, "ROOT", self.root), patch.object(export_sky, "ROOT", self.root):
+            sources = export_sky.source_links(theory, {}, {})
+            sources.append({"name": "existing", "url": "https://example.org"})
+            links = export_sky.proposition_links(theory, {}, {}, sources)
+        self.assertEqual([link.get("sourceIndex", 0) for link in links], [0, 2, 2])
+        self.assertEqual(len(sources), 3)
+        self.assertTrue(sources[2]["component"])
+        self.assertEqual(links[1]["name_zh"], "结论")
+        self.assertEqual(links[2]["role"], "step")
+        for link in links:
+            source = sources[link.get("sourceIndex", 0)]
+            self.assertIn(link["lean"], source["text"].splitlines()[link["line"] - 1])
+
+    def test_imported_local_declaration(self):
+        theory = {"status": "proved", "module": "Assembly", "lean": ["Scope.law"],
+                  "propositions": [{"id": "QM-01.1", "lean": "Scope.law"}]}
+        for tree in ("Coelestis", "CoelestisStatements"):
+            folder = self.root / tree
+            folder.mkdir()
+            (folder / "Assembly.lean").write_text(f"import {tree}.Middle\n")
+            (folder / "Middle.lean").write_text(f"import {tree}.Leaf\n")
+            (folder / "Leaf.lean").write_text("namespace Scope\nlemma law : True := trivial\n")
+            (folder / "Other.lean").write_text("namespace Other\nlemma law : True := trivial\n")
+        with patch.object(check_catalog, "ROOT", self.root), patch.object(export_sky, "ROOT", self.root):
+            self.assertEqual(check_catalog.check_proved("fixture", theory), [])
+            link = export_sky.proposition_links(theory, {}, {})[0]
+            self.assertEqual((link["file"], link["line"]), ("Coelestis/Leaf.lean", 2))
+            source = export_sky.source_links(theory, {}, {})[0]
+            self.assertEqual((source["name"], source["line"]), ("Coelestis/Leaf.lean", 2))
+            self.assertIn("lemma law", source["text"])
+            self.assertEqual(check_catalog.local_declaration(theory, "Other.law", "Coelestis"), (None, None))
+            leaf = self.root / "Coelestis/Leaf.lean"
+            other = self.root / "Coelestis/Other.lean"
+            other.write_text("namespace Scope\nlemma law : True := trivial\n")
+            assembly = self.root / "Coelestis/Assembly.lean"
+            assembly.write_text("import Coelestis.Middle\nimport Coelestis.Other\n")
+            self.assertTrue(check_catalog.check_proved("fixture", theory))
+            other.write_text("namespace Other\nlemma law : True := trivial\n")
+            self.assertEqual(check_catalog.check_proved("fixture", theory), [])
+            leaf.write_text("namespace Scope\nprivate lemma law : True := trivial\n")
+            self.assertTrue(check_catalog.check_proved("fixture", theory))
+            leaf.write_text("namespace Scope\nlemma law : True := trivial\n")
+            (self.root / "CoelestisStatements/Leaf.lean").unlink()
+            self.assertTrue(check_catalog.check_proved("fixture", theory))
+
     def test_partial_mapping_for_proved_theory(self):
         local = self.root / "Coelestis" / "Quantum"
         local.mkdir(parents=True)
-        (local / "Test.lean").write_text("theorem law : True := trivial\n")
+        (local / "Test.lean").write_text("namespace Quantum\ntheorem law : True := trivial\n")
+        twin = self.root / "CoelestisStatements" / "Quantum"
+        twin.mkdir(parents=True)
+        (twin / "Test.lean").write_text("namespace Quantum\ntheorem law : True := sorry\n")
         theory = {"id": "QM-01", "status": "proved", "module": "Quantum.Test",
                   "lean": ["Quantum.law", "Quantum.second"],
                   "propositions": [{"id": "QM-01.1", "name": "Law", "lean": "Quantum.law"}]}

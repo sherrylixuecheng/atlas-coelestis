@@ -54,11 +54,15 @@ theorem alg_lin (p q a b : ℂ) (hp : ‖p‖ = ‖a‖) (hq : ‖q‖ = ‖b‖
 
 theorem alg_anti (p q a b : ℂ) (hp : ‖p‖ = ‖a‖) (hq : ‖q‖ = ‖b‖) (h1 : ‖p + q‖ = ‖a + b‖)
     (h2 : ‖p + I * q‖ = ‖a - I * b‖) : conj p * q = conj (conj a * b) := by
-  have e : ∀ {z w : ℂ}, ‖z‖ = ‖w‖ → normSq z = normSq w := fun h => by
-    rw [← Complex.sq_norm, ← Complex.sq_norm, h]
-  have hp' := e hp; have hq' := e hq; have h1' := e h1; have h2' := e h2
-  simp only [normSq_apply, add_re, add_im, sub_re, sub_im, mul_re, mul_im, I_re, I_im] at hp' hq' h1' h2'
-  apply Complex.ext <;> simp <;> nlinarith
+  have hSum : ‖conj p + conj q‖ = ‖a + b‖ := by
+    rwa [← map_add, Complex.norm_conj]
+  have hRotated : ‖conj p - I * conj q‖ = ‖a - I * b‖ := by
+    rw [← Complex.norm_conj (p + I * q), map_add, map_mul, Complex.conj_I, neg_mul,
+      ← sub_eq_add_neg] at h2
+    exact h2
+  have h := alg_lin (conj p) (conj q) a b (by simpa only [Complex.norm_conj] using hp)
+    (by simpa only [Complex.norm_conj] using hq) hSum hRotated
+  simpa only [map_mul, Complex.conj_conj] using congrArg conj h
 
 theorem alg_rot (p q : ℂ) (hpq : ‖q‖ = ‖p‖) (h : ‖p + q‖ ^ 2 = 2 * ‖p‖ ^ 2) :
     q = I * p ∨ q = -(I * p) := by

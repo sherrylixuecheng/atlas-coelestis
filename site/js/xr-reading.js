@@ -7,7 +7,7 @@ const XRReading = (() => {
     for (const p of theory.propositions || []) {
       if (p.retired) continue;
       if (p.id === initialProp) start=leaves.length;
-      leaves.push({propositionId:p.id,title:tr(OrbitData.titles?.[p.id] || p.name,p.name),status:p.id + (p.kind === 'statement' ? tr(' · 仅陈述',' · Statement only') : ''),summary:p.lean});
+      leaves.push({propositionId:p.id,title:Atlas.propositionTitle(p,tr),status:p.id + (p.kind === 'statement' ? tr(' · 仅陈述',' · Statement only') : ''),summary:p.lean});
       for (const [line,title,kind,description] of OrbitData.companions[p.id] || []) {
         leaves.push({propositionId:p.id,title,status:p.id + ' · ' + tr('编辑选例 · ','Editorial · ') + tr(...kind) + ' · L' + line,summary:tr(...description)});
       }

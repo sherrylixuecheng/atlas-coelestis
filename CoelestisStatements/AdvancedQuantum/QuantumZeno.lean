@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
+import Hilbert6.Spectral.Stone.Exponential
 
 /-!
 # QA-14 · Quantum Zeno effect under frequent projective measurement (statement)
@@ -33,14 +34,26 @@ projective (Lüders rule, QA-09) onto the pure state `ψ`.
 * `one_sub_energyVariance_mul_sq_le`: the short-time bound `1 − (ΔH)² s² ≤ |⟨ψ, U(s)ψ⟩|²`.
 * `tendsto_zenoSurvivalProbability`: `p_N(t) → 1` as `N → ∞` (quantum Zeno effect).
 
-**Not covered here.** The operator form `(P e^{−iHt/N} P)^N → P e^{−iPHPt} P` for projectors of
-higher rank (Zeno dynamics in a subspace); measurements with mixed initial states or
-non-ideal/unsharp measurements; continuous measurement and strong-coupling formulations; the
-anti-Zeno effect; infinite-dimensional Hilbert spaces and unbounded Hamiltonians, where the
-short-time bound needs `ψ` in the domain of `H` (Misra–Sudarshan's original setting). The
-vendored `lean_dft` file `QM/Finite/Evolution.lean` (`QM.Finite.evolution`) gives `e^{−itH}` for
-bounded self-adjoint operators on a Hilbert space; this entry uses Mathlib's matrix exponential
-directly so that the statement imports Mathlib only.
+**Unbounded Hamiltonians** (section `Unbounded`, Misra–Sudarshan's setting). A complex Hilbert
+space `H`, a self-adjoint, possibly unbounded `A : H →ₗ.[ℂ] H` (hypothesis `hA`), the evolution
+`e^{−isA}` defined by the spectral theorem (`Hilbert6.Spectral.Stone.expUnitary hA (−s)`, vendored
+`hilbert6`), and a unit vector `ψ` in the domain of `A` (`ψ : A.domain`, `hψ`). With
+`(ΔA)² = ‖Aψ‖² − (Re⟨ψ, Aψ⟩)²`:
+* `unboundedZenoSurvivalProbability_eq_measured`: `p_N(t) = ‖(P e^{−iAt/N})^N ψ‖²`.
+* `one_sub_unboundedEnergyVariance_mul_sq_le`: `1 − (ΔA)² s² ≤ |⟨ψ, e^{−isA} ψ⟩|²`.
+* `tendsto_unboundedZenoSurvivalProbability`: `p_N(t) → 1` as `N → ∞`.
+
+**Projections under spectral decay** (section `ZenoSubspace`; Facchi–Ligabò 2010, Theorem 2,
+(i) ⇒ (iii), for pure initial states). For self-adjoint `A`, an orthogonal projection `P`
+(`IsStarProjection P`, any rank) with `Λ ‖P E_A(|λ| ≥ Λ) P‖ → 0` as `Λ → ∞` (`hdecay`), and
+`ψ ∈ ran P` (`Pψ = ψ`): `tendsto_zenoSubspaceSurvivalProbability`,
+`‖(P e^{−iAt/N} P)^N ψ‖² → ‖ψ‖²`. A state in `D(A)` satisfies the decay condition, so the
+condition is weaker than `ψ ∈ D(A)`.
+
+**Not covered here.** The converse directions of Facchi–Ligabò's Theorem 2 (the decay condition is
+also necessary for finite rank) and its operator form `Z_N(t) → P` uniformly in `t`; the Zeno
+dynamics `(P e^{−iHt/N} P)^N → P e^{−iPHPt} P`; mixed initial states, non-ideal/unsharp
+measurements; continuous measurement and strong-coupling formulations; the anti-Zeno effect.
 
 This file is a statement only: the proofs are `sorry` and it is never part of the default build.
 The proofs live in `Coelestis/AdvancedQuantum/QuantumZeno.lean` under the same names.
@@ -105,5 +118,109 @@ theorem tendsto_zenoSurvivalProbability {n : ℕ} {H : Matrix (Fin n) (Fin n) �
     (hH : H.IsHermitian) {ψ : Fin n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) (t : ℝ) :
     Tendsto (fun N : ℕ => zenoSurvivalProbability H ψ t N) atTop (𝓝 1) := by
   sorry
+
+-- ==== appended: R-QA14-NE34 (Claude Opus 5.5 medium, 2026-12-25) ====
+
+/-! ### Unbounded self-adjoint Hamiltonians (Misra–Sudarshan setting)
+
+A complex Hilbert space `H`, a self-adjoint, possibly unbounded Hamiltonian `A : H →ₗ.[ℂ] H`,
+the evolution `e^{−isA}` given by the spectral theorem (`Hilbert6.Spectral.Stone.expUnitary`,
+vendored `hilbert6`), and a unit vector `ψ` in the domain of `A`. The energy variance
+`(ΔA)² = ‖Aψ‖² − ⟨ψ, Aψ⟩²` is then finite and the same three results hold. -/
+
+section Unbounded
+
+open scoped InnerProductSpace
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : H →ₗ.[ℂ] H}
+
+/-- Evolution `e^{−isA}` of a self-adjoint (possibly unbounded) Hamiltonian `A`, the unitary
+`Hilbert6.Spectral.Stone.expUnitary hA (−s) = ∫ e^{−isλ} dE_A(λ)`. -/
+noncomputable def unboundedPropagator (hA : IsSelfAdjoint A) (s : ℝ) : H ≃ₗᵢ[ℂ] H :=
+  Hilbert6.Spectral.Stone.expUnitary hA (-s)
+
+/-- Rank-one projector `P x = ⟨ψ, x⟩ ψ` onto a unit vector `ψ`. -/
+noncomputable def unboundedProjector (ψ x : H) : H :=
+  ⟪ψ, x⟫_ℂ • ψ
+
+/-- Survival amplitude `⟨ψ, e^{−isA} ψ⟩`. -/
+noncomputable def unboundedSurvivalAmplitude (hA : IsSelfAdjoint A) (ψ : H) (s : ℝ) : ℂ :=
+  ⟪ψ, unboundedPropagator hA s ψ⟫_ℂ
+
+/-- Mean energy `Re ⟨ψ, Aψ⟩` of a vector in the domain of `A`. -/
+noncomputable def unboundedEnergyMean (A : H →ₗ.[ℂ] H) (ψ : A.domain) : ℝ :=
+  (⟪(ψ : H), A ψ⟫_ℂ).re
+
+/-- Energy variance `(ΔA)² = ‖Aψ‖² − ⟨ψ, Aψ⟩²` of a vector in the domain of `A`. -/
+noncomputable def unboundedEnergyVariance (A : H →ₗ.[ℂ] H) (ψ : A.domain) : ℝ :=
+  ‖A ψ‖ ^ 2 - unboundedEnergyMean A ψ ^ 2
+
+/-- Survival probability after `N` equally spaced projective measurements onto `ψ` during total
+time `t`: `p_N(t) = |⟨ψ, e^{−iAt/N} ψ⟩|^{2N}`. -/
+noncomputable def unboundedZenoSurvivalProbability (hA : IsSelfAdjoint A) (ψ : H) (t : ℝ)
+    (N : ℕ) : ℝ :=
+  Complex.normSq (unboundedSurvivalAmplitude hA ψ (t / N)) ^ N
+
+/-- Algebraic identity: `p_N(t)` is the squared norm of `(P e^{−iAt/N})^N ψ`, the Lüders
+probability that all `N` measurements return `ψ`. -/
+theorem unboundedZenoSurvivalProbability_eq_measured (hA : IsSelfAdjoint A) {ψ : H}
+    (hψ : ‖ψ‖ = 1) (t : ℝ) (N : ℕ) :
+    ‖(fun x => unboundedProjector ψ (unboundedPropagator hA (t / N) x))^[N] ψ‖ ^ 2 =
+      unboundedZenoSurvivalProbability hA ψ t N := by
+  sorry
+
+/-- **Short-time quadratic decay** for a self-adjoint Hamiltonian and `ψ ∈ D(A)`:
+`|⟨ψ, e^{−iAs} ψ⟩|² ≥ 1 − (ΔA)² s²`. -/
+theorem one_sub_unboundedEnergyVariance_mul_sq_le (hA : IsSelfAdjoint A) (ψ : A.domain)
+    (hψ : ‖(ψ : H)‖ = 1) (s : ℝ) :
+    1 - unboundedEnergyVariance A ψ * s ^ 2 ≤
+      Complex.normSq (unboundedSurvivalAmplitude hA (ψ : H) s) := by
+  sorry
+
+/-- **Quantum Zeno effect** (Misra–Sudarshan) for a self-adjoint, possibly unbounded
+Hamiltonian and an initial state in its domain: `p_N(t) → 1` as `N → ∞`. -/
+theorem tendsto_unboundedZenoSurvivalProbability (hA : IsSelfAdjoint A) (ψ : A.domain)
+    (hψ : ‖(ψ : H)‖ = 1) (t : ℝ) :
+    Tendsto (fun N : ℕ => unboundedZenoSurvivalProbability hA (ψ : H) t N) atTop (𝓝 1) := by
+  sorry
+
+end Unbounded
+
+
+/-! ### Finite-rank and general projections: Zeno limit under spectral decay
+
+Facchi and Ligabò (2010), Theorem 2: for a self-adjoint `H` and an orthogonal projection `P`, the
+spectral decay `P E_H((−Λ, Λ)ᶜ) P = o(1/Λ)` as `Λ → ∞` gives the Zeno limit
+`‖(P e^{−iHt/N} P)^N ψ‖² → ‖ψ‖²` for every `ψ ∈ ran P`. -/
+
+section ZenoSubspace
+
+open MeasureTheory Set
+open scoped InnerProductSpace ENNReal
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : H →ₗ.[ℂ] H}
+
+/-- Survival probability in the subspace `ran P`: the squared norm of `(P e^{−iAt/N} P)^N ψ`,
+the probability that all `N` measurements of `P` at times `t/N, …, t` find the system in `ran P`. -/
+noncomputable def zenoSubspaceSurvivalProbability (hA : IsSelfAdjoint A) (P : H →L[ℂ] H)
+    (ψ : H) (t : ℝ) (N : ℕ) : ℝ :=
+  ‖(fun x => P (unboundedPropagator hA (t / N) (P x)))^[N] ψ‖ ^ 2
+
+/-- **Quantum Zeno effect for a projection under spectral decay** (Facchi–Ligabò 2010, Theorem 2,
+condition (i) ⇒ (iii), for pure initial states). For a self-adjoint Hamiltonian `A` and an
+orthogonal projection `P` with `P E_A(|λ| ≥ Λ) P = o(1/Λ)` as `Λ → ∞`, every `ψ ∈ ran P` satisfies
+`‖(P e^{−iAt/N} P)^N ψ‖² → ‖ψ‖²` as `N → ∞`. -/
+theorem tendsto_zenoSubspaceSurvivalProbability (hA : IsSelfAdjoint A) {P : H →L[ℂ] H}
+    (hP : IsStarProjection P)
+    (hdecay : Tendsto (fun Λ : ℝ =>
+      Λ * ‖P * Hilbert6.Spectral.Unbounded.spectralMeasure hA {x : ℝ | Λ ≤ |x|} * P‖)
+      atTop (𝓝 0))
+    {ψ : H} (hψ : P ψ = ψ) (t : ℝ) :
+    Tendsto (fun N : ℕ => zenoSubspaceSurvivalProbability hA P ψ t N) atTop (𝓝 (‖ψ‖ ^ 2)) := by
+  sorry
+
+end ZenoSubspace
 
 end Coelestis.AdvancedQuantum

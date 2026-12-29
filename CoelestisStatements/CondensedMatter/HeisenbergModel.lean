@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Nat.Choose.Basic
 
 /-!
 # CD-01 · Heisenberg exchange model (statement)
@@ -133,3 +135,71 @@ theorem heisenberg_expect_ge {N : ℕ} (J : ℝ) (E : Finset (Fin N × Fin N))
   sorry
 
 end Coelestis.CondensedMatter
+
+-- ==== appended: R-POOL-5 (Claude Opus 5.5 medium, 2026-12-25) ====
+/-! Appended at registration (2026-12-25 round) from the module `CoelestisStatements.CondensedMatter.HeisenbergLoweringNorm`. -/
+section
+
+/-!
+# CD-01 · Lowered ferromagnetic states of the Heisenberg model are nonzero
+
+**Theory.** In the spin-½ Heisenberg ferromagnet the fully polarized state `|↑…↑⟩` and its
+total-spin lowerings `(S_tot⁻)ᵏ |↑…↑⟩` form the ferromagnetic ground multiplet. CD-01.5 shows that
+every lowered state satisfies the eigenvalue equation; this module shows they are genuine
+eigenvectors for `k ≤ N` by computing them exactly:
+`(S_tot⁻)ᵏ |↑…↑⟩ = k! Σ_{s with k down spins} |s⟩`, so
+`‖(S_tot⁻)ᵏ |↑…↑⟩‖² = (k!)² C(N, k) = k! · N!/(N − k)!`, which is positive for `k ≤ N` and zero
+for `k > N`.
+
+**Setting and assumptions.** `N` spin-½ sites, state space `(Fin N → Fin 2) → ℂ` with basis
+configurations (`0` = up, `1` = down), `ħ = 1`, `S_tot⁻ = S_tot^x − i S_tot^y` as in
+`CondensedMatter.HeisenbergModel`; `N!/(N − k)!` is written `N.descFactorial k`. The norm is the
+Euclidean norm `Σ_s |ψ(s)|²` in the configuration basis. For the eigenvector statement the edge
+set has no self-loops (as in CD-01.5).
+
+**Proof sketch.** `S_tot⁻` acts by `(S⁻ψ)(s) = Σ_{i : s_i = ↓} ψ(s with s_i := ↑)`. By induction,
+`(S⁻)ᵏ|↑…↑⟩(s) = k!` if `s` has exactly `k` down spins and `0` otherwise: flipping a down spin
+of a configuration with `d` down spins leaves `d − 1`, and there are `d` such sites, so the sum
+is `d · [d − 1 = k] k! = [d = k + 1] (k + 1)!`. Configurations are in bijection with their sets
+of down sites, so there are `C(N, k)` with `k` down spins, and `k! · C(N, k) = N!/(N − k)!`.
+
+**Not covered.** `S_tot² = (N/2)(N/2 + 1)` on the multiplet, uniqueness of the ferromagnetic
+ground multiplet on connected graphs, spin `> ½`, and the antiferromagnet.
+
+Catalogue id CD-01 (proposed CD-01.8–CD-01.11). Written by Claude Opus 5.5 medium.
+-/
+
+namespace Coelestis.CondensedMatter
+
+open Function Finset
+
+/-- **Explicit lowered states.** `(S_tot⁻)ᵏ |↑…↑⟩` has amplitude `k!` on every configuration
+with exactly `k` down spins and `0` elsewhere. -/
+theorem totalLowering_pow_polarized_apply {N : ℕ} (k : ℕ) (s : Config N) :
+    (totalLowering ^ k) (polarized (N := N)) s =
+      if (univ.filter fun i => s i = 1).card = k then (k.factorial : ℂ) else 0 := by
+  sorry
+
+/-- **Norm of the lowered states.** `‖(S_tot⁻)ᵏ |↑…↑⟩‖² = k! · N!/(N − k)!` (zero for `k > N`). -/
+theorem totalLowering_pow_polarized_normSq {N : ℕ} (k : ℕ) :
+    ∑ s : Config N, ‖(totalLowering ^ k) (polarized (N := N)) s‖ ^ 2 =
+      ((k.factorial * N.descFactorial k : ℕ) : ℝ) := by
+  sorry
+
+/-- **Nonvanishing.** For `k ≤ N` the lowered state `(S_tot⁻)ᵏ |↑…↑⟩` is nonzero. -/
+theorem totalLowering_pow_polarized_ne_zero {N k : ℕ} (hk : k ≤ N) :
+    (totalLowering ^ k) (polarized (N := N)) ≠ 0 := by
+  sorry
+
+/-- **Ferromagnetic multiplet.** For `k ≤ N`, `(S_tot⁻)ᵏ |↑…↑⟩` is an eigenvector (nonzero) of the
+Heisenberg Hamiltonian with eigenvalue `−J |E| / 4`. -/
+theorem heisenberg_lowering_pow_polarized_eigenvector {N : ℕ} (J : ℝ)
+    (E : Finset (Fin N × Fin N)) (hE : ∀ e ∈ E, e.1 ≠ e.2) {k : ℕ} (hk : k ≤ N) :
+    (totalLowering ^ k) (polarized (N := N)) ≠ 0 ∧
+      heisenberg J E ((totalLowering ^ k) polarized) =
+        ((-(J * E.card / 4) : ℝ) : ℂ) • (totalLowering ^ k) polarized := by
+  sorry
+
+end Coelestis.CondensedMatter
+
+end

@@ -1,4 +1,3 @@
-import Mathlib
 import Coelestis.QuantumFieldTheory.CasimirModeCutoffSubtraction
 import Coelestis.QuantumFieldTheory.CasimirRegulatedTransverseMode
 

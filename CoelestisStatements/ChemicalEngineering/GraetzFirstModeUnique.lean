@@ -1,4 +1,4 @@
-import Mathlib
+import CoelestisShared.Graetz.FirstModeUnique
 
 /-!
 # CE-10 · Uniqueness of the eigenvalue of a positive first Graetz mode
@@ -38,13 +38,6 @@ set_option autoImplicit false
 open Set
 
 namespace Coelestis.ChemicalEngineering
-
-/-- A positive first Graetz mode with eigenvalue `q`, profile `R` and flux `J = r R'`,
-in exactly the form produced by `graetz_positive_mode_exists`. -/
-def IsGraetzPositiveMode (q : ℝ) (R J : ℝ → ℝ) : Prop :=
-  Continuous R ∧ Continuous J ∧ J 0 = 0 ∧ R 1 = 0 ∧ (∀ r ∈ Ioo (0 : ℝ) 1, 0 < R r) ∧
-    ∀ r ∈ Ioo (0 : ℝ) 1, HasDerivAt R (J r / r) r ∧
-      HasDerivAt J (-q * (r * (1 - r ^ 2)) * R r) r
 
 /-- Lagrange identity: for two solutions of the radial Graetz equation on `(0,1)`,
 `(R₁ J₂ − R₂ J₁)' = (q₁ − q₂) r (1 − r²) R₁ R₂`. -/

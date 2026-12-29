@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
 import Mathlib.Analysis.Calculus.Deriv.Add
+
 import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Tactic
 
 /-!
 # EM-08 · Euler equation of frozen-density embedding with the nonadditive functional
@@ -19,7 +22,7 @@ Explicit hypotheses: two-sided variations in all number-preserving directions ar
 near `a` (`hMin`), and the directional derivatives are linear. The first cannot be dropped, see
 `boundary_minimum_not_stationary`. Not covered: verification of these hypotheses for the exact
 continuum functionals, existence of a minimizer, and the orbital subsystem Kohn–Sham equations.
-Catalogue id: EM-08. Draft author: Claude Opus 5.6. Unbuilt.
+Catalogue id: EM-08. Proof by GPT-6.2 Sol medium.
 -/
 
 set_option autoImplicit false
@@ -42,13 +45,14 @@ theorem nonadditive_hasDerivAt (Ts : X → ℝ) (a b η : X) {dA dAB : ℝ}
     (hA : HasDerivAt (fun t : ℝ => Ts (a + t • η)) dA 0)
     (hAB : HasDerivAt (fun t : ℝ => Ts (a + b + t • η)) dAB 0) :
     HasDerivAt (fun t : ℝ => nonadditive Ts (a + t • η) b) (dAB - dA) 0 := by
-  have hShift : (fun t : ℝ => nonadditive Ts (a + t • η) b) =
-      fun t : ℝ => Ts (a + b + t • η) - Ts (a + t • η) - Ts b := by
+  have heq : (fun t : ℝ => nonadditive Ts (a + t • η) b) =
+      (fun t => ((fun s : ℝ => Ts (a + b + s • η)) -
+        (fun s : ℝ => Ts (a + s • η))) t - Ts b) := by
     funext t
-    unfold nonadditive
+    simp only [nonadditive, Pi.sub_apply]
     rw [add_right_comm a (t • η) b]
-  rw [hShift]
-  exact (hAB.fun_sub hA).sub_const (Ts b)
+  rw [heq]
+  exact (hAB.sub hA).sub_const (Ts b)
 
 /-- Embedding Euler equation at a constrained minimum with two-sided variations. -/
 theorem frozen_density_euler (Ts G : X → ℝ) (number : X →ₗ[ℝ] ℝ) (a b : X)
@@ -59,42 +63,33 @@ theorem frozen_density_euler (Ts G : X → ℝ) (number : X →ₗ[ℝ] ℝ) (a 
     (hMin : ∀ η, number η = 0 → ∀ᶠ t : ℝ in 𝓝 0,
       frozenEmbeddingEnergy Ts G b a ≤ frozenEmbeddingEnergy Ts G b (a + t • η)) :
     ∃ μ : ℝ, ∀ η, LA η + (LAB η - LA η) + LG η = μ * number η := by
-  let L : X →ₗ[ℝ] ℝ := LAB + LG
-  have hStationary : ∀ η, number η = 0 → L η = 0 := by
-    intro η hη
-    have hNad := nonadditive_hasDerivAt Ts a b η (hA η hη) (hAB η hη)
-    have hGShift : HasDerivAt (fun t : ℝ => G (a + t • η + b)) (LG η) 0 := by
-      have hEq : (fun t : ℝ => G (a + t • η + b)) = fun t : ℝ => G (a + b + t • η) := by
-        funext t
-        rw [add_right_comm a (t • η) b]
-      rw [hEq]
-      exact hG η hη
-    have hTotal : HasDerivAt (fun t : ℝ => frozenEmbeddingEnergy Ts G b (a + t • η))
-        (LA η + (LAB η - LA η) + LG η) 0 :=
-      (((hA η hη).fun_add hNad).add_const (Ts b)).fun_add hGShift
-    have hLocal : IsLocalMin (fun t : ℝ => frozenEmbeddingEnergy Ts G b (a + t • η)) 0 := by
-      filter_upwards [hMin η hη] with t ht
-      simpa using ht
-    have hZero := hLocal.hasDerivAt_eq_zero hTotal
-    change LAB η + LG η = 0
-    linarith
-  by_cases hNumber : ∃ η₀, number η₀ ≠ 0
-  · obtain ⟨η₀, hη₀⟩ := hNumber
-    refine ⟨L η₀ / number η₀, fun η => ?_⟩
-    have hKernel : number (η - (number η / number η₀) • η₀) = 0 := by
-      rw [map_sub, map_smul, smul_eq_mul, div_mul_cancel₀ _ hη₀, sub_self]
-    have h := hStationary _ hKernel
-    rw [map_sub, map_smul, smul_eq_mul] at h
-    have hL : L η = LAB η + LG η := rfl
-    have hValue : L η = L η₀ / number η₀ * number η := by
-      rw [sub_eq_zero.mp h]
+  have hStationary (η : X) (hη : number η = 0) : LAB η + LG η = 0 := by
+    let f (t : ℝ) := frozenEmbeddingEnergy Ts G b (a + t • η)
+    have hf (t : ℝ) : f t = Ts (a + b + t • η) + G (a + b + t • η) := by
+      unfold f frozenEmbeddingEnergy nonadditive
+      rw [add_right_comm a (t • η) b]
       ring
-    linarith
+    have hfEq : f = fun t : ℝ => Ts (a + b + t • η) + G (a + b + t • η) := funext hf
+    have hDeriv : HasDerivAt f (LAB η + LG η) 0 := by
+      rw [hfEq]
+      exact (hAB η hη).add (hG η hη)
+    have hLocal : IsLocalMin f 0 := by
+      unfold IsLocalMin IsMinFilter
+      simpa [f] using hMin η hη
+    exact hLocal.hasDerivAt_eq_zero hDeriv
+  by_cases hAll : ∀ η, number η = 0
   · refine ⟨0, fun η => ?_⟩
-    have hη : number η = 0 := by
-      by_contra hne
-      exact hNumber ⟨η, hne⟩
-    have h : LAB η + LG η = 0 := hStationary η hη
+    linarith [hStationary η (hAll η)]
+  · obtain ⟨ζ, hζ⟩ := not_forall.mp hAll
+    refine ⟨(LAB ζ + LG ζ) / number ζ, fun η => ?_⟩
+    let η₀ := η - (number η / number ζ) • ζ
+    have hZero : number η₀ = 0 := by
+      simp only [η₀, map_sub, map_smul, smul_eq_mul]
+      field_simp [hζ]
+      ring
+    have h := hStationary η₀ hZero
+    simp only [η₀, map_sub, map_smul, smul_eq_mul] at h
+    field_simp [hζ] at h ⊢
     linarith
 
 /-- A minimum on the boundary of the nonnegative two-site densities with a linear energy:
@@ -103,13 +98,12 @@ equal to a common multiplier. -/
 theorem boundary_minimum_not_stationary :
     (∀ x : Fin 2 → ℝ, (∀ i, 0 ≤ x i) → x 0 + x 1 = 1 → (1 : ℝ) ≤ x 0 + 2 * x 1) ∧
       ¬ ∃ μ : ℝ, ∀ η : Fin 2 → ℝ, η 0 + 2 * η 1 = μ * (η 0 + η 1) := by
-  constructor
-  · intro x hx hSum
-    linarith [hx 1]
+  refine ⟨fun x hx hSum => ?_, ?_⟩
+  · linarith [hx 1]
   · rintro ⟨μ, hμ⟩
-    have h0 := hμ ![1, 0]
-    have h1 := hμ ![0, 1]
-    norm_num at h0 h1
+    have h1 := hμ (fun i => if i = 0 then 1 else 0)
+    have h2 := hμ (fun i => if i = 1 then 1 else 0)
+    norm_num at h1 h2
     linarith
 
 end Coelestis.Embedding
