@@ -1,3 +1,4 @@
+-- See Coelestis/IsolatedImports.lean for imports requiring a separate environment.
 import Coelestis.QuantumFoundations.Antisymmetry
 import Coelestis.Symmetry.CharacterFamilyExistence
 import Coelestis.SolidState.HarmonicChainCompleteness
@@ -85,7 +86,6 @@ import Coelestis.Inorganic.TermSymbols
 import Coelestis.RateTheory.Tolman
 import Coelestis.Correlation.Hylleraas
 import Coelestis.Nonequilibrium.Schnakenberg
-import Coelestis.Nonequilibrium.GallavottiCohen
 import Coelestis.Nonequilibrium.KolmogorovCriterion
 import Coelestis.Nonequilibrium.MoriZwanzig
 import Coelestis.Nonequilibrium.LandauerBound
@@ -431,7 +431,6 @@ import Coelestis.Electromagnetism.SkinDepth
 import Coelestis.Electromagnetism.Waveguide
 import Coelestis.Electromagnetism.AbrahamLorentz
 import Coelestis.Electromagnetism.GaussianBeam
-import Coelestis.Electromagnetism.Etendue
 import Coelestis.Electromagnetism.Reciprocity
 import Coelestis.SpecialRelativity.AlexandrovZeeman
 import Coelestis.SpecialRelativity.LengthContraction
@@ -502,7 +501,6 @@ import Coelestis.ParticlePhysics.ElectroweakPotentialMassParent
 import Coelestis.AdvancedQuantum.ComplexGKLSLeakage
 import Coelestis.ParticlePhysics.TwoHiggsCP
 import Coelestis.QuantumFoundations.BornDegenerate
-import Coelestis.QuantumFoundations.MixedBornDegenerate
 import Coelestis.ExcitedStates.CasidaPartners
 import Coelestis.ParticlePhysics.YangMillsBianchi
 import Coelestis.QuantumFieldTheory.SmoothQEDGaugeCovariance
@@ -2249,7 +2247,6 @@ import Coelestis.Astrophysics.BondiSphericalTransonicParent
 
 import Coelestis.ParticlePhysics.AxialAnomalyGaplessEndpoints
 
-import Coelestis.QuantumInformation.NielsenPureOneWay
 
 import Coelestis.ParticlePhysics.AxialAnomalySmoothT4Graph
 
@@ -2259,7 +2256,6 @@ import Coelestis.ParticlePhysics.AxialAnomalyCellChirality
 
 import Coelestis.QuantumInformation.NielsenAdaptiveMajorization
 
-import Coelestis.QuantumInformation.NielsenPureTreeParent
 
 import Coelestis.Astrophysics.BondiSphericalTransonicCriticalSelectionParent
 
@@ -2288,7 +2284,6 @@ import Coelestis.Astrophysics.ObserverLorentzFactor
 import Coelestis.Astrophysics.BGVTimelikeNormalization
 import Coelestis.Embedding.FrozenDensityEuler
 import Coelestis.Embedding.FrozenDensityGridEuler
-import Coelestis.Plasma.FreeStreamingFourierShear
 
 import Coelestis.Astrophysics.BondiMonatomicGlobalLimit
 
@@ -2567,7 +2562,6 @@ import Coelestis.AdvancedQuantum.LevinsonAssembly
 import Coelestis.AdvancedQuantum.JostExponentialDecayLevinson
 import Coelestis.AdvancedQuantum.JostShortRangeLevinson
 import Coelestis.AdvancedQuantum.JostShortRangeExceptional
-import Coelestis.Plasma.NonlinearLandauDampingLowOrderParent
 import Coelestis.SolidState.BravaisArithmeticQuotientAssembly
 import Coelestis.Elasticity.EshelbyEllipsoidKelvinTransmissionAssembly
 import Coelestis.SolidElectronic.WannierBravaisLocalizationParent

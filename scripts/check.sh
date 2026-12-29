@@ -46,7 +46,7 @@ if [[ "${1:-}" == "--lean" ]]; then
   # Statements are proved by `sorry` on purpose; they only have to elaborate.
   log=$(mktemp)
   set +e
-  lake build CoelestisStatements 2>&1 | tee "$log"
+  lake build CoelestisStatements +CoelestisStatements.IsolatedImports +CoelestisTest.StatementImports 2>&1 | tee "$log"
   build_status=${PIPESTATUS[0]}
   set -e
   if (( build_status != 0 )) || grep -qE "^(✖|error)" "$log"; then
