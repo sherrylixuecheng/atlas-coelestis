@@ -145,10 +145,24 @@ def inspect(entries, roots, nodes):
                 raise ValueError(f"Conflicting proof nodes for {name} in {nodes[name]['module']} and {mod}")
 
 
+def build_missing_modules(modules):
+    """Some numbered results are outside the default Lake import closures."""
+    missing = []
+    for module in sorted(set(modules)):
+        if not re.fullmatch(r"[\w.']+", module):
+            raise ValueError(f"Invalid Lean module: {module}")
+        base = ROOT / ".lake/packages/mathlib" if module.startswith("Mathlib.") else ROOT
+        if not (base / ".lake/build/lib/lean" / (module.replace(".", "/") + ".olean")).is_file():
+            missing.append("+" + module)
+    if missing:
+        subprocess.run(["lake", "build", *missing], cwd=ROOT, check=True)
+
+
 def main():
     theories = theory_entries()
     propositions = list(proposition_entries())
     entries = [(*row, False) for row in theories] + [(*row, True) for row in propositions]
+    build_missing_modules(module for _, module, _, _ in entries)
     roots, nodes = {}, {}
     # AxQMLib and LeanCondensedMatter declare distinct constants named POVM.
     # QICLean (also imported by TNLean) and QuantumInfo both define

@@ -2,6 +2,7 @@
 import gzip
 import json
 import unittest
+import tempfile
 from unittest.mock import patch
 
 import sys
@@ -68,6 +69,18 @@ class InteriorSnapshotTest(unittest.TestCase):
         rayleigh = nodes[self.snapshot["propositionRoots"]["QM-02.1"]]
         self.assertIn("ChemPaperLib.QuantumChemistry.VariationalPrinciple.rayleigh_ge_groundEnergy",
                       rayleigh["deps"])
+
+    def test_snapshot_builds_missing_modules_once(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(export, "ROOT", _Path(tmp)), \
+                patch.object(export.subprocess, "run") as run:
+            cached = _Path(tmp) / ".lake/build/lib/lean/Coelestis/Cached.olean"
+            cached.parent.mkdir(parents=True)
+            cached.touch()
+            export.build_missing_modules(["Coelestis.Cached"])
+            run.assert_not_called()
+            target = "CRNT.Equilibria.WegscheiderConverse"
+            export.build_missing_modules([target, "Coelestis.Cached", target])
+            run.assert_called_once_with(["lake", "build", "+" + target], cwd=_Path(tmp), check=True)
 
     def test_retired_and_pending_entries_are_skipped(self):
         current = {"id": "QM-02.1", "lean": "Coelestis.QuantumFoundations.rayleigh_ritz"}

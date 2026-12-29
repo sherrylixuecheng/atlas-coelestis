@@ -178,9 +178,20 @@ jobs:
       - name: Build statement tests
         run: lake build CoelestisTest
       - name: Verify proof and history snapshots
+        id: snapshots
         run: |
           python3 scripts/export_interior.py
           python3 scripts/export_anatomia.py
           python3 scripts/export_editions.py
           python3 -m unittest discover -s tests -p 'test_interior.py'
           git diff --exit-code -- site/interior.gz site/anatomia.json site/editions.json
+      - name: Preserve regenerated snapshots for diagnosis
+        if: failure() && steps.snapshots.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-snapshots
+          path: |
+            site/interior.gz
+            site/anatomia.json
+            site/editions.json
+          retention-days: 7
