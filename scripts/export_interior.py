@@ -154,8 +154,17 @@ def main():
     # QICLean (also imported by TNLean) and QuantumInfo both define
     # Equiv.Perm.permMatrix_mem_unitaryGroup.
     primary, axqm, qic, mvc, gibbs, alpha, tauceti = [], [], [], [], [], [], []
+    # These local roots import the AxQM definition of POVM transitively.
+    axqm_users = {
+        "Coelestis.QuantumFoundations.MixedBornDegenerate",
+        "Coelestis.QuantumInformation.NielsenPureOneWay",
+        "Coelestis.QuantumInformation.NielsenPureTreeParent",
+    }
+    # Keep the alternate definitions of HasTemperateGrowth.fderiv and
+    # CRNT.Network.log_complexMonomialVector out of the primary environment.
+    alternate = []
     for entry in entries:
-        if entry[1].startswith(("AxQM.", "ToMathlib.")):
+        if entry[1].startswith(("AxQM.", "ToMathlib.")) or entry[1] in axqm_users:
             axqm.append(entry)
         elif entry[1].startswith(("QICLean.", "TNLean.")):
             qic.append(entry)
@@ -165,11 +174,20 @@ def main():
             gibbs.append(entry)
         elif entry[1] == "MVCClassification":  # EInt conflicts with Mathlib.Order.WithBotTop.
             mvc.append(entry)
-        elif entry[1].startswith("TauCeti."):  # Its Calculus.Gradient overlaps Physlib.
+        # Etendue imports TauCeti's clm_inverse, which conflicts with PseudoRiemannian.
+        elif entry[1].startswith("TauCeti.") or entry[1] == "Coelestis.Electromagnetism.Etendue":
             tauceti.append(entry)
+        elif entry[1] in {
+            "Coelestis.Plasma.FreeStreamingFourierShear",
+            "Coelestis.Plasma.NonlinearLandauDampingLowOrderParent",
+            "LandauDamping.Book.PublicAssembly.IndependentTheorem",
+            "CRNT.Theorems.DeficiencyOne.Uniqueness",
+            "Coelestis.Biochemistry.ShinarFeinberg",
+        }:
+            alternate.append(entry)
         else:
             primary.append(entry)
-    for batch in (primary, axqm, qic, mvc, gibbs, alpha, tauceti):
+    for batch in (primary, axqm, qic, mvc, gibbs, alpha, tauceti, alternate):
         if batch:
             inspect(batch, roots, nodes)
     for node in nodes.values():

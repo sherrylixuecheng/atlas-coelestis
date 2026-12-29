@@ -3,7 +3,7 @@
 > This is an automatically collected gap list. Local comparator runs are not Linux sandbox receipts and are intentionally excluded.
 
 - Checked with `python3 scripts/sandbox_receipts.py`
-- Missing Linux receipts: **205**
+- Missing Linux receipts: **193**
 - No receipt or catalogue status was changed by this report.
 
 ## Missing theory IDs
@@ -14,6 +14,7 @@
 - `DF-19`
 - `DF-20`
 - `DF-42`
+- `DF-45`
 - `QD-11`
 - `QD-41`
 - `QD-42`
@@ -36,6 +37,8 @@
 - `SP-29`
 - `SP-30`
 - `SP-32`
+- `SP-33`
+- `NR-10`
 - `CE-12`
 - `CM-11`
 - `CM-12`
@@ -45,15 +48,7 @@
 - `EL-12`
 - `EL-13`
 - `EL-14`
-- `EL-22`
 - `EL-29`
-- `EL-45`
-- `EL-72`
-- `EL-69`
-- `EL-68`
-- `EL-56`
-- `EL-62`
-- `EL-63`
 - `EL-77`
 - `EL-81`
 - `EL-86`
@@ -75,18 +70,16 @@
 - `GR-90`
 - `GR-91`
 - `GR-92`
-- `QA-03`
 - `QA-07`
 - `QA-11`
 - `QA-19`
-- `QF-138`
 - `QF-218`
 - `QF-224`
 - `QF-226`
 - `QF-225`
 - `QF-230`
 - `QF-229`
-- `PP-03`
+- `QF-276`
 - `PP-60`
 - `PP-62`
 - `PP-63`
@@ -132,7 +125,6 @@
 - `NE-71`
 - `CD-14`
 - `CD-43`
-- `CD-55`
 - `CD-97`
 - `CD-103`
 - `CD-108`
@@ -149,11 +141,7 @@
 - `PL-87`
 - `PL-107`
 - `PL-104`
-- `PL-118`
-- `PL-119`
 - `PL-120`
-- `PL-121`
-- `PL-122`
 - `QI-160`
 - `QI-161`
 - `QI-162`
