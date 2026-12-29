@@ -9,6 +9,8 @@ The `stage` field in [`catalog/retired/numbering.toml`](../catalog/retired/numbe
 - **During `stage = "curation"`**: Simultaneous renumbering or slot-reuse edits must record an append-only `[[migration]]` batch in `numbering.toml` and update all inbound references in the same commit. Ordinary additions using previously unused numbers need no migration entry.
 - **At the explicit freeze (`stage = "frozen"`)**: Set `stage = "frozen"` in a dedicated commit after the final migration passes CI. Thereafter new IDs may still be added, but existing IDs are permanent, tombstones are retained forever, and curation is never reopened.
 
+<a id="numbering-and-scientific-coverage"></a>
+
 ## Numbering and scientific coverage
 
 A proposition ID makes a public declaration traceable. Register public support results

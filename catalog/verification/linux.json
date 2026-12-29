@@ -14852,9 +14852,9 @@
       }
     },
     "CD-55": {
-      "checked_at": "2026-12-26T12:33:20.919758+00:00",
-      "input_sha256": "63baa665c0b7d886870d8fb8d3aff52b57701175cca5525503514df542a63837",
-      "receipt_sha256": "51249ebd736708c2d59e7bd95bdc4c456482ec621b359b65a0513416a94c78db",
+      "checked_at": "2026-12-28T20:08:02.016971+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "ba07e7d8080eaf131316f368a3f7203f57b66ceaddb6deda7d5771c9bb69f6e3",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -14886,13 +14886,7 @@
             "solution_module": "Coelestis.CondensedMatter.NagaokaOneHole",
             "theorem_names": [
               "Coelestis.CondensedMatter.nagaoka_one_hole_ground_state",
-              "Coelestis.CondensedMatter.nagaoka_hamiltonian_entry",
-              "Coelestis.CondensedMatter.nagaoka_state_energy",
-              "Coelestis.CondensedMatter.nagaoka_state_norm_sq",
-              "Coelestis.CondensedMatter.mem_oneHoleOccupation",
-              "Coelestis.CondensedMatter.oneHoleOccupation_hop",
-              "Coelestis.CondensedMatter.oneHoleOccupation_injective",
-              "Coelestis.CondensedMatter.oneHoleOccupation_occupation"
+              "Coelestis.CondensedMatter.nagaoka_hamiltonian_entry"
             ],
             "permitted_axioms": [
               "propext",
@@ -44030,9 +44024,9 @@
       }
     },
     "EL-22": {
-      "checked_at": "2026-12-25T17:38:49.211412+00:00",
-      "input_sha256": "d886100ceb56f28751907d31b02865b9ccbf3a71a9edde0aab95c1fece049eca",
-      "receipt_sha256": "e3b989f69f01a49eba653d311a2cc7f186003a172c87d2ade91319194610ae75",
+      "checked_at": "2026-12-28T20:41:34.236911+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "f80093ea78c02b04a9bf1f66fe08ac5ab4e6835a36cb5d13f744c67fc6b17a89",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -44088,7 +44082,7 @@
       "closure": {
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "CoelestisStatements/Electromagnetism/Reciprocity.lean": "de680d9320bda917fac95d8b87acc28546eb483499f8a911efd1866fd38a8a8c",
         "lakefile.toml#closure": "2199400ffaae7d02b4d1fb0b50676611d8ceaa07e811ff570f68b008ff1f508a"
       }
@@ -44610,9 +44604,9 @@
       }
     },
     "EL-45": {
-      "checked_at": "2026-12-26T11:28:18.219972+00:00",
-      "input_sha256": "e9111b3efb6affd15e7f0251e1c08145fda6b8f225a9efd1bf69f45304c3b920",
-      "receipt_sha256": "69c7375d8523c4ce237874e1e9133a84c8aa3f1339ec443589a570b2d1ae3612",
+      "checked_at": "2026-12-28T20:42:47.707207+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "daeb55fccc2a99e2bb14f1d15162658f85aeb4dc3ef5339f0a151a30380f3850",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -44665,7 +44659,7 @@
         "Coelestis/Electromagnetism/SilverMuellerPowerBalance.lean": "0f52daae3d1301e58a88af9c702329c1a45fd06f8686f6c7b9e0e3095f51d704",
         "Coelestis/Electromagnetism/SilverMuellerMaxwellCutoff.lean": "4b5644a1ac49422979415e2b6f968dd8a890360dc578122941269c57f5fef96d",
         "Coelestis/Electromagnetism/SilverMuellerCutoffReciprocity.lean": "667df25a3b0bc7b91e41e353efb47d97971d221b2b0428db3525e0cc3416a947",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "CoelestisStatements/Electromagnetism/SilverMuellerPowerBalance.lean": "8cfb84123d06ed4d1a07ceaf68e1ba5334b554edbeadddb6349fab8680f79d19",
         "CoelestisStatements/Electromagnetism/SilverMuellerMaxwellCutoff.lean": "1a1c8688cf248e877785abb4c6fe3cfc9bdfdd1bc644cc206340f1ef7a130d02",
         "CoelestisStatements/Electromagnetism/SilverMuellerCutoffReciprocity.lean": "19668fd25eb5a8c2eb52f473f33217c7df33b3d3c2b8b99d044990144a68e959",
@@ -45721,9 +45715,9 @@
       }
     },
     "EL-56": {
-      "checked_at": "2026-12-25T16:19:32.088500+00:00",
-      "input_sha256": "d886100ceb56f28751907d31b02865b9ccbf3a71a9edde0aab95c1fece049eca",
-      "receipt_sha256": "97666e2cf4c37246c5b27230e3b19473de5c30891f571574931f027e9cdf40e9",
+      "checked_at": "2026-12-28T20:38:23.058065+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "1ef4fb2dfb213c459c76e2ccddc0552911126969710ce6ef77ed68eff84e8ead",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -45773,7 +45767,7 @@
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
         "Coelestis/Electromagnetism/ReciprocityBoxFlux.lean": "b3afab53bece32327827051e2a90a180a31fbfdae835ace98ba190b2541113a5",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "CoelestisStatements/Electromagnetism/ReciprocityBoxFlux.lean": "e87527e0046a6f68895fa667beae3fdb7d194b12ec499d2b01441f9f16610242",
         "CoelestisStatements/Electromagnetism/Reciprocity.lean": "de680d9320bda917fac95d8b87acc28546eb483499f8a911efd1866fd38a8a8c",
         "lakefile.toml#closure": "2199400ffaae7d02b4d1fb0b50676611d8ceaa07e811ff570f68b008ff1f508a"
@@ -46135,9 +46129,9 @@
       }
     },
     "EL-62": {
-      "checked_at": "2026-12-25T16:33:13.219257+00:00",
-      "input_sha256": "d886100ceb56f28751907d31b02865b9ccbf3a71a9edde0aab95c1fece049eca",
-      "receipt_sha256": "607c0f14c74ed21ad91bfa61aab1b4b652525ebe6e2e6ab47609b015362027cf",
+      "checked_at": "2026-12-28T21:34:56.072244+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "32d5fce7536271d3c813062eda57153884cae630584b4c0bfb14c4a60353c3af",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -46191,7 +46185,7 @@
         "Coelestis/Electromagnetism/KirchhoffObliquityError.lean": "35ec2895a59099f6fa111ab1d09456340adeec07198af6f9ccf44b91d21ce588",
         "Coelestis/Electromagnetism/ParaxialKernelError.lean": "e30af27ce56429eee09402db82fe4f7e6a96b16d099daf5b5b206f604c63cd44",
         "Coelestis/Electromagnetism/FraunhoferDiffraction.lean": "b3e90fecb8aa4e966976ee558796c2a390feaac728f6511d03ac5d21e6fc0172",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "CoelestisStatements/Electromagnetism/KirchhoffObliquityError.lean": "80b05d1b75febef22da8ee0ef5d6bb19e7d7deeead9ad33b699787db0eb9c685",
         "CoelestisStatements/Electromagnetism/ParaxialKernelError.lean": "4e82b4893a7e7b10dd9fdd1432bd529664a0ed2b7a91973f9453e9d47aedcf4c",
         "CoelestisStatements/Electromagnetism/FraunhoferDiffraction.lean": "d7fe9aad223180e9d46638b83034ff95bfb0d36a4e3aa5435758f059a7cd7343",
@@ -46200,9 +46194,9 @@
       }
     },
     "EL-63": {
-      "checked_at": "2026-12-26T16:24:15.067014+00:00",
-      "input_sha256": "63baa665c0b7d886870d8fb8d3aff52b57701175cca5525503514df542a63837",
-      "receipt_sha256": "4b12cec681f648f78eb3144c4a01222465acf44e7bf0df05d89f92fa3232aa47",
+      "checked_at": "2026-12-28T22:13:33.687822+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "ce1d33cbe9b882ab9e4a090b70727c1545d30e9fffdf63c32974e6c7c9671efa",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -46265,11 +46259,11 @@
       "closure": {
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
-        "Coelestis/Electromagnetism/KirchhoffScreenFresnel.lean": "0e208854a06123579166ccef767fec992c8cc9c53a59b996fdf2cfefc0847c6d",
+        "Coelestis/Electromagnetism/KirchhoffScreenFresnel.lean": "0cad115c32d80fbb00fc92954fbc5e24f29b5a9bd68fee0c6670fe72891e6ea1",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "Coelestis/Electromagnetism/KirchhoffObliquityError.lean": "35ec2895a59099f6fa111ab1d09456340adeec07198af6f9ccf44b91d21ce588",
         "Coelestis/Electromagnetism/ParaxialKernelError.lean": "e30af27ce56429eee09402db82fe4f7e6a96b16d099daf5b5b206f604c63cd44",
         "Coelestis/Electromagnetism/FraunhoferDiffraction.lean": "b3e90fecb8aa4e966976ee558796c2a390feaac728f6511d03ac5d21e6fc0172",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
         "Coelestis/Electromagnetism/KirchhoffBoxRepresentation.lean": "48189c1c7e8f3e3106a377753e1c095dd5ad49e94055f23e5d7b316248f14865",
         "Coelestis/Electromagnetism/KirchhoffBoxGreenIdentity.lean": "377a847e87db4c3cff3524deb7b5b725610e1a93a42cb6174ce0c793b87ce4b1",
         "Coelestis/Electromagnetism/KirchhoffCutoffRepresentation.lean": "2f70885cd8848e7310c13b730d8afee68a34b72f751969a2235bcbb0e8d8acf2",
@@ -46633,9 +46627,9 @@
       }
     },
     "EL-68": {
-      "checked_at": "2026-12-25T16:49:46.739660+00:00",
-      "input_sha256": "d886100ceb56f28751907d31b02865b9ccbf3a71a9edde0aab95c1fece049eca",
-      "receipt_sha256": "2cc150675ed47f88ee3d6442497584623022484a06d96683ac11a0dd8829522f",
+      "checked_at": "2026-12-28T21:29:11.485842+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "d7c51235607fb2c74a651f0a07ad4cdf8a34d8f666a5e6e29a3ec53e0cadf370",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -46687,7 +46681,7 @@
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
         "Coelestis/Electromagnetism/PhasorPoyntingSymmetric.lean": "b2aa0852473b604d8b339312f1bd9a85bce138b3241b604b455a0ef6ee728d2c",
         "Coelestis/Electromagnetism/PhasorPoyntingBalance.lean": "4766c73b42d7624c138d51467c93b4aa81abe965c0ee66e1fdf273f77f37749f",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "CoelestisStatements/Electromagnetism/PhasorPoyntingSymmetric.lean": "fc606f0186692cfc682d9432eb5b66c34a1f36cb5de6920a8ad6c862111b60e4",
         "CoelestisStatements/Electromagnetism/PhasorPoyntingBalance.lean": "3e31ba964672f4371dabbc491f07c4c4ea99adf4bb0be611f6f1a7fd4f7025c9",
         "CoelestisStatements/Electromagnetism/Reciprocity.lean": "de680d9320bda917fac95d8b87acc28546eb483499f8a911efd1866fd38a8a8c",
@@ -46695,9 +46689,9 @@
       }
     },
     "EL-69": {
-      "checked_at": "2026-12-25T16:51:26.048025+00:00",
-      "input_sha256": "d886100ceb56f28751907d31b02865b9ccbf3a71a9edde0aab95c1fece049eca",
-      "receipt_sha256": "622e0fdefecfc1083d71eb39d5c12994a25d89f86ad217c6173eab56fbbb994f",
+      "checked_at": "2026-12-28T21:25:25.704772+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "c5fe81e7c63909d2282988c69bef3597dcb9b02ad873f68bb23caea11fe4899d",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -46748,7 +46742,7 @@
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
         "Coelestis/Electromagnetism/PhasorPoyntingBalance.lean": "4766c73b42d7624c138d51467c93b4aa81abe965c0ee66e1fdf273f77f37749f",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "CoelestisStatements/Electromagnetism/PhasorPoyntingBalance.lean": "3e31ba964672f4371dabbc491f07c4c4ea99adf4bb0be611f6f1a7fd4f7025c9",
         "CoelestisStatements/Electromagnetism/Reciprocity.lean": "de680d9320bda917fac95d8b87acc28546eb483499f8a911efd1866fd38a8a8c",
         "lakefile.toml#closure": "2199400ffaae7d02b4d1fb0b50676611d8ceaa07e811ff570f68b008ff1f508a"
@@ -46882,9 +46876,9 @@
       }
     },
     "EL-72": {
-      "checked_at": "2026-12-25T11:41:46.109962+00:00",
-      "input_sha256": "d886100ceb56f28751907d31b02865b9ccbf3a71a9edde0aab95c1fece049eca",
-      "receipt_sha256": "2bc562fea37ec9c0f727f00269a27acb4f4c44568b1978b509ee6ca3d7c09afc",
+      "checked_at": "2026-12-28T22:38:48.089516+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "9db2758da1cea1b18a2fc2dc13db8562b19a2f8ef92bab13a2187ddbb3e5e14e",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -46935,7 +46929,7 @@
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
         "Coelestis/Electromagnetism/SilverMuellerMaxwellCutoff.lean": "4b5644a1ac49422979415e2b6f968dd8a890360dc578122941269c57f5fef96d",
         "Coelestis/Electromagnetism/SilverMuellerCutoffReciprocity.lean": "667df25a3b0bc7b91e41e353efb47d97971d221b2b0428db3525e0cc3416a947",
-        "Coelestis/Electromagnetism/Reciprocity.lean": "113544d7b811c9da69f7202854c917f39f64ed76f56a79b846d7744d306b9ebf",
+        "Coelestis/Electromagnetism/Reciprocity.lean": "7bc614f2d316dc9fd25170385449438a28b69e024fb8c5e0ddcd59f241ad7f48",
         "CoelestisStatements/Electromagnetism/SilverMuellerMaxwellCutoff.lean": "1a1c8688cf248e877785abb4c6fe3cfc9bdfdd1bc644cc206340f1ef7a130d02",
         "CoelestisStatements/Electromagnetism/SilverMuellerCutoffReciprocity.lean": "19668fd25eb5a8c2eb52f473f33217c7df33b3d3c2b8b99d044990144a68e959",
         "CoelestisStatements/Electromagnetism/Reciprocity.lean": "de680d9320bda917fac95d8b87acc28546eb483499f8a911efd1866fd38a8a8c",
@@ -78903,9 +78897,9 @@
       }
     },
     "PL-118": {
-      "checked_at": "2026-12-27T14:17:53.776205+00:00",
-      "input_sha256": "65a32f5255e539ee1f8af748fb84def6c57b35fbb3557cef4ecab831d7717e40",
-      "receipt_sha256": "de97379f37549e6c7ff7e0aface8ba2dddff2dd0c14b8ebfe620958aa61f5201",
+      "checked_at": "2026-12-29T02:06:20.825550+00:00",
+      "input_sha256": "2143b9a7fccc985a700ccf7f72355ff5e7f513a5ff425f56222cc068184ce46b",
+      "receipt_sha256": "47689229eca2cd874e5e1a3adb5a25b686391f6b6ba34be6760e6e80c2282293",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -78954,7 +78948,7 @@
       "closure": {
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
-        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "a9fdd66fb5fef3438a27786936798942e79a4f2874c3b0954e7b84f810b7655b",
+        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "8587c12c03451d6d9845ba26f85e7c8f385fd915111e6b140b6724e3b1864f6e",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusContinuous.lean": "f297495c46613bb48d4caba2dac2ff2ea4946ed92ee7e45445d666652426fbfa",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusCoeff.lean": "cc3c806c22aeb60ff191d024e68aa46e237b06ee40fd697cc985a4055fd5a277",
         "vendor/leray-hopf/LerayHopf/Torus/VelocityGalerkin.lean": "4a1b741441ceb07f0252622249651c26df829dca2d759646a3ccf2eccfa93fec",
@@ -78987,9 +78981,9 @@
       }
     },
     "PL-119": {
-      "checked_at": "2026-12-27T15:22:14.541938+00:00",
-      "input_sha256": "65a32f5255e539ee1f8af748fb84def6c57b35fbb3557cef4ecab831d7717e40",
-      "receipt_sha256": "32cfa5e04977ae4280befd5551ffd34df264b3beed32c3e52df9a289850ad4e5",
+      "checked_at": "2026-12-29T02:11:20.118318+00:00",
+      "input_sha256": "2143b9a7fccc985a700ccf7f72355ff5e7f513a5ff425f56222cc068184ce46b",
+      "receipt_sha256": "93371b97ac741f5692a1d727a95995de3b6cb42cc1414fd5f878cf8885bf1f08",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -79038,10 +79032,10 @@
       "closure": {
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
-        "Coelestis/Plasma/WoltjerTorusDistributionalDivergence.lean": "6387b1b3ddba95e60d572ab8c3ae8725e636ab08cbfb2f778842c853f685a4f3",
+        "Coelestis/Plasma/WoltjerTorusDistributionalDivergence.lean": "cf0661fefb0ce30ac128f3a2897a8b3a8ce64df64cbd482b48e56bf00ef90482",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusContinuous.lean": "f297495c46613bb48d4caba2dac2ff2ea4946ed92ee7e45445d666652426fbfa",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusCoeff.lean": "cc3c806c22aeb60ff191d024e68aa46e237b06ee40fd697cc985a4055fd5a277",
-        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "a9fdd66fb5fef3438a27786936798942e79a4f2874c3b0954e7b84f810b7655b",
+        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "8587c12c03451d6d9845ba26f85e7c8f385fd915111e6b140b6724e3b1864f6e",
         "vendor/leray-hopf/LerayHopf/Torus/VelocityGalerkin.lean": "4a1b741441ceb07f0252622249651c26df829dca2d759646a3ccf2eccfa93fec",
         "vendor/leray-hopf/LerayHopf/Torus/Leray.lean": "d6725ed9cc238a5231b725de90b649337db0035ec9369208ce872452be7bd7a4",
         "vendor/leray-hopf/LerayHopf/Torus/DivergenceFree.lean": "2a6de08f20e665c5d952bce0b0bf97b9856838536f220c56179f902cfa54c76c",
@@ -79073,9 +79067,9 @@
       }
     },
     "PL-121": {
-      "checked_at": "2026-12-28T06:01:18.135598+00:00",
-      "input_sha256": "ae419d86b82b5a0c0d2d3df3e67d0bada7d08f4e95ea15892fff3afda6376c22",
-      "receipt_sha256": "8eaa0b0b5b3b47bf0c2b9f073afe5ef8cf707df64bf716ffdb2997f8dc3cd377",
+      "checked_at": "2026-12-29T02:21:45.693169+00:00",
+      "input_sha256": "2143b9a7fccc985a700ccf7f72355ff5e7f513a5ff425f56222cc068184ce46b",
+      "receipt_sha256": "c00dd600c20c763d88ebf2239a57d699d3c91f301e41fb3b4433a1b3c4df4cdd",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -79104,14 +79098,14 @@
           },
           "config": {
             "challenge_module": "CoelestisStatements.Plasma.WoltjerTorusContinuumEquality",
+            "solution_module": "Coelestis.Plasma.WoltjerTorusContinuumEquality",
+            "theorem_names": [
+              "Coelestis.Plasma.woltjer_torus_l2_equality_iff_first_shell"
+            ],
             "permitted_axioms": [
               "propext",
               "Quot.sound",
               "Classical.choice"
-            ],
-            "solution_module": "Coelestis.Plasma.WoltjerTorusContinuumEquality",
-            "theorem_names": [
-              "Coelestis.Plasma.woltjer_torus_l2_equality_iff_first_shell"
             ]
           },
           "kernel_reports": {
@@ -79126,7 +79120,7 @@
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
         "Coelestis/Plasma/WoltjerTorusContinuumEquality.lean": "664cfc2f6ee0a4fa52e1f895fab14c9a9695461a79a879e26005f73b876b5949",
         "Coelestis/Plasma/WoltjerTorusCoulombLimit.lean": "b88d86726d5ce61251938d5c7f89370e16707fb99f7d848f668921590e05d40c",
-        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "a9fdd66fb5fef3438a27786936798942e79a4f2874c3b0954e7b84f810b7655b",
+        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "8587c12c03451d6d9845ba26f85e7c8f385fd915111e6b140b6724e3b1864f6e",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusContinuous.lean": "f297495c46613bb48d4caba2dac2ff2ea4946ed92ee7e45445d666652426fbfa",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusCoeff.lean": "cc3c806c22aeb60ff191d024e68aa46e237b06ee40fd697cc985a4055fd5a277",
         "vendor/leray-hopf/LerayHopf/Torus/VelocityGalerkin.lean": "4a1b741441ceb07f0252622249651c26df829dca2d759646a3ccf2eccfa93fec",
@@ -79161,9 +79155,9 @@
       }
     },
     "PL-122": {
-      "checked_at": "2026-12-28T06:07:37.278557+00:00",
-      "input_sha256": "ae419d86b82b5a0c0d2d3df3e67d0bada7d08f4e95ea15892fff3afda6376c22",
-      "receipt_sha256": "3a9dcedbd6b64095ff66926d5ae42a19dd1fcd4f12aa371522cb226dd2bcd4d5",
+      "checked_at": "2026-12-29T02:26:56.268258+00:00",
+      "input_sha256": "2143b9a7fccc985a700ccf7f72355ff5e7f513a5ff425f56222cc068184ce46b",
+      "receipt_sha256": "6d9a9c3fd9ccd67f51dea57bd0ffe857973ec4f368ee794bf41f186a2d751c41",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -79192,14 +79186,14 @@
           },
           "config": {
             "challenge_module": "CoelestisStatements.Plasma.WoltjerTorusContinuumMinimum",
+            "solution_module": "Coelestis.Plasma.WoltjerTorusContinuumMinimum",
+            "theorem_names": [
+              "Coelestis.Plasma.woltjer_torus_l2_fixed_helicity_minimum"
+            ],
             "permitted_axioms": [
               "propext",
               "Quot.sound",
               "Classical.choice"
-            ],
-            "solution_module": "Coelestis.Plasma.WoltjerTorusContinuumMinimum",
-            "theorem_names": [
-              "Coelestis.Plasma.woltjer_torus_l2_fixed_helicity_minimum"
             ]
           },
           "kernel_reports": {
@@ -79215,7 +79209,7 @@
         "Coelestis/Plasma/WoltjerTorusContinuumMinimum.lean": "b2aa7e1543ca005602755bf2eedfb6c2f416b78c42644e67dc7d6a34c0966cab",
         "Coelestis/Plasma/WoltjerTorusContinuumEquality.lean": "664cfc2f6ee0a4fa52e1f895fab14c9a9695461a79a879e26005f73b876b5949",
         "Coelestis/Plasma/WoltjerTorusCoulombLimit.lean": "b88d86726d5ce61251938d5c7f89370e16707fb99f7d848f668921590e05d40c",
-        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "a9fdd66fb5fef3438a27786936798942e79a4f2874c3b0954e7b84f810b7655b",
+        "Coelestis/Plasma/WoltjerTorusGalerkinExpansion.lean": "8587c12c03451d6d9845ba26f85e7c8f385fd915111e6b140b6724e3b1864f6e",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusContinuous.lean": "f297495c46613bb48d4caba2dac2ff2ea4946ed92ee7e45445d666652426fbfa",
         "vendor/lean_dft/ForMathlib/Analysis/Fourier/TorusCoeff.lean": "cc3c806c22aeb60ff191d024e68aa46e237b06ee40fd697cc985a4055fd5a277",
         "vendor/leray-hopf/LerayHopf/Torus/VelocityGalerkin.lean": "4a1b741441ceb07f0252622249651c26df829dca2d759646a3ccf2eccfa93fec",
@@ -84427,9 +84421,9 @@
       }
     },
     "PP-03": {
-      "checked_at": "2026-12-26T20:19:56.964849+00:00",
-      "input_sha256": "63baa665c0b7d886870d8fb8d3aff52b57701175cca5525503514df542a63837",
-      "receipt_sha256": "18843995fd7c278a99d1d8b01bf1bbcfec0e53669d1c1bd84e1f1df8c3161fd9",
+      "checked_at": "2026-12-28T22:30:53.820214+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "4d66419d483b9367d7be39a2a9a7eb613320c1de3165f77f84aa75db29b39d75",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -84542,8 +84536,8 @@
       "closure": {
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
-        "Coelestis/ParticlePhysics/EightfoldWay.lean": "c2625bc02182a84a9c89dc48c0c1951305e39267346bfce75e80dec893961cd1",
-        "CoelestisStatements/ParticlePhysics/EightfoldWay.lean": "29bd65bbe0c3bd19945a240bedeec3b1e0e5c5214729600562b4c3ab7f79dba7",
+        "Coelestis/ParticlePhysics/EightfoldWay.lean": "fb2af1d737e392cb8eb77e2bcbf55c0c34e2fa855c61c6e8fe1ad96b8cd00524",
+        "CoelestisStatements/ParticlePhysics/EightfoldWay.lean": "54c9a629f169c9f2d09191c37ae5ee54c386d73fc5e154966574c69f0fc86f15",
         "lakefile.toml#closure": "2199400ffaae7d02b4d1fb0b50676611d8ceaa07e811ff570f68b008ff1f508a"
       }
     },
@@ -95740,9 +95734,9 @@
       }
     },
     "QA-03": {
-      "checked_at": "2026-12-25T11:41:58.701738+00:00",
-      "input_sha256": "d886100ceb56f28751907d31b02865b9ccbf3a71a9edde0aab95c1fece049eca",
-      "receipt_sha256": "f0b0d6a3975e50652d5bd2c2c40e239234bc0ff5c99114fb67570d1a95324ed2",
+      "checked_at": "2026-12-28T22:34:00.638686+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "96684e114263a0b783ab3a1e5cdb025a4da6cc7b3035f84c8000d57017b237bd",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -95820,7 +95814,7 @@
       "closure": {
         "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24",
         "lake-manifest.json": "e0e7f63896326febb0dcb08f8c42957bc3b54e7e8e3a2aa46539d80e5ab95575",
-        "Coelestis/AdvancedQuantum/WignerTheorem.lean": "e6b549c62808a8d3d41adcc8b23885670178798342239209b6842b7ae7dd5025",
+        "Coelestis/AdvancedQuantum/WignerTheorem.lean": "dea29b0d9df5816a74c38c838e8ccfca7c1817c8d7b8590e138955b21d3b57dd",
         "CoelestisStatements/AdvancedQuantum/WignerTheorem.lean": "c419585912d2ff4d9c242658e6f4a5a958b4148fba7cc90e60a7b0e8c56eda0e",
         "lakefile.toml#closure": "2199400ffaae7d02b4d1fb0b50676611d8ceaa07e811ff570f68b008ff1f508a"
       }
@@ -103563,9 +103557,9 @@
       }
     },
     "QF-138": {
-      "checked_at": "2026-12-26T22:07:58.836028+00:00",
-      "input_sha256": "63baa665c0b7d886870d8fb8d3aff52b57701175cca5525503514df542a63837",
-      "receipt_sha256": "b014ffab4d95af11a8ecb2647a9cb2cac833a7dc2821a248fc052de032ddc7ca",
+      "checked_at": "2026-12-28T23:22:50.287519+00:00",
+      "input_sha256": "0e35b51dc9ead749a1287790a5d01b3271c64a48e29e84210cdf198df4cef8c8",
+      "receipt_sha256": "cd63088adbb47f2d40dd79dadc49d69dc2c43b15183b7fb16d042de91823c9cc",
       "toolchain": "leanprover/lean4:v4.37.0-rc2",
       "lake": {
         "sandboxed": true,
@@ -103623,7 +103617,7 @@
         "Coelestis/QuantumFieldTheory/QEDPauliVillarsCharge.lean": "01b41e492461e65daea898b6974853f3e1491727ebfb952c7961d4429176a336",
         "Coelestis/QuantumFieldTheory/QEDVacuumPolarizationBeta.lean": "3e4599587bee3eab44af9e88053b969228e0fcd54b33665d1366511a6de2e27d",
         "Coelestis/QuantumFieldTheory/QEDPauliVillarsWard.lean": "e3560fe09adac7da80bb5423b089601a83723b5d1cd50b1d37acd2097ab90d16",
-        "Coelestis/QuantumFieldTheory/QEDPolarizationTransverseReduction.lean": "a7345316650d93a48084f72232f541095c73fbf04e14af3f23524b9b07586755",
+        "Coelestis/QuantumFieldTheory/QEDPolarizationTransverseReduction.lean": "d64eeb489e1b6d41c6991d8796922ca549b2cf8ec71397e0b4d236f05cbfb6c8",
         "Coelestis/QuantumFieldTheory/QEDRadialPolarizationSubtraction.lean": "60542eeb209a5fd15d96d9a201a900b48a96b1ffe98aa873aa3a92f9e9daac5e",
         "Coelestis/QuantumFieldTheory/QEDPolarizationSpinTrace.lean": "7e5dd32afb8110ad4d8613fde08863086f9699246170fc0ff17bf18c39e10488",
         "Coelestis/ParticlePhysics/PartonDiracRepresentation.lean": "975e7c191e15265d9748ab0f1c0edb54aaa7406f25de83af3bad9f4553d06826",

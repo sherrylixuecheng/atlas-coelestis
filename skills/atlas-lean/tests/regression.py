@@ -30,7 +30,8 @@ with tempfile.TemporaryDirectory() as tmp:
 from pathlib import Path
 sys.path.insert(0, str(Path(sys.argv[1]).parent))
 from slot_admission import reserve
-slot = reserve(Path(sys.argv[2]), int(sys.argv[3]), int(os.environ.get("LIMIT", "6")))
+slot = reserve(Path(sys.argv[2]), int(sys.argv[3]), int(os.environ.get("LIMIT", "6")),
+               wait=os.environ.get("ATLAS_NO_WAIT") != "1")
 if slot: print(slot)
 """)
     env.update(REAL_PYTHON=sys.executable, SLOT_TEST=str(probe))
