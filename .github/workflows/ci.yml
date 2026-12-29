@@ -173,7 +173,7 @@ jobs:
       - name: Statements elaborate
         run: |
           set -o pipefail
-          lake build CoelestisStatements 2>&1 | tee statements.log
+          lake build CoelestisStatements +CoelestisStatements.IsolatedImports +CoelestisTest.StatementImports 2>&1 | tee statements.log
           if grep -qE '^(✖|error)' statements.log; then exit 1; fi
       - name: Build statement tests
         run: lake build CoelestisTest

@@ -34,6 +34,20 @@ globs = ["CoelestisStatements", "CoelestisStatements.SolidElectronic.StarkLadder
 # Unit tests for definitions and statements: non-vacuity witnesses and known answers.
 [[lean_lib]]
 name = "CoelestisTest"
+# The second test root also builds the isolated proof root.
+# Tests with same-named local instances or fixtures need independent environments.
+globs = [
+  "CoelestisTest",
+  "CoelestisTest.IsolatedImports",
+  "CoelestisTest.CriticalPhenomena.IsingOrderedSymbolRoot",
+  "CoelestisTest.CriticalPhenomena.IsingSquaredSymbolSzego",
+  "CoelestisTest.CriticalPhenomena.IsingPhysicalLeakage",
+  "CoelestisTest.CriticalPhenomena.IsingSzegoRegularity",
+  "CoelestisTest.GeneralRelativity.LovelockPolynomialJetDivergence",
+  "CoelestisTest.ParticlePhysics.AxialAnomalySmoothT4Graph",
+  "CoelestisTest.SoftMatter.TubeRenewalFiniteMean",
+  "CoelestisTest.SolidElectronic.QuantumStressPulayFrame",
+]
 
 # Imports every module of a vendored library that is not a default target (Physlib) and that a catalogue
 # `from` names, so `lake build` compiles it; scripts/check_catalog.py checks that none is missing.

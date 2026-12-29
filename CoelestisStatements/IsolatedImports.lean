@@ -1,0 +1,9 @@
+-- Keep alternate definitions of clm_inverse, HasTemperateGrowth.fderiv, POVM and tiltedGenerator
+-- out of the main import environment.
+import CoelestisStatements.Electromagnetism.Etendue
+import CoelestisStatements.Plasma.FreeStreamingFourierShear
+import CoelestisStatements.Plasma.NonlinearLandauDampingLowOrderParent
+import CoelestisStatements.QuantumFoundations.MixedBornDegenerate
+import CoelestisStatements.QuantumInformation.NielsenPureOneWay
+import CoelestisStatements.QuantumInformation.NielsenPureTreeParent
+import CoelestisStatements.Nonequilibrium.GallavottiCohen
